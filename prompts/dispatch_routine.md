@@ -73,21 +73,23 @@ with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`, never the truncati
 Keep YouTube title and description separate and respect current platform limits. An unavailable
 square cut is a format blocker, not permission to invent unreviewed media.
 
-Use a concise final caption, without duplicating source links or music credits already present
-in the released video. Do not copy the production source/credit block into the caption or first
-comment by default. Verify the actual license: include an external credit/link only when its
-terms require that placement or the released media lacks required attribution. Keep source and
-license records in the existing production/archive evidence. For carousels, preserve attribution
-required by their media and licenses. For LinkedIn Alaska Dispatch videos, keep the post body
-link-free: use the approved post.txt without appending a website CTA to title, description, or
-linkedin_description. The transport sets the first comment to “Visit https://alaskaaihq.com/”.
-Verify the published comment separately from the post and record its outcome. If the comment
-fails or cannot be verified, leave the post intact and report it; never move the link back into
-the body or republish. For other platforms, use a short factual CTA to https://alaskaaihq.com/
-in the caption/description or supported first comment, within the platform and prose limits.
-Do not add claims, promises or endorsements. A bare URL in
-an Instagram/TikTok caption is not a clickable link: do not claim a link sticker, link-in-bio
-destination or clickable CTA unless it actually exists. Do not change profile bios in this run.
+Apply the no-URL rule to every social destination and placement. Use concise, link-free
+titles, captions, and public descriptions. This includes bare domains, shortened links,
+Markdown links, every platform-specific override, and Story copy. Do not copy source
+links or music credits into post copy, add link stickers, or change profile bios. Keep
+source and license evidence in the existing released media and production/archive records.
+If a license requires attribution that cannot be provided in released media or an allowed
+first comment, use compliant media; never put a URL into the post to work around it.
+
+Use the Alaska website CTA only in the upload's native first-comment field for LinkedIn
+and Facebook or Instagram feed, plus YouTube videos. This transport omits link comments
+for TikTok and Stories; publish those without a link. If the comment cannot be
+confirmed, leave the post intact without moving a URL into its copy or reposting.
+If a dry run rejects a URL left by older copy or a platform override, regenerate that
+manifest's affected copy as link-free prose (do not change released media), keep the same
+edition identity, and run the no-write check again before sending. If all that remains is
+a link, use a concise link-free edition title. Do not bypass the REST guard or retry a
+post already claimed or submitted.
 
 Inspect the live upload schema for `first_comment` and placement options. Use supported fields
 only; unknown platform options can be silently ignored. For TikTok, verify the account's publishing
@@ -141,9 +143,8 @@ For each Instagram Story set `media_type=STORIES`; for each Facebook Story set
 segment/frame only. Instagram feed photos use `media_type=IMAGE` (the API forms a carousel from
 the ordered photos), and video feed posts use `media_type=REELS`. Do not send a CAROUSEL enum.
 
-Use an actual supported Story link-sticker field only if the current API exposes it. Otherwise
-a visible brand website CTA is acceptable, with no claim that it is tappable. Do not substitute
-an image upload that would silently land in the feed for a Story.
+Keep Stories link-free, including stickers. Do not substitute an image upload that would
+silently land in the feed for a Story.
 
 ### Duplicate prevention and interrupted runs
 

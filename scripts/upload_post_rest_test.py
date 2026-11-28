@@ -125,17 +125,40 @@ class RestTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'body must be link-free'):
                         rest.build(m)
 
-    def test_alaska_linkedin_video_rule_does_not_affect_other_destinations(self):
-        for platform, repo, kind in (
-            ('linkedin', 'TexasAIDispatch', 'video'),
-            ('linkedin', 'alaskaaicarousels', 'document'),
-            ('instagram', 'alaska-ai-weekly', 'video'),
+    def test_alaska_public_copy_and_comment_policy_at_upload_boundary(self):
+        for platform, kind, placement in (
+            ('facebook', 'video', 'feed'), ('facebook', 'video', 'story'),
+            ('instagram', 'video', 'feed'), ('instagram', 'video', 'story'),
+            ('tiktok', 'video', 'feed'), ('linkedin', 'video', 'feed'),
+            ('youtube', 'video', 'feed'),
         ):
-            with self.subTest(platform=platform, repo=repo):
-                m = manifest(platform, kind, repo=repo)
-                m['title'] = 'More updates at https://alaskaaihq.com/'
-                self.assertNotIn('first_comment', rest.build(m)[1])
-                self.assertEqual(rest.build(m)[1]['title'], m['title'])
+            m = manifest(platform, kind, placement, repo='alaska-ai-weekly')
+            if platform == 'youtube':
+                m['options']['youtube_description'] = 'The project costs $4.2 million.'
+            if platform == 'tiktok' or placement == 'story':
+                m['options']['first_comment'] = 'https://outside.example/post'
+            calls = []
+            def send(*args):
+                calls.append(args)
+                return 200, {'success': True, 'request_id': 'verified-test'}
+            with self.subTest(platform=platform, placement=placement), tempfile.TemporaryDirectory() as d:
+                for field in ('title', *(f for f in rest.PUBLIC_COPY_FIELDS if f in rest.OPTIONS[kind])):
+                    for url in ('AlaskaAIHQ.com', '[source](https://e.example/f)', 'bit.ly/example', 'www.example.net'):
+                        broken = copy.deepcopy(m)
+                        (broken if field == 'title' else broken['options'])[field] = 'Read ' + url
+                        with self.assertRaisesRegex(ValueError, 'body must be link-free'):
+                            rest.upload(broken, d, send=send, state_store=MemoryState())
+                self.assertEqual(calls, [])
+                self.assertEqual(list(Path(d).iterdir()), [])
+                rest.upload(m, d, send=send, state_store=MemoryState())
+                fields = calls[0][1]
+                self.assertFalse(any(rest.PUBLIC_URL.search(fields.get(f, ''))
+                                     for f in ('title', *rest.PUBLIC_COPY_FIELDS)))
+                if placement == 'feed' and platform != 'tiktok':
+                    self.assertIn('https://alaskaaihq.com/', fields.get('linkedin_first_comment', fields.get('first_comment', '')))
+                else:
+                    self.assertNotIn('first_comment', fields)
+                    self.assertNotIn('linkedin_first_comment', fields)
 
     def test_wrong_organization_refused(self):
         m = manifest('linkedin'); m['options']['target_linkedin_page_id'] = '117084989'
