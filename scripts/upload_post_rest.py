@@ -58,6 +58,13 @@ OPTIONS = {
     },
     'document': {'description', 'target_linkedin_page_id', 'visibility'},
 }
+# Only outbound public copy, never comment text, upload media or receipts.
+PUBLIC_COPY_FIELDS = ('description', 'facebook_description', 'linkedin_description',
+                      'tiktok_description', 'youtube_description', 'youtube_title')
+PUBLIC_URL = re.compile(
+    r'(?:\b[a-z][a-z0-9+.-]*://|\bwww\.|'
+    r'(?<![\w@-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+'
+    r'(?:[a-z]{2,63}|xn--[a-z0-9-]+)(?![\w-]))', re.I)
 ENDPOINTS = {'video': ('/upload', 'video'), 'photos': ('/upload_photos', 'photos[]'),
              'document': ('/upload_document', 'document')}
 
@@ -119,6 +126,18 @@ def build(manifest):
     require(options.keys() <= OPTIONS[kind], 'unsupported REST option')
     require(all(isinstance(v, (str, bool, int)) for v in options.values()), 'options must be scalar values')
 
+    if user == 'alaska_ai':
+        for field, value in [('title', manifest['title']),
+                             *((k, options[k]) for k in PUBLIC_COPY_FIELDS if k in options)]:
+            require(isinstance(value, str) and not PUBLIC_URL.search(value),
+                    'Alaska social post body must be link-free: ' + field)
+        if placement == 'story' or platform == 'tiktok':
+            # Other placements are intentionally optional; no comment-capability
+            # proof is carried in this manifest, so publish without a link.
+            options.pop('first_comment', None)
+            options.pop('linkedin_first_comment', None)
+        elif platform in {'facebook', 'instagram', 'youtube'}:
+            options.setdefault('first_comment', 'Visit https://alaskaaihq.com/')
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
         options[key] = value
@@ -130,13 +149,6 @@ def build(manifest):
         options['target_linkedin_page_id'] = urn
         fixed('visibility', 'PUBLIC')
         if repo == 'Talonsturgill/alaska-ai-weekly' and kind == 'video':
-            # Upload-Post can take the LinkedIn body from title or descriptions.
-            # Never fall back to a body link if LinkedIn does not post the comment.
-            for field, value in [('title', manifest['title']),
-                                 ('description', options.get('description')),
-                                 ('linkedin_description', options.get('linkedin_description'))]:
-                require(not re.search(r'https?://|www\.|alaskaaihq\.com', str(value), re.I),
-                        'Alaska LinkedIn video body must be link-free: ' + field)
             fixed('first_comment', 'Visit https://alaskaaihq.com/')
 
     else:
