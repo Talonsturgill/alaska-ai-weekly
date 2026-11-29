@@ -264,7 +264,6 @@ const Basin: React.FC<{f: number; fog?: number; band?: number; rings?: number; s
           <rect x={-34} y={-10} width={68} height={42} fill="#7A5A3E" stroke={INK} strokeWidth={3} />
           <path d="M -44 -8 L 0 -40 L 44 -8 Z" fill="#5A4A3A" stroke={INK} strokeWidth={3} />
           <rect x={-22} y={0} width={20} height={16} fill={tag > 0.5 ? UN.plate : '#CFC8B6'} stroke={INK} strokeWidth={2} />
-          {tag > 0.5 && <text x={-12} y={12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={8} fill={UN.spruceD}>2020</text>}
         </g>
       )}
       {rings > 0.01 && (ringPts2 ?? ringPts.map((q) => ({...q, r: 22}))).map((q, i) => <PendingRing key={i} x={q.x} y={q.y} r={q.r} f={f} p={rings * lin(f, i * 2, 8)} />)}
@@ -604,16 +603,18 @@ const Seesaw: React.FC<{f: number; x: number; y: number; load?: number; n1?: num
         <text x={-96} y={-8} fontFamily={MONO} fontWeight={800} fontSize={16} fill={UN.spruceD}>0</text>
         <text x={86} y={-8} fontFamily={MONO} fontWeight={800} fontSize={16} fill={UN.spruceD}>1</text>
         {dashed > 0.5 && (
-          <g transform="translate(0 -30)">
-            <rect x={-56} y={-14} width={112} height={26} rx={4} fill="none" stroke="#3A3A3A" strokeWidth={2} strokeDasharray="5 3" />
+          <g transform="translate(0 -146)">
+            <rect x={-60} y={-16} width={120} height={28} rx={4} fill={UN.plate} stroke="#3A3A3A" strokeWidth={2} strokeDasharray="5 3" />
             <text x={0} y={5} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill="#3A3A3A">PROBABLY</text>
           </g>
         )}
         {load > 0 && <line x1={0} y1={0} x2={Math.cos(ang(a1)) * 96} y2={Math.sin(ang(a1)) * 96} stroke={UN.spruce} strokeWidth={7} strokeLinecap="round" />}
         {load > 0 && <line x1={0} y1={0} x2={Math.cos(ang(a2)) * 96} y2={Math.sin(ang(a2)) * 96} stroke="#3E8E9A" strokeWidth={7} strokeLinecap="round" />}
         <circle r={10} fill={INK} />
-        {n1 >= 1 && <text x={62} y={-14} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={UN.spruceD} stroke={UN.plate} strokeWidth={4} paintOrder="stroke">0.53</text>}
-        {n2 >= 1 && <text x={-62} y={-14} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill="#2A6670" stroke={UN.plate} strokeWidth={4} paintOrder="stroke">0.36</text>}
+        {n1 >= 1 && <rect x={8} y={10} width={88} height={28} rx={4} fill={UN.plate} stroke={INK} strokeWidth={2} />}
+        {n1 >= 1 && <text x={52} y={30} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={UN.spruceD} stroke={UN.plate} strokeWidth={4} paintOrder="stroke">0.53</text>}
+        {n2 >= 1 && <rect x={-96} y={10} width={88} height={28} rx={4} fill={UN.plate} stroke={INK} strokeWidth={2} />}
+        {n2 >= 1 && <text x={-52} y={30} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill="#2A6670" stroke={UN.plate} strokeWidth={4} paintOrder="stroke">0.36</text>}
       </g>
     </g>
   );
@@ -635,8 +636,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
             <RefSheet f={f} x={590} y={660} s={0.82} hits={lin(f, p.b(21), 40)} hitN={16} falses={FALSE_FREE} fp={lin(f, p.b(21) + 20, 30)} lift={0} title="SENTINEL-2" seed={1} />
           </g>
         </HeldTravel>
-        <Plate text="80% OF REFERENCE DAMAGE" x={330} y={1040} size={20} p={ease(f, p.b(20), 10)} />
-        <Plate text="64% OF REFERENCE DAMAGE" x={760} y={1040} size={20} p={ease(f, p.b(21), 10)} />
+        <Plate text="80% OF REFERENCE DAMAGE" x={330} y={996} size={20} p={ease(f, p.b(20), 10)} />
+        <Plate text="64% OF REFERENCE DAMAGE" x={760} y={996} size={20} p={ease(f, p.b(21), 10)} />
         <Seesaw f={f} x={600} y={1270} load={lin(f, p.b(22), 30)} n1={lin(f, p.b(40), 16)} n2={lin(f, p.b(40) + 36, 16)} />
         <Plate text="INDEPENDENT TEST REGION" y={530} p={ease(f, 4, 12)} />
         <Plate text="F1 · MISSES VS FALSE ALARMS" x={300} y={600} size={22} p={ease(f, p.b(22), 10) * win(f, p.b(22), p.b(40))} />
@@ -746,7 +747,7 @@ const S9: React.FC<SceneProps> = ({p}) => {
           <rect x={-140} y={-6} width={280} height={60} rx={6} fill={UN.spruceD} stroke={INK} strokeWidth={4} />
           <rect x={-130} y={2} width={260} height={8} fill="#FFFFFF" opacity={0.18} />
           {[0, 1, 2].map((i) => <path key={i} d={`M ${-110 + i * 60} -60 q 20 -6 40 0`} stroke="#5E4A34" strokeWidth={2} fill="none" />)}
-          <text x={0} y={36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill="#FFFFFF">MORE = RIGHT?</text>
+          <text x={0} y={36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={27} fill="#FFFFFF">MORE = RIGHT?</text>
         </g>
         {/* the blank scoreboard on its post swinging round */}
         <g transform="translate(820 1180)">
@@ -822,7 +823,7 @@ const S11: React.FC<SceneProps> = ({p}) => {
         <Plate text="THE ANSWER KEY" x={280} y={530} p={ease(f, 4, 10) * win(f, 0, p.b(41))} tone="dark" />
         <Plate text="BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE" displayLines={['BOTH MAPPED MORE THAN', 'THE HAND-DRAWN REFERENCE']} x={780} y={560} size={22} p={ease(f, p.b(41), 10) * win(f, p.b(41), p.b(32))} />
         <Plate text="PROBABLY MISSES SOME STANDS · PER THE AUTHORS" displayLines={['PROBABLY MISSES SOME STANDS', 'PER THE AUTHORS']} x={300} y={650} size={22} p={ease(f, p.b(32), 10) * win(f, p.b(32), p.b(33))} />
-        <Plate text="SCORES GRADE AGAINST A LIKELY PARTIAL MAP" displayLines={['SCORES GRADE AGAINST', 'A LIKELY PARTIAL MAP']} x={800} y={990} size={22} p={ease(f, p.b(33), 10)} tone="dark" />
+        <Plate text="SCORES GRADE AGAINST A LIKELY PARTIAL MAP" displayLines={['SCORES GRADE AGAINST', 'A LIKELY PARTIAL MAP']} x={560} y={900} size={22} p={ease(f, p.b(33), 10)} tone="dark" />
       </SVG>
     </Frame>
   );
