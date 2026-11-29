@@ -723,6 +723,10 @@ _HOST_NAMES = {
     "statnews.com": "STAT",
     "cms.gov": "CMS",
     "rapidai.com": "RAPIDAI",
+    "mdpi.com": "REMOTE SENSING",
+    "api.openalex.org": "OPENALEX",
+    "openalex.org": "OPENALEX",
+    "gi.alaska.edu": "ALASKA SCIENCE FORUM",
 }
 
 

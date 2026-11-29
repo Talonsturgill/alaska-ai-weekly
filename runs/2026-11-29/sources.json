@@ -1,0 +1,9 @@
+{
+ "run_date": "2026-11-29",
+ "title": "The Map Points",
+ "sources": [
+  {"id": "s1", "title": "Mapping Aspen Leafminer Damage in Interior Alaska Using a Deep Learning Framework: Comparing PlanetScope and Sentinel-2 for Regional Monitoring (Sahoo, Panda, Wu, Hutten, Brown, Juday), Remote Sensing 18(23):4020, doi 10.3390/rs18234020", "outlet": "Remote Sensing, November 23rd", "credit": "REMOTE SENSING", "url": "https://www.mdpi.com/2072-4292/18/23/4020", "claims": ["c1", "c2", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19"]},
+  {"id": "s2", "title": "Crossref and OpenAlex records of the same paper (abstract, authors, affiliations, date)", "outlet": "Crossref / OpenAlex", "credit": "OPENALEX", "url": "https://api.openalex.org/works/doi:10.3390/rs18234020", "claims": ["c1", "c2"]},
+  {"id": "s3", "title": "The war within the aspen leaves (Ned Rozell, Alaska Science Forum, UAF Geophysical Institute, July 31st, 2025)", "outlet": "UAF Geophysical Institute, Alaska Science Forum", "credit": "ALASKA SCIENCE FORUM", "url": "https://www.gi.alaska.edu/alaska-science-forum/war-within-aspen-leaves", "claims": ["c3", "c4", "c5"]}
+ ]
+}

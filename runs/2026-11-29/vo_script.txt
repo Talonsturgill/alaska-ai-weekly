@@ -1,0 +1,24 @@
+In late summer, Interior Alaska's aspens turn silver.
+It's the aspen leafminer. Tiny larvae tunnel inside the leaves.
+The trees mostly survive, but grow slower.
+The damage is tracked mostly by annual aerial surveys.
+Those flights are costly and leave holes in space and time.
+So can a satellite and a neural network see where the planes don't fly?
+A team led out of the University of Alaska Fairbanks, with the Forest Service, tried.
+They built a deep learning model called a U-Net.
+A picture squeezes down one side of the U and climbs the other as a map.
+They trained it twice, on sharp three meter commercial images from PlanetScope,
+and on free ten meter images from Europe's Sentinel-2.
+On an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four.
+Their F one scores, balancing misses and false alarms, were point five three and point three six.
+Sharp wins there. But that reference map was drawn by hand.
+Far from where they trained, the free model mapped damage more widely than the sharp one.
+Now the hard part. Mapped more isn't proven right.
+Out there, the study's summary gives no accuracy score.
+A looser map could send a plane chasing silver that isn't there.
+Then again, the hand-drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stands.
+So the scores grade against a likely partial map.
+Both found damage beyond the flight lines, including a site not surveyed since twenty twenty.
+The authors call it a trade-off, and say models like this can complement the surveys.
+The map points. The plane checks.
+Next summer, where would you send the first flight?

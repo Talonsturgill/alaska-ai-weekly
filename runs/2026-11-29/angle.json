@@ -1,0 +1,20 @@
+{
+ "thesis": "In a forest too big to fly, a UAF-led deep learning model gave Alaska a map of aspen leafminer damage where the survey planes don't go: the sharp commercial eye won the one test that could be graded, the free eye mapped more far from home where nothing is graded yet, the answer key itself probably misses stands, and the authors' own answer is to use the models alongside the planes, not instead of them.",
+ "falsifiability": "False if the models found no damage beyond the flight lines (c15 and c16 say they did); if the sharp PlanetScope model also mapped more at distant sites (c14 says Sentinel-2 did); if the hand-drawn reference were complete (the authors say it probably isn't, c13); or if the authors pitched the models as a replacement for the flights (c18 says complement).",
+ "supporting_facts": [
+  "The mechanism and the reach: annual aerial surveys are costly and leave holes in space and time (c6, c7); a U-Net trained on satellite images (c8) found damage beyond the flight lines, including a site not surveyed since 2020 (c15, c16).",
+  "The reversal: on the graded test region the sharp 3 m PlanetScope model found 80 percent of the reference map's damage against 64 for free 10 m Sentinel-2, F1 0.53 against 0.36 (c9 to c12); far from home the free model mapped damage more widely (c14), a trade-off in the authors' word (c17).",
+  "The answer key: both models mapped more damage than the hand-drawn reference, which the authors say probably misses some stands (c13), so the test scores measure agreement with a partial map."
+ ],
+ "counterpoint": "Mapped more is not mapped right. The only graded numbers favour the sharp model, F1 0.53 is modest, the abstract gives no accuracy at the distant sites, and wider coverage from a looser model could send planes chasing noise. It gets its own scene at full strength, and the film answers it with the authors' frame: the map points, the plane checks.",
+ "stance": "celebratory",
+ "valence_defense": "A real capability built in Alaska for Alaska (c2, c8), seeing ground unflown since 2020 with imagery anyone can download (c10, c16). The limits are real and get a full scene, but the authors frame the result as trade-off and complement, not failure. Stakes are moderate and honest: the trees mostly survive, growth slows (c5).",
+ "who_it_serves": "Forest health staff who plan the annual surveys (the Forest Service is a co-author), Interior land managers, UAF as a home for applied machine learning, Alaskans weighing paid imagery against free.",
+ "story_question": "Can a satellite and a neural network see the leafminer where the planes don't fly?",
+ "runner_ups": [
+  {"thesis": "A: the free model is the one shaped like Alaska", "lost_because": "credulous on c14; mapped more is not more accurate, and the graded numbers favour PlanetScope"},
+  {"thesis": "B: the 0.53 is partly the answer key's error", "lost_because": "a guess presented as a finding, and PlanetScope still beat Sentinel-2 against the same key; kept as the second movement (c13), not the spine"},
+  {"thesis": "C: choose what you value before you pick a vendor", "lost_because": "safe but least vivid; folded in as the reversal"}
+ ],
+ "analysts": "3 editor-type analysts (A Alaska upside, B measurement, C sharp-vs-free), one cross-challenge round; C's merge adopted, B's answer-key fact as the second movement."
+}
