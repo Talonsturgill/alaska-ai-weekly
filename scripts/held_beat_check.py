@@ -277,6 +277,29 @@ def action_not_drawn(masked, beats, floor=HELD_FLOOR):
     return sorted(out, key=lambda x: (x[5], x[0]))
 
 
+# THE BOOKENDS DO NOT GET A RIG'S EXCUSE (machine pass 2026-11-29; Motion & animation craft was the lowest
+# axis on 29 of 36 judge cards in the 14 days to 11-29, and the opener or the close was named held on 5 of
+# 12 films: 11-19 "near-static vault opener", 11-24 "opening scanline over a static khaki field", 11-25
+# "the open is a mostly still switch stand" and "the closing question lands on a held frame", 11-28 "S14
+# holds 1:52-2:02 under 5.3%", 11-29 "opener 7.1%" and "108-120s closing near held" from all three seats).
+# On Ep1129 this step had already named both, S1 beat 1 at 5.6 and S13 beat 41 at 5.3, and both shipped as
+# a NOTE because their shots carried a HeldTravel. The open is the hook and the close is the line the
+# viewer leaves on, so a HELD strip that STARTS in the first OPEN_S seconds or the last CLOSE_S seconds of
+# the VO clock fails --gate, rig or no rig. The windows are the judges' own: 0 to 5.1 s on 11-25, 108 to
+# 120 s against a 119.7 s read on 11-29, 112 to 122 s against 125.4 s on 11-28. The floor is the same
+# HELD_FLOOR; the remedy is the board action drawn as travel on the hero, not a stronger sweep.
+OPEN_S = 6.0
+CLOSE_S = 12.0
+BOOKEND_REMEDY = ("draw the board action itself on the hook and the closing beats: the hero or the named "
+                  "prop travels, turns or strikes across the strip (strike(), a rotation, a path), "
+                  "a light sweep or a plate fade is not the action")
+
+
+def bookend_held(low, vo_end, open_s=OPEN_S, close_s=CLOSE_S):
+    """The HELD strips [(name, beat, shot, t0, pct)] that start inside the opening or closing window."""
+    return [x for x in low if x[3] < open_s or (vo_end is not None and x[3] >= vo_end - close_s)]
+
+
 TREATMENTS = ("HeldTravel", "HeldProp")
 # A HeldTravel under this group opacity, or any rig at 0 < gain < 1, is a TOKEN rig (machine pass
 # 2026-11-11). The lib defaults are 0.38 for a sweep or runner and 0.30 for a shadow.
@@ -481,6 +504,12 @@ def _self_test():
     nd = action_not_drawn([("doors_7", 7, 7, 41.8, 30.5, 2.1), ("desk_8", 8, 7, 44.0, 2.0, 1.5),
                            ("needle_9", 9, 8, 50.0, 4.3, 7.0)], beats_t)
     assert [(n, v) for n, _b, _s, _t, _p, _m, v, _a in nd] == [("doors_7", "swing")], nd
+    # the shipped Ep1129 held_plan rows: S1 beat 1 and S13 beat 41 are the bookends, S5 is mid-film
+    low_t = [("sharp_eye_17", 17, 5, 42.87, 3.9), ("aspens_19", 19, 5, 50.06, 4.1),
+             ("cub_41", 41, 13, 113.75, 5.3), ("leaf_1", 1, 1, 0.32, 5.6)]
+    be_t = [n for n, *_ in bookend_held(low_t, 119.7)]
+    assert be_t == ["cub_41", "leaf_1"], f"bookend_held read {be_t}"
+    assert bookend_held(low_t, None) == [low_t[3]], "with no VO clock only the opener can be named"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
@@ -570,8 +599,9 @@ def main_source(argv):
     ap.add_argument("--held-floor", type=float, default=HELD_FLOOR)
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--gate", action="store_true",
-                    help="make_cut's source gate: exit 1 ONLY for a held strip in a shot with no rig, "
-                         "0 otherwise (held but treated, or not measurable, prints and passes)")
+                    help="make_cut's source gate: exit 1 ONLY for a held strip in a shot with no rig, or a held "
+                         "strip in the opening or closing window (BOOKEND HELD, rig or no rig); 0 otherwise "
+                         "(held but treated mid-film, or not measurable, prints and passes)")
     a = ap.parse_args(argv)
     targets = a.targets
     if not targets:
@@ -586,6 +616,7 @@ def main_source(argv):
     except (OSError, ValueError, KeyError):
         beats = {}
     worst = 0
+    bookend_fail = False
     for t in targets:
         try:
             low, measured, straddled = source_held(t, a.props, a.held_floor)
@@ -630,6 +661,18 @@ def main_source(argv):
             rig = treated_shots(t)
         except (OSError, ValueError):
             rig = {}
+        try:
+            vo_end = max(L["end"] for L in json.load(open(os.path.join(os.path.dirname(os.path.abspath(a.props)),
+                                                                     "vo_lines.json")))["lines"])
+        except (OSError, ValueError, KeyError):
+            vo_end = None
+        book = bookend_held(low, vo_end)
+        if book:
+            print(f"BOOKEND HELD: {len(book)} strip(s) in the first {OPEN_S:g} s or the last {CLOSE_S:g} s of the read "
+                  f"move under {a.held_floor:g}% before the render, rig or no rig: "
+                  + ", ".join(f"S{shot} {t0:.2f}s beat {beat} {pct:.1f}" for _n, beat, shot, t0, pct in book)
+                  + f" ({BOOKEND_REMEDY})")
+            bookend_fail = True
         bare = sorted({shot for _n, _b, shot, _t, _p in low if shot is not None and rig.get(shot) is False})
         # Names first: make_cut keeps the first 200 characters of the last line.
         if bare:
@@ -645,7 +688,7 @@ def main_source(argv):
               + f" ({REMEDY})")
         worst = max(worst, 1 if a.strict else 2)
     if a.gate:
-        return 1 if worst == 1 else 0
+        return 1 if (worst == 1 or bookend_fail) else 0
     return worst
 
 
