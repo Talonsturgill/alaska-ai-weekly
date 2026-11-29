@@ -151,6 +151,19 @@ drift apart and leave the pipeline shipping a pace instruction nobody ever timed
 **If the format's target runtime changes, re-run the probe.** Do not extrapolate a word count from
 an old rate; the rate is a property of this paragraph.
 
+### GAP SHARE IS SET BY THE SENTENCE COUNT, NOT BY THE PERSONA (machine pass 2026-11-29)
+
+vo_report.json's `gap_share` (time in silences of 0.35 s or more over the runtime, aim 0.15) sat at
+18.4 to 23.1 percent on all eight films that recorded it, 11-22 to 11-29, never at the aim. Measured
+across those eight shipped reads (287 to 291 words each): gap seconds track the script's sentence
+count with r = 0.81, about **0.69 s of gap per sentence** (fit: gap_s = 0.69 x sentences + 5.8), and
+the mean gap is 0.69 s. That is the Pace paragraph doing what it says, "an easy breath at each period".
+So at 290 words the 15 percent aim (about 18 s of a 120 s read) needs about **18 to 20 sentences**,
+where the eight films wrote 24 to 32. Before the synth, count the periods: join a short sentence to
+its neighbour with a comma, "and" or a colon rather than asking the voice to hurry, which costs
+intelligibility (the table above) and does not shorten a breath. Do not edit the Pace paragraph to
+chase gap share; it is byte-locked to the measured string, and a new wording needs a probe first.
+
 ## Step 8 — Emit the plan, then synth, then CHECK, then maybe re-plan
 
 Write `out/dispatch/vo_direction.json`:
