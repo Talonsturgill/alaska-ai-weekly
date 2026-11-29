@@ -343,14 +343,14 @@ const S1: React.FC<SceneProps> = ({p}) => {
 // ------------------------------------------------------------------ S2 WHERE THE PLANES FLY (signature rise)
 const S2: React.FC<SceneProps> = ({p}) => {
   const f = p.f;
-  const rise = easeIO(f, p.b(7) - 20, 70);
+  const rise = easeIO(f, p.b(7) - 30, 100);
   const z = lerp(3.0, 1.0, rise);
   const fog = easeIO(f, p.b(8), 40);
   const space = easeIO(f, p.b(10) - 10, 40);
   const cubY = lerp(1500, 700, lin(f, 0, p.b(7) + 10));
   return (
     <Frame p={p} bg={UN.skyHi} cam={() => ({z, fx: BASIN_LINE_X, fy: lerp(1150, 960, rise)})} overlay={<>
-        {rise < 0.6 && <Cub f={f} x={540 + 30 * Math.sin(f / 30)} y={cubY} s={lerp(1.1, 0.2, rise)} facing={1} />}
+        {rise < 0.6 && <Cub f={f} x={540} y={cubY} s={lerp(1.1, 0.2, rise)} facing={1} />}
         {f > p.b(8) && f < p.b(10) && <circle cx={612} cy={1060} r={22} fill="none" stroke={UN.brick} strokeWidth={3} opacity={win(f, p.b(8), p.b(8) + 30)} />}
         {space > 0.02 && (
           <g opacity={space}>
@@ -773,7 +773,7 @@ const S9: React.FC<SceneProps> = ({p}) => {
 const S10: React.FC<SceneProps> = ({p}) => {
   const f = p.f;
   const fuel = lerp(0.8, 0.12, lin(f, 0, p.dur));
-  const zig = 160 * Math.sin(f / 9);
+  const zig = 120 * Math.sin(f / 26);
   return (
     <Frame p={p} cam={(ff) => ({z: 1.06, fx: 540 + 20 * Math.sin(ff / 13), fy: 960})}>
       <SVG>
@@ -792,7 +792,7 @@ const S10: React.FC<SceneProps> = ({p}) => {
           const x = ((i * 170 - f * 9) % 1400 + 1400) % 1400 - 160;
           return <PendingRing key={i} x={x} y={1000 + 100 * h01(61, i)} r={30} f={f} />;
         })}
-        <g transform={`rotate(${8 * Math.cos(f / 9)} 540 ${760 + zig * 0.3})`}>
+        <g transform={`rotate(${5 * Math.cos(f / 26)} 540 ${760 + zig * 0.3})`}>
           <Cub f={f} x={540} y={760 + zig * 0.3} s={0.95} fuel={fuel} gauge />
         </g>
         <Plate text="A LOOSER MAP · OUR READ" y={540} p={ease(f, 4, 10) * win(f, 0, p.b(30))} />
