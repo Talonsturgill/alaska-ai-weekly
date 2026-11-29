@@ -330,8 +330,8 @@ const S1: React.FC<SceneProps> = ({p}) => {
           <Cores p={easeIO(f, p.b(5) + 18, 30)} x={880} y={1090} />
         </g>
         <Plate text="INTERIOR ALASKA" y={1240} p={ease(f, 2, 14) * win(f, 0, p.b(2))} tone="dark" />
-        <Plate text="ASPENS TURN SILVER · LATE SUMMER" y={1240} p={ease(f, p.b(2), 12) * win(f, p.b(2), p.b(3))} />
-        <Plate text="ASPEN LEAFMINER · LARVAE TUNNEL INSIDE THE LEAF" y={1240} size={24} p={ease(f, p.b(3), 12) * win(f, p.b(3), p.b(5))} />
+        <Plate text="ASPENS TURN SILVER · LATE SUMMER" y={1170} p={ease(f, p.b(2), 12) * win(f, p.b(2), p.b(3))} />
+        <Plate text="ASPEN LEAFMINER · LARVAE TUNNEL INSIDE THE LEAF" y={1100} size={24} p={ease(f, p.b(3), 12) * win(f, p.b(3), p.b(5))} />
         <Plate text="MOSTLY SURVIVE · GROW SLOWER · PER ALASKA SCIENCE FORUM" displayLines={['MOSTLY SURVIVE · GROW SLOWER', 'PER ALASKA SCIENCE FORUM']} x={660} y={560} size={24}
           p={ease(f, p.b(5) + 10, 12)} />
       </SVG>
@@ -367,13 +367,13 @@ const S2: React.FC<SceneProps> = ({p}) => {
           </g>
         )}
         <Plate text="ANNUAL AERIAL DETECTION SURVEYS" y={1240} p={ease(f, 4, 12) * win(f, 0, p.b(8))} tone="magenta" />
-        <Plate text="COSTLY · HOLES IN SPACE AND TIME · PER THE PAPER" y={1240} size={24} p={ease(f, p.b(8), 12) * win(f, p.b(8), p.b(10))} />
+        <Plate text="COSTLY · HOLES IN SPACE AND TIME · PER THE PAPER" y={1170} size={24} p={ease(f, p.b(8), 12) * win(f, p.b(8), p.b(10))} />
         <Plate text="FAR PAST THE LINE" x={820} y={760} size={22} p={ease(f, p.b(9), 10) * win(f, p.b(9), p.b(10))} />
-        <Plate text="SATELLITE · NEURAL NETWORK" y={760} p={ease(f, p.b(10) + 6, 12) * win(f, p.b(10), p.b(11))} tone="dark" />
-        <Plate text="WHERE THE PLANES DON'T FLY?" y={1240} p={ease(f, p.b(11), 10)} tone="dark" />
+        <Plate text="SATELLITE · NEURAL NETWORK" y={690} p={ease(f, p.b(10) + 6, 12) * win(f, p.b(10), p.b(11))} tone="dark" />
+        <Plate text="WHERE THE PLANES DON'T FLY?" y={1100} p={ease(f, p.b(11), 10)} tone="dark" />
       </>}>
       <SVG>
-        <Basin f={f} fog={fog} band={1} cabin={easeIO(f, p.b(9) - 6, 14)} />
+        <HeldTravel f={f} x={0} y={380} w={1080} h={1500} mode="shadow"><Basin f={f} fog={fog} band={1} cabin={easeIO(f, p.b(9) - 6, 14)} /></HeldTravel>
         {/* the horizon curve and space above it, arriving as the view rises */}
         <g opacity={space}>
           <rect x={-80} y={-80} width={1240} height={520} fill="#0E1E22" />
@@ -413,7 +413,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
       <SVG>
         <RidgeWorld f={f} cubT={lin(f, 0, p.dur)} />
         <g transform={`translate(0 ${sink})`}>
-          <Yoo f={f} x={540} y={1290} s={0.95} emotion={wake > 0.5 ? 'wonder' : 'calm'} cues={[p.b(12), p.b(13), p.b(14)]} label={f > p.b(14)} />
+          <HeldTravel f={f} x={340} y={620} w={400} h={680} mode="sweep"><Yoo f={f} x={540} y={1290} s={0.95} emotion={wake > 0.5 ? 'wonder' : 'calm'} cues={[p.b(12), p.b(13), p.b(14)]} label={f > p.b(14)} /></HeldTravel>
         </g>
         {/* spruce in front, half hiding Yoo before it heaves up */}
         {[200, 330, 760, 900].map((x, i) => <Spruce key={i} f={f} x={x} y={1330} h={300 + 40 * i % 80} seed={30 + i} />)}
@@ -425,9 +425,9 @@ const S3: React.FC<SceneProps> = ({p}) => {
             <rect x={-20} y={-6} width={30} height={4} fill={UN.spruceD} />
           </g>
         )}
-        <Plate text="UAF-LED TEAM · WITH THE U.S. FOREST SERVICE" y={510} size={24} p={ease(f, p.b(12) + 8, 12) * win(f, p.b(12), p.b(13))} />
-        <Plate text="REMOTE SENSING · NOVEMBER 23RD" y={510} p={ease(f, p.b(13), 12) * win(f, p.b(13), p.b(14))} />
-        <Plate text="DEEP LEARNING · U-NET" y={510} p={ease(f, p.b(14), 10)} tone="yoo" />
+        <Plate text="UAF-LED TEAM · WITH THE U.S. FOREST SERVICE" y={530} size={24} p={ease(f, p.b(12) + 8, 12) * win(f, p.b(12), p.b(13))} />
+        <Plate text="REMOTE SENSING · NOVEMBER 23RD" y={600} p={ease(f, p.b(13), 12) * win(f, p.b(13), p.b(14))} />
+        <Plate text="DEEP LEARNING · U-NET" y={670} p={ease(f, p.b(14), 10)} tone="yoo" />
       </SVG>
     </Frame>
   );
@@ -450,8 +450,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
             {[0, 1, 2, 3, 4].map((i) => <PendingRing key={i} x={-70 + (i % 3) * 70} y={-40 + Math.floor(i / 3) * 70} r={18} f={f} p={ease(f, p.b(16) + 36 + i * 3, 8)} />)}
           </g>
         )}
-        <Plate text="IN · A PICTURE" x={300} y={520} p={ease(f, p.b(15), 10) * win(f, p.b(15), p.b(16))} />
-        <Plate text="IN · A PICTURE · OUT · A MAP" y={520} p={ease(f, p.b(16), 10)} />
+        <Plate text="IN · A PICTURE" x={330} y={540} p={ease(f, p.b(15), 10) * win(f, p.b(15), p.b(16))} />
+        <Plate text="IN · A PICTURE · OUT · A MAP" y={610} p={ease(f, p.b(16), 10)} />
       </SVG>
     </Frame>
   );
@@ -479,7 +479,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <rect data-band="ok" x={-80} y={-80} width={1240} height={2080} fill="#0E1E22" />
         {Array.from({length: 40}).map((_, i) => <circle key={i} cx={h01(7, i) * 1080} cy={h01(8, i) * 760} r={1.5 + h01(9, i) * 1.4} fill="#FFFFFF" opacity={0.55 + 0.3 * Math.sin(f / 9 + i)} />)}
         <path d="M -80 860 Q 540 760 1160 860 L 1160 2000 L -80 2000 Z" fill={UN.leafD} stroke="#BFE3F2" strokeWidth={6} />
-        <Canopy f={f} x={-20} y={880} w={1140} h={1100} />
+        <HeldTravel f={f} x={0} y={880} w={1080} h={1000} mode="shadow"><Canopy f={f} x={-20} y={880} w={1140} h={1100} /></HeldTravel>
         {/* Sharp Eye's crisp grid, left */}
         {Array.from({length: nGrid}).map((_, i) => {
           const gx = 120 + (i % 9) * small, gy = 960 + Math.floor(i / 9) * small;
@@ -501,13 +501,13 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </IdleFigure>
         {/* price tag and FREE card */}
         <g transform={`translate(360 650) rotate(${12 * Math.sin(f / 9)})`}><line x1={0} y1={0} x2={0} y2={40} stroke={INK} strokeWidth={3} /><rect x={-26} y={40} width={52} height={30} rx={4} fill="#F2D06A" stroke={INK} strokeWidth={3} /><circle cx={-16} cy={48} r={3} fill={INK} /></g>
-        <g transform={`translate(720 650) rotate(${8 * Math.sin(f / 11 + 1)})`}><line x1={0} y1={0} x2={0} y2={36} stroke={INK} strokeWidth={3} /><rect x={-34} y={36} width={68} height={34} rx={4} fill={UN.plate} stroke={INK} strokeWidth={3} /><text x={0} y={60} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={UN.spruceD}>FREE</text></g>
+        <g transform={`translate(720 650) rotate(${8 * Math.sin(f / 11 + 1)})`}><line x1={0} y1={0} x2={0} y2={36} stroke={INK} strokeWidth={3} /><rect x={-42} y={36} width={84} height={34} rx={4} fill={UN.plate} stroke={INK} strokeWidth={3} /><text x={0} y={60} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={UN.spruceD}>FREE</text></g>
         {[300, 780].map((x, i) => {
           const g = ease(f, p.b(17) + 6 * i, 14);
           return <text key={i} x={x} y={520} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={36} fill={UN.enamel} opacity={g * 0.85} stroke={INK} strokeWidth={1.5}>U</text>;
         })}
-        <Plate text="PLANETSCOPE · 3 M · COMMERCIAL" x={300} y={790} size={22} p={ease(f, p.b(17) + 8, 12)} />
-        <Plate text="SENTINEL-2 · 10 M · FREE" x={780} y={790} size={22} p={ease(f, p.b(18) + 6, 12)} />
+        <Plate text="PLANETSCOPE · 3 M · COMMERCIAL" x={330} y={790} size={20} p={ease(f, p.b(17) + 8, 12)} />
+        <Plate text="SENTINEL-2 · 10 M · FREE" x={770} y={860} size={20} p={ease(f, p.b(18) + 6, 12)} />
       </SVG>
     </Frame>
   );
@@ -602,7 +602,7 @@ const Seesaw: React.FC<{f: number; x: number; y: number; load?: number; n1?: num
           <line key={i} x1={0} y1={0} x2={Math.cos(ang(nd.v)) * 96} y2={Math.sin(ang(nd.v)) * 96} stroke={nd.c} strokeWidth={7} strokeLinecap="round" />
         ) : null)}
         <circle r={10} fill={INK} />
-        {dashed > 0.5 && <text x={0} y={-40} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill="none" stroke="#3A3A3A" strokeWidth={1.6} strokeDasharray="4 3">PROBABLY</text>}
+        {dashed > 0.5 && <text x={0} y={-56} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill="none" stroke="#3A3A3A" strokeWidth={1.6} strokeDasharray="4 3">PROBABLY</text>}
         {n1 >= 1 && <text x={Math.cos(ang(v1)) * 60 - 36} y={Math.sin(ang(v1)) * 60 - 8} fontFamily={MONO} fontWeight={800} fontSize={20} fill={UN.spruce}>0.53</text>}
         {n2 >= 1 && <text x={Math.cos(ang(v2)) * 60 - 56} y={Math.sin(ang(v2)) * 60 + 8} fontFamily={MONO} fontWeight={800} fontSize={20} fill={UN.enamelD}>0.36</text>}
       </g>
@@ -620,20 +620,20 @@ const S6: React.FC<SceneProps> = ({p}) => {
         {/* the Cub's line at the horizon, running past the test region */}
         <DashLine d="M -60 700 L 1140 690" f={f} w={4} />
         <Yoo f={f} x={130} y={1290} s={0.62} emotion="curious" look={0.8} cues={[p.b(20), p.b(21), p.b(40)]} point={0.4} label={false} />
-        <HeldTravel f={f} x={160} y={560} w={820} h={420} mode="shadow">
+        <HeldTravel f={f} x={160} y={620} w={820} h={420} mode="shadow">
           <g transform={`translate(0 ${(1 - open) * -60})`} opacity={open}>
-            <RefSheet f={f} x={210} y={600} s={0.82} hits={lin(f, p.b(20), 60)} hitN={20} falses={FALSE_SHARP} fp={lin(f, p.b(20) + 30, 40)} lift={1} title="PLANETSCOPE" seed={1} />
-            <RefSheet f={f} x={590} y={600} s={0.82} hits={lin(f, p.b(21), 40)} hitN={16} falses={FALSE_FREE} fp={lin(f, p.b(21) + 20, 30)} lift={0} title="SENTINEL-2" seed={1} />
+            <RefSheet f={f} x={210} y={660} s={0.82} hits={lin(f, p.b(20), 60)} hitN={20} falses={FALSE_SHARP} fp={lin(f, p.b(20) + 30, 40)} lift={1} title="PLANETSCOPE" seed={1} />
+            <RefSheet f={f} x={590} y={660} s={0.82} hits={lin(f, p.b(21), 40)} hitN={16} falses={FALSE_FREE} fp={lin(f, p.b(21) + 20, 30)} lift={0} title="SENTINEL-2" seed={1} />
           </g>
         </HeldTravel>
-        <Plate text="20 OF 25" x={374} y={1000} size={22} p={ease(f, p.b(20) + 50, 10)} tone="dark" />
-        <Plate text="16 OF 25" x={754} y={1000} size={22} p={ease(f, p.b(21) + 30, 10)} tone="dark" />
-        <Seesaw f={f} x={600} y={1210} load={lin(f, p.b(22), 30)} n1={f > p.b(40) ? 1 : 0} n2={f > p.b(40) + 36 ? 1 : 0} />
-        <Plate text="INDEPENDENT TEST REGION" y={510} p={ease(f, 4, 12) * win(f, 0, p.b(20))} />
-        <Plate text="INDEPENDENT TEST REGION · 80% OF REFERENCE DAMAGE" y={510} size={24} p={ease(f, p.b(20), 10) * win(f, p.b(20), p.b(21))} />
-        <Plate text="INDEPENDENT TEST REGION · 80% VS 64% OF REFERENCE DAMAGE" y={510} size={22} p={ease(f, p.b(21), 10) * win(f, p.b(21), p.b(22))} />
-        <Plate text="F1 · MISSES VS FALSE ALARMS" y={510} p={ease(f, p.b(22), 10) * win(f, p.b(22), p.b(40))} />
-        <Plate text="TEST REGION · F1 0.53 VS 0.36" y={510} p={ease(f, p.b(40), 10)} tone="dark" />
+        <Plate text="20 OF 25" x={374} y={1010} size={20} p={ease(f, p.b(20) + 50, 10)} tone="dark" />
+        <Plate text="16 OF 25" x={754} y={1010} size={20} p={ease(f, p.b(21) + 30, 10)} tone="dark" />
+        <Plate text="80% OF REFERENCE DAMAGE" x={330} y={1070} size={20} p={ease(f, p.b(20), 10)} />
+        <Plate text="64%" x={760} y={1070} size={20} p={ease(f, p.b(21), 10)} />
+        <Seesaw f={f} x={600} y={1270} load={lin(f, p.b(22), 30)} n1={f > p.b(40) ? 1 : 0} n2={f > p.b(40) + 36 ? 1 : 0} />
+        <Plate text="INDEPENDENT TEST REGION" y={530} p={ease(f, 4, 12)} />
+        <Plate text="F1 · MISSES VS FALSE ALARMS" x={300} y={600} size={22} p={ease(f, p.b(22), 10) * win(f, p.b(22), p.b(40))} />
+        <Plate text="TEST REGION · F1 0.53 VS 0.36" x={760} y={600} size={22} p={ease(f, p.b(40), 10)} tone="dark" />
       </SVG>
     </Frame>
   );
@@ -647,7 +647,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} bg={UN.steel} cam={() => ({z: lerp(1.0, 1.35, push), fx: lerp(540, 680, push), fy: lerp(960, 1100, push)})}>
       <SVG>
         <RidgeWorld f={f} cub={false} seed={19} />
-        <RefSheet f={f} x={200} y={620} s={1.4} hits={1} hitN={20} falses={FALSE_SHARP} fp={1} lift={1 + 0.1 * Math.sin(f / 5)} title="PLANETSCOPE" seed={1} />
+        <HeldTravel f={f} x={190} y={560} w={600} h={680} mode="shadow"><RefSheet f={f} x={200} y={620} s={1.4} hits={1} hitN={20} falses={FALSE_SHARP} fp={1} lift={1 + 0.1 * Math.sin(f / 5)} title="PLANETSCOPE" seed={1} /></HeldTravel>
         <IdleFigure f={f} x={260} footY={600} h={160} seed={41} cues={[p.b(23)]}>
           <g transform={`rotate(${-18 * ease(f, p.b(23), 14) * (1 - ease(f, p.b(23) + 30, 14))} 260 520)`}>
             <SatelliteEye frame={f} x={260} y={520} scale={0.45} emotion="found" eyeLock={1} />
@@ -668,7 +668,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
         {Array.from({length: 12}).map((_, i) => <circle key={i} cx={540 + Math.cos(i * 0.5236) * 480} cy={860 + Math.sin(i * 0.5236) * 480} r={9} fill={UN.steelL} stroke={INK} strokeWidth={3} />)}
         <path d="M 260 560 Q 330 470 430 430" stroke="#FFFFFF" strokeWidth={10} fill="none" opacity={0.4} />
         <Plate text="TEST REGION · F1 0.53 VS 0.36" y={1240} p={ease(f, 2, 10) * win(f, 0, p.b(24))} tone="dark" />
-        <Plate text="DRAWN BY HAND" y={1240} p={ease(f, p.b(24), 10)} />
+        <Plate text="DRAWN BY HAND" y={1170} p={ease(f, p.b(24), 10)} />
       </SVG>
     </Frame>
   );
@@ -701,7 +701,7 @@ const S8: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={(ff) => ({z: 1.08 - 0.06 * lin(ff, 0, p.dur), fx: 540 + 60 * lin(ff, 0, p.dur), fy: 960})}>
       <SVG>
-        <FarValleys f={f} />
+        <HeldTravel f={f} x={0} y={600} w={1080} h={1300} mode="shadow"><FarValleys f={f} /></HeldTravel>
         {/* the two eyes high above with their cones: Free's wide, Sharp's narrow */}
         <path d={`M 300 470 L 180 ${1300} L 420 1300 Z`} fill={UN.plate} opacity={0.08 + 0.06 * pop} />
         <path d={`M 780 470 L 380 1300 L 1060 1300 Z`} fill={UN.plate} opacity={0.08 + 0.06 * pop} />
@@ -709,7 +709,7 @@ const S8: React.FC<SceneProps> = ({p}) => {
         <IdleFigure f={f} x={780} footY={520} h={140} seed={52} cues={[p.b(26)]}><SatelliteEye frame={f} x={780} y={440} scale={0.38} facing={-1} emotion="found" eyeLock={pop} /></IdleFigure>
         {RINGS_FREE.map((q, i) => <PendingRing key={`f${i}`} x={q.x} y={q.y} r={34} w={4.5} f={f} p={clamp01(pop * 16 - i)} />)}
         {RINGS_SHARP.map((q, i) => <PendingRing key={`s${i}`} x={q.x} y={q.y} r={26} f={f} p={clamp01(pop * 16 - i * 3)} w={3.5} />)}
-        <Plate text="FAR FROM WHERE THEY TRAINED" y={600} p={ease(f, 4, 12) * win(f, 0, p.b(26))} />
+        <Plate text="FAR FROM WHERE THEY TRAINED" y={620} p={ease(f, 4, 12) * win(f, 0, p.b(26))} />
         <Plate text="DISTANT SITES · SENTINEL-2 MAPPED MORE" y={1240} p={ease(f, p.b(26), 10)} tone="dark" />
       </SVG>
     </Frame>
@@ -725,7 +725,7 @@ const S9: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={(ff) => ({z: 1.04 + 0.04 * lin(ff, 0, p.dur), fx: 540, fy: 980})}>
       <SVG>
-        <FarValleys f={f} seed={29} />
+        <HeldTravel f={f} x={0} y={600} w={1080} h={1300} mode="shadow"><FarValleys f={f} seed={29} /></HeldTravel>
         {RINGS_FREE.slice(0, 8).map((q, i) => <PendingRing key={i} x={q.x} y={q.y + 120} r={28} f={f} />)}
         {/* the MORE = RIGHT? stamp swinging in, already on the hook */}
         <g transform={`translate(${lerp(420, -500, yank)} ${lerp(-200, 740, swingIn) - 300 * yank}) rotate(${-20 + 20 * swingIn + 30 * yank})`}>
@@ -747,8 +747,8 @@ const S9: React.FC<SceneProps> = ({p}) => {
           </g>
         </g>
         {f > p.b(28) && <Cub f={f} x={lerp(980, 700, lin(f, p.b(28), 90))} y={lerp(620, 660, lin(f, p.b(28), 90))} s={0.14} facing={-1} />}
-        <Plate text="MAPPED MORE ISN'T PROVEN RIGHT" y={510} p={ease(f, p.b(27), 10) * win(f, p.b(27), p.b(28))} tone="dark" />
-        <Plate text="NO SCORE OUT HERE" x={820} y={600} p={ease(f, p.b(28) + 14, 10)} />
+        <Plate text="MAPPED MORE ISN'T PROVEN RIGHT" y={530} p={ease(f, p.b(27), 10) * win(f, p.b(27), p.b(28))} tone="dark" />
+        <Plate text="NO SCORE OUT HERE" x={700} y={620} p={ease(f, p.b(28) + 14, 10)} />
       </SVG>
     </Frame>
   );
@@ -765,7 +765,7 @@ const S10: React.FC<SceneProps> = ({p}) => {
         <Sky f={f} seed={31} />
         <g transform={`translate(${-(f * 9) % 400} 0)`}>
           <Range y={820} seed={33} />
-          <rect x={-80} y={880} width={2000} height={1200} fill={UN.spruce} />
+          <rect data-band="ok" x={-80} y={880} width={2000} height={1200} fill={UN.spruce} />
           <ForestRows f={f} y={900} seed={35} rows={3} silver={0} />
         </g>
         {/* many rings ahead on the canopy, unresolved */}
@@ -776,7 +776,7 @@ const S10: React.FC<SceneProps> = ({p}) => {
         <g transform={`rotate(${8 * Math.cos(f / 9)} 540 ${760 + zig * 0.3})`}>
           <Cub f={f} x={540} y={760 + zig * 0.3} s={0.95} fuel={fuel} gauge />
         </g>
-        <Plate text="A LOOSER MAP · OUR READ" y={520} p={ease(f, 4, 10) * win(f, 0, p.b(30))} />
+        <Plate text="A LOOSER MAP · OUR READ" y={540} p={ease(f, 4, 10) * win(f, 0, p.b(30))} />
         <Plate text="COULD CHASE SILVER THAT ISN'T THERE" y={1240} p={ease(f, p.b(30), 10)} tone="dark" />
       </SVG>
     </Frame>
@@ -799,12 +799,12 @@ const S11: React.FC<SceneProps> = ({p}) => {
           <RefSheet f={f} x={210} y={600} s={1.35} hits={1} hitN={20} falses={FALSE_SHARP} fp={1} lift={1} peel={peel} maybe={maybe} probably={prob} seed={1} />
         </HeldTravel>
         <g transform="translate(0 0) scale(1)">
-          <Seesaw f={f} x={540} y={1250} load={1} n1={1} n2={1} dashed={dashed} maybe={ease(f, p.b(33), 16)} />
+          <Seesaw f={f} x={330} y={1290} load={1} n1={1} n2={1} dashed={dashed} maybe={ease(f, p.b(33), 16)} />
         </g>
-        <Plate text="THE ANSWER KEY" y={500} p={ease(f, 4, 10) * win(f, 0, p.b(41))} tone="dark" />
-        <Plate text="BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE" y={500} size={22} p={ease(f, p.b(41), 10) * win(f, p.b(41), p.b(32))} />
-        <Plate text="PROBABLY MISSES SOME STANDS · PER THE AUTHORS" y={500} size={22} p={ease(f, p.b(32), 10) * win(f, p.b(32), p.b(33))} />
-        <Plate text="SCORES GRADE AGAINST A LIKELY PARTIAL MAP" y={500} size={22} p={ease(f, p.b(33), 10)} tone="dark" />
+        <Plate text="THE ANSWER KEY" x={250} y={530} p={ease(f, 4, 10) * win(f, 0, p.b(41))} tone="dark" />
+        <Plate text="BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE" displayLines={['BOTH MAPPED MORE THAN', 'THE HAND-DRAWN REFERENCE']} x={780} y={560} size={22} p={ease(f, p.b(41), 10) * win(f, p.b(41), p.b(32))} />
+        <Plate text="PROBABLY MISSES SOME STANDS · PER THE AUTHORS" displayLines={['PROBABLY MISSES SOME STANDS', 'PER THE AUTHORS']} x={280} y={650} size={22} p={ease(f, p.b(32), 10) * win(f, p.b(32), p.b(33))} />
+        <Plate text="SCORES GRADE AGAINST A LIKELY PARTIAL MAP" displayLines={['SCORES GRADE AGAINST', 'A LIKELY PARTIAL MAP']} x={800} y={990} size={22} p={ease(f, p.b(33), 10)} tone="dark" />
       </SVG>
     </Frame>
   );
@@ -818,10 +818,10 @@ const S12: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} bg={UN.skyHi} cam={() => ({z: lerp(3.0, 1.0, pull) + 0.25 * tag, fx: lerp(300, BASIN_LINE_X, pull) + 300 * tag, fy: lerp(800, 960, pull) - 300 * tag})} overlay={<>
         <Plate text="DAMAGE BEYOND THE FLIGHT LINES" y={1240} p={ease(f, 8, 12) * win(f, 0, p.b(35))} tone="magenta" />
-        <Plate text="A SITE NOT SURVEYED SINCE 2020" y={1240} p={ease(f, p.b(35) + 6, 10)} tone="dark" />
+        <Plate text="A SITE NOT SURVEYED SINCE 2020" y={1170} p={ease(f, p.b(35) + 6, 10)} tone="dark" />
       </>}>
       <SVG>
-        <Basin f={f} fog={lerp(0.8, 0.35, pull)} band={1} rings={lin(f, 0, 60)} cabin={1} tag={tag} />
+        <HeldTravel f={f} x={0} y={380} w={1080} h={1500} mode="shadow"><Basin f={f} fog={lerp(0.8, 0.35, pull)} band={1} rings={lin(f, 0, 60)} cabin={1} tag={tag} /></HeldTravel>
         {tag > 0.01 && <PendingRing x={860} y={640} r={60} f={f} p={tag} w={5} />}
       </SVG>
     </Frame>
@@ -845,7 +845,7 @@ const S13: React.FC<SceneProps> = ({p}) => {
           <path d="M -38 -18 L 0 -46 L 38 -18 Z" fill="#5A4A3A" stroke={INK} strokeWidth={3} />
           <PendingRing x={0} y={-6} r={56} f={f} w={5} />
         </g>
-        <Yoo f={f} x={420} y={1290} s={0.8} emotion={point > 0.5 ? 'proud' : 'calm'} point={point} look={point} cues={[p.b(36), p.b(37), p.b(38)]} label={false} />
+        <HeldTravel f={f} x={200} y={760} w={440} h={540} mode="sweep"><Yoo f={f} x={420} y={1290} s={0.8} emotion={point > 0.5 ? 'proud' : 'calm'} point={point} look={point} cues={[p.b(36), p.b(37), p.b(38)]} label={false} /></HeldTravel>
         <IdleFigure f={f} x={150} footY={620} h={150} seed={61} cues={[p.b(36)]}><SatelliteEye frame={f} x={150} y={540} scale={0.4} emotion="found" eyeLock={1} /></IdleFigure>
         <g transform="translate(200 630)"><path d="M -14 0 L -24 46 L -6 36 L 0 50 L 6 36 L 24 46 L 14 0 Z" fill={UN.lime} stroke={INK} strokeWidth={3} /><circle r={16} fill="#F2D06A" stroke={INK} strokeWidth={3} /></g>
         <IdleFigure f={f} x={940} footY={540} h={150} seed={62} cues={[p.b(36)]}><SatelliteEye frame={f} x={940} y={460} scale={0.4} facing={-1} emotion="found" eyeLock={1} /></IdleFigure>
@@ -855,8 +855,8 @@ const S13: React.FC<SceneProps> = ({p}) => {
         {fly > 0 && <DashLine d={`M -40 560 L ${Math.min(cubX, 300)} 560 ${cubX > 300 ? `Q ${lerp(300, 640, clamp01((cubX - 300) / 560))} 560 ${cubX} ${cubY}` : ''}`} f={f} w={6} />}
         <Cub f={f} x={fly > 0 ? cubX : -40 + 60 * lin(f, 0, p.b(38))} y={fly > 0 ? cubY : 560} s={0.32} fuel={0.7} />
         <Plate text="A TRADE-OFF · PER THE AUTHORS" y={1240} p={ease(f, 6, 12) * win(f, 0, p.b(37))} tone="dark" />
-        <Plate text={'"CAN COMPLEMENT AERIAL SURVEYS" · PER THE PAPER'} y={1240} size={22} p={ease(f, p.b(37), 10) * win(f, p.b(37), p.b(38))} />
-        <Plate text="THE MAP POINTS · THE PLANE CHECKS · OUR READ" y={1240} size={22} p={ease(f, p.b(38), 10)} tone="magenta" />
+        <Plate text={'"CAN COMPLEMENT AERIAL SURVEYS" · PER THE PAPER'} y={1170} size={22} p={ease(f, p.b(37), 10) * win(f, p.b(37), p.b(38))} />
+        <Plate text="THE MAP POINTS · THE PLANE CHECKS · OUR READ" y={1100} size={22} p={ease(f, p.b(38), 10)} tone="magenta" />
       </SVG>
     </Frame>
   );
