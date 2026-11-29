@@ -1,0 +1,18 @@
+{
+ "ship": false,
+ "predicted_craft": 6.5,
+ "weakest": [
+  "S9 stamp and scoreboard",
+  "S7 porthole surround",
+  "S8-S10 one background plate",
+  "S13 low motion",
+  "S11 end frozen"
+ ],
+ "fixed_before_ship": [
+  "S8 overhead map",
+  "S7 enamel surround",
+  "scoreboard modelled",
+  "S11 push to dial",
+  "S13 plates off Yoo"
+ ]
+}

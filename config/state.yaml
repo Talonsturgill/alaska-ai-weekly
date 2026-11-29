@@ -4251,3 +4251,66 @@ dispatch_history:
     metaphor: a drafting-pen nib that traces lakes while a person's pencil checks
       it, lakes that rise like dough, two tree rings at one lake, and a rail of spring
       scales with an empty fourth pan
+- date: '2026-11-29'
+  topic: 'UAF-led deep learning U-Net maps aspen leafminer damage across Interior
+    Alaska from satellites (Remote Sensing, November 23rd): sharp 3 m PlanetScope
+    found 80 percent of the reference map''s damage vs 64 for free 10 m Sentinel-2,
+    F1 0.53 vs 0.36; far from training the free model mapped more widely with no accuracy
+    given; both found damage beyond the aerial survey flight lines incl. a site not
+    surveyed since 2020; the reference probably misses stands; a trade-off that can
+    complement surveys'
+  slug: dispatch-2026-11-29-past-the-flight-line
+  key_entities:
+  - aspen leafminer
+  - Remote Sensing
+  - U-Net
+  - PlanetScope
+  - Sentinel-2
+  - Aerial Detection Survey
+  - USDA Forest Service
+  - University of Alaska Fairbanks
+  - Santosh Panda
+  - Sumana Sahoo
+  - Glenn Juday
+  - Interior Alaska
+  archetype: ''
+  palette: 'August late-morning Interior: cerulean sky #BFD6E2, spruce teal #1F4A44,
+    aspen jade #7FA35A, birch-white bark #EDEBE2, Tanana silt #6F9AA8 and gravel #B9AE98;
+    Yoo cream enamel #F2E9D6, marigold pupil #F2A23A; magenta #C43A7A Cub and flight-line;
+    pearl silver #EEF0FA observed damage, hatched silver model output, dashed steel
+    #8A9096 rings unchecked; chartreuse hits, brick false-alarm buzzers'
+  voice: ''
+  stance: celebratory
+  angle: 'In a forest too big to fly, a UAF-led deep learning model gave Alaska a
+    map of aspen leafminer damage where the survey planes don''t go: the sharp commercial
+    eye won the one test that could be graded, the free eye mapped more far from home
+    where nothing is graded yet, the answer key itself probably misses stands, and
+    the authors'' own answer is to use the models alongside the planes, not instead
+    of them.'
+  hero: Yoo
+  cast:
+  - Yoo
+  - BushPlane
+  - SatelliteEye
+  - PendingRing
+  - SilverBlob
+  - HatchBlob
+  - AspenLeaf
+  - AspenTree
+  composition:
+    pov: orbital-aerial
+    motion_vector: vertical-rise
+    hero_treatment: structure-as-subject
+    layout: stacked-layers
+    register: cartoon-exterior-boreal-daylight
+    palette: 'August late-morning Interior: cerulean sky #BFD6E2, spruce teal #1F4A44,
+      aspen jade #7FA35A, birch-white bark #EDEBE2, Tanana silt #6F9AA8 and gravel
+      #B9AE98; Yoo cream enamel #F2E9D6, marigold pupil #F2A23A; magenta #C43A7A Cub
+      and flight-line; pearl silver #EEF0FA observed damage, hatched silver model
+      output, dashed steel #8A9096 rings unchecked; chartreuse hits, brick false-alarm
+      buzzers'
+    camera_strategy: macro-leaf-to-orbit-rises-and-ground-level-ridge
+    light_story: a bright, warm, sunlit August late morning, clear and high, with
+      the haze of the unknown rolling in and thinning
+    metaphor: a playground-chute U that squeezes a picture into a map, a plane's thin
+      line across a huge basin, and grey rings that wait to be checked

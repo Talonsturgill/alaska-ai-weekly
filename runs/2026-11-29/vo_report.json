@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 2,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.983,
+    "heard": "In late summer, interior Alaska's aspens turn silver. It's the Aspen leaf miner, tiny larvae tunnel inside the leaves. The trees mostly survive, but grow slower. The damage is tracked mostly by annual aerial surveys. Those flights are costly and leave holes in space and time. So can a satellite and a neural network see where the planes don't fly? A team led out of the University of Alaska Fairbanks with the Forest Service tried. They built a deep learning model called a UNET. A picture squeezes down one side of the U and climbs the other as a map. They trained it twice on sharp three meter commercial images from planet scope and on free 10 meter images from Europe Sentinel-2. On an independent test region, the sharp model found 80% of the reference map's damage. The free one, 64. Their F1 scores, balancing misses and false alarms, were 0.53 and 0.36. Sharp wins there, but that reference map was drawn by hand. Far from where they trained, the free model mapped damage more widely than the sharp one. Now the hard part, mapped more isn't proven right. Out there, the study summary gives no accuracy score. A looser map could send a plane chasing silver that isn't there. Then again, the hand drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stance. So the scores grade against a likely partial map. Both found damage beyond the flight lines, including a site not surveyed since 2020. The authors call it a trade-off and say models like this can complement the surveys. The map points? The plane checks. Next summer, where would you send the first flight?",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.034,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 4.68,
+        "voiced_frac": 0.51,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 120.16,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 120.16,
+    "in_target_band": true,
+    "selection": "in the 112-130s band, best quality of 3 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (3 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 38,
+    "seconds": 26.22,
+    "runtime_s": 119.7,
+    "share": 0.219,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.08
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.98,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.937,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.983,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

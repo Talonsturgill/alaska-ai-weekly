@@ -1,0 +1,2212 @@
+{
+  "run_date": "2026-11-29",
+  "slug": "past-the-flight-line",
+  "title": "Past the Flight Line",
+  "concept": "A UAF-led team with the U.S. Forest Service (Remote Sensing, November 23rd) trained a deep learning U-Net to map aspen leafminer damage across Interior Alaska from satellite images, once on sharp 3 m commercial PlanetScope images and once on free 10 m Sentinel-2. On an independent test region the sharp model found 80 percent of the reference map's damage, the free one 64, F1 0.53 and 0.36. Far from where they trained the free model mapped damage more widely, though the abstract gives no accuracy there, and both mapped more than the hand-drawn reference, which the authors say probably misses some stands. Both found damage beyond the aerial survey flight lines, including a site not surveyed since 2020. The authors call it a trade-off and say such models can complement the surveys. Drawn as YOO, a cream-enamel playground chute bent into a U on a ridge above the Tanana, a magenta Super Cub flying its line, two satellite eyes, a reference sheet under a hand-drawn tracing on an easel beside Yoo, a far trapper cabin, and grey rings for every ungraded detection.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 119.7,
+  "fingerprint": {
+    "pov": "orbital-aerial",
+    "motion_vector": "vertical-rise",
+    "hero_treatment": "structure-as-subject",
+    "layout": "stacked-layers",
+    "register": "cartoon-exterior-boreal-daylight",
+    "palette": "August late-morning Interior: cerulean sky #BFD6E2, spruce teal #1F4A44, aspen jade #7FA35A, birch-white bark #EDEBE2, Tanana silt #6F9AA8 and gravel #B9AE98; Yoo cream enamel #F2E9D6, marigold pupil #F2A23A; magenta #C43A7A Cub and flight-line; pearl silver #EEF0FA observed damage, hatched silver model output, dashed steel #8A9096 rings unchecked; chartreuse hits, brick false-alarm buzzers",
+    "camera_strategy": "macro-leaf-to-orbit-rises-and-ground-level-ridge",
+    "light_story": "a bright, warm, sunlit August late morning, clear and high, with the haze of the unknown rolling in and thinning",
+    "metaphor": "a playground-chute U that squeezes a picture into a map, a plane's thin line across a huge basin, and grey rings that wait to be checked"
+  },
+  "signature_shot": 2,
+  "palette": "August late-morning Interior: cerulean sky #BFD6E2, spruce teal #1F4A44, aspen jade #7FA35A, birch-white bark #EDEBE2, Tanana silt #6F9AA8 and gravel #B9AE98; Yoo cream enamel #F2E9D6, marigold pupil #F2A23A; magenta #C43A7A Cub and flight-line; pearl silver #EEF0FA observed damage, hatched silver model output, dashed steel #8A9096 rings unchecked; chartreuse hits, brick false-alarm buzzers",
+  "divergence_note": "Against the last four films: 11-28 a warm umber drafting den lit from below by amber vellum with an ultramarine pen tracing tiles on a light table; 11-27 a late-June evening storm on a sedge ridge with a faced glass hero and apricot light; 11-26 celadon CT tile under a bone lightbox indoors; 11-25 bone noon snow at a rail fork. This film is outdoors in August late morning under a hard high sun, teal spruce, green aspens and washed sky, with a cream-enamel opaque steel chute hero (not glass, not a pen) and a magenta flight line. Honest overlaps: 11-28 also showed deep learning on satellite imagery; here there is no light table, no tracing, no tiles on a table, and the imagery is seen through portholes and from orbit. 11-27 was also an Interior exterior; here the light is high noon-like late morning with short shadows, not low evening sun.",
+  "treatment": {
+    "title": "Past the Flight Line",
+    "summary": "out/dispatch/treatment.md (the Explainer, with grafts)",
+    "judge_reasoning": "Judge reasoning: the showrunner judged the four pitches directly. All four independently cast the same hero, a faced U-shaped network standing outdoors in the Interior, and the same throughline, the Super Cub's flight line, which is strong evidence that both belong to this story and are not defaults. The Explainer wins because its mechanism is drawn as spectacle and every number is a picture: a forest postcard squeezes down the U and climbs back up as a silver map; Sharp Eye drops neat 3 m squares while Free Eye's one 10 m square blankets three by three of them; the test region is 25 silver blotches on the reference sheet with 20 lit for PlanetScope and 16 for Sentinel-2 (80 and 64 percent, drawn exactly); F1 is a seesaw of green hit chips against red false-alarm buzzers. Its Act 3 is a real test, not a restatement: silver where no grade exists, the answer key's tucked corner, the 2020 stake, and its loops pay 14 s apart."
+  },
+  "angle": {
+    "thesis": "In a forest too big to fly, a UAF-led deep learning model gave Alaska a map of aspen leafminer damage where the survey planes don't go: the sharp commercial eye won the one test that could be graded, the free eye mapped more far from home where nothing is graded yet, the answer key itself probably misses stands, and the authors' own answer is to use the models alongside the planes, not instead of them.",
+    "falsifiability": "False if the models found no damage beyond the flight lines (c15 and c16 say they did); if the sharp PlanetScope model also mapped more at distant sites (c14 says Sentinel-2 did); if the hand-drawn reference were complete (the authors say it probably isn't, c13); or if the authors pitched the models as a replacement for the flights (c18 says complement).",
+    "supporting_facts": [
+      "The mechanism and the reach: annual aerial surveys are costly and leave holes in space and time (c6, c7); a U-Net trained on satellite images (c8) found damage beyond the flight lines, including a site not surveyed since 2020 (c15, c16).",
+      "The reversal: on the graded test region the sharp 3 m PlanetScope model found 80 percent of the reference map's damage against 64 for free 10 m Sentinel-2, F1 0.53 against 0.36 (c9 to c12); far from home the free model mapped damage more widely (c14), a trade-off in the authors' word (c17).",
+      "The answer key: both models mapped more damage than the hand-drawn reference, which the authors say probably misses some stands (c13), so the test scores measure agreement with a partial map."
+    ],
+    "counterpoint": "Mapped more is not mapped right. The only graded numbers favour the sharp model, F1 0.53 is modest, the abstract gives no accuracy at the distant sites, and wider coverage from a looser model could send planes chasing noise. It gets its own scene at full strength, and the film answers it with the authors' frame: the map points, the plane checks.",
+    "stance": "celebratory",
+    "valence_defense": "A real capability built in Alaska for Alaska (c2, c8), seeing ground unflown since 2020 with imagery anyone can download (c10, c16). The limits are real and get a full scene, but the authors frame the result as trade-off and complement, not failure. Stakes are moderate and honest: the trees mostly survive, growth slows (c5).",
+    "who_it_serves": "Forest health staff who plan the annual surveys (the Forest Service is a co-author), Interior land managers, UAF as a home for applied machine learning, Alaskans weighing paid imagery against free.",
+    "story_question": "Can a satellite and a neural network see the leafminer where the planes don't fly?",
+    "runner_ups": [
+      {
+        "thesis": "A: the free model is the one shaped like Alaska",
+        "lost_because": "credulous on c14; mapped more is not more accurate, and the graded numbers favour PlanetScope"
+      },
+      {
+        "thesis": "B: the 0.53 is partly the answer key's error",
+        "lost_because": "a guess presented as a finding, and PlanetScope still beat Sentinel-2 against the same key; kept as the second movement (c13), not the spine"
+      },
+      {
+        "thesis": "C: choose what you value before you pick a vendor",
+        "lost_because": "safe but least vivid; folded in as the reversal"
+      }
+    ],
+    "analysts": "3 editor-type analysts (A Alaska upside, B measurement, C sharp-vs-free), one cross-challenge round; C's merge adopted, B's answer-key fact as the second movement."
+  },
+  "claim_map": {
+    "1": [
+      "c4"
+    ],
+    "2": [
+      "c4"
+    ],
+    "3": [
+      "c3"
+    ],
+    "4": [
+      "c3"
+    ],
+    "5": [
+      "c5"
+    ],
+    "6": [
+      "c6"
+    ],
+    "7": [
+      "c6"
+    ],
+    "8": [
+      "c7"
+    ],
+    "9": [
+      "narration"
+    ],
+    "10": [
+      "narration"
+    ],
+    "11": [
+      "narration"
+    ],
+    "12": [
+      "c2"
+    ],
+    "13": [
+      "c1"
+    ],
+    "14": [
+      "c8"
+    ],
+    "15": [
+      "c8"
+    ],
+    "16": [
+      "c8"
+    ],
+    "17": [
+      "c9"
+    ],
+    "18": [
+      "c10"
+    ],
+    "19": [
+      "c11"
+    ],
+    "20": [
+      "c11"
+    ],
+    "21": [
+      "c11"
+    ],
+    "22": [
+      "c12"
+    ],
+    "23": [
+      "c12"
+    ],
+    "24": [
+      "c13"
+    ],
+    "25": [
+      "c14"
+    ],
+    "26": [
+      "c14"
+    ],
+    "27": [
+      "c14"
+    ],
+    "28": [
+      "c14"
+    ],
+    "29": [
+      "narration"
+    ],
+    "30": [
+      "narration"
+    ],
+    "31": [
+      "c13"
+    ],
+    "32": [
+      "c13"
+    ],
+    "33": [
+      "c13"
+    ],
+    "40": [
+      "c12"
+    ],
+    "41": [
+      "c13"
+    ],
+    "42": [
+      "c10"
+    ],
+    "34": [
+      "c15"
+    ],
+    "35": [
+      "c16"
+    ],
+    "36": [
+      "c17"
+    ],
+    "37": [
+      "c18"
+    ],
+    "38": [
+      "c18"
+    ],
+    "39": [
+      "narration"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "frame1": "A single green aspen leaf on its stem fills the frame against a washed blue sky; at 0.2 s a gust flips it and it flashes silver while the magenta Cub buzzes across the sky behind it",
+    "headline": "INTERIOR ALASKA \u00b7 LATE SUMMER",
+    "motion_by_s": 0.2,
+    "loopback": "Frame 1 is the aspen leaf flipping silver with the Cub's straight dashed line behind it; the last shot returns to the same leaf with the Cub's line now bent toward the far cabin."
+  },
+  "open_loop": {
+    "plant_t": 19.77,
+    "pay_t": 106.53,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "ping",
+    "what": "When was the far cabin's sheet last surveyed? Planted as a weathered trapper cabin glinting far past the Cub's line with a faded survey sheet nailed to its wall, its date too faded to read, while the line runs on without turning; paid when a grey ring settles round the cabin and the sheet's date turns legible, A SITE NOT SURVEYED SINCE 2020."
+  },
+  "open_loop_2": {
+    "plant_t": 51.97,
+    "pay_t": 90.22,
+    "what": "What is under the tracing's lifted corner? Planted as the reference sheet flips open with one corner of its hand-drawn tracing lifted, then seen flapping through Yoo's porthole under DRAWN BY HAND; paid when the tracing peels back to show silvering stands with no blotch, and buzzer-tagged false alarms sitting on them turn into grey rings, BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE."
+  },
+  "throughline": {
+    "object": "the Cub's magenta flight line",
+    "lands_in_button": "the magenta line bent off its straight track toward the far cabin, crossing the sky behind the leaf from the open",
+    "states": [
+      {
+        "at_s": 0.0,
+        "state": "L0 one straight dashed magenta line across the sky behind the leaf"
+      },
+      {
+        "at_s": 18.42,
+        "state": "L1 a hairline across the whole basin with fog rolling in on both sides"
+      },
+      {
+        "at_s": 51.97,
+        "state": "L2 seen at the horizon behind the easel, running past the test region and not across it"
+      },
+      {
+        "at_s": 72.08,
+        "state": "L3 absent from the far valleys, the rings appearing where no line runs"
+      },
+      {
+        "at_s": 102.36,
+        "state": "L4 grey rings standing on both sides of it beyond its reach"
+      },
+      {
+        "at_s": 113.68,
+        "state": "L5 bent off its straight track toward the single ring by the far cabin"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 17.11,
+      "type": "scale-pullback",
+      "what": "the view rises from the Cub until its line is a hairline across the whole Interior basin",
+      "hold_s": 0.7
+    },
+    {
+      "t": 40.29,
+      "type": "morph-to-chart",
+      "what": "the forest picture pops out of Yoo's right mouth as a dark map of grey rings",
+      "hold_s": 0.6
+    },
+    {
+      "t": 55.07,
+      "type": "build-on",
+      "what": "Sharp Eye's hatching covers 20 of the 25 blotches on the sheet",
+      "hold_s": 0.6
+    },
+    {
+      "t": 75.43,
+      "type": "scale-pullback",
+      "what": "grey rings pop up across far valleys with no flight line",
+      "hold_s": 0.7
+    },
+    {
+      "t": 92.83,
+      "type": "build-on",
+      "what": "buzzers on silvering stands the tracing missed turn into grey rings",
+      "hold_s": 0.6
+    },
+    {
+      "t": 102.36,
+      "type": "scale-pullback",
+      "what": "tight on one grey ring the view pulls out to dozens beyond the flight line",
+      "hold_s": 0.8
+    },
+    {
+      "t": 106.53,
+      "type": "build-on",
+      "what": "the far cabin's faded sheet turns legible, A SITE NOT SURVEYED SINCE 2020",
+      "hold_s": 0.8
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 5,
+        "offset": 0.0,
+        "level": 1.15
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "line": 9,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "line": 11,
+        "offset": 0.0,
+        "level": 1.15
+      },
+      {
+        "line": 15,
+        "offset": 0.0,
+        "level": 0.85
+      },
+      {
+        "line": 18,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "at_s": 105.93,
+        "level": 0.35
+      },
+      {
+        "at_s": 107.03,
+        "level": 1.0
+      },
+      {
+        "line": 22,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "from_end": 0.4,
+        "level": 0.0
+      }
+    ],
+    "ambience": "wind",
+    "build_steps": 4,
+    "dip_at": 106.03,
+    "riser_at": 101.36,
+    "silence_at": 106.03,
+    "payoff_at": 106.53,
+    "button_pattern": "callback",
+    "interrupt_at": 77.56,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "Silver leaf",
+      "vo_line": 0,
+      "framing": "macro-closeup",
+      "scale": "insert",
+      "height": "eye",
+      "stage": "leaf-macro",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "the leaf at x540 y900",
+      "means": "A single aspen leaf flips silver in the late-morning sun as the magenta Cub crosses the sky behind it, silver tunnels wriggle across it from inside, then the alive aspen stand behind it pulls into focus",
+      "ambient": "aspen leaves rattling in a breeze, a far plane",
+      "hero": {
+        "name": "aspen leaf + silver tunnels + aspen stand",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the leaf 60%, secondary the stand 25%, tertiary the Cub 15%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-14.460"
+    },
+    {
+      "title": "Where the planes fly",
+      "vo_line": 3,
+      "framing": "wide-establish",
+      "scale": "extreme-wide",
+      "height": "high",
+      "stage": "interior-aerial",
+      "pov": "orbital-aerial",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "landscape-as-subject",
+      "camera": "riseWith",
+      "transition_in": "match-action",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the Cub then the basin at x540 y960",
+      "means": "The Cub roars past low with its belly camera lighting the stands under its line, the view rises until the line is a hairline across the whole Interior basin, fog rolls in on both sides, a far trapper cabin glints, and two satellites slide in over the curve",
+      "ambient": "wind and a small plane's drone",
+      "hero": {
+        "name": "Super Cub + magenta line + basin + fog + cabin",
+        "parts": 52,
+        "zones": 3,
+        "detail_note": "primary the line and basin 50%, secondary the Cub 30%, tertiary the cabin 20%"
+      },
+      "id": 2,
+      "start_s": 14.46,
+      "t": "14.460-27.930"
+    },
+    {
+      "title": "The ridge",
+      "vo_line": 6,
+      "framing": "subject-portrait",
+      "scale": "medium",
+      "height": "ground",
+      "stage": "tanana-ridge",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "craneDown",
+      "transition_in": "pull-out",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "YOO at x540 y1000",
+      "means": "The camera cranes down out of the fog onto a spruce ridge above the Tanana where Yoo sits half sunk in the trees, heaves up onto its cradle and wakes, and its upper porthole snaps open on a journal cover",
+      "ambient": "spruce wind, a far river",
+      "hero": {
+        "name": "Yoo + spruce ridge + journal sheet",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary Yoo 60%, secondary the ridge 25%, tertiary the sheet 15%"
+      },
+      "id": 3,
+      "start_s": 27.93,
+      "t": "27.930-37.260"
+    },
+    {
+      "title": "The squeeze",
+      "vo_line": 8,
+      "framing": "push-detail",
+      "scale": "close",
+      "height": "eye",
+      "stage": "yoo-cutaway",
+      "pov": "exploded-diagram",
+      "layout": "single-object-void",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "structure-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "match-action",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "Yoo's bend at x540 y960",
+      "means": "Close on Yoo, a forest picture slides down its left arm past the portholes, squeezes through the bend as its cheeks puff, and climbs the right arm to pop out as a dark map of hollow grey rings, not yet graded",
+      "ambient": "spruce wind",
+      "hero": {
+        "name": "Yoo's portholes + travelling picture",
+        "parts": 56,
+        "zones": 3,
+        "detail_note": "primary the picture in the portholes 55%, secondary Yoo's face 35%, tertiary the map 10%"
+      },
+      "id": 4,
+      "start_s": 37.26,
+      "t": "37.260-42.800"
+    },
+    {
+      "title": "Two eyes",
+      "vo_line": 9,
+      "framing": "two-up",
+      "scale": "wide",
+      "height": "high",
+      "stage": "orbit",
+      "pov": "instrument-screen",
+      "layout": "fullbleed-split",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "truckAcross",
+      "transition_in": "map-travel",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "SHARP EYE and FREE EYE at x540 y760",
+      "means": "High over the Interior, Sharp Eye drops a crisp grid of small squares on the canopy and Free Eye drops one fat square about three and a third little squares wide",
+      "ambient": "a soft orbital hum",
+      "hero": {
+        "name": "Sharp Eye + Free Eye + canopy squares",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the squares 50%, secondary the satellites 40%, tertiary the canopy 10%"
+      },
+      "id": 5,
+      "start_s": 42.8,
+      "t": "42.800-51.970"
+    },
+    {
+      "title": "The test region",
+      "vo_line": 11,
+      "framing": "data-panel",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "ridge-easel",
+      "pov": "instrument-screen",
+      "layout": "grid-modular",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "data-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "hard-cut",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the reference sheet and Yoo at x600 y900",
+      "means": "Beside Yoo on the ridge the reference sheet flips open, a satellite photo under a tracing of 25 silver blotches with one corner lifted, Yoo's spout feeds Sharp Eye's hatching onto 20 and Free Eye's onto 16 with buzzer-tagged false alarms on blank tracing, and a spruce-deadfall seesaw of misses and false alarms swings two needles to 0.53 and 0.36",
+      "ambient": "spruce wind on the ridge",
+      "hero": {
+        "name": "reference sheet + tracing + 25 blotches + hatching + seesaw + Yoo spout",
+        "parts": 60,
+        "zones": 3,
+        "detail_note": "primary the sheets 55%, secondary the seesaw 30%, tertiary Yoo 15%"
+      },
+      "id": 6,
+      "start_s": 51.97,
+      "t": "51.970-67.720"
+    },
+    {
+      "title": "Drawn by hand",
+      "vo_line": 13,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "eye",
+      "stage": "porthole-view",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "data-as-subject",
+      "camera": "craneDown",
+      "transition_in": "match-action",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the lifted tracing corner in the porthole at x540 y920",
+      "means": "Through the ring of Yoo's porthole, Sharp Eye bows beside its ribbon and the lifted corner of the tracing flaps, a pencil line trailing off it",
+      "ambient": "spruce wind",
+      "hero": {
+        "name": "Yoo's porthole + lifted tracing corner + Sharp Eye ribbon",
+        "parts": 34,
+        "zones": 3,
+        "detail_note": "primary the lifted tracing corner 55%, secondary the porthole ring 30%, tertiary Sharp Eye 15%"
+      },
+      "id": 7,
+      "start_s": 67.72,
+      "t": "67.720-72.080"
+    },
+    {
+      "title": "Far from home",
+      "vo_line": 14,
+      "framing": "map-territory",
+      "scale": "extreme-wide",
+      "height": "high",
+      "stage": "far-valleys",
+      "pov": "orbital-aerial",
+      "layout": "map-territory",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "landscape-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "map-travel",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the far valleys at x540 y960",
+      "means": "The view travels over far valleys with no flight line, and hollow grey rings pop up across them, more from Free Eye than Sharp Eye, none silver",
+      "ambient": "high wind",
+      "hero": {
+        "name": "far valleys + grey rings",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the rings 50%, secondary the valleys 40%, tertiary the satellites 10%"
+      },
+      "id": 8,
+      "start_s": 72.08,
+      "t": "72.080-77.560"
+    },
+    {
+      "title": "No score out here",
+      "vo_line": 15,
+      "framing": "subject-portrait",
+      "scale": "medium",
+      "height": "low",
+      "stage": "far-ridge-score",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "data-as-subject",
+      "camera": "craneDown",
+      "transition_in": "hard-cut",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the stamp and scoreboard at x540 y900",
+      "means": "On the far ridge a stamp marked MORE = RIGHT? enters already caught on a vaudeville hook and is yanked away before it lands, and a blank scoreboard swings round as the Cub's speck turns toward the rings on the horizon behind it",
+      "ambient": "ridge wind",
+      "hero": {
+        "name": "BETTER stamp + hook + blank scoreboard",
+        "parts": 38,
+        "zones": 3,
+        "detail_note": "primary the stamp and hook 50%, secondary the scoreboard 35%, tertiary the rings 15%"
+      },
+      "id": 9,
+      "start_s": 77.56,
+      "t": "77.560-85.960"
+    },
+    {
+      "title": "Chasing silver",
+      "vo_line": 17,
+      "framing": "alt-vantage",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "cub-chase",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "structure-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "whip-pan",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the Cub at x540 y880",
+      "means": "Alongside the Cub as it zigzags frantically between many grey rings over the forest, its fuel-gauge eye falling and the rings staying grey and unresolved",
+      "ambient": "a plane's drone, wind",
+      "hero": {
+        "name": "Super Cub + fuel-gauge eye + grey rings",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the Cub 55%, secondary the rings 30%, tertiary the aspens 15%"
+      },
+      "id": 10,
+      "start_s": 85.96,
+      "t": "85.960-90.220"
+    },
+    {
+      "title": "The answer key",
+      "vo_line": 18,
+      "framing": "push-detail",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "ridge-easel-key",
+      "pov": "eye-level-immersive",
+      "layout": "single-object-void",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "data-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the peeled tracing at x620 y940",
+      "means": "Back at the easel beside Yoo the tracing peels back to show the photo underneath, buzzers on unblotched silvering stands turn into grey rings, a pencil writes PROBABLY, and the dial's face card gets a dashed PROBABLY",
+      "ambient": "spruce wind",
+      "hero": {
+        "name": "peeled tracing + photo + grey rings + pencil + Yoo",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the peeled tracing 50%, secondary the rings 35%, tertiary the pencil 15%"
+      },
+      "id": 11,
+      "start_s": 90.22,
+      "t": "90.220-102.360"
+    },
+    {
+      "title": "Beyond the lines",
+      "vo_line": 20,
+      "framing": "map-territory",
+      "scale": "extreme-wide",
+      "height": "high",
+      "stage": "basin-return",
+      "pov": "orbital-aerial",
+      "layout": "map-territory",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "riseWith",
+      "transition_in": "graphic-match",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the far cabin at x540 y920",
+      "means": "Tight on one grey ring the view pulls out over the basin to dozens of rings beyond the flight line, and the far cabin's faded sheet turns legible, A SITE NOT SURVEYED SINCE 2020",
+      "ambient": "high wind",
+      "hero": {
+        "name": "basin + rings beyond the line + far cabin",
+        "parts": 50,
+        "zones": 3,
+        "detail_note": "primary the cabin 45%, secondary the rings 40%, tertiary the line 15%"
+      },
+      "id": 12,
+      "start_s": 102.36,
+      "t": "102.360-108.260"
+    },
+    {
+      "title": "The map points",
+      "vo_line": 21,
+      "framing": "two-up",
+      "scale": "wide",
+      "height": "ground",
+      "stage": "ridge-turn",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "hard-cut",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "YOO and the two eyes at x540 y940",
+      "means": "On the ridge Yoo stands between Sharp Eye with its ribbon and Free Eye with its rings, bends its spout at one ring by the far cabin, and the Cub draws a dashed plan and flies one calm bend to it",
+      "ambient": "spruce wind, a plane passing",
+      "hero": {
+        "name": "Yoo + Sharp Eye ribbon + Free Eye rings + Cub plan line",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary Yoo 50%, secondary the two eyes 30%, tertiary the Cub 20%"
+      },
+      "id": 13,
+      "start_s": 108.26,
+      "t": "108.260-117.200"
+    },
+    {
+      "title": "Where first",
+      "vo_line": 23,
+      "framing": "macro-closeup",
+      "scale": "insert",
+      "height": "eye",
+      "stage": "leaf-closer",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the leaf at x540 y900",
+      "means": "The leaf from the open fills the frame again with the Cub's bent magenta line crossing the sky behind it",
+      "ambient": "aspen leaves rattling",
+      "hero": {
+        "name": "aspen leaf + bent magenta line",
+        "parts": 36,
+        "zones": 3,
+        "detail_note": "primary the leaf 65%, secondary the line 25%, tertiary the sky 10%"
+      },
+      "id": 14,
+      "start_s": 117.2,
+      "t": "117.200-119.700"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "In late summer, Interior Alaska's aspens turn silver.",
+      "phrase": "In late summer, Interior",
+      "shows": "a single aspen leaf on its long stem flips in a gust and flashes silver as the magenta Super Cub buzzes across the sky behind it trailing a dashed magenta line, a plate reads INTERIOR ALASKA",
+      "sfx": "whoosh",
+      "means": "interior alaska",
+      "rehook": "",
+      "draw": {
+        "subject": "a single aspen leaf on its long stem",
+        "action": "flips in a gust and flashes silver as the magenta Super Cub buzzes across the sky behind it trailing a dashed magenta line",
+        "emotion": "curious",
+        "annotation": "INTERIOR ALASKA"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "a single aspen leaf on its long stem flips in a gust and flashes silver as the magenta Super Cub buzzes across the sky behind it trailing a dashed magenta line, a plate reads INTERIOR ALASKA",
+        "reaction": "the leaf spins back and settles",
+        "ambient": "aspen leaves rattling in a breeze, a far plane"
+      },
+      "t": "0.000-3.910",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 3.91,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 3.91
+      },
+      "offset": 3.91,
+      "vo": "In late summer, Interior Alaska's aspens turn silver.",
+      "phrase": "silver.",
+      "shows": "the silver on the leaf catches the high sun and a whole aspen crown behind it flickers silver and green, a plate reads ASPENS TURN SILVER \u00b7 LATE SUMMER",
+      "sfx": "shimmer",
+      "means": "aspens turn silver \u00b7 late summer",
+      "rehook": "",
+      "draw": {
+        "subject": "the silver on the leaf",
+        "action": "catches the high sun and a whole aspen crown behind it flickers silver and green",
+        "emotion": "wonder",
+        "annotation": "ASPENS TURN SILVER \u00b7 LATE SUMMER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "the silver on the leaf catches the high sun and a whole aspen crown behind it flickers silver and green, a plate reads ASPENS TURN SILVER \u00b7 LATE SUMMER",
+        "reaction": "the crown shivers",
+        "ambient": "aspen leaves rattling in a breeze, a far plane"
+      },
+      "t": "3.910-5.500",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 5.5,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It's the aspen leafminer. Tiny larvae tunnel inside the leaves.",
+      "phrase": "It's the aspen leafminer.",
+      "shows": "a silver tunnel inside the leaf wriggles across the leaf from the inside as a tiny yellow larva dot pushes its head forward, a plate reads ASPEN LEAFMINER \u00b7 LARVAE TUNNEL INSIDE THE LEAF",
+      "sfx": "squeak",
+      "means": "aspen leafminer \u00b7 larvae tunnel inside the leaf",
+      "rehook": "",
+      "draw": {
+        "subject": "a silver tunnel inside the leaf",
+        "action": "wriggles across the leaf from the inside as a tiny yellow larva dot pushes its head forward",
+        "emotion": "curious",
+        "annotation": "ASPEN LEAFMINER \u00b7 LARVAE TUNNEL INSIDE THE LEAF"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "a silver tunnel inside the leaf wriggles across the leaf from the inside as a tiny yellow larva dot pushes its head forward, a plate reads ASPEN LEAFMINER \u00b7 LARVAE TUNNEL INSIDE THE LEAF",
+        "reaction": "the leaf twitches on its stem",
+        "ambient": "aspen leaves rattling in a breeze, a far plane"
+      },
+      "t": "5.500-8.490",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 1,
+      "at_s": 8.49,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 2.99
+      },
+      "offset": 2.99,
+      "vo": "It's the aspen leafminer. Tiny larvae tunnel inside the leaves.",
+      "phrase": "tunnel inside the leaves.",
+      "shows": "a second tunnel branches off the first and doubles back, both trails flashing silver as the leaf turns, a plate reads LARVAE TUNNEL INSIDE THE LEAF",
+      "sfx": "scribble",
+      "means": "larvae tunnel inside the leaf",
+      "rehook": "",
+      "draw": {
+        "subject": "a second tunnel",
+        "action": "branches off the first and doubles back, both trails flashing silver as the leaf turns",
+        "emotion": "curious",
+        "annotation": "LARVAE TUNNEL INSIDE THE LEAF"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "a second tunnel branches off the first and doubles back, both trails flashing silver as the leaf turns, a plate reads LARVAE TUNNEL INSIDE THE LEAF",
+        "reaction": "the leaf turns in the breeze",
+        "ambient": "aspen leaves rattling in a breeze, a far plane"
+      },
+      "t": "8.490-10.760",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 1,
+      "at_s": 10.76,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The trees mostly survive, but grow slower.",
+      "phrase": "The trees mostly survive,",
+      "shows": "the aspen stand behind the leaf pulls into focus, white trunks standing tall and alive with silver flecks in green crowns, and two increment cores slide out of a standing live trunk side by side, wide rings then a band of thin rings, a plate reads MOSTLY SURVIVE \u00b7 GROW SLOWER \u00b7 PER ALASKA SCIENCE FORUM",
+      "sfx": "rustle",
+      "means": "mostly survive \u00b7 grow slower \u00b7 per alaska science forum",
+      "rehook": "",
+      "draw": {
+        "subject": "the aspen stand behind the leaf",
+        "action": "pulls into focus, white trunks standing tall and alive with silver flecks in green crowns, and two increment cores slide out of a standing live trunk side by side, wide rings then a band of thin rings",
+        "emotion": "steady",
+        "annotation": "MOSTLY SURVIVE \u00b7 GROW SLOWER \u00b7 PER ALASKA SCIENCE FORUM"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c5"
+      ],
+      "choreo": {
+        "primary": "the aspen stand behind the leaf pulls into focus, white trunks standing tall and alive with silver flecks in green crowns, and two increment cores slide out of a standing live trunk side by side, wide rings then a band of thin rings, a plate reads MOSTLY SURVIVE \u00b7 GROW SLOWER \u00b7 PER ALASKA SCIENCE FORUM",
+        "reaction": "the crowns sway",
+        "ambient": "aspen leaves rattling in a breeze, a far plane"
+      },
+      "t": "10.760-14.460",
+      "key": 5
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 14.46,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The damage is tracked mostly by annual aerial surveys.",
+      "phrase": "The damage is tracked",
+      "shows": "the magenta Super Cub with a fuel-gauge eye on its dash swoops in and drops low past overhead, its belly camera blinking as stands directly under its dashed magenta line light up silver one by one, a plate reads ANNUAL AERIAL DETECTION SURVEYS",
+      "sfx": "rush",
+      "means": "annual aerial detection surveys",
+      "rehook": "",
+      "draw": {
+        "subject": "the magenta Super Cub with a fuel-gauge eye on its dash",
+        "action": "swoops in and drops low past overhead, its belly camera blinking as stands directly under its dashed magenta line light up silver one by one",
+        "emotion": "proud",
+        "annotation": "ANNUAL AERIAL DETECTION SURVEYS"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the magenta Super Cub with a fuel-gauge eye on its dash swoops in and drops low past overhead, its belly camera blinking as stands directly under its dashed magenta line light up silver one by one, a plate reads ANNUAL AERIAL DETECTION SURVEYS",
+        "reaction": "the line unspools behind the tail",
+        "ambient": "wind and a small plane's drone"
+      },
+      "t": "14.460-17.110",
+      "key": 6
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 17.11,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 2.65
+      },
+      "offset": 2.65,
+      "vo": "The damage is tracked mostly by annual aerial surveys.",
+      "phrase": "surveys.",
+      "shows": "the view rises straight up past the Cub until its magenta line is a hairline across a whole green Interior basin with the Tanana bending through it, silver only on the narrow band under the line, a plate reads ANNUAL AERIAL DETECTION SURVEYS",
+      "sfx": "swoosh",
+      "means": "annual aerial detection surveys",
+      "rehook": "",
+      "draw": {
+        "subject": "the view",
+        "action": "rises straight up past the Cub until its magenta line is a hairline across a whole green Interior basin with the Tanana bending through it, silver only on the narrow band under the line",
+        "emotion": "wonder",
+        "annotation": "ANNUAL AERIAL DETECTION SURVEYS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the view rises straight up past the Cub until its magenta line is a hairline across a whole green Interior basin with the Tanana bending through it, silver only on the narrow band under the line, a plate reads ANNUAL AERIAL DETECTION SURVEYS",
+        "reaction": "the Cub shrinks to a speck",
+        "ambient": "wind and a small plane's drone"
+      },
+      "t": "17.110-18.420",
+      "key": 7
+    },
+    {
+      "id": 8,
+      "shot": 2,
+      "at_s": 18.42,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Those flights are costly and leave holes in space and time.",
+      "phrase": "Those flights are costly",
+      "shows": "grey fog rolls in over the forest on both sides of the magenta line as the Cub's fuel-gauge needle drops a notch, and year tags along the line flip and skip a year, a plate reads COSTLY \u00b7 HOLES IN SPACE AND TIME \u00b7 PER THE PAPER",
+      "sfx": "coins",
+      "means": "costly \u00b7 holes in space and time \u00b7 per the paper",
+      "rehook": "rehook: grey fog rolls over the basin on both sides of the plane's thin line",
+      "draw": {
+        "subject": "grey fog",
+        "action": "rolls in over the forest on both sides of the magenta line as the Cub's fuel-gauge needle drops a notch, and year tags along the line flip and skip a year",
+        "emotion": "uneasy",
+        "annotation": "COSTLY \u00b7 HOLES IN SPACE AND TIME \u00b7 PER THE PAPER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "grey fog rolls in over the forest on both sides of the magenta line as the Cub's fuel-gauge needle drops a notch, and year tags along the line flip and skip a year, a plate reads COSTLY \u00b7 HOLES IN SPACE AND TIME \u00b7 PER THE PAPER",
+        "reaction": "the Cub's speck flickers through a cloud",
+        "ambient": "wind and a small plane's drone"
+      },
+      "t": "18.420-19.770",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 2,
+      "at_s": 19.77,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.3,
+        "offset": 1.35
+      },
+      "offset": 1.35,
+      "vo": "Those flights are costly and leave holes in space and time.",
+      "phrase": "Those flights are costly",
+      "shows": "a weathered trapper cabin on a far ridge with a faded survey sheet nailed to its wall glints once far past the line, the sheet's date too faded to read, as the Cub's line runs on without turning, a plate reads FAR PAST THE LINE",
+      "sfx": "ping",
+      "means": "far past the line",
+      "rehook": "",
+      "draw": {
+        "subject": "a weathered trapper cabin on a far ridge with a faded survey sheet nailed to its wall",
+        "action": "glints once far past the line, the sheet's date too faded to read, as the Cub's line runs on without turning",
+        "emotion": "uneasy",
+        "annotation": "FAR PAST THE LINE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "a weathered trapper cabin on a far ridge with a faded survey sheet nailed to its wall glints once far past the line, the sheet's date too faded to read, as the Cub's line runs on without turning, a plate reads FAR PAST THE LINE",
+        "reaction": "a loose corner of the sheet lifts in the wind",
+        "ambient": "wind and a small plane's drone"
+      },
+      "t": "19.770-22.920",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 2,
+      "at_s": 22.92,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "So can a satellite and a neural network see where the planes don't fly?",
+      "phrase": "So can a satellite",
+      "shows": "two satellites slide into view high above the Interior's curve, lenses turning down toward the fogged basin, a faint node-and-wire lattice blinking between their beams, a plate reads SATELLITE \u00b7 NEURAL NETWORK",
+      "sfx": "hum",
+      "means": "satellite \u00b7 neural network",
+      "rehook": "",
+      "draw": {
+        "subject": "two satellites",
+        "action": "slide into view high above the Interior's curve, lenses turning down toward the fogged basin, a faint node-and-wire lattice blinking between their beams",
+        "emotion": "curious",
+        "annotation": "SATELLITE \u00b7 NEURAL NETWORK"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "two satellites slide into view high above the Interior's curve, lenses turning down toward the fogged basin, a faint node-and-wire lattice blinking between their beams, a plate reads SATELLITE \u00b7 NEURAL NETWORK",
+        "reaction": "their solar panels catch the sun",
+        "ambient": "wind and a small plane's drone"
+      },
+      "t": "22.920-26.870",
+      "key": 10
+    },
+    {
+      "id": 11,
+      "shot": 2,
+      "at_s": 26.87,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 3.95
+      },
+      "offset": 3.95,
+      "vo": "So can a satellite and a neural network see where the planes don't fly?",
+      "phrase": "fly?",
+      "shows": "a question mark pulses over the fog on both sides of the magenta line, a plate reads WHERE THE PLANES DON'T FLY?",
+      "sfx": "blip",
+      "means": "where the planes don't fly?",
+      "rehook": "",
+      "draw": {
+        "subject": "a question mark",
+        "action": "pulses over the fog on both sides of the magenta line",
+        "emotion": "curious",
+        "annotation": "WHERE THE PLANES DON'T FLY?"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "a question mark pulses over the fog on both sides of the magenta line, a plate reads WHERE THE PLANES DON'T FLY?",
+        "reaction": "the fog swirls",
+        "ambient": "wind and a small plane's drone"
+      },
+      "t": "26.870-27.930",
+      "key": 11
+    },
+    {
+      "id": 12,
+      "shot": 3,
+      "at_s": 27.93,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A team led out of the University of Alaska Fairbanks, with the Forest Service, tried.",
+      "phrase": "A team led out",
+      "shows": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend is found half sunk in the spruce on a ridge above the Tanana as the camera cranes down out of the fog, then heaves up onto its steel cradle with a squash and blinks its porthole eyes open, fog swirling in its upper porthole, a plate reads UAF-LED TEAM \u00b7 WITH THE U.S. FOREST SERVICE",
+      "sfx": "clank",
+      "means": "uaf-led team \u00b7 with the u.s. forest service",
+      "rehook": "rehook: Yoo heaves up out of the spruce and lands on its cradle with a squash",
+      "draw": {
+        "subject": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend",
+        "action": "is found half sunk in the spruce on a ridge above the Tanana as the camera cranes down out of the fog, then heaves up onto its steel cradle with a squash and blinks its porthole eyes open, fog swirling in its upper porthole",
+        "emotion": "wonder",
+        "annotation": "UAF-LED TEAM \u00b7 WITH THE U.S. FOREST SERVICE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c2"
+      ],
+      "choreo": {
+        "primary": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend is found half sunk in the spruce on a ridge above the Tanana as the camera cranes down out of the fog, then heaves up onto its steel cradle with a squash and blinks its porthole eyes open, fog swirling in its upper porthole, a plate reads UAF-LED TEAM \u00b7 WITH THE U.S. FOREST SERVICE",
+        "reaction": "spruce needles shake loose",
+        "ambient": "spruce wind, a far river"
+      },
+      "kick": true,
+      "t": "27.930-32.070",
+      "key": 12
+    },
+    {
+      "id": 13,
+      "shot": 3,
+      "at_s": 32.07,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 4.14
+      },
+      "offset": 4.14,
+      "vo": "A team led out of the University of Alaska Fairbanks, with the Forest Service, tried.",
+      "phrase": "tried.",
+      "shows": "Yoo's upper left porthole snaps open like a shutter to show a journal cover inside it, a plate reads REMOTE SENSING \u00b7 NOVEMBER 23RD",
+      "sfx": "click",
+      "means": "remote sensing \u00b7 november 23rd",
+      "rehook": "",
+      "draw": {
+        "subject": "Yoo's upper left porthole",
+        "action": "snaps open like a shutter to show a journal cover inside it",
+        "emotion": "steady",
+        "annotation": "REMOTE SENSING \u00b7 NOVEMBER 23RD"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "Yoo's upper left porthole snaps open like a shutter to show a journal cover inside it, a plate reads REMOTE SENSING \u00b7 NOVEMBER 23RD",
+        "reaction": "the shutter rattles",
+        "ambient": "spruce wind, a far river"
+      },
+      "t": "32.070-33.740",
+      "key": 13
+    },
+    {
+      "id": 14,
+      "shot": 3,
+      "at_s": 33.74,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "They built a deep learning model called a U-Net.",
+      "phrase": "They built a deep",
+      "shows": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend puffs up proud as a plate drops onto its top, a plate reads DEEP LEARNING \u00b7 U-NET",
+      "sfx": "boing",
+      "means": "deep learning \u00b7 u-net",
+      "rehook": "",
+      "draw": {
+        "subject": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend",
+        "action": "puffs up proud as a plate drops onto its top",
+        "emotion": "proud",
+        "annotation": "DEEP LEARNING \u00b7 U-NET"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend puffs up proud as a plate drops onto its top, a plate reads DEEP LEARNING \u00b7 U-NET",
+        "reaction": "its rivets twinkle",
+        "ambient": "spruce wind, a far river"
+      },
+      "t": "33.740-37.260",
+      "key": 14
+    },
+    {
+      "id": 15,
+      "shot": 4,
+      "at_s": 37.26,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A picture squeezes down one side of the U and climbs the other as a map.",
+      "phrase": "A picture squeezes down",
+      "shows": "a satellite picture of forest drops into Yoo's left mouth and slides down past three portholes, getting blockier, a plate reads IN \u00b7 A PICTURE",
+      "sfx": "slide",
+      "means": "in \u00b7 a picture",
+      "rehook": "",
+      "draw": {
+        "subject": "a satellite picture of forest",
+        "action": "drops into Yoo's left mouth and slides down past three portholes, getting blockier",
+        "emotion": "curious",
+        "annotation": "IN \u00b7 A PICTURE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "a satellite picture of forest drops into Yoo's left mouth and slides down past three portholes, getting blockier, a plate reads IN \u00b7 A PICTURE",
+        "reaction": "Yoo's eyes follow it down",
+        "ambient": "spruce wind"
+      },
+      "t": "37.260-40.290",
+      "key": 15
+    },
+    {
+      "id": 16,
+      "shot": 4,
+      "at_s": 40.29,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 3.03
+      },
+      "offset": 3.03,
+      "vo": "A picture squeezes down one side of the U and climbs the other as a map.",
+      "phrase": "climbs the other as",
+      "shows": "the picture squeezes through Yoo's bend as its cheeks puff and its eyes squint, then climbs the right arm and pops out the top as a dark map dotted with hollow dashed grey rings, not yet graded, a plate reads IN \u00b7 A PICTURE \u00b7 OUT \u00b7 A MAP",
+      "sfx": "pop",
+      "means": "in \u00b7 a picture \u00b7 out \u00b7 a map",
+      "rehook": "",
+      "draw": {
+        "subject": "the picture",
+        "action": "squeezes through Yoo's bend as its cheeks puff and its eyes squint, then climbs the right arm and pops out the top as a dark map dotted with hollow dashed grey rings, not yet graded",
+        "emotion": "strain",
+        "annotation": "IN \u00b7 A PICTURE \u00b7 OUT \u00b7 A MAP"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "the picture squeezes through Yoo's bend as its cheeks puff and its eyes squint, then climbs the right arm and pops out the top as a dark map dotted with hollow dashed grey rings, not yet graded, a plate reads IN \u00b7 A PICTURE \u00b7 OUT \u00b7 A MAP",
+        "reaction": "Yoo exhales with relief",
+        "ambient": "spruce wind"
+      },
+      "t": "40.290-42.800",
+      "key": 16
+    },
+    {
+      "id": 17,
+      "shot": 5,
+      "at_s": 42.8,
+      "vo_line": 9,
+      "anchor": {
+        "vo_line": 9,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "They trained it twice, on sharp three meter commercial images from PlanetScope,",
+      "phrase": "They trained it twice,",
+      "shows": "SHARP EYE, the PlanetScope satellite with a small price tag swinging off its lens drops a neat grid of small squares onto the canopy below one by one as Yoo's U glyph doubles into a ghost copy, one per eye, a plate reads PLANETSCOPE \u00b7 3 M \u00b7 COMMERCIAL",
+      "sfx": "tick",
+      "means": "planetscope \u00b7 3 m \u00b7 commercial",
+      "rehook": "rehook: the sharp satellite drops a crisp grid of small squares onto the canopy",
+      "draw": {
+        "subject": "SHARP EYE, the PlanetScope satellite with a small price tag swinging off its lens",
+        "action": "drops a neat grid of small squares onto the canopy below one by one as Yoo's U glyph doubles into a ghost copy, one per eye",
+        "emotion": "proud",
+        "annotation": "PLANETSCOPE \u00b7 3 M \u00b7 COMMERCIAL"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "SHARP EYE, the PlanetScope satellite with a small price tag swinging off its lens drops a neat grid of small squares onto the canopy below one by one as Yoo's U glyph doubles into a ghost copy, one per eye, a plate reads PLANETSCOPE \u00b7 3 M \u00b7 COMMERCIAL",
+        "reaction": "its price tag swings",
+        "ambient": "a soft orbital hum"
+      },
+      "t": "42.800-47.440",
+      "key": 17
+    },
+    {
+      "id": 18,
+      "shot": 5,
+      "at_s": 47.44,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "and on free ten meter images from Europe's Sentinel-2.",
+      "phrase": "and on free ten",
+      "shows": "FREE EYE, the Sentinel-2 satellite with a FREE card on a lanyard drops one fat square about three and a third little squares wide, small squares cut at its edges, a plate reads SENTINEL-2 \u00b7 10 M \u00b7 FREE",
+      "sfx": "thump",
+      "means": "sentinel-2 \u00b7 10 m \u00b7 free",
+      "rehook": "",
+      "draw": {
+        "subject": "FREE EYE, the Sentinel-2 satellite with a FREE card on a lanyard",
+        "action": "drops one fat square about three and a third little squares wide, small squares cut at its edges",
+        "emotion": "steady",
+        "annotation": "SENTINEL-2 \u00b7 10 M \u00b7 FREE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "FREE EYE, the Sentinel-2 satellite with a FREE card on a lanyard drops one fat square about three and a third little squares wide, small squares cut at its edges, a plate reads SENTINEL-2 \u00b7 10 M \u00b7 FREE",
+        "reaction": "the canopy under it blurs",
+        "ambient": "a soft orbital hum"
+      },
+      "t": "47.440-49.990",
+      "key": 18
+    },
+    {
+      "id": 19,
+      "shot": 5,
+      "at_s": 49.99,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 2.55
+      },
+      "offset": 2.55,
+      "vo": "and on free ten meter images from Europe's Sentinel-2.",
+      "phrase": "Europe's Sentinel-2.",
+      "shows": "aspens under the fat square peek out from its edges as it settles onto the canopy, a plate reads SENTINEL-2 \u00b7 10 M \u00b7 FREE",
+      "sfx": "rustle",
+      "means": "sentinel-2 \u00b7 10 m \u00b7 free",
+      "rehook": "",
+      "draw": {
+        "subject": "aspens under the fat square",
+        "action": "peek out from its edges as it settles onto the canopy",
+        "emotion": "steady",
+        "annotation": "SENTINEL-2 \u00b7 10 M \u00b7 FREE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "aspens under the fat square peek out from its edges as it settles onto the canopy, a plate reads SENTINEL-2 \u00b7 10 M \u00b7 FREE",
+        "reaction": "leaves flicker",
+        "ambient": "a soft orbital hum"
+      },
+      "t": "49.990-51.970",
+      "key": 42
+    },
+    {
+      "id": 20,
+      "shot": 6,
+      "at_s": 51.97,
+      "vo_line": 11,
+      "anchor": {
+        "vo_line": 11,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "On an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four.",
+      "phrase": "On an independent test",
+      "shows": "a cool white reference sheet on an easel beside Yoo on the ridge flips open: a satellite photo of forest under a tracing-paper overlay of 25 solid silver blotches drawn by hand, one corner of the tracing lifted, a plate reads INDEPENDENT TEST REGION",
+      "sfx": "clack",
+      "means": "independent test region",
+      "rehook": "",
+      "draw": {
+        "subject": "a cool white reference sheet on an easel beside Yoo on the ridge",
+        "action": "flips open: a satellite photo of forest under a tracing-paper overlay of 25 solid silver blotches drawn by hand, one corner of the tracing lifted",
+        "emotion": "steady",
+        "annotation": "INDEPENDENT TEST REGION"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "a cool white reference sheet on an easel beside Yoo on the ridge flips open: a satellite photo of forest under a tracing-paper overlay of 25 solid silver blotches drawn by hand, one corner of the tracing lifted, a plate reads INDEPENDENT TEST REGION",
+        "reaction": "the easel wobbles",
+        "ambient": "spruce wind on the ridge"
+      },
+      "t": "51.970-55.070",
+      "key": 19
+    },
+    {
+      "id": 21,
+      "shot": 6,
+      "at_s": 55.07,
+      "vo_line": 11,
+      "anchor": {
+        "vo_line": 11,
+        "fraction": 0.0,
+        "offset": 3.1
+      },
+      "offset": 3.1,
+      "vo": "On an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four.",
+      "phrase": "eighty percent of the",
+      "shows": "Sharp Eye's hatched outlines fed from Yoo's spout snap onto the sheet until 20 of 25 blotches carry silver hatching, and several more outlines land on blank tracing, each tagged with a brick false-alarm buzzer, a plate reads INDEPENDENT TEST REGION \u00b7 80% OF REFERENCE DAMAGE",
+      "sfx": "tick",
+      "means": "independent test region \u00b7 80% of reference damage",
+      "rehook": "",
+      "draw": {
+        "subject": "Sharp Eye's hatched outlines fed from Yoo's spout",
+        "action": "snap onto the sheet until 20 of 25 blotches carry silver hatching, and several more outlines land on blank tracing, each tagged with a brick false-alarm buzzer",
+        "emotion": "proud",
+        "annotation": "INDEPENDENT TEST REGION \u00b7 80% OF REFERENCE DAMAGE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "Sharp Eye's hatched outlines fed from Yoo's spout snap onto the sheet until 20 of 25 blotches carry silver hatching, and several more outlines land on blank tracing, each tagged with a brick false-alarm buzzer, a plate reads INDEPENDENT TEST REGION \u00b7 80% OF REFERENCE DAMAGE",
+        "reaction": "Yoo's spout puffs",
+        "ambient": "spruce wind on the ridge"
+      },
+      "t": "55.070-58.870",
+      "key": 20
+    },
+    {
+      "id": 22,
+      "shot": 6,
+      "at_s": 58.87,
+      "vo_line": 11,
+      "anchor": {
+        "vo_line": 11,
+        "fraction": 0.0,
+        "offset": 6.9
+      },
+      "offset": 6.9,
+      "vo": "On an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four.",
+      "phrase": "sixty-four.",
+      "shows": "Free Eye's hatched outlines fed from Yoo's spout snap onto a second copy of the sheet until 16 of 25 blotches carry hatching, with visibly more buzzer-tagged outlines on blank tracing, a plate reads 80% OF REFERENCE DAMAGE \u00b7 64%",
+      "sfx": "tock",
+      "means": "80% of reference damage \u00b7 64%",
+      "rehook": "",
+      "draw": {
+        "subject": "Free Eye's hatched outlines fed from Yoo's spout",
+        "action": "snap onto a second copy of the sheet until 16 of 25 blotches carry hatching, with visibly more buzzer-tagged outlines on blank tracing",
+        "emotion": "steady",
+        "annotation": "80% OF REFERENCE DAMAGE \u00b7 64%"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "Free Eye's hatched outlines fed from Yoo's spout snap onto a second copy of the sheet until 16 of 25 blotches carry hatching, with visibly more buzzer-tagged outlines on blank tracing, a plate reads 80% OF REFERENCE DAMAGE \u00b7 64%",
+        "reaction": "Free Eye's card flutters",
+        "ambient": "spruce wind on the ridge"
+      },
+      "t": "58.870-60.360",
+      "key": 21
+    },
+    {
+      "id": 23,
+      "shot": 6,
+      "at_s": 60.36,
+      "vo_line": 12,
+      "anchor": {
+        "vo_line": 12,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Their F one scores, balancing misses and false alarms, were point five three and point three six.",
+      "phrase": "Their F one scores,",
+      "shows": "a spruce-deadfall seesaw tips as empty miss tokens drop onto one end and brick false-alarm buzzers onto the other, and two unlabelled needles start swinging on a dial that runs from 0 to 1, a plate reads F1 \u00b7 MISSES VS FALSE ALARMS",
+      "sfx": "clink",
+      "means": "f1 \u00b7 misses vs false alarms",
+      "rehook": "rehook: a spruce-deadfall seesaw tips as miss tokens and false-alarm buzzers drop on it",
+      "draw": {
+        "subject": "a spruce-deadfall seesaw",
+        "action": "tips as empty miss tokens drop onto one end and brick false-alarm buzzers onto the other, and two unlabelled needles start swinging on a dial that runs from 0 to 1",
+        "emotion": "steady",
+        "annotation": "F1 \u00b7 MISSES VS FALSE ALARMS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c12"
+      ],
+      "choreo": {
+        "primary": "a spruce-deadfall seesaw tips as empty miss tokens drop onto one end and brick false-alarm buzzers onto the other, and two unlabelled needles start swinging on a dial that runs from 0 to 1, a plate reads F1 \u00b7 MISSES VS FALSE ALARMS",
+        "reaction": "the seesaw rocks",
+        "ambient": "spruce wind on the ridge"
+      },
+      "t": "60.360-64.960",
+      "key": 22
+    },
+    {
+      "id": 24,
+      "shot": 6,
+      "at_s": 64.96,
+      "vo_line": 12,
+      "anchor": {
+        "vo_line": 12,
+        "fraction": 0.0,
+        "offset": 4.6
+      },
+      "offset": 4.6,
+      "vo": "Their F one scores, balancing misses and false alarms, were point five three and point three six.",
+      "phrase": "three and point three",
+      "shows": "the two needles on the deadfall dial stop one after the other, Sharp Eye's just past the middle at 0.53 with a tick, then Free Eye's lower at 0.36, the dial's far end at 1 left empty, a plate reads TEST REGION \u00b7 F1 0.53 VS 0.36",
+      "sfx": "ding",
+      "means": "test region \u00b7 f1 0.53 vs 0.36",
+      "rehook": "",
+      "draw": {
+        "subject": "the two needles on the deadfall dial",
+        "action": "stop one after the other, Sharp Eye's just past the middle at 0.53 with a tick, then Free Eye's lower at 0.36, the dial's far end at 1 left empty",
+        "emotion": "steady",
+        "annotation": "TEST REGION \u00b7 F1 0.53 VS 0.36"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c12"
+      ],
+      "choreo": {
+        "primary": "the two needles on the deadfall dial stop one after the other, Sharp Eye's just past the middle at 0.53 with a tick, then Free Eye's lower at 0.36, the dial's far end at 1 left empty, a plate reads TEST REGION \u00b7 F1 0.53 VS 0.36",
+        "reaction": "the dial's glass glints",
+        "ambient": "spruce wind on the ridge"
+      },
+      "t": "64.960-67.720",
+      "key": 40
+    },
+    {
+      "id": 25,
+      "shot": 7,
+      "at_s": 67.72,
+      "vo_line": 13,
+      "anchor": {
+        "vo_line": 13,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Sharp wins there. But that reference map was drawn by hand.",
+      "phrase": "Sharp wins there. But",
+      "shows": "SHARP EYE, the PlanetScope satellite with a small price tag swinging off its lens seen through Yoo's porthole takes a small bow as a ribbon flutters down and pins beside its 0.53 needle, a plate reads TEST REGION \u00b7 F1 0.53 VS 0.36",
+      "sfx": "clip",
+      "means": "test region \u00b7 f1 0.53 vs 0.36",
+      "rehook": "",
+      "draw": {
+        "subject": "SHARP EYE, the PlanetScope satellite with a small price tag swinging off its lens",
+        "action": "seen through Yoo's porthole takes a small bow as a ribbon flutters down and pins beside its 0.53 needle",
+        "emotion": "proud",
+        "annotation": "TEST REGION \u00b7 F1 0.53 VS 0.36"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c12"
+      ],
+      "choreo": {
+        "primary": "SHARP EYE, the PlanetScope satellite with a small price tag swinging off its lens seen through Yoo's porthole takes a small bow as a ribbon flutters down and pins beside its 0.53 needle, a plate reads TEST REGION \u00b7 F1 0.53 VS 0.36",
+        "reaction": "its price tag swings",
+        "ambient": "spruce wind"
+      },
+      "t": "67.720-70.810",
+      "key": 23
+    },
+    {
+      "id": 26,
+      "shot": 7,
+      "at_s": 70.81,
+      "vo_line": 13,
+      "anchor": {
+        "vo_line": 13,
+        "fraction": 0.0,
+        "offset": 3.09
+      },
+      "offset": 3.09,
+      "vo": "Sharp wins there. But that reference map was drawn by hand.",
+      "phrase": "hand.",
+      "shows": "the lifted corner of the tracing overlay flaps in the wind through Yoo's porthole, a pencil line trailing off its edge, a plate reads DRAWN BY HAND",
+      "sfx": "flap",
+      "means": "drawn by hand",
+      "rehook": "",
+      "draw": {
+        "subject": "the lifted corner of the tracing overlay",
+        "action": "flaps in the wind through Yoo's porthole, a pencil line trailing off its edge",
+        "emotion": "uneasy",
+        "annotation": "DRAWN BY HAND"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "the lifted corner of the tracing overlay flaps in the wind through Yoo's porthole, a pencil line trailing off its edge, a plate reads DRAWN BY HAND",
+        "reaction": "Yoo's pupil narrows on it",
+        "ambient": "spruce wind"
+      },
+      "t": "70.810-72.080",
+      "key": 24
+    },
+    {
+      "id": 27,
+      "shot": 8,
+      "at_s": 72.08,
+      "vo_line": 14,
+      "anchor": {
+        "vo_line": 14,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Far from where they trained, the free model mapped damage more widely than the sharp one.",
+      "phrase": "Far from where they",
+      "shows": "the view travels far over new valleys and ridges with no flight line under them, a plate reads FAR FROM WHERE THEY TRAINED",
+      "sfx": "swish",
+      "means": "far from where they trained",
+      "rehook": "",
+      "draw": {
+        "subject": "the view",
+        "action": "travels far over new valleys and ridges with no flight line under them",
+        "emotion": "curious",
+        "annotation": "FAR FROM WHERE THEY TRAINED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c14"
+      ],
+      "choreo": {
+        "primary": "the view travels far over new valleys and ridges with no flight line under them, a plate reads FAR FROM WHERE THEY TRAINED",
+        "reaction": "cloud shadows slide over the valleys",
+        "ambient": "high wind"
+      },
+      "t": "72.080-75.430",
+      "key": 25
+    },
+    {
+      "id": 28,
+      "shot": 8,
+      "at_s": 75.43,
+      "vo_line": 14,
+      "anchor": {
+        "vo_line": 14,
+        "fraction": 0.0,
+        "offset": 3.35
+      },
+      "offset": 3.35,
+      "vo": "Far from where they trained, the free model mapped damage more widely than the sharp one.",
+      "phrase": "widely than the sharp",
+      "shows": "hollow dashed grey rings drop onto the far valleys, many from Free Eye and fewer from Sharp Eye, none of them silver, a plate reads DISTANT SITES \u00b7 SENTINEL-2 MAPPED MORE",
+      "sfx": "blip",
+      "means": "distant sites \u00b7 sentinel-2 mapped more",
+      "rehook": "",
+      "draw": {
+        "subject": "hollow dashed grey rings",
+        "action": "drop onto the far valleys, many from Free Eye and fewer from Sharp Eye, none of them silver",
+        "emotion": "curious",
+        "annotation": "DISTANT SITES \u00b7 SENTINEL-2 MAPPED MORE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c14"
+      ],
+      "choreo": {
+        "primary": "hollow dashed grey rings drop onto the far valleys, many from Free Eye and fewer from Sharp Eye, none of them silver, a plate reads DISTANT SITES \u00b7 SENTINEL-2 MAPPED MORE",
+        "reaction": "Free Eye squints proudly",
+        "ambient": "high wind"
+      },
+      "t": "75.430-77.560",
+      "key": 26
+    },
+    {
+      "id": 29,
+      "shot": 9,
+      "at_s": 77.56,
+      "vo_line": 15,
+      "anchor": {
+        "vo_line": 15,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Now the hard part. Mapped more isn't proven right.",
+      "phrase": "Now the hard part.",
+      "shows": "a big rubber stamp with MORE = RIGHT? on its face swings in already caught on a long vaudeville hook, which yanks it off frame before it can land on the grey rings, a plate reads MAPPED MORE ISN'T PROVEN RIGHT",
+      "sfx": "rattle",
+      "means": "mapped more isn't proven right",
+      "rehook": "rehook: a MORE = RIGHT? stamp swings in on a vaudeville hook and is yanked away",
+      "draw": {
+        "subject": "a big rubber stamp with MORE = RIGHT? on its face",
+        "action": "swings in already caught on a long vaudeville hook, which yanks it off frame before it can land on the grey rings",
+        "emotion": "surprised",
+        "annotation": "MAPPED MORE ISN'T PROVEN RIGHT"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c14"
+      ],
+      "choreo": {
+        "primary": "a big rubber stamp with MORE = RIGHT? on its face swings in already caught on a long vaudeville hook, which yanks it off frame before it can land on the grey rings, a plate reads MAPPED MORE ISN'T PROVEN RIGHT",
+        "reaction": "the hook rattles away",
+        "ambient": "ridge wind"
+      },
+      "kick": true,
+      "t": "77.560-81.980",
+      "key": 27
+    },
+    {
+      "id": 30,
+      "shot": 9,
+      "at_s": 81.98,
+      "vo_line": 16,
+      "anchor": {
+        "vo_line": 16,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Out there, the study's summary gives no accuracy score.",
+      "phrase": "Out there, the study's",
+      "shows": "a blank scoreboard on a post on the far ridge swings around to face us with nothing written on it as the Cub's speck appears on the horizon behind it, turning toward the rings, a plate reads NO SCORE OUT HERE",
+      "sfx": "creak",
+      "means": "no score out here",
+      "rehook": "",
+      "draw": {
+        "subject": "a blank scoreboard on a post on the far ridge",
+        "action": "swings around to face us with nothing written on it as the Cub's speck appears on the horizon behind it, turning toward the rings",
+        "emotion": "uneasy",
+        "annotation": "NO SCORE OUT HERE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c14"
+      ],
+      "choreo": {
+        "primary": "a blank scoreboard on a post on the far ridge swings around to face us with nothing written on it as the Cub's speck appears on the horizon behind it, turning toward the rings, a plate reads NO SCORE OUT HERE",
+        "reaction": "the post creaks",
+        "ambient": "ridge wind"
+      },
+      "t": "81.980-85.960",
+      "key": 28
+    },
+    {
+      "id": 31,
+      "shot": 10,
+      "at_s": 85.96,
+      "vo_line": 17,
+      "anchor": {
+        "vo_line": 17,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A looser map could send a plane chasing silver that isn't there.",
+      "phrase": "A looser map could",
+      "shows": "the magenta Super Cub with a fuel-gauge eye on its dash zigzags frantically between many grey rings over the forest as its fuel-gauge eye falls, a plate reads A LOOSER MAP \u00b7 OUR READ",
+      "sfx": "drone",
+      "means": "a looser map \u00b7 our read",
+      "rehook": "",
+      "draw": {
+        "subject": "the magenta Super Cub with a fuel-gauge eye on its dash",
+        "action": "zigzags frantically between many grey rings over the forest as its fuel-gauge eye falls",
+        "emotion": "worried",
+        "annotation": "A LOOSER MAP \u00b7 OUR READ"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the magenta Super Cub with a fuel-gauge eye on its dash zigzags frantically between many grey rings over the forest as its fuel-gauge eye falls, a plate reads A LOOSER MAP \u00b7 OUR READ",
+        "reaction": "its prop sputters",
+        "ambient": "a plane's drone, wind"
+      },
+      "t": "85.960-87.550",
+      "key": 29
+    },
+    {
+      "id": 32,
+      "shot": 10,
+      "at_s": 87.55,
+      "vo_line": 17,
+      "anchor": {
+        "vo_line": 17,
+        "fraction": 0.0,
+        "offset": 1.59
+      },
+      "offset": 1.59,
+      "vo": "A looser map could send a plane chasing silver that isn't there.",
+      "phrase": "chasing silver that isn't",
+      "shows": "the grey rings below the Cub stay grey and unresolved, none checked, as its fuel needle drops toward empty and its engine sputters, a plate reads COULD CHASE SILVER THAT ISN'T THERE",
+      "sfx": "buzz",
+      "means": "could chase silver that isn't there",
+      "rehook": "",
+      "draw": {
+        "subject": "the grey rings below the Cub",
+        "action": "stay grey and unresolved, none checked, as its fuel needle drops toward empty and its engine sputters",
+        "emotion": "worried",
+        "annotation": "COULD CHASE SILVER THAT ISN'T THERE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the grey rings below the Cub stay grey and unresolved, none checked, as its fuel needle drops toward empty and its engine sputters, a plate reads COULD CHASE SILVER THAT ISN'T THERE",
+        "reaction": "the Cub's eye squints",
+        "ambient": "a plane's drone, wind"
+      },
+      "t": "87.550-90.220",
+      "key": 30
+    },
+    {
+      "id": 33,
+      "shot": 11,
+      "at_s": 90.22,
+      "vo_line": 18,
+      "anchor": {
+        "vo_line": 18,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Then again, the hand-drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stands.",
+      "phrase": "Then again, the hand-drawn",
+      "shows": "the lifted corner of the tracing overlay peels back off the sheet beside Yoo, showing the satellite photo underneath, with pale mottled stands the tracing never outlined, a plate reads THE ANSWER KEY",
+      "sfx": "fold",
+      "means": "the answer key",
+      "rehook": "rehook: the tracing overlay peels back to show silvering stands with no blotch",
+      "draw": {
+        "subject": "the lifted corner of the tracing overlay",
+        "action": "peels back off the sheet beside Yoo, showing the satellite photo underneath, with pale mottled stands the tracing never outlined",
+        "emotion": "surprised",
+        "annotation": "THE ANSWER KEY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "the lifted corner of the tracing overlay peels back off the sheet beside Yoo, showing the satellite photo underneath, with pale mottled stands the tracing never outlined, a plate reads THE ANSWER KEY",
+        "reaction": "the tracing crackles",
+        "ambient": "spruce wind"
+      },
+      "t": "90.220-92.830",
+      "key": 31
+    },
+    {
+      "id": 34,
+      "shot": 11,
+      "at_s": 92.83,
+      "vo_line": 18,
+      "anchor": {
+        "vo_line": 18,
+        "fraction": 0.0,
+        "offset": 2.61
+      },
+      "offset": 2.61,
+      "vo": "Then again, the hand-drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stands.",
+      "phrase": "Both models mapped more",
+      "shows": "some of the brick false-alarm buzzers on the photo turn into hollow grey rings where they sit on stands the tracing never outlined, a plate reads BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE",
+      "sfx": "shimmer",
+      "means": "both mapped more than the hand-drawn reference",
+      "rehook": "",
+      "draw": {
+        "subject": "some of the brick false-alarm buzzers on the photo",
+        "action": "turn into hollow grey rings where they sit on stands the tracing never outlined",
+        "emotion": "curious",
+        "annotation": "BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "some of the brick false-alarm buzzers on the photo turn into hollow grey rings where they sit on stands the tracing never outlined, a plate reads BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE",
+        "reaction": "Yoo peers through its porthole at them",
+        "ambient": "spruce wind"
+      },
+      "t": "92.830-96.650",
+      "key": 41
+    },
+    {
+      "id": 35,
+      "shot": 11,
+      "at_s": 96.65,
+      "vo_line": 18,
+      "anchor": {
+        "vo_line": 18,
+        "fraction": 0.0,
+        "offset": 6.43
+      },
+      "offset": 6.43,
+      "vo": "Then again, the hand-drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stands.",
+      "phrase": "probably misses some stands.",
+      "shows": "a pencil drops onto the sheet and writes PROBABLY in dashed letters beside the unfinished outlines, a plate reads PROBABLY MISSES SOME STANDS \u00b7 PER THE AUTHORS",
+      "sfx": "pencil",
+      "means": "probably misses some stands \u00b7 per the authors",
+      "rehook": "",
+      "draw": {
+        "subject": "a pencil",
+        "action": "drops onto the sheet and writes PROBABLY in dashed letters beside the unfinished outlines",
+        "emotion": "steady",
+        "annotation": "PROBABLY MISSES SOME STANDS \u00b7 PER THE AUTHORS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "a pencil drops onto the sheet and writes PROBABLY in dashed letters beside the unfinished outlines, a plate reads PROBABLY MISSES SOME STANDS \u00b7 PER THE AUTHORS",
+        "reaction": "the pencil rolls to a stop",
+        "ambient": "spruce wind"
+      },
+      "t": "96.650-98.840",
+      "key": 32
+    },
+    {
+      "id": 36,
+      "shot": 11,
+      "at_s": 98.84,
+      "vo_line": 19,
+      "anchor": {
+        "vo_line": 19,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "So the scores grade against a likely partial map.",
+      "phrase": "So the scores grade",
+      "shows": "the F1 dial's face card gets a dashed PROBABLY stamped where the answer key's name sits, the 0.53 and 0.36 needles staying solid, and one brick false-alarm buzzer on the spruce-deadfall seesaw flips to a dashed maybe, a plate reads SCORES GRADE AGAINST A LIKELY PARTIAL MAP",
+      "sfx": "click",
+      "means": "scores grade against a likely partial map",
+      "rehook": "",
+      "draw": {
+        "subject": "the F1 dial's face card",
+        "action": "gets a dashed PROBABLY stamped where the answer key's name sits, the 0.53 and 0.36 needles staying solid, and one brick false-alarm buzzer on the spruce-deadfall seesaw flips to a dashed maybe",
+        "emotion": "steady",
+        "annotation": "SCORES GRADE AGAINST A LIKELY PARTIAL MAP"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "the F1 dial's face card gets a dashed PROBABLY stamped where the answer key's name sits, the 0.53 and 0.36 needles staying solid, and one brick false-alarm buzzer on the spruce-deadfall seesaw flips to a dashed maybe, a plate reads SCORES GRADE AGAINST A LIKELY PARTIAL MAP",
+        "reaction": "the easel settles",
+        "ambient": "spruce wind"
+      },
+      "t": "98.840-102.360",
+      "key": 33
+    },
+    {
+      "id": 37,
+      "shot": 12,
+      "at_s": 102.36,
+      "vo_line": 20,
+      "anchor": {
+        "vo_line": 20,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Both found damage beyond the flight lines, including a site not surveyed since twenty twenty.",
+      "phrase": "Both found damage beyond",
+      "shows": "the view starts tight on one grey ring and pulls out over the whole basin until the magenta line is a hairline among dozens of rings on both sides, a plate reads DAMAGE BEYOND THE FLIGHT LINES",
+      "sfx": "rush",
+      "means": "damage beyond the flight lines",
+      "rehook": "",
+      "draw": {
+        "subject": "the view",
+        "action": "starts tight on one grey ring and pulls out over the whole basin until the magenta line is a hairline among dozens of rings on both sides",
+        "emotion": "wonder",
+        "annotation": "DAMAGE BEYOND THE FLIGHT LINES"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c15"
+      ],
+      "choreo": {
+        "primary": "the view starts tight on one grey ring and pulls out over the whole basin until the magenta line is a hairline among dozens of rings on both sides, a plate reads DAMAGE BEYOND THE FLIGHT LINES",
+        "reaction": "the fog thins",
+        "ambient": "high wind"
+      },
+      "t": "102.360-106.530",
+      "key": 34
+    },
+    {
+      "id": 38,
+      "shot": 12,
+      "at_s": 106.53,
+      "vo_line": 20,
+      "anchor": {
+        "vo_line": 20,
+        "fraction": 0.0,
+        "offset": 4.17
+      },
+      "offset": 4.17,
+      "vo": "Both found damage beyond the flight lines, including a site not surveyed since twenty twenty.",
+      "phrase": "since twenty twenty.",
+      "shows": "the faded sheet on the trapper cabin's wall flutters flat as a grey ring settles round the cabin and the sheet's faded date tag turns legible, a plate reads A SITE NOT SURVEYED SINCE 2020",
+      "sfx": "snap",
+      "means": "a site not surveyed since 2020",
+      "rehook": "",
+      "draw": {
+        "subject": "the faded sheet on the trapper cabin's wall",
+        "action": "flutters flat as a grey ring settles round the cabin and the sheet's faded date tag turns legible",
+        "emotion": "wonder",
+        "annotation": "A SITE NOT SURVEYED SINCE 2020"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c16"
+      ],
+      "choreo": {
+        "primary": "the faded sheet on the trapper cabin's wall flutters flat as a grey ring settles round the cabin and the sheet's faded date tag turns legible, a plate reads A SITE NOT SURVEYED SINCE 2020",
+        "reaction": "the cabin's door creaks",
+        "ambient": "high wind"
+      },
+      "t": "106.530-108.260",
+      "key": 35
+    },
+    {
+      "id": 39,
+      "shot": 13,
+      "at_s": 108.26,
+      "vo_line": 21,
+      "anchor": {
+        "vo_line": 21,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The authors call it a trade-off, and say models like this can complement the surveys.",
+      "phrase": "The authors call it",
+      "shows": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend turns on its ridge between the two eyes side by side, Sharp Eye keeping its TEST REGION ribbon and Free Eye trailing its wider spread of grey rings, no scale between them, a plate reads A TRADE-OFF \u00b7 PER THE AUTHORS",
+      "sfx": "swing",
+      "means": "a trade-off \u00b7 per the authors",
+      "rehook": "",
+      "draw": {
+        "subject": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend",
+        "action": "turns on its ridge between the two eyes side by side, Sharp Eye keeping its TEST REGION ribbon and Free Eye trailing its wider spread of grey rings, no scale between them",
+        "emotion": "steady",
+        "annotation": "A TRADE-OFF \u00b7 PER THE AUTHORS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c17"
+      ],
+      "choreo": {
+        "primary": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend turns on its ridge between the two eyes side by side, Sharp Eye keeping its TEST REGION ribbon and Free Eye trailing its wider spread of grey rings, no scale between them, a plate reads A TRADE-OFF \u00b7 PER THE AUTHORS",
+        "reaction": "the ribbon and the rings sway",
+        "ambient": "spruce wind, a plane passing"
+      },
+      "t": "108.260-111.570",
+      "key": 36
+    },
+    {
+      "id": 40,
+      "shot": 13,
+      "at_s": 111.57,
+      "vo_line": 21,
+      "anchor": {
+        "vo_line": 21,
+        "fraction": 0.0,
+        "offset": 3.31
+      },
+      "offset": 3.31,
+      "vo": "The authors call it a trade-off, and say models like this can complement the surveys.",
+      "phrase": "complement the surveys.",
+      "shows": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend bends its right spout like a pointing finger at ONE grey ring by the far cabin, a plate reads \"CAN COMPLEMENT AERIAL SURVEYS\" \u00b7 PER THE PAPER",
+      "sfx": "chime",
+      "means": "\"can complement aerial surveys\" \u00b7 per the paper",
+      "rehook": "",
+      "draw": {
+        "subject": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend",
+        "action": "bends its right spout like a pointing finger at ONE grey ring by the far cabin",
+        "emotion": "proud",
+        "annotation": "\"CAN COMPLEMENT AERIAL SURVEYS\" \u00b7 PER THE PAPER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c18"
+      ],
+      "choreo": {
+        "primary": "YOO, a cream-enamel steel playground chute bent into a U with porthole eyes and a face on its bend bends its right spout like a pointing finger at ONE grey ring by the far cabin, a plate reads \"CAN COMPLEMENT AERIAL SURVEYS\" \u00b7 PER THE PAPER",
+        "reaction": "its pupils lock on the ring",
+        "ambient": "spruce wind, a plane passing"
+      },
+      "t": "111.570-113.680",
+      "key": 37
+    },
+    {
+      "id": 41,
+      "shot": 13,
+      "at_s": 113.68,
+      "vo_line": 22,
+      "anchor": {
+        "vo_line": 22,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The map points. The plane checks.",
+      "phrase": "The map points. The",
+      "shows": "the magenta Super Cub with a fuel-gauge eye on its dash draws a dashed plan line first, then flies one calm planned bend off its straight line to the single ring Yoo points at, fuel needle steady, a plate reads THE MAP POINTS \u00b7 THE PLANE CHECKS \u00b7 OUR READ",
+      "sfx": "whirr",
+      "means": "the map points \u00b7 the plane checks \u00b7 our read",
+      "rehook": "",
+      "draw": {
+        "subject": "the magenta Super Cub with a fuel-gauge eye on its dash",
+        "action": "draws a dashed plan line first, then flies one calm planned bend off its straight line to the single ring Yoo points at, fuel needle steady",
+        "emotion": "determined",
+        "annotation": "THE MAP POINTS \u00b7 THE PLANE CHECKS \u00b7 OUR READ"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c18"
+      ],
+      "choreo": {
+        "primary": "the magenta Super Cub with a fuel-gauge eye on its dash draws a dashed plan line first, then flies one calm planned bend off its straight line to the single ring Yoo points at, fuel needle steady, a plate reads THE MAP POINTS \u00b7 THE PLANE CHECKS \u00b7 OUR READ",
+        "reaction": "Yoo watches it go",
+        "ambient": "spruce wind, a plane passing"
+      },
+      "t": "113.680-117.200",
+      "key": 38
+    },
+    {
+      "id": 42,
+      "shot": 14,
+      "at_s": 117.2,
+      "vo_line": 23,
+      "anchor": {
+        "vo_line": 23,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Next summer, where would you send the first flight?",
+      "phrase": "Next summer, where would",
+      "shows": "the aspen leaf from the open fills the frame again and the Cub's bent magenta line crosses the sky behind it, a plate reads NEXT SUMMER \u00b7 WHERE FIRST?",
+      "sfx": "whoosh",
+      "means": "next summer \u00b7 where first?",
+      "rehook": "",
+      "draw": {
+        "subject": "the aspen leaf from the open",
+        "action": "fills the frame again and the Cub's bent magenta line crosses the sky behind it",
+        "emotion": "curious",
+        "annotation": "NEXT SUMMER \u00b7 WHERE FIRST?"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the aspen leaf from the open fills the frame again and the Cub's bent magenta line crosses the sky behind it, a plate reads NEXT SUMMER \u00b7 WHERE FIRST?",
+        "reaction": "the leaf flips silver once",
+        "ambient": "aspen leaves rattling"
+      },
+      "t": "117.200-119.700",
+      "key": 39
+    }
+  ]
+}

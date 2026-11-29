@@ -1,0 +1,210 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "In late summer, Interior Alaska's aspens turn silver.",
+   "claims": [
+    "c4"
+   ],
+   "t": "In late summer, Interior Alaska's aspens turn silver."
+  },
+  {
+   "idx": 1,
+   "text": "It's the aspen leafminer. Tiny larvae tunnel inside the leaves.",
+   "claims": [
+    "c3"
+   ],
+   "t": "It's the aspen leafminer. Tiny larvae tunnel inside the leaves."
+  },
+  {
+   "idx": 2,
+   "text": "The trees mostly survive, but grow slower.",
+   "claims": [
+    "c5"
+   ],
+   "t": "The trees mostly survive, but grow slower."
+  },
+  {
+   "idx": 3,
+   "text": "The damage is tracked mostly by annual aerial surveys.",
+   "claims": [
+    "c6"
+   ],
+   "t": "The damage is tracked mostly by annual aerial surveys."
+  },
+  {
+   "idx": 4,
+   "text": "Those flights are costly and leave holes in space and time.",
+   "claims": [
+    "c7"
+   ],
+   "t": "Those flights are costly and leave holes in space and time."
+  },
+  {
+   "idx": 5,
+   "text": "So can a satellite and a neural network see where the planes don't fly?",
+   "claims": [
+    "narration"
+   ],
+   "t": "So can a satellite and a neural network see where the planes don't fly?"
+  },
+  {
+   "idx": 6,
+   "text": "A team led out of the University of Alaska Fairbanks, with the Forest Service, tried.",
+   "claims": [
+    "c2"
+   ],
+   "t": "A team led out of the University of Alaska Fairbanks, with the Forest Service, tried."
+  },
+  {
+   "idx": 7,
+   "text": "They built a deep learning model called a U-Net.",
+   "claims": [
+    "c8"
+   ],
+   "t": "They built a deep learning model called a U-Net."
+  },
+  {
+   "idx": 8,
+   "text": "A picture squeezes down one side of the U and climbs the other as a map.",
+   "claims": [
+    "narration"
+   ],
+   "t": "A picture squeezes down one side of the U and climbs the other as a map."
+  },
+  {
+   "idx": 9,
+   "text": "They trained it twice, on sharp three meter commercial images from PlanetScope,",
+   "claims": [
+    "c9"
+   ],
+   "t": "They trained it twice, on sharp three meter commercial images from PlanetScope,"
+  },
+  {
+   "idx": 10,
+   "text": "and on free ten meter images from Europe's Sentinel-2.",
+   "claims": [
+    "c10"
+   ],
+   "t": "and on free ten meter images from Europe's Sentinel-2."
+  },
+  {
+   "idx": 11,
+   "text": "On an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four.",
+   "claims": [
+    "c11"
+   ],
+   "t": "On an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four."
+  },
+  {
+   "idx": 12,
+   "text": "Their F one scores, balancing misses and false alarms, were point five three and point three six.",
+   "claims": [
+    "c12"
+   ],
+   "t": "Their F one scores, balancing misses and false alarms, were point five three and point three six."
+  },
+  {
+   "idx": 13,
+   "text": "Sharp wins there. But that reference map was drawn by hand.",
+   "claims": [
+    "narration"
+   ],
+   "t": "Sharp wins there. But that reference map was drawn by hand."
+  },
+  {
+   "idx": 14,
+   "text": "Far from where they trained, the free model mapped damage more widely than the sharp one.",
+   "claims": [
+    "c14"
+   ],
+   "t": "Far from where they trained, the free model mapped damage more widely than the sharp one."
+  },
+  {
+   "idx": 15,
+   "text": "Now the hard part. Mapped more isn't proven right.",
+   "claims": [
+    "narration"
+   ],
+   "t": "Now the hard part. Mapped more isn't proven right."
+  },
+  {
+   "idx": 16,
+   "text": "Out there, the study's summary gives no accuracy score.",
+   "claims": [
+    "c14"
+   ],
+   "t": "Out there, the study's summary gives no accuracy score."
+  },
+  {
+   "idx": 17,
+   "text": "A looser map could send a plane chasing silver that isn't there.",
+   "claims": [
+    "narration"
+   ],
+   "t": "A looser map could send a plane chasing silver that isn't there."
+  },
+  {
+   "idx": 18,
+   "text": "Then again, the hand-drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stands.",
+   "claims": [
+    "c13"
+   ],
+   "t": "Then again, the hand-drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stands."
+  },
+  {
+   "idx": 19,
+   "text": "So the scores grade against a likely partial map.",
+   "claims": [
+    "narration"
+   ],
+   "t": "So the scores grade against a likely partial map."
+  },
+  {
+   "idx": 20,
+   "text": "Both found damage beyond the flight lines, including a site not surveyed since twenty twenty.",
+   "claims": [
+    "c15",
+    "c16"
+   ],
+   "t": "Both found damage beyond the flight lines, including a site not surveyed since twenty twenty."
+  },
+  {
+   "idx": 21,
+   "text": "The authors call it a trade-off, and say models like this can complement the surveys.",
+   "claims": [
+    "c17",
+    "c18"
+   ],
+   "t": "The authors call it a trade-off, and say models like this can complement the surveys."
+  },
+  {
+   "idx": 22,
+   "text": "The map points. The plane checks.",
+   "claims": [
+    "narration"
+   ],
+   "t": "The map points. The plane checks."
+  },
+  {
+   "idx": 23,
+   "text": "Next summer, where would you send the first flight?",
+   "claims": [
+    "narration"
+   ],
+   "t": "Next summer, where would you send the first flight?"
+  }
+ ],
+ "caption_fixups": {
+  "three meter": "3 m",
+  "ten meter": "10 m",
+  "eighty percent": "80%",
+  "sixty-four": "64%",
+  "F one": "F1",
+  "point five three": "0.53",
+  "point three six": "0.36",
+  "twenty twenty": "2020"
+ },
+ "caption_quotes": [],
+ "caption_split_after": []
+}

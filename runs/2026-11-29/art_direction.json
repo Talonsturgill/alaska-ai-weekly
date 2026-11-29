@@ -1,0 +1,136 @@
+{
+ "run_date": "2026-11-29",
+ "title": "Past the Flight Line",
+ "treatment": "out/dispatch/treatment.md (the Explainer, with grafts)",
+ "palette": {
+  "roles": {
+   "sky": "August late-morning sky: pale washed blue #BFD6E2 at the horizon to #8DB6CF overhead, small flat cumulus with grey bellies; hard, high sun; never evening, never dawn rose, never storm",
+   "ground": "spruce teal #1F4A44 (darkest #12302B) for spruce and shadow, aspen leaf green #7FA35A with #A9C477 lit and #4E6E38 shade, gravel bar #B9AE98 on the Tanana, river #6F9AA8 silt",
+   "hero": "YOO is CREAM ENAMEL painted steel #F2E9D6 (shade #CFC2A6, darkest #9C8F74) with brushed-steel porthole rims and rivets #9AA4AD; the only warm colour on Yoo is its marigold pupil #F2A23A and the glow in the porthole that holds the travelling picture",
+   "machine_map": "THE SILVER RULE. Solid pearl silver #EEF0FA (shade #B9C3D6, a moving sheen) is OBSERVED damage only: mined leaves, the stands seen under the flight line, and the hand-drawn reference sheet's blotches. MODEL output is silver CROSS-HATCHING inside a silver outline, never a solid fill, and only inside the graded test region (the reference sheet). Every model detection outside the graded region (distant sites, beyond the flight lines) is a HOLLOW DASHED GREY RING #8A9096 with no sheen: a pending mark, never silver and never a check",
+   "plane_line": "fireweed magenta #C43A7A for the Cub's body and its flight line only",
+   "accent": "signal lime #B8E04A only for HIT chips on the F1 seesaw; brick #C2452D only for false-alarm buzzers; pending marks are hollow dashed rings (shape, not just value, separates them from silver)",
+   "ink": "#14201E",
+   "plates": "number plates and the reference sheet are COOL WHITE #F4F7F8 stock with spruce ink, never cream, so Yoo is the only cream object"
+  },
+  "mood": "an Interior August late morning: hard high sun, short shadows, bright and capable, the forest alive and the silver tunnels flashing by sheen",
+  "divergence": "11-28 was a warm umber interior with amber vellum and an ultramarine machine; 11-27 a late-June 9 to 10 p.m. low-sun evening on a taiga ridge with a faced GLASS hero and apricot light. Today is an August LATE MORNING under a hard, high sun with short shadows (not evening, not low sun), teal forest and washed sky, a CREAM ENAMEL painted-steel hero (not glass, no liquid), marigold only in its pupil, a magenta flight line. No interior, no amber, no slate storm, no blue machine."
+ },
+ "light": {
+  "overall": "hard, high late-morning August sun from upper left (about 50 degrees up, keySide left), warm white #FFF8E6 key, short crisp shadows falling down and right, cool sky fill #BFD6E2 from above; mined leaves flash silver by sheen as they turn in the breeze; orbital shots lit hard from the same left with black-teal space #0E1E22 and the Interior below in the same late-morning light",
+  "per_set": [
+   {
+    "set": "leaf macro (S1)",
+    "key": "sun high upper left, late morning through the leaf (backlit veins)",
+    "fill": "sky",
+    "rim": "silver on the tunnels",
+    "darkest": "the shadow side of the twig",
+    "top_band": "out-of-focus aspen canopy bokeh",
+    "floor": "out-of-focus spruce teal"
+   },
+   {
+    "set": "ridge above the Tanana (Yoo's home, S5 to S7, S13)",
+    "key": "high upper left, late morning",
+    "fill": "sky",
+    "rim": "warm on Yoo's enamel edge",
+    "darkest": "spruce trunks",
+    "top_band": "far Alaska Range silhouette, sky, the Cub crossing",
+    "floor": "spruce roots, moss, rocks, the ridge edge"
+   },
+   {
+    "set": "aerial over the Interior (S2, S3, S9, S12)",
+    "key": "high upper left, late morning raking",
+    "fill": "haze",
+    "rim": "silver on damaged stands",
+    "darkest": "spruce shadow",
+    "top_band": "the Tanana bend and far ridges receding into haze",
+    "floor": "near canopy tops sliding past"
+   },
+   {
+    "set": "orbit (S4, S8)",
+    "key": "hard left",
+    "fill": "earthshine",
+    "rim": "sun on the satellites' panels",
+    "darkest": "space",
+    "top_band": "the two satellites",
+    "floor": "the curve of the Interior below"
+   },
+   {
+    "set": "ridge easel (S6, S7 through the porthole, S11)",
+    "key": "high upper left, late morning",
+    "fill": "sky",
+    "rim": "silver on the blotches",
+    "darkest": "spruce trunks",
+    "top_band": "the reference sheet on its easel and plates",
+    "floor": "ridge rocks, moss, the easel's feet and the seesaw base"
+   },
+   {
+    "set": "closer (S16 returning to S1)",
+    "key": "high upper left, late morning, through the leaf",
+    "fill": "sky",
+    "rim": "silver on the tunnels and a magenta glint where the bent flight line crosses the leaf",
+    "darkest": "the twig's shadow side",
+    "top_band": "canopy bokeh",
+    "floor": "spruce teal bokeh"
+   },
+   {
+    "set": "Yoo's ridge at the turn (S14, S15)",
+    "key": "high upper left, late morning",
+    "fill": "sky",
+    "rim": "warm on Yoo's enamel edge",
+    "darkest": "spruce trunks",
+    "top_band": "the Cub banking toward the 2020 stake's ridge",
+    "floor": "ridge rocks, moss"
+   }
+  ],
+  "depth": "three planes on every exterior: far range and haze, the mid subject, a near foreground (spruce boughs, gravel, canopy tops) seeded per shot; lib/lighting GradeLayer bloom low (0.04) and a light vignette"
+ },
+ "shape_language": "the machine is a smooth round U (rolled enamelled steel, curves, a soft arch, a playground-chute U with portholes down one arm and up the other); the forest is jagged and vertical (spruce spikes, aspen trunks); the survey is a ruler-straight magenta line; observed damage is soft, irregular solid-silver blobs, model output is the same soft blobs as silver hatching inside a silver outline (graded region only), and ungraded detections are hollow dashed grey rings. Round machine, spiky world, straight plane, blobby damage.",
+ "casting": {
+  "hero": {
+   "asset": "Yoo",
+   "status": "NET-NEW lib/unet.tsx",
+   "why": "the shelf has no picture of a U-Net, and the architecture's shape IS the explanation: a picture visibly slides down one arm of a U and climbs the other as a map, seen through porthole windows. Idiom distinct from both recent heroes in MATERIAL and SHAPE: not a pen (Nib) and not glass or liquid (StormGlass); an opaque cream-enamel playground chute, riveted, with porthole windows, standing on a ridge."
+  },
+  "supporting": [
+   {
+    "asset": "BushPlane",
+    "why": "the annual aerial survey is a small plane; body #C43A7A magenta, wearing a SurveyPod-style belly camera only in S2"
+   },
+   {
+    "asset": "SatelliteEye (kit.tsx, faced)",
+    "why": "the two training eyes: Sharp Eye (PlanetScope) with a small swinging price tag, Free Eye (Sentinel-2) with a FREE card; IdleFigure cues on every draw"
+   },
+   {
+    "asset": "TrapperCabin (episode-local)",
+    "why": "loop 1: a weathered trapper cabin on a far ridge with a faded survey sheet nailed to its wall, its date turning legible as A SITE NOT SURVEYED SINCE 2020 (replaces a survey stake, three films in a row had one)"
+   },
+   {
+    "asset": "PendingMark (lib/vision.tsx)",
+    "why": "distant, ungraded detections drawn as grey pending marks, never checks"
+   },
+   {
+    "asset": "ReferenceSheet (episode-local)",
+    "why": "the hand-drawn reference: a satellite photo under a tracing overlay of 25 solid silver blotches with one corner lifted (loop 2), on an easel beside Yoo on the ridge; false alarms tagged with brick buzzers on blank tracing"
+   },
+   {
+    "asset": "AspenLeaf and AspenStand (net-new in lib/unet.tsx)",
+    "why": "the shelf has no aspen; a round-toothed leaf with silver tunnels, and faceless aspen trunks with flickering crowns"
+   }
+  ],
+  "shelf_check": "Searched ASSET_INDEX.md for unet, U-Net, chute, slide, funnel, network, aspen, leaf, moth, plane, satellite, stake, pending: no U-shaped or network-shaped asset, no aspen leaf; found and confirmed by grep in lib/: BushPlane (vehicles.tsx), SatelliteEye (kit.tsx, faced, emotion prop), SurveyPod (iceseal.tsx), SurveyStake (forest.tsx), PendingMark and SearchReticle (vision.tsx). DawnForestBG motifs are not reused; the forest is drawn per set in the episode."
+ },
+ "motion_language": "the forest breathes (leaves flicker silver in a breeze, spruce sway), the Cub's prop always blurs and it banks on its line, Yoo's enamel catches a travelling sun glint, its rivets twinkle, and pictures visibly SLIDE through the U past its portholes with anticipation, squash at the bottom and a pop at the top; hero moves that earn motion blur: the picture's slide, the Cub's pass, the BETTER stamp hooked offstage; numbers count linearly and land with a squash; impacts land in the object, kicks only on the 2 board-flagged beats",
+ "composition": {
+  "focal_hierarchy": "Yoo or the leaf first, the number plate second, the Cub third",
+  "negative_space": "the vast forest pullback (S3) uses emptiness on purpose: the thin magenta line across a huge green basin",
+  "safe_area": "every plate and face between master y 420 and 1290 (caption card from 1336); the band above 420 holds sky, range and satellites; the floor under the caption card holds ridge rocks, gravel and canopy tops, varied by set",
+  "signature_shot": "S3: one continuous pull up from a single tunnelled silver leaf, past the Cub's belly, to a thin magenta flight line across the whole Interior basin; silver only on a narrow band of stands under the line (the ground the survey saw), the rest of the basin plain green under a faint haze of the unknown, then onward to orbit where the two satellites wait"
+ },
+ "craft_advance": "none beyond the hero asset; engine advances are the weekly pass's",
+ "per_set": "see light.per_set",
+ "gate_0d": {
+  "ship": true,
+  "rounds": 2
+ }
+}

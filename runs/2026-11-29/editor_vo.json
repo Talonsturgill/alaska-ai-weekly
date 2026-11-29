@@ -1,0 +1,31 @@
+{
+ "ship": true,
+ "round": 2,
+ "findings": [
+  {
+   "line": 4,
+   "risk": "LOW clarity; PER THE PAPER ships on screen",
+   "fix": "Those flights are costly and leave holes in space and time."
+  },
+  {
+   "line": 8,
+   "risk": "LOW; correct general description of an encoder-decoder segmentation network",
+   "fix": "A picture squeezes down one side of the U and climbs the other as a map."
+  },
+  {
+   "line": 17,
+   "risk": "LOW; 'looser' is narration hedged by 'could', balanced by line 18",
+   "fix": "A looser map could send a plane chasing silver that isn't there."
+  }
+ ],
+ "round1_fixed": [
+  "L0 every->in",
+  "L11 independent test region",
+  "L12 F1 balances misses and false alarms",
+  "L13 Sharp wins there",
+  "L15 isn't proven right",
+  "L19 a likely partial map"
+ ],
+ "script_sha256": "962724a6512f4750c3526b9ef480fb3460397277c1462c3e37dfaaeb3875926f",
+ "claims_sha256": "fe4b239676c76652b121d9e29c1dde024a9db42752eaccf8906d6a0691c7c10c"
+}

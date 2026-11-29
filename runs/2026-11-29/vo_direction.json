@@ -1,0 +1,257 @@
+{
+ "narrator": "Nora, a documentary narrator with a bright, forward-leaning storyteller's energy: warm, grounded, quietly witty, every routine pause short",
+ "notes": "Style: warm, natural, conversational and quietly celebratory, real admiration for a tool built in Alaska that sees where the planes don't fly, with an honest, grounded lean for the hard part; never sour, never hype; a light half-smile on the U picture and on chasing silver. Pace: the measured runtime-anchored paragraph, verbatim (target about 115 s, window 112 to 120 s, under about 15 percent of runtime in gaps of 0.35 s or more). Energy curve: open on the silver image at 3, lift to 4 on the leafminer and the question, 4 on the U-Net, 4 on eighty percent, 4 on drawn by hand, settle to 2 on Mapped more isn't proven right, a wry 4 on chasing silver, peak 5 on beyond the flight lines, land the button clean at 4, close warm at 3.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: warm, natural, conversational, quietly celebratory. Real admiration for a tool built in Alaska that can see where the survey planes don't fly, rising on the findings and brightest on damage beyond the flight lines. When the story turns to the hard part, lean in honestly and grounded, never sour and never hype. A light half-smile on the picture of the U and on chasing silver that isn't there. Every routine pause short.\nPace: MEASURED and unhurried, never padded. THIS IS A TWO MINUTE PIECE, about one hundred and twelve seconds, and the read must fill it, so let every sentence land and take only a quick breath at each period, never a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land. Land silver, leafminer, holes, tried, eighty, hand, proven, beyond and complement. The closing pair, The map points. The plane checks., is said plainly and warmly, two clean beats.",
+ "pronunciations": {
+  "U-Net": "you-net",
+  "Sentinel-2": "Sentinel two",
+  "leafminer": "LEAF-miner"
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "In late summer, Interior Alaska's aspens turn silver.",
+   "intent": "hook",
+   "emphasis": "silver",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Open on the image, warm and inviting, leaving headroom for the twist to lift above it."
+  },
+  {
+   "idx": 1,
+   "text": "It's the aspen leafminer. Tiny larvae tunnel inside the leaves.",
+   "intent": "reveal",
+   "emphasis": "leafminer",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The beauty is a bug: a bright step up names the culprit, the second sentence curious and close."
+  },
+  {
+   "idx": 2,
+   "text": "The trees mostly survive, but grow slower.",
+   "intent": "stakes",
+   "emphasis": "slower",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Honest, moderate stakes; settle down so the read never oversells the harm."
+  },
+  {
+   "idx": 3,
+   "text": "The damage is tracked mostly by annual aerial surveys.",
+   "intent": "setup",
+   "emphasis": "aerial",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Even, moving context that sets up the plane, the film's throughline object."
+  },
+  {
+   "idx": 4,
+   "text": "Those flights are costly and leave holes in space and time.",
+   "intent": "stakes",
+   "emphasis": "holes",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "A grounded, slightly slower beat on the limitation the whole story answers."
+  },
+  {
+   "idx": 5,
+   "text": "So can a satellite and a neural network see where the planes don't fly?",
+   "intent": "hook",
+   "emphasis": "see",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The story question, leaning forward with a genuine upward lift; tag sits after the first word, never line-initial."
+  },
+  {
+   "idx": 6,
+   "text": "A team led out of the University of Alaska Fairbanks, with the Forest Service, tried.",
+   "intent": "setup",
+   "emphasis": "tried",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Credit the Alaska team with pride but evenly, and let the last word answer the question."
+  },
+  {
+   "idx": 7,
+   "text": "They built a deep learning model called a U-Net.",
+   "intent": "reveal",
+   "emphasis": "U-Net",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The celebratory lift: the tool itself, named brightly and clearly."
+  },
+  {
+   "idx": 8,
+   "text": "A picture squeezes down one side of the U and climbs the other as a map.",
+   "intent": "wry",
+   "emphasis": "climbs",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "A playful explainer image with a half-smile carried by the notes, quicker and lighter."
+  },
+  {
+   "idx": 9,
+   "text": "They trained it twice, on sharp three meter commercial images from PlanetScope,",
+   "intent": "setup",
+   "emphasis": "twice",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Lay out the two contenders calmly; the line runs on into the next so keep it open, no full stop feel."
+  },
+  {
+   "idx": 10,
+   "text": "and on free ten meter images from Europe's Sentinel-2.",
+   "intent": "setup",
+   "emphasis": "free",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "A small lift on free so sharp versus free registers as the film's contest."
+  },
+  {
+   "idx": 11,
+   "text": "On an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four.",
+   "intent": "stat",
+   "emphasis": "eighty",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Land the headline number with energy, a short beat, then the second figure set down plainly."
+  },
+  {
+   "idx": 12,
+   "text": "Their F one scores, balancing misses and false alarms, were point five three and point three six.",
+   "intent": "stat",
+   "emphasis": "five",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Careful and unrushed on the modest scores; the drop in energy is the honesty."
+  },
+  {
+   "idx": 13,
+   "text": "Sharp wins there. But that reference map was drawn by hand.",
+   "intent": "reveal",
+   "emphasis": "hand",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Give the winner its due brightly, a beat, then flip on the hand-drawn answer key."
+  },
+  {
+   "idx": 14,
+   "text": "Far from where they trained, the free model mapped damage more widely than the sharp one.",
+   "intent": "reveal",
+   "emphasis": "widely",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The reversal told with interest, not triumph, keeping room for the caution next."
+  },
+  {
+   "idx": 15,
+   "text": "Now the hard part. [short pause] Mapped more isn't proven right.",
+   "intent": "stakes",
+   "emphasis": "proven",
+   "energy": 2,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The Act 3 turn: lower, firmer and slower, a beat before the line so it lands as the film's honest test."
+  },
+  {
+   "idx": 16,
+   "text": "Out there, the study's summary gives no accuracy score.",
+   "intent": "stakes",
+   "emphasis": "no",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Plain fact delivered steady and clear; the absence is the point."
+  },
+  {
+   "idx": 17,
+   "text": "A looser map could send a plane chasing silver that isn't there.",
+   "intent": "wry",
+   "emphasis": "silver",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Dry callback to the opening image, a half-smile that keeps the caution human rather than sour."
+  },
+  {
+   "idx": 18,
+   "text": "Then again, the hand-drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stands.",
+   "intent": "reveal",
+   "emphasis": "misses",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The counter-turn, thoughtful and even, a slight lean on misses."
+  },
+  {
+   "idx": 19,
+   "text": "So the scores grade against a likely partial map.",
+   "intent": "stakes",
+   "emphasis": "partial",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "A quiet, considered conclusion that sets up the lift to the peak."
+  },
+  {
+   "idx": 20,
+   "text": "Both found damage beyond the flight lines, including a site not surveyed since twenty twenty.",
+   "intent": "reveal",
+   "emphasis": "beyond",
+   "energy": 5,
+   "tags": [],
+   "pause_before": false,
+   "why": "The celebratory peak: what the planes missed, said brightest, the year landing clean."
+  },
+  {
+   "idx": 21,
+   "text": "The authors call it a trade-off, and say models like this can complement the surveys.",
+   "intent": "setup",
+   "emphasis": "complement",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Settle into the authors' frame, warm and grounded, alongside rather than instead."
+  },
+  {
+   "idx": 22,
+   "text": "The map points. [short pause] The plane checks.",
+   "intent": "button",
+   "emphasis": "checks",
+   "energy": 4,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The line to land: two clean beats, confident and warm, the whole film in six words."
+  },
+  {
+   "idx": 23,
+   "text": "Next summer, where would you send the first flight?",
+   "intent": "button",
+   "emphasis": "first",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Direct, warm invitation to the viewer, a real question with a gentle rise."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, a documentary narrator with a bright, forward-leaning storyteller's energy: warm, grounded, quietly witty, every routine pause short\n### DIRECTOR'S NOTES\nStyle: warm, natural, conversational, quietly celebratory. Real admiration for a tool built in Alaska that can see where the survey planes don't fly, rising on the findings and brightest on damage beyond the flight lines. When the story turns to the hard part, lean in honestly and grounded, never sour and never hype. A light half-smile on the picture of the U and on chasing silver that isn't there. Every routine pause short.\nPace: MEASURED and unhurried, never padded. THIS IS A TWO MINUTE PIECE, about one hundred and twelve seconds, and the read must fill it, so let every sentence land and take only a quick breath at each period, never a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land. Land silver, leafminer, holes, tried, eighty, hand, proven, beyond and complement. The closing pair, The map points. The plane checks., is said plainly and warmly, two clean beats.\nTranscript:\nIn late summer, Interior Alaska's aspens turn silver.\nIt's the aspen leafminer. Tiny larvae tunnel inside the leaves.\nThe trees mostly survive, but grow slower.\nThe damage is tracked mostly by annual aerial surveys.\nThose flights are costly and leave holes in space and time.\nSo can a satellite and a neural network see where the planes don't fly?\nA team led out of the University of Alaska Fairbanks, with the Forest Service, tried.\nThey built a deep learning model called a U-Net.\nA picture squeezes down one side of the U and climbs the other as a map.\nThey trained it twice, on sharp three meter commercial images from PlanetScope,\nand on free ten meter images from Europe's Sentinel-2.\nOn an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four.\nTheir F one scores, balancing misses and false alarms, were point five three and point three six.\nSharp wins there. But that reference map was drawn by hand.\nFar from where they trained, the free model mapped damage more widely than the sharp one.\nNow the hard part. [short pause] Mapped more isn't proven right.\nOut there, the study's summary gives no accuracy score.\nA looser map could send a plane chasing silver that isn't there.\nThen again, the hand-drawn answer key. Both models mapped more damage than it shows, and the authors say it probably misses some stands.\nSo the scores grade against a likely partial map.\nBoth found damage beyond the flight lines, including a site not surveyed since twenty twenty.\nThe authors call it a trade-off, and say models like this can complement the surveys.\nThe map points. [short pause] The plane checks.\nNext summer, where would you send the first flight?"
+}

@@ -1,0 +1,90 @@
+{
+ "j1": {
+  "total": 7.13,
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 6.5,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.0,
+   "Sound design & mix": 7.0,
+   "VO–illustration sync & entertainment": 7.25,
+   "Accuracy & sourcing": 7.5,
+   "Alaska authenticity & cultural respect": 8.0,
+   "Writing & post quality": 7.5
+  },
+  "concrete_defects": [
+   "PLANETSCOPE/SENTINEL-2 tabs low contrast and wider than the tab",
+   "71.8s cream fuselage lower third, porthole cut at left",
+   "108-114s Yoo held through the trade-off beat",
+   "114-120s ending low on motion",
+   "81-86s flat olive band at the bottom",
+   "107.8s flat sky band above the overhead map",
+   "14.4s/119.6s tunnels past the leaf edge, cores beside the trunk",
+   "116.7s plate covers the Cub",
+   "repeated olive ground plane"
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "total": 7.41,
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.5,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.0,
+   "Sound design & mix": 7.0,
+   "VO–illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 8.0,
+   "Writing & post quality": 8.0
+  },
+  "concrete_defects": [
+   "71.8s tab wider than tab, empty cream lower third",
+   "67.2s duplicate test-region headers, low-contrast tabs, unplated MISSES/FALSE ALARMS",
+   "100.5s labels on grass, tracing covers a third of the board",
+   "repeated dark ground lower third",
+   "23.9s flat canopy circles",
+   "108-118s closing beats 7-9% change, opener 7.1%",
+   "22.9s question caption split mid-phrase"
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "total": 7.27,
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.5,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 6.5,
+   "Color & grade": 7.0,
+   "Typography & captions": 7.0,
+   "Sound design & mix": 7.0,
+   "VO–illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 7.0,
+   "Writing & post quality": 8.0
+  },
+  "concrete_defects": [
+   "4.8s leaf green under 'turn silver', opener 7.1%",
+   "Cub reads as low-wing at 89.7 and a tiny silhouette at 119.6, not a high-wing Super Cub",
+   "67.2s tab labels low contrast and clipped",
+   "71.8s porthole crop and empty lower third",
+   "recurring dead lower third",
+   "plates restate captions",
+   "108-120s closing near held",
+   "one sky and cloud set in every daylight shot"
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "sheet tab labels low contrast",
+  "dead lower third on ridge shots",
+  "closing beats low motion",
+  "71.8s porthole lower third",
+  "flat canopy texture"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "locked_story": {
+  "headline": "A UAF-led team trained a U-Net deep learning model (ResNet-50 backbone) to map aspen leafminer damage across Interior Alaska from satellites (Remote Sensing 18(23):4020, published November 23rd): on an independent test region the 3 m commercial PlanetScope model found more reference damage (true positive rate 0.80 vs 0.64, F1 0.53 vs 0.36) than the free 10 m Sentinel-2 model, but at distant sites Sentinel-2 mapped damage more extensively, and both found damage beyond the aerial survey flight lines, including a site not surveyed since 2020; the authors say such models complement, not replace, aerial surveys",
+  "found_at_rung": "in_window_sweep",
+  "note": "Science beat researcher found it via Crossref; the showrunner read the full abstract in the Crossref record (publisher deposit, created 2026-11-23). MDPI full text returned 403 to every fetch, so on-screen numbers are limited to the abstract. Background on the pest from the UAF Geophysical Institute Alaska Science Forum (Ned Rozell, July 31st, 2025). No outlet has covered the paper. dedupe FRESH on a distinctive entity set (first pass DUP was a token collision on 'forest' and 'sentinel' with the 11-16 lake ice film, a different subject).",
+  "date": "2026-11-23"
+ },
+ "rungs": [
+  {"rung": "in_window_sweep", "attempted": true, "candidates_found": 14, "note": "4 researchers (energy/data, science, fisheries/defense/rural, wildcard), about 77 WebSearch calls and many uncapped index fetches. All four called it a slow Thanksgiving and election-certification week. Alaska Beacon, akleg.gov, JBER and MDPI returned 403."},
+  {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 0, "note": "Covered inside round one: ADN, Alaska Public, KTOO, Alaska's News Source, Must Read Alaska, News-Miner, KYUK, KDLG, KUCB, KNOM, KMXT, KFSK, KBBI, Alaska Native News, UAF, GI, UAA, AVO, USGS, NOAA Fisheries, ADF&G, ANTHC, phys.org, Eos, arXiv."}
+ ],
+ "candidates": [
+  {"headline": "UAF-led deep learning maps aspen leafminer damage beyond aerial survey lines (Remote Sensing, November 23rd)", "verdict": "LOCKED", "why": "in window, deep learning load-bearing, Alaska-specific, primary source read (abstract), honest tradeoff and modest accuracy built in, no outlet coverage, fresh subject and register"},
+  {"headline": "AIDEA board signs Third Amended Resolution G26-07 on November 27th, up to $10M for Port MacKenzie land, after the governor-elect asked for a pause", "verdict": "runner-up", "why": "primary document, but the resolution never mentions data centers or AI; AIDEA covered 10-31, 11-13, 11-25"},
+  {"headline": "Alaska among 42 AGs objecting to Character.AI selling users' chats before the December 1st auction (TechCrunch, November 25th)", "verdict": "rejected", "why": "covered November 21st; the auction result after December 1st would be the new development"},
+  {"headline": "AI-generated images of Sen. Sullivan in a Right for Alaska PAC ad (ADN, November 26th)", "verdict": "rejected", "why": "AI is one sentence of a campaign-finance story, single source, airing date unknown"},
+  {"headline": "Senate passes BAAJA permitting bill 62-33 with data center provisions", "verdict": "rejected", "why": "no AI in Alaska coverage, runner-up already declined 11-28"},
+  {"headline": "Petersburg Assembly broadens data center moratorium 5-2, passes second reading 7-0 (KFSK, November 23rd)", "verdict": "rejected", "why": "covered November 7th, no AI in the source; final vote November 30th"},
+  {"headline": "Rural Health Transformation year two, $273M (Alaska Public, November 27th)", "verdict": "rejected", "why": "no AI in the new news; AI imaging overlaps the 11-26 film"},
+  {"headline": "Port MacKenzie rail could break ground next summer, 'coal-fired computing data center' (ADN/Beacon, November 21st)", "verdict": "rejected", "why": "data center line goes beyond its own linked source"},
+  {"headline": "Southcentral gas exchange steadies winter supply (ADN, November 22nd)", "verdict": "rejected", "why": "no AI"},
+  {"headline": "AIDEA $10M equity in Augustine geothermal (MRAK, November 23rd)", "verdict": "rejected", "why": "no AI"},
+  {"headline": "FAU semi-supervised beluga drone detector (Alaska Native News, November 24th)", "verdict": "rejected", "why": "no Alaska data or partner"},
+  {"headline": "Alaska Earthquake Center tsunami hazard web app (ADN/Beacon, November 28th)", "verdict": "rejected", "why": "no AI"},
+  {"headline": "Port Clarence airstrip, Bering Straits Native Corporation (KNOM, November 25th)", "verdict": "rejected", "why": "no AI or drones"},
+  {"headline": "YK Delta Historical Archive digitization (KYUK, November 25th)", "verdict": "rejected", "why": "no AI or OCR mentioned"}
+ ]
+}

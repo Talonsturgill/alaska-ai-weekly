@@ -1,0 +1,22 @@
+Two deep learning models found aspen damage at an Interior Alaska site not surveyed since 2020.
+Flights are the scarce part. A free satellite map could decide where they go.
+
+The damage comes from the aspen leafminer. The larvae of a tiny moth tunnel inside the leaves and turn them silver in late summer. The trees mostly survive. They grow slower.
+
+Today the damage is tracked mostly by annual aerial surveys. The paper calls those flights costly and logistically constrained, with holes in space and in time.
+
+A UAF-led team working with the U.S. Forest Service trained a U-Net on satellite images. They trained it twice. Once on sharp 3 meter PlanetScope images that cost money. Once on free 10 meter Sentinel-2 images. The study is in Remote Sensing, out November 23rd.
+
+On an independent test region the sharp model found 80 percent of the damage on the reference map. The free one found 64 percent. Their F1 scores were 0.53 and 0.36.
+
+Both models also found damage beyond the survey flight lines.
+
+Far from where they trained, the free model mapped damage more widely. The abstract gives no accuracy score out there. Wider isn't proven right. A map that reaches further could also send a plane after silver that isn't there.
+
+The answer key has its own limit. Both models mapped more damage than the hand-drawn reference map, which the authors say probably misses some stands. So the scores grade against a likely partial map.
+
+The authors call it a trade-off and say models like this can complement aerial surveys. The bigger shift is who steers the season. Survey flights are costly and logistically constrained, per the paper. A free map the paper says can be continuous could choose where they go, as long as the plane checks what the map flagged.
+
+Would you spend next summer's survey flights where the free map points, or on the lines flown before?
+
+#Alaska #MachineLearning #RemoteSensing #ForestHealth

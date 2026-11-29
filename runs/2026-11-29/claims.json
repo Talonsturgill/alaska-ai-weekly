@@ -1,0 +1,337 @@
+{
+ "run_date": "2026-11-29",
+ "fact_check_verdict": "PASS WITH CONDITIONS. One adversarial validator: every quoted abstract phrase EXACT in the Crossref deposit, OpenAlex an independent second copy (same figures, date 2026-11-23, authors, Sahoo of UAF corresponding). MDPI and doi.org 403. c7 reworded (banned word), c11 to a share of the reference map's damage (no 'patches'), c12 F1 described as hits against false alarms, c19 'a large share' not 'mostly'. c3 to c5 rest on the UAF Geophysical Institute Alaska Science Forum alone (background). No press release or news coverage of the paper found. Absences are phrased 'the abstract doesn't say'.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "It's in the journal Remote Sensing, out November twenty-third.",
+   "on_screen": "REMOTE SENSING · NOVEMBER 23RD",
+   "source": "https://www.mdpi.com/2072-4292/18/23/4020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "Crossref record, labelled non-quotation: Remote Sensing 18(23):4020, published 2026-11-23, DOI 10.3390/rs18234020",
+   "requires": [
+    "ordinal date, no year on screen"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "A team led out of the University of Alaska Fairbanks, with the Forest Service.",
+   "on_screen": "UAF-LED TEAM · WITH THE U.S. FOREST SERVICE",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "Crossref record, labelled non-quotation: first and second authors Sahoo and Panda, University of Alaska Fairbanks; co-author Hutten, USDA Forest Service, Juneau; co-authors from UAF IARC and the University of Tennessee",
+   "requires": [
+    "UAF-led, not UAF-only"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c3",
+   "status": "verified-single-primary-background",
+   "spoken": "The aspen leafminer is a tiny moth whose larvae tunnel inside aspen leaves and turn them silvery.",
+   "on_screen": "ASPEN LEAFMINER · LARVAE TUNNEL INSIDE THE LEAF",
+   "source": "https://www.gi.alaska.edu/alaska-science-forum/war-within-aspen-leaves",
+   "second_source": "https://www.gi.alaska.edu/alaska-science-forum/war-within-aspen-leaves",
+   "verbatim_source": "\"moth larvae that stencil the surfaces of aspen leaves with their transparent tracks\"",
+   "requires": [
+    "silvery from a distance is the Science Forum's description"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c4",
+   "status": "verified-single-primary-background",
+   "spoken": "In late summer, Interior Alaska's aspens turn silver.",
+   "on_screen": "ASPENS TURN SILVER · LATE SUMMER",
+   "source": "https://www.gi.alaska.edu/alaska-science-forum/war-within-aspen-leaves",
+   "second_source": "https://www.gi.alaska.edu/alaska-science-forum/war-within-aspen-leaves",
+   "verbatim_source": "\"Interior aspen trees have shimmered with these pale leaves in late summers since at least 2003.\"",
+   "requires": [
+    "late summer, recurring since at least 2003 per the Science Forum"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c5",
+   "status": "verified-single-primary-background",
+   "spoken": "The trees mostly survive, but grow slower.",
+   "on_screen": "MOSTLY SURVIVE · GROW SLOWER · PER ALASKA SCIENCE FORUM",
+   "source": "https://www.gi.alaska.edu/alaska-science-forum/war-within-aspen-leaves",
+   "second_source": "https://www.gi.alaska.edu/alaska-science-forum/war-within-aspen-leaves",
+   "verbatim_source": "\"There's no question they cause important tree- and stand-level effects, like less CO2 uptake and lower growth rates,\" ... \"But they haven't killed many outright.\"",
+   "requires": [
+    "quote attributed to Diane Wagner via the Alaska Science Forum, July 2025",
+    "lower growth rates, not death"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "Today the damage is tracked mostly from airplanes, in annual aerial surveys.",
+   "on_screen": "ANNUAL AERIAL DETECTION SURVEYS",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"Current monitoring relies heavily on annual Aerial Detection Surveys (ADS)\"",
+   "requires": [],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c7",
+   "status": "verified-reworded",
+   "spoken": "Those flights are costly and logistically limited, and they leave holes in the record, in space and in time.",
+   "on_screen": "COSTLY · HOLES IN SPACE AND TIME · PER THE PAPER",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"which are costly and logistically constrained and result in spatial and temporal gaps in monitoring\"",
+   "requires": [
+    "per the paper"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "So the team built a deep learning model, a U-Net, to find the damage in satellite images automatically.",
+   "on_screen": "DEEP LEARNING · U-NET",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"we developed a scalable, deep learning-based framework to automatically map ALM damage across Interior Alaska using a U-Net architecture with a ResNet-50 backbone\"",
+   "requires": [],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "They trained it twice, once on sharp three meter commercial images from PlanetScope.",
+   "on_screen": "PLANETSCOPE · 3 M · COMMERCIAL",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"one trained on high-resolution (3 m) commercial PlanetScope imagery\"",
+   "requires": [],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "And once on free ten meter images from Europe's Sentinel-2.",
+   "on_screen": "SENTINEL-2 · 10 M · FREE",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"the other on moderate-resolution (10 m) open-access Sentinel-2 imagery\"",
+   "requires": [
+    "open-access may be said as free"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c11",
+   "status": "verified-reworded",
+   "spoken": "On an independent test region, the sharp model found eighty percent of the reference map's damage. The free one, sixty-four.",
+   "on_screen": "80% OF REFERENCE DAMAGE",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"At an independent test region, the PlanetScope workflow detected more of the reference damage (true positive rate 0.80 vs. 0.64)\"",
+   "requires": [
+    "true positive rate against the reference map, not against all damage",
+    "independent test region",
+    "a share of the reference map's damage, never patches or all damage",
+    "shown under the INDEPENDENT TEST REGION header with 64% beside the free model's sheet"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c12",
+   "status": "verified-reworded",
+   "spoken": "Their F one scores, balancing misses and false alarms, were point five three and point three six.",
+   "on_screen": "TEST REGION · F1 0.53 VS 0.36",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"and achieved a higher F1 score (0.53 vs. 0.36)\"",
+   "requires": [
+    "test region"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "Both models mapped more damage than the hand-drawn reference map, which the authors say probably misses some stands.",
+   "on_screen": "BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"Both workflows mapped more damage than the manually digitized reference, which probably does not capture all affected stands\"",
+   "requires": [
+    "probably, the authors' word"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "Far from where they trained, the free Sentinel model mapped damage more widely than the sharp one.",
+   "on_screen": "DISTANT SITES · SENTINEL-2 MAPPED MORE",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"At spatially distant sites, the Sentinel-2 workflow mapped damage more extensively than the PlanetScope workflow\"",
+   "requires": [
+    "mapped more extensively, not proven more accurate",
+    "no adjacent line may call it better, more accurate or more reliable; the abstract gives no accuracy at distant sites"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "And both found damage beyond the survey flight lines.",
+   "on_screen": "DAMAGE BEYOND THE FLIGHT LINES",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"both detected damage beyond ADS flight lines\"",
+   "requires": [],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary",
+   "spoken": "Including at a site not surveyed since twenty twenty.",
+   "on_screen": "A SITE NOT SURVEYED SINCE 2020",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"including at a site not surveyed since 2020\"",
+   "requires": [
+    "site unnamed in the abstract"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary",
+   "spoken": "The authors call it a trade-off between the two.",
+   "on_screen": "A TRADE-OFF · PER THE AUTHORS",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"These results show a trade-off between the two workflows\"",
+   "requires": [
+    "never say what the trade-off is as if quoting the paper"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c18",
+   "status": "verified-primary",
+   "spoken": "And they say models like this can complement the aerial surveys, with continuous maps.",
+   "on_screen": "\"CAN COMPLEMENT AERIAL SURVEYS\" · PER THE PAPER",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"such models can complement aerial surveys by providing continuous, landscape-level maps of ALM damage\"",
+   "requires": [
+    "complement, not replace",
+    "keep the modal can"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c19",
+   "status": "verified-reworded",
+   "spoken": "A large share of what they flagged fell in deciduous and mixed forest, the forest types aspen belongs to.",
+   "on_screen": "A LARGE SHARE IN DECIDUOUS AND MIXED FOREST",
+   "source": "https://api.crossref.org/works/10.3390/rs18234020",
+   "second_source": "https://api.openalex.org/works/doi:10.3390/rs18234020",
+   "verbatim_source": "\"a large share of their detections fell within deciduous and mixed forest\"",
+   "requires": [
+    "a large share, not all; where aspen grows is narration framing"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "fact": "ROC AUC 0.89 vs 0.75",
+   "reason": "third accuracy metric, density"
+  },
+  {
+   "id": "r2",
+   "fact": "ResNet-50 backbone",
+   "reason": "jargon; U-Net named instead"
+  },
+  {
+   "id": "r3",
+   "fact": "larvae kill each other, leaf damage averages about 65 percent (Wagner)",
+   "reason": "off the story question"
+  },
+  {
+   "id": "r4",
+   "fact": "funders USDA NIFA, USGS, DOE, Troth Yeddha' fellowship",
+   "reason": "density"
+  }
+ ],
+ "cut": [
+  {
+   "id": "x1",
+   "fact": "area mapped, acres, site names",
+   "reason": "full text 403; abstract gives none"
+  }
+ ]
+}
