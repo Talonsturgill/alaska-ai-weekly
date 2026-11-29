@@ -35,7 +35,7 @@ export const UN = {
   leaf: '#7FA35A', leafL: '#A9C477', leafD: '#4E6E38',
   bark: '#EDEBE2', barkD: '#B9B6AA',
   magenta: '#C43A7A', magentaD: '#8C2556', magentaL: '#E77AAA',
-  pending: '#8A9096',
+  pending: '#D3D8DC',
   lime: '#B8E04A', brick: '#C2452D',
   sky: '#BFD6E2', skyHi: '#8DB6CF',
   gravel: '#B9AE98', gravelD: '#8E846F', river: '#6F9AA8',
