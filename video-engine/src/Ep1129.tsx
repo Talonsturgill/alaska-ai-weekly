@@ -197,7 +197,7 @@ const Ridge: React.FC<{f: number; y?: number; seed?: number}> = ({f, y = 1320, s
 /** THE CUB, flying, with its magenta dashed flight line trailing behind it. dir = heading in degrees (0 = right). */
 const Cub: React.FC<{f: number; x: number; y: number; s?: number; facing?: 1 | -1; fuel?: number; gauge?: boolean}> = ({f, x, y, s = 0.6, facing = 1, fuel = 0.8, gauge = false}) => (
   <g>
-    <BushPlane x={x} y={y} scale={s} f={f} facing={facing} mode="fly" body={UN.magenta} />
+    <BushPlane x={x} y={y} scale={s} f={f} facing={facing} mode="fly" body={UN.magenta} tail="" />
     {gauge && (() => {
       const gx = x + 30 * s * facing, gy = y - 92 * s;
       const a = -150 + 120 * clamp01(fuel);
@@ -225,13 +225,13 @@ const DashLine: React.FC<{d: string; f: number; p?: number; w?: number; color?: 
 
 /** THE BASIN from above: green Interior with the Tanana bending through, canopy texture, silver only where `silverBand` says. */
 const BASIN_LINE_X = 540;
-const Basin: React.FC<{f: number; fog?: number; band?: number; rings?: number; seed?: number; cabin?: number; tag?: number; lineBend?: number}> =
-({f, fog = 0, band = 1, rings = 0, seed = 7, cabin = 0, tag = 0, lineBend = 0}) => {
+const Basin: React.FC<{f: number; fog?: number; band?: number; rings?: number; seed?: number; cabin?: number; tag?: number; lineBend?: number; noLine?: boolean; ringPts2?: {x: number; y: number; r: number}[]}> =
+({f, fog = 0, band = 1, rings = 0, seed = 7, cabin = 0, tag = 0, lineBend = 0, noLine = false, ringPts2}) => {
   const cells = [];
   for (let i = 0; i < 26; i++) for (let j = 0; j < 40; j++) {
-    const x = -60 + i * 46 + (j % 2) * 23, y = 380 + j * 42;
+    const x = -60 + i * 46 + (j % 2) * 23 + 14 * (h01(seed + 3, i * 40 + j) - 0.5), y = 380 + j * 42 + 12 * (h01(seed + 5, i * 40 + j) - 0.5);
     const v = h01(seed + i, j);
-    cells.push(<circle key={`${i}-${j}`} cx={x} cy={y} r={20 + 6 * v} fill={v < 0.45 ? UN.spruce : v < 0.8 ? UN.leafD : UN.leaf} stroke={INK} strokeWidth={1.2} opacity={0.95} />);
+    cells.push(<circle key={`${i}-${j}`} cx={x} cy={y} r={14 + 16 * v} fill={v < 0.45 ? UN.spruce : v < 0.8 ? UN.leafD : UN.leaf} stroke={INK} strokeWidth={1.2} opacity={0.95} />);
   }
   const river = 'M -80 760 C 200 700 260 980 520 1040 S 900 1180 1160 1110';
   const bandStands = Array.from({length: 9}).map((_, i) => ({x: BASIN_LINE_X - 30 + 60 * h01(seed + 9, i), y: 520 + i * 120}));
@@ -247,7 +247,6 @@ const Basin: React.FC<{f: number; fog?: number; band?: number; rings?: number; s
       <path d={river} stroke={UN.river} strokeWidth={50} fill="none" />
       <path d={river} stroke="#A9C6D0" strokeWidth={8} fill="none" strokeDasharray="30 50" strokeDashoffset={-f * 0.8} opacity={0.7} />
       {/* observed silver only under the line */}
-      {bandStands.map((q, i) => <SilverBlob key={i} cx={q.x} cy={q.y} rx={26} ry={18} seed={seed + i} f={f} p={band * lin(f, i * 3, 10)} />)}
       {/* fog of the unknown on both sides */}
       {fog > 0.01 && [0, 1].map((sd) => (
         <g key={sd} opacity={fog * 0.82}>
@@ -265,10 +264,12 @@ const Basin: React.FC<{f: number; fog?: number; band?: number; rings?: number; s
           <rect x={-34} y={-10} width={68} height={42} fill="#7A5A3E" stroke={INK} strokeWidth={3} />
           <path d="M -44 -8 L 0 -40 L 44 -8 Z" fill="#5A4A3A" stroke={INK} strokeWidth={3} />
           <rect x={-22} y={0} width={20} height={16} fill={tag > 0.5 ? UN.plate : '#CFC8B6'} stroke={INK} strokeWidth={2} />
+          {tag > 0.5 && <text x={-12} y={12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={8} fill={UN.spruceD}>2020</text>}
         </g>
       )}
-      {rings > 0.01 && ringPts.map((q, i) => <PendingRing key={i} x={q.x} y={q.y} r={22} f={f} p={rings * lin(f, i * 2, 8)} />)}
-      <DashLine d={lineD} f={f} w={8} />
+      {rings > 0.01 && (ringPts2 ?? ringPts.map((q) => ({...q, r: 22}))).map((q, i) => <PendingRing key={i} x={q.x} y={q.y} r={q.r} f={f} p={rings * lin(f, i * 2, 8)} />)}
+      {!noLine && <DashLine d={lineD} f={f} w={8} />}
+      {!noLine && band > 0.01 && bandStands.map((q, i) => <SilverBlob key={`b${i}`} cx={q.x} cy={q.y} rx={26} ry={18} seed={seed + i} f={f} p={band * lin(f, i * 3, 10)} />)}
     </g>
   );
 };
@@ -327,7 +328,8 @@ const S1: React.FC<SceneProps> = ({p}) => {
         </HeldTravel>
         {/* the increment cores from a live trunk */}
         <g opacity={focus}>
-          <Cores p={easeIO(f, p.b(5) + 18, 30)} x={880} y={1090} />
+          <g data-band="ok"><rect x={960} y={300} width={160} height={1060} fill={UN.bark} stroke={INK} strokeWidth={5} />{[420, 640, 900, 1180].map((ly) => <path key={ly} d={`M 975 ${ly} q 30 -14 60 0`} stroke={INK} strokeWidth={4} fill="none" />)}</g>
+          <Cores p={easeIO(f, p.b(5) + 18, 30)} x={960} y={1060} />
         </g>
         <Plate text="INTERIOR ALASKA" y={1240} p={ease(f, 2, 14) * win(f, 0, p.b(2))} tone="dark" />
         <Plate text="ASPENS TURN SILVER · LATE SUMMER" y={1170} p={ease(f, p.b(2), 12) * win(f, p.b(2), p.b(3))} />
@@ -354,10 +356,10 @@ const S2: React.FC<SceneProps> = ({p}) => {
         {space > 0.02 && (
           <g opacity={space}>
             <IdleFigure f={f} x={300} footY={520} h={160} seed={21} cues={[p.b(10), p.b(11)]}>
-              <SatelliteEye frame={f} x={300} y={440} scale={0.5} emotion="searching" scanCone={0.6 * space} />
+              <SatelliteEye lensColor="#FFC94A" frame={f} x={300} y={440} scale={0.5} emotion="searching" scanCone={0.6 * space} />
             </IdleFigure>
             <IdleFigure f={f} x={780} footY={520} h={160} seed={22} cues={[p.b(10), p.b(11)]}>
-              <SatelliteEye frame={f} x={780} y={440} scale={0.5} facing={-1} emotion="searching" scanCone={0.6 * space} />
+              <SatelliteEye lensColor="#37e0d8" coneColor="#37e0d8" frame={f} x={780} y={440} scale={0.5} facing={-1} emotion="searching" scanCone={0.6 * space} />
             </IdleFigure>
             {/* the neural-network lattice blinking between the beams */}
             {Array.from({length: 7}).map((_, i) => {
@@ -494,10 +496,10 @@ const S5: React.FC<SceneProps> = ({p}) => {
         )}
         {/* the two eyes, with the ghost U glyph doubling, one per eye */}
         <IdleFigure f={f} x={300} footY={700} h={220} seed={31} cues={[p.b(17)]}>
-          <SatelliteEye frame={f} x={300} y={600} scale={0.75} emotion={f > p.b(17) ? 'found' : 'searching'} eyeLock={ease(f, p.b(17), 20)} scanCone={0.7} />
+          <SatelliteEye lensColor="#FFC94A" frame={f} x={300} y={600} scale={0.75} emotion={f > p.b(17) ? 'found' : 'searching'} eyeLock={ease(f, p.b(17), 20)} scanCone={0.7} />
         </IdleFigure>
         <IdleFigure f={f} x={780} footY={700} h={220} seed={32} cues={[p.b(18), p.b(42)]}>
-          <SatelliteEye frame={f} x={780} y={600} scale={0.75} facing={-1} emotion={f > p.b(18) ? 'found' : 'searching'} eyeLock={ease(f, p.b(18), 20)} scanCone={0.9} />
+          <SatelliteEye lensColor="#37e0d8" coneColor="#37e0d8" frame={f} x={780} y={600} scale={0.75} facing={-1} emotion={f > p.b(18) ? 'found' : 'searching'} eyeLock={ease(f, p.b(18), 20)} scanCone={0.9} />
         </IdleFigure>
         {/* price tag and FREE card */}
         <g transform={`translate(360 650) rotate(${12 * Math.sin(f / 9)})`}><line x1={0} y1={0} x2={0} y2={40} stroke={INK} strokeWidth={3} /><rect x={-26} y={40} width={52} height={30} rx={4} fill="#F2D06A" stroke={INK} strokeWidth={3} /><circle cx={-16} cy={48} r={3} fill={INK} /></g>
@@ -506,7 +508,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           const g = ease(f, p.b(17) + 6 * i, 14);
           return <text key={i} x={x} y={520} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={36} fill={UN.enamel} opacity={g * 0.85} stroke={INK} strokeWidth={1.5}>U</text>;
         })}
-        <Plate text="PLANETSCOPE · 3 M · COMMERCIAL" x={330} y={790} size={20} p={ease(f, p.b(17) + 8, 12)} />
+        <Plate text="PLANETSCOPE · 3 M · COMMERCIAL" x={330} y={790} size={20} p={ease(f, p.b(17) + 46, 12)} />
         <Plate text="SENTINEL-2 · 10 M · FREE" x={770} y={860} size={20} p={ease(f, p.b(18) + 6, 12)} />
       </SVG>
     </Frame>
@@ -570,41 +572,48 @@ const RefSheet: React.FC<{f: number; x: number; y: number; s?: number; hits?: nu
 /** the driftwood seesaw and the F1 dial. needles 0..1 drive the arrival, dashed turns them dashed. */
 const Seesaw: React.FC<{f: number; x: number; y: number; load?: number; n1?: number; n2?: number; v1?: number; v2?: number; dashed?: number; maybe?: number}> =
 ({f, x, y, load = 0, n1 = 0, n2 = 0, v1 = 0.53, v2 = 0.36, dashed = 0, maybe = 0}) => {
-  const tilt = -4 * load + 2 * Math.sin(f / 14) * load;
+  const tilt = 1.5 * Math.sin(f / 14) * load;
   const ang = (v: number) => Math.PI + v * Math.PI;
-  const swing1 = n1 < 1 ? 0.2 + 0.6 * Math.abs(Math.sin(f / 7)) : v1;
-  const swing2 = n2 < 1 ? 0.2 + 0.6 * Math.abs(Math.sin(f / 9 + 1)) : v2;
+  // each needle rests at 0 and springs to its own value; it never visits a value it doesn't hold
+  const a1 = v1 * spring(clamp01(n1)), a2 = v2 * spring(clamp01(n2));
   return (
     <g transform={`translate(${x} ${y})`}>
       <ContactShadow cx={0} cy={60} rx={260} ry={16} opacity={0.4} />
-      <path d="M -40 58 L 0 0 L 40 58 Z" fill="#8A6A44" stroke={INK} strokeWidth={5} />
+      <path d="M -40 58 L 0 0 L 40 58 Z" fill="#6E5A44" stroke={INK} strokeWidth={5} />
       <g transform={`rotate(${tilt})`}>
-        <rect x={-280} y={-18} width={560} height={22} rx={10} fill="#A88A5E" stroke={INK} strokeWidth={5} />
-        {/* misses (empty tokens) on the left, false-alarm buzzers on the right */}
-        {Array.from({length: 5}).map((_, i) => <circle key={i} cx={-250 + i * 34} cy={-38 - (i % 2) * 20} r={15} fill="none" stroke={UN.plate} strokeWidth={4} opacity={clamp01(load * 5 - i)} />)}
-        {Array.from({length: 6}).map((_, i) => {
+        <rect x={-280} y={-18} width={560} height={22} rx={10} fill="#8C7656" stroke={INK} strokeWidth={5} />
+        {[0, 1, 2, 3].map((i) => <path key={`g${i}`} d={`M ${-260 + i * 140} -10 q 40 -4 90 0`} stroke="#5E4A34" strokeWidth={2} fill="none" />)}
+        {/* misses (empty grey sockets) on the left, false-alarm buzzers on the right: schematic, equal piles */}
+        {Array.from({length: 4}).map((_, i) => <rect key={i} x={-258 + i * 38} y={-58 - (i % 2) * 18} width={28} height={28} rx={4} fill="#5E6870" stroke={INK} strokeWidth={3} opacity={clamp01(load * 4 - i)} />)}
+        {Array.from({length: 4}).map((_, i) => {
           const m = i === 0 ? clamp01(maybe) : 0;
           return (
-            <g key={i} transform={`translate(${110 + i * 30} ${-36 - (i % 2) * 20})`} opacity={clamp01(load * 6 - i)}>
+            <g key={i} transform={`translate(${130 + i * 36} ${-40 - (i % 2) * 18})`} opacity={clamp01(load * 4 - i)}>
               {m < 0.5 ? <><circle r={14} fill={UN.brick} stroke={INK} strokeWidth={3} /><path d="M -5 -5 L 5 5 M 5 -5 L -5 5" stroke="#FFFFFF" strokeWidth={3} /></>
-                : <circle r={14} fill="none" stroke={UN.lime} strokeWidth={4} strokeDasharray="5 4" />}
+                : <circle r={14} fill="none" stroke={UN.pending} strokeWidth={4} strokeDasharray="5 4" />}
             </g>
           );
         })}
       </g>
+      <text x={-200} y={40} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={UN.plate}>MISSES</text>
+      <text x={190} y={40} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={UN.plate}>FALSE ALARMS</text>
       {/* the dial above the pivot */}
       <g transform="translate(0 -110)">
         <path d="M -120 0 A 120 120 0 0 1 120 0 Z" fill={UN.plate} stroke={INK} strokeWidth={5} />
-        {[0, 0.25, 0.5, 0.75, 1].map((t) => <line key={t} x1={Math.cos(ang(t)) * 100} y1={Math.sin(ang(t)) * 100} x2={Math.cos(ang(t)) * 116} y2={Math.sin(ang(t)) * 116} stroke={INK} strokeWidth={3} />)}
-        <text x={-108} y={22} fontFamily={MONO} fontWeight={800} fontSize={18} fill={UN.spruceD}>0</text>
-        <text x={100} y={22} fontFamily={MONO} fontWeight={800} fontSize={18} fill={UN.spruceD}>1</text>
-        {[{v: swing1, c: UN.spruce, on: n1 > 0 || load > 0}, {v: swing2, c: UN.enamelD, on: n2 > 0 || load > 0}].map((nd, i) => nd.on ? (
-          <line key={i} x1={0} y1={0} x2={Math.cos(ang(nd.v)) * 96} y2={Math.sin(ang(nd.v)) * 96} stroke={nd.c} strokeWidth={7} strokeLinecap="round" />
-        ) : null)}
+        {[0, 0.25, 0.5, 0.75, 1].map((tk) => <line key={tk} x1={Math.cos(ang(tk)) * 100} y1={Math.sin(ang(tk)) * 100} x2={Math.cos(ang(tk)) * 116} y2={Math.sin(ang(tk)) * 116} stroke={INK} strokeWidth={3} />)}
+        <text x={-96} y={-8} fontFamily={MONO} fontWeight={800} fontSize={16} fill={UN.spruceD}>0</text>
+        <text x={86} y={-8} fontFamily={MONO} fontWeight={800} fontSize={16} fill={UN.spruceD}>1</text>
+        {dashed > 0.5 && (
+          <g transform="translate(0 -30)">
+            <rect x={-56} y={-14} width={112} height={26} rx={4} fill="none" stroke="#3A3A3A" strokeWidth={2} strokeDasharray="5 3" />
+            <text x={0} y={5} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill="#3A3A3A">PROBABLY</text>
+          </g>
+        )}
+        {load > 0 && <line x1={0} y1={0} x2={Math.cos(ang(a1)) * 96} y2={Math.sin(ang(a1)) * 96} stroke={UN.spruce} strokeWidth={7} strokeLinecap="round" />}
+        {load > 0 && <line x1={0} y1={0} x2={Math.cos(ang(a2)) * 96} y2={Math.sin(ang(a2)) * 96} stroke="#3E8E9A" strokeWidth={7} strokeLinecap="round" />}
         <circle r={10} fill={INK} />
-        {dashed > 0.5 && <text x={0} y={-56} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill="none" stroke="#3A3A3A" strokeWidth={1.6} strokeDasharray="4 3">PROBABLY</text>}
-        {n1 >= 1 && <text x={Math.cos(ang(v1)) * 60 - 36} y={Math.sin(ang(v1)) * 60 - 8} fontFamily={MONO} fontWeight={800} fontSize={20} fill={UN.spruce}>0.53</text>}
-        {n2 >= 1 && <text x={Math.cos(ang(v2)) * 60 - 56} y={Math.sin(ang(v2)) * 60 + 8} fontFamily={MONO} fontWeight={800} fontSize={20} fill={UN.enamelD}>0.36</text>}
+        {n1 >= 1 && <text x={62} y={-14} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={UN.spruceD} stroke={UN.plate} strokeWidth={4} paintOrder="stroke">0.53</text>}
+        {n2 >= 1 && <text x={-62} y={-14} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill="#2A6670" stroke={UN.plate} strokeWidth={4} paintOrder="stroke">0.36</text>}
       </g>
     </g>
   );
@@ -618,7 +627,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
       <SVG>
         <RidgeWorld f={f} cub={false} seed={17} />
         {/* the Cub's line at the horizon, running past the test region */}
-        <DashLine d="M -60 700 L 1140 690" f={f} w={4} />
+        <DashLine d="M -60 596 L 1140 590" f={f} w={5} />
         <Yoo f={f} x={130} y={1290} s={0.62} emotion="curious" look={0.8} cues={[p.b(20), p.b(21), p.b(40)]} point={0.4} label={false} />
         <HeldTravel f={f} x={160} y={620} w={820} h={420} mode="shadow">
           <g transform={`translate(0 ${(1 - open) * -60})`} opacity={open}>
@@ -626,11 +635,9 @@ const S6: React.FC<SceneProps> = ({p}) => {
             <RefSheet f={f} x={590} y={660} s={0.82} hits={lin(f, p.b(21), 40)} hitN={16} falses={FALSE_FREE} fp={lin(f, p.b(21) + 20, 30)} lift={0} title="SENTINEL-2" seed={1} />
           </g>
         </HeldTravel>
-        <Plate text="20 OF 25" x={374} y={1010} size={20} p={ease(f, p.b(20) + 50, 10)} tone="dark" />
-        <Plate text="16 OF 25" x={754} y={1010} size={20} p={ease(f, p.b(21) + 30, 10)} tone="dark" />
-        <Plate text="80% OF REFERENCE DAMAGE" x={330} y={1070} size={20} p={ease(f, p.b(20), 10)} />
-        <Plate text="64%" x={760} y={1070} size={20} p={ease(f, p.b(21), 10)} />
-        <Seesaw f={f} x={600} y={1270} load={lin(f, p.b(22), 30)} n1={f > p.b(40) ? 1 : 0} n2={f > p.b(40) + 36 ? 1 : 0} />
+        <Plate text="80% OF REFERENCE DAMAGE" x={330} y={1040} size={20} p={ease(f, p.b(20), 10)} />
+        <Plate text="64% OF REFERENCE DAMAGE" x={760} y={1040} size={20} p={ease(f, p.b(21), 10)} />
+        <Seesaw f={f} x={600} y={1270} load={lin(f, p.b(22), 30)} n1={lin(f, p.b(40), 16)} n2={lin(f, p.b(40) + 36, 16)} />
         <Plate text="INDEPENDENT TEST REGION" y={530} p={ease(f, 4, 12)} />
         <Plate text="F1 · MISSES VS FALSE ALARMS" x={300} y={600} size={22} p={ease(f, p.b(22), 10) * win(f, p.b(22), p.b(40))} />
         <Plate text="TEST REGION · F1 0.53 VS 0.36" x={760} y={600} size={22} p={ease(f, p.b(40), 10)} tone="dark" />
@@ -647,22 +654,26 @@ const S7: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} bg={UN.steel} cam={() => ({z: lerp(1.0, 1.35, push), fx: lerp(540, 680, push), fy: lerp(960, 1100, push)})}>
       <SVG>
         <RidgeWorld f={f} cub={false} seed={19} />
-        <HeldTravel f={f} x={190} y={560} w={600} h={680} mode="shadow"><RefSheet f={f} x={200} y={620} s={1.4} hits={1} hitN={20} falses={FALSE_SHARP} fp={1} lift={1 + 0.1 * Math.sin(f / 5)} title="PLANETSCOPE" seed={1} /></HeldTravel>
+        <HeldTravel f={f} x={190} y={560} w={600} h={680} mode="shadow"><RefSheet f={f} x={200} y={620} s={1.4} hits={1} hitN={20} falses={FALSE_SHARP} fp={1} lift={1.9 + 0.25 * Math.sin(f / 5)} title="PLANETSCOPE" seed={1} /></HeldTravel>
         <IdleFigure f={f} x={260} footY={600} h={160} seed={41} cues={[p.b(23)]}>
           <g transform={`rotate(${-18 * ease(f, p.b(23), 14) * (1 - ease(f, p.b(23) + 30, 14))} 260 520)`}>
-            <SatelliteEye frame={f} x={260} y={520} scale={0.45} emotion="found" eyeLock={1} />
+            <SatelliteEye lensColor="#FFC94A" frame={f} x={260} y={520} scale={0.45} emotion="found" eyeLock={1} />
           </g>
         </IdleFigure>
         {f > p.b(23) + 8 && (
           <g transform={`translate(660 ${lerp(380, 560, spring(lin(f, p.b(23) + 8, 18)))})`}>
-            <path d="M -14 0 L -24 46 L -6 36 L 0 50 L 6 36 L 24 46 L 14 0 Z" fill={UN.lime} stroke={INK} strokeWidth={3} />
+            <path d="M -14 0 L -24 46 L -6 36 L 0 50 L 6 36 L 24 46 L 14 0 Z" fill="#D9A520" stroke={INK} strokeWidth={3} />
             <circle r={20} fill="#F2D06A" stroke={INK} strokeWidth={4} />
           </g>
         )}
       </SVG>
       {/* the porthole ring we look through */}
       <SVG>
-        <path data-band="ok" d="M -80 -80 L 1160 -80 L 1160 2000 L -80 2000 Z M 540 380 a 480 480 0 1 0 0.1 0 Z" fill={UN.enamel} fillRule="evenodd" />
+        <defs><linearGradient id="enam7" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor={UN.enamelL} /><stop offset="0.5" stopColor={UN.enamel} /><stop offset="1" stopColor={UN.enamelS} /></linearGradient></defs>
+        <path data-band="ok" d="M -80 -80 L 1160 -80 L 1160 2000 L -80 2000 Z M 540 380 a 480 480 0 1 0 0.1 0 Z" fill="url(#enam7)" fillRule="evenodd" />
+        {[180, 260, 1460, 1540].map((ry) => <g key={ry} data-band="ok">{Array.from({length: 14}).map((_, i) => <circle key={i} cx={40 + i * 76} cy={ry} r={7} fill={UN.steelL} stroke={INK} strokeWidth={2.5} />)}<line x1={0} y1={ry + 22} x2={1080} y2={ry + 22} stroke={UN.enamelD} strokeWidth={4} /></g>)}
+        {Array.from({length: 18}).map((_, i) => <circle key={`c${i}`} data-band="ok" cx={h01(71, i) * 1080} cy={i % 2 ? 60 + h01(72, i) * 280 : 1400 + h01(73, i) * 480} r={3 + 4 * h01(74, i)} fill={UN.enamelD} opacity={0.5} />)}
+        <path data-band="ok" d={`M 0 ${300 + 30 * Math.sin(f / 20)} Q 540 ${250} 1080 ${300 + 30 * Math.cos(f / 20)}`} stroke="#FFFFFF" strokeWidth={14} fill="none" opacity={0.35} />
         <circle cx={540} cy={860} r={480} fill="none" stroke={UN.steel} strokeWidth={40} />
         <circle cx={540} cy={860} r={500} fill="none" stroke={INK} strokeWidth={6} />
         {Array.from({length: 12}).map((_, i) => <circle key={i} cx={540 + Math.cos(i * 0.5236) * 480} cy={860 + Math.sin(i * 0.5236) * 480} r={9} fill={UN.steelL} stroke={INK} strokeWidth={3} />)}
@@ -698,19 +709,17 @@ const RINGS_SHARP = Array.from({length: 5}).map((_, i) => ({x: 200 + 400 * h01(5
 const S8: React.FC<SceneProps> = ({p}) => {
   const f = p.f;
   const pop = lin(f, p.b(26) - 20, 50);
+  const pts = [...RINGS_FREE.map((q) => ({x: q.x, y: q.y + 80, r: 30})), ...RINGS_SHARP.map((q) => ({x: q.x + 40, y: q.y + 120, r: 22}))];
   return (
-    <Frame p={p} cam={(ff) => ({z: 1.08 - 0.06 * lin(ff, 0, p.dur), fx: 540 + 60 * lin(ff, 0, p.dur), fy: 960})}>
-      <SVG>
-        <HeldTravel f={f} x={0} y={600} w={1080} h={1300} mode="shadow"><FarValleys f={f} /></HeldTravel>
-        {/* the two eyes high above with their cones: Free's wide, Sharp's narrow */}
-        <path d={`M 300 470 L 180 ${1300} L 420 1300 Z`} fill={UN.plate} opacity={0.08 + 0.06 * pop} />
-        <path d={`M 780 470 L 380 1300 L 1060 1300 Z`} fill={UN.plate} opacity={0.08 + 0.06 * pop} />
-        <IdleFigure f={f} x={300} footY={520} h={140} seed={51} cues={[p.b(26)]}><SatelliteEye frame={f} x={300} y={440} scale={0.38} emotion="searching" /></IdleFigure>
-        <IdleFigure f={f} x={780} footY={520} h={140} seed={52} cues={[p.b(26)]}><SatelliteEye frame={f} x={780} y={440} scale={0.38} facing={-1} emotion="found" eyeLock={pop} /></IdleFigure>
-        {RINGS_FREE.map((q, i) => <PendingRing key={`f${i}`} x={q.x} y={q.y} r={34} w={4.5} f={f} p={clamp01(pop * 16 - i)} />)}
-        {RINGS_SHARP.map((q, i) => <PendingRing key={`s${i}`} x={q.x} y={q.y} r={26} f={f} p={clamp01(pop * 16 - i * 3)} w={3.5} />)}
-        <Plate text="FAR FROM WHERE THEY TRAINED" y={620} p={ease(f, 4, 12) * win(f, 0, p.b(26))} />
+    <Frame p={p} bg={UN.leafD} cam={(ff) => ({z: 1.12 - 0.08 * lin(ff, 0, p.dur), fx: 520 + 60 * lin(ff, 0, p.dur), fy: 1000})} overlay={<>
+        <IdleFigure f={f} x={300} footY={560} h={140} seed={51} cues={[p.b(26)]}><SatelliteEye lensColor="#FFC94A" frame={f} x={300} y={500} scale={0.4} emotion="found" eyeLock={1} scanCone={0.4} /></IdleFigure>
+        <IdleFigure f={f} x={780} footY={560} h={140} seed={52} cues={[p.b(26)]}><SatelliteEye lensColor="#37e0d8" coneColor="#37e0d8" frame={f} x={780} y={500} scale={0.4} facing={-1} emotion="found" eyeLock={1} scanCone={0.9} /></IdleFigure>
+        <Plate text="FAR FROM WHERE THEY TRAINED" y={660} p={ease(f, 4, 12) * win(f, 0, p.b(26))} />
         <Plate text="DISTANT SITES · SENTINEL-2 MAPPED MORE" y={1240} p={ease(f, p.b(26), 10)} tone="dark" />
+      </>}>
+      <SVG>
+        <HeldTravel f={f} x={0} y={380} w={1080} h={1500} mode="shadow"><Basin f={f} seed={19} noLine band={0} rings={pop} ringPts2={pts} /></HeldTravel>
+        {[0, 1].map((i) => <ellipse key={i} cx={((f * 2 + i * 600) % 1500) - 200} cy={900 + i * 360} rx={300} ry={90} fill="#000" opacity={0.12} />)}
       </SVG>
     </Frame>
   );
@@ -734,20 +743,25 @@ const S9: React.FC<SceneProps> = ({p}) => {
           <path d="M -240 -480 Q -120 -560 0 -440" stroke="#A88A5E" strokeWidth={7} fill="none" />
           <rect x={-40} y={-140} width={80} height={60} rx={10} fill="#7A5A3E" stroke={INK} strokeWidth={5} />
           <rect x={-150} y={-80} width={300} height={90} rx={10} fill="#3A3A3A" stroke={INK} strokeWidth={5} />
-          <rect x={-140} y={-6} width={280} height={60} rx={6} fill={UN.brick} stroke={INK} strokeWidth={4} />
+          <rect x={-140} y={-6} width={280} height={60} rx={6} fill={UN.spruceD} stroke={INK} strokeWidth={4} />
+          <rect x={-130} y={2} width={260} height={8} fill="#FFFFFF" opacity={0.18} />
+          {[0, 1, 2].map((i) => <path key={i} d={`M ${-110 + i * 60} -60 q 20 -6 40 0`} stroke="#5E4A34" strokeWidth={2} fill="none" />)}
           <text x={0} y={36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill="#FFFFFF">MORE = RIGHT?</text>
         </g>
         {/* the blank scoreboard on its post swinging round */}
         <g transform="translate(820 1180)">
           <ContactShadow cx={0} cy={4} rx={60} ry={10} opacity={0.4} />
           <rect x={-8} y={-300} width={16} height={300} fill="#7A5A3E" stroke={INK} strokeWidth={4} />
-          <g transform={`translate(0 -330) scale(${lerp(0.08, 1, board)} 1)`}>
+          <g transform={`translate(0 -330) scale(${lerp(0.35, 1, board)} 1)`}>
             <rect x={-130} y={-80} width={260} height={160} rx={8} fill={board > 0.5 ? UN.plate : '#7A5A3E'} stroke={INK} strokeWidth={6} />
+            {board <= 0.5 && [0, 1, 2, 3].map((i) => <line key={i} x1={-120} y1={-50 + i * 34} x2={120} y2={-50 + i * 34} stroke="#5E4A34" strokeWidth={3} />)}
             {board > 0.5 && <><line x1={-100} y1={-20} x2={100} y2={-20} stroke="#C9D3DB" strokeWidth={4} /><line x1={-100} y1={30} x2={100} y2={30} stroke="#C9D3DB" strokeWidth={4} /></>}
           </g>
         </g>
         {f > p.b(28) && <Cub f={f} x={lerp(980, 700, lin(f, p.b(28), 90))} y={lerp(620, 660, lin(f, p.b(28), 90))} s={0.14} facing={-1} />}
-        <Plate text="MAPPED MORE ISN'T PROVEN RIGHT" y={530} p={ease(f, p.b(27), 10) * win(f, p.b(27), p.b(28))} tone="dark" />
+        {/* near foreground: spruce silhouettes and moss across the lower third */}
+        <g data-band="ok">{Array.from({length: 8}).map((_, i) => <Spruce key={i} f={f} x={-20 + i * 150} y={1700 + 60 * h01(81, i)} h={420 + 120 * h01(82, i)} seed={80 + i} tint={UN.spruceD} />)}<rect x={-80} y={1680} width={1240} height={400} fill="#2E3A26" /></g>
+        <Plate text="MAPPED MORE ISN'T PROVEN RIGHT" x={600} y={570} p={ease(f, p.b(27), 10) * win(f, p.b(27), p.b(28))} tone="dark" />
         <Plate text="NO SCORE OUT HERE" x={700} y={620} p={ease(f, p.b(28) + 14, 10)} />
       </SVG>
     </Frame>
@@ -795,12 +809,12 @@ const S11: React.FC<SceneProps> = ({p}) => {
   const prob = lin(f, p.b(32), 30);
   const dashed = f > p.b(33) ? 1 : 0;
   return (
-    <Frame p={p} cam={(ff) => ({z: 1.02 + 0.03 * lin(ff, 0, p.dur), fx: 540, fy: 950})}>
+    <Frame p={p} cam={(ff) => ({z: 1.02 + 0.03 * lin(ff, 0, p.dur) + 0.3 * easeIO(ff, p.b(33), 24), fx: lerp(540, 420, easeIO(ff, p.b(33), 24)), fy: lerp(950, 1080, easeIO(ff, p.b(33), 24))})}>
       <SVG>
         <RidgeWorld f={f} cub={false} seed={37} />
         <Yoo f={f} x={980} y={1300} s={0.7} emotion="curious" look={-0.9} lookY={-0.3} cues={[p.b(41), p.b(32)]} label={false} />
         <HeldTravel f={f} x={200} y={560} w={600} h={640} mode="shadow">
-          <RefSheet f={f} x={210} y={600} s={1.35} hits={1} hitN={20} falses={FALSE_SHARP} fp={1} lift={1} peel={peel} maybe={maybe} probably={prob} seed={1} />
+          <RefSheet f={f} x={210} y={600} s={1.35} hits={1} hitN={20} falses={FALSE_SHARP} fp={1} lift={1} peel={peel} maybe={maybe} probably={0 * prob} seed={1} />
         </HeldTravel>
         <g transform="translate(0 0) scale(1)">
           <Seesaw f={f} x={330} y={1290} load={1} n1={1} n2={1} dashed={dashed} maybe={ease(f, p.b(33), 16)} />
@@ -821,8 +835,8 @@ const S12: React.FC<SceneProps> = ({p}) => {
   const tag = ease(f, p.b(35), 12);
   return (
     <Frame p={p} bg={UN.skyHi} cam={() => ({z: lerp(3.0, 1.0, pull) + 0.25 * tag, fx: lerp(300, BASIN_LINE_X, pull) + 300 * tag, fy: lerp(800, 960, pull) - 300 * tag})} overlay={<>
-        <Plate text="DAMAGE BEYOND THE FLIGHT LINES" y={1240} p={ease(f, 8, 12) * win(f, 0, p.b(35))} tone="magenta" />
-        <Plate text="A SITE NOT SURVEYED SINCE 2020" y={1170} p={ease(f, p.b(35) + 6, 10)} tone="dark" />
+        <Plate text="DAMAGE BEYOND THE FLIGHT LINES" y={1240} p={ease(f, 8, 12) * win(f, 0, p.b(35))} />
+        <Plate text="A SITE NOT SURVEYED SINCE 2020" y={1100} p={ease(f, p.b(35) + 6, 10)} tone="dark" />
       </>}>
       <SVG>
         <HeldTravel f={f} x={0} y={380} w={1080} h={1500} mode="shadow"><Basin f={f} fog={lerp(0.8, 0.35, pull)} band={1} rings={lin(f, 0, 60)} cabin={1} tag={tag} /></HeldTravel>
@@ -850,17 +864,17 @@ const S13: React.FC<SceneProps> = ({p}) => {
           <PendingRing x={0} y={-6} r={56} f={f} w={5} />
         </g>
         <HeldTravel f={f} x={200} y={760} w={440} h={540} mode="sweep"><Yoo f={f} x={420} y={1290} s={0.8} emotion={point > 0.5 ? 'proud' : 'calm'} point={point} look={point} cues={[p.b(36), p.b(37), p.b(38)]} label={false} /></HeldTravel>
-        <IdleFigure f={f} x={150} footY={620} h={150} seed={61} cues={[p.b(36)]}><SatelliteEye frame={f} x={150} y={540} scale={0.4} emotion="found" eyeLock={1} /></IdleFigure>
-        <g transform="translate(200 630)"><path d="M -14 0 L -24 46 L -6 36 L 0 50 L 6 36 L 24 46 L 14 0 Z" fill={UN.lime} stroke={INK} strokeWidth={3} /><circle r={16} fill="#F2D06A" stroke={INK} strokeWidth={3} /></g>
-        <IdleFigure f={f} x={940} footY={540} h={150} seed={62} cues={[p.b(36)]}><SatelliteEye frame={f} x={940} y={460} scale={0.4} facing={-1} emotion="found" eyeLock={1} /></IdleFigure>
-        {[0, 1, 2, 3].map((i) => <PendingRing key={i} x={980 - i * 46} y={560 + i * 26} r={14} f={f} w={2.4} />)}
+        <IdleFigure f={f} x={240} footY={660} h={150} seed={61} cues={[p.b(36)]}><SatelliteEye lensColor="#FFC94A" frame={f} x={240} y={580} scale={0.4} emotion="found" eyeLock={1} /></IdleFigure>
+        <IdleFigure f={f} x={940} footY={540} h={150} seed={62} cues={[p.b(36)]}><SatelliteEye lensColor="#37e0d8" coneColor="#37e0d8" frame={f} x={940} y={460} scale={0.4} facing={-1} emotion="found" eyeLock={1} /></IdleFigure>
+        {[0, 1, 2, 3].map((i) => <PendingRing key={i} x={940 - i * 22} y={540 + i * 60} r={12 + i * 2} f={f} w={2.4} />)}
+        {[0, 1, 2, 3].map((i) => <PendingRing key={`s${i}`} x={300 + i * 150} y={640 + i * 34} r={12 + i * 2} f={f} w={2.4} />)}
         {/* the Cub: dashed plan first, then one calm bend */}
         <DashLine d={`M -40 560 L 300 560 Q 640 560 860 700`} f={0} p={plan} w={4} dash="8 10" color={UN.magentaL} />
         {fly > 0 && <DashLine d={`M -40 560 L ${Math.min(cubX, 300)} 560 ${cubX > 300 ? `Q ${lerp(300, 640, clamp01((cubX - 300) / 560))} 560 ${cubX} ${cubY}` : ''}`} f={f} w={6} />}
         <Cub f={f} x={fly > 0 ? cubX : -40 + 60 * lin(f, 0, p.b(38))} y={fly > 0 ? cubY : 560} s={0.32} fuel={0.7} />
-        <Plate text="A TRADE-OFF · PER THE AUTHORS" y={1240} p={ease(f, 6, 12) * win(f, 0, p.b(37))} tone="dark" />
-        <Plate text={'"CAN COMPLEMENT AERIAL SURVEYS" · PER THE PAPER'} y={1170} size={22} p={ease(f, p.b(37), 10) * win(f, p.b(37), p.b(38))} />
-        <Plate text="THE MAP POINTS · THE PLANE CHECKS · OUR READ" y={1100} size={22} p={ease(f, p.b(38), 10)} tone="magenta" />
+        <Plate text="A TRADE-OFF · PER THE AUTHORS" y={540} p={ease(f, 6, 12) * win(f, 0, p.b(37))} tone="dark" />
+        <Plate text={'"CAN COMPLEMENT AERIAL SURVEYS" · PER THE PAPER'} y={610} size={22} p={ease(f, p.b(37), 10) * win(f, p.b(37), p.b(38))} />
+        <Plate text="THE MAP POINTS · THE PLANE CHECKS · OUR READ" y={680} size={22} p={ease(f, p.b(38), 10)} tone="magenta" />
       </SVG>
     </Frame>
   );

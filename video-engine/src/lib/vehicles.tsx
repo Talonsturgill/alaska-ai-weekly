@@ -22,8 +22,8 @@ const uid = (s: string) => {
 // `propSpeed` 0..1 overrides the mode default. Rivets, struts, N-number panel.
 export const BushPlane: React.FC<{
   x: number; y: number; scale?: number; f: number; facing?: 1 | -1;
-  mode?: 'ground' | 'fly' | 'float'; propSpeed?: number; body?: string;
-}> = ({x, y, scale = 1, f, facing = 1, mode = 'ground', propSpeed, body = '#c8452c'}) => {
+  mode?: 'ground' | 'fly' | 'float'; propSpeed?: number; body?: string; tail?: string;
+}> = ({x, y, scale = 1, f, facing = 1, mode = 'ground', propSpeed, body = '#c8452c', tail = 'N907AK'}) => {
   const id = uid(`plane${x}${y}`);
   const t = tones(body);
   const ps = propSpeed ?? (mode === 'ground' ? 0.25 : 1);
@@ -75,7 +75,7 @@ export const BushPlane: React.FC<{
         <path d="M114,-88 q22,2 26,20 q2,14 -10,22 q-14,8 -26,2 l2,-42 Z" fill={t.shade} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
         {/* N-number panel + rivets (detail density) */}
         <rect x={-96} y={-72} width={64} height={20} rx={4} fill="#f2ead8" stroke={INK} strokeWidth={3.5} />
-        <text x={-64} y={-57} transform={`translate(-64 0) scale(${facing} 1) translate(64 0)`} textAnchor="middle" fontFamily="Arial Black, sans-serif" fontWeight={900} fontSize={14} fill={INK}>N907AK</text>
+        <text x={-64} y={-57} transform={`translate(-64 0) scale(${facing} 1) translate(64 0)`} textAnchor="middle" fontFamily="Arial Black, sans-serif" fontWeight={900} fontSize={14} fill={INK}>{tail}</text>
         {[-120, -40, 20, 76].map((rx2, i) => <circle key={i} cx={rx2} cy={-46} r={2.5} fill={t.shade} opacity={0.8} />)}
         <RimLight d="M-150,-58 q-12,-4 -10,-16 q2,-10 16,-12 l44,-2 q30,-22 84,-24" w={3.5} opacity={0.55} />
         {/* the prop: blur disc at speed, visible blades slow */}

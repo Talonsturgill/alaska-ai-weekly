@@ -35,7 +35,7 @@ export const UN = {
   leaf: '#7FA35A', leafL: '#A9C477', leafD: '#4E6E38',
   bark: '#EDEBE2', barkD: '#B9B6AA',
   magenta: '#C43A7A', magentaD: '#8C2556', magentaL: '#E77AAA',
-  pending: '#D3D8DC',
+  pending: '#A7AEB4',
   lime: '#B8E04A', brick: '#C2452D',
   sky: '#BFD6E2', skyHi: '#8DB6CF',
   gravel: '#B9AE98', gravelD: '#8E846F', river: '#6F9AA8',
@@ -160,7 +160,7 @@ export const AspenLeaf: React.FC<{f: number; x: number; y: number; s?: number; m
   const sheen = clamp01(0.4 + 0.6 * Math.abs(turn)) * (0.55 + 0.35 * Math.sin(f / 7 + seed));
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot + flutter}) scale(${s * sx} ${s})`}>
-      <defs><FormGradient id={id} t={tl} /></defs>
+      <defs><FormGradient id={id} t={tl} /><clipPath id={`${id}lc`}><path d={LEAF} /></clipPath></defs>
       {/* petiole */}
       <path d="M 0 96 Q 6 150 -4 210" stroke={UN.leafD} strokeWidth={8} fill="none" strokeLinecap="round" />
       <path d="M 0 96 Q 6 150 -4 210" stroke={UN.ink} strokeWidth={2} fill="none" opacity={0.6} />
@@ -171,7 +171,8 @@ export const AspenLeaf: React.FC<{f: number; x: number; y: number; s?: number; m
         <path key={`${sd}${i}`} d={`M 0 ${60 - i * 42} Q ${sd * 40} ${40 - i * 42} ${sd * (78 - i * 8)} ${10 - i * 46}`} stroke={UN.leafD} strokeWidth={2.5} fill="none" opacity={0.75} />
       )))}
       <RimLight d="M -86 -30 Q -70 -88 -6 -112" w={5} color={UN.leafL} opacity={0.8} />
-      {/* the mines: silver serpentine tunnels, grown by mine */}
+      {/* the mines: silver serpentine tunnels, grown by mine, clipped to the leaf */}
+      <g clipPath={`url(#${id}lc)`}>
       {m > 0.01 && [seed, seed + 7].map((sd, i) => (
         <g key={i} transform={i ? 'translate(18 -46) scale(0.8)' : ''}>
           <path d={tunnel(sd)} stroke={UN.silverS} strokeWidth={15} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray={`${m} 1`} />
@@ -185,6 +186,7 @@ export const AspenLeaf: React.FC<{f: number; x: number; y: number; s?: number; m
         const lx = -50 + 140 * t, ly = 40 - 40 * Math.sin(t * 9);
         return <ellipse cx={lx} cy={ly} rx={6} ry={3.5} fill="#F3D45A" stroke={UN.ink} strokeWidth={1.2} opacity={0.9} />;
       })()}
+      </g>
     </g>
   );
 };
