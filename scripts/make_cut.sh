@@ -84,6 +84,11 @@ step() {
 
 # 1. Source gates, before a single frame is spent. Each reads the engine or the props only.
 step typecheck         1 video-engine/node_modules/.bin/tsc --noEmit -p video-engine/tsconfig.json
+# Machine pass 2026-11-29 (stale-props-after-board-gen): Ep1129 cut 2 rendered with props built before a
+# board gen added a beat; the regenerated IDS map pointed one beat off from beat 19 on, the F1 dial read
+# 0.7 for 0.36, and seat 1 and the editor called it a hard blocker. Every gate below reads the props it
+# is handed, so this compares them, by content, with the board, the VO clock and the Ids map first.
+step props_fresh       2 python3 scripts/props_fresh_check.py
 step text_fit          2 python3 scripts/text_fit_check.py
 step caption_band      2 python3 scripts/caption_band_check.py
 # Machine pass 2026-10-25: the lib sign-kit Plate was drawn at s 0.5 to 0.62 in three 10-25 shots and
