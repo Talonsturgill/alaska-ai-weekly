@@ -654,7 +654,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
           </g>
         </IdleFigure>
         {f > p.b(23) + 8 && (
-          <g transform={`translate(520 ${lerp(380, 560, spring(lin(f, p.b(23) + 8, 18)))})`}>
+          <g transform={`translate(660 ${lerp(380, 560, spring(lin(f, p.b(23) + 8, 18)))})`}>
             <path d="M -14 0 L -24 46 L -6 36 L 0 50 L 6 36 L 24 46 L 14 0 Z" fill={UN.lime} stroke={INK} strokeWidth={3} />
             <circle r={20} fill="#F2D06A" stroke={INK} strokeWidth={4} />
           </g>
@@ -763,10 +763,14 @@ const S10: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={(ff) => ({z: 1.06, fx: 540 + 20 * Math.sin(ff / 13), fy: 960})}>
       <SVG>
         <Sky f={f} seed={31} />
-        <g transform={`translate(${-(f * 9) % 400} 0)`}>
-          <Range y={820} seed={33} />
-          <rect data-band="ok" x={-80} y={880} width={2000} height={1200} fill={UN.spruce} />
-          <ForestRows f={f} y={900} seed={35} rows={3} silver={0} />
+        <g transform={`translate(${-f * 5} 0)`}>
+          {[0, 1].map((k) => (
+            <g key={k} transform={`translate(${k * 1240} 0)`}>
+              <Range y={820} seed={33} />
+              <rect data-band="ok" x={-80} y={880} width={1260} height={1200} fill={UN.spruce} />
+              <ForestRows f={f} y={900} seed={35} rows={3} silver={0} />
+            </g>
+          ))}
         </g>
         {/* many rings ahead on the canopy, unresolved */}
         {Array.from({length: 9}).map((_, i) => {
@@ -791,7 +795,7 @@ const S11: React.FC<SceneProps> = ({p}) => {
   const prob = lin(f, p.b(32), 30);
   const dashed = f > p.b(33) ? 1 : 0;
   return (
-    <Frame p={p} cam={(ff) => ({z: 1.08 + 0.04 * lin(ff, 0, p.dur), fx: 600, fy: 940})}>
+    <Frame p={p} cam={(ff) => ({z: 1.02 + 0.03 * lin(ff, 0, p.dur), fx: 540, fy: 950})}>
       <SVG>
         <RidgeWorld f={f} cub={false} seed={37} />
         <Yoo f={f} x={980} y={1300} s={0.7} emotion="curious" look={-0.9} lookY={-0.3} cues={[p.b(41), p.b(32)]} label={false} />
@@ -801,9 +805,9 @@ const S11: React.FC<SceneProps> = ({p}) => {
         <g transform="translate(0 0) scale(1)">
           <Seesaw f={f} x={330} y={1290} load={1} n1={1} n2={1} dashed={dashed} maybe={ease(f, p.b(33), 16)} />
         </g>
-        <Plate text="THE ANSWER KEY" x={250} y={530} p={ease(f, 4, 10) * win(f, 0, p.b(41))} tone="dark" />
+        <Plate text="THE ANSWER KEY" x={280} y={530} p={ease(f, 4, 10) * win(f, 0, p.b(41))} tone="dark" />
         <Plate text="BOTH MAPPED MORE THAN THE HAND-DRAWN REFERENCE" displayLines={['BOTH MAPPED MORE THAN', 'THE HAND-DRAWN REFERENCE']} x={780} y={560} size={22} p={ease(f, p.b(41), 10) * win(f, p.b(41), p.b(32))} />
-        <Plate text="PROBABLY MISSES SOME STANDS · PER THE AUTHORS" displayLines={['PROBABLY MISSES SOME STANDS', 'PER THE AUTHORS']} x={280} y={650} size={22} p={ease(f, p.b(32), 10) * win(f, p.b(32), p.b(33))} />
+        <Plate text="PROBABLY MISSES SOME STANDS · PER THE AUTHORS" displayLines={['PROBABLY MISSES SOME STANDS', 'PER THE AUTHORS']} x={300} y={650} size={22} p={ease(f, p.b(32), 10) * win(f, p.b(32), p.b(33))} />
         <Plate text="SCORES GRADE AGAINST A LIKELY PARTIAL MAP" displayLines={['SCORES GRADE AGAINST', 'A LIKELY PARTIAL MAP']} x={800} y={990} size={22} p={ease(f, p.b(33), 10)} tone="dark" />
       </SVG>
     </Frame>
