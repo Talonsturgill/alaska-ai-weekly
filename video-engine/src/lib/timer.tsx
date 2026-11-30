@@ -125,7 +125,7 @@ export const Dinger: React.FC<{
         {['0', '15', '30', '45'].map((n, i) => {
           const a = twist * 0.7 + (i / 4) * Math.PI * 2 - Math.PI / 2;
           const nx = Math.cos(a) * (R - 40), ny = CY + Math.sin(a) * (R - 40);
-          return <text key={n} x={nx} y={ny + 7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={TM.ink}>{n}</text>;
+          return <text key={n} x={nx} y={ny + 7} transform={`translate(${nx} 0) scale(${facing} 1) translate(${-nx} 0)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={TM.ink}>{n}</text>;
         })}
         {/* the dial face: a pale orange wash, four marks in a thin outer band only */}
         <circle cx={0} cy={CY} r={R - 56} fill={TM.face} stroke={TM.ink} strokeWidth={6} />
@@ -181,9 +181,9 @@ export const Dinger: React.FC<{
               <rect x={14} y={14} width={202} height={222} rx={12} fill={TM.dusk} stroke={TM.ink} strokeWidth={4} />
               {/* the two intake slots: gold PUBLIC (empty) and violet PRIVATE (broken-line), labelled */}
               <rect x={20} y={150} width={92} height={28} rx={4} fill="#11181C" stroke={TM.gold} strokeWidth={4} />
-              <text x={66} y={206} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={TM.goldL}>PUBLIC</text>
+              <text x={66} y={206} transform={`translate(66 0) scale(${facing} 1) translate(-66 0)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={TM.goldL}>PUBLIC</text>
               <rect x={120} y={150} width={92} height={28} rx={4} fill="#11181C" stroke={TM.violetL} strokeWidth={4} strokeDasharray="8 5" />
-              <text x={166} y={206} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={TM.violetL}>PRIVATE</text>
+              <text x={166} y={206} transform={`translate(166 0) scale(${facing} 1) translate(-166 0)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={TM.violetL}>PRIVATE</text>
               {card > 0.01 && <rect x={135} y={150 - 70 * (1 - Math.min(1, card))} width={62} height={44} rx={4} fill={TM.violet} stroke={TM.ink} strokeWidth={3} opacity={card > 0.98 ? 0.6 : 1} />}
               {[[70, 80, 34, 1], [146, 96, 26, -1], [104, 128, 18, 1]].map(([gx, gy, gr, dir], i) => (
                 <g key={i} transform={`rotate(${dir * f * 3} ${gx} ${gy})`}>
@@ -205,7 +205,7 @@ export const Dinger: React.FC<{
         return (
           <g transform={`translate(0 ${-lift + 30})`}>
             <rect x={-w / 2} y={-19} width={w} height={38} rx={5} fill={TM.plate} stroke={TM.ink} strokeWidth={3} />
-            <text x={0} y={8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} letterSpacing={1.5} fill={TM.ink}>{t}</text>
+            <text x={0} y={8} transform={`scale(${facing} 1)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} letterSpacing={1.5} fill={TM.ink}>{t}</text>
           </g>
         );
       })()}
