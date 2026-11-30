@@ -734,6 +734,14 @@ figures/dates/names, a verbatim quote, credibility notes and local sentiment, an
 carries the exclusion list and the no-spawn line. Also collect STORY FUEL: human moments, ironies,
 concrete details (a name, a river, a dollar figure with a document behind it).
 
+STATE AGENCY AI LEADS (owner, 2026-11-30). WebFetch `https://alaskaaihq.com/agency-ai.json` and hand
+it to one researcher. It is the Alaska AI site's own record of how Alaska state agencies buy and use
+AI, swept four times a day from Alaska Online Public Notices and the Checkbook Alaska payment data.
+`records` are already checked against their sources, and `unreviewed` holds fresh notices and
+payments that name AI and that nobody has reported. Each is a primary-source lead with a document
+behind it, which is the strongest kind of story this channel can run. Every figure still goes
+through Phase 2 against the linked state record, and ALASKA ONLY: never mix in another state.
+
 ## PHASE 2: SOVEREIGN FACT-CHECK (hard gate)  (`run_cost.py phase factcheck`)
 
 One or two independent adversarial validators try to BREAK each candidate's claims: every
