@@ -254,7 +254,51 @@ def check_label_overlap(path, props_path=None):
     return findings, issues, len(data['scene_ids'])
 
 
+# PLATES IN THE CAMERA LAYER (machine pass 2026-11-30, queue plates-in-camera-layer, repeat 1). The
+# first Ep1130 draft wrote all 34 Plates inside Frame's children, so they zoomed with the camera, left
+# the frame and sat on the ILLUSTRATION chip: 27 label_footprint failures before every one moved to
+# Frame's `overlay`, and 11-29 lost a plate past the frame edge on a 3x crane-down the same way. The
+# consequences are graded where they render (label_footprint, zoom_clip); this names the cause in
+# source, once, so the first pass moves them all. ADVISORY: 11-26 and 11-29 shipped with plates in
+# the camera layer on gentle cameras, so it never changes this gate's verdict.
+def plates_in_camera(src):
+    """Line numbers of every <Plate> between a <Frame ...> opening tag and its </Frame>, which is
+    the camera layer; a Plate inside the opening tag's braces (overlay={...}) is screen space."""
+    out = []
+    for m in re.finditer(r"<Frame\b", src):
+        i, depth = m.end(), 0
+        while i < len(src):
+            c = src[i]
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+            elif c == ">" and depth == 0:
+                break
+            i += 1
+        if i >= len(src) or src[i - 1] == "/":
+            continue
+        end = src.find("</Frame>", i)
+        if end < 0:
+            continue
+        out += [src.count("\n", 0, i + pm.start()) + 1 for pm in re.finditer(r"<Plate\b", src[i:end])]
+    return out
+
+
+def _self_test():
+    ep = ("const S1 = () => <Frame p={p} overlay={<><Plate y={600} text=\"A\" /></>}>\n"
+          "  <SVG><Plate y={700} text=\"B\" /></SVG>\n"
+          "</Frame>;\n"
+          "const S2 = () => <Frame p={p} cam={(f) => ({z: f > 3 ? 1.2 : 1, fx: 540, fy: 960})}><Lab text=\"C\" /></Frame>;\n")
+    got = plates_in_camera(ep)
+    ok = got == [2]
+    print(f"plate_overlap_check self-test: {'PASS' if ok else 'FAIL'} (plates in the camera layer at {got}, expected [2])")
+    return 0 if ok else 1
+
+
 def main():
+    if "--self-test" in sys.argv[1:]:
+        return _self_test()
     ap = argparse.ArgumentParser()
     ap.add_argument("targets", nargs="*")
     ap.add_argument("--props", help="Actual episode props for dynamic Label variants")
@@ -294,6 +338,13 @@ def main():
         found += label_found
         unresolved += [(t, issue) for issue in label_issues]
         total_scenes += legacy_count + label_count
+
+    for t in targets:
+        cam = plates_in_camera(open(t).read())
+        if cam:
+            print(f"NOTE {os.path.relpath(t, REPO)}: {len(cam)} <Plate> inside a Frame's children, the camera layer "
+                  f"(line {', '.join(map(str, cam[:12]))}{', ...' if len(cam) > 12 else ''}): they zoom and drift with the "
+                  "camera; a plate that must stay screen-sized and clear of the chip goes in Frame's overlay (advisory)")
 
     for path, issue in unresolved:
         print(f"FAIL {os.path.relpath(path, REPO)}:{issue['line']}  {issue['why']}")

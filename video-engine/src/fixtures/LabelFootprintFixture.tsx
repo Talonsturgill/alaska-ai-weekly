@@ -3,7 +3,8 @@
 // label, a label whose own group draws a rivet over it (must pass), a label a ball crosses for
 // about 9 frames (a NOTE), a label wholly under a card (FAIL as hidden), the same marked
 // data-hidden="ok" (a NOTE) and a label turned upside
-// down (FAIL as turned), beside a quarter-turn spine label and a turned "0" (both pass). Shot 2 pushes in 2x on
+// down (FAIL as turned), beside a quarter-turn spine label and a turned "0" (both pass), and a plate parked
+// on another label's backing (FAIL as a touch) beside a tag on its own sign and a marked stack. Shot 2 pushes in 2x on
 // a card that then runs past the right frame edge (must FAIL as cut).
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
@@ -42,6 +43,20 @@ const ShotOne: React.FC = () => {
       <g transform="translate(260,1440) rotate(180)"><T x={0} y={0}>60 MIN</T></g>
       <g transform="translate(900,1500) rotate(-90)"><T x={0} y={0}>SPINE</T></g>
       <g transform="translate(560,1460) rotate(180)"><T x={0} y={0}>0</T></g>
+      {/* plate on plate (machine pass 2026-11-30, 11-30's re-laddered Plate on the cabinet's ATPCO Lab): a
+          plate painted 12 px into a label's backing, clear of its glyph rows (must FAIL as a touch); a
+          tag printed on a sign's own plate (a sign, passes); the same kiss marked data-overlap="ok" (a NOTE) */}
+      <g transform="translate(300,1700)"><rect x={-90} y={-30} width={180} height={50} fill="#F2C14E" stroke="#111" strokeWidth={3} /><T x={0} y={8} size={28}>ATPCO</T></g>
+      <g transform="translate(300,1656)"><rect x={-200} y={-30} width={400} height={56} fill="#FFFFFF" stroke="#111" strokeWidth={4} /><T x={0} y={8} size={28}>DAILY REPORTS</T></g>
+      <g transform="translate(800,1640)">
+        <rect x={-160} y={-70} width={320} height={140} fill="#FFFFFF" stroke="#111" strokeWidth={4} />
+        <T x={0} y={-24} size={30}>SIGN</T>
+        <g transform="translate(0,34)"><rect x={-60} y={-20} width={120} height={36} fill="#F2C14E" stroke="#111" strokeWidth={3} /><T x={0} y={8} size={22}>TAG</T></g>
+      </g>
+      <g data-overlap="ok">
+        <g transform="translate(800,1850)"><rect x={-90} y={-30} width={180} height={50} fill="#F2C14E" stroke="#111" strokeWidth={3} /><T x={0} y={8} size={28}>STACK</T></g>
+        <g transform="translate(800,1806)"><rect x={-200} y={-30} width={400} height={56} fill="#FFFFFF" stroke="#111" strokeWidth={4} /><T x={0} y={8} size={28}>ON PURPOSE</T></g>
+      </g>
     </svg>
   );
 };

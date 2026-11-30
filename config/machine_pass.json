@@ -1,14 +1,15 @@
 {
   "last_pass": {
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "shipped": [
-      "stale-props-after-board-gen: props_fresh_check source gate, first step after typecheck in make_cut, content-based (0a1b750)",
-      "held bookend: held_beat_check --source --gate fails a HELD strip in the first 6 s or last 12 s even under a rig, names Ep1129 S1 b1 and S13 b41 (e4897b8)",
-      "basin-canopy-texture (engine advance): lib/canopy.tsx TopCanopy, overhead forest in lit stands with a travelling gust, CanopyLook and canopy_check.py (93a0dea)",
-      "vo-gap-share-over-aim, partly: VO_DIRECTION records gap share follows sentence count, about 0.69 s per sentence, 18 to 20 sentences for the 15 percent aim (607f924)"
+      "plate-reladder-lands-on-label: label_footprint now FAILS two labels whose rendered plates overlap 6 px or more for 0.5 s, camera included (reproduces seat 1 cut-3 blocker on 0317c85, shipped Ep1130 S4 clean)",
+      "strip-invisible-performance: held_beat_check --source names SMALL GESTURE moves under 90 px or 8 degrees on screen (Ep1130 lines 447 and 452), DISPATCH_STANDARD minimums for set-downs and brakes",
+      "bookend-habit: template_slot_check advisory when three boards in a row close on a question card or open shot 2 on a map pullback",
+      "plates-in-camera-layer, partly: plate_overlap_check advisory NOTE naming every Plate written inside Frame children",
+      "lib-gavel-raised (engine advance): RaisedGavel in lib/auction.tsx with air, bench shadow, hover and hanging tag, GavelLook look-dev"
     ],
     "escalated": [
-      "plate-crosses-hero (internal follow-up, needs plate boxes in held_beat_probe)",
+      "plates-in-camera-layer FAIL deferred (would fail correct Ep1126 and Ep1129), internal follow-up keyed to camera zoom above about 1.15",
       "caption-scorer-hair-under-bar (owner decision on the caption bar, still open)",
       "gate0-critic-rounds cap (owner decision on the round cap, still open)"
     ]

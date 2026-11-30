@@ -103,10 +103,30 @@ function measureLabels() {
     // with data-hidden="ok" on itself or a parent, and its fully covered run stays a NOTE
     // (machine pass 2026-11-25, covered-label-only-a-note).
     if (t.closest('[data-hidden="ok"]')) face.hiddenOk = true;
+    // A deliberate stack of two plates says so with data-overlap="ok" (machine pass 2026-11-30).
+    if (t.closest('[data-overlap="ok"]')) face.overlapOk = true;
+    // Every label reports its glyph box and its own group's box (its plate, when it has one), so the
+    // check can compare a label against another label at the place both RENDER, camera included
+    // (machine pass 2026-11-30, plate-reladder-lands-on-label: a Plate moved onto an in-world Lab).
+    // The plate is the largest opaque <rect> in the label's own group under the text's centre, so a
+    // drop shadow (under 0.4 opaque) and a rivet do not count; a label with no backing is its glyphs.
+    const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+    let pr = null, pa = 0;
+    for (const e of mine ? mine.querySelectorAll('rect') : []) {
+      const er = e.getBoundingClientRect(), a = er.width * er.height;
+      if (er.left > cx || er.right < cx || er.top > cy || er.bottom < cy || a > 12 * Math.max(1, r.width * r.height)) continue;
+      if (op(e) * paints(e) < 0.4 || a <= pa) continue;
+      pr = er; pa = a;
+    }
+    const g = pr || r;
+    const box = [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)];
+    const plate = [Math.round(Math.min(g.left, r.left)), Math.round(Math.min(g.top, r.top)),
+      Math.round(Math.max(g.right, r.right)), Math.round(Math.max(g.bottom, r.bottom))];
+    face.box = box; face.plate = plate; face.group = mine ? idOf(mine) : idOf(t);
     if (!cut && frac === 0) { out.push({id: idOf(t), text, frac: 0, cut: false, onText, ...face}); continue; }
     const top = [...by.entries()].sort((a, b) => b[1] - a[1])[0];
     out.push({id: idOf(t), text, frac, cut, onText, ...face, side: left >= right ? 'left' : 'right',
-      by: top ? top[0] : null, byBox: top ? byBox.get(top[0]) : null, box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]});
+      by: top ? top[0] : null, byBox: top ? byBox.get(top[0]) : null});
   }
   return out;
 }

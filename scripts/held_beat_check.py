@@ -277,6 +277,111 @@ def action_not_drawn(masked, beats, floor=HELD_FLOOR):
     return sorted(out, key=lambda x: (x[5], x[0]))
 
 
+# A GESTURE TOO SMALL FOR THE STRIP (machine pass 2026-11-30; queue strip-invisible-performance, repeat 3).
+# 11-30 coded the plaintiffs' duffel set-down as a 46 px drop (60 px on screen under its scale(1.3)) and
+# the airliner's brake as a 5 degree nose dip; all three seats read neither at strip scale, and this
+# step's own ACTION-NOT-DRAWN had them at 2.5 and 2.8 percent. The pixels say a beat is still; they do
+# not say which line of code is the reason. So the source is read for every envelope-driven move, an
+# amplitude times an ease, easeIO, lin, dingEnv or strike (or a const holding one), inside a translate
+# or a rotate, and the ones under the doctrine minimum (DISPATCH_STANDARD, the 2026-11-30 weekly pass
+# section) are named by line, shot and beat: a travel under SET_MIN_PX on screen after the literal
+# scale of the groups around it, or a tip under TIP_MIN_DEG. ADVISORY: idle drift uses sin and is never
+# read, and a small move that is not the beat's action is fine.
+SET_MIN_PX = 90.0
+TIP_MIN_DEG = 8.0
+_ENV_CALLS = r"(?:ease|easeIO|easeIn|easeOut|lin|dingEnv|strike)"
+
+
+def _g_scales(src):
+    """[(open_offset, close_offset, scale)] for every non-self-closing <g ...>, scale being the leading
+    literal factor of a scale() in its transform (1.0 when none or not literal)."""
+    out, stack, i, n = [], [], 0, len(src)
+    while i < n:
+        if src.startswith("<g", i) and i + 2 < n and src[i + 2] in " >\n":
+            j, depth = i + 2, 0
+            while j < n:
+                c = src[j]
+                if c == "{":
+                    depth += 1
+                elif c == "}":
+                    depth -= 1
+                elif c == ">" and depth == 0:
+                    break
+                j += 1
+            head = src[i:j]
+            m = re.search(r"\bscale\(\s*(?:\$\{\s*)?(\d+(?:\.\d+)?)", head)
+            if not head.endswith("/"):
+                stack.append((j, float(m.group(1)) if m else 1.0))
+            i = j + 1
+            continue
+        if src.startswith("</g>", i):
+            if stack:
+                start, k = stack.pop()
+                out.append((start, i, k))
+            i += 4
+            continue
+        i += 1
+    return out
+
+
+def episode_ids(source_path):
+    """The generated authoring-key -> board-beat map beside an episode (Ep1130Ids.ts), or {} when the
+    episode has none, in which case p.b(n) already names board beat n."""
+    ids_path = re.sub(r"\.tsx$", "Ids.ts", source_path)
+    try:
+        m = re.search(r"=\s*(\{.*?\})\s*;", open(ids_path).read(), re.S)
+        return {int(k): int(v) for k, v in json.loads(m.group(1)).items()} if m else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def small_gestures(src, set_min=SET_MIN_PX, tip_min=TIP_MIN_DEG, ids=None):
+    """[(line, shot, beat, kind, coded, on_screen)] for envelope-driven translates whose largest travel
+    is under set_min px after the enclosing literal scales, and rotates under tip_min degrees. `beat` is
+    the board beat of the line's p.b(key), through `ids` when the episode maps authoring keys."""
+    envs = set(re.findall(r"\bconst\s+(\w+)\s*=\s*(?:Math\.max\(\s*0\s*,\s*)?" + _ENV_CALLS + r"\s*\(", src))
+    env = (r"(?:Math\.max\(\s*0\s*,\s*)?\(?\s*(?:1\s*-\s*)?(?:" + _ENV_CALLS + r"\s*\("
+           + ("|(?:" + "|".join(sorted(envs)) + r")\b" if envs else "") + ")")
+    amp = re.compile(r"(?<![\w.*])(?<!\*\s)(-?\d+(?:\.\d+)?)\s*\*\s*" + env)
+    # the same product written the other way round, an envelope const times its amplitude (drop * 218)
+    amp_after = (re.compile(r"\b(?:" + "|".join(sorted(envs)) + r")\s*\*\s*(-?\d+(?:\.\d+)?)(?![\w.]|\s*\*)")
+                 if envs else None)
+    groups = _g_scales(src)
+    shots = [(m.start(), int(m.group(1))) for m in re.finditer(r"^const S(\d+)\w*\s*:", src, re.M)]
+    out = []
+    for tm in re.finditer(r"\b(translate|rotate)\(", src):
+        kind = tm.group(1)
+        i, depth = tm.end(), 1
+        while i < len(src) and depth and src[i] != "\n":
+            depth += (src[i] == "(") - (src[i] == ")")
+            i += 1
+        args = src[tm.end():i - 1]
+        if "${" not in args:
+            continue
+        amps = [abs(float(m.group(1))) for m in amp.finditer(args)]
+        if amp_after:
+            amps += [abs(float(m.group(1))) for m in amp_after.finditer(args)]
+        amps = [a for a in amps if a >= 2]
+        if not amps:
+            continue
+        coded = max(amps)
+        k = 1.0
+        for start, end, sc in groups:
+            if start < tm.start() < end:
+                k *= sc
+        on_screen = coded * k if kind == "translate" else coded
+        if on_screen >= (set_min if kind == "translate" else tip_min):
+            continue
+        line_start = src.rfind("\n", 0, tm.start()) + 1
+        line_end = src.find("\n", tm.start())
+        bm = re.search(r"p\.b\((\d+)\)", src[line_start:line_end])
+        shot = next((n for off, n in reversed(shots) if off < tm.start()), None)
+        beat = (ids or {}).get(int(bm.group(1)), int(bm.group(1))) if bm else None
+        out.append((src.count("\n", 0, tm.start()) + 1, shot, beat, kind,
+                    coded, round(on_screen, 1)))
+    return out
+
+
 # THE BOOKENDS DO NOT GET A RIG'S EXCUSE (machine pass 2026-11-29; Motion & animation craft was the lowest
 # axis on 29 of 36 judge cards in the 14 days to 11-29, and the opener or the close was named held on 5 of
 # 12 films: 11-19 "near-static vault opener", 11-24 "opening scanline over a static khaki field", 11-25
@@ -510,6 +615,21 @@ def _self_test():
     be_t = [n for n, *_ in bookend_held(low_t, 119.7)]
     assert be_t == ["cub_41", "leaf_1"], f"bookend_held read {be_t}"
     assert bookend_held(low_t, None) == [low_t[3]], "with no VO clock only the opener can be named"
+    sg_src = ("const S3: React.FC<SceneProps> = ({p}) => {\n"
+              "  const brake = ease(f, p.b(6), 10);\n"
+              "  return <g transform=\"translate(200 1300) scale(1.3)\">\n"
+              "    <g transform={`translate(0 ${-46 * (1 - ease(f, 2, 18))})`}><rect /></g>\n"
+              "    <g transform={`translate(0 ${-80 * (1 - ease(f, 2, 18))})`}><rect /></g>\n"
+              "  </g>;\n"
+              "};\n"
+              "const S4: React.FC<SceneProps> = ({p}) => <g>\n"
+              "  <g transform={`rotate(${-5 * Math.max(0, dingEnv(f, p.b(6) - 4))} 10 10)`} />\n"
+              "  <g transform={`rotate(${-10 * brake} 10 10)`}><rect /></g>\n"
+              "  <g transform={`translate(0 ${3 * Math.sin(f / 14)})`}><rect /></g>\n"
+              "</g>;\n")
+    sg = [(ln, sh, b, k, c, o) for ln, sh, b, k, c, o in small_gestures(sg_src)]
+    assert sg == [(4, 3, None, "translate", 46.0, 59.8), (9, 4, 6, "rotate", 5.0, 5.0)], f"small_gestures read {sg}"
+    assert [x[2] for x in small_gestures(sg_src, ids={6: 7})] == [None, 7], "p.b(key) must read through the Ids map"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
@@ -631,6 +751,20 @@ def main_source(argv):
         for name, beat, shot, t0, pct, mpct, verb, action in nd:
             print(f"  ACTION-NOT-DRAWN {mpct:4.1f}% with type and plates hidden ({pct:.1f}% as drawn)  S{shot} "
                   f"{t0:6.2f}s beat {beat}  board action ({verb}): {action[:70]}")
+        try:
+            small = small_gestures(open(t).read(), ids=episode_ids(t))
+        except OSError:
+            small = []
+        named = {beat for _n, beat, *_r in nd}
+        for line, shot, beat, kind, coded, on_screen in small:
+            what = (f"travels {on_screen:g} px on screen (coded {coded:g})" if kind == "translate"
+                    else f"tips {coded:g} degrees")
+            flag = ", and its strip is ACTION-NOT-DRAWN" if beat in named else ""
+            print(f"  SMALL GESTURE line {line} S{shot} beat {beat if beat is not None else '-'}: {what}{flag}")
+        if small:
+            print(f"  NOTE {len(small)} envelope-driven move(s) under the strip minimum: a set-down or travel "
+                  f"{SET_MIN_PX:g} px or more on screen, a brake or tip {TIP_MIN_DEG:g} to 12 degrees with an "
+                  f"overshoot (DISPATCH_STANDARD, 2026-11-30 weekly pass) when the move IS the beat's action (advisory)")
         if nd:
             print(f"  NOTE {len(nd)} board action(s) name a travel the strip does not draw once plates are hidden "
                   f"(out/dispatch/type_masked_plan.json): draw the object moving on the beat (a strike() or a "
