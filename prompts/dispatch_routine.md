@@ -73,6 +73,20 @@ with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`, never the truncati
 Keep YouTube title and description separate and respect current platform limits. An unavailable
 square cut is a format blocker, not permission to invent unreviewed media.
 
+Searchable YouTube titles and a follow line (owner, November 30th, 2026, asked for the brand to
+grow on every platform). Thirty days of analytics read that day: recent Alaska videos, most titled
+with the edition's literary title first, drew 8 to 46 YouTube views each. The Texas videos that drew
+most, about 700 to 1,200 each, named the subject plainly ("Who tightens the drill pipe now", "Arlington
+hunts water leaks from orbit"). Titles are one likely cause among several, so this is a test, read again
+after two weeks. The YouTube title names the plain, searchable subject first: what
+the AI does, where in Alaska and who uses it, in the words a person would type into search, about
+60 characters, no colon. The edition's literary title may follow it after a middle dot only if it
+still fits. Example shape: "AI drone maps a Mat-Su swamp for flood crews · Past the Flight Line".
+Never a teaser or a pun in place of the subject. The facts in it come from the verified
+claims only. Every public caption except the YouTube title ends with one link-free follow line on
+its own, such as "Follow for a new Alaska AI story every day." It obeys the copy rules and adds no
+claim.
+
 Apply the no-URL rule to every social destination and placement. Use concise, link-free
 titles, captions, and public descriptions. This includes bare domains, shortened links,
 Markdown links, every platform-specific override, and Story copy. Do not copy source
