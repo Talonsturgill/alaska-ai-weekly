@@ -769,6 +769,20 @@ ledger; if recent runs skewed one way, look hard for the story the automation wo
     python3 scripts/story_gate.py window        # the window this run owes; skipped days WIDEN it
     python3 scripts/story_gate.py check         # exit 1 = you may not stop, work the next rung
 
+**MAJOR BILL MOVES (owner, 2026-11-30).** Before rung 1, fetch https://alaskaaihq.com/bills.json,
+the Alaska AI bill tracker, read from the Alaska Legislature's own BASIS service twice a day. Its
+`moved` list holds every change on the record in the last two days, each marked `weight`.
+- `weight: "major"` (a bill passing a chamber, passing the Legislature, becoming law or being
+  vetoed) is a video candidate. Record it in candidates.json under `in_window_sweep` with the bill's
+  `page` and its official `url`, and check every claim against the Legislature's record at `url`.
+- `weight: "routine"` (introduction, referral, a hearing being set, a new version) is for the
+  decks, not the videos. The one exception is a hearing that news outlets covered. If rung 2 finds
+  outlet coverage of a routine move, it is a candidate like any other story, sourced to the outlet
+  and the Legislature's record.
+- If `last_success` is more than a day old the Legislature's feed was down, so treat every status
+  as of `last_success`, never as today's. An empty `moved` list is a normal quiet day. Climb the
+  rungs as usual.
+
 Maintain `out/dispatch/candidates.json` recording every rung attempted and every candidate evaluated,
 and reach `story_gate.py check` exit 0 before the angle room. Climb until a story locks:
 1. `in_window_sweep` — beat fan-out across the window the gate reports, NOT a fixed 10 days.
