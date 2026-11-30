@@ -1,0 +1,8 @@
+# Snail Speed (treatment, 2026-11-30)
+Winner, THE COMEDIAN (Dinger the wind-up kitchen timer and the Snail), scored 47 against the Dramatist 44, the Explainer 40 and the Enthusiast 39.
+Judge reasoning. A snail against a kitchen timer shows the thesis (speed) with the sound off, and it's the only pitch where the 1994 rule (c29) is a character instead of a caption. Both bespoke builds are round, simple shapes. Grafts, the Explainer's Iris punch bowl with unplated planes pouring (no Alaska plane in frame) and its shrinking DAYS ribbon for c18, the Dramatist's blueprint bonk (Dinger bonks into the dotted Iris outline, BEFORE IRIS EXISTED) and its PUBLIC and PRIVATE fork as Dinger's two intake slots in the turn, the Explainer's sealed JULY 2024 envelope as loop 2.
+Red-team fixes. Iris is drawn (it was missing). Alaska is drawn by 4 s (village, 402, 82%). "Lips zipped" becomes a neutral empty speech plate. The gavel stays raised and unstruck (NOT YET), never struck and never lying down.
+World. A Bethel village airstrip at winter blue hour on the true Alaska outline. Spruce Ink, Glacier Blue, Tundra Gold, Runway Orange, Snow Paper.
+Throughline. The bush plane's hang tag. On the plane, in the Snail's mailbag, with a PRIVATE PRICES peephole, beside the public board in daylight, delivered by the Snail, back on the plane door with a question mark.
+Loops. The Snail's ETA ? (planted ~20 s, paid ~88 s when he arrives). The sealed JULY 2024 envelope pinned to the PriceEye plate (planted ~40 s, opened ~70 s).
+Button. "Should a rival see your fare in hours, or at snail speed?" Dinger twists, DING, loops to the open.

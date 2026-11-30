@@ -1,0 +1,398 @@
+{
+ "run_date": "2026-11-30",
+ "fact_check_verdict": "PASS WITH FIXES. One adversarial validator read the complaint (Ward and Morris v. ATPCO, 2:26-cv-04289, W.D. Wash., filed 11/04/26, 99 pages, text extracted from the Courthouse News PDF), the Alaska Journal of Commerce reprint of the Seattle Times (page dated November 15th, URL November 23rd), TravelersToday (November 11th, lower credibility, corroboration only) and the 3Victors release of July 11th, 2024. Fixes applied: seven airline defendants, not eight; 1992 for the DOJ suit; the 2011 expiry attributed to the complaint; the 'categorically reject' quote cut (sources give it to different airlines); 'Alaska declined to comment' replaced by 'no public comment'; the Virginia companion suit cut (single non-primary source, self-contradictory). Everything the complaint says is an allegation and is labelled so. The complaint does not allege that Alaska itself contributed to Iris; it says Alaska signed PriceEye before Iris existed.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "The suit was filed November 4th in federal court in Seattle.",
+   "on_screen": "FILED NOVEMBER 4TH \u00b7 FEDERAL COURT \u00b7 SEATTLE",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "\"Case 2:26-cv-04289 Document 1 Filed 11/04/26 ... UNITED STATES DISTRICT COURT FOR THE WESTERN DISTRICT OF WASHINGTON AT SEATTLE\"",
+   "requires": [
+    "call it a proposed class action or a lawsuit, never a ruling"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "The law firm Hagens Berman filed it for two travelers.",
+   "on_screen": "HAGENS BERMAN \u00b7 FOR 2 TRAVELERS",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "\"ASHLEY WARD and GREGORY MORRIS, on behalf of themselves and all others similarly situated\"",
+   "requires": []
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "It names seven airlines as defendants, Alaska Air Group and Hawaiian among them.",
+   "on_screen": "7 AIRLINES NAMED",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "\"AIRLINE TARIFF PUBLISHING COMPANY; 3VICTORS, INC.; DELTA AIR LINES, INC.; UNITED AIRLINES, INC.; AMERICAN AIRLINES GROUP INC.; ALASKA AIR GROUP, INC.; HAWAIIAN HOLDINGS, INC.; SOUTHWEST AIRLINES CO.; and JETBLUE AIRWAYS CORPORATION, Defendants.\"",
+   "requires": [
+    "say seven, never eight"
+   ]
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "The airline-owned fare clearinghouse ATPCO and its subsidiary 3Victors are named too.",
+   "on_screen": "ALSO NAMED \u00b7 ATPCO \u00b7 3VICTORS",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "\"3Victors was acquired by ATPCO in or about December 2023.\"",
+   "requires": []
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "ATPCO is the database where airlines publish their fares, and airlines own it.",
+   "on_screen": "ATPCO \u00b7 AIRLINE OWNED FARE DATABASE",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "\"ATPCO is owned by a group of airlines that, on information and belief, includes Defendants American, Delta, and United. ... ATPCO serves as the database through which airlines publish their fares\"",
+   "requires": [
+    "never say Alaska owns ATPCO"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "In 1992 the Justice Department sued ATPCO and eight airlines, Alaska Airlines among them.",
+   "on_screen": "1992 \u00b7 JUSTICE DEPT. SUED ATPCO AND 8 AIRLINES",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"On December 21, 1992, the United States Department of Justice (\\\"DOJ\\\") sued ATPCO and eight airlines ... Alaska Airlines, American Airlines, Continental Airlines, Delta Air Lines, Northwest Airlines, Trans World Airlines, United Air Lines, and USAir.\"",
+   "requires": [
+    "attribute to the complaint's account of the DOJ case"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "Consent decrees then limited what airlines could learn about each other through ATPCO to what the public could see.",
+   "on_screen": "ONLY WHAT THE PUBLIC COULD SEE",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"The decrees limited what the airlines could learn about one another through ATPCO to the public's view of the market: fares actually on sale and available to the public.\"",
+   "requires": [
+    "attribute to the complaint"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "The complaint says the last of those decrees expired in 2011.",
+   "on_screen": "LAST DECREE EXPIRED 2011 \u00b7 PER THE COMPLAINT",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"The last consent decree expired in 2011.\"",
+   "requires": [
+    "attribute to the complaint"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "The complaint says a 2017 ATPCO conference slide imagined two airlines that couldn't see each other's private offers.",
+   "on_screen": "2017 ATPCO SLIDE \u00b7 A SIMULATION \u00b7 PER THE COMPLAINT",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"The presentation mapped a simulated price war: two airlines, blind to one another's private offers, trade discounts a dollar at a time, driving a $350 fare all the way down to the bare marginal cost of flying.\"",
+   "requires": [
+    "call it a simulation or illustration",
+    "attribute to the complaint"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "In that simulation they cut a $350 fare a dollar at a time, down to about $100, the marginal cost of flying.",
+   "on_screen": "$350 \u00b7 A DOLLAR AT A TIME \u00b7 DOWN TO ABOUT $100",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"Its table showed two airlines, \\\"AL1\\\" and \\\"AL2,\\\" each starting at a fare of $350. ... The table continued down until AL1 reached $99, one dollar below AL2's $100, which the slide labeled \\\"(MC),\\\" for marginal cost.\"",
+   "requires": [
+    "label SIMULATION"
+   ]
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "The complaint says a system called Iris pools airlines' shopping data and dynamic prices into one stream.",
+   "on_screen": "IRIS \u00b7 POOLED SHOPPING DATA \u00b7 ALLEGED",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"Iris pools direct shopping data and dynamic prices straight from participating airlines' internal systems into a single, standardized stream.\"",
+   "requires": [
+    "label ALLEGED"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "ATPCO's chief commercial officer called Iris the industry's only AI powered shopping data repository.",
+   "on_screen": "\"THE INDUSTRY'S ONLY AI POWERED SHOPPING DATA REPOSITORY\"",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"ATPCO's chief commercial officer introduced Iris on 3Victors' website as \\\"the industry's only AI powered shopping data repository.\\\"\"",
+   "requires": [
+    "attribute as quoted in the complaint"
+   ]
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "The complaint says airlines get data from Iris in return for giving their own.",
+   "on_screen": "\"THE MORE YOU CONTRIBUTE, THE MORE YOU RECEIVE\" \u00b7 3VICTORS \u00b7 PER THE COMPLAINT",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"[p]articipation in Iris is based on a simple principle: the more you contribute, the more you receive.\"",
+   "requires": [
+    "label 3VICTORS",
+    "label PER THE COMPLAINT",
+    "label ALLEGED"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "3Victors sells PriceEye as real-time AI-powered analytics, in place of hours-old scraped data.",
+   "on_screen": "PRICEEYE \u00b7 \"REAL-TIME AI-POWERED ANALYTICS\"",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"PriceEye, it says, lets airlines move \\\"from making decisions based on hours-old scraped data to the real-time AI-powered analytics necessary to take full advantage of dynamically generated offers.\\\"\"",
+   "requires": [
+    "attribute to 3Victors as quoted in the complaint"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "Its pitch promises insight hour by hour, not day by day.",
+   "on_screen": "\"HOUR BY HOUR, NOT DAY BY DAY\"",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"3Victors' website promises contributors insight \\\"hour by hour, not day by day.\\\"\"",
+   "requires": [
+    "attribute to 3Victors"
+   ]
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary",
+   "spoken": "In July 2024, Alaska Airlines signed a PriceEye deal with 3Victors.",
+   "on_screen": "JULY 2024 \u00b7 ALASKA SIGNS PRICEEYE DEAL",
+   "source": "https://www.3victors.com/post/alaska-airlines-signs-priceeye-deal-with-3victors",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"In or about July 2024, Alaska entered into an agreement with 3Victors for PriceEye\"",
+   "requires": [
+    "PriceEye predates Iris, never say Alaska fed Iris in 2024"
+   ]
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary",
+   "spoken": "Alaska's revenue management director called PriceEye a perfect fit after a successful proof of concept.",
+   "on_screen": "\"A PERFECT FIT\" \u00b7 ALASKA AIRLINES, 2024",
+   "source": "https://www.3victors.com/post/alaska-airlines-signs-priceeye-deal-with-3victors",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"After a successful proof of concept, we found that 3Victors' PriceEye is a perfect fit for our competitive fare content needs\"",
+   "requires": [
+    "attribute to the July 2024 release, said at the time"
+   ]
+  },
+  {
+   "id": "c18",
+   "status": "verified-primary",
+   "spoken": "The complaint argues that if a rival sees a price cut within hours, the cut is hardly worth making.",
+   "on_screen": "SEEN IN HOURS \u00b7 HARDLY WORTH MAKING \u00b7 THE COMPLAINT ALLEGES",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"If the rival learns of the cut days later, from scraped data, the airline that cut keeps those travelers for days. If the rival learns within hours, the gain lasts hours, and the cut is hardly worth making.\"",
+   "requires": [
+    "label THE COMPLAINT ALLEGES"
+   ]
+  },
+  {
+   "id": "c19",
+   "status": "verified-primary",
+   "spoken": "It seeks triple damages and a court order to stop the sharing.",
+   "on_screen": "SEEKS TRIPLE DAMAGES \u00b7 A COURT ORDER",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.travelerstoday.com/articles/61249/20261111/fare-fixing-suits-against-seven-airlines-target-ai-tool-tracking-your-ticket-price.htm",
+   "verbatim_source": "\"in an amount to be trebled to the extent such laws permit ... permanently enjoined and restrained from in any manner continuing, maintaining, or renewing the conduct\"",
+   "requires": [
+    "seeks, never won"
+   ]
+  },
+  {
+   "id": "c20",
+   "status": "verified-primary",
+   "spoken": "Its proposed class includes anyone who bought a domestic Alaska, Southwest, JetBlue or United ticket in the past four years.",
+   "on_screen": "PROPOSED CLASS \u00b7 ALASKA, SOUTHWEST, JETBLUE, UNITED BUYERS \u00b7 PAST 4 YEARS",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "\"Southwest, Alaska, and JetBlue Purchaser Class: All persons who, within the past four years, purchased one or more tickets from Southwest, Alaska, or JetBlue for U.S. domestic air passenger transportation.\"",
+   "requires": [
+    "proposed class",
+    "never all domestic travelers",
+    "Delta and American buyers are not in it"
+   ]
+  },
+  {
+   "id": "c21",
+   "status": "verified-primary",
+   "spoken": "These are allegations, and none has been proven in court.",
+   "on_screen": "ALLEGATIONS \u00b7 NOT PROVEN",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"Plaintiffs allege the following upon personal knowledge as to themselves and their own acts, and upon information and belief, including the investigation of counsel, as to all other matters.\"",
+   "requires": []
+  },
+  {
+   "id": "c22",
+   "status": "verified-secondary",
+   "spoken": "Alaska Airlines hasn't commented publicly on the suit in press reports.",
+   "on_screen": "ALASKA \u00b7 NO PUBLIC COMMENT \u00b7 PER PRESS REPORTS",
+   "source": "https://www.travelerstoday.com/articles/61249/20261111/fare-fixing-suits-against-seven-airlines-target-ai-tool-tracking-your-ticket-price.htm",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "Labelled non-quotation. TravelersToday says Alaska, Hawaiian, JetBlue, American, Delta and United had not issued statements as of November 10th; AJOC says most named airlines declined to comment on pending litigation or could not be reached.",
+   "requires": [
+    "never say Alaska declined to comment"
+   ]
+  },
+  {
+   "id": "c23",
+   "status": "verified-primary",
+   "spoken": "Alaska's transportation department says 82 percent of the state's communities are off the road system.",
+   "on_screen": "82% OF ALASKA COMMUNITIES \u00b7 OFF THE ROAD SYSTEM \u00b7 ALASKA DOT",
+   "source": "https://dot.alaska.gov/stwdav/",
+   "second_source": "https://dot.alaska.gov/stwdav/",
+   "verbatim_source": "\"Vast spans of wilderness in the last frontier separate 82% of our communities from the road system\"",
+   "requires": [
+    "attribute to Alaska DOT and Public Facilities"
+   ]
+  },
+  {
+   "id": "c24",
+   "status": "verified-primary",
+   "spoken": "The same department says 402 Alaska communities depend on aviation for year-round access.",
+   "on_screen": "402 COMMUNITIES \u00b7 FLY YEAR-ROUND \u00b7 ALASKA DOT",
+   "source": "https://dot.alaska.gov/stwdav/",
+   "second_source": "https://dot.alaska.gov/stwdav/",
+   "verbatim_source": "\"402 Alaskan communities depend on aviation for year round access\"",
+   "requires": [
+    "attribute to Alaska DOT and Public Facilities"
+   ]
+  },
+  {
+   "id": "c25",
+   "status": "verified-secondary",
+   "spoken": "The plaintiffs' lawyer Steve Berman says the airlines are basically eliminating independent competition.",
+   "on_screen": "\"BASICALLY ELIMINATING INDEPENDENT COMPETITION\" \u00b7 PLAINTIFFS' LAWYER",
+   "source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "\"They're basically eliminating independent competition,\"",
+   "requires": [
+    "attribute to the plaintiffs' lawyer, per the Seattle Times",
+    "pair with the allegations line"
+   ]
+  },
+  {
+   "id": "c26",
+   "status": "verified-primary",
+   "spoken": "Airlines have long published fares through ATPCO and watched each other's fares there.",
+   "on_screen": "PUBLIC FARES \u00b7 WATCHED FOR DECADES",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+   "verbatim_source": "\"airlines have traditionally used ATPCO's database both to advertise their own fares to travelers and travel agents, and to monitor other airlines' fares to inform their own pricing strategies.\"",
+   "requires": [
+    "fair-case context, the complaint's theory targets nonpublic prices"
+   ]
+  },
+  {
+   "id": "c27",
+   "status": "verified-primary",
+   "spoken": "The suit targets private, individual prices that dynamic pricing would otherwise keep secret.",
+   "on_screen": "THE SUIT TARGETS PRIVATE PRICES",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"Today, they use ATPCO to share the granular shopping and pricing data that dynamic pricing would otherwise have kept secret.\"",
+   "requires": [
+    "label ALLEGED"
+   ]
+  },
+  {
+   "id": "c28",
+   "status": "verified-primary",
+   "spoken": "Back then, the Justice Department said airlines ran fare data through computer programs that produced detailed daily reports on rivals.",
+   "on_screen": "1992 \u00b7 DETAILED DAILY REPORTS \u00b7 PER THE DOJ CASE",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"The airlines ran ATPCO data through \\\"sophisticated computer programs to produce detailed daily reports\\\" that let them \\\"identify and track their competitors' proposed changes to fares.\\\"\"",
+   "requires": [
+    "attribute to DOJ's 1992 allegations as described in the complaint"
+   ]
+  },
+  {
+   "id": "c29",
+   "status": "verified-primary",
+   "spoken": "The 1994 decree barred ATPCO from updating fares faster than travel agents' systems could.",
+   "on_screen": "1994 \u00b7 NO FASTER THAN THE TRAVEL AGENTS",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"It could not show any airline a change to a competitor's fares before sending that change to the reservation systems travel agents used, and it could not update fares faster than those systems could.\"",
+   "requires": [
+    "attribute to the complaint's account of the decree"
+   ]
+  },
+  {
+   "id": "c30",
+   "status": "verified-primary",
+   "spoken": "The complaint cites research predicting that the more clearly firms see each other's price cuts, the less often price wars start.",
+   "on_screen": "FEWER PRICE WARS \u00b7 PER RESEARCH THE COMPLAINT CITES",
+   "source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "second_source": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+   "verbatim_source": "\"The economic research the Wittman Dissertation relied on predicts that the more clearly firms can see one another's price cuts, the less often price wars start.\"",
+   "requires": [
+    "attribute to research cited in the complaint",
+    "a prediction, not a measurement"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "fact": "Alaska Air Group acquired Hawaiian on September 18th, 2024",
+   "reason": "density, not on the story question"
+  },
+  {
+   "id": "r2",
+   "fact": "Hawaiian's chief revenue officer sat on ATPCO's board 2014 to 2024",
+   "reason": "a second-order link, risks implying more than alleged"
+  },
+  {
+   "id": "r3",
+   "fact": "Alaska told investors part of its expected 2027 earnings growth comes from the annualization of this fare environment",
+   "reason": "easily misread as an admission"
+  }
+ ],
+ "cut": [
+  {
+   "fact": "'categorically reject any suggestion that our prices are anything other than independent and competitive'",
+   "reason": "sources attribute it to different airlines"
+  },
+  {
+   "fact": "Alaska declined to comment",
+   "reason": "no source says it of Alaska"
+  },
+  {
+   "fact": "Virginia companion suit",
+   "reason": "single non-primary source, self-contradictory"
+  }
+ ]
+}

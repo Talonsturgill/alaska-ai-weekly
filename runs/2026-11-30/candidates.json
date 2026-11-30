@@ -1,0 +1,30 @@
+{
+ "locked_story": {
+  "headline": "A federal class action filed November 4th in Seattle (Ward and Morris v. ATPCO, 2:26-cv-04289, W.D. Wash.) names Alaska Air Group among eight airline defendants and alleges the airlines' jointly owned fare clearinghouse ATPCO and its subsidiary 3Victors rebuilt a price-watching exchange through Iris shopping data and PriceEye, sold as real-time AI-powered analytics; Alaska signed PriceEye in July 2024; ATPCO's own 2017 slide showed two blind airlines cutting a $350 fare a dollar at a time to marginal cost; allegations only, untested, airlines deny",
+  "found_at_rung": "in_window_sweep",
+  "note": "Fisheries/defense/rural researcher found it via the Alaska Journal of Commerce reprint of the Seattle Times (November 23rd, in window). The showrunner read the complaint PDF directly (99 pages, pdftotext). Filing is 26 days old, inside the 30-day widened window; the Alaska coverage is in window. dedupe FRESH.",
+  "date": "2026-11-23"
+ },
+ "rungs": [
+  {"rung": "in_window_sweep", "attempted": true, "candidates_found": 16, "note": "4 researchers (energy/data/policy, science, fisheries/defense/rural, wildcard), about 78 WebSearch calls and many uncapped index fetches. All four called it a slow Thanksgiving, transition and certification week. alaskabeacon.com, akleg.gov, af.mil and seafoodsource returned 403."},
+  {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 0, "note": "Covered inside round one: ADN, Alaska Public, KTOO, Alaska's News Source, Must Read Alaska, Juneau Empire, KYUK, KDLG, KUCB, Alaska Native News, UAF, GI, ACEP, UAA, USGS, NOAA Fisheries, Department of Law, Crossref, arXiv, North of 60 Mining News."}
+ ],
+ "candidates": [
+  {"headline": "Alaska Air Group named in federal antitrust class action over ATPCO's Iris data pool and 3Victors' AI-powered PriceEye fare tool (complaint filed November 4th, AJOC November 23rd)", "verdict": "LOCKED", "why": "primary source read in full where it bears on Alaska, AI is load-bearing (the speed of watching is the alleged mechanism), Alaska is a defendant and the dominant in-state carrier, fresh subject, contested with a strong fair case (allegations only, airlines deny, watching fares is old and legal)"},
+  {"headline": "AI-generated images of Sen. Sullivan in a Right for Alaska PAC ad (ADN, November 26th)", "verdict": "rejected", "why": "AI is one sentence of a campaign-finance story, single source, the ad itself not found"},
+  {"headline": "Port MacKenzie rail spur and a 'coal-fired computing data center' (ADN/Beacon, November 21st)", "verdict": "rejected", "why": "no AI in the source; its data center line conflicts with earlier reporting"},
+  {"headline": "Governor-elect asks AIDEA to pause until December 7th, AIDEA declines (ADN, KTOO)", "verdict": "rejected", "why": "AIDEA covered 10-31, 11-13, 11-25; AI angle weak"},
+  {"headline": "Character.AI consumer privacy ombudsman, December 1st auction (Department of Law)", "verdict": "rejected", "why": "covered November 21st"},
+  {"headline": "Coast Guard cutter Storis flies uncrewed aircraft in Bering Sea cold tests (USCG, November 17th to 18th)", "verdict": "rejected", "why": "UAS only, no AI, nine flight hours, thin detail"},
+  {"headline": "BBRSDA $188,268 NFWF grant for automated sonar salmon counts on the Naknek (National Fisherman, November 13th)", "verdict": "rejected", "why": "automation, AI not stated, single source"},
+  {"headline": "Richards and Ganguli, Alaska critical mineral prospects (Mining, Metallurgy and Exploration, November 16th)", "verdict": "rejected", "why": "method unverified, abstract hidden"},
+  {"headline": "Southern Alaska deforming bedrock landslides, InSAR (npj Natural Hazards, November 20th)", "verdict": "rejected", "why": "no AI"},
+  {"headline": "Alaska Earthquake Center station noise study (Seismica, November 25th)", "verdict": "rejected", "why": "no AI"},
+  {"headline": "NPFMC 281st meeting, 2027 observer and EM deployment plan (November 30th onward)", "verdict": "rejected", "why": "no AI item on the agenda"},
+  {"headline": "Tanana Chiefs Conference Sully.ai note-taking assistant (September 2nd)", "verdict": "rejected", "why": "outside 30 days"},
+  {"headline": "Senate passes S. 5653 permitting bill 62-33 (November 20th)", "verdict": "rejected", "why": "no Alaska impact named"},
+  {"headline": "Alaska Earthquake Center tsunami hazard web app (November 27th to 28th)", "verdict": "rejected", "why": "no AI"},
+  {"headline": "Rural Health Transformation year two, $273M (November 27th)", "verdict": "rejected", "why": "no technology angle"},
+  {"headline": "Lame-duck Alaska LNG right-of-way objections (ADN, November 18th)", "verdict": "rejected", "why": "no AI; STAK lease excluded"}
+ ]
+}

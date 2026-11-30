@@ -1,0 +1,23 @@
+{
+ "thesis": "Thirty years ago regulators held airline price watching to public fares at the speed of travel agents, and this suit alleges AI-era tools let rivals see private prices within hours, which is a claim about speed and secrecy that Alaskans have reason to watch and a court hasn't tested.",
+ "falsifiability": "The thesis fails if the complaint turns out not to depend on nonpublic prices (c27 says it does), or if it alleges an AI setting fares on its own rather than making rivals' prices visible faster (c18 pleads visibility and timing, not an autonomous pricer).",
+ "supporting_facts": [
+  "The old line. The 1990s decrees limited what airlines could learn through ATPCO to what the public could see (c7) and barred ATPCO from updating fares faster than travel agents' systems (c29). In 1992 computer programs already produced detailed daily rival reports (c28). Per the complaint the last decree expired in 2011 (c8).",
+  "The new engine. The suit targets private dynamic prices (c27, c11), and PriceEye is sold as real-time AI-powered analytics, hour by hour, not day by day (c14, c15).",
+  "The harm theory is timing. A cut a rival sees within hours is hardly worth making (c18), illustrated by ATPCO's own 2017 simulation of blind rivals cutting $350 to about $100 a dollar at a time (c9, c10)."
+ ],
+ "counterpoint": "Airlines have openly watched each other's public fares through ATPCO for decades (c26). Alaska's one specific act is a July 2024 PriceEye deal signed before Iris existed, described at the time as a perfect fit for competitive fare content (c16, c17). The complaint doesn't allege Alaska fed Iris, Alaska hasn't commented publicly (c22), and nothing is proven (c21). This gets a full scene in Act 3.",
+ "stance": "mixed",
+ "valence_defense": "The facts earn caution, because a decades-old line on speed and secrecy is allegedly being crossed. A fully cautionary film would treat a fresh complaint as proof and overstate Alaska's documented role. Mixed keeps AI as the engine, not the culprit, and breaks the recent run of curious and celebratory films honestly.",
+ "who_it_serves": "Alaskans who fly because they must (c23, c24), people inside the proposed class (c20), and readers who want to know what this AI actually does here.",
+ "second_movement": "The alarm over AI-powered price watching isn't new. The 1994 decree already capped how fast ATPCO could update fares (c29) and 1992 computer programs already produced daily rival reports (c28). It's an old rule about speed, and per the complaint it expired in 2011 (c8).",
+ "cross_challenge": {
+  "A": "Sharp and supported (c18, c14, c15) but it states the plaintiffs' theory as settled economics with no fare data in the record, and 'travelers never see Iris' has no claim. A scold close to convicting on allegations.",
+  "B": "Best Alaska grounding (c23, c24) and honest on Alaska's narrow role (c16, c17, c21), cleanly falsifiable, but 'hits them harder than most' is unmeasured and it leans defensive and misses the 1992 to 1994 history.",
+  "C": "Most interesting and best supported (c6, c7, c29, c28, c8, c27). Risk of being bloodless and legal, so it takes B's Alaskan stakes and fair-defense scene."
+ },
+ "runners_up": [
+  {"angle": "A, faster visibility helps sellers and hurts buyers", "why_lost": "States the plaintiffs' theory as fact with no fare evidence. Would convict on allegations and read as a scold."},
+  {"angle": "B, Alaskans can't drive around a fare, but Alaska's only act predates Iris", "why_lost": "Kept as the stakes and the Act 3 counterpoint. As a spine it's defensive and misses the speed cap, the more surprising story."}
+ ]
+}

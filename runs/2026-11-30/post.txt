@@ -1,0 +1,18 @@
+Alaska Air Group is one of seven airlines sued over rivals seeing private fares within hours.
+The accusation isn't the AI. It's private prices seen at speed, a line the old rules once drew.
+
+Two travelers filed a proposed class action in federal court in Seattle on November 4th. ATPCO, the airline-owned fare database, and its subsidiary 3Victors are named too.
+
+The complaint says a data pool called Iris gathers participating airlines' shopping data and dynamic prices. 3Victors pitches its PriceEye tool as "real-time AI-powered analytics" and promises insight "hour by hour, not day by day."
+
+The argument is about speed. If a rival sees your fare cut within hours, the complaint says, the cut is hardly worth making. It cites a 2017 ATPCO slide that simulated two airlines blind to each other's private offers. In that simulation they cut a $350 fare a dollar at a time down to about $100.
+
+This fight isn't new. In 1992, the complaint recounts, the Justice Department sued ATPCO and eight airlines, Alaska Airlines among them. The decrees that followed limited what airlines could learn through ATPCO to what the public could see. The complaint says the last one expired in 2011.
+
+The other side has real weight. Airlines have watched each other's public fares for decades. The suit ties Alaska to a July 2024 PriceEye deal signed before Iris existed. Alaska hasn't commented publicly. Nothing has been proven in court.
+
+Nothing in the record measures what this did to a fare out of a village strip. The proposed class does include anyone who bought a domestic Alaska, Southwest, JetBlue or United ticket in the past four years. Alaska DOT says 402 communities depend on aviation for year-round access.
+
+For a town with one runway and no road, should a rival seeing a fare within hours be legal, and who should set that clock?
+
+#ArtificialIntelligence #Alaska #Antitrust #DynamicPricing

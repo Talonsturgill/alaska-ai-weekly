@@ -1,0 +1,55 @@
+{
+  "j1": {
+    "total": 7.65,
+    "axis_scores": {"Hook & retention": 7.5, "Illustration craft & detail": 7.8, "Motion & animation craft": 7.1, "Composition & staging": 7.2, "Color & grade": 7.4, "Typography & captions": 7.3, "Sound design & mix": 7.4, "VO–illustration sync & entertainment": 7.6, "Accuracy & sourcing": 8.8, "Alaska authenticity & cultural respect": 8.1, "Writing & post quality": 8.3},
+    "concrete_defects": [
+      "26-31s S4: the raised 1992 plate's top edge touches the ILLUSTRATION badge and cuts across the tractor-feed stack",
+      "80.7s S10: Snail shell renders semi-transparent and the ILLUSTRATION badge sits on it, lower 40 percent empty floor",
+      "9.5-11.6s S3: plaintiffs' duffel set-down not visible in the strip, no idle life",
+      "11.8-15.1s S3: no tip or nose dip on the airliners' stop at strip scale (beat 7 change 3.5 percent)",
+      "103.8s S12: ALLEGATIONS plate crowds the airliner fuselages above the caption",
+      "8.9s S2: 82 percent plate half-covers the northernmost town dot and the bush plane wing",
+      "courtroom shots: bottom 15 percent is a flat dark band"
+    ],
+    "hard_blockers": [],
+    "weakest_axis": "Motion & animation craft"
+  },
+  "j2": {
+    "total": 7.52,
+    "axis_scores": {"Hook & retention": 7.2, "Illustration craft & detail": 7.4, "Motion & animation craft": 7.1, "Composition & staging": 7.6, "Color & grade": 7.6, "Typography & captions": 7.3, "Sound design & mix": 7.2, "VO–illustration sync & entertainment": 7.5, "Accuracy & sourcing": 8.6, "Alaska authenticity & cultural respect": 7.7, "Writing & post quality": 8.2},
+    "concrete_defects": [
+      "80.5-82.9s S10: Snail shell semi-transparent, board shows through, ILLUSTRATION badge on the shell",
+      "30.9s S4: 1992 plate touches the ILLUSTRATION badge and splits the printout column",
+      "49.8-57s S6: ticker housing only about 15 px above the caption band, paper planes unfilled chevrons, no character in frame",
+      "80.0s S9: ribbon curl clips the final S of HOURS, Dinger past x=0, research plate overlaps Dinger's cap and says research twice",
+      "9.5-11.6s S3: plaintiffs static, faceless, flat-filled",
+      "11.8-14.2s S3: no tip or settle on the airliners' stop",
+      "55.9s and 64.5s VO gaps unchanged"
+    ],
+    "hard_blockers": [],
+    "weakest_axis": "Motion & animation craft"
+  },
+  "j3": {
+    "total": 7.52,
+    "axis_scores": {"Hook & retention": 7.5, "Illustration craft & detail": 7.2, "Motion & animation craft": 6.9, "Composition & staging": 7.3, "Color & grade": 7.8, "Typography & captions": 7.5, "Sound design & mix": 7.3, "VO–illustration sync & entertainment": 7.5, "Accuracy & sourcing": 8.6, "Alaska authenticity & cultural respect": 7.8, "Writing & post quality": 8.2},
+    "concrete_defects": [
+      "80.5-80.9s S10: Snail shell semi-transparent over the board, ILLUSTRATION tag on the character",
+      "30.9s S4: DOJ banner touches the ILLUSTRATION tag, bottom third bare floor",
+      "103.8s S12: ALLEGATIONS plate and caption cover most of the airliner row, easel card blank",
+      "16.2s S3: DELTA airliner drawn through the second plaintiff",
+      "9.5-11.6s S3: plaintiffs held pawns, no reach or breath",
+      "31.5-33.8s S5: Snail enters on a pure slide",
+      "61.7s S7: tool chest near-flat",
+      "97.6s S11: empty speech plate reads as a grey rectangle, bare floor band",
+      "64.5s 1.8 s VO gap, 12 s black credits tail"
+    ],
+    "hard_blockers": [],
+    "weakest_axis": "Motion & animation craft"
+  },
+  "named_open_defects": [
+    "plaintiffs' set-down and airliners' brake invisible at strip scale (all three seats)",
+    "S10 Snail semi-transparent under the ILLUSTRATION badge (all three seats)",
+    "S4 1992 plate touching the ILLUSTRATION badge (all three seats)",
+    "flat courtroom floor band (seats 1 and 3)"
+  ]
+}
