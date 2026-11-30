@@ -27,54 +27,55 @@ B = [
  (2, 0, W("fare?"), "flip", TAG + " on the bush plane's door", "flips face-down in the ding's gust so its price is hidden, a violet seal showing on its back", "curious", "HOW FAST SHOULD A RIVAL SEE YOUR FARE?", "Dinger leans in to peek at it", ""),
  (3, 1, 0.0, "whoosh", "the view", "rises off the strip until the village is one amber dot among a field of many amber village dots across the true Alaska outline", "wonder", "402 COMMUNITIES · FLY YEAR-ROUND · ALASKA DOT", "the bush plane climbs out of frame", ""),
  (4, 1, W("planes"), "ping", "a sample row of 10 village dots", "pulses, 8 of 10 ringed with no road line and 2 of 10 linked by a short road", "steady", "82% OF ALASKA COMMUNITIES · OFF THE ROAD SYSTEM · ALASKA DOT", "the ringed dots pulse amber", ""),
- (5, 2, 0.0, "creak", "two small travelers with duffels", "set their bags down at the plaintiff table of a walnut courtroom as seven " + JETS + " roll in along the far wall", "uneasy", "HAGENS BERMAN · FOR 2 TRAVELERS", "the travelers' duffels slump", ""),
- (6, 2, W("seven"), "clank", "the last airliner to roll in", "brakes hard at the end of the row with a clank and its ALASKA AIR GROUP name plate flips up on its nose wheel", "uneasy", "7 AIRLINES NAMED", "the six other planes glance down the row", ""),
- (7, 2, W("among"), "snap", "the gavel above the bench", "lifts and freezes mid-air with an UNDECIDED tag swinging off its handle as the seven planes look up at it one by one", "steady", "FILED NOVEMBER 4TH · FEDERAL COURT · SEATTLE", "the tag sways", ""),
+ (5, 2, 0.0, "creak", "two small travelers with duffels", "set their bags down at the plaintiff table of a walnut courtroom as seven " + JETS + " roll in along the far wall", "uneasy", "NOVEMBER 4TH · HAGENS BERMAN · FOR 2 TRAVELERS", "the travelers' duffels slump", ""),
+ (6, 2, W("Alaska"), "clank", "the last airliner to roll in", "brakes hard at the end of the row with a clank and its ALASKA AIR GROUP name plate flips up on its nose wheel", "uneasy", "7 AIRLINES NAMED", "the six other planes glance down the row", ""),
+ (7, 2, W("among"), "snap", "the gavel above the bench", "lifts and freezes mid-air with an UNDECIDED tag swinging off its handle as the seven planes look up at it one by one", "steady", "FEDERAL COURT · SEATTLE", "the tag sways", ""),
  (8, 3, 0.0, "tear", "a 1992 wall calendar page", "tears away in a cool beige office lit green by a terminal screen", "curious", "1992 · JUSTICE DEPT. SUED ATPCO AND 8 AIRLINES", "dust drifts in the terminal glow", ""),
  (9, 3, W("ATPCO"), "stamp", "a docket stamp", "slams onto a tall ATPCO filing cabinet as eight boxy older airliners shuffle in around it", "surprised", "ATPCO · AIRLINE OWNED FARE DATABASE", "the cabinet drawers rattle", ""),
  (10, 3, W("among"), "pop", "one of the eight older airliners", "flips up an ALASKA name plate on its nose wheel, echoing the courtroom plate", "uneasy", "1992 · JUSTICE DEPT. SUED ATPCO AND 8 AIRLINES", "its neighbours turn to look", ""),
- (11, 4, 0.0, "type", "a dot-matrix printer", "chatters out a long folded printout labelled DAILY REPORT that the old airliners hunch over", "smug", "1992 · DETAILED DAILY REPORTS · PER THE DOJ CASE", "the paper folds pile up", ""),
+ (11, 4, 0.15, "type", "a dot-matrix printer", "chatters out a long folded printout labelled DAILY REPORT that the old airliners hunch over", "smug", "1992 · DETAILED DAILY REPORTS · PER THE DOJ CASE", "the paper folds pile up", ""),
  (12, 5, 0.0, "slide", SN, "glides in at one slow pace beside the strip's little terminal and lifts the fare tag off the bush plane's door into its mailbag", "steady", "ONLY WHAT THE PUBLIC COULD SEE", "its eyestalks bob", ""),
  (13, 5, W("public"), "clink", "a gold PUBLIC window frame", "clips onto the fare tag in the Snail's bag so only the published fare shows through it", "steady", "ONLY WHAT THE PUBLIC COULD SEE", "the tag swings", ""),
  (14, 5, W("faster"), "flap", "a little flag on the Snail's shell", "pops up reading ETA ? as it sets off along the strip, its headset cord tangled round its shell", "steady", "1994 · NO FASTER THAN THE TRAVEL AGENTS", "the flag flutters", "rehook: the Snail sets off with the tag and an ETA ? flag pops up on its shell"),
- (15, 6, 0.0, "roll", "the gold decree plate on the terminal post", "backs its screws out one by one and drops into the snow, and the Snail stops, its ETA flag drooping, while the gold window falls off the tag and the tag blows away toward the hangar", "uneasy", "LAST DECREE EXPIRED 2011 · PER THE COMPLAINT", "the Snail pulls into its shell", ""),
+ (15, 6, 0.0, "squeak", "the gold decree plate on the terminal post", "backs its screws out one by one and drops into the snow, and the Snail stops, its ETA flag drooping, while the gold window falls off the tag and the tag blows away toward the hangar", "uneasy", "LAST DECREE EXPIRED 2011 · PER THE COMPLAINT", "the Snail pulls into its shell", ""),
  (16, 7, 0.0, "click", "a projector in the hangar, its big doors open onto the blue strip", "clacks on and throws a slide headed SIMULATION onto a bedsheet screen", "curious", "2017 ATPCO SLIDE · A SIMULATION · PER THE COMPLAINT", "the bedsheet ripples", ""),
  (17, 7, W("blind"), "rustle", "two paper toy planes on the slide with a wall between them", "tie on little blindfolds and turn toward the wall, unable to see each other's tags", "curious", "2017 ATPCO SLIDE · A SIMULATION · PER THE COMPLAINT", "their paper wings flex", ""),
  (18, 8, 0.0, "tick", "the SIMULATION fare ticker", "flips $350 to $349 to $348 as one paper plane cuts and the other answers", "eager", "$350 · A DOLLAR AT A TIME · DOWN TO ABOUT $100", "a sweat drop flicks off the first plane", ""),
  (19, 8, W("hundred", 2), "thump", "the ticker", "lands on $100 and both paper planes slump against the wall", "strain", "$350 · A DOLLAR AT A TIME · DOWN TO ABOUT $100", "the slide flickers", ""),
- (20, 9, 0.0, "ratchet", D, "winds his minute ring on a hangar workbench beside a post plated 3VICTORS · PRICEEYE that carries a sealed JULY 2024 envelope pinned shut", "eager", "PRICEEYE · \"REAL-TIME AI-POWERED ANALYTICS\"", "the envelope flutters on its pin", ""),
+ (20, 9, 0.0, "ratchet", D, "winds his minute ring on a hangar workbench beside a post plated 3VICTORS · PRICEEYE that carries a sealed JULY 2024 envelope pinned shut, the fare tag, blown in from the strip, caught on a nail on the wall behind", "eager", "PRICEEYE · \"REAL-TIME AI-POWERED ANALYTICS\"", "the envelope flutters on its pin", ""),
  (21, 9, W("hour"), "ding", D, "dings so fast a wall calendar flaps its pages HOUR HOUR HOUR as the camera snaps onto his grinning dial", "proud", "\"HOUR BY HOUR, NOT DAY BY DAY\"", "his sweep hand spins", "rehook: Dinger dings so fast the calendar flaps HOUR HOUR HOUR"),
  (22, 10, 0.0, "bubble", "a single violet drop falling from one airliner's pitcher", "lands and the view pulls back to show it is one of many pitchers from unplated generic airliners pouring into a violet punch bowl labelled IRIS", "curious", "IRIS · POOLED SHOPPING DATA · ALLEGED", "the bowl's liquid sloshes", ""),
- (23, 10, W("private"), "pulse", TAG + ", pinned on the hangar wall above the bowl", "grows a violet peephole with a small hour-hand stamp", "uneasy", "THE MORE YOU CONTRIBUTE · THE MORE YOU RECEIVE", "the peephole's shutter blinks", ""),
+ (23, 10, W("private"), "pulse", TAG + ", pinned on the far hangar wall facing the bowl", "grows a violet peephole that opens toward the bowl, with a small hour-hand stamp, nothing pouring from it", "uneasy", "\"THE MORE YOU CONTRIBUTE, THE MORE YOU RECEIVE\" · 3VICTORS · PER THE COMPLAINT", "the peephole's shutter blinks", ""),
  (24, 11, 0.0, "swoosh", "a faced airliner on the hangar floor", "bows as it cuts its fare and a long ribbon labelled DAYS unrolls behind it", "proud", "SCRAPED DATA · DAYS · PER THE COMPLAINT", "the ribbon ripples", ""),
  (25, 11, W("hours"), "ding", D, "dings and the DAYS ribbon snaps short to HOURS before the bow is over, and the airliner's face falls", "surprised", "SEEN IN HOURS · HARDLY WORTH MAKING · THE COMPLAINT ALLEGES", "the cut ribbon curls", ""),
  (26, 11, W("wars"), "scratch", "a chalk stick on the hangar chalkboard", "scrapes across the board drawing two unblindfolded planes standing apart, never starting, then drops into the tray", "steady", "FEWER PRICE WARS · PER RESEARCH THE COMPLAINT CITES", "chalk dust drifts", ""),
- (27, 12, 0.0, "swing", "a huge gold public fare board on the strip", "swings into daylight as airliners crowd in front of it with binoculars, the fare tag pinned beside it half gold and half violet", "steady", "PUBLIC FARES · WATCHED FOR DECADES", "the board's flaps flutter", ""),
- (28, 12, W("allowed"), "squeak", "one airliner", "lowers its binoculars and polishes them, bored, as every other pair swings to the board's new row of flaps", "smug", "ONLY WHAT THE PUBLIC COULD SEE", "the dusty Snail shell sits still in the snow behind", ""),
- (29, 13, 0.0, "tear", "the sealed JULY 2024 envelope on the 3VICTORS · PRICEEYE post", "rips open and a contract slides out into the wing of the airliner plated ALASKA, which holds it and stays put", "curious", "JULY 2024 · ALASKA SIGNS PRICEEYE DEAL", "the envelope flap flutters", ""),
- (30, 13, W("before"), "boing", "a dotted violet blueprint of the Iris bowl", "unrolls beside the contract, empty, tagged JULY 2024 · IRIS NOT BUILT YET", "steady", "BEFORE IRIS EXISTED · PER THE COMPLAINT", "the blueprint's corners curl", ""),
+ (27, 12, 0.0, "swing", "a single gold fare reflected in one airliner's binocular lens", "fills the frame, then the view pulls back to a huge gold public fare board on the strip with a crowd of airliners holding binoculars, the fare tag pinned beside it half gold and half violet", "steady", "PUBLIC FARES · WATCHED FOR DECADES", "the board's flaps flutter", ""),
+ (28, 12, W("allowed"), "squeak", "one airliner", "lowers its binoculars and polishes them, bored, as every other pair swings to the board's new row of flaps", "smug", "PUBLIC FARES · WATCHED FOR DECADES", "the dusty Snail shell sits still in the snow behind", ""),
+ (29, 13, 0.0, "tear", "the sealed JULY 2024 envelope on the 3VICTORS · PRICEEYE post", "rips open and a contract slides out into the wing of the airliner plated ALASKA, which holds it and stays put, the half-gold half-violet fare tag pinned to the post beside it", "curious", "JULY 2024 · ALASKA SIGNS PRICEEYE DEAL", "the envelope flap flutters", ""),
+ (30, 13, W("before"), "slide", "a dotted violet blueprint of the Iris bowl", "unrolls beside the contract, empty, tagged JULY 2024 · IRIS NOT BUILT YET", "steady", "BEFORE IRIS EXISTED · PER THE COMPLAINT", "the blueprint's corners curl", ""),
  (31, 14, 0.0, "clip", "a quote card", "pins onto the contract", "steady", "\"A PERFECT FIT\" · ALASKA AIRLINES, 2024", "the card swings on its pin", ""),
  (32, 14, W("publicly"), "creak", "an empty speech plate beside the airliner plated ALASKA", "turns slowly on its string, blank, while the airliner's face stays neutral", "steady", "ALASKA · NO PUBLIC COMMENT · PER PRESS REPORTS", "the string creaks", ""),
  (33, 15, 0.0, "knock", "the courtroom easel", "rocks and skids as a lawyer's quote card lands on it", "steady", "\"BASICALLY ELIMINATING INDEPENDENT COMPETITION\" · PLAINTIFFS' LAWYER", "the seven planes glance at the card", ""),
  (34, 15, W("proven"), "chime", "the gavel above the bench", "is still raised and unstruck, its UNDECIDED tag turning to face us as a moth lands on its head", "steady", "ALLEGATIONS · NOT PROVEN", "the moth's wings flick", "rehook: the gavel is still raised, unstruck, a moth landing on it"),
- (35, 16, 0.0, "whirr", D, "sits in the courtroom gallery, far from the defendants' row, and swings open his back panel on spinning gold gears", "curious", "\"REAL-TIME AI-POWERED ANALYTICS\" · NOT THE CHARGE", "his gears turn", ""),
- (36, 16, W("private"), "clank", "a violet card marked PRIVATE", "slides into a dashed violet PRIVATE slot inside Dinger's panel beside an empty gold PUBLIC slot", "uneasy", "THE SUIT TARGETS PRIVATE PRICES", "the slot's shutter snaps", ""),
+ (35, 16, 0.0, "whirr", "an exhibit cart carrying the ATPCO filing cabinet", "rolls in along the courtroom rail and stops with a clunk, a gold PUBLIC slot and a violet broken-line PRIVATE slot on its front", "curious", "THE SUIT TARGETS PRIVATE PRICES", "the cart rocks on its wheels", ""),
+ (36, 16, W("private"), "clank", "a violet card marked PRIVATE", "drops into the cabinet's violet PRIVATE slot while the gold PUBLIC slot beside it stays empty, and an hour-hand stamp thumps onto the card", "uneasy", "SEEN IN HOURS · HARDLY WORTH MAKING · THE COMPLAINT ALLEGES", "the slot's shutter snaps", ""),
  (37, 17, 0.2, "page", "a court filing", "slides onto the bench under the raised gavel", "steady", "SEEKS TRIPLE DAMAGES · A COURT ORDER", "the gavel's tag sways", ""),
- (38, 18, 0.0, "swish", TAG, "hangs back on the bush plane's door half gold and half violet with a NOT PROVEN string-tie, the Snail's dusty shell asleep by the wheel", "curious", "THE OLD LIMIT · LAST DECREE EXPIRED 2011", "the tag swings", ""),
- (39, 18, W("travel"), "ding", D, "twists his knob and DINGS, the bush plane jolts and the tag spins like the opening while one Snail eyestalk peeks out", "eager", "1994 · NO FASTER THAN THE TRAVEL AGENTS", "snow puffs off the wing", ""),
+ (38, 18, 0.0, "swish", TAG, "hangs back on the bush plane's door half gold and half violet with a NOT PROVEN string-tie, the Snail's dusty shell asleep by the wheel", "curious", "LAST DECREE EXPIRED 2011 · PER THE COMPLAINT", "the tag swings", ""),
+ (39, 18, W("travel"), "ding", D, "twists his knob and DINGS, the bush plane jolts and the tag spins like the opening while the Snail sleeps on by the wheel", "eager", "WITHIN HOURS · OR TRAVEL AGENT SPEED?", "snow puffs off the wing", ""),
  (40, 4, W("daily"), "cascade", "the long printout", "spills off the desk in folds onto the floor as an old airliner's eyes widen", "surprised", "1992 · DETAILED DAILY REPORTS · PER THE DOJ CASE", "the folds settle", ""),
- (41, 8, W("time"), "roll", "the ticker", "spins down through $300 and $200 as the two blind paper planes' cuts speed up", "strain", "$350 · A DOLLAR AT A TIME · DOWN TO ABOUT $100", "the paper planes wobble", ""),
+ (41, 8, W("time"), "roll", "the ticker", "blurs down through $300 and $200 in a fast-forward time-lapse, a small chevron flashing, each cut still one dollar", "strain", "$350 · A DOLLAR AT A TIME · DOWN TO ABOUT $100", "the paper planes wobble", ""),
  (42, 9, W("analytics"), "boing", D, "hops up onto the post's step and taps the 3VICTORS · PRICEEYE plate with his orange mitt", "eager", "PRICEEYE · \"REAL-TIME AI-POWERED ANALYTICS\"", "the plate rings", ""),
  (43, 12, W("decades"), "clack", "the public board's flaps", "clatter over to a new row of fares and every airliner's binoculars swing to it in unison", "steady", "PUBLIC FARES · WATCHED FOR DECADES", "the flaps settle", ""),
- (44, 15, W("competition."), "thud", "the seven airliners in their row", "roll back a foot on squeaking wheels and tilt up to stare at the gavel together", "uneasy", "\"BASICALLY ELIMINATING INDEPENDENT COMPETITION\" · PLAINTIFFS' LAWYER", "their wheels squeak", ""),
+ (44, 15, W("competition."), "squeak", "the seven airliners in their row", "roll back a foot on squeaking wheels and tilt up to stare at the gavel together", "uneasy", "\"BASICALLY ELIMINATING INDEPENDENT COMPETITION\" · PLAINTIFFS' LAWYER", "their wheels squeak", ""),
+ (45, 2, W("seven"), "chain", "the seven airliners", "roll forward into a row along the far wall and squeal to a stop, name plates still folded down", "uneasy", "7 AIRLINES NAMED", "their wheels rattle", ""),
 ]
 
 PLATE_AT = {i: "on-object" for i in range(1, 60)}
 PLATE_AT.update({1: "lower-third", 3: "lower-third", 5: "lower-third", 8: "lower-third", 16: "lower-third", 27: "lower-third", 33: "lower-third"})
-CLAIM_MAP = {1: ["narration"], 2: ["narration"], 3: ["c24"], 4: ["c23"], 5: ["c2"], 6: ["c3"], 7: ["c1", "c21"], 8: ["c6"], 9: ["c5"], 10: ["c6"], 11: ["c28"],
+CLAIM_MAP = {1: ["narration"], 2: ["narration"], 3: ["c24"], 4: ["c23"], 5: ["c1", "c2"], 6: ["c3"], 7: ["c1", "c21"], 8: ["c6"], 9: ["c5"], 10: ["c6"], 11: ["c28"],
              12: ["c7"], 13: ["c7"], 14: ["c29"], 15: ["c8"], 16: ["c9"], 17: ["c9"], 18: ["c10"], 19: ["c10"], 20: ["c14", "c4"], 21: ["c15"], 22: ["c11"], 23: ["c13", "c27"],
-             24: ["c18"], 25: ["c18"], 26: ["c30"], 27: ["c26"], 28: ["c7"], 29: ["c16"], 30: ["c16"], 31: ["c17"], 32: ["c22"], 33: ["c25"], 34: ["c21"],
-             35: ["c14", "c27"], 36: ["c27"], 37: ["c19"], 38: ["c8", "c21"], 39: ["c29"], 40: ["c28"], 41: ["c10"], 42: ["c14"], 43: ["c26"], 44: ["c25"]}
+             24: ["c18"], 25: ["c18"], 26: ["c30"], 27: ["c26"], 28: ["c26"], 29: ["c16"], 30: ["c16"], 31: ["c17"], 32: ["c22"], 33: ["c25"], 34: ["c21"],
+             35: ["c27"], 36: ["c18", "c27"], 37: ["c19"], 38: ["c8", "c21"], 39: ["narration"], 40: ["c28"], 41: ["c10"], 42: ["c14"], 43: ["c26"], 44: ["c25"], 45: ["c3"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
@@ -102,8 +103,8 @@ S = [
   "The JULY 2024 envelope rips open into the ALASKA airliner's wing, an empty dotted Iris blueprint unrolls beside it marked NOT BUILT YET, a perfect-fit card pins on and an empty speech plate turns"),
  (12, 15, "subject-portrait", "medium", "low", "courtroom-gavel", "eye-level-immersive", "centered-hero-lowerthird", "vertical-descent", "instrument-as-subject", "hard-cut", "match", "Not proven",
   "Back in the courtroom a lawyer's quote card lands on the easel and the gavel is still raised and unstruck as a moth lands on it"),
- (13, 16, "alt-vantage", "close", "eye", "courtroom-gallery", "eye-level-immersive", "single-object-void", "assemble-build", "instrument-as-subject", "match-action", "carry", "Not the charge",
-  "From the gallery Dinger opens his back panel, a violet PRIVATE card slides into its slot beside an empty gold PUBLIC slot, and a filing lands on the bench"),
+ (13, 16, "alt-vantage", "close", "eye", "courtroom-exhibit", "eye-level-immersive", "single-object-void", "assemble-build", "data-as-subject", "match-action", "carry", "The exhibit",
+  "An exhibit cart rolls the ATPCO cabinet in, a violet PRIVATE card drops into its PRIVATE slot beside an empty gold PUBLIC slot, and a filing lands on the bench"),
  (14, 18, "subject-portrait", "medium", "ground", "village-strip-end", "eye-level-immersive", "centered-hero-lowerthird", "push-in-only", "instrument-as-subject", "match-cut", "match", "Back on the door",
   "Back on the strip the fare tag hangs on the bush plane's door half gold and half violet with a NOT PROVEN tie, the Snail asleep by the wheel, and Dinger twists and DINGS as at the open"),
 ]
@@ -113,7 +114,7 @@ AMBIENT = {1: "wind over snow, a far plane", 2: "high wind", 3: "a quiet courtro
            13: "a quiet courtroom", 14: "wind over snow, a far plane"}
 CENTER = {1: "DINGER at x400 y1000 and the bush plane at x760", 2: "the Alaska outline at x540 y940", 3: "the airliners at x540 y980", 4: "the cabinet and printer at x540 y960",
           5: "the SNAIL at x540 y1080", 6: "the slide at x540 y880", 7: "DINGER at x540 y1020", 8: "the IRIS bowl at x540 y980", 9: "the airliner and ribbon at x540 y960",
-          10: "the fare board at x540 y860", 11: "the envelope and contract at x540 y940", 12: "the gavel at x540 y820", 13: "DINGER's open panel at x540 y960",
+          10: "the fare board at x540 y860", 11: "the envelope and contract at x540 y940", 12: "the gavel at x540 y820", 13: "the exhibit cabinet's slots at x540 y960",
           14: "the fare tag, plane and DINGER at x540 y1040"}
 HERO = {
  1: ("Dinger + bush plane + fare tag + village strip", "primary Dinger 55%, secondary the plane and tag 30%, tertiary the village 15%"),
@@ -128,13 +129,13 @@ HERO = {
  10: ("public fare board + airliners with binoculars + fare tag", "primary the board 50%, secondary the airliners 40%, tertiary the tag 10%"),
  11: ("envelope + contract + dotted blueprint + ALASKA airliner", "primary the contract 40%, secondary the airliner 35%, tertiary the blueprint 25%"),
  12: ("raised gavel + quote card + easel", "primary the gavel 55%, secondary the card 30%, tertiary the easel 15%"),
- 13: ("Dinger's open panel + PRIVATE and PUBLIC slots + filing", "primary the panel 55%, secondary Dinger's face 30%, tertiary the filing 15%"),
+ 13: ("exhibit cart + ATPCO cabinet + PRIVATE and PUBLIC slots + filing", "primary the slots 55%, secondary the cabinet 30%, tertiary the filing 15%"),
  14: ("fare tag + bush plane + sleeping Snail + Dinger", "primary the tag 40%, secondary Dinger 35%, tertiary the Snail 25%"),
 }
 PARTS = {1: 48, 2: 40, 3: 52, 4: 46, 5: 44, 6: 42, 7: 50, 8: 44, 9: 46, 10: 48, 11: 44, 12: 40, 13: 46, 14: 50}
 KICKS = (1, 21, 34)
 CAMERA = {1: "dollyThrough", 2: "riseWith", 3: "truckAcross", 4: "craneDown", 5: "truckAcross", 6: "dollyThrough", 7: "dollyThrough", 8: "craneDown",
-          9: "truckAcross", 10: "riseWith", 11: "dollyThrough", 12: "craneDown", 13: "dollyThrough", 14: "dollyThrough"}
+          9: "truckAcross", 10: "riseWith", 11: "truckAcross", 12: "craneDown", 13: "craneDown", 14: "dollyThrough"}
 
 PALETTE = ("Bethel winter blue hour: glacier blue #9CC3D5 horizon to dusk slate #3E5A73, a low tundra-gold #D9A441 band, drift snow #F1EEE6 shaded #B9C9D3, charcoal outlines #1E2B2A; "
            "DINGER polished chrome #C9CED3 with a runway orange #E8692A dial and twist ring; runway orange reserved for Dinger, the edge lights and the tag string; "
@@ -181,8 +182,8 @@ def BOARD_HEAD(b_at, end, ad, tr):
             {"t": b_at(19), "type": "morph-to-chart", "what": "the SIMULATION ticker lands on $100 after a dollar-at-a-time slide from $350", "hold_s": 0.6},
             {"t": b_at(22), "type": "scale-pullback", "what": "tight on one violet drop, the view pulls back to many pitchers pouring into the IRIS bowl", "hold_s": 0.7},
             {"t": b_at(25), "type": "build-on", "what": "the DAYS ribbon snaps short to HOURS", "hold_s": 0.6},
-            {"t": b_at(27), "type": "scale-pullback", "what": "the camera rises to a huge gold public fare board in daylight with airliners crowded before it", "hold_s": 0.7},
-            {"t": b_at(36), "type": "build-on", "what": "a violet PRIVATE card slides into Dinger's open panel beside the empty PUBLIC slot", "hold_s": 0.6}],
+            {"t": b_at(27), "type": "scale-pullback", "what": "from one gold fare in a binocular lens the view pulls back to a huge gold public fare board with a crowd of airliners", "hold_s": 0.7},
+            {"t": b_at(36), "type": "build-on", "what": "a violet PRIVATE card drops into the exhibit cabinet's PRIVATE slot beside the empty PUBLIC slot", "hold_s": 0.6}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 3, "offset": 0.0, "level": 0.85}, {"line": 7, "offset": 0.0, "level": 1.1},
             {"line": 9, "offset": 0.0, "level": 1.15}, {"line": 12, "offset": 0.0, "level": 0.85}, {"line": 15, "offset": 0.0, "level": 0.9},

@@ -60,7 +60,7 @@ export const Dinger: React.FC<{
   const sq = ding * 0.09;
   const lift = Math.max(0, ding) * 26 + hop;
   const R = 150, CY = -250;
-  const eyeY = CY - 34, eyeX = 46;
+  const eyeY = CY - 26, eyeX = 38;
   const pup = look * 8;
   const open = emotion === 'eager' || emotion === 'curious' || emotion === 'oops';
   const pn = clamp01(panel);
@@ -116,22 +116,22 @@ export const Dinger: React.FC<{
         {/* the travelling chrome glint */}
         {(() => { const g = ((f * 2 + seed * 50) % 600) / 600; return <ellipse cx={-90 + g * 40} cy={CY - 60 + g * 120} rx={10} ry={26} fill="#FFFFFF" opacity={0.45 * Math.sin(g * Math.PI)} transform={`rotate(-30 ${-90 + g * 40} ${CY - 60 + g * 120})`} />; })()}
         {/* the twist ring (his belt): orange with grip notches that slide with the twist */}
-        <circle cx={0} cy={CY} r={R - 22} fill="none" stroke={TM.ink} strokeWidth={30} />
-        <circle cx={0} cy={CY} r={R - 22} fill="none" stroke={`url(#${id}o)`} strokeWidth={22} />
+        <circle cx={0} cy={CY} r={R - 40} fill="none" stroke={TM.ink} strokeWidth={26} />
+        <circle cx={0} cy={CY} r={R - 40} fill="none" stroke={`url(#${id}o)`} strokeWidth={19} />
         {Array.from({length: 18}, (_, i) => {
           const a = (i / 18) * Math.PI * 2 + twist * 0.7;
-          return <line key={i} x1={Math.cos(a) * (R - 32)} y1={CY + Math.sin(a) * (R - 32)} x2={Math.cos(a) * (R - 12)} y2={CY + Math.sin(a) * (R - 12)} stroke={TM.orangeD} strokeWidth={4} />;
+          return <line key={i} x1={Math.cos(a) * (R - 49)} y1={CY + Math.sin(a) * (R - 49)} x2={Math.cos(a) * (R - 31)} y2={CY + Math.sin(a) * (R - 31)} stroke={TM.orangeD} strokeWidth={4} />;
         })}
         {['0', '15', '30', '45'].map((n, i) => {
           const a = twist * 0.7 + (i / 4) * Math.PI * 2 - Math.PI / 2;
-          const nx = Math.cos(a) * (R - 22), ny = CY + Math.sin(a) * (R - 22);
-          return <text key={n} x={nx} y={ny + 6} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill="#FFFFFF" stroke={TM.orangeD} strokeWidth={0.8}>{n}</text>;
+          const nx = Math.cos(a) * (R - 40), ny = CY + Math.sin(a) * (R - 40);
+          return <text key={n} x={nx} y={ny + 7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={TM.ink}>{n}</text>;
         })}
         {/* the dial face: a pale orange wash, four marks in a thin outer band only */}
-        <circle cx={0} cy={CY} r={R - 38} fill={TM.face} stroke={TM.ink} strokeWidth={6} />
+        <circle cx={0} cy={CY} r={R - 56} fill={TM.face} stroke={TM.ink} strokeWidth={6} />
         {ticks.filter((i) => i % 6 === 0).map((i) => {
           const a = (i / 24) * Math.PI * 2 - Math.PI / 2;
-          return <line key={i} x1={Math.cos(a) * (R - 46)} y1={CY + Math.sin(a) * (R - 46)} x2={Math.cos(a) * (R - 56)} y2={CY + Math.sin(a) * (R - 56)} stroke={TM.ink} strokeWidth={5} strokeLinecap="round" />;
+          return <line key={i} x1={Math.cos(a) * (R - 62)} y1={CY + Math.sin(a) * (R - 62)} x2={Math.cos(a) * (R - 70)} y2={CY + Math.sin(a) * (R - 70)} stroke={TM.ink} strokeWidth={5} strokeLinecap="round" />;
         })}
         {/* the sweep hand under the face, an orange needle with a hub */}
         <g transform={`rotate(${sweep * 360} 0 ${CY})`} opacity={hand !== undefined || ding > 0.04 ? 1 : 0}>
@@ -141,7 +141,7 @@ export const Dinger: React.FC<{
         {/* the face sits high on the dial, clear of the hub */}
         {[-1, 1].map((sd) => (
           <g key={sd}>
-            <ellipse cx={sd * eyeX} cy={eyeY} rx={24} ry={blink ? 2 : open ? 29 : 25} fill="#FFFFFF" stroke={TM.ink} strokeWidth={5} />
+            <ellipse cx={sd * eyeX} cy={eyeY} rx={21} ry={blink ? 2 : open ? 25 : 22} fill="#FFFFFF" stroke={TM.ink} strokeWidth={5} />
             {!blink && emotion !== 'dizzy' && <circle cx={sd * eyeX + pup} cy={eyeY + 4} r={11} fill={TM.ink} />}
             {!blink && emotion !== 'dizzy' && <circle cx={sd * eyeX + pup + 4} cy={eyeY - 1} r={3.5} fill="#FFFFFF" />}
             {!blink && emotion === 'dizzy' && <path d={`M ${sd * eyeX - 10} ${eyeY - 8} L ${sd * eyeX + 10} ${eyeY + 12} M ${sd * eyeX + 10} ${eyeY - 8} L ${sd * eyeX - 10} ${eyeY + 12}`} stroke={TM.ink} strokeWidth={5} strokeLinecap="round" />}
@@ -151,8 +151,8 @@ export const Dinger: React.FC<{
               stroke={TM.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
           </g>
         ))}
-        <ellipse cx={-86} cy={CY + 4} rx={18} ry={10} fill={TM.orangeL} opacity={0.5} />
-        <ellipse cx={86} cy={CY + 4} rx={18} ry={10} fill={TM.orangeL} opacity={0.5} />
+        <ellipse cx={-62} cy={CY + 10} rx={14} ry={8} fill={TM.orangeL} opacity={0.6} />
+        <ellipse cx={62} cy={CY + 10} rx={14} ry={8} fill={TM.orangeL} opacity={0.6} />
         <path d={emotion === 'proud' || emotion === 'calm'
           ? `M -30 ${CY + 6} Q 0 ${CY + 28} 30 ${CY + 6}`
           : emotion === 'shrug'
@@ -180,11 +180,11 @@ export const Dinger: React.FC<{
               <rect x={0} y={0} width={230} height={250} rx={18} fill={TM.chromeD} stroke={TM.ink} strokeWidth={7} />
               <rect x={14} y={14} width={202} height={222} rx={12} fill={TM.dusk} stroke={TM.ink} strokeWidth={4} />
               {/* the two intake slots: gold PUBLIC (empty) and violet PRIVATE (broken-line), labelled */}
-              <rect x={28} y={152} width={78} height={22} rx={4} fill="#11181C" stroke={TM.gold} strokeWidth={4} />
-              <text x={67} y={196} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={TM.goldL}>PUBLIC</text>
-              <rect x={124} y={152} width={78} height={22} rx={4} fill="#11181C" stroke={TM.violetL} strokeWidth={4} strokeDasharray="8 5" />
-              <text x={163} y={196} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={TM.violetL}>PRIVATE</text>
-              {card > 0.01 && <rect x={132} y={152 - 70 * (1 - Math.min(1, card))} width={62} height={44} rx={4} fill={TM.violet} stroke={TM.ink} strokeWidth={3} opacity={card > 0.98 ? 0.6 : 1} />}
+              <rect x={20} y={150} width={92} height={28} rx={4} fill="#11181C" stroke={TM.gold} strokeWidth={4} />
+              <text x={66} y={206} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={TM.goldL}>PUBLIC</text>
+              <rect x={120} y={150} width={92} height={28} rx={4} fill="#11181C" stroke={TM.violetL} strokeWidth={4} strokeDasharray="8 5" />
+              <text x={166} y={206} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={TM.violetL}>PRIVATE</text>
+              {card > 0.01 && <rect x={135} y={150 - 70 * (1 - Math.min(1, card))} width={62} height={44} rx={4} fill={TM.violet} stroke={TM.ink} strokeWidth={3} opacity={card > 0.98 ? 0.6 : 1} />}
               {[[70, 80, 34, 1], [146, 96, 26, -1], [104, 128, 18, 1]].map(([gx, gy, gr, dir], i) => (
                 <g key={i} transform={`rotate(${dir * f * 3} ${gx} ${gy})`}>
                   <circle cx={gx} cy={gy} r={gr} fill={TM.gold} stroke={TM.ink} strokeWidth={4} />
