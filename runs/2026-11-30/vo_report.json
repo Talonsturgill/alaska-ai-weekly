@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 0,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.976,
+    "heard": "How fast should a rival airline see your fare? The state says 402 Alaska communities need planes all year. On November 4, two travelers sued seven airlines over shared fare data, Alaska Air Group among them. Per the complaint, in 1992, the Justice Department sued ATPCo, the fare database, and eight airlines, Alaska among them. That suit said computers turned fare data into daily reports on rivals. Decrees then let airlines learn through ATPCo only what the public could see and no faster than travel agents. The complaint says the last decree expired in 2011. It cites a 2017 ATPCO slide that simulated two airlines blind to each other's private offers. They cut a $350 fare, a dollar at a time. Down to about 100. ATPCo's three victors sells price I as real-time AI-powered analytics, promising insight hour by hour, rye, not day by day. The suit says a pool called Iris gathers participating airlines shopping data and private prices. It argues a cut that rivals see within hours is hardly worth making. So price wars start less often. Now the other side. Airlines have watched public fares for decades, and the old rules allowed it. The suit ties Alaska to a July 2024 price ideal, signed before Iris existed. Alaska called it a perfect fit then, and hasn't commented publicly on the suit. The plaintiff's lawyer says the airlines are basically eliminating independent competition. Nothing's proven in court. So the suit doesn't accuse the AI, it targets private prices, and how fast rivals see them. It seeks triple damages and an order to stop the sharing. So should a rival see your fare within hours, or a travel agent speed?",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.048,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 4.02,
+        "voiced_frac": 0.47,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 119.28,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 119.28,
+    "in_target_band": true,
+    "selection": "in the 112-130s band, best quality of 3 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (4 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 27,
+    "seconds": 21.06,
+    "runtime_s": 118.68,
+    "share": 0.1775,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.8
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.976,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.976,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.976,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

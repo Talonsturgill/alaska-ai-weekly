@@ -1,0 +1,123 @@
+{
+ "run_date": "2026-11-30",
+ "title": "Snail Speed",
+ "treatment": "out/dispatch/treatment.md (the Comedian, with grafts)",
+ "palette": {
+  "roles": {
+   "sky": "Bethel winter blue hour: glacier blue #9CC3D5 at the horizon deepening to dusk slate #3E5A73 overhead, a thin tundra-gold #D9A441 band along the horizon where the low sun sits; never noon, never storm, never night black",
+   "ground": "snow paper #F1EEE6 with cool shadow #B9C9D3 across the flat tundra and the gravel strip; spruce ink #1E2B2A for the few low spruce and for every outline",
+   "hero": "DINGER is mirror chrome: an environment gradient with glacier #9CC3D5 sky above a hard dusk-slate #3E5A73 horizon band just below his equator, a tundra-gold #D9A441 sun kick on his left edge and a drift-snow #F1EEE6 bounce at the bottom, so he reads as a mirror against the pale set; a pale orange #FBE3D2 dial face inside a runway orange #E8692A minute ring printed 0 15 30 45; orange feet and mitts; opaque metal, never glass, never cream",
+   "accent": "runway orange #E8692A is reserved for Dinger (minute ring, face wash, feet, mitts, needle), the runway edge lights and the fare tag string; tundra gold #D9A441 is the public, daylight, allowed world (the fare board, the decree plate, the PUBLIC window and slot); cool violet #6E5A8F marks anything PRIVATE or ALLEGED (the seal, the peephole, the Iris bowl, the PRIVATE slot, broken-line outlines)",
+   "shadow": "spruce ink #1E2B2A at 30 percent, falling right and long from a low left sun",
+   "snail": "the Snail's shell is warm umber #B8875A shaded #7E5634 and its foot sage #9DB08E shaded #6C7F60, the one earthy note, so it reads as old and slow beside the chrome"
+  },
+  "mood": "dry comic suspense under a low winter sun, warm metal against cold snow, never menacing",
+  "divergence": "11-29 was an August late morning in green aspens with a magenta plane line, 11-28 a warm umber interior drafting den under amber vellum, 11-27 an apricot storm evening on a sedge ridge. This film is winter blue hour in the Yukon-Kuskokwim flats at a village strip and inside a plank hangar, chrome and orange against glacier blue and snow, with no green canopy, no table light, no storm. Honest overlaps: 11-26 had a steel-blue pre-dawn (#2D4660) close to this film's dusk slate, so here slate stays the zenith and the low gold band and long raking shadows are present in every exterior; 11-25 had bone noon snow with railway amber, so here snow is a cool blue-shaded field at dusk, never noon, and the orange is a chrome hero's ring, not lamps on a rail."
+ },
+ "light": {
+  "overall": "blue hour is the KEY everywhere: low winter sun on the left horizon (about 6 degrees up, keySide left), warm tundra-gold kick #FFD9A0 raking long shadows right, glacier-blue sky light as the main fill and key on everything not sunlit; practicals (runway edge lights, a hangar bulb, a terminal screen) are small warm or green accents that rim, never key",
+  "depth": "three planes per exterior (far tundra and sky with drifting snow haze, the strip and village mid, a near plane of snow drifts, runway light posts and a fuel drum in the lower third); interiors get a near bench edge and floor props",
+  "per_set": {
+   "village-strip": {
+    "key": "low gold sun from the left horizon",
+    "fill": "glacier sky",
+    "rim": "gold on chrome edges",
+    "darkest": "spruce-charcoal #1E2B2A",
+    "top_band": "slate zenith over a gold horizon band with drifting snow haze",
+    "floor": "blue-shaded drift snow with runway light posts and a fuel drum in the near plane"
+   },
+   "hangar": {
+    "key": "glacier-blue daylight through big open doors on the left onto the strip",
+    "fill": "cool bounce off the snow outside",
+    "rim": "a small warm bulb rims the bench edge",
+    "darkest": "slate-brown planks #3B3A3F",
+    "top_band": "roof trusses with a hanging bulb and a blue skylight",
+    "floor": "a plank floor with a tool crate, chocks and a coiled rope in the near plane"
+   },
+   "courtroom": {
+    "key": "a cool window shaft from the left",
+    "fill": "slate-brown walnut pulled toward grey",
+    "rim": "glacier on the gavel and airliner noses",
+    "darkest": "slate-walnut #3A2F2C",
+    "top_band": "the tall window and a plain seal disc",
+    "floor": "a polished floor with the plaintiffs' duffels and a rail in the near plane"
+   },
+   "office-1992": {
+    "key": "the green terminal glow",
+    "fill": "a cool grey window at dusk",
+    "rim": "green on the printer",
+    "darkest": "charcoal",
+    "top_band": "a ceiling grid with a dead fluorescent tube",
+    "floor": "the printout folds spilling over the carpet"
+   },
+   "alaska-map": {
+    "key": "the low sun gilding the outline's west edge",
+    "fill": "glacier",
+    "rim": "gold on the coast",
+    "darkest": "slate sea",
+    "top_band": "high slate sky with a faint aurora-free gradient",
+    "floor": "the sample row of village dots in the near plane"
+   }
+  }
+ },
+ "shape_language": "DINGER is tall, upright and bouncy: a fat drum on stubby legs that always breaks the horizon line and hops on every ding. The SNAIL is long, low and flat: a 300-long foot that never leaves the ground and always stays under the horizon line. The airlines are long horizontal tubes with wings; the public world is flat gold rectangles (the board, the decree plate, the PUBLIC window); private things are violet with broken-line edges. Upright bounce against low glide is speed against slowness, read with the sound off.",
+ "casting": {
+  "hero": {
+   "asset": "Dinger",
+   "status": "NET-NEW lib/timer.tsx",
+   "why": "the story is about speed of seeing, and the shelf has no faced clock. A wind-up kitchen timer that DINGS hour by hour makes 'hour by hour, not day by day' a sound and a picture. He is the engine, never the culprit: he never touches a price, he only rings."
+  },
+  "support": [
+   {
+    "asset": "Snail",
+    "status": "NET-NEW lib/timer.tsx",
+    "why": "the 1994 rule that ATPCO update no faster than the travel agents' systems (c29) as a character, plated TRAVEL AGENT SYSTEMS, carrying the hang tag across the film"
+   },
+   {
+    "asset": "Airliner",
+    "status": "shelf lib/groundstop.tsx",
+    "why": "the seven named airlines as generic faced jets, names on plates only, never liveries"
+   },
+   {
+    "asset": "BushPlane",
+    "status": "shelf lib/vehicles.tsx, tail=''",
+    "why": "the Bethel strip's plane that carries the hang tag, Alaska drawn"
+   },
+   {
+    "asset": "Village",
+    "status": "shelf lib/serum.tsx",
+    "why": "the village with its runway"
+   },
+   {
+    "asset": "HangTag",
+    "status": "shelf lib/prospect.tsx",
+    "why": "the throughline tag"
+   },
+   {
+    "asset": "Gavel + CourtBG",
+    "status": "shelf lib/auction.tsx",
+    "why": "the court that hasn't ruled, the gavel raised and unstruck"
+   },
+   {
+    "asset": "AlaskaOutline",
+    "status": "shelf lib/akgeo.tsx",
+    "why": "the true map for the communities (S2)"
+   }
+  ],
+  "net_new_props": "IrisBowl (a punch bowl tinted violet with pitchers) and FareTicker (a flip counter labelled SIMULATION), both in lib/timer.tsx",
+  "shelf_check": "grep of ASSET_INDEX.md and ASSET_MANIFEST.md for clock, timer, dial, snail, bowl, counter, ticker, odometer, calendar, printer: Timer (11-15 sand timer, an hourglass prop, no face), Odometer (lib/sonar.tsx, a digit counter, no SIMULATION header and no flip), TearCalendar (lib/canary.tsx, reused idea only), no faced clock, no snail, no bowl. FareTicker is net-new because it must carry SIMULATION on its housing in every frame; Dinger and the Snail are net-new."
+ },
+ "motion_language": "Dinger's needle rests hidden and makes one full sweep per ding, and his body hops a little on every ding (anticipation, squash, overshoot); the Snail glides at one constant slow pace in every shot it appears, eyestalks bobbing; airliners bob and blink; snow haze drifts across the far plane; runway lights pulse; the hang tag swings on its string in the wind; numbers on the ticker click down with a hit, never ease.",
+ "composition": {
+  "focal_hierarchy": "Dinger or the Snail first, the plate second, the airliners third",
+  "negative_space": "S9 uses the long empty blue-lit hangar floor the DAYS ribbon unrolls across before the snap",
+  "safe_area": "every face and plate between master y 490 and 1290; heroes scaled so their tops reach y 420 to 690; a near plane under the caption in every exterior",
+  "signature_shot": "S9, the ribbon: on the hangar floor a faced airliner bows over its fare cut while a long DAYS ribbon unrolls behind it in the blue door light, Dinger dings in the foreground and the ribbon snaps short to HOURS before the bow is over, the airliner's face falling. It is the complaint's whole argument in one gag, in this film's own world."
+ },
+ "craft_advance": "none beyond the hero and supporting assets; engine advances are the weekly pass's",
+ "per_set": "see light.per_set",
+ "gate_0d": {
+  "ship": true,
+  "rounds": 2
+ }
+}

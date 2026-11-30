@@ -1,0 +1,19 @@
+How fast should a rival airline see your fare?
+The state says four hundred and two Alaska communities need planes all year.
+On November fourth, two travelers sued seven airlines over shared fare data, Alaska Air Group among them.
+Per the complaint, in nineteen ninety-two the Justice Department sued ATPCO, the fare database, and eight airlines, Alaska among them.
+That suit said computers turned fare data into daily reports on rivals.
+Decrees then let airlines learn through ATPCO only what the public could see, and no faster than travel agents.
+The complaint says the last decree expired in twenty eleven.
+It cites a twenty seventeen ATPCO slide that simulated two airlines blind to each other's private offers.
+They cut a three hundred fifty dollar fare a dollar at a time, down to about a hundred.
+ATPCO's 3Victors sells PriceEye as real-time AI-powered analytics, promising insight hour by hour, not day by day.
+The suit says a pool called Iris gathers participating airlines' shopping data and private prices.
+It argues a cut that rivals see within hours is hardly worth making, so price wars start less often.
+Now the other side. Airlines have watched public fares for decades, and the old rules allowed it.
+The suit ties Alaska to a July twenty twenty-four PriceEye deal, signed before Iris existed.
+Alaska called it a perfect fit then, and hasn't commented publicly on the suit.
+The plaintiffs' lawyer says the airlines are basically eliminating independent competition. Nothing's proven in court.
+So the suit doesn't accuse the AI. It targets private prices, and how fast rivals see them.
+It seeks triple damages and an order to stop the sharing.
+So should a rival see your fare within hours, or at travel agent speed?

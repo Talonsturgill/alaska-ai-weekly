@@ -1,0 +1,8 @@
+{
+ "ship": true,
+ "findings": [],
+ "rounds": 3,
+ "notes": "Round 1 found 12 risks (5 material), all applied and c30 added. Round 2 clean. Round 3 confirmed after c13 on_screen attribution and c10 ABOUT hedge (no spoken text changed).",
+ "script_sha256": "64cba9f3e4f943283093fdfc6555134395a39f7c6d93e7a5536cc60272ea4b4c",
+ "claims_sha256": "368994b0bb59da1a11c9e58f95b7957c337d37f0e68bba8d316432f115229cfe"
+}

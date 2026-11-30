@@ -323,7 +323,11 @@ const RaisedGavel: React.FC<{f: number; x: number; y: number; s?: number; p?: nu
         <g transform={`translate(${(1 - moth) * 260} ${-320 * s - (1 - moth) * 160}) scale(2.2)`}>
           <ellipse cx={-10} cy={0} rx={16} ry={10 + 4 * Math.sin(f / 2)} fill="#D8CDB4" stroke={INK} strokeWidth={2} />
           <ellipse cx={10} cy={0} rx={16} ry={10 + 4 * Math.sin(f / 2)} fill="#D8CDB4" stroke={INK} strokeWidth={2} />
-          <ellipse cx={0} cy={2} rx={4} ry={10} fill={INK} />
+          <circle cx={-12} cy={-2} r={4} fill="#8A7A5C" />
+          <circle cx={12} cy={-2} r={4} fill="#8A7A5C" />
+          <ellipse cx={0} cy={4} rx={5} ry={14} fill="#5A4A38" stroke={INK} strokeWidth={2} />
+          <circle cx={0} cy={-11} r={4} fill="#5A4A38" stroke={INK} strokeWidth={1.5} />
+          <path d="M -2 -14 Q -8 -26 -14 -28 M 2 -14 Q 8 -26 14 -28" stroke={INK} strokeWidth={2} fill="none" strokeLinecap="round" />
         </g>
       )}
     </g>
@@ -472,7 +476,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <Plate x={540} text="1992 · JUSTICE DEPT. SUED ATPCO AND 8 AIRLINES" y={560} size={30} p={ease(f, p.b(8) + 10, 10) * win(f, 0, p.b(9))} />
         <Plate x={540} text="ATPCO · AIRLINE OWNED FARE DATABASE" y={640} size={30} p={ease(f, p.b(9), 10) * win(f, p.b(9), p.b(10) - 8)} tone="gold" />
         <Plate x={540} text="1992 · 8 AIRLINES SUED · ALASKA AMONG THEM" y={720} size={30} p={ease(f, p.b(10) - 6, 8) * win(f, p.b(10) - 6, p.b(11))} />
-        <Plate x={540} text="1992 · DETAILED DAILY REPORTS · PER THE DOJ CASE" y={800} size={28} p={ease(f, p.b(11), 10)} />
+        <Plate x={540} text="1992 · DETAILED DAILY REPORTS · PER THE DOJ CASE" y={500} size={28} p={ease(f, p.b(11), 10)} />
       </>}>
       <SVG>
         <rect data-band="ok" x={-80} y={-80} width={1240} height={2080} fill="#4C524A" />
@@ -613,7 +617,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
           </g>
         </g>
 <HeldTravel f={f} x={375} y={1070} w={330} h={220} mode="sweep" seed={8}>
-        <FareTicker f={f} x={540} y={1210} s={1.1} value={v} flip={ff ? 1 : 0} sweat={f > p.b(18) ? lin(f, p.b(18), 30) : 0} />
+        <FareTicker f={f} x={540} y={1150} s={1.1} value={v} flip={ff ? 1 : 0} sweat={f > p.b(18) ? lin(f, p.b(18), 30) : 0} />
         </HeldTravel>
         {ff && <path d="M 700 1180 l 30 20 l -30 20 Z M 735 1180 l 30 20 l -30 20 Z" fill={TM.orange} stroke={INK} strokeWidth={3} opacity={0.6 + 0.4 * Math.sin(f)} />}
         {/* the projector on its crate */}
@@ -791,8 +795,8 @@ const S10: React.FC<SceneProps> = ({p}) => {
         })}
         {/* the fare tag pinned beside the board, half gold half violet; the Snail's dusty shell behind */}
         <FareTag f={f} x={980} y={760} s={0.45} half={1} />
-        {pull < 0.98 && <g transform="translate(330 1150)" opacity={1 - pull}><circle cx={0} cy={0} r={52} fill={TM.chrome} stroke={INK} strokeWidth={6} /><circle cx={0} cy={0} r={42} fill={TM.dusk} /><Lab text="BET" x={0} y={0} size={16} fill={TM.goldL} /><path d="M -30 -26 Q -10 -40 14 -34" stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.7} /></g>}
-        <g transform="translate(150 1080) scale(0.5)" opacity={0.85}><Snail f={0} x={0} y={0} glide={0} bag={false} headset={false} asleep cues={[p.b(27)]} /></g>
+        {pull < 0.98 && <g transform="translate(330 1150)" opacity={1 - pull}><circle cx={0} cy={0} r={52} fill={TM.chrome} stroke={INK} strokeWidth={6} /><circle cx={0} cy={0} r={42} fill={TM.dusk} /><Lab text="ANC" x={0} y={0} size={16} fill={TM.goldL} /><path d="M -30 -26 Q -10 -40 14 -34" stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.7} /></g>}
+        <g transform="translate(250 1080) scale(0.5)" opacity={0.85}><Snail f={0} x={0} y={0} glide={0} bag={false} headset={false} asleep cues={[p.b(27)]} /></g>
       </SVG>
     </Frame>
   );

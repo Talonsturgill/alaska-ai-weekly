@@ -1,0 +1,87 @@
+{
+  "run_date": "2026-11-30",
+  "title": "Snail Speed",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Ward and Morris v. Airline Tariff Publishing Company et al., Case No. 26-cv-04289, U.S. District Court, Western District of Washington, complaint filed November 4th, 2026 (Hagens Berman)",
+      "outlet": "U.S. District Court complaint via Courthouse News",
+      "credit": "THE COMPLAINT",
+      "url": "https://www.courthousenews.com/wp-content/uploads/2026/11/ward-morris-v-atpco-airline-pricing.pdf",
+      "claims": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c18",
+        "c19",
+        "c20",
+        "c21",
+        "c26",
+        "c27",
+        "c28",
+        "c29",
+        "c30"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Seattle lawsuit alleges airlines shared fare data, inflating prices (Lauren Rosenblatt, The Seattle Times, republished by the Alaska Journal of Commerce)",
+      "outlet": "Alaska Journal of Commerce",
+      "credit": "ALASKA JOURNAL OF COMMERCE",
+      "url": "https://www.adn.com/alaska-journal/news/2026/11/23/seattle-lawsuit-alleges-airlines-shared-fare-data-inflating-prices/",
+      "claims": [
+        "c1",
+        "c3",
+        "c5",
+        "c22",
+        "c25",
+        "c26"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Alaska Airlines Signs PriceEye Deal with 3Victors (July 11th, 2024)",
+      "outlet": "3Victors",
+      "credit": "3VICTORS",
+      "url": "https://www.3victors.com/post/alaska-airlines-signs-priceeye-deal-with-3victors",
+      "claims": [
+        "c16",
+        "c17"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Statewide Aviation (Alaska Department of Transportation and Public Facilities)",
+      "outlet": "Alaska DOT and Public Facilities",
+      "credit": "ALASKA DOT",
+      "url": "https://dot.alaska.gov/stwdav/",
+      "claims": [
+        "c23",
+        "c24"
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Fare-fixing suits against seven airlines target AI tool tracking your ticket price (Heather Ivy, TravelersToday, November 11th)",
+      "outlet": "TravelersToday",
+      "credit": "TRAVELERSTODAY",
+      "url": "https://www.travelerstoday.com/articles/61249/20261111/fare-fixing-suits-against-seven-airlines-target-ai-tool-tracking-your-ticket-price.htm",
+      "claims": [
+        "c19",
+        "c22"
+      ]
+    }
+  ]
+}
