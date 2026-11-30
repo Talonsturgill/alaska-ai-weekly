@@ -414,6 +414,41 @@ class XTests(unittest.TestCase):
             _, fields, _, _ = rest.build(m)
             self.assertNotIn('first_comment', fields)
 
+    def test_alaska_linkedin_org_tags_only_verified_and_only_on_linkedin(self):
+        tagged = 'The @[Alaska Railroad](urn:li:organization:97969) board voted.\n\n#AlaskaAI'
+        calls = []
+        def send(*args):
+            calls.append(args)
+            return 200, {'success': True, 'request_id': 'verified-test'}
+        with tempfile.TemporaryDirectory() as d:
+            m = manifest('linkedin', repo='alaska-ai-weekly')
+            m['title'] = tagged
+            rest.upload(m, d, send=send, state_store=MemoryState())
+            self.assertEqual(calls[0][1]['title'], tagged)
+        refused = {
+            'unverified': 'The @[Someone](urn:li:organization:1) board voted.',
+            'inexact name': 'The @[Alaska railroad](urn:li:organization:97969) board voted.',
+            'own page': 'The @[Alaska AI](urn:li:organization:117084989) board voted.',
+            'person': 'The @[Someone](urn:li:person:12345) board voted.',
+            'twice': '@[Alaska Railroad](urn:li:organization:97969) and @[Alaska Railroad](urn:li:organization:97969).',
+            'malformed': 'The @[Alaska Railroad](urn:li:organization:97969 board voted.',
+        }
+        for label, text in refused.items():
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as d:
+                m = manifest('linkedin', repo='alaska-ai-weekly')
+                m['title'] = text
+                with self.assertRaisesRegex(ValueError, 'organization tag refused'):
+                    rest.upload(m, d, send=send, state_store=MemoryState())
+        for platform, placement in (('facebook', 'feed'), ('instagram', 'story'), ('tiktok', 'feed'), ('youtube', 'feed')):
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as d:
+                m = manifest(platform, placement=placement, repo='alaska-ai-weekly')
+                m['title'] = tagged
+                if platform == 'youtube':
+                    m['options']['youtube_description'] = 'Plain description.'
+                with self.assertRaisesRegex(ValueError, 'only in LinkedIn text'):
+                    rest.upload(m, d, send=send, state_store=MemoryState())
+        self.assertEqual(len(calls), 1)
+
     def test_x_copy_rules(self):
         bad = ['x' * 281,
                'Read it at texasaidocket.com today',
