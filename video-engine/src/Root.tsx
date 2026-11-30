@@ -115,6 +115,7 @@ import {MooseLook} from './MooseLook';
 import {SuitLook} from './SuitLook';
 import {AkGeoLook} from './AkGeoLook';
 import {CanopyLook} from './CanopyLook';
+import {GavelLook} from './GavelLook';
 import {OperatorLook} from './OperatorLook';
 import {MirrorLook} from './MirrorLook';
 import {EyeLook} from './EyeLook';
@@ -147,6 +148,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SuitLook" component={SuitLook} durationInFrames={90} fps={30} width={1080} height={1920}/>
       <Composition id="AkGeoLook" component={AkGeoLook} durationInFrames={30} fps={30} width={1080} height={1920}/>
       <Composition id="CanopyLook" component={CanopyLook} durationInFrames={120} fps={30} width={1080} height={1920}/>
+      <Composition id="GavelLook" component={GavelLook} durationInFrames={120} fps={30} width={1080} height={1920}/>
       <Composition id="OperatorLook" component={OperatorLook} durationInFrames={90} fps={30} width={1080} height={1920}/>
       <Composition id="MirrorLook" component={MirrorLook} durationInFrames={60} fps={30} width={1080} height={1920}/>
       <Composition id="EyeLook" component={EyeLook} durationInFrames={600} fps={30} width={1080} height={1920}/>

@@ -78,6 +78,48 @@ def recent_boards(run_date, runs_dir=RUNS, window=WINDOW):
     return found[-window:]
 
 
+# THE BOOKEND HABIT (machine pass 2026-11-30, queue bookend-habit, repeat 2). Gate 0B flagged on 11-30
+# that a map pullback in shot 2 and a closing question card had now appeared in three films running.
+# Slot grammar above misses both: a shot-2 map can differ on motion and hero fields, and a closing
+# card is a plate, not a shot field. Read from the boards alone, ADVISORY: the warning names the habit
+# before a critic does, and a film may still choose either bookend on purpose.
+MAP_POV = {"top-down-map", "orbital-aerial"}
+MAP_LAYOUT = {"map-territory"}
+
+
+def _closing_plate(board):
+    beats = [b for b in (board.get("beats") or []) if isinstance(b, dict)]
+    return str(((beats[-1].get("draw") or {}).get("annotation") or "") if beats else "").strip()
+
+
+def _shot2_map(board):
+    shots = [s for s in (board.get("shots") or []) if isinstance(s, dict)]
+    if len(shots) < 2:
+        return False
+    s = shots[1]
+    return (str(s.get("pov") or "").lower() in MAP_POV
+            or str(s.get("layout") or "").lower() in MAP_LAYOUT
+            or str(s.get("framing") or "").lower() in MAP_LAYOUT)
+
+
+def bookend_habit(board, prior):
+    """Advisory lines when this board and every one of `prior` (the last two shipped) share a closing
+    question card or a shot-2 map or aerial pullback."""
+    out = []
+    if len(prior) < WINDOW:
+        return out
+    boards = [("this board", board)] + list(prior)
+    if all(_closing_plate(b).endswith("?") for _d, b in boards):
+        out.append("bookend habit: a closing question card for the third film running ("
+                   + "; ".join(f"{d}: {_closing_plate(b)!r}" for d, b in boards)
+                   + "); close on a picture, a fact or a dated next step instead, or keep the question on purpose")
+    if all(_shot2_map(b) for _d, b in boards):
+        out.append("bookend habit: shot 2 is a map or aerial pullback for the third film running ("
+                   + ", ".join(d for d, _b in boards)
+                   + "); open the context on a different vantage, or move the map later in the film")
+    return out
+
+
 def analyze(board, runs_dir=RUNS, prior=None):
     """{'problems', 'warnings', 'compared'}. `prior` overrides the shipped boards (self-test)."""
     new = shot_grammar(board)
@@ -99,6 +141,7 @@ def analyze(board, runs_dir=RUNS, prior=None):
                 f"those slots, or move them to a different place in the film.")
         elif len(hits) == FAIL_SLOTS - 1:
             warnings.append(f"{len(hits)} shots repeat {d}'s slot grammar ({where}); one more fails")
+    warnings += bookend_habit(board, prior)
     return {"problems": problems, "warnings": warnings, "compared": compared}
 
 
@@ -162,6 +205,17 @@ def self_test():
     expect("empty fields never count as equal",
            repeats([("", "", "", "", "x")], [("", "", "", "", "x")]) == [])
     expect("a board with no shots passes", analyze({"run_date": "2099-01-01"}, prior=[])["problems"] == [])
+    q = lambda ann, pov="eye-level-immersive": {"run_date": "2099-01-01",
+                                                "shots": [{"pov": "macro-closeup"}, {"pov": pov}],
+                                                "beats": [{"draw": {"annotation": ann}}]}
+    hab = bookend_habit(q("WHERE FIRST?"), [("a", q("WHO RUNS IT?")), ("b", q("THE NEXT MAP · ?"))])
+    expect("three closing question cards in a row warn", len(hab) == 1 and "closing question" in hab[0])
+    expect("a closing fact breaks the question habit",
+           bookend_habit(q("FILED NOVEMBER 4TH"), [("a", q("WHO?")), ("b", q("WHY?"))]) == [])
+    maps = bookend_habit(q("A FACT", "orbital-aerial"), [("a", q("B", "top-down-map")), ("b", q("C", "orbital-aerial"))])
+    expect("three shot-2 map pullbacks in a row warn", len(maps) == 1 and "shot 2" in maps[0])
+    expect("the habit never fails a board",
+           analyze(q("WHERE?"), prior=[("a", q("WHO?")), ("b", q("WHY?"))])["problems"] == [])
     print("template_slot_check self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 

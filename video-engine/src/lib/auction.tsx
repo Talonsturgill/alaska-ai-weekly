@@ -198,6 +198,46 @@ export const Gavel: React.FC<{x: number; y: number; s?: number; rot?: number; gl
   );
 };
 
+/** THE RAISED GAVEL (machine pass 2026-11-30, queue lib-gavel-raised). Gavel above rests head-DOWN
+ * (its origin is the strike face), so an episode that rotated it to "raise" it tipped the head toward the
+ * bench, and on 11-30 the editor and the flow critic both read the cut-1 gavel as mid-strike, verdict
+ * imagery under ALLEGATIONS · NOT PROVEN. This is the held-up pose built in: head UP, handle DOWN, origin
+ * at the grip (the handle's lower end), hovering `air` px over `benchY` with a soft shadow on the bench
+ * that shrinks and fades with height, so the air under it reads. `f` drives a slow hover bob and a fine
+ * tremble about the grip; `lift` 0..1 rises from 0.4 of `air` to all of it. `tag` hangs a mono tag
+ * from the hang point under the head's outer end on a cord, clear of the handle, swaying; `tagT` 0..1 turns it (0 face on). Never rotate
+ * the rest Gavel past 90 degrees to raise it; use this. */
+export const RaisedGavel: React.FC<{f: number; x: number; benchY: number; s?: number; air?: number; lift?: number;
+  tag?: string; tagFill?: string; tagSize?: number; tagT?: number; glint?: number; tremble?: number}> =
+({f, x, benchY, s = 1, air = 140, lift = 1, tag, tagFill = '#F4EEDF', tagSize = 22, tagT = 0, glint = 0.4, tremble = 0.6}) => {
+  const k = clamp01(lift);
+  const hover = 6 * Math.sin(f / 19) + 2 * Math.sin(f / 7.3);
+  const grip = benchY - (0.4 + 0.6 * k) * air * s - hover * s;     // the handle's lower end, parent px
+  const tilt = tremble * Math.sin(f / 4) + 1.2 * Math.sin(f / 23);
+  const above = benchY - grip;
+  const sh = clamp01(1 - above / (air * s * 2.2));
+  const tw = tag ? tag.length * tagSize * 0.62 + 24 : 0;
+  const sway = 7 * Math.sin(f / 11) + 3 * Math.sin(f / 5.1);
+  return (
+    <g>
+      <ellipse cx={x} cy={benchY + 4} rx={(70 + 40 * sh) * s} ry={(8 + 5 * sh) * s} fill="#000" opacity={0.12 + 0.22 * sh} />
+      <g transform={`translate(${x} ${grip}) rotate(${tilt})`}>
+        <g transform={`translate(0 ${-290 * s}) rotate(180)`}><Gavel x={0} y={0} s={s} glint={glint + 0.25 * Math.sin(f / 15)} /></g>
+        {tag && (
+          <g transform={`translate(${78 * s} ${-192 * s}) rotate(${sway - tilt})`}>
+            <path d={`M 0 0 L 0 ${34 * s}`} stroke={INK} strokeWidth={3} />
+            <circle cx={0} cy={0} r={4 * s} fill={INK} />
+            <g transform={`translate(${tw / 2 - 16} ${34 * s + tagSize * 0.8}) scale(${Math.max(0.15, Math.cos(clamp01(tagT) * Math.PI / 2))} 1)`}>
+              <rect x={-tw / 2} y={-tagSize * 0.8} width={tw} height={tagSize * 1.6} rx={5} fill={tagFill} stroke={INK} strokeWidth={3} />
+              <text x={0} y={tagSize * 0.34} textAnchor="middle" fontFamily={MONO_} fontWeight={800} fontSize={tagSize} fill={INK}>{tag}</text>
+            </g>
+          </g>
+        )}
+      </g>
+    </g>
+  );
+};
+
 /** a stencilled pine crate. Origin bottom centre. label in mono stencil. */
 export const Crate: React.FC<{x: number; y: number; s?: number; label?: string; tint?: string; rot?: number; shadow?: boolean}> = ({x, y, s = 1, label, tint = AU.crate, rot = 0, shadow = true}) => {
   const T = tones(tint);

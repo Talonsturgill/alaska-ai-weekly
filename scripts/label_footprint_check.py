@@ -210,6 +210,99 @@ def aggregate_facing(data):
     return fails
 
 
+# PLATE ON PLATE, WHERE THEY RENDER (machine pass 2026-11-30, queue: plate-reladder-lands-on-label).
+# 11-30 moved the 1992 DETAILED DAILY REPORTS Plate down to clear a printout and parked it 14 px
+# into the ATPCO Lab on the filing cabinet; seat 1 hard-blocked it at 30.9 s. Neither gate saw it.
+# plate_overlap compares Plate against Plate in source, so a Lab drawn inside the camera layer is
+# not a plate to it, and the glyph hit test above samples the middle of a label's type, so a plate
+# that covers the label's backing and the tops of its capitals reads 0 percent covered. Reproduced
+# on that commit's source (git 0317c85, shot 4): clean before this rule, a FAIL after it.
+#
+# So every label now reports its plate (the largest opaque rect in its own group under the text's
+# centre, or its glyph box when it has none), projected through the camera, and two labels FAIL
+# when their plates overlap at least TOUCH_FAIL px on both axes for 0.5 s or more in one shot.
+# A label printed on another label's plate (one plate holds the other) is a sign, not a collision,
+# and is not graded. A touch under TOUCH_FAIL px is a NOTE. When the stack is the point, mark either
+# label or its group data-overlap="ok" in source.
+TOUCH_FAIL = 6
+
+
+def _inside(a, b, tol=2):
+    return a[0] >= b[0] - tol and a[1] >= b[1] - tol and a[2] <= b[2] + tol and a[3] <= b[3] + tol
+
+
+def plate_touch(a, b):
+    """(dx, dy) overlap of two labels' plates in px, or None when they don't overlap, share a group,
+    or one plate holds the other."""
+    pa, pb = a.get("plate"), b.get("plate")
+    if not pa or not pb or a.get("group") == b.get("group"):
+        return None
+    dx = min(pa[2], pb[2]) - max(pa[0], pb[0])
+    dy = min(pa[3], pb[3]) - max(pa[1], pb[1])
+    if dx <= 0 or dy <= 0 or _inside(pa, pb) or _inside(pb, pa):
+        return None
+    return dx, dy
+
+
+def aggregate_touch(data):
+    """(fails, notes): runs of two labels whose plates overlap, per pair, within one shot. A run
+    breaks on a missing sample, a shot boundary, or the overlap falling under 1 px."""
+    fails, notes, open_runs, prev_shot = [], [], {}, None
+
+    def close(key):
+        run = open_runs.pop(key, None)
+        if not run:
+            return
+        run["frames"] = run["last"] - run["first"] + 1
+        hard = run["frames"] >= MIN_FRAMES and min(run["depth"]) >= TOUCH_FAIL and not run["ok"]
+        (fails if hard else notes).append(run)
+
+    for s in sorted(data["samples"], key=lambda s: s["frame"]):
+        if s["shot"] != prev_shot:
+            for key in list(open_runs):
+                close(key)
+            prev_shot = s["shot"]
+        seen = set()
+        # The lines of one multi-line plate are one plate: keep the first label per plate box.
+        labs, boxes = [], set()
+        for lab in s["labels"]:
+            pb = tuple(lab.get("plate") or ())
+            if pb and pb in boxes:
+                continue
+            boxes.add(pb)
+            labs.append(lab)
+        for i in range(len(labs)):
+            for j in range(i + 1, len(labs)):
+                a, b = labs[i], labs[j]
+                d = plate_touch(a, b)
+                if not d:
+                    continue
+                key = tuple(sorted((a["id"], b["id"])))
+                seen.add(key)
+                run = open_runs.get(key)
+                if not run:
+                    open_runs[key] = run = {"shot": s["shot"], "texts": (a["text"], b["text"]), "first": s["frame"],
+                                            "last": s["frame"], "depth": d, "plates": (a["plate"], b["plate"]),
+                                            "ok": bool(a.get("overlapOk") or b.get("overlapOk"))}
+                run["last"] = s["frame"]
+                if min(d) > min(run["depth"]):
+                    run["depth"], run["plates"] = d, (a["plate"], b["plate"])
+        for key in list(open_runs):
+            if key not in seen:
+                close(key)
+    for key in list(open_runs):
+        close(key)
+    return fails, notes
+
+
+def describe_touch(run):
+    t0, t1 = run["first"] / FPS, (run["last"] + 1) / FPS
+    (ta, tb), (pa, pb) = run["texts"], run["plates"]
+    return (f"S{run['shot']} {t0:.1f}-{t1:.1f}s ({run['frames']} frames) '{ta[:32]}' and '{tb[:32]}': plates overlap "
+            f"{run['depth'][0]}x{run['depth'][1]} px; on screen x {pa[0]}-{pa[2]} y {pa[1]}-{pa[3]} and "
+            f"x {pb[0]}-{pb[2]} y {pb[1]}-{pb[3]}")
+
+
 def describe_facing(run):
     t0, t1 = run["first"] / FPS, (run["last"] + 1) / FPS
     how = (f"turned {run['turn']} degrees, so it reads upside down" if run["kind"] == "turned"
@@ -253,6 +346,9 @@ REMEDY = {
                "the art arrives, or draw the art behind it; if the label has no job here, don't draw it",
     "hidden": "move the covering card or prop off the label, retire the label before the cover arrives, "
               "or, when the cover is the point, mark the label's group data-hidden=\"ok\"",
+    "touch": "move one plate clear of the other by the overlap printed plus 12 px (the boxes are on screen, so "
+             "they already carry the camera), retire one before the other lands, or put the label on the plate it "
+             "belongs to; if the stack is deliberate, mark it data-overlap=\"ok\"",
     "facing": "counter-rotate the <text> inside the turning group (rotate(-angle) about its own centre) so "
               "it stays upright, or hide it while the prop is past a quarter turn; never let a turn carry a label",
 }
@@ -275,6 +371,7 @@ def probe(source, props, step, shots):
 def report(data, rel):
     fails, notes, n = aggregate(data)
     facing = aggregate_facing(data)
+    touch, touch_notes = aggregate_touch(data)
     print(f"label_footprint_check: {rel}, {data['frames']} frames sampled every {data['step']}, "
           f"{n} label(s) seen")
     for run in fails:
@@ -290,19 +387,28 @@ def report(data, rel):
     for run in facing:
         print(f"  FAIL {describe_facing(run)}")
         print(f"       fix: {REMEDY['facing']}")
+    for run in touch:
+        print(f"  FAIL {describe_touch(run)}")
+        print(f"       fix: {REMEDY['touch']}")
+    long_touch = [r for r in touch_notes if r["frames"] >= MIN_FRAMES]
+    for run in long_touch[:6]:
+        why = "marked data-overlap=ok" if run["ok"] else f"under {TOUCH_FAIL} px, a touch"
+        print(f"  NOTE {describe_touch(run)} ({why})")
     if n == 0:
         print("label_footprint_check: measured NOTHING, which is a failure and not a pass")
         return 1, fails, notes
-    if facing:
-        print(f"\nlabel_footprint_check: {len(facing)} label(s) upside down or mirrored for 0.5 s or more"
-              + (f", and {len(fails)} cut by art or the frame edge." if fails else "."))
-        return 1, fails + facing, notes
-    if fails:
-        print(f"\nlabel_footprint_check: {len(fails)} label(s) cut or fully covered by art, or cut by the frame edge, "
-              "for 0.5 s or more.")
-        return 1, fails, notes
-    print("label_footprint_check: clean, no label is cut by art or the frame edge, or faces the reader wrong, "
-          "for 0.5 s or more")
+    if facing or fails or touch:
+        parts = []
+        if facing:
+            parts.append(f"{len(facing)} label(s) upside down or mirrored")
+        if fails:
+            parts.append(f"{len(fails)} label(s) cut or fully covered by art, or cut by the frame edge")
+        if touch:
+            parts.append(f"{len(touch)} pair(s) of labels whose plates overlap {TOUCH_FAIL} px or more")
+        print("\nlabel_footprint_check: " + ", ".join(parts) + ", for 0.5 s or more.")
+        return 1, fails + facing + touch, notes
+    print("label_footprint_check: clean, no label is cut by art or the frame edge, faces the reader wrong, "
+          "or has its plate on another label's plate, for 0.5 s or more")
     return 0, fails, notes
 
 
@@ -369,6 +475,20 @@ def self_test():
     d = {"samples": series(range(0, 30, 3), lambda f: [dict(lab(1, text="60"), mirror=True, turn=0)]), "frames": 10, "step": 3}
     expect("a mirrored label fails as mirrored", [r["kind"] for r in aggregate_facing(d)] == ["mirrored"])
 
+    pa = {"id": 1, "group": 1, "text": "A", "plate": [0, 100, 200, 150]}
+    expect("two plates 12 px deep on both axes touch", plate_touch(pa, {"id": 2, "group": 2, "text": "B",
+           "plate": [100, 138, 400, 200]}) == (100, 12))
+    expect("a plate held inside another is a sign, not a touch", plate_touch(pa, {"id": 2, "group": 2, "text": "B",
+           "plate": [20, 110, 120, 140]}) is None)
+    expect("two labels in one group never touch", plate_touch(pa, {"id": 2, "group": 1, "text": "B",
+           "plate": [100, 138, 400, 200]}) is None)
+    run = lambda d: {"samples": series(range(0, 30, 3), lambda f: [pa, {"id": 2, "group": 2, "text": "B",
+                     "plate": [100, 150 - d, 400, 200]}]), "frames": 10, "step": 3}
+    f, n = aggregate_touch(run(12))
+    expect("a 12 px plate overlap held 28 frames fails", len(f) == 1 and f[0]["frames"] == 28)
+    f, n = aggregate_touch(run(3))
+    expect("a 3 px touch held 28 frames is a note", not f and len(n) == 1)
+
     # The browser half: a fixture episode with one defect of each kind and two controls.
     if not os.path.exists(FIXTURE):
         expect("fixture episode exists", False)
@@ -397,6 +517,15 @@ def self_test():
            [(r["text"], r["kind"]) for r in turned] == [("60 MIN", "turned")])
     expect("fixture: the clipped sign names where its cover sits on screen",
            any(r["text"] == "BOROUGH LAND" and "cover x" in describe(r) for r in f))
+    touch, touch_notes = aggregate_touch(data)
+    pairs = [set(r["texts"]) for r in touch]
+    expect("fixture: the plate parked on the ATPCO label's backing fails as a touch",
+           pairs == [{"ATPCO", "DAILY REPORTS"}])
+    expect("fixture: a tag printed on its own sign's plate is not a touch",
+           not any("TAG" in set(r["texts"]) for r in touch + touch_notes))
+    expect("fixture: the stack marked data-overlap=ok is a note, not a fail",
+           any(set(r["texts"]) == {"STACK", "ON PURPOSE"} and r["ok"] for r in touch_notes))
+    expect("fixture: the touch names both plates on screen", bool(touch) and "on screen x" in describe_touch(touch[0]))
     print("label_footprint_check self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
