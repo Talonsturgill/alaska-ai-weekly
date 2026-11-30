@@ -95,6 +95,14 @@ pool:
   # ADDED 2026-11-25: curious/wonder pool fell back to Deep Haze (11-21) and Light Thought var 1 (11-15). Downloaded and verified this run (126.4 s).
   # ADDED 2026-11-26: celebratory branch fell back to Wholesome (11-08). Downloaded and verified this run (180 s).
   # ADDED 2026-11-28: the curious/wonder pool fell back to Wallpaper (11-18). Downloaded and verified this run (276.4 s source).
+  # ADDED 2026-11-30: the mixed branch (reflective/newsy/driving/warm) had played every entry inside 30 days (Dreamer 11-24, Investigations 11-19). Downloaded and verified this run (HTTP 206 range probe).
+  - title: "Hidden Agenda"
+    composer: "Kevin MacLeod"
+    source: "incompetech.com"
+    url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hidden%20Agenda.mp3"
+    license: "CC BY 4.0"
+    credit: '"Hidden Agenda" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
+    mood: [newsy, driving, mysterious, sneaky]
   - title: "Aretes"
     composer: "Kevin MacLeod"
     source: "incompetech.com"
