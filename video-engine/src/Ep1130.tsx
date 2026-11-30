@@ -256,7 +256,7 @@ const StripWorld: React.FC<{f: number; seed?: number; plane?: boolean; village?:
 );
 
 /** the plank hangar, keyed by blue daylight through the open doors on the left */
-const Hangar: React.FC<{f: number; seed?: number}> = ({f, seed = 2}) => (
+const Hangar: React.FC<{f: number; seed?: number; floor?: 'crate' | 'puddle' | 'scraps' | 'bench' | 'beam'}> = ({f, seed = 2, floor = 'crate'}) => (
   <g>
     <rect data-band="ok" x={-80} y={-80} width={1240} height={2080} fill="#3B3A3F" />
     {Array.from({length: 14}).map((_, i) => <rect key={i} data-band="ok" x={-80 + i * 90} y={-80} width={86} height={1400} fill={i % 2 ? '#45444A' : '#3F3E44'} stroke={INK} strokeWidth={2} />)}
@@ -283,15 +283,19 @@ const Hangar: React.FC<{f: number; seed?: number}> = ({f, seed = 2}) => (
     {/* plank floor with crate, chocks and rope in the near plane */}
     <rect data-band="ok" x={-80} y={1300} width={1240} height={700} fill="#56504A" />
     {Array.from({length: 9}).map((_, i) => <path key={i} data-band="ok" d={`M -80 ${1320 + i * 70} L 1160 ${1320 + i * 70}`} stroke="#3E3934" strokeWidth={4} />)}
-    <g data-band="ok" transform="translate(140 1720)">
+    {floor === 'crate' && <g data-band="ok" transform="translate(140 1720)">
       <ContactShadow cx={0} cy={4} rx={120} ry={14} opacity={0.4} />
       <rect x={-110} y={-150} width={220} height={150} fill="#8A6B47" stroke={INK} strokeWidth={5} />
       <path d="M -110 -150 L 110 0 M 110 -150 L -110 0" stroke="#6B5236" strokeWidth={8} />
-    </g>
-    <g data-band="ok" transform="translate(900 1760)">
+    </g>}
+    {floor === 'crate' && <g data-band="ok" transform="translate(900 1760)">
       <ellipse cx={0} cy={0} rx={90} ry={26} fill="none" stroke="#C9A66B" strokeWidth={12} />
       <ellipse cx={0} cy={-6} rx={60} ry={16} fill="none" stroke="#B08F55" strokeWidth={10} />
-    </g>
+    </g>}
+    {floor === 'puddle' && <g data-band="ok"><ellipse cx={560} cy={1700} rx={360} ry={70} fill={TM.violet} opacity={0.55} stroke={TM.violetD} strokeWidth={4} />{[0, 1, 2].map((i) => <ellipse key={i} cx={560} cy={1700} rx={(f * 2 + i * 120) % 360} ry={((f * 2 + i * 120) % 360) * 0.2} fill="none" stroke={TM.violetL} strokeWidth={3} opacity={1 - ((f * 2 + i * 120) % 360) / 360} />)}</g>}
+    {floor === 'scraps' && <g data-band="ok">{Array.from({length: 9}).map((_, i) => <rect key={i} x={120 + i * 100 + 20 * Math.sin(f / 20 + i)} y={1600 + 60 * h01(seed, i)} width={60} height={36} fill={TM.paper} stroke={INK} strokeWidth={3} transform={`rotate(${40 * h01(i, seed) - 20 + 6 * Math.sin(f / 15 + i)} ${150 + i * 100} ${1620 + 60 * h01(seed, i)})`} />)}</g>}
+    {floor === 'bench' && <g data-band="ok"><rect x={60} y={1580} width={300} height={40} fill="#7A5C3E" stroke={INK} strokeWidth={4} /><circle cx={720} cy={1700} r={50} fill="none" stroke={TM.chromeD} strokeWidth={14} /><rect x={820} y={1560} width={160} height={110} fill={TM.chromeD} stroke={INK} strokeWidth={4} />{[0, 1, 2].map((i) => <circle key={i} cx={130 + i * 70} cy={1570 - 10 * Math.abs(Math.sin(f / 12 + i))} r={14} fill={TM.gold} stroke={INK} strokeWidth={3} />)}</g>}
+    {floor === 'beam' && <g data-band="ok"><path d="M 860 1620 L 120 1900 L 1000 1900 Z" fill="#FFFDE6" opacity={0.08} />{Array.from({length: 14}).map((_, i) => <circle key={i} cx={300 + ((i * 97 + f * 1.5) % 700)} cy={1500 + ((i * 53 + f) % 380)} r={3} fill="#FFFDE6" opacity={0.5} />)}</g>}
   </g>
 );
 
@@ -306,17 +310,17 @@ const Court: React.FC<{f: number; seed?: number; benchY?: number}> = ({f, seed =
 
 /** the gavel raised and frozen, with its UNDECIDED tag; it is never struck */
 const RaisedGavel: React.FC<{f: number; x: number; y: number; s?: number; p?: number; moth?: number; turn?: number}> = ({f, x, y, s = 1, p = 1, moth = 0, turn = 0}) => {
-  const lift = ease(f, 0, 14) * p;
+  const lift = 0.85 + 0.15 * ease(f, 0, 14) * p;
   const tremble = 0.6 * Math.sin(f / 4);
   return (
     <g transform={`translate(${x} ${y - 60 * lift})`}>
-      <Gavel x={0} y={0} s={s} rot={-38 * lift + tremble} glint={0.4 + 0.3 * Math.sin(f / 15)} />
-      <g transform={`translate(${30 * s} ${-180 * s}) rotate(${8 * Math.sin(f / 11) - turn * 8})`}>
+      <g transform={`translate(0 ${-300 * s}) rotate(${180 + tremble})`}><Gavel x={0} y={0} s={s} glint={0.4 + 0.3 * Math.sin(f / 15)} /></g>
+      <g transform={`translate(${30 * s} ${-60 * s}) rotate(${8 * Math.sin(f / 11) - turn * 8})`}>
         <path d="M 0 0 L 0 40" stroke={INK} strokeWidth={3} />
         <Lab text="UNDECIDED" x={0} y={66} size={22} fill={TM.plate} />
       </g>
       {moth > 0.01 && (
-        <g transform={`translate(${-40 * s + (1 - moth) * 200} ${-160 * s - (1 - moth) * 120})`}>
+        <g transform={`translate(${(1 - moth) * 260} ${-320 * s - (1 - moth) * 160}) scale(2.2)`}>
           <ellipse cx={-10} cy={0} rx={16} ry={10 + 4 * Math.sin(f / 2)} fill="#D8CDB4" stroke={INK} strokeWidth={2} />
           <ellipse cx={10} cy={0} rx={16} ry={10 + 4 * Math.sin(f / 2)} fill="#D8CDB4" stroke={INK} strokeWidth={2} />
           <ellipse cx={0} cy={2} rx={4} ry={10} fill={INK} />
@@ -365,15 +369,12 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const f = p.f;
   const rise = easeIO(f, 0, 40);
   const sample = ease(f, p.b(4), 18);
-  const dots = Array.from({length: 46}).map((_, i) => {
-    const lon = -166 + 26 * h01(i, 3), lat = 56 + 14 * h01(i, 7);
-    return akProject(lon, lat, MAPFIT);
-  });
+  const dots = Object.values(AK_TOWNS).map(([lon, lat]) => akProject(lon, lat, MAPFIT));
   const [bx, by] = akProject(AK_TOWNS['Bethel'][0], AK_TOWNS['Bethel'][1], MAPFIT);
   return (
     <Frame p={p} cam={(ff) => ({z: lerp(1.6, 1.0, rise) + 0.02 * lin(ff, 40, p.dur), fx: lerp(bx, 540, rise), fy: lerp(by, 920, rise)})} bg={TM.dusk} overlay={<>
-        <Plate x={540} text="402 COMMUNITIES · FLY YEAR-ROUND · ALASKA DOT" displayLines={['402 COMMUNITIES · FLY YEAR-ROUND', 'ALASKA DOT']} y={1060} size={30} p={ease(f, p.b(3), 10) * win(f, p.b(3), p.b(4))} tone="dark" />
-        <Plate x={540} text="82% OF ALASKA COMMUNITIES · OFF THE ROAD SYSTEM · ALASKA DOT" displayLines={['82% OF ALASKA COMMUNITIES', 'OFF THE ROAD SYSTEM · ALASKA DOT']} y={600} size={30} p={ease(f, p.b(4), 10)} />
+        <Plate x={540} text="402 COMMUNITIES · FLY YEAR-ROUND · ALASKA DOT" displayLines={['402 COMMUNITIES · FLY YEAR-ROUND', 'ALASKA DOT']} y={560} size={30} p={ease(f, p.b(3), 10) * win(f, p.b(3), p.b(4))} tone="dark" />
+        <Plate x={540} text="82% OF ALASKA COMMUNITIES · OFF THE ROAD SYSTEM · ALASKA DOT" displayLines={['82% OF ALASKA COMMUNITIES', 'OFF THE ROAD SYSTEM · ALASKA DOT']} y={1060} size={30} p={ease(f, p.b(4), 10)} />
       </>}>
       <SVG>
         <rect data-band="ok" x={-80} y={-80} width={1240} height={2080} fill={TM.slate} />
@@ -381,10 +382,10 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <AlaskaOutline x={MAPFIT.x} y={MAPFIT.y} w={MAPFIT.w} fill={TM.snow} stroke={INK} strokeWidth={4} shadow={10} shadowColor={TM.slate} />
         {dots.map(([dx, dy], i) => {
           const pop = ease(f, 6 + i * 0.8, 10);
-          return <circle key={i} cx={dx} cy={dy} r={9 * pop} fill={TM.orange} stroke={INK} strokeWidth={2.5} opacity={0.6 + 0.4 * Math.sin(f / 7 + i)} />;
+          return <circle key={i} cx={dx} cy={dy} r={13 * pop * (1 + 0.5 * Math.max(0, 1 - Math.abs(pop - 0.8) * 4))} fill={TM.orange} stroke={INK} strokeWidth={2.5} opacity={0.6 + 0.4 * Math.sin(f / 7 + i)} />;
         })}
         <circle cx={bx} cy={by} r={14} fill={TM.orangeL} stroke={INK} strokeWidth={3} />
-        <BushPlane f={f} x={bx + 240 * lin(f, 0, 60)} y={by - 60 - 120 * lin(f, 0, 60)} scale={0.25} mode="fly" body="#3F6E8C" tail="" />
+        <BushPlane f={f} x={bx - 120 + 520 * lin(f, 0, 70)} y={by - 40 - 220 * lin(f, 0, 70)} scale={0.6} mode="fly" body="#3F6E8C" tail="" />
         {/* the sample row of ten: 8 of 10 with no road, 2 of 10 joined */}
         <g opacity={sample} transform={`translate(0 ${30 * (1 - sample)})`}>
 <HeldTravel f={f} x={110} y={1150} w={860} h={130} mode="sweep" seed={2}>
@@ -429,18 +430,23 @@ const S3: React.FC<SceneProps> = ({p}) => {
           <rect x={-150} y={-90} width={300} height={24} fill="#5B4A3E" stroke={INK} strokeWidth={4} />
           <rect x={-130} y={-66} width={14} height={66} fill="#4A3A30" /><rect x={116} y={-66} width={14} height={66} fill="#4A3A30" />
           {[-60, 60].map((tx, i) => (
-            <g key={tx} transform={`translate(${tx} -90)`}>
-              <rect x={-18} y={-80} width={36} height={70} rx={14} fill={i ? '#7A5A3E' : '#4F5A6A'} stroke={INK} strokeWidth={4} />
-              <circle cx={0} cy={-100} r={20} fill="#E2B98A" stroke={INK} strokeWidth={4} />
+            <g key={tx} transform={`translate(${tx} ${-90 + 2 * Math.sin(f / 14 + i)})`}>
+              <ContactShadow cx={0} cy={4} rx={30} ry={6} opacity={0.4} />
+              <rect x={-20} y={-84} width={40} height={78} rx={16} fill={i ? '#7A5A3E' : '#4F5A6A'} stroke={INK} strokeWidth={4} />
+              <path d="M -14 -80 Q -18 -40 -10 -10" stroke={i ? '#5A402A' : '#38404C'} strokeWidth={8} fill="none" opacity={0.7} />
+              <path d={`M 18 -70 Q ${34 + 10 * (1 - ease(f, 4, 14))} -50 ${30} ${-30 + 20 * (1 - ease(f, 4, 14))}`} stroke={INK} strokeWidth={10} fill="none" strokeLinecap="round" />
+              <circle cx={0} cy={-104} r={22} fill="#E2B98A" stroke={INK} strokeWidth={4} />
+              <path d="M -12 -112 Q 0 -120 12 -112" stroke="#B08A60" strokeWidth={4} fill="none" />
+              <circle cx={-7} cy={-104} r={2.5} fill={INK} /><circle cx={7} cy={-104} r={2.5} fill={INK} />
             </g>
           ))}
           <g transform={`translate(0 ${-10 * (1 - ease(f, 4, 14))})`}>
-            {[-100, 90].map((dx) => <rect key={dx} x={dx - 26} y={-30} width={52} height={30} rx={10} fill={TM.gold} stroke={INK} strokeWidth={3} />)}
+            {[-100, 90].map((dx) => <g key={dx}><ContactShadow cx={dx} cy={2} rx={34} ry={6} opacity={0.4} /><rect x={dx - 32} y={-36} width={64} height={36} rx={12} fill={TM.gold} stroke={INK} strokeWidth={3} /><path d={`M ${dx - 14} -36 q 14 -16 28 0`} stroke={INK} strokeWidth={4} fill="none" /></g>)}
           </g>
         </g>
         {recede(7, 360, 1080, 820, 1330, 0.36, 0.95).map((q, i) => (
           <g key={i} transform={`translate(${lerp(900, 0, clamp01(roll * 1.3 - i * 0.07))} 0)`}>
-            <Airliner f={f} x={q.x} y={q.y} scale={q.s} facing={-1} emotion={i === 6 ? 'wince' : 'calm'} look={look * -0.6} strain={i === 6 ? brake * 0.6 : 0} seed={i + 2} cues={[p.b(45), p.b(7)]} />
+            <Airliner f={f} x={q.x} y={q.y} scale={q.s} facing={-1} emotion={i === 6 ? 'wince' : 'calm'} look={look * -0.6} strain={i === 6 ? brake * 0.6 + Math.max(0, dingEnv(f, p.b(6) - 4)) * 0.6 : Math.max(0, dingEnv(f, p.b(45) + i * 3)) * 0.5} seed={i + 2} cues={[p.b(45), p.b(7)]} />
           </g>
         ))}
         {recede(7, 360, 1080, 820, 1330, 0.36, 0.95).map((q, i) => (
@@ -464,13 +470,15 @@ const S4: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={(ff) => ({z: lerp(1.12, 1.03, easeIO(ff, 0, 60)), fx: 560, fy: 1000})} bg="#2C3330" overlay={<>
         <Plate x={540} text="1992 · JUSTICE DEPT. SUED ATPCO AND 8 AIRLINES" y={560} size={30} p={ease(f, p.b(8) + 10, 10) * win(f, 0, p.b(9))} />
-        <Plate x={540} text="ATPCO · AIRLINE OWNED FARE DATABASE" y={640} size={30} p={ease(f, p.b(9), 10) * win(f, p.b(9), p.b(11))} tone="gold" />
-        <Plate x={540} text="1992 · DETAILED DAILY REPORTS · PER THE DOJ CASE" y={1240} size={28} p={ease(f, p.b(11), 10)} />
+        <Plate x={540} text="ATPCO · AIRLINE OWNED FARE DATABASE" y={640} size={30} p={ease(f, p.b(9), 10) * win(f, p.b(9), p.b(10) - 8)} tone="gold" />
+        <Plate x={540} text="1992 · 8 AIRLINES SUED · ALASKA AMONG THEM" y={800} size={30} p={ease(f, p.b(10) - 6, 8) * win(f, p.b(10) - 6, p.b(11))} />
+        <Plate x={540} text="1992 · DETAILED DAILY REPORTS · PER THE DOJ CASE" y={720} size={28} p={ease(f, p.b(11), 10)} />
       </>}>
       <SVG>
         <rect data-band="ok" x={-80} y={-80} width={1240} height={2080} fill="#4C524A" />
         {Array.from({length: 6}).map((_, i) => <rect key={i} data-band="ok" x={-80 + i * 220} y={-80} width={216} height={420} fill="#565C54" stroke={INK} strokeWidth={2} />)}
         <rect data-band="ok" x={780} y={420} width={260} height={300} fill={TM.slate} stroke={INK} strokeWidth={6} />
+        <g data-band="ok" transform="translate(300 300)"><circle cx={0} cy={0} r={70} fill={TM.paper} stroke={INK} strokeWidth={6} /><path d={`M 0 0 L 0 -50 M 0 0 L ${40 * Math.cos(f / 20)} ${40 * Math.sin(f / 20)}`} stroke={INK} strokeWidth={6} strokeLinecap="round" /></g>
         <rect data-band="ok" x={-80} y={1300} width={1240} height={700} fill="#6A6458" />
         {/* the green terminal */}
         <g transform="translate(250 900) scale(1.3)">
@@ -487,7 +495,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </HeldTravel>
           {[0, 1, 2, 3].map((i) => <g key={i}><rect x={-96} y={-404 + i * 102} width={192} height={88} fill="#A3A9AE" stroke={INK} strokeWidth={4} /><rect x={-30} y={-370 + i * 102} width={60} height={14} rx={5} fill={TM.chromeD} stroke={INK} strokeWidth={2} /></g>)}
           <Lab text="ATPCO" x={0} y={-30} size={28} fill={TM.goldL} />
-          {f > p.b(9) && <g opacity={ease(f, p.b(9) + 4, 6)}><rect x={-80} y={-330} width={160} height={60} fill="none" stroke="#9C2F2F" strokeWidth={6} transform="rotate(-8)" /><text x={0} y={-290} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill="#9C2F2F" transform="rotate(-8)">DOCKET</text></g>}
+          {f > p.b(9) && f < p.b(10) - 8 && <g opacity={ease(f, p.b(9) + 4, 6)}><rect x={-80} y={-330} width={160} height={60} fill="none" stroke="#9C2F2F" strokeWidth={6} transform="rotate(-8)" /><text x={0} y={-290} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill="#9C2F2F" transform="rotate(-8)">DOCKET</text></g>}
         </g>
         {/* eight boxy older airliners shuffling in around it */}
         {Array.from({length: 8}).map((_, i) => {
@@ -509,8 +517,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </HeldTravel>
           <rect x={-80} y={-110} width={160} height={24} fill={TM.paper} stroke={INK} strokeWidth={3} />
           <path d={`M -70 -110 L -70 ${-110 - 200 * paper} L 70 ${-110 - 200 * paper} L 70 -110`} fill={TM.paper} stroke={INK} strokeWidth={3} />
-          {paper > 0.2 && <Lab text="DAILY REPORT" x={0} y={-160} size={18} fill={TM.paper} />}
-          {spill > 0.01 && [0, 1, 2, 3].map((i) => <path key={i} d={`M ${-60 - i * 60 * spill} ${10 + i * 10} l -60 20 l 60 20`} fill={TM.paper} stroke={INK} strokeWidth={3} />)}
+          {paper > 0.2 && <Lab text="DAILY REPORT" x={0} y={-40} size={18} fill={TM.paper} />}
+          {spill > 0.01 && Array.from({length: 8}).map((_, i) => i / 8 < spill ? <path key={i} d={`M ${-20 + i * 14} ${40 + i * 60} l 70 30 l -70 30 l 70 30`} fill={TM.paper} stroke={INK} strokeWidth={3} /> : null)}
         </g>
         {/* the 1992 page tearing away at the open */}
         {tear < 1 && <g data-band="ok" transform={`translate(${-700 * tear} ${200 * tear}) rotate(${-30 * tear} 540 960)`}><rect data-band="ok" x={-20} y={-20} width={1120} height={1960} fill={TM.paper} stroke={INK} strokeWidth={6} /><text x={540} y={900} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={180} fill={INK}>1992</text></g>}
@@ -530,9 +538,9 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const drop = easeIO(f, p.b(15) + 30, 16);
   return (
     <Frame p={p} cam={(ff) => ({z: 1.06, fx: lerp(480, 600, lin(ff, 0, p.dur)), fy: 1040})} overlay={<>
-        <Plate x={540} text="ONLY WHAT THE PUBLIC COULD SEE" y={600} p={ease(f, p.b(12), 10) * win(f, p.b(12), p.b(14))} tone="gold" />
-        <Plate x={540} text="1994 · NO FASTER THAN THE TRAVEL AGENTS" y={680} size={30} p={ease(f, p.b(14), 10) * win(f, p.b(14), p.b(15))} tone="gold" />
-        <Plate x={540} text="LAST DECREE EXPIRED 2011 · PER THE COMPLAINT" y={760} size={30} p={ease(f, p.b(15), 10)} tone="dark" />
+        <Plate x={540} text="ONLY WHAT THE PUBLIC COULD SEE" displayLines={['ONLY WHAT THE PUBLIC COULD SEE', 'PER THE COMPLAINT']} y={600} p={ease(f, p.b(12), 10) * win(f, p.b(12), p.b(14))} tone="gold" />
+        <Plate x={540} text="1994 · NO FASTER THAN THE TRAVEL AGENTS" displayLines={['1994 · NO FASTER THAN THE TRAVEL AGENTS', 'PER THE COMPLAINT']} y={720} size={30} p={ease(f, p.b(14), 10) * win(f, p.b(14), p.b(15))} tone="gold" />
+        <Plate x={540} text="LAST DECREE EXPIRED 2011 · PER THE COMPLAINT" y={840} size={30} p={ease(f, p.b(15), 10)} tone="dark" />
       </>}>
       <SVG>
         <StripWorld f={f} seed={6} plane={false} />
@@ -546,13 +554,13 @@ const S5: React.FC<SceneProps> = ({p}) => {
           <path d="M -160 -220 L 0 -300 L 160 -220 Z" fill="#EEE8F4" stroke={INK} strokeWidth={5} />
           <rect x={-40} y={-120} width={80} height={120} fill="#4A3A40" stroke={INK} strokeWidth={4} />
           <rect x={186} y={-200} width={14} height={200} fill={TM.chromeD} stroke={INK} strokeWidth={3} />
-          <g transform={`translate(193 ${-200 + drop * 210}) rotate(${drop * 70})`}>
+          <g transform={`translate(${193 + 60 * drop} ${-200 + drop * 218}) rotate(${drop * 88})`}>
             <rect x={-90} y={-60} width={180} height={70} rx={6} fill={TM.gold} stroke={INK} strokeWidth={4} />
             <text x={0} y={-16} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>DECREE</text>
             {[-74, 74].map((sxx) => <circle key={sxx} cx={sxx + (screws * 10 * Math.sign(sxx))} cy={-26} r={6} fill={TM.chromeD} stroke={INK} strokeWidth={2} />)}
           </g>
         </g>
-        <Snail f={f} x={sx} y={1300} s={1.1} glide={sx} tangle={f > p.b(14) ? 1 : 0} emotion={stop > 0.5 ? 'puff' : 'steady'} cues={[p.b(12), p.b(14)]}>
+        <Snail f={f} x={sx} y={1300} s={1.1} glide={sx} trail={Math.max(0, sx + 200)} trailColor={TM.goldL} tangle={f > p.b(14) ? 1 : 0} emotion={stop > 0.5 ? 'puff' : 'steady'} cues={[p.b(12), p.b(14)]}>
           {f > p.b(12) && f < p.b(15) + 30 && <FareTag f={f} x={0} y={-40} s={0.4} win={ease(f, p.b(13), 10)} winFall={0} />}
         </Snail>
         {/* ETA flag on the shell */}
@@ -582,7 +590,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <Plate x={540} text="$350 · A DOLLAR AT A TIME · DOWN TO ABOUT $100" displayLines={['$350 · A DOLLAR AT A TIME', 'DOWN TO ABOUT $100 · SIMULATION']} y={680} size={28} p={ease(f, p.b(18), 10)} />
       </>}>
       <SVG>
-        <Hangar f={f} seed={3} />
+        <Hangar f={f} seed={3} floor="beam" />
         {/* the bedsheet screen */}
         <g transform={`translate(540 ${880})`}>
 <HeldTravel f={f} x={-360} y={-300} w={720} h={500} mode="shadow" seed={7}>
@@ -590,13 +598,16 @@ const S6: React.FC<SceneProps> = ({p}) => {
         </HeldTravel>
           <g opacity={on}>
             <rect x={-330} y={-280} width={660} height={460} fill="#FFFDF4" opacity={0.6} />
-            <Lab text="SIMULATION" x={0} y={150} size={26} fill={TM.violet} ink="#FFFFFF" />
             <rect x={-10} y={-200} width={20} height={300} fill={TM.chromeD} stroke={INK} strokeWidth={3} />
             {[-1, 1].map((sd) => (
               <g key={sd} transform={`translate(${sd * 170} ${-20 + slump * 40}) rotate(${sd * slump * 12})`}>
+                <g transform="scale(1.6)">
                 <path d={`M ${-sd * 90} 0 L ${sd * 90} -10 L ${-sd * 60} 40 Z`} fill="#FFFFFF" stroke={INK} strokeWidth={4} />
                 <path d={`M ${-sd * 10} -4 L ${-sd * 30} 30`} stroke={INK} strokeWidth={3} />
-                {blind > 0.01 && <rect x={sd > 0 ? 20 : -70} y={-24} width={50 * blind} height={12} fill={INK} />}
+                <circle cx={sd * 50} cy={-4} r={7} fill={INK} />
+                {blind > 0.01 && <rect x={sd * 50 - 22} y={-14} width={44 * blind} height={16} rx={4} fill="#3A3A3A" stroke={INK} strokeWidth={2} />}
+                {f > p.b(18) && <path d={`M ${-sd * 20} ${-30 + ((f * 2) % 30)} q 6 10 0 14 q -6 -4 0 -14 Z`} fill={TM.glacier} stroke={INK} strokeWidth={2} />}
+                </g>
               </g>
             ))}
           </g>
@@ -605,6 +616,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <FareTicker f={f} x={540} y={1210} s={1.1} value={v} flip={ff ? 1 : 0} sweat={f > p.b(18) ? lin(f, p.b(18), 30) : 0} />
         </HeldTravel>
         {ff && <path d="M 700 1180 l 30 20 l -30 20 Z M 735 1180 l 30 20 l -30 20 Z" fill={TM.orange} stroke={INK} strokeWidth={3} opacity={0.6 + 0.4 * Math.sin(f)} />}
+        <Dinger f={f} x={150} y={1290} s={0.75} emotion={f > p.b(19) ? 'curious' : 'calm'} ding={dingEnv(f, p.b(19) + 2)} look={1} cues={[p.b(18), p.b(19)]} />
         {/* the projector on its crate */}
         <g transform="translate(860 1620)">
           <rect x={-70} y={-60} width={140} height={60} rx={8} fill="#5A5A60" stroke={INK} strokeWidth={4} />
@@ -626,11 +638,11 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const snap = easeIO(f, p.b(21), 10) * (1 - easeIO(f, p.b(21) + 60, 30));
   return (
     <Frame p={p} cam={(ff) => ({z: 1.04 + 0.26 * snap, fx: lerp(540, 520, snap), fy: lerp(1000, 920, snap)})} overlay={<>
-        <Plate x={540} text={'PRICEEYE · "REAL-TIME AI-POWERED ANALYTICS"'} y={1270} size={30} p={ease(f, p.b(20), 10) * win(f, p.b(20), p.b(21))} />
-        <Plate x={540} text={'"HOUR BY HOUR, NOT DAY BY DAY"'} y={1190} size={34} p={ease(f, p.b(21), 10)} tone="dark" />
+        <Plate x={540} text={'PRICEEYE · "REAL-TIME AI-POWERED ANALYTICS"'} displayLines={['PRICEEYE · "REAL-TIME AI-POWERED ANALYTICS"', '3VICTORS · PER THE COMPLAINT']} y={1240} size={28} p={ease(f, p.b(20), 10) * win(f, p.b(20), p.b(21))} />
+        <Plate x={540} text={'"HOUR BY HOUR, NOT DAY BY DAY"'} displayLines={['"HOUR BY HOUR, NOT DAY BY DAY"', '3VICTORS']} y={1110} size={32} p={ease(f, p.b(21), 10)} tone="dark" />
       </>}>
       <SVG>
-        <Hangar f={f} seed={4} />
+        <Hangar f={f} seed={4} floor="bench" />
         <rect data-band="ok" x={160} y={1180} width={760} height={40} fill="#7A5C3E" stroke={INK} strokeWidth={5} />
         <rect data-band="ok" x={200} y={1220} width={30} height={200} fill="#5A4430" /><rect data-band="ok" x={850} y={1220} width={30} height={200} fill="#5A4430" />
         {/* the 3VICTORS · PRICEEYE post with its sealed envelope; the fare tag caught on a nail behind */}
@@ -651,7 +663,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
           <Lab text={f > p.b(21) ? 'HOUR' : 'DAY'} x={0} y={0} size={30} fill={TM.paper} />
           {f > p.b(21) && f < p.b(21) + 50 && <path d={`M -80 -80 Q 0 ${-110 - 30 * Math.abs(Math.sin((f - p.b(21)) / 2))} 80 -80`} fill={TM.paper} stroke={INK} strokeWidth={3} />}
         </g>
-        <Dinger f={f} x={lerp(330, 470, tap)} y={1180 - 30 * tap} s={1.3} emotion={f > p.b(21) ? 'proud' : 'eager'} twist={wind} ding={dd} cues={[p.b(20), p.b(42), p.b(21)]} look={tap > 0.5 ? 1 : 0} />
+        <Dinger f={f} x={lerp(330, 470, tap)} y={1180 - 30 * tap} s={1.3} hop={36 * Math.max(0, Math.sin((f - p.b(21)) / 4)) * (f > p.b(21) && f < p.b(21) + 40 ? 1 : 0)} emotion={f > p.b(21) && f < p.b(21) + 45 ? 'shrug' : f > p.b(21) ? 'proud' : 'eager'} twist={wind} ding={dd} cues={[p.b(20), p.b(42), p.b(21)]} look={tap > 0.5 ? 1 : 0} />
       </SVG>
     </Frame>
   );
@@ -666,10 +678,10 @@ const S8: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={(ff) => ({z: lerp(2.6, 1.02, pull), fx: 540, fy: lerp(760, 960, pull)})} overlay={<>
         <Plate x={540} text="IRIS · POOLED SHOPPING DATA · ALLEGED" y={560} size={30} p={ease(f, p.b(22) + 30, 10) * win(f, 0, p.b(23))} tone="violet" />
-        <Plate x={540} text={'"THE MORE YOU CONTRIBUTE, THE MORE YOU RECEIVE" · 3VICTORS · PER THE COMPLAINT'} displayLines={['"THE MORE YOU CONTRIBUTE,', 'THE MORE YOU RECEIVE"', '3VICTORS · PER THE COMPLAINT · ALLEGED']} y={660} size={28} p={ease(f, p.b(23), 10)} />
+        <Plate x={450} text={'"THE MORE YOU CONTRIBUTE, THE MORE YOU RECEIVE" · 3VICTORS · PER THE COMPLAINT'} displayLines={['"THE MORE YOU CONTRIBUTE,', 'THE MORE YOU RECEIVE"', '3VICTORS · PER THE COMPLAINT · ALLEGED']} y={660} size={26} p={ease(f, p.b(23), 10)} />
       </>}>
       <SVG>
-        <Hangar f={f} seed={5} />
+        <Hangar f={f} seed={5} floor="puddle" />
 <HeldTravel f={f} x={240} y={930} w={600} h={330} mode="sweep" seed={9}>
         <IrisBowl f={f} x={540} y={1260} s={1.3} level={level} />
         </HeldTravel>
@@ -677,8 +689,8 @@ const S8: React.FC<SceneProps> = ({p}) => {
         {/* unplated airliners pour pitchers in from both edges */}
         {[-1, 1].map((sd) => [0, 1].map((k) => (
           <g key={`${sd}${k}`}>
-            <Airliner f={f} x={540 + sd * (520 + k * 160)} y={1000 + k * 180} scale={0.45} facing={sd > 0 ? -1 : 1} seed={sd * 3 + k} cues={[p.b(22), p.b(23)]} />
-            <g transform={`translate(${540 + sd * (300 + k * 60)} ${760 + k * 140}) rotate(${sd * -40})`}>
+            <Airliner f={f} x={540 + sd * (430 + k * 60)} y={900 + k * 180} scale={0.55} facing={sd > 0 ? -1 : 1} seed={sd * 3 + k} cues={[p.b(22), p.b(23)]} />
+            <g transform={`translate(${540 + sd * (300 + k * 30)} ${800 + k * 170}) rotate(${sd * -40 + 8 * Math.sin(f / 10 + k)})`}>
               <path d="M -30 -40 L 30 -40 L 24 40 L -24 40 Z" fill="#CFE6F2" stroke={INK} strokeWidth={4} />
               <path d="M 30 -30 q 22 10 0 40" stroke={INK} strokeWidth={4} fill="none" />
             </g>
@@ -688,8 +700,8 @@ const S8: React.FC<SceneProps> = ({p}) => {
         {/* the first drop, tight at the open */}
         <circle cx={540} cy={lerp(700, 1000, lin(f, 0, 14))} r={18} fill={TM.violetL} stroke={INK} strokeWidth={3} opacity={1 - lin(f, 14, 6)} />
         {/* the fare tag on the far wall facing the bowl, its peephole opening toward it */}
-<HeldTravel f={f} x={900} y={560} w={90} h={140} mode="shadow" seed={10}>
-        <FareTag f={f} x={940} y={620} s={0.5} peep={peep} />
+<HeldTravel f={f} x={860} y={640} w={150} h={200} mode="shadow" seed={10}>
+        <FareTag f={f} x={930} y={700} s={0.85} peep={peep} />
         </HeldTravel>
       </SVG>
     </Frame>
@@ -709,31 +721,31 @@ const S9: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={(ff) => ({z: 1.05, fx: lerp(520, 580, lin(ff, 0, p.dur)), fy: 1000})} overlay={<>
         <Plate x={540} text="SCRAPED DATA · DAYS · PER THE COMPLAINT" y={560} size={30} p={ease(f, p.b(24), 10) * win(f, p.b(24), p.b(25))} />
         <Plate x={540} text="SEEN IN HOURS · HARDLY WORTH MAKING · THE COMPLAINT ALLEGES" displayLines={['SEEN IN HOURS · HARDLY WORTH MAKING', 'THE COMPLAINT ALLEGES']} y={640} size={28} p={ease(f, p.b(25), 10) * win(f, p.b(25), p.b(26))} tone="dark" />
-        <Plate x={450} text="FEWER PRICE WARS · PER RESEARCH THE COMPLAINT CITES" displayLines={['FEWER PRICE WARS', 'PER RESEARCH THE COMPLAINT CITES']} y={1220} size={28} p={ease(f, p.b(26), 10)} />
+        <Plate x={540} text="FEWER PRICE WARS · PER RESEARCH THE COMPLAINT CITES" displayLines={['FEWER PRICE WARS · RESEARCH PREDICTS', 'PER RESEARCH THE COMPLAINT CITES']} y={760} size={28} p={ease(f, p.b(26), 10)} />
       </>}>
       <SVG>
         <Hangar f={f} seed={6} />
         {/* the chalkboard on the wall */}
-        <g transform="translate(760 640)">
+        <g transform="translate(560 900) scale(0.9)">
 <HeldTravel f={f} x={-200} y={-120} w={400} h={230} mode="sweep" seed={11}>
           <rect x={-200} y={-120} width={400} height={230} fill="#2F3B35" stroke="#6B5236" strokeWidth={14} />
         </HeldTravel>
           {chalk > 0 && <g stroke="#F1EEE6" strokeWidth={4} fill="none" opacity={0.9}>
-            <path d={`M -150 20 l 70 -10 l -50 30 Z`} strokeDasharray={200} strokeDashoffset={200 * (1 - chalk)} />
-            <path d={`M 150 20 l -70 -10 l 50 30 Z`} strokeDasharray={200} strokeDashoffset={200 * (1 - clamp01(chalk * 1.4 - 0.4))} />
-            <path d="M -40 60 L 40 60" strokeDasharray="6 6" />
+            <path d={`M -170 30 l 120 -20 l -90 60 Z`} strokeWidth={6} strokeDasharray={400} strokeDashoffset={400 * (1 - chalk)} />
+            <path d={`M 170 30 l -120 -20 l 90 60 Z`} strokeWidth={6} strokeDasharray={400} strokeDashoffset={400 * (1 - clamp01(chalk * 1.4 - 0.4))} />
+            {chalk > 0.7 && <path d="M -30 -50 L 30 30 M 30 -50 L -30 30" strokeWidth={8} />}
           </g>}
           {chalk > 0 && chalk < 1 && <rect x={-150 + 300 * chalk} y={10} width={30} height={8} fill="#FFFFFF" transform={`rotate(-20 ${-150 + 300 * chalk} 10)`} />}
         </g>
         {/* the bowing airliner and its ribbon */}
         <g transform={`rotate(${-bow * 8} 760 1240)`}>
-          <Airliner f={f} x={740} y={1250} scale={0.95} facing={-1} emotion={snapT > 0.3 ? 'glum' : 'hopeful'} seed={21} cues={[p.b(24), p.b(25)]} />
+          <Airliner f={f} x={760} y={1180} scale={0.95} facing={-1} emotion={snapT > 0.3 ? 'glum' : 'hopeful'} seed={21} cues={[p.b(24), p.b(25)]} />
         </g>
-        <path d={`M 990 1150 Q ${990 - len * 0.5} ${1250 + 40 * Math.sin(f / 9)} ${990 - len} 1300`} stroke={INK} strokeWidth={50} fill="none" strokeLinecap="round" />
-        <path d={`M 990 1150 Q ${990 - len * 0.5} ${1250 + 40 * Math.sin(f / 9)} ${990 - len} 1300`} stroke={TM.gold} strokeWidth={42} fill="none" strokeLinecap="round" />
-        {len > 120 && <text x={990 - len * 0.55} y={1262} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={snapT > 0.5 ? 40 : 34} fill={INK}>{snapT > 0.5 ? 'HOURS' : 'DAYS · DAYS · DAYS'}</text>}
-        {snapT > 0.2 && <circle cx={990 - len - 30} cy={1300} r={30 * snapT} fill="none" stroke={TM.gold} strokeWidth={10} />}
-        <Dinger f={f} x={250} y={1290} s={1.15} emotion={f > p.b(25) ? 'proud' : 'calm'} ding={dd} cues={[p.b(24), p.b(25), p.b(26)]} look={1} />
+        <path d={`M 1000 1230 Q ${1000 - len * 0.5} ${1280 + 20 * Math.sin(f / 9)} ${1000 - len} 1290`} stroke={INK} strokeWidth={62} fill="none" strokeLinecap="round" />
+        <path d={`M 1000 1230 Q ${1000 - len * 0.5} ${1280 + 20 * Math.sin(f / 9)} ${1000 - len} 1290`} stroke={TM.gold} strokeWidth={52} fill="none" strokeLinecap="round" />
+        {len > 100 && <text x={1000 - len * 0.4} y={1290} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={40} fill={INK}>{snapT > 0.5 ? 'HOURS' : 'DAYS · DAYS · DAYS'}</text>}
+        {snapT > 0.2 && <circle cx={1000 - len - 34} cy={1290} r={30 * snapT} fill="none" stroke={TM.gold} strokeWidth={12} />}
+        <Dinger f={f} x={200} y={1290} s={1.0} emotion={f > p.b(25) ? 'proud' : 'calm'} ding={dd} cues={[p.b(24), p.b(25), p.b(26)]} look={1} />
       </SVG>
     </Frame>
   );
@@ -760,7 +772,8 @@ const S10: React.FC<SceneProps> = ({p}) => {
           <rect x={-350} y={-330} width={700} height={360} fill="#2A2A2A" stroke={INK} strokeWidth={4} />
           {Array.from({length: 5}).map((_, r) => Array.from({length: 4}).map((__, c) => {
             const flip = clatter && (r + c + Math.floor(f / 3)) % 3 === 0;
-            return <rect key={`${r}${c}`} x={-330 + c * 170} y={-310 + r * 66} width={150} height={52} fill={flip ? TM.goldL : '#3A3A3A'} stroke={TM.goldD} strokeWidth={2} />;
+            const code = ['ANC', 'BET', 'FAI', 'OME', 'JNU', 'OTZ', 'SEA', 'KTN', 'DLG', 'ADQ'][(r * 4 + c + (clatter && Math.sin(f * 0.8 + r + c) > 0 ? 1 : 0)) % 10];
+            return <g key={`${r}${c}`}><rect x={-330 + c * 170} y={-310 + r * 66} width={150} height={52} fill={flip ? TM.goldL : '#3A3A3A'} stroke={TM.goldD} strokeWidth={2} /><text x={-318 + c * 170} y={-274 + r * 66} fontFamily={MONO} fontWeight={800} fontSize={24} fill={flip ? INK : TM.goldL}>{code}</text><rect x={-262 + c * 170} y={-296 + r * 66} width={70} height={22} fill={flip ? TM.goldD : TM.gold} opacity={0.8} /></g>;
           }))}
           <rect x={-20} y={60} width={40} height={200} fill={TM.chromeD} stroke={INK} strokeWidth={4} />
         </g>
@@ -770,7 +783,7 @@ const S10: React.FC<SceneProps> = ({p}) => {
           return (
             <g key={i}>
               <Airliner f={f} x={x} y={y} scale={0.5} facing={i < 2 ? 1 : -1} seed={i + 30} cues={[p.b(43)]} />
-              <g transform={`translate(${x + (i < 2 ? 110 : -110)} ${y - 140}) rotate(${i === 1 ? (f > p.b(28) ? 40 + 10 * polish : 0) : -10 * swing})`}>
+              <g transform={`translate(${x + (i < 2 ? 125 : -125)} ${y - 62}) rotate(${i === 1 ? (f > p.b(28) ? 40 + 10 * polish : 0) : -10 * swing})`}>
                 <rect x={-24} y={-12} width={22} height={24} rx={6} fill={INK} /><rect x={2} y={-12} width={22} height={24} rx={6} fill={INK} />
                 <circle cx={-13} cy={-12} r={6} fill={TM.goldL} /><circle cx={13} cy={-12} r={6} fill={TM.goldL} />
               </g>
@@ -779,7 +792,8 @@ const S10: React.FC<SceneProps> = ({p}) => {
         })}
         {/* the fare tag pinned beside the board, half gold half violet; the Snail's dusty shell behind */}
         <FareTag f={f} x={980} y={760} s={0.45} half={1} />
-        <g transform="translate(60 1080) scale(0.5)" opacity={0.85}><Snail f={0} x={0} y={0} glide={0} bag={false} headset={false} cues={[p.b(27)]} /></g>
+        {pull < 0.98 && <g transform="translate(330 1150)" opacity={1 - pull}><circle cx={0} cy={0} r={46} fill={TM.dusk} stroke={INK} strokeWidth={6} /><rect x={-30} y={-12} width={60} height={24} fill={TM.goldL} /><circle cx={-16} cy={-18} r={8} fill="#FFFFFF" opacity={0.6} /></g>}
+        <g transform="translate(60 1080) scale(0.5)" opacity={0.85}><Snail f={0} x={0} y={0} glide={0} bag={false} headset={false} asleep cues={[p.b(27)]} /></g>
       </SVG>
     </Frame>
   );
@@ -801,7 +815,7 @@ const S11: React.FC<SceneProps> = ({p}) => {
         <Plate x={540} text="ALASKA · NO PUBLIC COMMENT · PER PRESS REPORTS" y={800} size={30} p={ease(f, p.b(32), 10)} tone="dark" />
       </>}>
       <SVG>
-        <Hangar f={f} seed={7} />
+        <Hangar f={f} seed={7} floor="scraps" />
         <Airliner f={f} x={330} y={1300} scale={0.95} facing={1} emotion="calm" seed={40} cues={[p.b(29), p.b(32)]} />
         <NamePlate text="ALASKA" x={500} y={1310} size={26} />
         {/* the post with the envelope tearing open and the contract sliding into the wing */}
@@ -818,7 +832,7 @@ const S11: React.FC<SceneProps> = ({p}) => {
         </HeldTravel>
             <path d="M -60 -20 L 60 -20 M -60 0 L 40 0 M -60 20 L 50 20" stroke={TM.snowS} strokeWidth={5} />
             <text x={0} y={46} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={INK}>JULY 2024</text>
-            {card > 0.01 && <g transform={`translate(70 -60) rotate(${6 * Math.sin(f / 9)})`} opacity={card}><Lab text={'"A PERFECT FIT"'} x={0} y={0} size={20} fill={TM.plate} /></g>}
+            {card > 0.01 && <path d="M -60 -20 q 30 -30 60 0" stroke={TM.gold} strokeWidth={6} fill="none" opacity={card} />}
           </g>
         </g>
         {/* the empty Iris blueprint, dated */}
@@ -827,14 +841,14 @@ const S11: React.FC<SceneProps> = ({p}) => {
           <rect x={-170 * unroll} y={-150} width={340 * unroll} height={300} fill="#2E4E7A" stroke={INK} strokeWidth={4} />
         </HeldTravel>
           {unroll > 0.6 && <g transform="translate(0 110) scale(0.5)"><IrisBowl f={f} x={0} y={0} dashed /></g>}
-          {unroll > 0.8 && <Lab text="IRIS NOT BUILT YET" x={0} y={-120} size={20} fill={TM.plate} />}
+          {unroll > 0.8 && <Lab text="IRIS NOT BUILT YET · PER THE COMPLAINT" x={0} y={-120} size={16} fill={TM.plate} />}
           {unroll > 0.8 && <Lab text="JULY 2024" x={0} y={130} size={18} fill={TM.plate} />}
         </g>
         {/* the empty speech plate on its string */}
-        <g transform={`translate(330 ${880}) rotate(${10 * Math.sin(f / 16)})`} opacity={plate}>
+        <g transform={`translate(250 ${960}) rotate(${10 * Math.sin(f / 16)})`} opacity={plate}>
           <path d="M 0 -80 L 0 0" stroke={INK} strokeWidth={3} />
 <HeldTravel f={f} x={-90} y={0} w={180} h={116} mode="shadow" seed={15}>
-          <path d="M -90 0 L 90 0 L 90 90 L 10 90 L -10 116 L -14 90 L -90 90 Z" fill={TM.plate} stroke={INK} strokeWidth={4} />
+          <path d="M -90 0 L 90 0 L 90 90 L 10 90 L -10 116 L -14 90 L -90 90 Z" fill="#FFFFFF" stroke={INK} strokeWidth={4} />
         </HeldTravel>
         </g>
       </SVG>
@@ -880,8 +894,8 @@ const S12: React.FC<SceneProps> = ({p}) => {
 // ------------------------------------------------------------------ S13 THE COURT DOLLY (private prices)
 const S13: React.FC<SceneProps> = ({p}) => {
   const f = p.f;
-  const roll = easeIO(f, 0, 36);
-  const stopJ = dingEnv(f, 36);
+  const roll = interpolate(f, [0, 40, 50, 58], [0, 1.06, 0.98, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
+  const stopJ = dingEnv(f, 40);
   const card = easeIO(f, p.b(36) - 4, 22);
   const filing = easeIO(f, p.b(37) - 4, 24);
   return (
@@ -894,7 +908,7 @@ const S13: React.FC<SceneProps> = ({p}) => {
         <Court f={f} benchY={1060} seed={2} />
         <RaisedGavel f={f + 400} x={940} y={760} s={0.6} />
         {/* the filing sliding onto the bench */}
-        <g transform={`translate(${lerp(-200, 330, filing)} ${1240 - 260 * Math.sin(filing * Math.PI)}) rotate(${(1 - filing) * -160})`}>
+        <g opacity={filing > 0.01 ? 1 : 0} transform={`translate(${lerp(-200, 330, filing)} ${1240 - 260 * Math.sin(filing * Math.PI)}) rotate(${(1 - filing) * -160})`}>
           <g transform={`scale(${1 + 1.8 * (1 - filing)})`}>
           <rect x={-80} y={-40} width={160} height={80} fill="#FFFFFF" stroke={INK} strokeWidth={4} />
           <path d="M -60 -16 L 60 -16 M -60 4 L 40 4" stroke={TM.snowS} strokeWidth={5} />
@@ -936,8 +950,8 @@ const S14: React.FC<SceneProps> = ({p}) => {
   const jolt = dd > 0 ? dd * 6 : 0;
   return (
     <Frame p={p} cam={(ff) => ({z: 1.08 + 0.03 * lin(ff, 0, p.dur), fx: 560, fy: 1060})} overlay={<>
-        <Plate x={540} text="LAST DECREE EXPIRED 2011 · PER THE COMPLAINT" y={1240} size={30} p={ease(f, p.b(38), 10) * win(f, p.b(38), p.b(39))} tone="dark" />
-        <Plate x={540} text="WITHIN HOURS · OR TRAVEL AGENT SPEED?" y={1160} size={32} p={ease(f, p.b(39), 10)} />
+        <Plate x={540} text="LAST DECREE EXPIRED 2011 · PER THE COMPLAINT" y={560} size={30} p={ease(f, p.b(38), 10) * win(f, p.b(38), p.b(39))} tone="dark" />
+        <Plate x={540} text="WITHIN HOURS · OR TRAVEL AGENT SPEED?" y={640} size={32} p={ease(f, p.b(39), 10)} />
       </>}>
       <SVG>
         <StripWorld f={f} seed={1} plane={false} />
@@ -947,7 +961,8 @@ const S14: React.FC<SceneProps> = ({p}) => {
         <HeldTravel f={f} x={600} y={1060} w={170} h={170} mode="shadow" seed={19}>
           <FareTag f={f} x={680} y={1130} s={0.62} half={1} tie={ease(f, p.b(38), 12)} down={f > p.b(39) ? Math.min(1, (f - p.b(39)) / 18) * (f < p.b(39) + 18 ? 1 : 0) : 0} sway={1 + Math.max(0, dd) * 4} />
         </HeldTravel>
-        <g transform="translate(560 1300) scale(0.55)"><Snail f={0} x={0} y={0} glide={0} bag={false} headset={false} emotion="steady" cues={[p.b(38)]} /></g>
+        <g transform="translate(860 1236) rotate(88)"><rect x={-90} y={-60} width={180} height={70} rx={6} fill={TM.gold} stroke={INK} strokeWidth={4} opacity={0.85} /></g>
+        <g transform="translate(990 1330) scale(0.55)"><Snail f={0} x={0} y={0} glide={0} bag={false} headset={false} emotion="steady" asleep cues={[p.b(38)]} /></g>
         <Dinger f={f} x={300 + 110 * easeIO(f, p.b(39) - 6, 26)} y={1290} s={1.25} emotion="eager" ding={dd} twist={Math.sin(lin(f, p.b(39) - 10, 14) * Math.PI)} cues={[p.b(38), p.b(39)]} />
       </SVG>
     </Frame>

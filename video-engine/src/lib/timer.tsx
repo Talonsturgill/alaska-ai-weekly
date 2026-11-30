@@ -220,8 +220,8 @@ export const Dinger: React.FC<{
  */
 export const Snail: React.FC<{
   f: number; x: number; y: number; s?: number; glide?: number; facing?: 1 | -1; bag?: boolean; headset?: boolean; tangle?: number;
-  emotion?: 'steady' | 'proud' | 'puff' | 'smile'; seed?: number; cues?: number[]; trail?: number; trailColor?: string; children?: React.ReactNode;
-}> = ({f, x, y, s = 1, glide = 0, facing = 1, bag = true, headset = true, tangle = 0, emotion = 'steady', seed = 3, cues, trail = 0, trailColor = TM.goldL, children}) => {
+  emotion?: 'steady' | 'proud' | 'puff' | 'smile'; seed?: number; cues?: number[]; trail?: number; trailColor?: string; asleep?: boolean; children?: React.ReactNode;
+}> = ({f, x, y, s = 1, glide = 0, facing = 1, bag = true, headset = true, tangle = 0, emotion = 'steady', seed = 3, cues, trail = 0, trailColor = TM.goldL, asleep = false, children}) => {
   const id = uid(`sn${seed}`);
   const ts = tones(TM.shell);
   const tf = tones(TM.foot);
@@ -245,14 +245,14 @@ export const Snail: React.FC<{
       <g transform={`rotate(${bp.skew * 0.6} 30 -40)`}>
         <path d="M 10 -40 Q 30 -110 70 -96 Q 96 -84 84 -40 Z" fill={`url(#${id}f)`} stroke={TM.ink} strokeWidth={6} strokeLinejoin="round" />
         {[0, 1].map((k) => {
-          const sx = 52 + k * 22, tx = 44 + k * 34 + stalk * (k ? 1 : -0.6), ty = -168 + (k ? 6 : 0);
+          const sx = 52 + k * 22, tx = asleep ? 50 + k * 26 : 44 + k * 34 + stalk * (k ? 1 : -0.6), ty = asleep ? -110 : -168 + (k ? 6 : 0);
           return (
             <g key={k}>
               <path d={`M ${sx} -92 Q ${(sx + tx) / 2} ${-130} ${tx} ${ty}`} stroke={TM.ink} strokeWidth={12} fill="none" strokeLinecap="round" />
               <path d={`M ${sx} -92 Q ${(sx + tx) / 2} ${-130} ${tx} ${ty}`} stroke={TM.foot} strokeWidth={6} fill="none" strokeLinecap="round" />
               <circle cx={tx} cy={ty} r={15} fill="#FFFFFF" stroke={TM.ink} strokeWidth={4} />
-              {!blink && <circle cx={tx + 4} cy={ty + 2} r={7} fill={TM.ink} />}
-              {blink && <path d={`M ${tx - 10} ${ty} L ${tx + 10} ${ty}`} stroke={TM.ink} strokeWidth={4} />}
+              {!blink && !asleep && <circle cx={tx + 4} cy={ty + 2} r={7} fill={TM.ink} />}
+              {(blink || asleep) && <path d={`M ${tx - 10} ${ty} L ${tx + 10} ${ty}`} stroke={TM.ink} strokeWidth={4} />}
             </g>
           );
         })}
