@@ -188,6 +188,19 @@ def x_contract(platform, placement, kind, media, title, options):
                 'X video over 140 s, the free-account limit')
 
 
+def linkedin_mentions(platform, title, options):
+    """Organization tags (owner, November 30th, 2026) only in LinkedIn text, only from the
+    verified registry with the Page's exact name. Any other platform gets plain text."""
+    import linkedin_mentions as mentions
+    linkedin_text = {'linkedin_description'} | ({'title', 'description'} if platform == 'linkedin' else set())
+    for field, value in [('title', title), *((k, options[k]) for k in PUBLIC_COPY_FIELDS if k in options)]:
+        if field in linkedin_text:
+            issues = mentions.problems(value)
+            require(not issues, 'LinkedIn organization tag refused in %s: %s' % (field, '; '.join(issues)))
+        else:
+            require(not re.search(r'@\[|\]\(urn:', value), 'organization tags belong only in LinkedIn text: ' + field)
+
+
 def build(manifest):
     """Validate a single bound destination and return path, fields, media, identity."""
     require(isinstance(manifest, dict), 'manifest must be an object')
@@ -229,6 +242,7 @@ def build(manifest):
                              *((k, options[k]) for k in PUBLIC_COPY_FIELDS if k in options)]:
             require(isinstance(value, str) and not PUBLIC_URL.search(value),
                     'Alaska social post body must be link-free: ' + field)
+        linkedin_mentions(platform, manifest['title'], options)
         if placement == 'story' or platform == 'tiktok':
             # Other placements are intentionally optional; no comment-capability
             # proof is carried in this manifest, so publish without a link.
