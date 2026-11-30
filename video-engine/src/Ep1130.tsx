@@ -494,7 +494,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
           <rect x={-110} y={-420} width={220} height={420} fill="#8C9298" stroke={INK} strokeWidth={6} />
         </HeldTravel>
           {[0, 1, 2, 3].map((i) => <g key={i}><rect x={-96} y={-404 + i * 102} width={192} height={88} fill="#A3A9AE" stroke={INK} strokeWidth={4} /><rect x={-30} y={-370 + i * 102} width={60} height={14} rx={5} fill={TM.chromeD} stroke={INK} strokeWidth={2} /></g>)}
-          <Lab text="ATPCO" x={0} y={-30} size={28} fill={TM.goldL} />
+          <Lab text="ATPCO" x={0} y={-380} size={28} fill={TM.goldL} />
           {f > p.b(9) && f < p.b(10) - 8 && <g opacity={ease(f, p.b(9) + 4, 6)}><rect x={-80} y={-330} width={160} height={60} fill="none" stroke="#9C2F2F" strokeWidth={6} transform="rotate(-8)" /><text x={0} y={-290} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill="#9C2F2F" transform="rotate(-8)">DOCKET</text></g>}
         </g>
         {/* eight boxy older airliners shuffling in around it */}
@@ -791,7 +791,7 @@ const S10: React.FC<SceneProps> = ({p}) => {
         })}
         {/* the fare tag pinned beside the board, half gold half violet; the Snail's dusty shell behind */}
         <FareTag f={f} x={980} y={760} s={0.45} half={1} />
-        {pull < 0.98 && <g transform="translate(330 1150)" opacity={1 - pull}><circle cx={0} cy={0} r={52} fill={TM.chrome} stroke={INK} strokeWidth={6} /><circle cx={0} cy={0} r={42} fill={TM.dusk} /><rect x={-30} y={-14} width={60} height={28} rx={3} fill={TM.goldL} stroke={TM.goldD} strokeWidth={2} /><text x={-22} y={7} fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>BET</text><path d="M -30 -26 Q -10 -40 14 -34" stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.7} /></g>}
+        {pull < 0.98 && <g transform="translate(330 1150)" opacity={1 - pull}><circle cx={0} cy={0} r={52} fill={TM.chrome} stroke={INK} strokeWidth={6} /><circle cx={0} cy={0} r={42} fill={TM.dusk} /><Lab text="BET" x={0} y={0} size={16} fill={TM.goldL} /><path d="M -30 -26 Q -10 -40 14 -34" stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.7} /></g>}
         <g transform="translate(150 1080) scale(0.5)" opacity={0.85}><Snail f={0} x={0} y={0} glide={0} bag={false} headset={false} asleep cues={[p.b(27)]} /></g>
       </SVG>
     </Frame>
@@ -835,7 +835,7 @@ const S11: React.FC<SceneProps> = ({p}) => {
           </g>
         </g>
         {/* the empty Iris blueprint, dated */}
-        <g transform="translate(820 1080)" opacity={unroll}>
+        <g transform="translate(870 1080)" opacity={unroll}>
 <HeldTravel f={f} x={-170} y={-150} w={340} h={300} mode="sweep" seed={14}>
           <rect x={-170 * unroll} y={-150} width={340 * unroll} height={300} fill="#2E4E7A" stroke={INK} strokeWidth={4} />
         </HeldTravel>
