@@ -492,6 +492,56 @@ def loose_travels(source_text):
     return out
 
 
+PAPER_COMP = re.compile(r"<((?:[A-Z][a-z0-9]*)*(?:Card|Page|Paper|Sheet|Poster|Form|Clipboard|Letter|Memo|Slip|"
+                        r"Ticket|Receipt|Folder|Notebook|Binder|Report|Envelope)s?)\b")
+PAPER_FILL = re.compile(r"<rect\b[^>]*\bfill=\{?[\"']?[^\s>]*(?:parchment|paper|cream|ivory|page)", re.I)
+
+
+def _tag_end(src, start):
+    """Index of the '>' closing the JSX opening tag that starts at `start`, braces respected."""
+    i, depth = start, 0
+    while i < len(src):
+        c = src[i]
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif c == ">" and depth == 0:
+            return i
+        i += 1
+    return len(src)
+
+
+def paper_travels(source_text):
+    """[(line, mode, what)] for every 'sweep' or 'shadow' <HeldTravel> wrapped around paper: a component
+    named for a paper thing (RatingCard, ArchivePage, Poster ...) or a <rect> filled parchment, paper,
+    cream, ivory or page colour.
+
+    WHY (machine pass 2026-12-01; queue paper-sweep-chrome). Both band modes are straight near-vertical
+    bands with a lit gap between two faces, and on paper the gap reads as a specular highlight: Ep1201
+    wrapped its RatingCards, the archive page and the danger poster in mode="shadow", and all three
+    seats wrote "vertical specular sweep bands", "chrome-sheened". lib/heldidle.tsx mode="cast" is one
+    soft oval shadow and held_travel_look_check measures it as a blob (0.50 column share against the
+    shadow's 0.93) at the same lift. A runner, a cast, or a gain={0} travel is not named."""
+    out = []
+    for m in re.finditer(r"<HeldTravel\b", source_text):
+        end = _tag_end(source_text, m.end())
+        attrs = source_text[m.end():end]
+        mm = re.search(r"\bmode=\{?\s*[\"']([a-z]+)[\"']", attrs)
+        mode = mm.group(1) if mm else ("sweep" if "mode=" not in attrs else "")
+        if mode not in ("sweep", "shadow") or re.search(r"\bgain=\{\s*0\s*\}", attrs):
+            continue
+        if attrs.rstrip().endswith("/"):
+            continue                       # a bare box names no prop; loose_travels speaks to it
+        close = source_text.find("</HeldTravel>", end)
+        body = source_text[end:close if close > 0 else len(source_text)]
+        comp = PAPER_COMP.search(body)
+        what = comp.group(1) if comp else ("a paper-filled rect" if PAPER_FILL.search(body) else None)
+        if what:
+            out.append((source_text.count("\n", 0, m.start()) + 1, mode, what))
+    return out
+
+
 def _has_working_rig(body, rigged_comps=()):
     if any(rig_working(t, a) for t, a in _rig_tags(body)):
         return True
@@ -630,6 +680,13 @@ def _self_test():
     sg = [(ln, sh, b, k, c, o) for ln, sh, b, k, c, o in small_gestures(sg_src)]
     assert sg == [(4, 3, None, "translate", 46.0, 59.8), (9, 4, 6, "rotate", 5.0, 5.0)], f"small_gestures read {sg}"
     assert [x[2] for x in small_gestures(sg_src, ids={6: 7})] == [None, 7], "p.b(key) must read through the Ids map"
+    pt = paper_travels("<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"shadow\" seed={3}>\n"
+                       "  <RatingCard f={f} />\n</HeldTravel>\n"
+                       "<HeldTravel f={f} x={1} y={1} w={2} h={2}><g><rect x={0} fill={SC.parchment} /></g></HeldTravel>\n"
+                       "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"cast\"><RatingCard f={f} /></HeldTravel>\n"
+                       "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"shadow\"><Office f={f} /></HeldTravel>\n"
+                       "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"sweep\" gain={0}><Poster /></HeldTravel>\n")
+    assert pt == [(1, "shadow", "RatingCard"), (4, "sweep", "a paper-filled rect")], f"paper_travels read {pt}"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
@@ -761,6 +818,15 @@ def main_source(argv):
                     else f"tips {coded:g} degrees")
             flag = ", and its strip is ACTION-NOT-DRAWN" if beat in named else ""
             print(f"  SMALL GESTURE line {line} S{shot} beat {beat if beat is not None else '-'}: {what}{flag}")
+        try:
+            paper = paper_travels(open(t).read())
+        except OSError:
+            paper = []
+        if paper:
+            print(f"  NOTE {len(paper)} HeldTravel sweep/shadow on paper (line "
+                  + ", ".join(f"{ln} {md} on {what}" for ln, md, what in paper[:10])
+                  + "): straight bands on a card or page read as chrome; use mode=\"cast\", one soft oval "
+                  "shadow (paper-sweep-chrome, advisory)")
         if small:
             print(f"  NOTE {len(small)} envelope-driven move(s) under the strip minimum: a set-down or travel "
                   f"{SET_MIN_PX:g} px or more on screen, a brake or tip {TIP_MIN_DEG:g} to 12 degrees with an "

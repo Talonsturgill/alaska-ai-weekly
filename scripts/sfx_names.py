@@ -204,6 +204,62 @@ def riser_beat_of(board):
     return min(beats, key=lambda b: (abs(_onset(b) - at), _onset(b)))["id"]
 
 
+# HOW MANY BEATS THE BANK CAN CARRY (machine pass 2026-12-01, queue sfx-kinds-vs-beat-count). On 12-01
+# the board reached 50 beats with 14 object kinds cast and Gate 0A failed the palette: at 50 beats the
+# mix wants round(0.30 * 50) = 15 distinct kinds, which is every object kind in the bank plus the
+# riser, and two beats had to be cut and the riser moved after the board was written. The ceiling is
+# arithmetic on the bank, so it is printed while the board is still being written (beat_gaps, and
+# board_report's notes) rather than discovered as a FAIL.
+def max_beats(extra_kinds=0):
+    """The most beats a board can carry and still reach the mix's distinct-kind floor, given every
+    object kind in the bank plus the riser (plus `extra_kinds`, e.g. the animal kinds an animal
+    beat may reach)."""
+    reach = OBJECT_KINDS + 1 + max(0, extra_kinds)
+    n = PALETTE_MIN_EVENTS
+    while want_distinct(n + 1) <= reach:
+        n += 1
+    return n
+
+
+def carried_by(distinct):
+    """The most beats a cast of `distinct` kinds passes the floor at (0 when it can't reach 8)."""
+    if distinct < want_distinct(PALETTE_MIN_EVENTS):
+        return PALETTE_MIN_EVENTS - 1
+    n = PALETTE_MIN_EVENTS
+    while want_distinct(n + 1) <= distinct:
+        n += 1
+    return n
+
+
+def capacity_notes(beats, kinds, riser_beat):
+    """Advisory lines on beat-count headroom against the palette floor, for a board being written."""
+    n = len(beats)
+    if n < PALETTE_MIN_EVENTS:
+        return []
+    animal = any(beat_class(b) == "animal" for b in beats)
+    cap = max_beats(len(KIND_CLASS) if animal else 0)
+    used = set(kinds.values())
+    unused = sorted(k for k in FAM if k not in used and k != "riser"
+                    and (animal or KIND_CLASS.get(k, "object") == "object"))
+    out = []
+    carry = carried_by(len(used))
+    if n > cap:
+        out.append(f"{n} beats is over the bank's ceiling of {cap}: the mix wants {want_distinct(n)} distinct "
+                   f"kinds and the bank reaches {OBJECT_KINDS} object kinds plus the riser"
+                   + (" and the animal kinds" if animal else "") + ". Merge beats before the scenes are written.")
+    elif n >= carry - 2:
+        out.append(f"{n} beats cast to {len(used)} kinds, which carry at most {carry} beats (the bank's ceiling "
+                   f"is {cap}). Adding beats past {carry} needs another kind"
+                   + (f"; unused in the bank: {', '.join(unused)}" if unused else "") + ".")
+    if riser_beat is not None and riser_beat in kinds:
+        own, _ = kinds_by_beat([b for b in beats], None)
+        k0 = own.get(riser_beat)
+        if k0 and k0 != "riser" and k0 not in {k for b, k in kinds.items() if b != riser_beat}:
+            out.append(f"the riser sits on beat {riser_beat}, the board's only '{k0}', so that kind is lost to "
+                       f"the cast; a riser_at on a beat whose kind repeats keeps it.")
+    return out
+
+
 def palette_problems(kind_list, names_on=lambda kind: []):
     """The palette half of dispatch_mix.check_schedule, as messages (empty when it would pass)."""
     from collections import Counter
@@ -245,6 +301,7 @@ def board_report(board):
                                  lambda k: names_for_kind(beats, kinds, k))
     for bid, nm in class_conflicts(beats):
         notes.append(f"beat {bid} names the animal sound '{nm}' but declares sfx_class object")
+    notes += capacity_notes(beats, kinds, riser_beat_of(board))
     return {"problems": problems, "notes": notes, "kinds": kinds}
 
 
@@ -316,6 +373,23 @@ def self_test():
     expect("an unknown name and a missing sfx fail with the beat ids",
            any("'zorp' (beats 1)" in p for p in unk["problems"]) and any("beats 2 name no sfx" in p for p in unk["problems"]))
     expect("palette messages are worded for the board", re.search(r"18% ceiling", " ".join(tr["problems"])) is not None)
+    # Capacity (2026-12-01): the bank's 14 object kinds plus the riser carry at most 51 beats, a board
+    # near its cast's ceiling is told so, and over the ceiling it is told to merge.
+    expect("the object bank carries at most 51 beats", max_beats() == 51 and want_distinct(52) > OBJECT_KINDS + 1)
+    expect("14 kinds carry at most 48 beats, 15 carry 51", carried_by(14) == 48 and carried_by(15) == 51)
+    near = board_report({"audio_arc": {"riser_at": 30.0},
+                         "beats": [{"id": i + 1, "at_s": 2.5 * i, "sfx": names[i % 13]} for i in range(47)]})
+    expect("a 47-beat board on 13 object kinds and the riser names its headroom and the unused klaxon",
+           near["problems"] == [] and any("carry at most 48" in x and "klaxon" in x for x in near["notes"]))
+    expect("a 42-beat board spread across the bank prints no capacity note",
+           not any("carry at most" in x or "ceiling of" in x for x in rep["notes"]))
+    over = [{"id": i + 1, "at_s": 2.4 * i, "sfx": names[i % len(names)]} for i in range(53)]
+    expect("a 53-beat object board is told to merge", any("over the bank's ceiling of 51" in x
+                                                         for x in capacity_notes(over, kinds_by_beat(over, None)[0], None)))
+    lone = [{"id": i + 1, "at_s": 2.5 * i, "sfx": names[i % 13]} for i in range(13)] + [{"id": 14, "at_s": 40, "sfx": "klaxon"}]
+    lk, _ = kinds_by_beat(lone, 14)
+    expect("a riser on the board's only klaxon is named",
+           any("only 'klaxon'" in x for x in capacity_notes(lone, lk, 14)))
     print("sfx_names self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 

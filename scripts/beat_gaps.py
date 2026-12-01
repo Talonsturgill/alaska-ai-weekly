@@ -133,8 +133,22 @@ def main(argv):
     if not path.exists():
         print(f"beat_gaps: no storyboard at {path}")
         return 2
-    rows, verdict = gap_rows(json.loads(path.read_text()))
+    sb = json.loads(path.read_text())
+    rows, verdict = gap_rows(sb)
     print(report(rows, verdict, only_flagged="--only-flagged" in argv))
+    # The sfx palette's beat ceiling, printed while the board is still being written (machine pass
+    # 2026-12-01, queue sfx-kinds-vs-beat-count): advisory here, the FAIL stays Gate 0A's.
+    try:
+        import sfx_names
+        sfx = sfx_names.board_report(sb)
+        n, k = len(sfx["kinds"]), len(set(sfx["kinds"].values()))
+        if n:
+            print(f"sfx capacity: {n} beats on {k} kinds (carry at most {sfx_names.carried_by(k)}; "
+                  f"the bank's ceiling is {sfx_names.max_beats()} object beats)")
+        for line in [x for x in sfx["notes"] if "carry at most" in x or "ceiling of" in x or "riser sits" in x]:
+            print("  NOTE " + line)
+    except Exception as e:  # never let the advisory break the gap report
+        print(f"sfx capacity: not read ({e})")
     return 0 if verdict["pass"] else 1
 
 
