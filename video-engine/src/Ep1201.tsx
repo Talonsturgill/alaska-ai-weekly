@@ -683,8 +683,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
           <rect x={-140} y={-50} width={280} height={100} rx={8} fill="none" stroke={INK} strokeWidth={4} strokeDasharray="12 9" />
           {[0, 1, 2].map((k) => <path key={k} d={`M -120 ${-24 + k * 24} l ${240 * clamp01(trace * 3 - k)} 0`} stroke={INK} strokeWidth={3} strokeDasharray="10 8" />)}
         </g>
-        <Glove f={f} x={lerp(200, 410, trace) + 900 * easeIO(f, b(17) + 30, 7)} y={1178 - 14 * Math.sin(trace * 12)} angle={-20} s={0.9} pinch>
-          <Pencil x={-14} y={8} angle={150} s={0.8} />
+        <Glove f={f} x={lerp(240, 410, trace) + 900 * easeIO(f, b(17) + 30, 7)} y={1160 - 14 * Math.sin(trace * 12)} angle={-20} s={0.9} pinch>
+          <Pencil x={-14} y={8} angle={200} s={0.7} />
         </Glove>
         <rect data-band="ok" x={-80} y={1810} width={1240} height={200} fill="#6E4E3A" />
       </SVG>
