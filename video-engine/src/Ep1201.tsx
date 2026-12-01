@@ -387,13 +387,13 @@ const S1: React.FC<SceneProps> = ({p}) => {
                 <line x1={-176} y1={0} x2={-176 + 352 * strike} y2={-6 * strike} stroke={INK} strokeWidth={8} strokeLinecap="round" />
               </g>
               {/* the undated card flips face-down under the clip */}
-              <RatingCard f={f} x={lerp(1000, 540, flip)} y={1110} s={1.15} rot={2 + 14 * (1 - flip)} down={1} pencil={1} circled={1} lit={5} />
+              <RatingCard f={f} x={540} y={lerp(1300, 1110, flip)} s={1.15} rot={2 + 14 * (1 - flip)} down={1} pencil={1} circled={1} lit={5} />
               <rect x={470} y={742 + 8 * Math.sin(Math.PI * clamp01((f - b(3)) / 8))} width={140} height={46} rx={8} fill="#B9B4B0" stroke={INK} strokeWidth={5} />
             </g>
           </HeldTravel>
         </g>
         <Glove f={f} x={penX} y={penY} angle={-18} s={1.05} pinch>
-          <Pencil x={-14} y={8} angle={110} s={0.9} />
+          <Pencil x={-14} y={8} angle={-120} s={0.9} />
         </Glove>
         {/* near plane: a probe pole and snow lumps under the caption */}
         <g data-band="ok"><rect x={120} y={1380} width={26} height={600} fill="#C9C4CF" stroke={INK} strokeWidth={4} />
@@ -707,8 +707,8 @@ const S7: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={(ff) => ({z: 1.03, fx: 540 + 40 * Math.sin(ff / 90), fy: 960})} paper
       overlay={<>
         <Plate text="SEASONS IT NEVER SAW · HELD OUT" x={540} y={540} p={win(f, 3, b(20) + 2)} />
-        <Plate text="73 TO 79% WEIGHTED · BY ELEVATION BAND · HELD-OUT SEASONS" x={540} y={610} size={24} p={win(f, b(20), 1e9)} />
-        <Plate text="COPYING YESTERDAY · 63% TO 68%" x={540} y={680} p={win(f, b(21), 1e9)} tone="peach" />
+        <Plate text="73 TO 79% WEIGHTED · BY ELEVATION BAND · HELD-OUT SEASONS" displayLines={['73 TO 79% WEIGHTED', 'BY ELEVATION BAND · HELD-OUT SEASONS']} x={540} y={625} size={26} p={win(f, b(20), 1e9)} />
+        <Plate text="COPYING YESTERDAY · 63% TO 68%" x={540} y={715} p={win(f, b(21), 1e9)} tone="peach" />
       </>}>
       <SVG>
         <AlpenSky f={f} hy={1000} seed={7} />
@@ -716,8 +716,8 @@ const S7: React.FC<SceneProps> = ({p}) => {
         <rect data-band="ok" x={-100} y={1000} width={1300} height={1100} fill={SC.powder} />
         {/* the chart, on one shared scale */}
         <g transform="translate(0 -10)">
-          <HeldTravel f={f} x={120} y={740} w={840} h={380} mode="shadow" seed={30}>
-          <Chart f={f} x={120} y={740} w={840} h={320} ticks={[0, 50, 100]} cols={[
+          <HeldTravel f={f} x={120} y={770} w={840} h={360} mode="shadow" seed={30}>
+          <Chart f={f} x={120} y={770} w={840} h={300} ticks={[0, 50, 100]} cols={[
             {v: 79, color: SC.frost, label: 'ALP', k: core}, {v: 73, color: SC.frost, label: 'TL', k: core}, {v: 73, color: SC.frost, label: 'BTL', k: core},
             {v: 63, color: GREYP, label: 'ALP', k: cop}, {v: 67, color: GREYP, label: 'TL', k: cop}, {v: 68, color: GREYP, label: 'BTL', k: cop},
           ]} groups={['CORE', 'COPYING YESTERDAY']} />
@@ -910,7 +910,7 @@ const S10: React.FC<SceneProps> = ({p}) => {
           <path d="M 520 1340 l 30 60 l -20 40 l 40 80" stroke="#9C99A8" strokeWidth={5} fill="none" />
           <path d="M 120 1620 L 960 1620 L 1040 1660 L 60 1660 Z" fill="#000" opacity={0.15} />
           <ContactShadow cx={400} cy={1300} rx={180} ry={20} opacity={0.3} />
-          <DiscStack f={f} x={400} y={1290} n={16} split={split} lifted={lifted} liftK={lift} glowExt={ease(f, b(31), 10)} />
+          <HeldTravel f={f} x={240} y={880} w={330} h={440} mode="shadow" seed={31}><DiscStack f={f} x={400} y={1290} n={16} split={split} lifted={lifted} liftK={lift} glowExt={ease(f, b(31), 10)} /></HeldTravel>
           {/* the tray the test discs land on */}
           <rect x={720} y={1250} width={220} height={40} rx={8} fill="#A8ADB8" stroke={INK} strokeWidth={4} />
           <Lab text="TEST" x={830} y={1320} size={18} />
