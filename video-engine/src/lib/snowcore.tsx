@@ -5,7 +5,7 @@ import {MONO, monoW} from './prospect';
 /**
  * THE SNOW CORE KIT (NET-NEW 2026-12-01, "Goes Second").
  *
- * SnowCore: a faced, frosted snow-core cylinder whose stacked strata are archived seasons (an avalanche
+ * SnowCore: a faced, squat, opaque packed-snow core whose stacked strata are archived seasons (an avalanche
  * center's forecast record, an ice core, a sediment core). Soft round shape language on purpose: it is
  * the archive, made of the place's own material, never a robot or a crystal ball. Opaque packed snow, squat
  * like a layer cake with ledges, neutral strata (only an Extreme band is ever black), a face on the upper front,
@@ -18,10 +18,9 @@ import {MONO, monoW} from './prospect';
 export const SC = {
   ink: '#241E2E',
   frost: '#EAF0F2', frostS: '#C9D3DC', frostD: '#9FAEBC', rim: '#FFFFFF',
-  brass: '#C79A4B', brassL: '#E8C27A', brassD: '#8A6428',
   powder: '#F5F1EA', lilac: '#C9C1DB', lilacD: '#9A8FB7',
   peach: '#F3B79E', peri: '#8E93C4', plum: '#4B3B63', conifer: '#22463A', conL: '#356450',
-  lagoon: '#2E7378', parchment: '#FFF6E3', pencil: '#5A5560',
+  lagoon: '#3A8A8F', parchment: '#FFF6E3', pencil: '#5A5560',
   // the five public danger hues, used ONLY for ratings and odds
   low: '#5BB55A', mod: '#F4D23C', cons: '#F08A2A', high: '#D8352F', ext: '#231F20',
 };
@@ -40,10 +39,11 @@ function cueHop(f: number, cues: number[]) {
   for (const c of cues) if (f >= c - 6 && f - c < best) best = f - c;
   if (best > 40) return {hop: 0, sq: 0};
   const t = best;
-  if (t < 0) return {hop: -0.4 * (1 + t / 6), sq: 0.06 * (1 + t / 6)};
+  // packed snow doesn't hop: it rises a touch on the anticipation and SETTLES with a squash
+  if (t < 0) return {hop: 0.25 * (1 + t / 6), sq: -0.03 * (1 + t / 6)};
   const u = t / 24;
-  const hop = Math.max(0, Math.sin(Math.PI * Math.min(1, t / 10))) * (t < 10 ? 1 : 0);
-  const sq = Math.exp(-4 * u) * Math.cos(10 * u) * 0.1;
+  const hop = -0.35 * Math.exp(-5 * u) * Math.max(0, Math.sin(Math.PI * Math.min(1, t / 8)));
+  const sq = Math.exp(-4 * u) * Math.cos(9 * u) * 0.09;
   return {hop, sq};
 }
 
@@ -172,7 +172,7 @@ export const SnowCore: React.FC<SnowCoreProps> = ({
               <g key={i}>
                 <rect x={-R - 20} y={yb - bandH} width={W + 40} height={bandH} fill={NEUTRAL[i % 3]} opacity={0.55} />
                 <line x1={-R - 20} y1={yb} x2={R + 20} y2={yb} stroke={SC.ink} strokeWidth={1.6} opacity={0.55} />
-                {isExt && <g><rect x={-R - 20} y={yb - bandH * 0.5 - 7} width={W + 40} height={14} fill={SC.ext} /><line x1={-R - 20} y1={yb - bandH * 0.5 - 8} x2={R + 20} y2={yb - bandH * 0.5 - 8} stroke="#fff" strokeWidth={3} /><line x1={-R - 20} y1={yb - bandH * 0.5 + 8} x2={R + 20} y2={yb - bandH * 0.5 + 8} stroke="#fff" strokeWidth={3} /></g>}
+                {isExt && (() => { const eh = Math.max(18, 20 / s); const ey0 = yb - bandH * 0.5; return <g><line x1={-R - 20} y1={ey0 - eh / 2 - 3} x2={R + 20} y2={ey0 - eh / 2 - 3} stroke="#fff" strokeWidth={4} /><rect x={-R - 20} y={ey0 - eh / 2} width={W + 40} height={eh} fill={SC.ext} /><line x1={-R - 20} y1={ey0 + eh / 2 + 3} x2={R + 20} y2={ey0 + eh / 2 + 3} stroke="#fff" strokeWidth={4} /><line x1={-R - 20} y1={ey0 - eh / 2 + 4} x2={R + 20} y2={ey0 - eh / 2 + 4} stroke={SC.powder} strokeWidth={1.5} opacity={0.8} /></g>; })()}
                 {g > 0 && <rect x={-R - 20} y={yb - bandH} width={W + 40} height={bandH} fill="#FFF1C2" opacity={0.55 * g} />}
               </g>
             );
@@ -211,6 +211,7 @@ export const SnowCore: React.FC<SnowCoreProps> = ({
         </g>
       )}
       {!ghost && <>{arm(-1)}{arm(1)}</>}
+      {!ghost && sq > 0.02 && [0, 1, 2, 3, 4].map((k) => <circle key={`cr${k}`} cx={(h01(k, 11) - 0.5) * W} cy={-H * 0.3 + 140 * (1 - sq * 8) * h01(k, 12)} r={4 + 3 * h01(k, 13)} fill={SC.powder} stroke={SC.ink} strokeWidth={2} />)}
     </g>
   );
   return (
@@ -244,23 +245,25 @@ export interface RatingCardProps {
   y: number;
   s?: number;
   rot?: number;
-  /** 0..5 boxes lit (fractional fades the next) */
+  /** 0..5 boxes lit on the FRONT (fractional fades the next) */
   lit?: number;
-  /** 0..1 pencil marks in the PROBLEMS lines */
+  /** 0..1 pencil marks: the PROBLEMS lines on the back, the circle on the front */
   pencil?: number;
-  /** box index circled in pencil, -1 none */
+  /** front box index circled in pencil, -1 none */
   circled?: number;
-  /** 0 face up, 1 face down (a flip passes through 0.5 edge-on) */
+  /** 0 face up (FRONT: the rating), 1 face down (BACK: PROBLEMS and TRAVEL ADVICE); a flip passes edge-on */
   down?: number;
-  /** 0..1 the TRAVEL ADVICE box glows */
+  /** 0..1 the TRAVEL ADVICE tab on the back glows (peach, never a danger hue) */
   travel?: number;
-  /** a RE-GRADED stamp 0..1 */
+  /** a RE-GRADED stamp on the back, 0..1, in ink */
   stamp?: number;
+  /** dashed blueprint marks a ghost presses onto the back, 0..1 */
+  ghostMarks?: number;
   shadow?: boolean;
 }
 
-/** origin is the card's centre */
-export const RatingCard: React.FC<RatingCardProps> = ({f, x, y, s = 1, rot = 0, lit = 0, pencil = 0, circled = -1, down = 0, travel = 0, stamp = 0, shadow = true}) => {
+/** origin is the card's centre. FRONT is the human's rating; BACK carries the inputs (PROBLEMS, TRAVEL ADVICE). */
+export const RatingCard: React.FC<RatingCardProps> = ({f, x, y, s = 1, rot = 0, lit = 0, pencil = 0, circled = -1, down = 0, travel = 0, stamp = 0, ghostMarks = 0, shadow = true}) => {
   const w = 320, h = 220;
   const flip = Math.cos(Math.PI * clamp01(down));
   const showBack = down > 0.5;
@@ -268,42 +271,44 @@ export const RatingCard: React.FC<RatingCardProps> = ({f, x, y, s = 1, rot = 0, 
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot + wob}) scale(${s * Math.max(0.04, Math.abs(flip))} ${s})`}>
       {shadow && <rect x={-w / 2 + 8} y={-h / 2 + 10} width={w} height={h} rx={10} fill="#000" opacity={0.25} />}
-      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill={showBack ? '#E9DCC0' : SC.parchment} stroke={SC.ink} strokeWidth={5} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill={showBack ? '#F1E6CC' : SC.parchment} stroke={SC.ink} strokeWidth={5} />
       {showBack ? (
         <g>
-          {[0, 1, 2, 3].map((k) => <path key={k} d={`M ${-w / 2 + 20} ${-h / 2 + 40 + k * 46} L ${w / 2 - 20} ${-h / 2 + 30 + k * 46}`} stroke="#CDBB98" strokeWidth={3} />)}
-          <circle cx={0} cy={0} r={30} fill="none" stroke="#CDBB98" strokeWidth={4} />
+          <text x={-w / 2 + 16} y={-h / 2 + 32} fontFamily={MONO} fontWeight={800} fontSize={18} fill={SC.ink}>PROBLEMS</text>
+          {[0, 1, 2].map((k) => (
+            <g key={k}>
+              <line x1={-w / 2 + 16} y1={-h / 2 + 64 + k * 30} x2={w / 2 - 16} y2={-h / 2 + 64 + k * 30} stroke="#CDBB98" strokeWidth={2} />
+              <path d={`M ${-w / 2 + 20} ${-h / 2 + 58 + k * 30} q 14 -8 28 0 t 28 0 t 28 0 t 28 0 t 28 0 t 28 0 t 28 0 t 28 0 t 28 0`} stroke={SC.pencil} strokeWidth={3} fill="none" strokeDasharray={`${280 * clamp01(pencil * 3 - k)} 600`} />
+              {ghostMarks > 0 && <path d={`M ${-w / 2 + 30} ${-h / 2 + 70 + k * 30} l ${240 * clamp01(ghostMarks * 3 - k)} -4`} stroke={SC.ink} strokeWidth={3} strokeDasharray="8 7" opacity={0.6} />}
+            </g>
+          ))}
+          <rect x={-w / 2 + 16} y={h / 2 - 54} width={w - 32} height={40} rx={6} fill={travel > 0 ? '#FBD9C8' : '#E9DCC0'} stroke={SC.ink} strokeWidth={3} />
+          {travel > 0 && <rect x={-w / 2 + 10} y={h / 2 - 60} width={w - 20} height={52} rx={9} fill="none" stroke={SC.peach} strokeWidth={7} opacity={travel * (0.6 + 0.4 * Math.sin(f / 4))} />}
+          <text x={0} y={h / 2 - 27} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={SC.ink}>TRAVEL ADVICE</text>
+          {stamp > 0 && (
+            <g transform={`translate(70 -20) rotate(-12) scale(${1 + 0.3 * (1 - stamp)})`} opacity={stamp}>
+              <rect x={-86} y={-24} width={172} height={48} rx={6} fill={SC.parchment} stroke={SC.ink} strokeWidth={5} />
+              <text x={0} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={SC.ink}>RE-GRADED</text>
+            </g>
+          )}
         </g>
       ) : (
         <g>
-          <text x={-w / 2 + 16} y={-h / 2 + 30} fontFamily={MONO} fontWeight={800} fontSize={18} fill={SC.ink}>DANGER</text>
+          <text x={-w / 2 + 16} y={-h / 2 + 30} fontFamily={MONO} fontWeight={800} fontSize={18} fill={SC.ink}>DANGER RATING</text>
           {DANGER.map((c, i) => {
             const k = clamp01(lit - i);
-            const bx = -w / 2 + 16 + i * 59, by = -h / 2 + 44;
+            const bx = -w / 2 + 16 + i * 59, by = -h / 2 + 60;
             return (
               <g key={i}>
-                <rect x={bx} y={by} width={50} height={42} rx={6} fill={k > 0 ? c : '#F2EBDA'} opacity={k > 0 ? 0.35 + 0.65 * k : 1} stroke={SC.ink} strokeWidth={3} />
-                <text x={bx + 25} y={by + 28} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={i >= 3 && k > 0.5 ? '#fff' : SC.ink}>{i + 1}</text>
-                {circled === i && <ellipse cx={bx + 25} cy={by + 21} rx={32} ry={28} fill="none" stroke={SC.pencil} strokeWidth={4} strokeDasharray={`${200 * clamp01(pencil)} 400`} />}
+                <rect x={bx} y={by} width={50} height={56} rx={6} fill={k > 0 ? c : '#F2EBDA'} opacity={k > 0 ? 0.35 + 0.65 * k : 1} stroke={SC.ink} strokeWidth={3} />
+                {i === 1 && k > 0 && <rect x={bx + 36} y={by + 4} width={10} height={48} rx={4} fill="#C9A51F" opacity={k} />}
+                {i === 4 && k > 0 && <rect x={bx + 4} y={by + 4} width={42} height={48} rx={4} fill="none" stroke="#fff" strokeWidth={3} opacity={k} />}
+                <text x={bx + 25} y={by + 36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={i >= 3 && k > 0.5 ? '#fff' : SC.ink}>{i + 1}</text>
+                {circled === i && <ellipse cx={bx + 25} cy={by + 28} rx={34} ry={36} fill="none" stroke={SC.pencil} strokeWidth={5} strokeDasharray={`${240 * clamp01(pencil)} 400`} />}
               </g>
             );
           })}
-          <text x={-w / 2 + 16} y={-h / 2 + 112} fontFamily={MONO} fontWeight={800} fontSize={15} fill={SC.ink}>PROBLEMS</text>
-          {[0, 1].map((k) => (
-            <g key={k}>
-              <line x1={-w / 2 + 110} y1={-h / 2 + 108 + k * 24} x2={w / 2 - 16} y2={-h / 2 + 108 + k * 24} stroke="#CDBB98" strokeWidth={2} />
-              <path d={`M ${-w / 2 + 114} ${-h / 2 + 104 + k * 24} q 12 -8 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0`} stroke={SC.pencil} strokeWidth={3} fill="none" strokeDasharray={`${190 * clamp01(pencil * 2 - k)} 400`} />
-            </g>
-          ))}
-          <rect x={-w / 2 + 16} y={h / 2 - 54} width={w - 32} height={40} rx={6} fill={travel > 0 ? '#FFE9A8' : '#F2EBDA'} stroke={SC.ink} strokeWidth={3} />
-          {travel > 0 && <rect x={-w / 2 + 10} y={h / 2 - 60} width={w - 20} height={52} rx={9} fill="none" stroke="#FFC94A" strokeWidth={6} opacity={travel * (0.6 + 0.4 * Math.sin(f / 4))} />}
-          <text x={0} y={h / 2 - 27} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={SC.ink}>TRAVEL ADVICE</text>
-          {stamp > 0 && (
-            <g transform={`translate(70 -6) rotate(-12) scale(${1 + 0.3 * (1 - stamp)})`} opacity={stamp}>
-              <rect x={-86} y={-24} width={172} height={48} rx={6} fill="none" stroke={SC.high} strokeWidth={5} />
-              <text x={0} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={SC.high}>RE-GRADED</text>
-            </g>
-          )}
+          <text x={0} y={h / 2 - 22} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill="#8C7F66">RATED BY THE FORECASTER</text>
         </g>
       )}
     </g>
