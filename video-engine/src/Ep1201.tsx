@@ -384,7 +384,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
                 <line x1={-176} y1={0} x2={-176 + 352 * strike} y2={-6 * strike} stroke={INK} strokeWidth={8} strokeLinecap="round" />
               </g>
               {/* the undated card flips face-down under the clip */}
-              <RatingCard f={f} x={540} y={1110} s={1.15} rot={2} down={flip} pencil={1} circled={1} lit={5} />
+              <RatingCard f={f} x={lerp(1000, 540, flip)} y={1110} s={1.15} rot={2 + 14 * (1 - flip)} down={1} pencil={1} circled={1} lit={5} />
               <rect x={470} y={742 + 8 * Math.sin(Math.PI * clamp01((f - b(3)) / 8))} width={140} height={46} rx={8} fill="#B9B4B0" stroke={INK} strokeWidth={5} />
             </g>
           </HeldTravel>
