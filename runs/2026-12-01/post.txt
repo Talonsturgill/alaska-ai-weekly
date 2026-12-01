@@ -1,0 +1,30 @@
+An avalanche model scored a weighted 73 to 79 percent on Turnagain winters it never saw.
+It's built to wait for the forecaster.
+
+The Chugach avalanche center in Girdwood set its daily Turnagain forecasts to start November 28th.
+
+Andrew Schauer and John Sykes of the center describe the tool in this fall's International Snow Science Workshop proceedings. Sykes is also at Simon Fraser University. Nothing in the paper says it runs in this season's forecasts.
+
+It learned from the center's own Turnagain forecasts back to December 2009 and three weather stations on the pass. It isn't a weather-only forecast. It suggests the daily danger rating.
+
+The design is the story. A forecaster enters the day's avalanche problems first. Only then does the model answer, with odds for each danger level.
+
+The authors recommend forecasters make their own call before they look.
+
+For comparison, copying yesterday's rating scored 63 to 68 percent on the same weighted measure.
+
+Forecasters matched the next-day re-grade 91 to 93 percent of the time per elevation band.
+
+The limits are real. Extreme danger appears once in the forecasts it learned from, on February 18th, 2010. That day was never in the test seasons.
+
+The model hasn't been validated beyond Turnagain Pass. It leaves out travel advice.
+
+A tool never tested on an Extreme day has no business going first, and this one is built not to.
+
+The authors warn that a model can bias decisions if it replaces, rather than checks, an independent assessment. Used as designed, it can flag days that diverge from how similar conditions have been rated. It doesn't become the source of the rating.
+
+That is a sound template for any Alaska organization bringing AI into a judgment call.
+
+Where else in Alaska should a model have to wait its turn?
+
+#MachineLearning #Alaska #AvalancheSafety #ChugachMountains

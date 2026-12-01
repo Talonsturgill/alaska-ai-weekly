@@ -1,0 +1,217 @@
+{
+ "j1": {
+  "total": 7.45,
+  "axis_scores": {
+   "Hook & retention": 7.6,
+   "Illustration craft & detail": 7.2,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.1,
+   "Color & grade": 7.6,
+   "Typography & captions": 7.2,
+   "Sound design & mix": 7.3,
+   "VO\u2013illustration sync & entertainment": 7.3,
+   "Accuracy & sourcing": 8.4,
+   "Alaska authenticity & cultural respect": 7.8,
+   "Writing & post quality": 7.8
+  },
+  "calculation": "(7.6x0.12)+(7.2x0.16)+(7.0x0.12)+(7.1x0.08)+(7.6x0.08)+(7.2x0.06)+(7.3x0.10)+(7.3x0.08)+(8.4x0.10)+(7.8x0.06)+(7.8x0.04) = 0.912+1.152+0.840+0.568+0.608+0.432+0.730+0.584+0.840+0.468+0.312 = 7.45 against ship_threshold 7.0 from config/dispatch_rubric.yaml. No hard blocker found, so it clears.",
+  "axis_moves_over_1.0": "None. The largest move is Motion, +0.5 (6.5 to 7.0). The film moved and my standard did not: the S8 pennant now swings and settles across filmstrip_the_who_was_right_flag_28, a glove enters and stamps in frames 1-3 of filmstrip_action_the_forecaster_a_figure_in_a_lagoon_29, and the drawer extends in filmstrip_action_a_drawer_in_core_s_side_44.",
+  "concrete_defects": [
+   "0:05.0 S1: the caption plate sits across the lower half of the face-down card. 'TRAVEL ADVICE' shows only as a cropped 'RAVEL ADVICE' under and below the caption, so the card that carries the film's thesis is half covered at its hero moment.",
+   "0:14.9-0:17.1 S3 forecaster: the figure is bigger now (about 22% of frame height), but in filmstrip_action_the_forecaster_a_figure_in_a_lagoon_8 the only gesture is one forward reach in frame 1. Frames 2-8 are a held seated pose with hands on knees and no breath or weight shift. The parka is still a near-flat teal fill with no quilting or seams.",
+   "0:19.3 S3: the poster's five slots are dashed empty boxes while the coloured blocks sit on a shelf below. That works mid-beat, but the poster reads as an unfinished placeholder in the still.",
+   "0:34.9 S5: the right-hand mast's anemometer head is still hidden behind the FORECASTS DECEMBER 2009 TO APRIL 2025 plate (the mast enters only from the plate's bottom edge at about y=590). The left mast is crossed by the ILLUSTRATION tag. The shovel handle cuts through the '2009' of the DECEMBER 2009 tag. The hard seam at y=880 between plum sky and flat cream band is still there.",
+   "0:34.9 S5: the new label 'PROBE \u00b7 300 CM' puts a number on screen that has no claim id. It's harmless as a prop spec, but it isn't sourced.",
+   "1:04.8-1:10.8 S8: the lower third is now a cart of ten identical flat tan blocks with no shading or labels. It's filled, but with a repeat-tile asset at lower finish than the corkboard above. The archive page still carries the vertical specular sweep bands.",
+   "1:14.8-1:19.7 S9: the lower third is six identical flat grey upright panels plus an unshaded orange block. They read as placeholder lockers. The orange block is half hidden behind the caption at 1:14.8.",
+   "1:14.8-1:19.7 S9: the DIFFERENT MEASURES tag is present, but its top edge collides with the CORE and HUMANS axis labels (the label baselines touch the tag border at y\u22481240). 'PER THE AUTHORS' slightly overstates things: the authors label the two metrics differently but call the results 'similar'.",
+   "1:24.7 S10: the stack is free of plates but is still about 40% of frame width. The 'bench' is a thin flat slab with no legs or thickness. The bottom 30% of the frame is empty floor with repeated chevrons.",
+   "1:31.2 S10: the THE TEST NEVER ASKED plate (bottom y\u2248865) still overlaps the top discs of the stack (top y\u2248845) at the Extreme reveal.",
+   "1:34.7 S11: the GIRDWOOD label is gone and CORE now stands at the left edge pointing in, which is good. The top 22% of the frame is still blank cream, and a translucent shape still overlaps 'OFTEN' on the NO TRAVEL ADVICE plate.",
+   "1:44.7 S12 glove: still a flat brown mitten with a plain cream cuff. There is no visible rim light or fold line, so the 'modelled glove' fix doesn't read at phone size. The card still has a vertical specular sweep band, not shadow travel.",
+   "1:51.6-1:54 S13 drawer: the drawer slides out of CORE's side, but the 'disc lift' is a small ellipse floating above the fan of pages in frames 6-8, about 2% of frame width, and CORE's mitten never visibly grips it.",
+   "1:54.6 S13 caption: still a three-line cue ending on the orphan 'of avalanche', with 'centers' carried into the next cue. The quoted phrase is split mid-noun across a caption change.",
+   "Type system: still all mono. There is no Fraunces display moment, and plates fade in rather than animate kinetically.",
+   "Evidence tool: motion.json reports action_the_who_was_right_flag_28 (85.1%) and action_an_empty_cream_question_tag_34 (90.1%) as within_shot, but in cut 1 both strips' last frame was the next shot. These two figures measure a cut and should not be read as animation."
+  ],
+  "hard_blockers": [],
+  "weakest_axis": "Motion & animation craft",
+  "one_sentence_fix": "Give the S3 forecaster a continuous idle (breath and weight shift) plus a reach-and-rate gesture cycle, and stage the S13 disc lift as a large disc gripped in CORE's mitten with anticipation and settle. Then replace the flat tile lower thirds in S8 and S9 with shaded props.",
+  "fix_verification": [
+   {
+    "fix": "S1 card never shown face up",
+    "status": "verified",
+    "evidence": "f005.0 and f007.8 show only the PROBLEMS/TRAVEL ADVICE back. The face-up DANGER RATING card appears only at S14 (f124.6), the intended reveal."
+   },
+   {
+    "fix": "S1 bigger clipboard",
+    "status": "verified",
+    "evidence": "The clipboard spans x\u2248210-845 and y\u2248670-1430 in f007.8, up from about x 265-785 in cut 1. Side effect: the caption now covers the card's lower half in f005.0."
+   },
+   {
+    "fix": "S3 larger forecaster with gestures",
+    "status": "partial",
+    "evidence": "Larger in f019.3 (head-to-feet \u2248 y 905-1340). Only one reach shows in frame 1 of filmstrip_action_..._lagoon_8; the rest is a held pose with no idle life."
+   },
+   {
+    "fix": "S5 masts moved off the plate band, placeholder boxes gone",
+    "status": "partial",
+    "evidence": "The three empty boxes are gone (now snow discs and a probe). The right mast's head is still hidden under the FORECASTS plate, and the left mast is crossed by the ILLUSTRATION tag (f034.9)."
+   },
+   {
+    "fix": "S7/S8/S9 lower thirds filled",
+    "status": "partial",
+    "evidence": "f064.8 and f070.8 have a file cart. f074.8 and f079.7 have grey panels and an orange block. They are filled, but with flat untextured repeat tiles below the finish of the props above."
+   },
+   {
+    "fix": "S8 large WHO WAS RIGHT? pennant with a tilt",
+    "status": "verified",
+    "evidence": "f070.8 has a large pennant (x\u2248590-965). filmstrip_the_who_was_right_flag_28 shows it tilting from about -10\u00b0 to +8\u00b0 and settling."
+   },
+   {
+    "fix": "S9 visible stamping glove and a DIFFERENT MEASURES tag",
+    "status": "verified",
+    "evidence": "The glove and teal sleeve enter and stamp RE-GRADED in frames 1-3 of filmstrip_action_..._lagoon_29. 'DIFFERENT MEASURES \u00b7 PER THE AUTHORS' appears in f074.8 and f079.7, though it collides with the axis labels."
+   },
+   {
+    "fix": "S10 bench modelled, stack smaller, plates off it, CORE neutral",
+    "status": "partial",
+    "evidence": "CORE is neutral in f084.7, and the plates are off the stack there. The bench is a thin flat slab, the stack is still about 40% of frame width, and at f091.2 the bottom plate still overlaps the stack top."
+   },
+   {
+    "fix": "S11 slider arm replaced by CORE at the edge",
+    "status": "verified",
+    "evidence": "f094.7: the white slider bar is gone and CORE stands at the left edge, its arm pointing toward Turnagain Pass."
+   },
+   {
+    "fix": "S13 drawer slides and a disc lifts",
+    "status": "partial",
+    "evidence": "In filmstrip_action_a_drawer_in_core_s_side_44 the drawer extends from frame 2 on. The disc is a tiny floating ellipse in frames 6-8, not lifted in a mitten."
+   },
+   {
+    "fix": "paper props lit by shadow travel, not sweep",
+    "status": "not verified",
+    "evidence": "Vertical specular sweep bands are still visible on the archive page (f064.8), the PROBLEMS card (f104.7) and the S9 card (f079.7)."
+   },
+   {
+    "fix": "glove modelled with rim and folds",
+    "status": "not verified",
+    "evidence": "f104.7 and f007.8 show the glove as a flat brown mitten with a plain cuff. No rim light or fold lines are legible at delivery size."
+   }
+  ],
+  "evidence_files": [
+   "/home/user/alaska-ai-weekly/out/evidence/INDEX.txt",
+   "/home/user/alaska-ai-weekly/out/evidence/f005.0.jpg",
+   "/home/user/alaska-ai-weekly/out/evidence/f034.9.jpg",
+   "/home/user/alaska-ai-weekly/out/evidence/f074.8.jpg",
+   "/home/user/alaska-ai-weekly/out/evidence/f084.7.jpg",
+   "/home/user/alaska-ai-weekly/out/evidence/f091.2.jpg",
+   "/home/user/alaska-ai-weekly/out/evidence/f104.7.jpg",
+   "/home/user/alaska-ai-weekly/out/evidence/filmstrip_action_the_forecaster_a_figure_in_a_lagoon_8.jpg",
+   "/home/user/alaska-ai-weekly/out/evidence/filmstrip_action_a_drawer_in_core_s_side_44.jpg",
+   "/home/user/alaska-ai-weekly/out/evidence/filmstrip_the_who_was_right_flag_28.jpg"
+  ]
+ },
+ "j2": {
+  "total": 7.46,
+  "axis_scores": {
+   "Hook & retention": 7.5,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 7.3,
+   "Color & grade": 7.6,
+   "Typography & captions": 7.6,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.6,
+   "Alaska authenticity & cultural respect": 7.8,
+   "Writing & post quality": 7.8
+  },
+  "calculation": "(7.5x0.12)+(7.3x0.16)+(6.8x0.12)+(7.3x0.08)+(7.6x0.08)+(7.6x0.06)+(7.0x0.10)+(7.4x0.08)+(8.6x0.10)+(7.8x0.06)+(7.8x0.04) = 0.900+1.168+0.816+0.584+0.608+0.456+0.700+0.592+0.860+0.468+0.312 = 7.464",
+  "concrete_defects": [
+   "105.3-111.1s shot 13 (CORE on the blueprint page, the fan of similar-day pages, the dashed blueprint hand): this is the flattest run in the film. The measured frame-1-vs-8 change is 5.1%, 5.9% and 5.3%. In the 105.46s strip the only motion is CORE raising one mitten and the CAN FLAG DAYS plate fading in, while the two cards and the CHECK flag never move. It reads as a held slide over the payoff narration.",
+   "14.8-19.3s shot 3, the forecaster: the seated figure barely articulates across the action strip (26% change, mostly the lamp pool and the plate). The legs read as two black blob boots on a stool frame, and the hands rest fixed on the seat. There is no gesture cycle while the line about rating the danger plays.",
+   "124.6s shot 14, the window behind the page: the mountain art layer is narrower than the window frame. A pale unpainted strip shows inside the left edge (about x75-165) and a band on the right (about x920-1005), which reads as a misregistered parallax layer in the closing frame.",
+   "124.6s shot 14: the bottom roughly 18% of the frame (y about 1580-1920) is an undetailed flat brown desk band. The closing frame ends on dead space.",
+   "84.7s shot 10, the bench: everything below the caption (y about 1470-1920) is empty grey snow with chevrons. The empty TEST tray and the small CORE leave the right half thin, so the Extreme disc beat has weak focal hierarchy.",
+   "70.8s shot 8, the WHO WAS RIGHT? flag: four stacked plates sit over the corkboard and say ALPINE three times. WHO WAS RIGHT? appears twice, once as a plate and once on the flag, and a blank cream card hangs behind the flag. The type stack crowds the hero at phone size.",
+   "79.7s shot 9, the humans' band columns: the CORE / HUMANS axis labels sit on top of the DIFFERENT MEASURES \u00b7 PER THE AUTHORS plate, so the label baselines collide with the plate border. This is mild type on type inside the chart.",
+   "54.8s shot 7, the copier's columns: CORE's BTL 73 bar is a much lighter fill than the ALP and TL bars of the same series, with no legend reason. The bars use a flat grey ramp, so the CORE vs COPYING YESTERDAY split depends on the labels below rather than on color.",
+   "67.24-71.24s shot 8: the caption 'humans aren't a perfect yardstick' is an editorial gloss with no claim id in claims.json. It is defensible as framing for c15 and c30 but unsourced as worded.",
+   "18.82s and 36.68s: the bed in these gaps measures -10.1 and -10.0 dBFS, about 4 dB above the voice median of -14.0, so the music swells hotter than the narration between lines. At 50.48s and 86.9s the gaps fall to -42.4 and -41.8 dBFS. The gap beds are uneven, and the ambience layers are only synthesized brown noise.",
+   "37 VO gaps of at least 0.35 s (26.8 s of the 125 s narration span is gap time). Together with mostly held plates, the middle third (around 44-56s and 80-96s) drifts toward narration over slideshow."
+  ],
+  "hard_blockers": [],
+  "weakest_axis": "Motion & animation craft"
+ },
+ "j3": {
+  "total": 7.49,
+  "axis_scores": {
+   "Hook & retention": 7.5,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 7.3,
+   "Color & grade": 7.8,
+   "Typography & captions": 7.3,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.3,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 8.2,
+   "Writing & post quality": 7.8
+  },
+  "calculation": "(7.5x0.12)+(7.3x0.16)+(6.8x0.12)+(7.3x0.08)+(7.8x0.08)+(7.3x0.06)+(7.2x0.10)+(7.3x0.08)+(8.5x0.10)+(8.2x0.06)+(7.8x0.04) = 0.900+1.168+0.816+0.584+0.624+0.438+0.720+0.584+0.850+0.492+0.312 = 7.49 (ship_threshold 7.0)",
+  "concrete_defects": [
+   "8.75s shot 2 'the view' (filmstrip_the_view_5): only 3.4% of pixels change across the strip. The beat text says the view 'swings up out of the pit and tracks along the Seward Highway', but the frames show a held postcard: the board, cabin, road and fence never move.",
+   "23.15s shot 4 'university pennant tab' (4.5%), 91.90s shot 11 'line of marker wands' (4.6%), 105.46s shot 13 CORE under the night lamp (5.1%), 108.43s 'fan of similar day pages' (5.9%), 110.63s 'dashed blueprint hand' (5.3%): these are held beats. In the 105.46s strip the only change is a plate fading in and one small CORE arm wave. CORE has no breath or weight-shift cycle there, and the cards and flag are frozen.",
+   "14.9s shot 3 forecaster (f014.9): the human figure reads plainer than the props in the same frame. Its legs collapse into two black blob feet in front of the bench, so the seated pose is ambiguous. The parka has a rim, but its fill has little form shading compared with the chrome-sheened danger panel beside it. The action strip from 14.77s to 17.10s shows mostly a lamp-light change and a small arm move, with no idle breath.",
+   "112.77s shot 13 'a drawer in CORE's side' (filmstrip_action_a_drawer_in_core_s_side_44): the 'drawer' reads as a flat lavender block slid out in front of CORE's face. It does not read as a drawer in its side, and the disc CORE should lift out is not clearly shown.",
+   "70.8s shot 8 (f070.8): 'WHO WAS RIGHT?' is plated twice, once as the dark plate and again on the flag directly below it. The plate stack runs four deep above the corkboard and crowds the frame. At 71.28s the action strip changes 85.1%, and the jump from corkboard to the re-grade desk is a hard cut, not a motivated transition.",
+   "84.7s and 91.2s shot 10, 94.7s and 96.1s shot 11, 114.6s and 118.5s shot 13: about the top 22% of the 9:16 frame is empty sky or cream page above the ILLUSTRATION chip. The negative space does no work, and the hero action sits low, close to the caption bar.",
+   "86.9s shot 10 caption: 'Extreme appears once in its record, February 18th, 2010, a day' ends on the dangling words 'a day', and the cue at 111.54s ends 'of avalanche' with 'centers' carried over to the next cue. Both are mid-phrase caption breaks that read badly when muted. The same split happens at 8.3s ('in Girdwood set' / 'daily Turnagain forecasts').",
+   "94.7s shot 11 map (f096.1): the claimed 'true map' coastline is drawn with crude zig-zag fjords. The red marker wands float with no ground contact or shadow, and the TURNAGAIN PASS label is partly cut off by the legend panel's edge.",
+   "79.7s shot 9 (f079.7): CORE's weighted-F1 bars and the humans' re-grade agreement bars sit on one shared 0-100 axis. 'DIFFERENT MEASURES \u00b7 PER THE AUTHORS' is in small type under the chart, so a quick glance still reads the 79 vs 93 bars as a like-for-like loss. This is within c30 but sits on the edge of c16's caution.",
+   "Audio: speech priority passes at exactly 18.0 dB minimum stereo margin, with no headroom. 9 of the 28 gaps of 0.5s or longer sit 25 to 28 dB under the voice (for example 50.48s at -42.4 dBFS and 86.9s at -41.8 dBFS), so the bed nearly drops out at those points. The layers are synthesized noise ambience only; there is no foley bed for the pass or the office."
+  ],
+  "hard_blockers": [],
+  "weakest_axis": "Motion & animation craft"
+ },
+ "named_open_defects": [
+  "j1: 0:05.0 S1: the caption plate sits across the lower half of the face-down card. 'TRAVEL ADVICE' shows only as a cropped 'RAVEL ADVICE' under and below the caption, so the card that carries the film's thesis is half covered at its hero moment.",
+  "j1: 0:14.9-0:17.1 S3 forecaster: the figure is bigger now (about 22% of frame height), but in filmstrip_action_the_forecaster_a_figure_in_a_lagoon_8 the only gesture is one forward reach in frame 1. Frames 2-8 are a held seated pose with hands on knees and no breath or weight shift. The parka is still a near-flat teal fill with no quilting or seams.",
+  "j1: 0:19.3 S3: the poster's five slots are dashed empty boxes while the coloured blocks sit on a shelf below. That works mid-beat, but the poster reads as an unfinished placeholder in the still.",
+  "j1: 0:34.9 S5: the right-hand mast's anemometer head is still hidden behind the FORECASTS DECEMBER 2009 TO APRIL 2025 plate (the mast enters only from the plate's bottom edge at about y=590). The left mast is crossed by the ILLUSTRATION tag. The shovel handle cuts through the '2009' of the DECEMBER 2009 tag. The hard seam at y=880 between plum sky and flat cream band is still there.",
+  "j1: 0:34.9 S5: the new label 'PROBE \u00b7 300 CM' puts a number on screen that has no claim id. It's harmless as a prop spec, but it isn't sourced.",
+  "j1: 1:04.8-1:10.8 S8: the lower third is now a cart of ten identical flat tan blocks with no shading or labels. It's filled, but with a repeat-tile asset at lower finish than the corkboard above. The archive page still carries the vertical specular sweep bands.",
+  "j1: 1:14.8-1:19.7 S9: the lower third is six identical flat grey upright panels plus an unshaded orange block. They read as placeholder lockers. The orange block is half hidden behind the caption at 1:14.8.",
+  "j1: 1:14.8-1:19.7 S9: the DIFFERENT MEASURES tag is present, but its top edge collides with the CORE and HUMANS axis labels (the label baselines touch the tag border at y\u22481240). 'PER THE AUTHORS' slightly overstates things: the authors label the two metrics differently but call the results 'similar'.",
+  "j1: 1:24.7 S10: the stack is free of plates but is still about 40% of frame width. The 'bench' is a thin flat slab with no legs or thickness. The bottom 30% of the frame is empty floor with repeated chevrons.",
+  "j1: 1:31.2 S10: the THE TEST NEVER ASKED plate (bottom y\u2248865) still overlaps the top discs of the stack (top y\u2248845) at the Extreme reveal.",
+  "j1: 1:34.7 S11: the GIRDWOOD label is gone and CORE now stands at the left edge pointing in, which is good. The top 22% of the frame is still blank cream, and a translucent shape still overlaps 'OFTEN' on the NO TRAVEL ADVICE plate.",
+  "j1: 1:44.7 S12 glove: still a flat brown mitten with a plain cream cuff. There is no visible rim light or fold line, so the 'modelled glove' fix doesn't read at phone size. The card still has a vertical specular sweep band, not shadow travel.",
+  "j1: 1:51.6-1:54 S13 drawer: the drawer slides out of CORE's side, but the 'disc lift' is a small ellipse floating above the fan of pages in frames 6-8, about 2% of frame width, and CORE's mitten never visibly grips it.",
+  "j1: 1:54.6 S13 caption: still a three-line cue ending on the orphan 'of avalanche', with 'centers' carried into the next cue. The quoted phrase is split mid-noun across a caption change.",
+  "j1: Type system: still all mono. There is no Fraunces display moment, and plates fade in rather than animate kinetically.",
+  "j1: Evidence tool: motion.json reports action_the_who_was_right_flag_28 (85.1%) and action_an_empty_cream_question_tag_34 (90.1%) as within_shot, but in cut 1 both strips' last frame was the next shot. These two figures measure a cut and should not be read as animation.",
+  "j2: 105.3-111.1s shot 13 (CORE on the blueprint page, the fan of similar-day pages, the dashed blueprint hand): this is the flattest run in the film. The measured frame-1-vs-8 change is 5.1%, 5.9% and 5.3%. In the 105.46s strip the only motion is CORE raising one mitten and the CAN FLAG DAYS plate fading in, while the two cards and the CHECK flag never move. It reads as a held slide over the payoff narration.",
+  "j2: 14.8-19.3s shot 3, the forecaster: the seated figure barely articulates across the action strip (26% change, mostly the lamp pool and the plate). The legs read as two black blob boots on a stool frame, and the hands rest fixed on the seat. There is no gesture cycle while the line about rating the danger plays.",
+  "j2: 124.6s shot 14, the window behind the page: the mountain art layer is narrower than the window frame. A pale unpainted strip shows inside the left edge (about x75-165) and a band on the right (about x920-1005), which reads as a misregistered parallax layer in the closing frame.",
+  "j2: 124.6s shot 14: the bottom roughly 18% of the frame (y about 1580-1920) is an undetailed flat brown desk band. The closing frame ends on dead space.",
+  "j2: 84.7s shot 10, the bench: everything below the caption (y about 1470-1920) is empty grey snow with chevrons. The empty TEST tray and the small CORE leave the right half thin, so the Extreme disc beat has weak focal hierarchy.",
+  "j2: 70.8s shot 8, the WHO WAS RIGHT? flag: four stacked plates sit over the corkboard and say ALPINE three times. WHO WAS RIGHT? appears twice, once as a plate and once on the flag, and a blank cream card hangs behind the flag. The type stack crowds the hero at phone size.",
+  "j2: 79.7s shot 9, the humans' band columns: the CORE / HUMANS axis labels sit on top of the DIFFERENT MEASURES \u00b7 PER THE AUTHORS plate, so the label baselines collide with the plate border. This is mild type on type inside the chart.",
+  "j2: 54.8s shot 7, the copier's columns: CORE's BTL 73 bar is a much lighter fill than the ALP and TL bars of the same series, with no legend reason. The bars use a flat grey ramp, so the CORE vs COPYING YESTERDAY split depends on the labels below rather than on color.",
+  "j2: 67.24-71.24s shot 8: the caption 'humans aren't a perfect yardstick' is an editorial gloss with no claim id in claims.json. It is defensible as framing for c15 and c30 but unsourced as worded.",
+  "j2: 18.82s and 36.68s: the bed in these gaps measures -10.1 and -10.0 dBFS, about 4 dB above the voice median of -14.0, so the music swells hotter than the narration between lines. At 50.48s and 86.9s the gaps fall to -42.4 and -41.8 dBFS. The gap beds are uneven, and the ambience layers are only synthesized brown noise.",
+  "j2: 37 VO gaps of at least 0.35 s (26.8 s of the 125 s narration span is gap time). Together with mostly held plates, the middle third (around 44-56s and 80-96s) drifts toward narration over slideshow.",
+  "j3: 8.75s shot 2 'the view' (filmstrip_the_view_5): only 3.4% of pixels change across the strip. The beat text says the view 'swings up out of the pit and tracks along the Seward Highway', but the frames show a held postcard: the board, cabin, road and fence never move.",
+  "j3: 23.15s shot 4 'university pennant tab' (4.5%), 91.90s shot 11 'line of marker wands' (4.6%), 105.46s shot 13 CORE under the night lamp (5.1%), 108.43s 'fan of similar day pages' (5.9%), 110.63s 'dashed blueprint hand' (5.3%): these are held beats. In the 105.46s strip the only change is a plate fading in and one small CORE arm wave. CORE has no breath or weight-shift cycle there, and the cards and flag are frozen.",
+  "j3: 14.9s shot 3 forecaster (f014.9): the human figure reads plainer than the props in the same frame. Its legs collapse into two black blob feet in front of the bench, so the seated pose is ambiguous. The parka has a rim, but its fill has little form shading compared with the chrome-sheened danger panel beside it. The action strip from 14.77s to 17.10s shows mostly a lamp-light change and a small arm move, with no idle breath.",
+  "j3: 112.77s shot 13 'a drawer in CORE's side' (filmstrip_action_a_drawer_in_core_s_side_44): the 'drawer' reads as a flat lavender block slid out in front of CORE's face. It does not read as a drawer in its side, and the disc CORE should lift out is not clearly shown.",
+  "j3: 70.8s shot 8 (f070.8): 'WHO WAS RIGHT?' is plated twice, once as the dark plate and again on the flag directly below it. The plate stack runs four deep above the corkboard and crowds the frame. At 71.28s the action strip changes 85.1%, and the jump from corkboard to the re-grade desk is a hard cut, not a motivated transition.",
+  "j3: 84.7s and 91.2s shot 10, 94.7s and 96.1s shot 11, 114.6s and 118.5s shot 13: about the top 22% of the 9:16 frame is empty sky or cream page above the ILLUSTRATION chip. The negative space does no work, and the hero action sits low, close to the caption bar.",
+  "j3: 86.9s shot 10 caption: 'Extreme appears once in its record, February 18th, 2010, a day' ends on the dangling words 'a day', and the cue at 111.54s ends 'of avalanche' with 'centers' carried over to the next cue. Both are mid-phrase caption breaks that read badly when muted. The same split happens at 8.3s ('in Girdwood set' / 'daily Turnagain forecasts').",
+  "j3: 94.7s shot 11 map (f096.1): the claimed 'true map' coastline is drawn with crude zig-zag fjords. The red marker wands float with no ground contact or shadow, and the TURNAGAIN PASS label is partly cut off by the legend panel's edge.",
+  "j3: 79.7s shot 9 (f079.7): CORE's weighted-F1 bars and the humans' re-grade agreement bars sit on one shared 0-100 axis. 'DIFFERENT MEASURES \u00b7 PER THE AUTHORS' is in small type under the chart, so a quick glance still reads the 79 vs 93 bars as a like-for-like loss. This is within c30 but sits on the edge of c16's caution.",
+  "j3: Audio: speech priority passes at exactly 18.0 dB minimum stereo margin, with no headroom. 9 of the 28 gaps of 0.5s or longer sit 25 to 28 dB under the voice (for example 50.48s at -42.4 dBFS and 86.9s at -41.8 dBFS), so the bed nearly drops out at those points. The layers are synthesized noise ambience only; there is no foley bed for the pass or the office."
+ ]
+}

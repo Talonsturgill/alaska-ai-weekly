@@ -4365,3 +4365,50 @@ dispatch_history:
     metaphor: a wind-up timer that rings hour by hour against a snail that keeps the
       old travel-agent speed limit, a pooled violet punch bowl, a public gold board,
       and a gavel that stays raised
+- date: '2026-12-01'
+  topic: Chugach avalanche center machine learning danger-rating tool, built to go
+    second
+  slug: goes-second
+  key_entities:
+  - Chugach National Forest Avalanche Information Center
+  - Turnagain Pass
+  - Girdwood
+  - Andrew Schauer
+  - John Sykes
+  - Simon Fraser University
+  - ISSW 2026
+  archetype: Explainer
+  palette: Turnagain alpenglow, peach-rose, periwinkle, plum zenith, lilac snow, lagoon
+    parka
+  voice: Sulafat
+  stance: celebratory
+  angle: 'The Chugach avalanche center''s machine learning tool learned the center''s
+    own Turnagain Pass danger ratings, and its authors built it to go second: the
+    forecaster rates first and the model answers with odds without becoming the rating.'
+  hero: SnowCore
+  cast:
+  - SnowCore
+  - RatingCard
+  - Suit
+  - CorkBoard
+  - PushPin
+  - AlaskaOutline
+  - Snowmachine
+  composition:
+    pov: eye-level-immersive
+    motion_vector: vertical-rise
+    hero_treatment: data-as-subject
+    layout: fullbleed-split
+    register: editorial-schematic
+    palette: 'Turnagain alpenglow: peach-rose #F3B79E ridgelines under dusty periwinkle
+      #8E93C4 and a plum zenith #4B3B63, powder #F5F1EA with lilac #C9C1DB, conifer
+      #22463A, ink #241E2E linework; CORE opaque packed powder, rime #EAF0F2 strata;
+      the five public danger hues only for ratings and odds, on parchment backers;
+      the forecaster''s parka lagoon #3A8A8F with a peach rim; the rating card parchment
+      #FFF6E3'
+    camera_strategy: rise-reveal
+    light_story: dawn-backlight
+    metaphor: a packed-snow core made of old forecast pages that answers in odds only
+      after the forecaster tears off the problems strip, split into winter discs where
+      one black-banded disc never got tested, and a rating card that ends face up
+      on top

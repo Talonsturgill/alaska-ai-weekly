@@ -1,0 +1,157 @@
+{
+ "run_date": "2026-12-01",
+ "title": "Goes Second",
+ "treatment": "out/dispatch/treatment.md (the Explainer, with grafts)",
+ "palette": {
+  "roles": {
+   "sky": "early-winter alpenglow over the Chugach: a peach-rose #F3B79E band at the ridgelines fading up to a dusty periwinkle #8E93C4 and a deep plum zenith #4B3B63; never noon, never storm",
+   "ground": "snow chalk #F5F1EA lit, lilac shade #C9C1DB, deepest snow shadow #9A8FB7; spruce stands in bottle green #22463A; ink #241E2E for every outline",
+   "hero": "CORE is OPAQUE packed snow, squat and wide (about 1:1) like a layer cake with ledges that stick out a little and granular, crumbly edges; its winter strata are NEUTRAL snow tones only, alternating powder #F5F1EA, rime #EAF0F2 and lilac #C9C1DB with ink hairlines; exactly one band carries a danger hue, a thick Extreme black band with white edges low in the 2009 to 2010 winter; no metal, no glass, no rivets; the face on the upper front, the top a packed surface with a scooped slot",
+   "danger_scale": "the five public danger hues, used ONLY for ratings and odds and NEVER placed directly on snow, lilac, peach or plum: every swatch, block and column sits on a parchment #FFF6E3 backer or an ink plate with a 3 px ink outline; Moderate carries a darker shade side #C9A51F; Extreme always carries a white edge and is at least 24 px tall where it is the subject",
+   "forecaster": "parka lagoon #3A8A8F (a step lighter than the conifers) with a peach #F3B79E rim in exteriors, fur ruff, wool hat; the same figure in every set",
+   "accent": "the rating card is cream card stock #FFF6E3 with ink rules; plates are chalk on ink",
+   "shadow": "soft ink #241E2E contact shadows at 30 percent under objects, no directional cast shadows in exteriors; interiors cast short shadows away from the practical lamp",
+   "bars": "accuracy columns are percentages, not ratings, so never danger hues: CORE's columns rime #EAF0F2 with ink outline and lilac shade side, the photocopier's flat grey paper #B8B4AC, the humans' parka lagoon #3A8A8F, all on one shared zero-based scale with ink ticks on a parchment plate",
+   "names": "one name set everywhere: ink #241E2E, powder #F5F1EA, rime #EAF0F2, lilac #C9C1DB, lilac shade #9A8FB7, peach-rose #F3B79E, periwinkle #8E93C4, plum #4B3B63 (zenith only), conifer #22463A, lagoon #3A8A8F, parchment #FFF6E3",
+   "ghost_block": "the undivided remainder beside the 52 column is lilac shade #9A8FB7 at 35 percent on the parchment backer with an ink outline, never a danger hue"
+  },
+  "mood": "calm, curious and precise, a clear cold afternoon with the light going pink, warm inside the office",
+  "divergence": "11-30 was winter blue hour on a flat Yukon-Kuskokwim strip with chrome, runway orange, gold and violet; 11-29 an August late morning in green aspens with a magenta line. This film is a steep alpine pass under peach-rose alpenglow with a plum zenith and lilac snow shade, and the only saturated colours are the five danger hues. Honest overlap: 11-30 was also winter snow, so here the snow shade is lilac not cool slate, the sky is warm-rose at the horizon not gold, and the terrain is vertical peaks not flat tundra."
+ },
+ "light": {
+  "overall": "TRUE ALPENGLOW: the sun is already below the pass, so only the peaks and the top edges of things take peach-rose; the valley, the pit and the near plane sit in soft lilac shade under a periwinkle fill with NO long raking cast shadows (soft contact shadows only), which ends 11-30's low-left-sun, long-right-shadow rig. The light then argues the story: the season beginning at alpenglow, the office warm, the morning re-grade cool and clear, the Act 3 test under a flat grey overcast, night in the lab, and dusk again at the button.",
+  "depth": "three planes per exterior: far peaks with spindrift off the ridges, the pass and highway mid, a near plane of pit wall, snow pillows and wands in the lower third; interiors get a desk edge or bench edge and floor props in the lower third",
+  "keySide": "top (sky dome, alpenglow on top edges)",
+  "per_set": {
+   "snowpit-shelf": {
+    "key": "peach-rose sky glow from above",
+    "fill": "periwinkle",
+    "rim": "peach on the glove and clipboard top edges",
+    "darkest": "ink in the pit-wall fractures",
+    "top_band": "the pit wall's layered strata fill the frame top",
+    "floor": "the snow shelf and a probe pole in the lower third"
+   },
+   "the-pass": {
+    "key": "alpenglow on the peaks only",
+    "fill": "periwinkle",
+    "rim": "peach on ridgelines",
+    "darkest": "conifer stands",
+    "top_band": "peaks with spindrift under a plum zenith",
+    "floor": "highway snowbank, wands and a guardrail"
+   },
+   "office": {
+    "key": "warm desk lamp",
+    "fill": "pink window light",
+    "rim": "peach from the window",
+    "darkest": "ink under the desk",
+    "top_band": "shelves of binders and a window onto peaks",
+    "floor": "desk edge, boots, a pack"
+   },
+   "office-desk": {
+    "key": "warm desk lamp",
+    "fill": "pink window",
+    "rim": "peach",
+    "darkest": "ink",
+    "top_band": "the window's peaks",
+    "floor": "desk edge with pencils and a mug"
+   },
+   "pass-snowpit": {
+    "key": "alpenglow on the masts and CORE's top",
+    "fill": "periwinkle",
+    "rim": "peach",
+    "darkest": "ink in the pit",
+    "top_band": "ridge with three masts at three heights against plum",
+    "floor": "pit wall layers and a shovel"
+   },
+   "paper-blueprint": {
+    "key": "flat page light",
+    "fill": "parchment",
+    "rim": "none",
+    "darkest": "ink linework",
+    "top_band": "the page header and the AS DESIGNED chip",
+    "floor": "the page's margin notes and the desk edge"
+   },
+   "snow-track": {
+    "key": "clear afternoon skylight",
+    "fill": "periwinkle",
+    "rim": "peach on hurdle tops",
+    "darkest": "ink",
+    "top_band": "peaks and a scoreboard of columns",
+    "floor": "the track's groomed corduroy"
+   },
+   "archive-corkboard": {
+    "key": "cool archive fluorescents",
+    "fill": "lilac bounce",
+    "rim": "none",
+    "darkest": "ink",
+    "top_band": "rows of archive boxes",
+    "floor": "a filing cart edge"
+   },
+   "office-wall-morning": {
+    "key": "cool clear morning window light",
+    "fill": "powder bounce",
+    "rim": "pale gold on the frame",
+    "darkest": "ink",
+    "top_band": "the wall board's header",
+    "floor": "a radiator and boots"
+   },
+   "snow-bench-grey": {
+    "key": "flat grey overcast, no direction",
+    "fill": "grey-lilac",
+    "rim": "none",
+    "darkest": "ink",
+    "top_band": "low grey cloud and a dim ridge",
+    "floor": "the bench's snow block and the probe's tray"
+   },
+   "kenai-map": {
+    "key": "flat map light",
+    "fill": "parchment",
+    "rim": "none",
+    "darkest": "ink coast",
+    "top_band": "Cook Inlet and Turnagain Arm",
+    "floor": "the legend card pinned in the map corner"
+   },
+   "paper-blueprint-test": {
+    "key": "flat page light",
+    "fill": "parchment",
+    "rim": "none",
+    "darkest": "ink",
+    "top_band": "the page header",
+    "floor": "the blank card on the page"
+   },
+   "paper-dusk": {
+    "key": "dusk window behind the page",
+    "fill": "warm lamp",
+    "rim": "peach on the card edge",
+    "darkest": "ink",
+    "top_band": "the window with the pass at dusk",
+    "floor": "the page and the desk edge"
+   },
+   "paper-night": {
+    "key": "a single warm desk lamp on the page",
+    "fill": "deep plum from the night window",
+    "rim": "peach lamp rim on the page edge",
+    "darkest": "ink linework",
+    "top_band": "the night window",
+    "floor": "the page margin and desk edge"
+   }
+  }
+ },
+ "shape_language": "CORE is soft, squat and crumbly-round (a layer cake of packed snow) against the jagged triangles of the Chugach and the hard rectangles of the office, the card, the photocopier and the paper's ruled pages. Odds are rounded columns on a card backer, never sharp bars.",
+ "casting": {
+  "hero": "SnowCore (net-new reusable lib asset, lib/snowcore.tsx): opaque squat packed-snow core with neutral winter strata and one optional black Extreme band, face on the upper front, snow-mitten arms, `rise`, `cut` labels, `odds` columns on a parchment backer, `ghost` dashed outline, `cues`. Not a storm glass (11-27) or a chrome timer (11-30): no glass, no metal, no caps.",
+  "supporting": "Suit (lib/people.tsx) in a lagoon parka for the forecaster, Snowmachine (vehicles.tsx), CorkBoard and PushPin (groundstop.tsx), AlaskaOutline/akProject (akgeo.tsx) for the Kenai map; RatingCard (net-new in lib/snowcore.tsx): FRONT the human's rating, BACK the PROBLEMS lines and TRAVEL ADVICE tab; episode-local: the photocopier, the weather masts, the snow pit wall, the probe and tray",
+  "net_new_reason": "the archive-as-layers idea needs a material hero; built once, reusable for any snow, ice-core or sediment story"
+ },
+ "motion_language": "packed snow moves like packed snow: CORE settles with a small drop and squash and sheds crumbs on its cues, never hops; columns grow with a soft overshoot on their backers; the forecaster's gloved hand moves with intent (slap, strike, trace, stamp, press flat); the world has constant spindrift off the ridges and rime growing on the mast cups; hero moves that earn blur: the pencil's strike in the hook, the pages streaming out the window, the probe lifting the test discs, the card turning face up at the button",
+ "composition": {
+  "focal": "the core in the centre band (y 700 to 1250) at about a third of the frame height, the card always beside it",
+  "negative_space": "sky above the peaks holds plates; the lower third under the caption is snow pillows, the desk edge or the highway",
+  "safe_area": "hero and plates inside y 490 to 1300 for the square; feet above y 1310",
+  "signature_shot": "S10 under a flat grey sky, low camera with the sky behind the disc stack: CORE split into winter discs on a snow bench, a probe lifting some held-out discs onto a tray left to right while the one black-banded 2010 disc stays in the stack at y 700 to 1250, a cream question tag with an ink outline swinging on it",
+  "register_wall": "every scene where the tool is used (S6, S12, S13, S14) is drawn on the paper's blueprint page with an AS DESIGNED \u00b7 PER THE PAPER chip; the season-start peg (S2) never shares a frame with CORE"
+ },
+ "craft_advance": "none required beyond the reusable SnowCore asset",
+ "shelf_check": "grep of ASSET_INDEX.md for core, cylinder, tube, strata, layer, disc, copier, printer, mast, anemometer, station, probe, card, corkboard, pit (2026-12-01): CoreColumn (bench.tsx) is a faceless standing mud tube with torn ash bands for a sediment story, a different material and silhouette from a squat faced snow core; ResultTray (serum.tsx) is a lab results printer, not a copier; CorkBoard and PushPin are cast from groundstop.tsx; no weather mast, anemometer, copier, snow pit or probe exists, so those are episode-local.",
+ "throughline_note": "the rating card's FRONT is only the human's rating and its BACK carries the inputs (PROBLEMS lines, TRAVEL ADVICE tab); it stays face-down from the snow pit until the button, so loop 1 and the rate-first idea never leak"
+}
