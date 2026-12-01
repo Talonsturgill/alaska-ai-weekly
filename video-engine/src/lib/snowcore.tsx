@@ -172,11 +172,23 @@ export const SnowCore: React.FC<SnowCoreProps> = ({
               <g key={i}>
                 <rect x={-R - 20} y={yb - bandH} width={W + 40} height={bandH} fill={NEUTRAL[i % 3]} opacity={0.55} />
                 <line x1={-R - 20} y1={yb} x2={R + 20} y2={yb} stroke={SC.ink} strokeWidth={1.6} opacity={0.55} />
-                {isExt && (() => { const eh = Math.max(18, 20 / s); const ey0 = yb - bandH * 0.5; return <g><line x1={-R - 20} y1={ey0 - eh / 2 - 3} x2={R + 20} y2={ey0 - eh / 2 - 3} stroke="#fff" strokeWidth={4} /><rect x={-R - 20} y={ey0 - eh / 2} width={W + 40} height={eh} fill={SC.ext} /><line x1={-R - 20} y1={ey0 + eh / 2 + 3} x2={R + 20} y2={ey0 + eh / 2 + 3} stroke="#fff" strokeWidth={4} /><line x1={-R - 20} y1={ey0 - eh / 2 + 4} x2={R + 20} y2={ey0 - eh / 2 + 4} stroke={SC.powder} strokeWidth={1.5} opacity={0.8} /></g>; })()}
+                
                 {g > 0 && <rect x={-R - 20} y={yb - bandH} width={W + 40} height={bandH} fill="#FFF1C2" opacity={0.55 * g} />}
               </g>
             );
           })}
+          {extremeAt >= 0 && extremeAt < seasons && (() => {
+            const eh = Math.max(18, 20 / s);
+            const yb = -extremeAt * bandH;
+            const ey0 = Math.min(yb - bandH * 0.5, -(eh / 2 + 12));
+            return (
+              <g>
+                <rect x={-R - 20} y={ey0 - eh / 2 - 5} width={W + 40} height={eh + 10} fill="#fff" />
+                <rect x={-R - 20} y={ey0 - eh / 2} width={W + 40} height={eh} fill={SC.ext} />
+                <line x1={-R - 20} y1={ey0 - eh / 2 + 4} x2={R + 20} y2={ey0 - eh / 2 + 4} stroke={SC.powder} strokeWidth={1.5} opacity={0.85} />
+              </g>
+            );
+          })()}
           {/* lit key side and a shade side, granular speckle */}
           <rect x={R * 0.45} y={bodyTop} width={R} height={H} fill={SC.lilacD} opacity={0.22} />
           {Array.from({length: 26}).map((_, k) => (
