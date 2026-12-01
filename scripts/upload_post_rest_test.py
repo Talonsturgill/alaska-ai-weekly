@@ -113,7 +113,8 @@ class RestTests(unittest.TestCase):
         m = manifest('linkedin', repo='alaska-ai-weekly')
         fields = rest.build(m)[1]
         self.assertEqual(fields['title'], m['title'])
-        self.assertEqual(fields['first_comment'], 'Visit https://alaskaaihq.com/')
+        self.assertEqual(fields['first_comment'], rest.SUBSCRIBE_CTA % 'li')
+        self.assertIn('https://alaskaaihq.com/subscribe/?c=li', fields['first_comment'])
         m['options']['first_comment'] = 'Wrong comment'
         with self.assertRaisesRegex(ValueError, 'conflicting placement/account option: first_comment'):
             rest.build(m)
