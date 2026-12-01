@@ -683,7 +683,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
           <rect x={-140} y={-50} width={280} height={100} rx={8} fill="none" stroke={INK} strokeWidth={4} strokeDasharray="12 9" />
           {[0, 1, 2].map((k) => <path key={k} d={`M -120 ${-24 + k * 24} l ${240 * clamp01(trace * 3 - k)} 0`} stroke={INK} strokeWidth={3} strokeDasharray="10 8" />)}
         </g>
-        <Glove f={f} x={lerp(200, 410, trace)} y={1178 - 14 * Math.sin(trace * 12)} angle={200} s={0.9} pinch>
+        <Glove f={f} x={lerp(200, 410, trace) + 900 * ease(f, b(17) + 30, 16)} y={1178 - 14 * Math.sin(trace * 12)} angle={-20} s={0.9} pinch>
           <Pencil x={-14} y={8} angle={150} s={0.8} />
         </Glove>
         <rect data-band="ok" x={-80} y={1810} width={1240} height={200} fill="#6E4E3A" />
@@ -727,7 +727,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
             <g key={k} transform={`translate(${hx} 1290)`}>
               <rect x={-4} y={-60} width={8} height={60} fill={INK} />
               <ellipse cx={0} cy={-70} rx={34} ry={14} fill={SC.frost} stroke={INK} strokeWidth={4} />
-              {k === 0 && <Lab text="HELD OUT" x={0} y={-104} size={14} />}
+              {k === 2 && <Lab text="HELD OUT" x={0} y={-104} size={14} />}
             </g>
           );
         })}
@@ -830,7 +830,7 @@ const S9: React.FC<SceneProps> = ({p}) => {
           <RatingCard f={f} x={245} y={970} s={0.92} rot={-3} down={1} pencil={1} stamp={st} />
         </HeldTravel>
         <SnowCore f={f} x={250} y={1300} s={0.42} emotion={hum > 0.5 ? 'curious' : 'steady'} look={hum > 0.5 ? 1 : 0} cues={[b(28)]} />
-        <Glove f={f} x={lerp(-80, 250, ease(f, -10, 16)) + 300 * ease(f, b(27) + 16, 16)} y={lerp(900, 960, st) - 60 * (1 - st) + 400 * ease(f, b(27) + 16, 16)} angle={160} s={1.0}>
+        <Glove f={f} x={lerp(-80, 250, ease(f, -10, 16)) - 500 * ease(f, b(27) + 2, 8)} y={lerp(900, 960, st) - 60 * (1 - st) + 300 * ease(f, b(27) + 2, 8)} angle={160} s={1.0}>
           <g transform="translate(-30 -30)"><rect x={-40} y={-80} width={60} height={70} rx={8} fill="#8C6A50" stroke={INK} strokeWidth={4} /><rect x={-50} y={-14} width={80} height={24} rx={4} fill={INK} /></g>
         </Glove>
         <g data-band="ok"><rect x={-80} y={1340} width={1240} height={700} fill="#7E7A88" /><rect x={120} y={1380} width={300} height={60} rx={10} fill="#B0B4BE" stroke={INK} strokeWidth={4} /></g>
@@ -944,7 +944,7 @@ const S11: React.FC<SceneProps> = ({p}) => {
         {/* the place labels */}
         {[['ANCHORAGE', -149.9, 61.22], ['GIRDWOOD', -149.14, 60.94], ['SEWARD', -149.44, 60.1]].map(([n, lo, la]) => {
           const [px, py] = akProject(lo as number, la as number, {x: ox, y: oy, w: Wm});
-          return <g key={n as string}><circle cx={px} cy={py} r={9} fill={INK} /><Lab text={n as string} x={px - 110} y={py - 26} size={20} /></g>;
+          return <g key={n as string}><circle cx={px} cy={py} r={9} fill={INK} /><Lab text={n as string} x={px} y={py - 80} size={20} /></g>;
         })}
         {/* the wands plant around Turnagain Pass */}
         {Array.from({length: wands}).map((_, k) => {
@@ -1012,7 +1012,7 @@ const S12: React.FC<SceneProps> = ({p}) => {
             )}
           </g>
         )}
-        <Glove f={f} x={lerp(1150, 935, press)} y={lerp(1000, 1160, press)} angle={190} s={1.0} />
+        <Glove f={f} x={lerp(1150, 935, press)} y={lerp(1000, 1200, press)} angle={-10} s={1.0} />
         <rect data-band="ok" x={-80} y={1810} width={1240} height={200} fill="#6E4E3A" />
       </SVG>
     </Frame>
