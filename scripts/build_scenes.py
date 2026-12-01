@@ -705,6 +705,9 @@ CREDITS_MUSIC_MAX = 34        # licence-line ceiling, px (historical default 32)
 # most; a host not listed here still falls back to its bare hostname. Keys are lowercase
 # hosts with any leading www. removed.
 _HOST_NAMES = {
+    "cnfaic.org": "CHUGACH AVALANCHE CENTER",
+    "issw2026.com": "ISSW 2026",
+    "arc.lib.montana.edu": "MONTANA STATE UNIVERSITY LIBRARY",
     "newsminer.com": "FAIRBANKS DAILY NEWS-MINER",
     "nature.com": "NATURE CLIMATE CHANGE",
     "phys.org": "TU GRAZ VIA PHYS.ORG",
