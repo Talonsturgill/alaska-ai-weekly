@@ -592,12 +592,15 @@ class NewPlatformTests(unittest.TestCase):
                     self.assertEqual(fields['platform[]'], platform)
                     self.assertEqual(fields['user'], user)
                     self.assertEqual(identity['platform'], platform)
-                    self.assertNotIn('first_comment', fields)
+                    if platform != 'threads':
+                        self.assertNotIn('first_comment', fields)
                     self.assertEqual(path, '/upload' if routine == 'video' else '/upload_photos')
                     self.assertIs(fields['async_upload'], True)
 
     def test_no_comment_is_ever_sent(self):
         for platform in rest.NEW_PLATFORMS:
+            if platform == 'threads':
+                continue  # Threads carries the signup link in a reply, see test_signup_link_rides_in_the_reply
             for repo, user, routine in self.routes():
                 _, fields, _, _ = rest.build(self.post(platform, repo, user, routine, first_comment='More at the site.'))
                 self.assertNotIn('first_comment', fields)
@@ -630,8 +633,9 @@ class NewPlatformTests(unittest.TestCase):
     def test_good_copy_passes(self):
         for platform in rest.NEW_PLATFORMS:
             for repo, user, routine in self.routes():
+                tag = '' if platform == 'threads' else ' #AlaskaAI'  # Threads tags topics, never in text
                 rest.build(self.post(platform, repo, user, routine,
-                                     title="The vote is August 10th and it can't slip #AlaskaAI"))
+                                     title="The vote is August 10th and it can't slip" + tag))
                 rest.build(self.post(platform, repo, user, routine,
                                      title='The last vote was August 10th, 2025 in Juneau'))
 
@@ -751,9 +755,9 @@ class NewPlatformTests(unittest.TestCase):
 
     def test_threads_options(self):
         for repo, user, routine in self.routes():
-            rest.build(self.post('threads', repo, user, routine, threads_topic_tag='Alaska AI',
-                                 threads_is_made_with_ai=False))
+            rest.build(self.post('threads', repo, user, routine, threads_is_made_with_ai=False))
             for options in ({'threads_topic_tag': 'alaskaaihq.com'}, {'threads_topic_tag': 'AI & Alaska'},
+                            {'threads_topic_tag': 'Alaska AI'},
                             {'threads_topic_tag': 'x' * 51}, {'threads_is_made_with_ai': 'yes'}):
                 with self.assertRaises(ValueError, msg=options):
                     rest.build(self.post('threads', repo, user, routine, **options))
@@ -817,6 +821,43 @@ class NewPlatformTests(unittest.TestCase):
                     'https://discord.com/channels/1/2/3'):
             info = {'state': 'ACCEPTED', 'response': {'results': {'any': {'platform_post_id': '42', 'post_url': url}}}}
             self.assertEqual(rest.compact_receipt(info)['post_url'], url)
+
+
+    # Threads: the brand topic tag, no hashtag or link in the post, the signup link in a reply.
+    def test_brand_topic_tag_is_fixed(self):
+        for repo, user, routine in self.routes():
+            _, fields, _, _ = rest.build(self.post('threads', repo, user, routine))
+            tag = 'Alaska' if user == 'alaska_ai' else 'Texas'
+            self.assertEqual(fields['threads_topic_tag'], tag)
+            rest.build(self.post('threads', repo, user, routine, threads_topic_tag=tag))
+            other = 'Texas' if tag == 'Alaska' else 'Alaska'
+            with self.assertRaises(ValueError):
+                rest.build(self.post('threads', repo, user, routine, threads_topic_tag=other))
+
+    def test_no_hashtag_in_threads_text(self):
+        for repo, user, routine in self.routes():
+            with self.assertRaises(ValueError):
+                rest.build(self.post('threads', repo, user, routine, title='Anchorage put AI on the agenda #AlaskaAI'))
+            rest.build(self.post('bluesky', repo, user, routine, title='Anchorage put AI on the agenda #AlaskaAI'))
+
+    def test_signup_link_rides_in_the_reply(self):
+        for repo, user, routine in self.routes():
+            _, fields, _, _ = rest.build(self.post('threads', repo, user, routine))
+            if user == 'alaska_ai':
+                self.assertEqual(fields['first_comment'], rest.SUBSCRIBE_CTA % 'th')
+                self.assertNotIn('http', fields['title'])
+                good = 'Track every Alaska AI decision https://alaskaaihq.com/decisions/'
+                bad = ('More at https://example.org/', 'Two links https://alaskaaihq.com/ https://alaskaaihq.com/a/',
+                       'No link here', 'Read it: https://alaskaaihq.com/', 'Why it matters https://alaskaaihq.com/')
+            else:
+                self.assertNotIn('first_comment', fields)
+                good = 'Read the full record https://texasaidocket.com/'
+                bad = ('More at https://alaskaaihq.com/', 'Read it: https://texasaidocket.com/')
+            _, fields, _, _ = rest.build(self.post('threads', repo, user, routine, first_comment=good))
+            self.assertEqual(fields['first_comment'], good)
+            for reply in bad:
+                with self.subTest(reply=reply), self.assertRaises(ValueError):
+                    rest.build(self.post('threads', repo, user, routine, first_comment=reply))
 
 
 class ConnectedTests(unittest.TestCase):

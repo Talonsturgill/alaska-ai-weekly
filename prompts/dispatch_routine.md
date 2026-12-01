@@ -249,14 +249,26 @@ the helper refuses any break, so rewrite and re-run the dry run rather than forc
   "matters" or "pattern", never the "it's not X, it's Y" construction, "can't" and never "cannot".
 - Dates take the ordinal, month first ("August 10th"), and drop the year when it is this year.
 - At most one hashtag, and only a real tag people follow. No LinkedIn organization tags.
-- No `first_comment` on these five. The helper drops it, so each post stands alone.
+- No `first_comment` on Bluesky, Pinterest, Telegram or Discord. The helper drops it, so each post
+  stands alone. Threads is the one exception, below.
 
 Per platform:
-- **Threads**: at most 500 characters, aim for 200 to 400. A hook line, then two or three short
-  lines with the detail a viewer would repeat. Optional `threads_topic_tag` (one topic, 1 to 50
-  characters, no period or ampersand, such as "Alaska AI") and `threads_alt_text` (at most 1,000
-  characters, what the film shows). Set `threads_is_made_with_ai` to `true` only where the other
-  platforms already disclose AI-generated media for this edition.
+- **Threads** (tuned for Threads, December 1st, 2026): at most 500 characters, aim for 150 to 350.
+  Shorter posts draw the most engagement per view on Threads, and a post over 500 splits into a
+  reply chain, so stay well under. Write it the way a sharp local reporter talks on Threads, plain
+  and conversational, never a press release. The first line is the news itself (who, where, the
+  number) and must make sense alone. Then one or two short lines with the detail a viewer would
+  repeat to a friend. You may end on one short, specific question to Alaskans about the decision
+  (for example which borough should go next), because replies are the strongest ranking signal on
+  Threads, but never open with a question and never ask "thoughts?". No hashtag in the text: the
+  helper sends the topic tag `Alaska` through the API (Meta's preferred way, one tag per post) and
+  refuses a hashtag in the post. Do not send `threads_topic_tag` unless it is exactly `Alaska`. No
+  link in the post. The helper adds the reply under the post that carries the alerts signup link
+  (`https://alaskaaihq.com/subscribe/?c=th`), so send no `first_comment` unless you write a better
+  one line reply with exactly one alaskaaihq.com link, under 400 characters without the link.
+  Optional `threads_alt_text` (at most 1,000 characters, what the film shows). Set
+  `threads_is_made_with_ai` to `true` only where the other platforms already disclose
+  AI-generated media for this edition.
 - **Bluesky**: at most 300 characters, aim for 180 to 280. Optional `bluesky_tags` (up to 8 hidden
   tags, comma-separated, no spaces) and `bluesky_alt_text` (at most 1,000 characters).
 - **Pinterest**: `title` is the pin title, at most 100 characters, the same plain searchable subject
@@ -283,7 +295,7 @@ size and the real duration with ffprobe, and refuses the post if the probe fails
 
 Manifest example (shape only): `"platform": "threads", "placement": "feed", "segment_index": 0,
 "media_type": "video", "media": [the released master], "title": "<Threads post>",
-"options": {"threads_topic_tag": "Alaska AI"}`.
+"options": {}` (the helper adds the `Alaska` topic tag and the signup reply).
 
 **Evidence.** Poll each original request like any other platform and record the post ID and the
 permalink the provider returns (threads.com or threads.net, bsky.app, pinterest.com or pin.it, t.me,
