@@ -16,7 +16,9 @@ Do not add a GitHub Actions publisher or change the routine's schedule.
 - Upload-Post profile `user`: `alaska_ai`.
 - Facebook Page: `2003130316607965`.
 - LinkedIn organization: `117084989`; Instagram handle: `alaskaai_`.
-- Brand website CTA: https://alaskaaihq.com/
+- Brand website CTA: the deadline alerts signup, https://alaskaaihq.com/subscribe/ with a
+  per-platform tag (`?c=li`, `?c=fb`, `?c=ig`, `?c=yt`). Owner's ask, December 1st, 2026: grow
+  the email list. Any link comment you write points here, and the helper's default already does.
 - Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, limited
   to the accounts already connected to this profile. Do not connect new accounts during a run.
 
