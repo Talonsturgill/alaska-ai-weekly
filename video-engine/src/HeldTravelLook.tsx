@@ -6,7 +6,7 @@ import {HeldProp, HeldTravel, TravelMode} from './lib/heldidle';
 // HeldTravelLook: the measuring stand for HeldTravel in lib/heldidle.tsx (machine pass 2026-10-26).
 // One held prop the size of 10-26's painted map (a 460x320 sheet on a wall) and the cord that feeds
 // it, wrapped in <HeldProp> as the 10-15 rig prescribes, with no camera. `mode` 'none' is HeldProp
-// alone; 'sweep', 'shadow' and 'runner' add the travelling element. scripts/held_travel_look_check.py
+// alone; 'sweep', 'shadow', 'cast' (2026-12-01) and 'runner' add the travelling element. scripts/held_travel_look_check.py
 // renders each through the same Chrome path as held_beat_check --source and measures the same
 // camera-solved, whole-frame change that names a beat HELD under 6 percent.
 // =============================================================================
@@ -51,7 +51,7 @@ export const HeldTravelLook: React.FC<{mode?: TravelMode | 'none' | 'wrap' | 'lo
             <HeldTravel f={f} {...LOOSE} mode="sweep" seed={1}><Sheet /></HeldTravel>
           ) : <Sheet />}
           {mode === 'loose' && <HeldTravel f={f} {...LOOSE} mode="sweep" seed={1} />}
-          {(mode === 'sweep' || mode === 'shadow') && <HeldTravel f={f} x={310} y={760} w={460} h={320} mode={mode} seed={1} />}
+          {(mode === 'sweep' || mode === 'shadow' || mode === 'cast') && <HeldTravel f={f} x={310} y={760} w={460} h={320} mode={mode} seed={1} />}
         </HeldProp>
         {mode === 'runner' && <HeldTravel f={f} x={120} y={300} w={300} h={460} mode="runner" path={cord} seed={1} />}
       </svg>

@@ -20,6 +20,16 @@ Against 'none' frame for frame, outside the sheet's footprint grown by 40 px for
 PASS also needs 'wrap' to change under 0.05 percent of those pixels by more than 12/255 while
 'loose' changes over 1 percent (the stand reproduces the defect), and 'wrap' to lift as 'sweep' does.
 
+CAST (machine pass 2026-12-01; queue paper-sweep-chrome). Ep1201 wrapped its cards and pages in
+mode="shadow" and every seat still read "vertical specular sweep bands" on them: both band modes paint
+a change that is constant down each column of the prop, a straight stripe with a lit gap between two
+dark faces. 'cast' is one soft oval wandering on the prop. PASS also needs 'cast' to lift at least
+LIFT points over 'none' like the band modes, and its shadow to be a BLOB, not a band: BAND is the
+share of the variance of the travel's own alpha (recovered per pixel against 'none', so the map on
+the sheet does not count) that its column means explain, 1.0 a perfect vertical stripe, as a median
+over the probed frames. 'shadow' must read at or
+over BAND_STRIPE (the stand still reproduces the chrome) and 'cast' under BAND_BLOB.
+
     python3 scripts/held_travel_look_check.py      # exit 0 PASS, 1 FAIL
 """
 import json
@@ -81,19 +91,59 @@ def outside_change(mode, tmp):
     return worst
 
 
+# the sheet's interior, inset past its stroke and the HeldProp rock
+SHEET_INNER = (330, 780, 750, 1060)
+BAND_STRIPE = 0.8     # the shipped 'shadow' reads 0.93 on this stand
+BAND_BLOB = 0.65      # 'cast' reads 0.50
+
+
+def _lum(hexcol):
+    r, g, b = (int(hexcol[k:k + 2], 16) for k in (1, 3, 5))
+    return 0.299 * r + 0.587 * g + 0.114 * b
+
+
+# the travel colours the two dark modes default to in lib/heldidle.tsx
+INK_L = {"shadow": _lum("#141a22"), "cast": _lum("#1d1a26")}
+
+
+def band_share(mode, tmp):
+    """Median over the probed frames of how much of the travel's own alpha field inside the sheet its
+    column means explain: 1.0 a vertical stripe, lower a blob. The alpha is recovered per pixel from
+    'none' and the mode at the same frame (b = a (1 - alpha) + ink alpha), so the map drawn on the
+    sheet does not enter the measure; pixels already within 60 levels of the ink are skipped."""
+    import numpy as np
+    from PIL import Image
+    x0, y0, x1, y1 = SHEET_INNER
+    vals = []
+    for w in WINDOWS:
+        for fr in (w, w + 7):
+            a = np.asarray(Image.open(os.path.join(tmp, "none", f"f{fr:05d}.png")).convert("L"), dtype=np.float64)[y0:y1, x0:x1]
+            b = np.asarray(Image.open(os.path.join(tmp, mode, f"f{fr:05d}.png")).convert("L"), dtype=np.float64)[y0:y1, x0:x1]
+            den = a - INK_L[mode]
+            ok = den > 60
+            al = np.where(ok, (a - b) / np.where(ok, den, 1.0), np.nan)
+            var = float(np.nanvar(al))
+            if not np.isfinite(var) or var < 1e-4:
+                continue
+            cols = np.where(ok, np.broadcast_to(np.nanmean(al, axis=0, keepdims=True), al.shape), np.nan)
+            vals.append(float(np.nanvar(cols)) / var)
+    return statistics.median(vals) if vals else 0.0
+
+
 def main():
     res = {}
     with tempfile.TemporaryDirectory(prefix="held-travel-") as tmp:
-        for mode in ("none", "sweep", "shadow", "runner", "wrap", "loose"):
+        for mode in ("none", "sweep", "shadow", "cast", "runner", "wrap", "loose"):
             res[mode] = measure(mode, tmp)
         spill = {m: outside_change(m, tmp) for m in ("wrap", "loose")}
+        band = {m: band_share(m, tmp) for m in ("shadow", "cast")}
     for mode, (med, lo) in res.items():
         print(f"  {mode:7s} median {med:5.2f}%  min {lo:5.2f}%  (whole frame, camera solved out)")
     base = res["none"][0]
     fails = []
     if base >= 2.0:
         fails.append(f"HeldProp alone reads {base:.2f}%, the stand no longer isolates the travel")
-    for mode in ("sweep", "shadow"):
+    for mode in ("sweep", "shadow", "cast"):
         if res[mode][0] - base < LIFT:
             fails.append(f"{mode} lifts {res[mode][0] - base:.2f} points, under {LIFT}")
     if res["runner"][0] <= base:
@@ -105,10 +155,17 @@ def main():
         fails.append(f"wrap paints {spill['wrap']:.3f}% of the frame outside its prop (glare)")
     if spill["loose"] <= 1.0:
         fails.append(f"loose paints only {spill['loose']:.3f}% outside, the stand no longer reproduces the glare")
+    print(f"  column-band share of the travel's alpha: shadow {band['shadow']:.2f}, "
+          f"cast {band['cast']:.2f} (stripe >= {BAND_STRIPE}, blob < {BAND_BLOB})")
+    if band["shadow"] < BAND_STRIPE:
+        fails.append(f"shadow reads {band['shadow']:.2f} column-band, the stand no longer reproduces the stripe")
+    if band["cast"] >= BAND_BLOB:
+        fails.append(f"cast reads {band['cast']:.2f} column-band, a stripe like the mode it replaces on paper")
     if fails:
         print("FAIL [held_travel_look] " + "; ".join(fails))
         return 1
     print(f"PASS [held_travel_look] sweep +{res['sweep'][0] - base:.2f}, shadow +{res['shadow'][0] - base:.2f}, "
+          f"cast +{res['cast'][0] - base:.2f} (band {band['cast']:.2f} vs shadow {band['shadow']:.2f}), "
           f"runner +{res['runner'][0] - base:.2f}, wrap +{res['wrap'][0] - base:.2f} points over HeldProp alone "
           f"({base:.2f}%); outside the prop wrap {spill['wrap']:.3f}% vs loose {spill['loose']:.3f}%")
     return 0

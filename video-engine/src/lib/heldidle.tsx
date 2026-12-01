@@ -213,9 +213,20 @@ export const HeldProp: React.FC<{
 //
 // scripts/held_travel_look_check.py proves both halves: the wrapped sweep keeps its lift, and with
 // a box 1.9x the prop it changes no pixel outside the prop where the bare box form paints a quad.
+//
+// PAPER TAKES mode="cast" (machine pass 2026-12-01; queue paper-sweep-chrome). 'sweep' and 'shadow'
+// are both straight, near-vertical bands with flat faces, two of them half a crossing apart, and
+// on a card, a page or a sheet the lit strip between two bands reads as a specular highlight. Ep1201
+// wrapped its RatingCard, the archive page and the danger poster in mode="shadow" because 11-11 said
+// shadow is the mode for pale ground, and all three seats still wrote "vertical specular sweep bands
+// ... read as brushed metal" on six stills. 'cast' is one soft oval shadow, as from something off
+// frame between the prop and the light (a passing hand, a lamp arm, a branch at the window): no
+// straight edge, no lit gap, darkening only, wandering across the prop on a slow two-axis path so
+// it never leaves it and never stops. held_travel_look_check measures it: it lifts the held beat
+// as 'shadow' does, and its change is not a column band (the 'shadow' delta is).
 // =============================================================================
 
-export type TravelMode = 'sweep' | 'shadow' | 'runner';
+export type TravelMode = 'sweep' | 'shadow' | 'runner' | 'cast';
 
 /** 0..1 phase of a continuous crossing that starts at a seeded offset. */
 export function travelPhase(frame: number, period: number, seed = 0, fps = 30): number {
@@ -251,12 +262,12 @@ export const HeldTravel: React.FC<{
   w: number;
   h: number;
   mode?: TravelMode;
-  /** seconds per crossing (default sweep 1.5, shadow 3.2, runner 1.2) */
+  /** seconds per crossing (default sweep 1.5, shadow 3.2, runner 1.2, cast 3.2 per wander loop) */
   period?: number;
   seed?: number;
   /** light or shadow colour (default warm white for light, ink for shadow) */
   color?: string;
-  /** group opacity, capped at 0.38 (default sweep 0.34, shadow 0.3, runner 0.38) */
+  /** group opacity, capped at 0.38 (default sweep 0.38, shadow 0.3, cast 0.38, runner 0.38) */
   strength?: number;
   /** clip outline (an SVG path d) instead of the box, e.g. the prop's own silhouette */
   clipD?: string;
@@ -301,7 +312,7 @@ const HeldTravelBands: React.FC<{
   from: 'left' | 'right'; gain: number;
 }> = ({f, x, y, w, h, mode, period, seed, color, strength, clipD, rx, path, from, gain}) => {
   if (gain <= 0) return null;
-  const per = period ?? (mode === 'shadow' ? 3.2 : mode === 'runner' ? 1.2 : 1.5);
+  const per = period ?? (mode === 'shadow' ? 3.2 : mode === 'runner' ? 1.2 : mode === 'cast' ? 3.2 : 1.5);
   const u = travelPhase(f, per, seed);
   const op = Math.min(0.38, (strength ?? (mode === 'shadow' ? 0.3 : 0.38)) * Math.min(1, gain));
   const id = `heldtravel-${mode}-${Math.round(x)}-${Math.round(y)}-${Math.round(seed * 100)}`;
@@ -325,6 +336,39 @@ const HeldTravelBands: React.FC<{
           const [cx, cy] = along(pts, dir > 0 ? u : 1 - u);
           return <circle cx={cx} cy={cy} r={r * 2.4} fill={col} opacity={0.12} style={style} />;
         })()}
+      </g>
+    );
+  }
+
+  if (mode === 'cast') {
+    // One soft oval, darkest at its core and fading to nothing, wandering on a 1:2 Lissajous inside the
+    // box (x once and y twice per loop) so its speed never reaches zero and it never leaves the prop.
+    // The oval leans along its travel a little and breathes in size, the way a shadow of a moving
+    // thing does; nothing in it is straight, so no edge or lit strip can read as a reflection.
+    const col = color ?? '#1d1a26';
+    const a = 2 * Math.PI * u;
+    const cx = x + w / 2 + dir * w * 0.3 * Math.sin(a);
+    const cy = y + h / 2 + h * 0.24 * Math.sin(2 * a + h01(seed, 4.1) * 6.28);
+    const breathe = 1 + 0.12 * Math.sin(a * 3 + seed);
+    const rx2 = Math.max(w, h) * 0.42 * breathe, ry2 = Math.min(w, h) * 0.46 * breathe;
+    const tilt = 18 * Math.cos(a) * dir;
+    return (
+      <g opacity={op} style={style}>
+        <defs>
+          <clipPath id={`${id}-c`}>
+            {clipD ? <path d={clipD} /> : <rect x={x} y={y} width={w} height={h} rx={rx} />}
+          </clipPath>
+          <radialGradient id={`${id}-g`} cx={0.5} cy={0.5} r={0.5}>
+            <stop offset={0} stopColor={col} stopOpacity={1} />
+            <stop offset={0.35} stopColor={col} stopOpacity={0.94} />
+            <stop offset={0.72} stopColor={col} stopOpacity={0.4} />
+            <stop offset={1} stopColor={col} stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        <g clipPath={`url(#${id}-c)`} style={style}>
+          <ellipse cx={cx} cy={cy} rx={rx2} ry={ry2} fill={`url(#${id}-g)`} style={style}
+            transform={`rotate(${tilt} ${cx} ${cy})`} />
+        </g>
       </g>
     );
   }
