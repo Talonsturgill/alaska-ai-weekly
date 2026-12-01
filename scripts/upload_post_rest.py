@@ -28,6 +28,7 @@ ROUTES = {
     'facebook-pages': ('/uploadposts/facebook/pages', {'profile'}),
     'linkedin-pages': ('/uploadposts/linkedin/pages', {'profile'}),
     'tiktok-settings': ('/uploadposts/tiktok/settings', {'profile'}),
+    'pinterest-boards': ('/uploadposts/pinterest/boards', {'profile'}),
     'history': ('/uploadposts/history', {'page', 'limit'}),
     'status': ('/uploadposts/status', {'request_id', 'job_id'}),
     'media': ('/uploadposts/media', {'user', 'platform', 'page_urn', 'limit', 'cursor'}),
@@ -49,6 +50,11 @@ OPTIONS = {
         'selfDeclaredMadeForKids', 'brand_content_toggle', 'brand_organic_toggle',
         'disable_comment', 'disable_duet', 'disable_stitch',
         'made_with_ai',
+        'threads_topic_tag', 'threads_is_made_with_ai', 'threads_alt_text',
+        'bluesky_alt_text', 'bluesky_tags',
+        'pinterest_board_id', 'pinterest_description', 'pinterest_alt_text', 'pinterest_link',
+        'pinterest_cover_image_key_frame_time',
+        'telegram_disable_notification', 'discord_alt_text',
     },
     'photos': {
         'description', 'first_comment', 'media_type', 'facebook_media_type',
@@ -57,6 +63,10 @@ OPTIONS = {
         'auto_add_music', 'is_ai_generated', 'brand_content_toggle',
         'brand_organic_toggle', 'disable_comment',
         'x_thread_image_layout', 'made_with_ai',
+        'threads_topic_tag', 'threads_is_made_with_ai',
+        'bluesky_alt_text', 'bluesky_gallery', 'bluesky_tags',
+        'pinterest_board_id', 'pinterest_description', 'pinterest_alt_text', 'pinterest_link',
+        'telegram_disable_notification', 'discord_alt_text',
     },
     'document': {'description', 'target_linkedin_page_id', 'visibility'},
 }
@@ -125,21 +135,28 @@ def x_weight(text):
     return total
 
 
+def owner_copy_problems(text, label):
+    """The owner's standing rules for anything published under their name."""
+    problems = []
+    if X_ANY_URL.search(text):
+        problems.append(label + ' must carry no link or domain')
+    for char, name in X_BANNED_CHARACTERS.items():
+        if char in text:
+            problems.append(label + ' contains a ' + name)
+    if re.search(r'\bpattern', text, re.I):
+        problems.append(label + ' uses the word pattern')
+    if X_NOT_THIS_THAT.search(text):
+        problems.append(label + ' uses the "it is not X, it is Y" construction')
+    return problems
+
+
 def x_copy_problems(text):
     problems = []
     if not isinstance(text, str) or not text.strip():
         return ['X post needs text']
     if x_weight(text) > X_MAX_WEIGHT:
         problems.append('X post is over 280 weighted characters')
-    if X_ANY_URL.search(text):
-        problems.append('X post must carry no link or domain')
-    for char, name in X_BANNED_CHARACTERS.items():
-        if char in text:
-            problems.append('X post contains a ' + name)
-    if re.search(r'\bpattern', text, re.I):
-        problems.append('X post uses the word pattern')
-    if X_NOT_THIS_THAT.search(text):
-        problems.append('X post uses the "it is not X, it is Y" construction')
+    problems += owner_copy_problems(text, 'X post')
     if len(re.findall(r'(?<!\w)#\w+', text)) > 1:
         problems.append('X post carries more than one hashtag')
     return problems
@@ -191,6 +208,269 @@ def x_contract(platform, placement, kind, media, title, options):
                 'X video over 140 s, the free-account limit')
 
 
+# Threads, Bluesky, Pinterest, Telegram and Discord (owner, December 1st, 2026). Each is one more
+# feed destination, posted after every other platform and only when `connected` shows that
+# platform bound to this profile and not needing reauthorization. Limits come from the
+# Upload-Post docs read December 1st, 2026 (upload-photo, upload-video, photo-requirements,
+# video-requirements, upload-text) and are rounded down where a doc is vague. The post text is
+# the manifest `title`; a platform `*_title` override is refused, so the checked text is the
+# text that posts.
+MB = 1000 * 1000
+NEW_PLATFORMS = ('threads', 'bluesky', 'pinterest', 'telegram', 'discord')
+NEW_PLATFORM_NAMES = {'threads': 'Threads', 'bluesky': 'Bluesky', 'pinterest': 'Pinterest',
+                      'telegram': 'Telegram', 'discord': 'Discord'}
+BRAND_SITE = 'https://alaskaaihq.com/'
+NEW_PLATFORM_LIMITS = {
+    # text: post text limit in `measure` units (code points never undercount graphemes, and
+    # Telegram counts UTF-16 units). images: per post. alt: per alt text, None for no alt text.
+    'threads': {'text': 500, 'measure': 'chars', 'images': 20, 'image_bytes': 8 * MB,
+                'image_types': {'.jpg', '.jpeg', '.png'}, 'video_seconds': (0, 300),
+                'video_bytes': 1000 * MB, 'video_types': {'.mp4', '.mov'}, 'alt': 1000},
+    'bluesky': {'text': 300, 'measure': 'chars', 'images': 10, 'image_bytes': 10 * MB,
+                'image_types': {'.jpg', '.jpeg', '.png', '.webp'}, 'video_seconds': (1, 600),
+                'video_bytes': 300 * MB, 'video_types': {'.mp4', '.mpeg', '.webm', '.mov'}, 'alt': 1000},
+    'pinterest': {'text': 100, 'measure': 'chars', 'images': 5, 'image_bytes': 20 * MB,
+                  'image_types': {'.jpg', '.jpeg', '.png', '.webp'}, 'video_seconds': (4, 900),
+                  'video_bytes': 2000 * MB, 'video_types': {'.mp4', '.mov', '.m4v'}, 'alt': 500},
+    'telegram': {'text': 1024, 'measure': 'utf16', 'images': 10, 'image_bytes': 10 * MB,
+                 'image_types': {'.jpg', '.jpeg', '.png', '.webp'}, 'video_seconds': (0, None),
+                 'video_bytes': 50 * MB, 'video_types': {'.mp4', '.mov'}, 'alt': None},
+    # Discord's own cap is the server's upload limit, 10 MB on a server without boosts, and it
+    # counts the whole message, so the image cap is also the total for all attachments.
+    'discord': {'text': 2000, 'measure': 'chars', 'images': 10, 'image_bytes': 10 * MB,
+                'image_types': {'.jpg', '.jpeg', '.png', '.webp'}, 'video_seconds': (0, None),
+                'video_bytes': 10 * MB, 'video_types': {'.mp4', '.mov', '.webm'}, 'alt': 1024},
+}
+PINTEREST_DESCRIPTION_MAX = 500
+PINTEREST_IMAGE_BOX = ((600, 900), (2000, 3000))
+NEW_PLATFORM_OPTIONS = {
+    'threads': {'photos': {'threads_topic_tag', 'threads_is_made_with_ai'},
+                'video': {'threads_topic_tag', 'threads_is_made_with_ai', 'threads_alt_text'}},
+    'bluesky': {'photos': {'bluesky_alt_text', 'bluesky_gallery', 'bluesky_tags'},
+                'video': {'bluesky_alt_text', 'bluesky_tags'}},
+    'pinterest': {'photos': {'pinterest_board_id', 'pinterest_description', 'pinterest_alt_text',
+                             'pinterest_link'},
+                  'video': {'pinterest_board_id', 'pinterest_description', 'pinterest_alt_text',
+                            'pinterest_link', 'pinterest_cover_image_key_frame_time'}},
+    'telegram': {'photos': {'telegram_disable_notification'},
+                 'video': {'telegram_disable_notification'}},
+    'discord': {'photos': {'discord_alt_text'}, 'video': {'discord_alt_text'}},
+}
+NEW_OPTIONS = set().union(*(names for kinds in NEW_PLATFORM_OPTIONS.values() for names in kinds.values()))
+ALT_SEPARATORS = {'bluesky': '||', 'discord': '|'}  # one alt text per image, in order
+NEW_BANNED_WORDS = re.compile(r'\b(?:gaps?|matters|patterns?)\b', re.I)
+MONTHS = r'(?:January|February|March|April|May|June|July|August|September|October|November|December)'
+BARE_DATE = re.compile(r'\b' + MONTHS + r'\.?\s+\d{1,2}(?!\d|st\b|nd\b|rd\b|th\b)')
+DAY_FIRST_DATE = re.compile(r'\b\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?' + MONTHS + r'\b')
+
+
+def copy_length(text, measure):
+    import unicodedata
+    if measure == 'utf16':
+        return len(text.encode('utf-16-le')) // 2
+    return len(unicodedata.normalize('NFC', text))
+
+
+def new_copy_problems(text, label, edition_id, limit=None, measure='chars', hashtags=1):
+    """The owner's rules for anything published under their name, plus the brand's own."""
+    if not isinstance(text, str) or not text.strip():
+        return [label + ' needs text']
+    problems = []
+    if limit is not None and copy_length(text, measure) > limit:
+        problems.append('%s is over %d characters' % (label, limit))
+    problems += owner_copy_problems(text, label)
+    if NEW_BANNED_WORDS.search(text):
+        problems.append(label + ' uses a banned word (gap, matters, pattern)')
+    if re.search(r'\bcannot\b', text, re.I):
+        problems.append(label + " writes cannot, write can't")
+    if re.search(r'@\[|\]\(urn:', text):
+        problems.append('organization tags belong only in LinkedIn text, not ' + label)
+    if BARE_DATE.search(text) or DAY_FIRST_DATE.search(text):
+        problems.append(label + ' writes a date without the ordinal, month first ("August 10th")')
+    year = edition_id[:4] if isinstance(edition_id, str) and re.match(r'\d{4}-', edition_id) else None
+    if year and re.search(r'\b' + MONTHS + r'\s+\d{1,2}(?:st|nd|rd|th),?\s+' + year + r'\b', text):
+        problems.append(label + ' writes the current year after a date')
+    if hashtags is not None and len(re.findall(r'(?<!\w)#\w+', text)) > hashtags:
+        problems.append('%s carries more than %d hashtag' % (label, hashtags))
+    return problems
+
+
+def probe_values(path, entries, label):
+    """ffprobe, failing closed: a missing, hung or unreadable probe refuses the post."""
+    try:
+        result = subprocess.run(['ffprobe', '-v', 'error', *entries,
+                                 '-of', 'default=noprint_wrappers=1:nokey=1', str(path)],
+                                capture_output=True, text=True, timeout=60, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        raise ValueError(label + ' could not be probed') from None
+    if result.returncode:
+        raise ValueError(label + ' could not be probed')
+    return result.stdout.split()
+
+
+def media_seconds(path, name):
+    values = probe_values(path, ['-show_entries', 'format=duration'], name + ' video duration')
+    try:
+        seconds = float(values[0])
+    except (IndexError, ValueError):
+        raise ValueError(name + ' video duration could not be probed') from None
+    require(seconds == seconds and 0 < seconds < float('inf'), name + ' video duration could not be probed')
+    return seconds
+
+
+def image_size(path, name):
+    values = probe_values(path, ['-select_streams', 'v:0', '-show_entries', 'stream=width,height'],
+                          name + ' image size')
+    try:
+        width, height = int(values[0]), int(values[1])
+    except (IndexError, ValueError):
+        raise ValueError(name + ' image size could not be probed') from None
+    return width, height
+
+
+def new_platform_contract(platform, placement, kind, media, title, options, edition_id):
+    """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place; refuse their
+    options anywhere else."""
+    if platform not in NEW_PLATFORMS:
+        require(not (options.keys() & NEW_OPTIONS),
+                'Threads, Bluesky, Pinterest, Telegram or Discord options on another platform')
+        return
+    name, limits = NEW_PLATFORM_NAMES[platform], NEW_PLATFORM_LIMITS[platform]
+    require(placement == 'feed', name + ' has no Story placement')
+    require(kind in {'photos', 'video'}, name + ' takes photos or one video, not a document')
+    # The post stands alone: no reply or comment is sent on these platforms.
+    options.pop('first_comment', None)
+    extra = options.keys() - NEW_PLATFORM_OPTIONS[platform][kind]
+    require(not extra, 'unsupported %s option: %s' % (name, ', '.join(sorted(extra))))
+
+    def check(text, label, limit=None, measure='chars', hashtags=1):
+        problems = new_copy_problems(text, label, edition_id, limit, measure, hashtags)
+        require(not problems, '; '.join(problems))
+
+    check(title, 'Pinterest title' if platform == 'pinterest' else name + ' post',
+          limits['text'], limits['measure'])
+    for key in ('threads_is_made_with_ai', 'bluesky_gallery', 'telegram_disable_notification'):
+        require(key not in options or type(options[key]) is bool, key + ' must be true or false')
+    if platform == 'pinterest':
+        board = options.get('pinterest_board_id')
+        require(isinstance(board, str) and bool(re.fullmatch(r'[0-9]{1,32}', board)),
+                'Pinterest needs the brand board ID from the connected check')
+        if 'pinterest_description' in options:
+            check(options['pinterest_description'], 'Pinterest description', PINTEREST_DESCRIPTION_MAX)
+        require(options.get('pinterest_link', BRAND_SITE) == BRAND_SITE, 'the Pinterest link must be ' + BRAND_SITE)
+        options['pinterest_link'] = BRAND_SITE
+        frame = options.get('pinterest_cover_image_key_frame_time')
+        require(frame is None or (type(frame) is int and 0 <= frame <= 900),
+                'pinterest_cover_image_key_frame_time must be whole seconds into the video')
+    if 'threads_topic_tag' in options:
+        tag = options['threads_topic_tag']
+        require(isinstance(tag, str) and 1 <= len(tag) <= 50 and not re.search(r'[.&]', tag),
+                'threads_topic_tag must be 1 to 50 characters with no period or ampersand')
+        check(tag, 'Threads topic tag', hashtags=None)
+    if 'bluesky_tags' in options:
+        tags = options['bluesky_tags']
+        parts = [part.strip() for part in tags.split(',')] if isinstance(tags, str) else []
+        require(0 < len(parts) <= 8 and all(re.fullmatch(r'#?\S{1,64}', part) for part in parts),
+                'bluesky_tags must be 1 to 8 comma-separated tags of up to 64 characters, no spaces')
+        check(tags, 'Bluesky tags', hashtags=None)
+    alt_key = platform + '_alt_text'
+    if alt_key in options:
+        value = options[alt_key]
+        require(isinstance(value, str), alt_key + ' must be text')
+        separator = ALT_SEPARATORS.get(platform) if kind == 'photos' else None
+        parts = value.split(separator) if separator else [value]
+        require(len(parts) <= len(media), alt_key + ' has more entries than media')
+        for part in parts:
+            check(part, name + ' alt text', limits['alt'], hashtags=None)
+    if kind == 'photos':
+        require(len(media) <= limits['images'], '%s takes at most %d images per post' % (name, limits['images']))
+        total, sizes = 0, set()
+        for item in media:
+            path = Path(item['path'])
+            require(path.suffix.lower() in limits['image_types'],
+                    '%s images must be %s' % (name, ', '.join(sorted(limits['image_types']))))
+            size = path.stat().st_size
+            total += size
+            require(size <= limits['image_bytes'], '%s image over %d MB' % (name, limits['image_bytes'] // MB))
+            if platform == 'pinterest':
+                width, height = image_size(path, name)
+                (low_w, low_h), (high_w, high_h) = PINTEREST_IMAGE_BOX
+                require(low_w <= width <= high_w and low_h <= height <= high_h,
+                        'Pinterest images must be 600x900 to 2000x3000 pixels')
+                sizes.add((width, height))
+        require(len(sizes) <= 1, 'a Pinterest carousel needs images of one size')
+        if platform == 'discord':
+            require(total <= limits['image_bytes'], 'Discord attachments over 10 MB in total')
+        if platform == 'bluesky' and len(media) > 4:
+            require(options.get('bluesky_gallery', True) is True, 'more than 4 Bluesky images needs bluesky_gallery')
+            options['bluesky_gallery'] = True
+    else:
+        path = Path(media[0]['path'])
+        require(path.suffix.lower() in limits['video_types'],
+                '%s video must be %s' % (name, ', '.join(sorted(limits['video_types']))))
+        require(path.stat().st_size <= limits['video_bytes'],
+                '%s video over %d MB' % (name, limits['video_bytes'] // MB))
+        low, high = limits['video_seconds']
+        seconds = media_seconds(path, name)
+        require(seconds >= low, '%s video under %d s' % (name, low))
+        require(high is None or seconds <= high, '%s video over %s s' % (name, high))
+
+
+def pick_pinterest_board(response):
+    """The one board named like the brand, or None and the reason."""
+    boards = response.get('boards') if isinstance(response, dict) else None
+    if not isinstance(boards, list):
+        return None, 'Pinterest boards could not be read'
+
+    def key(board):
+        name = board.get('name')
+        return re.sub(r'[^a-z0-9]', '', name.lower()) if isinstance(name, str) else ''
+    valid = [board for board in boards if isinstance(board, dict)
+             and re.fullmatch(r'[0-9]{1,32}', str(board.get('id', '')))]
+    exact = [board for board in valid if key(board) in {'alaskaai', 'alaskaaihq'}]
+    close = [board for board in valid if key(board).startswith('alaskaai')]
+    for group in (exact, close):
+        if len(group) == 1:
+            return str(group[0]['id']), group[0]['name']
+        if len(group) > 1:
+            return None, 'more than one Pinterest board is named like the brand'
+    return None, 'no Pinterest board named like the brand (Alaska AI)'
+
+
+def account_status(users, user):
+    """Which new platforms have an account bound to this profile. Anything unclear is not connected."""
+    profiles = users.get('profiles') if isinstance(users, dict) else None
+    matches = [p for p in profiles if isinstance(p, dict) and p.get('username') == user] if isinstance(profiles, list) else []
+    result = {}
+    for platform in NEW_PLATFORMS:
+        name = NEW_PLATFORM_NAMES[platform]
+        if len(matches) != 1:
+            result[platform] = {'state': 'NOT_CONNECTED', 'reason': 'profile %s not found once in users' % user}
+            continue
+        profile = matches[0]
+        accounts = profile.get('social_accounts')
+        account = accounts.get(platform) if isinstance(accounts, dict) else None
+        if not (isinstance(account, dict) and account) and not (isinstance(account, str) and account.strip()):
+            result[platform] = {'state': 'NOT_CONNECTED', 'reason': 'no %s account on profile %s' % (name, user)}
+        elif profile.get('reauth_required') is True or (isinstance(account, dict) and account.get('reauth_required') is True):
+            result[platform] = {'state': 'NOT_CONNECTED', 'reason': '%s needs reauthorization' % name}
+        else:
+            result[platform] = {'state': 'CONNECTED'}
+    return result
+
+
+def new_platform_status(users, user, boards=None):
+    """Which new platforms the bound profile can post to now; Pinterest also needs a brand board."""
+    result = account_status(users, user)
+    if result['pinterest']['state'] == 'CONNECTED':
+        board_id, detail = pick_pinterest_board(boards)
+        if board_id:
+            result['pinterest'] = {'state': 'CONNECTED', 'board_id': board_id, 'board_name': detail}
+        else:
+            result['pinterest'] = {'state': 'NO_BOARD', 'reason': detail}
+    return result
+
+
 def linkedin_mentions(platform, title, options):
     """Organization tags (owner, November 30th, 2026) only in LinkedIn text, only from the
     verified registry with the Page's exact name. Any other platform gets plain text."""
@@ -216,7 +496,7 @@ def build(manifest):
     require(manifest['user'] == user, 'profile does not match repository')
     require(isinstance(manifest['edition_id'], str) and manifest['edition_id'].strip(), 'edition ID required')
     platform, placement, kind = (manifest[k] for k in ('platform', 'placement', 'media_type'))
-    require(platform in {'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube', 'x'}, 'unsupported platform')
+    require(platform in {'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube', 'x', *NEW_PLATFORMS}, 'unsupported platform')
     require(placement in {'feed', 'story'}, 'unsupported placement')
     require(type(manifest['segment_index']) is int and manifest['segment_index'] >= 0, 'invalid segment index')
     require(placement == 'story' or manifest['segment_index'] == 0, 'feed segment index must be zero')
@@ -257,6 +537,7 @@ def build(manifest):
             options.setdefault('first_comment', SUBSCRIBE_CTA % {
                 'facebook': 'fb', 'instagram': 'ig', 'youtube': 'yt'}[platform])
     x_contract(platform, placement, kind, media, manifest['title'], options)
+    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'])
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
@@ -362,6 +643,8 @@ def read(route, query, send=transport):
         require(query.get('profile_username') in {'alaska_ai', 'default'}, 'bound profile required')
     if route == 'tiktok-settings':
         require(bool(query.get('profile')), 'TikTok profile required')
+    if route == 'pinterest-boards':
+        require(query.get('profile') in {'alaska_ai', 'default'}, 'bound profile required')
     if route == 'media':
         require(bool(query.get('user')) and bool(query.get('platform')), 'media user and platform required')
         if query['platform'] == 'linkedin':
@@ -414,7 +697,8 @@ def compact_receipt(info):
                     url = urlsplit(item)
                     host = (url.hostname or '').lower()
                     allowed = ('facebook.com', 'instagram.com', 'linkedin.com', 'tiktok.com', 'youtube.com', 'youtu.be',
-                               'x.com', 'twitter.com')
+                               'x.com', 'twitter.com', 'threads.net', 'threads.com', 'bsky.app', 'pinterest.com',
+                               'pin.it', 't.me', 'discord.com')
                     if (url.scheme == 'https' and not url.username and not url.password and
                             any(host == domain or host.endswith('.' + domain) for domain in allowed)
                             and redact(item) == item):
@@ -478,6 +762,18 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
     return info
 
 
+def connected_status(user, send=transport):
+    """Read users (and Pinterest boards when Pinterest is connected). Never writes."""
+    status, users = read('users', {}, send=send)
+    require(200 <= status < 300, 'users read failed with HTTP %d' % status)
+    result = account_status(users, user)
+    boards = None
+    if result['pinterest']['state'] == 'CONNECTED':
+        status, response = read('pinterest-boards', {'profile': user}, send=send)
+        boards = response if 200 <= status < 300 else None
+    return new_platform_status(users, user, boards)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -488,6 +784,8 @@ def main():
     post.add_argument('--manifest', required=True)
     post.add_argument('--receipt-dir', required=True)
     post.add_argument('--dry-run', action='store_true')
+    connected = sub.add_parser('connected', help='Read-only: which of Threads, Bluesky, Pinterest, Telegram and Discord can post now')
+    connected.add_argument('--repository', required=True, choices=BRANDS)
     state = sub.add_parser('state')
     state.add_argument('--repository', required=True, choices=BRANDS)
     state.add_argument('--edition-id')
@@ -499,6 +797,9 @@ def main():
             if args.initialize:
                 store.initialize()
             print(canonical(store.records(args.edition_id)))
+            return 0
+        if args.command == 'connected':
+            print(canonical(connected_status(BRANDS[args.repository][0])))
             return 0
         if args.command == 'read':
             pairs = [item.split('=', 1) for item in args.query]

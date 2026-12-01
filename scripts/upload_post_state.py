@@ -77,7 +77,8 @@ def validate_result(result):
                     and not parsed.password and not parsed.fragment,
                     'durable post URL must be public HTTPS without credentials')
             hosts = {'facebook.com', 'fb.watch', 'linkedin.com', 'instagram.com', 'tiktok.com', 'youtube.com', 'youtu.be',
-                     'x.com', 'twitter.com'}
+                     'x.com', 'twitter.com', 'threads.net', 'threads.com', 'bsky.app', 'pinterest.com', 'pin.it',
+                     't.me', 'discord.com'}
             require(any(parsed.hostname == host or parsed.hostname.endswith('.' + host) for host in hosts),
                     'durable post URL must belong to an authorized social platform')
             require(not any(any(word in key.lower() for word in ('token', 'signature', 'credential', 'secret', 'password', 'apikey', 'api_key')) or key.lower() == 'sig'
@@ -126,7 +127,8 @@ class GitState:
                 'invalid edition identity')
         require(identity['user'] == ('alaska_ai' if '/alaska' in self.repository else 'default'),
                 'delivery profile mismatch')
-        require(identity['platform'] in {'facebook', 'instagram', 'linkedin', 'tiktok', 'youtube', 'x'}, 'invalid delivery platform')
+        require(identity['platform'] in {'facebook', 'instagram', 'linkedin', 'tiktok', 'youtube', 'x',
+                                         'threads', 'bluesky', 'pinterest', 'telegram', 'discord'}, 'invalid delivery platform')
         require(identity['placement'] in {'feed', 'story'}, 'invalid delivery placement')
         require(type(identity['segment_index']) is int and identity['segment_index'] >= 0, 'invalid delivery segment')
         return dict(identity)
