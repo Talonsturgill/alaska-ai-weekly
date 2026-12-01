@@ -1,0 +1,16 @@
+An AI that predicts avalanches on Turnagain Pass? Not quite, and that's the story.
+The Chugach avalanche center in Girdwood set daily Turnagain forecasts to start November twenty-eighth.
+Forecasters rate the danger on five levels, Low to Extreme.
+Andrew Schauer of the center and John Sykes, also of Simon Fraser, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it.
+It learned from Turnagain forecasts back to December twenty oh nine, and three weather stations on the pass.
+It's built to go second. The forecaster enters the day's avalanche problems, then the model answers in odds.
+On seasons it never saw, it scored seventy-three to seventy-nine percent by elevation, on a weighted measure where copying yesterday scored sixty-three to sixty-eight.
+In the paper's example, November thirtieth, twenty twenty-three, it gave Considerable fifty-two percent in the alpine, not the forecaster's call.
+Who was right? The paper doesn't say, and humans aren't a perfect yardstick.
+Since twenty twenty-one the forecaster on duty re-grades the day before, and band by band the forecast held up over ninety percent.
+Now the hard part. Extreme appears once in its record, February eighteenth, twenty ten, a day outside the test seasons, so the test never asked.
+It's unvalidated beyond Turnagain Pass and skips travel advice.
+A model can bias decisions if it replaces, rather than checks, an independent assessment, the authors warn. So they say rate first.
+Used that way, it can flag a day rated unlike similar conditions, but not set the rating.
+It's meant to capture the institutional knowledge of avalanche centers, for new forecasters and veterans checking biases.
+So that example was never a verdict. By design the forecaster goes first, the archive second.

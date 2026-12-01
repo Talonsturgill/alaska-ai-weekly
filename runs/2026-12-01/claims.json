@@ -1,0 +1,402 @@
+{
+ "run_date": "2026-12-01",
+ "fact_check_verdict": "PASS WITH FIXES. One adversarial validator read the ISSW 2026 paper (rendered pages 1 to 4 against the extracted text, Fig. 3 values read), the CNFAIC November 24th news posts and issw2026.com; independent confirmation of the paper in the Montana State ISSW proceedings index. Fixes applied: forecasts and the motorized area are announcements (set to start, opening), issuance unconfirmed; 'presented' changed to 'in the proceedings'; Sykes's dual affiliation; the tool's forecaster-first order is design, not current practice; 73 to 79 is weighted F1 per elevation band; the authors' 'similar' comparison now always ships with the per-band human 91 to 93 (c30); persistence already 63 to 68 (c31); Nov 30, 2023 is the paper's worked example; Extreme once in this dataset; travel advice keeps its conditional scope. No independent news coverage found.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "The Chugach avalanche center in Girdwood forecasts avalanche danger for Turnagain Pass.",
+   "on_screen": "CHUGACH AVALANCHE CENTER · GIRDWOOD",
+   "source": "https://www.cnfaic.org/",
+   "second_source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "verbatim_source": "\"Chugach National Forest Avalanche Center, Girdwood, AK, USA\"",
+   "requires": [
+    "the center is a Forest Service partner public avalanche center, never call it a state agency"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "The center set its daily Turnagain Pass forecasts to start November 28th.",
+   "on_screen": "DAILY FORECASTS SET TO START NOVEMBER 28TH",
+   "source": "https://www.cnfaic.org/news/",
+   "second_source": "https://www.cnfaic.org/",
+   "verbatim_source": "\"Our daily avalanche forecasts for Turnagain Pass will begin on Saturday, November, 28.\"",
+   "requires": [
+    "announced November 24th, issuance unconfirmed, say set to start or scheduled"
+   ]
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "Its winter motorized area was set to open to snowmachines November 25th.",
+   "on_screen": "TURNAGAIN MOTORIZED AREA · OPENING TO SNOWMACHINES",
+   "source": "https://www.cnfaic.org/news/",
+   "second_source": "https://www.cnfaic.org/",
+   "verbatim_source": "\"The Turnagain Pass winter motorized area opens tomorrow November 25th!\"",
+   "requires": [
+    "the motorized area, not the whole pass"
+   ]
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "Forecasters rate the danger on a five-level public scale, from low to extreme.",
+   "on_screen": "5 DANGER LEVELS · LOW TO EXTREME",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"the five-level North American Public Avalanche Danger Scale (NAPADS)\" and \"the five danger classes (Low–Extreme)\"",
+   "requires": []
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "The authors write that the rating still involves a large degree of subjective judgment.",
+   "on_screen": "\"A LARGE DEGREE OF SUBJECTIVE JUDGMENT\" · PER THE AUTHORS",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"there remains a large degree of subjective judgment based on professional experience\"",
+   "requires": [
+    "attribute to the paper's authors"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "Andrew Schauer of the center and John Sykes, of the center and Simon Fraser University, built a machine learning tool to suggest the daily rating.",
+   "on_screen": "SCHAUER AND SYKES · CHUGACH AVALANCHE CENTER · SIMON FRASER UNIVERSITY",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"Andrew Schauer1*, John Sykes1,2 ... 1 Chugach National Forest Avalanche Center, Girdwood, AK, USA 2 Simon Fraser University Avalanche Research Program\"",
+   "requires": [
+    "never gender either author, use surnames",
+    "Sykes holds both affiliations"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "Their paper is in the proceedings of this fall's International Snow Science Workshop in Whistler.",
+   "on_screen": "SNOW SCIENCE WORKSHOP PROCEEDINGS · WHISTLER · FALL 2026",
+   "source": "https://www.issw2026.com/",
+   "second_source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "verbatim_source": "issw2026.com: \"join us in whistler Sept 28 - oct 2, 2026\"; PDF filename SchauerSykes_ISSW2026",
+   "requires": [
+    "conference proceedings paper, not a peer-reviewed journal article, never say presented"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "It learned from Turnagain Pass forecasts going back to December 2009.",
+   "on_screen": "FORECASTS · DECEMBER 2009 TO APRIL 2025",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"trained using avalanche forecast and weather station data from the Chugach National Forest Avalanche Center (CNFAC) Turnagain Pass forecast zone from December 2009 through April 2025\"",
+   "requires": [
+    "sixteen winters, 2009 to 2010 through 2024 to 2025"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "And from three weather stations on the pass.",
+   "on_screen": "3 WEATHER STATIONS ON THE PASS",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://www.cnfaic.org/",
+   "verbatim_source": "\"weather station data taken from three weather stations on Turnagain Pass: the Sunburst weather station is situated above treeline at 1,158 m (3,800 ft), Seattle Ridge at 731 m (2,400 ft), and Turnagain Pass SNOTEL at 573 m (1,880 ft)\"",
+   "requires": []
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "The highest, Sunburst, sits above treeline at thirty-eight hundred feet.",
+   "on_screen": "SUNBURST · 3,800 FT",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://www.cnfaic.org/",
+   "verbatim_source": "\"the Sunburst weather station is situated above treeline at 1,158 m (3,800 ft)\"",
+   "requires": []
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "It's built so a forecaster enters the day's avalanche problems first, and the model then returns the odds of each danger level.",
+   "on_screen": "BUILT FOR FORECASTER INPUT FIRST · MODEL RETURNS ODDS",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"the forecaster first specifies today's avalanche problems, then the model returns a danger-class probability distribution. It is not a weather-only nowcast.\"",
+   "requires": [
+    "intended use by design, never show it running in this season's forecasts",
+    "never draw the model reading weather alone"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "Of two models tried, gradient boosting did better.",
+   "on_screen": "XGBOOST BEAT THE SOM ENSEMBLE",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"The XGB model had higher performance statistics in at all three elevation bands\"",
+   "requires": []
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "Tested on whole seasons it never saw, it agreed with the forecasters' ratings seventy-three to seventy-nine percent, depending on elevation, by the authors' weighted measure.",
+   "on_screen": "73 TO 79% WEIGHTED · BY ELEVATION BAND · HELD-OUT SEASONS",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"73% to 79% weighted accuracy for XGB\" and \"randomly selecting entire seasons to be withheld as test data\"",
+   "requires": [
+    "weighted F1 per elevation band, keep the range, never a simple hit rate"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "Both models beat simply copying yesterday's rating.",
+   "on_screen": "BOTH BEAT \"SAME AS YESTERDAY\"",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"both performed better than the persistence baseline\" and \"a persistence forecast baseline (yesterday's danger rating)\"",
+   "requires": [
+    "never describe the margin over copying yesterday as large"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "Since 2021 the forecaster on duty grades the day before.",
+   "on_screen": "SINCE 2021 · YESTERDAY'S RATING, RE-GRADED",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"The CNFAC has been reassessing forecasts since Nov. 2021. This involves a daily assessment in which the forecaster on duty assigns an observed danger rating for the previous forecast period.\"",
+   "requires": []
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary",
+   "spoken": "Across three hundred forty-one re-graded days, the forecast matched the re-grade at every elevation eighty-three percent of the time.",
+   "on_screen": "83% · 341 DAYS RE-GRADED · EVERY ELEVATION",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"For the 341 human forecasts with reassessment data ... The reassessed danger ratings agreed with the predicted danger ratings at all elevation bands for 83% of the days.\"",
+   "requires": [
+    "83 is all three bands at once; per band it is 91 to 93; never compare 83 to 73 to 79 as like for like without saying the authors make that comparison"
+   ]
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary",
+   "spoken": "The authors call the model's accuracy similar to that human agreement.",
+   "on_screen": "\"PERFORMED SIMILARLY\" · PER THE AUTHORS",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"The XGB model performed similarly to daily CNFAC forecast/reassessment agreement rates (73% to 79% weighted accuracy for XGB vs. 83% daily agreement for human forecasters).\"",
+   "requires": [
+    "attribute to the authors",
+    "must ship with c30, never imply the model equals the forecasters"
+   ]
+  },
+  {
+   "id": "c18",
+   "status": "verified-primary",
+   "spoken": "In one worked example in the paper, for November 30th, 2023, it gave a fifty-two percent chance of Considerable in the alpine.",
+   "on_screen": "PAPER'S EXAMPLE · NOVEMBER 30TH, 2023 · ALPINE · CONSIDERABLE 52%",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"Figure 4: Model-predicted danger ratings for Nov. 30, 2023 ... the model predicts a 52% likelihood of Considerable danger in the Alpine, 70% likelihood at Treeline, and 52% likelihood Below Treeline.\"",
+   "requires": [
+    "a worked example from the paper's figure, not a live forecast"
+   ]
+  },
+  {
+   "id": "c19",
+   "status": "verified-primary",
+   "spoken": "The human's alpine rating that day wasn't the model's top pick.",
+   "on_screen": "HUMAN'S CALL WASN'T THE MODEL'S TOP PICK · ALPINE",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"For this day, the human-issued danger rating in the alpine did not correspond with the maximum likelihood danger rating from the model output.\"",
+   "requires": [
+    "the paper does not say which was right or what the human issued; never draw either as correct"
+   ]
+  },
+  {
+   "id": "c20",
+   "status": "verified-primary",
+   "spoken": "The authors warn a model can bias decisions if it replaces, rather than checks, an independent assessment.",
+   "on_screen": "\"REPLACES, RATHER THAN CHECKS\" · THE RISK, PER THE AUTHORS",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"Introducing predictive models into the forecasting workflow can bias decision-making if the model output replaces, rather than checks, an independent assessment.\"",
+   "requires": [
+    "attribute to the authors"
+   ]
+  },
+  {
+   "id": "c21",
+   "status": "verified-primary",
+   "spoken": "So they recommend forecasters make their own rating before they look, and use the tool only as a consistency check.",
+   "on_screen": "RATE FIRST · THEN CHECK",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"We recommend that forecasters complete their own CMAH-based rating before consulting the tool, and use the output only as a consistency check against historical practice.\"",
+   "requires": [
+    "a recommendation, never say the center uses it this season (not stated)"
+   ]
+  },
+  {
+   "id": "c22",
+   "status": "verified-primary",
+   "spoken": "Used that way, the authors write, the model can flag days that diverge from how similar conditions have been rated, without becoming the source of the rating.",
+   "on_screen": "CAN FLAG DAYS THAT DIVERGE · NOT THE SOURCE OF THE RATING",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"the model can surface patterns in the archive and flag days that diverge from how similar conditions have been rated, without becoming the source of the rating itself.\"",
+   "requires": [
+    "modal verb can"
+   ]
+  },
+  {
+   "id": "c23",
+   "status": "verified-primary",
+   "spoken": "In the Turnagain Pass forecasts the model learned from, Extreme danger appears exactly once, February 18th, 2010.",
+   "on_screen": "EXTREME · ONCE IN THE 2009 TO 2025 RECORD · FEBRUARY 18TH, 2010",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"Extreme danger occurred only once in the record (18 February 2010) and is absent from the test seasons.\"",
+   "requires": [
+    "once in this dataset, not once in history"
+   ]
+  },
+  {
+   "id": "c24",
+   "status": "verified-primary",
+   "spoken": "That day isn't in the seasons it was tested on.",
+   "on_screen": "NOT IN THE TEST SEASONS",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"absent from the test seasons\"",
+   "requires": [
+    "never claim the model would miss an Extreme day, only that the test never asked"
+   ]
+  },
+  {
+   "id": "c25",
+   "status": "verified-primary",
+   "spoken": "It hasn't been validated anywhere but Turnagain Pass.",
+   "on_screen": "TURNAGAIN PASS ONLY · NOT VALIDATED ELSEWHERE",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"The model was trained using weather and avalanche forecast data from Turnagain Pass, and has not been validated for other forecast zones.\"",
+   "requires": []
+  },
+  {
+   "id": "c26",
+   "status": "verified-primary",
+   "spoken": "And it leaves out travel advice, which the authors say is often the deciding factor when the other signals point to different ratings.",
+   "on_screen": "NO TRAVEL ADVICE · \"OFTEN THE DETERMINING FACTOR\"",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"neither tool incorporates Travel Advice into the danger rating assessment. This key component of NAPADS is often the determining factor\"",
+   "requires": [
+    "keep the conditional scope"
+   ]
+  },
+  {
+   "id": "c27",
+   "status": "verified-primary",
+   "spoken": "The goal, they write, is to capture the institutional knowledge of avalanche centers.",
+   "on_screen": "\"CAPTURE THE INSTITUTIONAL KNOWLEDGE\" · PER THE AUTHORS",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"leverage modern machine learning methods and archived forecast data to capture the institutional knowledge of avalanche centers\"",
+   "requires": []
+  },
+  {
+   "id": "c28",
+   "status": "verified-primary",
+   "spoken": "To support newer forecasters, and help seasoned ones spot their own biases.",
+   "on_screen": "CAN HELP NEWER FORECASTERS · AND SEASONED ONES' BIASES · AN AIM",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"which can support the decisions of newer forecasters and help seasoned practitioners identify personal biases in their forecasts\"",
+   "requires": [
+    "modal verb can, a stated aim, not a result"
+   ]
+  },
+  {
+   "id": "c29",
+   "status": "verified-primary",
+   "spoken": "The model shows its uncertainty as a spread of odds, not one answer.",
+   "on_screen": "A SPREAD OF ODDS · NOT ONE ANSWER · SHAPE ILLUSTRATIVE",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "verbatim_source": "\"Rather than simply displaying the suggested danger rating for the day, we provide a histogram that shows the likelihood distribution for the danger rating given the current conditions\"",
+   "requires": [
+    "the paper gives only one worked example's odds, any other column heights are illustrative and say so"
+   ]
+  },
+  {
+   "id": "c30",
+   "status": "verified-primary",
+   "spoken": "Elevation by elevation, the forecasters matched their own re-grades over ninety percent of the time.",
+   "on_screen": "HUMANS VS THEIR RE-GRADE · 91 TO 93% PER BAND",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "verbatim_source": "\"the human-predicted danger ratings matched the human-reassessed danger rating for 93% of the days in the alpine, 91% at treeline, and 92% below treeline\"",
+   "requires": [
+    "per band, comparable in scope to the model's per-band range"
+   ]
+  },
+  {
+   "id": "c31",
+   "status": "verified-primary",
+   "spoken": "Simply copying yesterday's rating already scored sixty-three to sixty-eight percent.",
+   "on_screen": "COPYING YESTERDAY · 63% TO 68%",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "verbatim_source": "field: \"Figure 3 'All' column, persistence 0.63 alpine, 0.67 treeline, 0.68 below treeline (weighted F1)\"",
+   "requires": [
+    "the same weighted measure as the model's 73 to 79"
+   ]
+  },
+  {
+   "id": "c32",
+   "status": "verified-primary",
+   "spoken": "Per band, the better model scored 79 in the alpine, 73 at treeline and 73 below treeline.",
+   "on_screen": "ALPINE 79 · TREELINE 73 · BELOW TREELINE 73",
+   "source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "second_source": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "verbatim_source": "field: \"Figure 3 'All' column, XGB 0.79 alpine, 0.73 treeline, 0.73 below treeline (weighted F1)\"",
+   "requires": [
+    "weighted F1, read from Figure 3 by the validator against the rendered page"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "fact": "The companion CMAH dashboard uses 32,518 forecasts over 14 seasons from 24 U.S. avalanche centers",
+   "reason": "second tool, off the story question"
+  },
+  {
+   "id": "r2",
+   "fact": "The authors used Claude and Grok to help generate code, reviewed by hand",
+   "reason": "a distracting aside; risks implying the model is a chatbot"
+  },
+  {
+   "id": "r3",
+   "fact": "Seattle Ridge 2,400 ft and Turnagain Pass SNOTEL 1,880 ft",
+   "reason": "density; the three-station claim covers them"
+  },
+  {
+   "id": "r4",
+   "fact": "Per-band forecaster vs re-grade agreement 93, 91, 92 percent",
+   "reason": "kept in c16 requires; one figure on screen"
+  }
+ ],
+ "cut": []
+}

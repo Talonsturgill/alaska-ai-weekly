@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 0,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.98,
+    "heard": "An AI that predicts avalanches on turnigan pass? Not quite, and that's the story. The Chewgatch Avalanche Center in Gurdwood set daily turnigan forecasts to start November 28th. Forecasters rate the danger on five levels, low to extreme. Andrew Shower of the Center and John Sykes, also of Simon Frazier, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it. It learned from turnigan forecasts back to December 2009 and three weather stations on the pass. It's built to go second. The forecaster enters the day's avalanche problems, then the model answers in odds. On seasons it never saw, it scored 73 to 79 percent by elevation. On a weighted measure, we're copying yesterday, scored 63 to 68. In the paper's example, November 30th, 2023, it gave considerable 52 percent in the Alpine, not the forecasters call. Who was right? The paper doesn't say, and humans aren't a perfect yardstick. Since 2021, the forecaster on duty re-grades the day before and banned by band, the forecast held up over 90 percent. Now the hard part. Extreme appears once in its record, February 18th, 2010, a day outside the test seasons, so the test never asked. It's unvalidated beyond turnigan pass and skips travel advice. A model can bias decisions if it replaces rather than checks an independent assessment, the author's warn, so they say rate first. Used that way, it can flag a day rated unlike similar conditions, but not set the rating. It's meant to capture the institutional knowledge of avalanche centers for new forecasters and veterans checking biases. So that example was never a verdict. By design, the forecaster goes first, the archive second.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.04,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 4.27,
+        "voiced_frac": 0.47,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 125.76,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 125.76,
+    "in_target_band": true,
+    "selection": "in the 112-130s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (2 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 37,
+    "seconds": 26.76,
+    "runtime_s": 125.28,
+    "share": 0.2136,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.28
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.98,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.978,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.975,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

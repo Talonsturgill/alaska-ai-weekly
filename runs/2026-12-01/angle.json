@@ -1,0 +1,29 @@
+{
+ "thesis": "The Chugach avalanche center's machine learning tool doesn't predict avalanches, it learned the seasons since December 2009 of the center's own Turnagain Pass danger ratings, and its authors built it to go second: the forecaster rates first, the model answers with odds and can flag a day rated unlike similar days, without becoming the rating.",
+ "falsifiability": "False if the paper showed the model rating from weather alone (2.2 says 'It is not a weather-only nowcast', c11), the model's output issued as the rating (Discussion recommends rate first then check, c21), or the model not beating 'same as yesterday' (3.1 says both beat persistence, c14). Sections checked by three analysts: Abstract, 1, 2.2, 2.3, 3.1, 3.2, 4, 5, Figure 4 caption.",
+ "supporting_facts": [
+  "It learns the center's own judgment. Turnagain forecasts December 2009 to April 2025 and three stations on the pass, the highest Sunburst above treeline at 3,800 ft (c8, c9, c10); the aim is to capture institutional knowledge (c27).",
+  "It goes second and speaks in odds. The forecaster enters the day's problems first and the model returns odds over five levels (c11, c4, c29); the authors warn about a model that replaces rather than checks and recommend rating first (c20, c21, c22).",
+  "It's good enough to ask. On held-out seasons it agreed with forecasters 73 to 79 percent by the authors' weighted measure, beat copying yesterday, and the authors call it similar to the 83 percent at which forecasters' own calls matched their next-day re-grade at every elevation (c13, c14, c15, c16, c17)."
+ ],
+ "counterpoint": "Trained on human ratings, it inherits the subjective record it audits (c5). Its rarest, highest-stakes case, Extreme, appears once in the record, February 18th, 2010, and the test seasons never asked about it (c23, c24). It's Turnagain Pass only (c25), leaves out travel advice, often the deciding factor (c26), and rate-first is a recommendation, not a lock; nothing says it is in use this season (c21). Full scene in Act 3, phrased as 'the test never asked', never 'it would miss'.",
+ "stance": "celebratory",
+ "valence_defense": "A small Girdwood center turned its own archive into a credible tool and designed it with more humility than most AI products. Two of three analysts called it celebratory and the third mixed only from limits the authors state themselves. The film credits the design plainly, gives the limits a fair scene and never implies deployment.",
+ "who_it_serves": "Newer forecasters at a small Alaska center, seasoned ones checking for drift (c28), and through them the riders and snowmachiners on Turnagain Pass, open to motorized use since November 25th with daily forecasts since November 28th (c2, c3).",
+ "second_movement": "On November 30th, 2023 the model gave 52 percent Considerable in the alpine and the human's alpine call wasn't its top pick (c18, c19). The paper doesn't say who was right. That disagreement is the product working: a flagged day handed back to a person (c22). And the humans aren't a perfect gold standard either, matching their own next-day re-grade at every elevation 83 percent of the time (c16).",
+ "cross_challenge": {
+  "A_skeptic_fair": "'A mirror of 15 years of judgment' is supported and kills the naive 'AI predicts avalanches' frame, but 'just a mirror' undersells a tool near human self-agreement; mixed valence rests only on authors' own caveats.",
+  "B_enthusiast": "Strongest on who it serves and the archive becoming a tool, but risks implying help to newer forecasters is measured (it is an aim, c28) and the peg implying deployment.",
+  "C_design_reader": "Most interesting and best supported: the design (rate first, odds not verdict, benchmarked against self-audit) is the story. Weak spot: rate-first is advice, which A and B's Act 3 supplies."
+ },
+ "runners_up": [
+  {
+   "angle": "B, the archive becomes every forecaster's memory",
+   "why_lost": "Leans on an aim the paper doesn't measure; kept as the who-it-serves beat."
+  },
+  {
+   "angle": "A, a mirror not an oracle, mixed",
+   "why_lost": "Kept as the opening correction (it predicts the rating, not avalanches) and the Act 3 test; as a spine it undersells the design."
+  }
+ ]
+}

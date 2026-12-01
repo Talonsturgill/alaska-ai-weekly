@@ -1,0 +1,2449 @@
+{
+  "run_date": "2026-12-01",
+  "slug": "goes-second",
+  "title": "Goes Second",
+  "concept": "The Chugach avalanche center set its daily Turnagain Pass forecasts to start November 28th. Andrew Schauer and John Sykes's paper in the fall 2026 snow science workshop proceedings builds a machine learning tool trained on the center's Turnagain forecasts since December 2009 and three weather stations on the pass. It suggests the danger rating, it doesn't predict avalanches, and it's built to go second: the forecaster enters the day's problems, the model answers in odds. On held-out seasons it scored 73 to 79 percent by elevation on a weighted measure where copying yesterday scored 63 to 68, while forecasters' own re-grades held up 91 to 93 percent per band. Extreme appears once in its record, February 18th, 2010, outside the test seasons. It's unvalidated beyond Turnagain and skips travel advice, and the authors warn against a model that replaces rather than checks. Drawn from a forecaster's gloved hands and rating card in a snow pit, the office and the paper's blueprint pages, with CORE, a squat opaque packed-snow core whose winter strata are the archive, used on the paper's pages and in illustrative sets (the pit, a test track, a snow bench, a map edge), a SAME AS YESTERDAY photocopier, and a stack of winter discs from which a probe lifts some test discs and leaves the black-banded one.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 125.28,
+  "fingerprint": {
+    "pov": "eye-level-immersive",
+    "motion_vector": "vertical-rise",
+    "hero_treatment": "data-as-subject",
+    "layout": "fullbleed-split",
+    "register": "editorial-schematic",
+    "palette": "Turnagain alpenglow: peach-rose #F3B79E ridgelines under dusty periwinkle #8E93C4 and a plum zenith #4B3B63, powder #F5F1EA with lilac #C9C1DB, conifer #22463A, ink #241E2E linework; CORE opaque packed powder, rime #EAF0F2 strata; the five public danger hues only for ratings and odds, on parchment backers; the forecaster's parka lagoon #3A8A8F with a peach rim; the rating card parchment #FFF6E3",
+    "camera_strategy": "rise-reveal",
+    "light_story": "dawn-backlight",
+    "metaphor": "a packed-snow core made of old forecast pages that answers in odds only after the forecaster tears off the problems strip, split into winter discs where one black-banded disc never got tested, and a rating card that ends face up on top"
+  },
+  "signature_shot": 10,
+  "palette": "Turnagain alpenglow: peach-rose #F3B79E ridgelines under dusty periwinkle #8E93C4 and a plum zenith #4B3B63, powder #F5F1EA with lilac #C9C1DB, conifer #22463A, ink #241E2E linework; CORE opaque packed powder, rime #EAF0F2 strata; the five public danger hues only for ratings and odds, on parchment backers; the forecaster's parka lagoon #3A8A8F with a peach rim; the rating card parchment #FFF6E3",
+  "divergence_note": "Against the last four films: 11-30 winter blue hour on a flat Yukon-Kuskokwim strip with a chrome kitchen timer, a snail, airliners and a courtroom; 11-29 an August late morning in green aspens with a magenta Cub line; 11-28 a warm umber drafting den with an ultramarine pen on a light table; 11-27 an apricot storm evening on a sedge ridge with a faced glass instrument. This film is a steep alpine pass and a timber forecast office under peach-rose alpenglow with lilac snow shade, a soft round snow-core hero made of the archive itself, and the only saturated colours are the five public danger hues. Honest overlaps: 11-30 was also winter snow (here vertical peaks and lilac shade, not flat tundra and slate); 11-27 also drew a model's numbers as columns (here rounded snow columns on one shared scale beside the humans', never a projected range).",
+  "treatment": {
+    "title": "Goes Second",
+    "summary": "out/dispatch/treatment.md (the Explainer, with grafts)",
+    "judge_reasoning": "Judge reasoning. A snow core made of past forecast seasons shows the thesis (it learned the center's own ratings, not the mountain) with the sound off, in the place's own imagery, and its signature shot (a probe lifting out the held-out season discs while the one black Extreme stripe stays behind) is the Act 3 test as a single picture. Grafts: the Dramatist's order of operations (the forecaster's card goes in first, the core waits, flags down); the Comedian's and everyone's SAME AS YESTERDAY photocopier losing the race; the Enthusiast's winter ptarmigan on the Sunburst mast and its \"goes first, answers second\" button."
+  },
+  "angle": {
+    "thesis": "The Chugach avalanche center's machine learning tool doesn't predict avalanches, it learned the seasons since December 2009 of the center's own Turnagain Pass danger ratings, and its authors built it to go second: the forecaster rates first, the model answers with odds and can flag a day rated unlike similar days, without becoming the rating.",
+    "falsifiability": "False if the paper showed the model rating from weather alone (2.2 says 'It is not a weather-only nowcast', c11), the model's output issued as the rating (Discussion recommends rate first then check, c21), or the model not beating 'same as yesterday' (3.1 says both beat persistence, c14). Sections checked by three analysts: Abstract, 1, 2.2, 2.3, 3.1, 3.2, 4, 5, Figure 4 caption.",
+    "supporting_facts": [
+      "It learns the center's own judgment. Turnagain forecasts December 2009 to April 2025 and three stations on the pass, the highest Sunburst above treeline at 3,800 ft (c8, c9, c10); the aim is to capture institutional knowledge (c27).",
+      "It goes second and speaks in odds. The forecaster enters the day's problems first and the model returns odds over five levels (c11, c4, c29); the authors warn about a model that replaces rather than checks and recommend rating first (c20, c21, c22).",
+      "It's good enough to ask. On held-out seasons it agreed with forecasters 73 to 79 percent by the authors' weighted measure, beat copying yesterday, and the authors call it similar to the 83 percent at which forecasters' own calls matched their next-day re-grade at every elevation (c13, c14, c15, c16, c17)."
+    ],
+    "counterpoint": "Trained on human ratings, it inherits the subjective record it audits (c5). Its rarest, highest-stakes case, Extreme, appears once in the record, February 18th, 2010, and the test seasons never asked about it (c23, c24). It's Turnagain Pass only (c25), leaves out travel advice, often the deciding factor (c26), and rate-first is a recommendation, not a lock; nothing says it is in use this season (c21). Full scene in Act 3, phrased as 'the test never asked', never 'it would miss'.",
+    "stance": "celebratory",
+    "valence_defense": "A small Girdwood center turned its own archive into a credible tool and designed it with more humility than most AI products. Two of three analysts called it celebratory and the third mixed only from limits the authors state themselves. The film credits the design plainly, gives the limits a fair scene and never implies deployment.",
+    "who_it_serves": "Newer forecasters at a small Alaska center, seasoned ones checking for drift (c28), and through them the riders and snowmachiners on Turnagain Pass, open to motorized use since November 25th with daily forecasts since November 28th (c2, c3).",
+    "second_movement": "On November 30th, 2023 the model gave 52 percent Considerable in the alpine and the human's alpine call wasn't its top pick (c18, c19). The paper doesn't say who was right. That disagreement is the product working: a flagged day handed back to a person (c22). And the humans aren't a perfect gold standard either, matching their own next-day re-grade at every elevation 83 percent of the time (c16).",
+    "cross_challenge": {
+      "A_skeptic_fair": "'A mirror of 15 years of judgment' is supported and kills the naive 'AI predicts avalanches' frame, but 'just a mirror' undersells a tool near human self-agreement; mixed valence rests only on authors' own caveats.",
+      "B_enthusiast": "Strongest on who it serves and the archive becoming a tool, but risks implying help to newer forecasters is measured (it is an aim, c28) and the peg implying deployment.",
+      "C_design_reader": "Most interesting and best supported: the design (rate first, odds not verdict, benchmarked against self-audit) is the story. Weak spot: rate-first is advice, which A and B's Act 3 supplies."
+    },
+    "runners_up": [
+      {
+        "angle": "B, the archive becomes every forecaster's memory",
+        "why_lost": "Leans on an aim the paper doesn't measure; kept as the who-it-serves beat."
+      },
+      {
+        "angle": "A, a mirror not an oracle, mixed",
+        "why_lost": "Kept as the opening correction (it predicts the rating, not avalanches) and the Act 3 test; as a spine it undersells the design."
+      }
+    ]
+  },
+  "claim_map": {
+    "1": [
+      "narration"
+    ],
+    "2": [
+      "narration"
+    ],
+    "3": [
+      "narration"
+    ],
+    "4": [
+      "c1"
+    ],
+    "5": [
+      "c3"
+    ],
+    "6": [
+      "c2"
+    ],
+    "7": [
+      "c4"
+    ],
+    "8": [
+      "c4"
+    ],
+    "9": [
+      "c6"
+    ],
+    "44": [
+      "c6"
+    ],
+    "10": [
+      "c5"
+    ],
+    "11": [
+      "c7"
+    ],
+    "12": [
+      "c6"
+    ],
+    "13": [
+      "c8"
+    ],
+    "14": [
+      "c9"
+    ],
+    "15": [
+      "c10"
+    ],
+    "16": [
+      "c11"
+    ],
+    "17": [
+      "c11"
+    ],
+    "18": [
+      "c29"
+    ],
+    "19": [
+      "c13"
+    ],
+    "20": [
+      "c13",
+      "c32",
+      "c12"
+    ],
+    "21": [
+      "c31",
+      "c14"
+    ],
+    "22": [
+      "c18"
+    ],
+    "23": [
+      "c18"
+    ],
+    "24": [
+      "c19"
+    ],
+    "25": [
+      "c19"
+    ],
+    "26": [
+      "c19"
+    ],
+    "27": [
+      "c15"
+    ],
+    "28": [
+      "c30"
+    ],
+    "30": [
+      "c8"
+    ],
+    "31": [
+      "c23"
+    ],
+    "32": [
+      "c24"
+    ],
+    "33": [
+      "c24"
+    ],
+    "34": [
+      "c25"
+    ],
+    "35": [
+      "c26"
+    ],
+    "36": [
+      "c20",
+      "c5"
+    ],
+    "47": [
+      "c20"
+    ],
+    "37": [
+      "c21"
+    ],
+    "38": [
+      "c22"
+    ],
+    "39": [
+      "c22"
+    ],
+    "40": [
+      "c22"
+    ],
+    "41": [
+      "c27"
+    ],
+    "42": [
+      "c28"
+    ],
+    "43": [
+      "c19",
+      "c22"
+    ],
+    "48": [
+      "c21"
+    ],
+    "49": [
+      "c21"
+    ],
+    "51": [
+      "narration"
+    ],
+    "52": [
+      "c20"
+    ]
+  },
+  "hook": {
+    "pattern": "anomaly-question",
+    "frame1": "Top-down on a snow-pit shelf at alpenglow, a gloved hand already driving a pencil across a label reading PREDICTS AVALANCHES? on a clipboard",
+    "headline": "PREDICTS AVALANCHES? NOT QUITE",
+    "motion_by_s": 0.2,
+    "loopback": "Frame 1 pins a pencilled rating card face-down under a clip in a snow pit; the last shot turns that same card face up on the paper's page with CORE's odds slip tucked behind it."
+  },
+  "open_loop": {
+    "plant_t": 6.29,
+    "pay_t": 118.96,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "clip",
+    "what": "What does the card pinned face-down in the snow pit say, and where does the AI's answer go? Planted as the glove flips a pencilled card face-down under the clip; paid when the same card finally turns face up on the paper's page, the human's pencilled rating on top, a dashed AS DESIGNED odds slip beside it."
+  },
+  "open_loop_2": {
+    "plant_t": 56.52,
+    "pay_t": 105.26,
+    "what": "Who was right on November 30th, 2023? Planted as a furled flag on a stake drops into the pencil cup under the example day card, then bursts open WHO WAS RIGHT? between the 52 column and an anonymous face-down archive slip; left standing unanswered; paid when CORE raises the same flag over one generic day that sits apart from similar days and a hand takes it, CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING: a disagreement is for checking, not a verdict."
+  },
+  "throughline": {
+    "object": "the rating card",
+    "lands_in_button": "the card face up on the paper's page, the human's pencilled rating on top and CORE's odds slip tucked behind it",
+    "states": [
+      {
+        "at_s": 6.29,
+        "state": "T0 undated, already pencilled, pinned face-down under the clip in the snow pit, its PROBLEMS back up"
+      },
+      {
+        "at_s": 40.39,
+        "state": "T1 still face-down while a glove traces its PROBLEMS back as a dashed blueprint copy into CORE"
+      },
+      {
+        "at_s": 71.28,
+        "state": "T2 on the wall board next morning, RE-GRADED stamped on its back"
+      },
+      {
+        "at_s": 94.63,
+        "state": "T3 face-down as the map's legend, the TRAVEL ADVICE tab on its back lit out of CORE's reach"
+      },
+      {
+        "at_s": 103.27,
+        "state": "T4 held flat under a glove while a ghost CORE that tried to mark it breaks apart"
+      },
+      {
+        "at_s": 118.96,
+        "state": "T5 face up at last on the paper's blank blueprint page, the human's pencilled rating on top, a dashed AS DESIGNED odds slip beside it"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 8.3,
+      "type": "scale-pullback",
+      "what": "from the clipboard in the snow pit the view swings out to the whole pass and the highway",
+      "hold_s": 0.7
+    },
+    {
+      "t": 31.12,
+      "type": "build-on",
+      "what": "the falling pages pack layer by layer into CORE, 2009 at the bottom to 2025 on top",
+      "hold_s": 0.6
+    },
+    {
+      "t": 49.326,
+      "type": "morph-to-chart",
+      "what": "CORE's band bars fill to 79, 73 and 73 on one shared scale",
+      "hold_s": 0.6
+    },
+    {
+      "t": 76.03,
+      "type": "morph-to-chart",
+      "what": "the humans' per-band columns rise to 91 to 93 above CORE's on the same scale",
+      "hold_s": 0.6
+    },
+    {
+      "t": 87.71,
+      "type": "build-on",
+      "what": "the probe lifts the test discs out and the one black-banded disc stays",
+      "hold_s": 0.7
+    },
+    {
+      "t": 91.7,
+      "type": "scale-pullback",
+      "what": "from the disc to a true map of the Kenai ringed by wands around Turnagain Pass",
+      "hold_s": 0.6
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 0.8
+      },
+      {
+        "line": 5,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "line": 9,
+        "offset": 0.0,
+        "level": 0.85
+      },
+      {
+        "line": 10,
+        "offset": 0.0,
+        "level": 1.15
+      },
+      {
+        "line": 12,
+        "offset": 0.0,
+        "level": 0.85
+      },
+      {
+        "line": 13,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "at_s": 118.36,
+        "level": 0.35
+      },
+      {
+        "at_s": 119.46,
+        "level": 1.0
+      },
+      {
+        "line": 15,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "from_end": 0.4,
+        "level": 0.0
+      }
+    ],
+    "ambience": "wind",
+    "build_steps": 4,
+    "dip_at": 118.46,
+    "riser_at": 89.99,
+    "silence_at": 118.46,
+    "payoff_at": 118.96,
+    "button_pattern": "callback",
+    "interrupt_at": 80.16,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "Not quite",
+      "vo_line": 0,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "overhead",
+      "stage": "snowpit-shelf",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "riseWith",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "the clipboard at x540 y980",
+      "means": "Top-down on a snow-pit shelf, a gloved hand slaps PREDICTS AVALANCHES? on a clipboard, strikes it through on NOT QUITE, and pins an undated rating card face-down under the clip",
+      "ambient": "wind over a snow pit, spindrift",
+      "hero": {
+        "name": "gloved hand + pencil + clipboard + rating card",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the hand and card 55%, secondary the label 25%, tertiary the pit wall 20%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-8.300"
+    },
+    {
+      "title": "The pass",
+      "vo_line": 1,
+      "framing": "wide-establish",
+      "scale": "extreme-wide",
+      "height": "eye",
+      "stage": "the-pass",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "landscape-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "whip-pan",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the pass at x540 y940",
+      "means": "Up out of the pit and along the Seward Highway through the pass, a snowmachine on the motorized slope, the timber office, and a trailhead board flipping to its November 28th slot",
+      "ambient": "high wind, a far snowmachine",
+      "hero": {
+        "name": "the pass + highway + snowmachine + forecast board",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary the pass 50%, secondary the board 30%, tertiary the snowmachine 20%"
+      },
+      "id": 2,
+      "start_s": 8.3,
+      "t": "8.300-14.700"
+    },
+    {
+      "title": "Five levels",
+      "vo_line": 2,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "office",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "data-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "push-in",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the forecaster and card at x540 y980",
+      "means": "In the Girdwood office the forecaster switches on the lamp and the wall poster's five danger blocks pop out green to black",
+      "ambient": "a quiet office, a lamp hum",
+      "hero": {
+        "name": "forecaster + danger poster + office",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the poster 50%, secondary the forecaster 35%, tertiary the window 15%"
+      },
+      "id": 3,
+      "start_s": 14.7,
+      "t": "14.700-19.800"
+    },
+    {
+      "title": "The paper",
+      "vo_line": 3,
+      "framing": "push-detail",
+      "scale": "close",
+      "height": "eye",
+      "stage": "office-desk",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "structure-as-subject",
+      "camera": "craneDown",
+      "transition_in": "focus-pull",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the desk and pit at x540 y1000",
+      "means": "The paper lands with its two name tabs, a past forecaster's pencil wobbles over a blank archive card, a PROCEEDINGS stamp lands and years of old forecast pages stream out the window",
+      "ambient": "a quiet office",
+      "hero": {
+        "name": "paper + pencil + stamp + forecast pages",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the paper 45%, secondary the pages 35%, tertiary the pencil 20%"
+      },
+      "id": 4,
+      "start_s": 19.8,
+      "t": "19.800-31.120"
+    },
+    {
+      "title": "Packed from pages",
+      "vo_line": 4,
+      "framing": "data-panel",
+      "scale": "medium",
+      "height": "low",
+      "stage": "pass-snowpit",
+      "pov": "cross-section-cutaway",
+      "layout": "stacked-layers",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "single-organic-hero",
+      "camera": "craneDown",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "CORE and the masts at x540 y960",
+      "means": "In a snow pit on the pass the pages pack into CORE, a squat layered snow core, and three station cables run down from masts at three heights, Sunburst at 3,800 ft",
+      "ambient": "wind over a snow pit",
+      "hero": {
+        "name": "CORE + station cables + Sunburst mast + snow pit",
+        "parts": 50,
+        "zones": 3,
+        "detail_note": "primary CORE 55%, secondary the cables 30%, tertiary the mast 15%"
+      },
+      "id": 5,
+      "start_s": 31.12,
+      "t": "31.120-37.680"
+    },
+    {
+      "title": "Goes second",
+      "vo_line": 5,
+      "framing": "two-up",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "paper-blueprint",
+      "pov": "exploded-diagram",
+      "layout": "fullbleed-split",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "morph",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "CORE and the forecaster at x540 y1020",
+      "means": "CORE flattens into its own diagram as the paper's blueprint page turns over it, waits, a glove traces the card back's PROBLEMS lines as a dashed copy into its slot while the real card stays face-down, and five snow columns of odds grow, shape illustrative",
+      "ambient": "a quiet office",
+      "hero": {
+        "name": "CORE + forecaster + snow columns",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the columns 45%, secondary CORE 35%, tertiary the card 20%"
+      },
+      "id": 6,
+      "start_s": 37.68,
+      "t": "37.680-45.280"
+    },
+    {
+      "title": "The race",
+      "vo_line": 6,
+      "framing": "data-panel",
+      "scale": "wide",
+      "height": "ground",
+      "stage": "snow-track",
+      "pov": "instrument-screen",
+      "layout": "grid-modular",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "data-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "whip-pan",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the bars at x540 y900",
+      "means": "On a snow track of held-out season hurdles CORE's band bars rise to 79, 73 and 73 while the photocopier of yesterday's sheet jams and stops a little lower at 63 to 68",
+      "ambient": "wind over a snow track",
+      "hero": {
+        "name": "CORE + photocopier + band bars + hurdles",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the bars 50%, secondary CORE 30%, tertiary the copier 20%"
+      },
+      "id": 7,
+      "start_s": 45.28,
+      "t": "45.280-56.520"
+    },
+    {
+      "title": "The example",
+      "vo_line": 7,
+      "framing": "two-up",
+      "scale": "close",
+      "height": "eye",
+      "stage": "archive-corkboard",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "data-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "hard-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the column and card at x540 y980",
+      "means": "An archive page for November 30th, 2023 slams onto a corkboard, one orange column rises to 52, an anonymous slip flips face-down beside it, and a WHO WAS RIGHT? flag bursts open and stays unanswered",
+      "ambient": "a quiet office",
+      "hero": {
+        "name": "orange column + face-down card + flag",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the column 45%, secondary the card 35%, tertiary the flag 20%"
+      },
+      "id": 8,
+      "start_s": 56.52,
+      "t": "56.520-71.280"
+    },
+    {
+      "title": "Re-graded",
+      "vo_line": 9,
+      "framing": "data-panel",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "office-wall-morning",
+      "pov": "instrument-screen",
+      "layout": "grid-modular",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "data-as-subject",
+      "camera": "riseWith",
+      "transition_in": "crossfade",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the columns at x540 y920",
+      "means": "Next morning RE-GRADED is stamped on the face-down card's back and the humans' per-band columns rise to 91 to 93 above CORE's 73 to 79 on one shared scale",
+      "ambient": "a quiet morning office",
+      "hero": {
+        "name": "forecaster + stamp + human columns + rating card",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the bars 55%, secondary the stamp 25%, tertiary the quote card 20%"
+      },
+      "id": 9,
+      "start_s": 71.28,
+      "t": "71.280-80.160"
+    },
+    {
+      "title": "The one disc",
+      "vo_line": 10,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "low",
+      "stage": "snow-bench-grey",
+      "pov": "exploded-diagram",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "structure-as-subject",
+      "camera": "craneDown",
+      "transition_in": "graphic-match",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the disc stack at x540 y1000",
+      "means": "Under a flat grey sky CORE splits into winter discs on a snow bench, a probe lifts out some test discs and the one black-banded 2010 disc stays, an empty question tag swinging on it",
+      "ambient": "flat wind over snow",
+      "hero": {
+        "name": "season disc stack + probe + black-banded disc",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary the black disc 50%, secondary the probe 30%, tertiary the stack 20%"
+      },
+      "id": 10,
+      "start_s": 80.16,
+      "t": "80.160-91.700"
+    },
+    {
+      "title": "Only here",
+      "vo_line": 11,
+      "framing": "map-territory",
+      "scale": "wide",
+      "height": "overhead",
+      "stage": "kenai-map",
+      "pov": "top-down-map",
+      "layout": "map-territory",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "landscape-as-subject",
+      "camera": "orbitReveal",
+      "transition_in": "map-travel",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "Turnagain Pass at x540 y940",
+      "means": "On a true map of the Kenai, marker wands ring Turnagain Pass, and the face-down card pinned as the legend lights the TRAVEL ADVICE tab on its back just out of CORE's reach",
+      "ambient": "high wind",
+      "hero": {
+        "name": "Kenai map + wands + card travel box",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the wands 50%, secondary the map 35%, tertiary the card 15%"
+      },
+      "id": 11,
+      "start_s": 91.7,
+      "t": "91.700-96.600"
+    },
+    {
+      "title": "Replaces or checks",
+      "vo_line": 12,
+      "framing": "alt-vantage",
+      "scale": "medium",
+      "height": "high",
+      "stage": "paper-blueprint-test",
+      "pov": "exploded-diagram",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "craneDown",
+      "transition_in": "hard-cut",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the card at x540 y980",
+      "means": "On the paper's page CORE's strata show the old pencil wobbles inside every layer, a dashed ghost CORE settles over the face-down card and starts marking it, then a glove presses flat on the already-rated card and the ghost breaks apart",
+      "ambient": "a quiet office",
+      "hero": {
+        "name": "CORE strata + ghost outline + gloved hand + rating card",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the strata 45%, secondary the ghost 35%, tertiary the hand 20%"
+      },
+      "id": 12,
+      "start_s": 96.6,
+      "t": "96.600-105.260"
+    },
+    {
+      "title": "The flag",
+      "vo_line": 13,
+      "framing": "two-up",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "paper-night",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "single-organic-hero",
+      "camera": "truckAcross",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "CORE and the flag at x540 y1000",
+      "means": "On the paper's blueprint page under a night lamp CORE raises the same flag over one generic day that sits apart, a dashed blueprint hand takes it and keeps the pencil, a drawer of winter discs opens and a dashed AIM inset shows a newer and a veteran forecaster",
+      "ambient": "a quiet office at night",
+      "hero": {
+        "name": "CORE + flag + blueprint hand + AIM inset",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary CORE 45%, secondary the flag 30%, tertiary the forecasters 25%"
+      },
+      "id": 13,
+      "start_s": 105.26,
+      "t": "105.260-118.960"
+    },
+    {
+      "title": "Second",
+      "vo_line": 15,
+      "framing": "push-detail",
+      "scale": "medium",
+      "height": "high",
+      "stage": "paper-dusk",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "data-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the card at x540 y980",
+      "means": "The card from the snow pit turns face up on the paper's blank blueprint page, a dashed AS DESIGNED odds slip slides in beside it, and the window glows with the pass at dusk",
+      "ambient": "a quiet office at dusk",
+      "hero": {
+        "name": "rating card + archive slip + odds slip + dusk window",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the card 55%, secondary the slip 25%, tertiary the window 20%"
+      },
+      "id": 14,
+      "start_s": 118.96,
+      "t": "118.960-125.280"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "An AI that predicts avalanches on Turnagain Pass? Not quite, and that's the story.",
+      "phrase": "An AI that predicts",
+      "shows": "the forecaster's gloved hand slaps a sticky label reading PREDICTS AVALANCHES? onto a clipboard on the shelf of a snow pit, a pencil already swinging toward it, the pit wall's layers behind, a plate reads PREDICTS AVALANCHES?",
+      "sfx": "slam",
+      "means": "predicts avalanches?",
+      "rehook": "",
+      "draw": {
+        "subject": "the forecaster's gloved hand",
+        "action": "slaps a sticky label reading PREDICTS AVALANCHES? onto a clipboard on the shelf of a snow pit, a pencil already swinging toward it, the pit wall's layers behind",
+        "emotion": "steady",
+        "annotation": "PREDICTS AVALANCHES?"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the forecaster's gloved hand slaps a sticky label reading PREDICTS AVALANCHES? onto a clipboard on the shelf of a snow pit, a pencil already swinging toward it, the pit wall's layers behind, a plate reads PREDICTS AVALANCHES?",
+        "reaction": "spindrift ticks across the clipboard",
+        "ambient": "wind over a snow pit, spindrift"
+      },
+      "t": "0.000-2.110",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 2.11,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 2.11
+      },
+      "offset": 2.11,
+      "vo": "An AI that predicts avalanches on Turnagain Pass? Not quite, and that's the story.",
+      "phrase": "avalanches on Turnagain Pass?",
+      "shows": "the pencil drags back for the strike as a crust of snow breaks off the pit wall, a plate reads TURNAGAIN PASS",
+      "sfx": "scrape",
+      "means": "turnagain pass",
+      "rehook": "",
+      "draw": {
+        "subject": "the pencil",
+        "action": "drags back for the strike as a crust of snow breaks off the pit wall",
+        "emotion": "wry",
+        "annotation": "TURNAGAIN PASS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the pencil drags back for the strike as a crust of snow breaks off the pit wall, a plate reads TURNAGAIN PASS",
+        "reaction": "the crust tumbles down the wall",
+        "ambient": "wind over a snow pit, spindrift"
+      },
+      "kick": true,
+      "t": "2.110-4.750",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 4.75,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 4.75
+      },
+      "offset": 4.75,
+      "vo": "An AI that predicts avalanches on Turnagain Pass? Not quite, and that's the story.",
+      "phrase": "Not quite, and that's",
+      "shows": "the pencil slashes a hard strike line through PREDICTS AVALANCHES? and the clipboard jumps on the snow shelf, a plate reads NOT QUITE",
+      "sfx": "snap",
+      "means": "not quite",
+      "rehook": "",
+      "draw": {
+        "subject": "the pencil",
+        "action": "slashes a hard strike line through PREDICTS AVALANCHES? and the clipboard jumps on the snow shelf",
+        "emotion": "wry",
+        "annotation": "NOT QUITE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the pencil slashes a hard strike line through PREDICTS AVALANCHES? and the clipboard jumps on the snow shelf, a plate reads NOT QUITE",
+        "reaction": "snow puffs off the clipboard",
+        "ambient": "wind over a snow pit, spindrift"
+      },
+      "t": "4.750-6.290",
+      "key": 51
+    },
+    {
+      "id": 4,
+      "shot": 1,
+      "at_s": 6.29,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 6.29
+      },
+      "offset": 6.29,
+      "vo": "An AI that predicts avalanches on Turnagain Pass? Not quite, and that's the story.",
+      "phrase": "that's the story.",
+      "shows": "the forecaster's gloved hand flips an undated rating card face-down under the clip, its back of PROBLEMS lines up, a plate reads THE FORECASTER'S CALL \u00b7 FACE-DOWN",
+      "sfx": "clip",
+      "means": "the forecaster's call \u00b7 face-down",
+      "rehook": "",
+      "draw": {
+        "subject": "the forecaster's gloved hand",
+        "action": "flips an undated rating card face-down under the clip, its back of PROBLEMS lines up",
+        "emotion": "steady",
+        "annotation": "THE FORECASTER'S CALL \u00b7 FACE-DOWN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the forecaster's gloved hand flips an undated rating card face-down under the clip, its back of PROBLEMS lines up, a plate reads THE FORECASTER'S CALL \u00b7 FACE-DOWN",
+        "reaction": "the clip snaps shut",
+        "ambient": "wind over a snow pit, spindrift"
+      },
+      "t": "6.290-8.300",
+      "key": 3
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 8.3,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The Chugach avalanche center in Girdwood set daily Turnagain forecasts to start November twenty-eighth.",
+      "phrase": "The Chugach avalanche center",
+      "shows": "the view swings up out of the pit and tracks along the Seward Highway through the pass to a small timber office with a lit window, a plate reads CHUGACH AVALANCHE CENTER \u00b7 GIRDWOOD",
+      "sfx": "whoosh",
+      "means": "chugach avalanche center \u00b7 girdwood",
+      "rehook": "",
+      "draw": {
+        "subject": "the view",
+        "action": "swings up out of the pit and tracks along the Seward Highway through the pass to a small timber office with a lit window",
+        "emotion": "steady",
+        "annotation": "CHUGACH AVALANCHE CENTER \u00b7 GIRDWOOD"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "the view swings up out of the pit and tracks along the Seward Highway through the pass to a small timber office with a lit window, a plate reads CHUGACH AVALANCHE CENTER \u00b7 GIRDWOOD",
+        "reaction": "a truck's lights crawl along the highway",
+        "ambient": "high wind, a far snowmachine"
+      },
+      "t": "8.300-11.270",
+      "key": 4
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 11.27,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 2.97
+      },
+      "offset": 2.97,
+      "vo": "The Chugach avalanche center in Girdwood set daily Turnagain forecasts to start November twenty-eighth.",
+      "phrase": "Turnagain forecasts to start",
+      "shows": "a snowmachine carves a plume across the motorized slope beside the highway, a plate reads TURNAGAIN MOTORIZED AREA \u00b7 OPENING TO SNOWMACHINES",
+      "sfx": "hum",
+      "means": "turnagain motorized area \u00b7 opening to snowmachines",
+      "rehook": "",
+      "draw": {
+        "subject": "a snowmachine",
+        "action": "carves a plume across the motorized slope beside the highway",
+        "emotion": "eager",
+        "annotation": "TURNAGAIN MOTORIZED AREA \u00b7 OPENING TO SNOWMACHINES"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "a snowmachine carves a plume across the motorized slope beside the highway, a plate reads TURNAGAIN MOTORIZED AREA \u00b7 OPENING TO SNOWMACHINES",
+        "reaction": "its spray drifts and settles",
+        "ambient": "high wind, a far snowmachine"
+      },
+      "t": "11.270-12.730",
+      "key": 5
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 12.73,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 4.43
+      },
+      "offset": 4.43,
+      "vo": "The Chugach avalanche center in Girdwood set daily Turnagain forecasts to start November twenty-eighth.",
+      "phrase": "start November twenty-eighth.",
+      "shows": "a trailhead forecast board flips its top panel down to show an empty dated slot, a plate reads DAILY FORECASTS SET TO START NOVEMBER 28TH",
+      "sfx": "page",
+      "means": "daily forecasts set to start november 28th",
+      "rehook": "",
+      "draw": {
+        "subject": "a trailhead forecast board",
+        "action": "flips its top panel down to show an empty dated slot",
+        "emotion": "steady",
+        "annotation": "DAILY FORECASTS SET TO START NOVEMBER 28TH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c2"
+      ],
+      "choreo": {
+        "primary": "a trailhead forecast board flips its top panel down to show an empty dated slot, a plate reads DAILY FORECASTS SET TO START NOVEMBER 28TH",
+        "reaction": "the panel swings on its hinge",
+        "ambient": "high wind, a far snowmachine"
+      },
+      "t": "12.730-14.700",
+      "key": 6
+    },
+    {
+      "id": 8,
+      "shot": 3,
+      "at_s": 14.7,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Forecasters rate the danger on five levels, Low to Extreme.",
+      "phrase": "Forecasters rate the danger",
+      "shows": "the forecaster, a figure in a lagoon parka with a peach rim pulls the desk lamp's chain on beside a danger-scale poster on the office wall, a plate reads 5 DANGER LEVELS \u00b7 LOW TO EXTREME",
+      "sfx": "click",
+      "means": "5 danger levels \u00b7 low to extreme",
+      "rehook": "",
+      "draw": {
+        "subject": "the forecaster, a figure in a lagoon parka with a peach rim",
+        "action": "pulls the desk lamp's chain on beside a danger-scale poster on the office wall",
+        "emotion": "steady",
+        "annotation": "5 DANGER LEVELS \u00b7 LOW TO EXTREME"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "the forecaster, a figure in a lagoon parka with a peach rim pulls the desk lamp's chain on beside a danger-scale poster on the office wall, a plate reads 5 DANGER LEVELS \u00b7 LOW TO EXTREME",
+        "reaction": "the lamp sways a little",
+        "ambient": "a quiet office, a lamp hum"
+      },
+      "t": "14.700-17.570",
+      "key": 7
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 17.57,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 2.87
+      },
+      "offset": 2.87,
+      "vo": "Forecasters rate the danger on five levels, Low to Extreme.",
+      "phrase": "Low to Extreme.",
+      "shows": "the poster's five boxes pop out of the poster as little blocks one by one, green, yellow, orange, red, black, and land in a row on its ledge, a plate reads 5 DANGER LEVELS \u00b7 LOW TO EXTREME",
+      "sfx": "pop",
+      "means": "5 danger levels \u00b7 low to extreme",
+      "rehook": "",
+      "draw": {
+        "subject": "the poster's five boxes",
+        "action": "pop out of the poster as little blocks one by one, green, yellow, orange, red, black, and land in a row on its ledge",
+        "emotion": "steady",
+        "annotation": "5 DANGER LEVELS \u00b7 LOW TO EXTREME"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "the poster's five boxes pop out of the poster as little blocks one by one, green, yellow, orange, red, black, and land in a row on its ledge, a plate reads 5 DANGER LEVELS \u00b7 LOW TO EXTREME",
+        "reaction": "each block pops as it lands",
+        "ambient": "a quiet office, a lamp hum"
+      },
+      "t": "17.570-19.800",
+      "key": 8
+    },
+    {
+      "id": 10,
+      "shot": 4,
+      "at_s": 19.8,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Andrew Schauer of the center and John Sykes, also of Simon Fraser, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it.",
+      "phrase": "Andrew Schauer of the",
+      "shows": "a bound paper drops onto the desk and its cover flips open to two name tabs, a plate reads SCHAUER AND SYKES \u00b7 CHUGACH AVALANCHE CENTER \u00b7 SIMON FRASER UNIVERSITY",
+      "sfx": "page",
+      "means": "schauer and sykes \u00b7 chugach avalanche center \u00b7 simon fraser university",
+      "rehook": "",
+      "draw": {
+        "subject": "a bound paper",
+        "action": "drops onto the desk and its cover flips open to two name tabs",
+        "emotion": "curious",
+        "annotation": "SCHAUER AND SYKES \u00b7 CHUGACH AVALANCHE CENTER \u00b7 SIMON FRASER UNIVERSITY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "a bound paper drops onto the desk and its cover flips open to two name tabs, a plate reads SCHAUER AND SYKES \u00b7 CHUGACH AVALANCHE CENTER \u00b7 SIMON FRASER UNIVERSITY",
+        "reaction": "loose pages lift",
+        "ambient": "a quiet office"
+      },
+      "t": "19.800-22.950",
+      "key": 9
+    },
+    {
+      "id": 11,
+      "shot": 4,
+      "at_s": 22.95,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 3.15
+      },
+      "offset": 3.15,
+      "vo": "Andrew Schauer of the center and John Sykes, also of Simon Fraser, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it.",
+      "phrase": "Simon Fraser, call that",
+      "shows": "a small university pennant tab is jammed into the paper's spine by the forecaster's pencil and flaps open beside the center's tab, a plate reads SCHAUER AND SYKES \u00b7 CHUGACH AVALANCHE CENTER \u00b7 SIMON FRASER UNIVERSITY",
+      "sfx": "pop",
+      "means": "schauer and sykes \u00b7 chugach avalanche center \u00b7 simon fraser university",
+      "rehook": "",
+      "draw": {
+        "subject": "a small university pennant tab",
+        "action": "is jammed into the paper's spine by the forecaster's pencil and flaps open beside the center's tab",
+        "emotion": "curious",
+        "annotation": "SCHAUER AND SYKES \u00b7 CHUGACH AVALANCHE CENTER \u00b7 SIMON FRASER UNIVERSITY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "a small university pennant tab is jammed into the paper's spine by the forecaster's pencil and flaps open beside the center's tab, a plate reads SCHAUER AND SYKES \u00b7 CHUGACH AVALANCHE CENTER \u00b7 SIMON FRASER UNIVERSITY",
+        "reaction": "the tab flutters",
+        "ambient": "a quiet office"
+      },
+      "t": "22.950-25.650",
+      "key": 44
+    },
+    {
+      "id": 12,
+      "shot": 4,
+      "at_s": 25.65,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 5.85
+      },
+      "offset": 5.85,
+      "vo": "Andrew Schauer of the center and John Sykes, also of Simon Fraser, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it.",
+      "phrase": "subjective judgment, so their",
+      "shows": "a past forecaster's pencil drops out of a drawer onto a blank archive card, then hovers and wobbles between the orange and the red box, a plate reads \"A LARGE DEGREE OF SUBJECTIVE JUDGMENT\" \u00b7 PER THE AUTHORS",
+      "sfx": "creak",
+      "means": "\"a large degree of subjective judgment\" \u00b7 per the authors",
+      "rehook": "",
+      "draw": {
+        "subject": "a past forecaster's pencil",
+        "action": "drops out of a drawer onto a blank archive card, then hovers and wobbles between the orange and the red box",
+        "emotion": "uneasy",
+        "annotation": "\"A LARGE DEGREE OF SUBJECTIVE JUDGMENT\" \u00b7 PER THE AUTHORS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c5"
+      ],
+      "choreo": {
+        "primary": "a past forecaster's pencil drops out of a drawer onto a blank archive card, then hovers and wobbles between the orange and the red box, a plate reads \"A LARGE DEGREE OF SUBJECTIVE JUDGMENT\" \u00b7 PER THE AUTHORS",
+        "reaction": "the archive card's corner curls",
+        "ambient": "a quiet office"
+      },
+      "t": "25.650-27.530",
+      "key": 10
+    },
+    {
+      "id": 13,
+      "shot": 4,
+      "at_s": 27.53,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 7.73
+      },
+      "offset": 7.73,
+      "vo": "Andrew Schauer of the center and John Sykes, also of Simon Fraser, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it.",
+      "phrase": "paper builds a machine",
+      "shows": "a PROCEEDINGS stamp thumps onto the paper's cover and its pages riffle, a plate reads SNOW SCIENCE WORKSHOP PROCEEDINGS \u00b7 WHISTLER \u00b7 FALL 2026",
+      "sfx": "stamp",
+      "means": "snow science workshop proceedings \u00b7 whistler \u00b7 fall 2026",
+      "rehook": "",
+      "draw": {
+        "subject": "a PROCEEDINGS stamp",
+        "action": "thumps onto the paper's cover and its pages riffle",
+        "emotion": "curious",
+        "annotation": "SNOW SCIENCE WORKSHOP PROCEEDINGS \u00b7 WHISTLER \u00b7 FALL 2026"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "a PROCEEDINGS stamp thumps onto the paper's cover and its pages riffle, a plate reads SNOW SCIENCE WORKSHOP PROCEEDINGS \u00b7 WHISTLER \u00b7 FALL 2026",
+        "reaction": "the stamp leaves a ring",
+        "ambient": "a quiet office"
+      },
+      "t": "27.530-29.070",
+      "key": 11
+    },
+    {
+      "id": 14,
+      "shot": 4,
+      "at_s": 29.07,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 9.27
+      },
+      "offset": 9.27,
+      "vo": "Andrew Schauer of the center and John Sykes, also of Simon Fraser, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it.",
+      "phrase": "tool to suggest it.",
+      "shows": "years of old forecast pages lift off a shelf behind the desk and stream out the window toward the pass, a plate reads A TOOL TO SUGGEST THE RATING",
+      "sfx": "rustle",
+      "means": "a tool to suggest the rating",
+      "rehook": "rehook: the old forecast pages stream out the window toward the pass",
+      "draw": {
+        "subject": "years of old forecast pages",
+        "action": "lift off a shelf behind the desk and stream out the window toward the pass",
+        "emotion": "eager",
+        "annotation": "A TOOL TO SUGGEST THE RATING"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "years of old forecast pages lift off a shelf behind the desk and stream out the window toward the pass, a plate reads A TOOL TO SUGGEST THE RATING",
+        "reaction": "the window curtain snaps",
+        "ambient": "a quiet office"
+      },
+      "t": "29.070-31.120",
+      "key": 12
+    },
+    {
+      "id": 15,
+      "shot": 5,
+      "at_s": 31.12,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It learned from Turnagain forecasts back to December twenty oh nine, and three weather stations on the pass.",
+      "phrase": "It learned from Turnagain",
+      "shows": "in a snow pit dug on the pass, CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms packs together from the falling pages, layer by layer, and blinks awake, its winter strata labelled oldest at the bottom, a plate reads FORECASTS \u00b7 DECEMBER 2009 TO APRIL 2025",
+      "sfx": "rumble",
+      "means": "forecasts \u00b7 december 2009 to april 2025",
+      "rehook": "",
+      "draw": {
+        "subject": "in a snow pit dug on the pass, CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms",
+        "action": "packs together from the falling pages, layer by layer, and blinks awake, its winter strata labelled oldest at the bottom",
+        "emotion": "proud",
+        "annotation": "FORECASTS \u00b7 DECEMBER 2009 TO APRIL 2025"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "in a snow pit dug on the pass, CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms packs together from the falling pages, layer by layer, and blinks awake, its winter strata labelled oldest at the bottom, a plate reads FORECASTS \u00b7 DECEMBER 2009 TO APRIL 2025",
+        "reaction": "loose pages settle into its layers",
+        "ambient": "wind over a snow pit"
+      },
+      "t": "31.120-35.130",
+      "key": 13
+    },
+    {
+      "id": 16,
+      "shot": 5,
+      "at_s": 35.13,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 4.01
+      },
+      "offset": 4.01,
+      "vo": "It learned from Turnagain forecasts back to December twenty oh nine, and three weather stations on the pass.",
+      "phrase": "three weather stations on",
+      "shows": "three weather-station cables run down from three masts at three heights on the ridge and plug into CORE's base one after another, a plate reads 3 WEATHER STATIONS ON THE PASS",
+      "sfx": "rattle",
+      "means": "3 weather stations on the pass",
+      "rehook": "",
+      "draw": {
+        "subject": "three weather-station cables",
+        "action": "run down from three masts at three heights on the ridge and plug into CORE's base one after another",
+        "emotion": "eager",
+        "annotation": "3 WEATHER STATIONS ON THE PASS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "three weather-station cables run down from three masts at three heights on the ridge and plug into CORE's base one after another, a plate reads 3 WEATHER STATIONS ON THE PASS",
+        "reaction": "each plug sparks",
+        "ambient": "wind over a snow pit"
+      },
+      "t": "35.130-36.390",
+      "key": 14
+    },
+    {
+      "id": 17,
+      "shot": 5,
+      "at_s": 36.39,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 5.27
+      },
+      "offset": 5.27,
+      "vo": "It learned from Turnagain forecasts back to December twenty oh nine, and three weather stations on the pass.",
+      "phrase": "pass.",
+      "shows": "the Sunburst mast, the highest, against the plum sky glows, its cups spin and rime feathers grow along them, a plate reads SUNBURST \u00b7 3,800 FT",
+      "sfx": "shimmer",
+      "means": "sunburst \u00b7 3,800 ft",
+      "rehook": "",
+      "draw": {
+        "subject": "the Sunburst mast, the highest, against the plum sky",
+        "action": "glows, its cups spin and rime feathers grow along them",
+        "emotion": "steady",
+        "annotation": "SUNBURST \u00b7 3,800 FT"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "the Sunburst mast, the highest, against the plum sky glows, its cups spin and rime feathers grow along them, a plate reads SUNBURST \u00b7 3,800 FT",
+        "reaction": "the rime glitters",
+        "ambient": "wind over a snow pit"
+      },
+      "t": "36.390-37.680",
+      "key": 15
+    },
+    {
+      "id": 18,
+      "shot": 6,
+      "at_s": 37.68,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It's built to go second. The forecaster enters the day's avalanche problems, then the model answers in odds.",
+      "phrase": "It's built to go",
+      "shows": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms, flattened into its own diagram on the paper's open page, drawn as a blueprint diagram folds its mitten arms and sits back, its top slot shut, waiting, a plate reads BUILT FOR FORECASTER INPUT FIRST \u00b7 MODEL RETURNS ODDS",
+      "sfx": "squeak",
+      "means": "built for forecaster input first \u00b7 model returns odds",
+      "rehook": "",
+      "draw": {
+        "subject": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms, flattened into its own diagram on the paper's open page, drawn as a blueprint diagram",
+        "action": "folds its mitten arms and sits back, its top slot shut, waiting",
+        "emotion": "steady",
+        "annotation": "BUILT FOR FORECASTER INPUT FIRST \u00b7 MODEL RETURNS ODDS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms, flattened into its own diagram on the paper's open page, drawn as a blueprint diagram folds its mitten arms and sits back, its top slot shut, waiting, a plate reads BUILT FOR FORECASTER INPUT FIRST \u00b7 MODEL RETURNS ODDS",
+        "reaction": "its eyes flick to the pencil",
+        "ambient": "a quiet office"
+      },
+      "t": "37.680-40.390",
+      "key": 16
+    },
+    {
+      "id": 19,
+      "shot": 6,
+      "at_s": 40.39,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 2.71
+      },
+      "offset": 2.71,
+      "vo": "It's built to go second. The forecaster enters the day's avalanche problems, then the model answers in odds.",
+      "phrase": "enters the day's avalanche",
+      "shows": "the forecaster's gloved hand traces the PROBLEMS lines from the card's back onto the page, and the dashed blueprint copy slides into CORE's slot while the real card stays face-down, a plate reads BUILT FOR FORECASTER INPUT FIRST \u00b7 MODEL RETURNS ODDS",
+      "sfx": "scribble",
+      "means": "built for forecaster input first \u00b7 model returns odds",
+      "rehook": "",
+      "draw": {
+        "subject": "the forecaster's gloved hand",
+        "action": "traces the PROBLEMS lines from the card's back onto the page, and the dashed blueprint copy slides into CORE's slot while the real card stays face-down",
+        "emotion": "steady",
+        "annotation": "BUILT FOR FORECASTER INPUT FIRST \u00b7 MODEL RETURNS ODDS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "the forecaster's gloved hand traces the PROBLEMS lines from the card's back onto the page, and the dashed blueprint copy slides into CORE's slot while the real card stays face-down, a plate reads BUILT FOR FORECASTER INPUT FIRST \u00b7 MODEL RETURNS ODDS",
+        "reaction": "the slot snaps shut on the dashed copy",
+        "ambient": "a quiet office"
+      },
+      "t": "40.390-43.890",
+      "key": 17
+    },
+    {
+      "id": 20,
+      "shot": 6,
+      "at_s": 43.89,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 6.21
+      },
+      "offset": 6.21,
+      "vo": "It's built to go second. The forecaster enters the day's avalanche problems, then the model answers in odds.",
+      "phrase": "odds.",
+      "shows": "five rounded snow columns on a cream backer grow out of CORE's top at five different heights, a plate reads A SPREAD OF ODDS \u00b7 NOT ONE ANSWER \u00b7 SHAPE ILLUSTRATIVE",
+      "sfx": "bloop",
+      "means": "a spread of odds \u00b7 not one answer \u00b7 shape illustrative",
+      "rehook": "",
+      "draw": {
+        "subject": "five rounded snow columns on a cream backer",
+        "action": "grow out of CORE's top at five different heights",
+        "emotion": "curious",
+        "annotation": "A SPREAD OF ODDS \u00b7 NOT ONE ANSWER \u00b7 SHAPE ILLUSTRATIVE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c29"
+      ],
+      "choreo": {
+        "primary": "five rounded snow columns on a cream backer grow out of CORE's top at five different heights, a plate reads A SPREAD OF ODDS \u00b7 NOT ONE ANSWER \u00b7 SHAPE ILLUSTRATIVE",
+        "reaction": "the columns wobble and settle",
+        "ambient": "a quiet office"
+      },
+      "t": "43.890-45.280",
+      "key": 18
+    },
+    {
+      "id": 21,
+      "shot": 7,
+      "at_s": 45.28,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "On seasons it never saw, it scored seventy-three to seventy-nine percent by elevation, on a weighted measure where copying yesterday scored sixty-three to sixty-eight.",
+      "phrase": "On seasons it never",
+      "shows": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms and a faced photocopier with yesterday's sheet in its tray line up on a snow track lined with season-disc hurdles marked HELD OUT, a plate reads SEASONS IT NEVER SAW \u00b7 HELD OUT",
+      "sfx": "whirr",
+      "means": "seasons it never saw \u00b7 held out",
+      "rehook": "",
+      "draw": {
+        "subject": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms and a faced photocopier with yesterday's sheet in its tray",
+        "action": "line up on a snow track lined with season-disc hurdles marked HELD OUT",
+        "emotion": "eager",
+        "annotation": "SEASONS IT NEVER SAW \u00b7 HELD OUT"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms and a faced photocopier with yesterday's sheet in its tray line up on a snow track lined with season-disc hurdles marked HELD OUT, a plate reads SEASONS IT NEVER SAW \u00b7 HELD OUT",
+        "reaction": "the copier's lid flaps, then at about 47.6 s it jams with a clunk and spits a copy of yesterday's sheet onto the snow",
+        "ambient": "wind over a snow track"
+      },
+      "t": "45.280-49.326",
+      "key": 19
+    },
+    {
+      "id": 22,
+      "shot": 7,
+      "at_s": 49.326,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.36,
+        "offset": 4.046
+      },
+      "offset": 4.046,
+      "vo": "On seasons it never saw, it scored seventy-three to seventy-nine percent by elevation, on a weighted measure where copying yesterday scored sixty-three to sixty-eight.",
+      "phrase": "On seasons it never",
+      "shows": "CORE's band columns for ALPINE, TREELINE and BELOW TREELINE rise to 79, 73 and 73 on one shared scale from zero, a plate reads 73 TO 79% WEIGHTED \u00b7 BY ELEVATION BAND \u00b7 HELD-OUT SEASONS",
+      "sfx": "ding",
+      "means": "73 to 79% weighted \u00b7 by elevation band \u00b7 held-out seasons",
+      "rehook": "",
+      "draw": {
+        "subject": "CORE's band columns for ALPINE, TREELINE and BELOW TREELINE",
+        "action": "rise to 79, 73 and 73 on one shared scale from zero",
+        "emotion": "proud",
+        "annotation": "73 TO 79% WEIGHTED \u00b7 BY ELEVATION BAND \u00b7 HELD-OUT SEASONS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13",
+        "c32",
+        "c12"
+      ],
+      "choreo": {
+        "primary": "CORE's band columns for ALPINE, TREELINE and BELOW TREELINE rise to 79, 73 and 73 on one shared scale from zero, a plate reads 73 TO 79% WEIGHTED \u00b7 BY ELEVATION BAND \u00b7 HELD-OUT SEASONS",
+        "reaction": "CORE steps over a hurdle",
+        "ambient": "wind over a snow track"
+      },
+      "t": "49.326-52.870",
+      "key": 20
+    },
+    {
+      "id": 23,
+      "shot": 7,
+      "at_s": 52.87,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 7.59
+      },
+      "offset": 7.59,
+      "vo": "On seasons it never saw, it scored seventy-three to seventy-nine percent by elevation, on a weighted measure where copying yesterday scored sixty-three to sixty-eight.",
+      "phrase": "copying yesterday scored sixty-three",
+      "shows": "the copier's columns settle a little lower than CORE's on the same scale, a plate reads COPYING YESTERDAY \u00b7 63% TO 68%",
+      "sfx": "clunk",
+      "means": "copying yesterday \u00b7 63% to 68%",
+      "rehook": "",
+      "draw": {
+        "subject": "the copier's columns",
+        "action": "settle a little lower than CORE's on the same scale",
+        "emotion": "smug",
+        "annotation": "COPYING YESTERDAY \u00b7 63% TO 68%"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c31",
+        "c14"
+      ],
+      "choreo": {
+        "primary": "the copier's columns settle a little lower than CORE's on the same scale, a plate reads COPYING YESTERDAY \u00b7 63% TO 68%",
+        "reaction": "the copied sheets pile up",
+        "ambient": "wind over a snow track"
+      },
+      "t": "52.870-56.520",
+      "key": 21
+    },
+    {
+      "id": 24,
+      "shot": 8,
+      "at_s": 56.52,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "In the paper's example, November thirtieth, twenty twenty-three, it gave Considerable fifty-two percent in the alpine, not the forecaster's call.",
+      "phrase": "In the paper's example,",
+      "shows": "an archive page dated NOVEMBER 30TH, 2023 slams onto a corkboard on a thumbtack, and a furled flag on a stake drops into the cup below it, a plate reads PAPER'S EXAMPLE \u00b7 NOVEMBER 30TH, 2023 \u00b7 ALPINE",
+      "sfx": "slam",
+      "means": "paper's example \u00b7 november 30th, 2023 \u00b7 alpine",
+      "rehook": "",
+      "draw": {
+        "subject": "an archive page dated NOVEMBER 30TH, 2023",
+        "action": "slams onto a corkboard on a thumbtack, and a furled flag on a stake drops into the cup below it",
+        "emotion": "curious",
+        "annotation": "PAPER'S EXAMPLE \u00b7 NOVEMBER 30TH, 2023 \u00b7 ALPINE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c18"
+      ],
+      "choreo": {
+        "primary": "an archive page dated NOVEMBER 30TH, 2023 slams onto a corkboard on a thumbtack, and a furled flag on a stake drops into the cup below it, a plate reads PAPER'S EXAMPLE \u00b7 NOVEMBER 30TH, 2023 \u00b7 ALPINE",
+        "reaction": "the pin quivers",
+        "ambient": "a quiet office"
+      },
+      "t": "56.520-60.890",
+      "key": 22
+    },
+    {
+      "id": 25,
+      "shot": 8,
+      "at_s": 60.89,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 4.37
+      },
+      "offset": 4.37,
+      "vo": "In the paper's example, November thirtieth, twenty twenty-three, it gave Considerable fifty-two percent in the alpine, not the forecaster's call.",
+      "phrase": "Considerable fifty-two percent in",
+      "shows": "one orange Considerable column on the archive page shoots up just past the halfway line, the rest of the odds one undivided pale block, a plate reads ALPINE \u00b7 CONSIDERABLE 52%",
+      "sfx": "bloop",
+      "means": "alpine \u00b7 considerable 52%",
+      "rehook": "rehook: the orange column shoots up past the halfway line to 52",
+      "draw": {
+        "subject": "one orange Considerable column on the archive page",
+        "action": "shoots up just past the halfway line, the rest of the odds one undivided pale block",
+        "emotion": "steady",
+        "annotation": "ALPINE \u00b7 CONSIDERABLE 52%"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c18"
+      ],
+      "choreo": {
+        "primary": "one orange Considerable column on the archive page shoots up just past the halfway line, the rest of the odds one undivided pale block, a plate reads ALPINE \u00b7 CONSIDERABLE 52%",
+        "reaction": "the column wobbles",
+        "ambient": "a quiet office"
+      },
+      "t": "60.890-64.730",
+      "key": 23
+    },
+    {
+      "id": 26,
+      "shot": 8,
+      "at_s": 64.73,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 8.21
+      },
+      "offset": 8.21,
+      "vo": "In the paper's example, November thirtieth, twenty twenty-three, it gave Considerable fifty-two percent in the alpine, not the forecaster's call.",
+      "phrase": "call.",
+      "shows": "an anonymous archive rating slip, no hand on it flips face-down beside the orange column, a plate reads HUMAN'S CALL WASN'T THE MODEL'S TOP PICK \u00b7 ALPINE",
+      "sfx": "flip",
+      "means": "human's call wasn't the model's top pick \u00b7 alpine",
+      "rehook": "",
+      "draw": {
+        "subject": "an anonymous archive rating slip, no hand on it",
+        "action": "flips face-down beside the orange column",
+        "emotion": "steady",
+        "annotation": "HUMAN'S CALL WASN'T THE MODEL'S TOP PICK \u00b7 ALPINE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c19"
+      ],
+      "choreo": {
+        "primary": "an anonymous archive rating slip, no hand on it flips face-down beside the orange column, a plate reads HUMAN'S CALL WASN'T THE MODEL'S TOP PICK \u00b7 ALPINE",
+        "reaction": "the slip's corner lifts",
+        "ambient": "a quiet office"
+      },
+      "t": "64.730-65.920",
+      "key": 24
+    },
+    {
+      "id": 27,
+      "shot": 8,
+      "at_s": 65.92,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Who was right? The paper doesn't say, and humans aren't a perfect yardstick.",
+      "phrase": "Who was right? The",
+      "shows": "the furled flag on its stake bursts open between the slip and the column reading WHO WAS RIGHT?, and nobody reacts, a plate reads WHO WAS RIGHT?",
+      "sfx": "flutter",
+      "means": "who was right?",
+      "rehook": "",
+      "draw": {
+        "subject": "the furled flag on its stake",
+        "action": "bursts open between the slip and the column reading WHO WAS RIGHT?, and nobody reacts",
+        "emotion": "curious",
+        "annotation": "WHO WAS RIGHT?"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c19"
+      ],
+      "choreo": {
+        "primary": "the furled flag on its stake bursts open between the slip and the column reading WHO WAS RIGHT?, and nobody reacts, a plate reads WHO WAS RIGHT?",
+        "reaction": "the flag ripples",
+        "ambient": "a quiet office"
+      },
+      "t": "65.920-69.810",
+      "key": 25
+    },
+    {
+      "id": 28,
+      "shot": 8,
+      "at_s": 69.81,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 3.89
+      },
+      "offset": 3.89,
+      "vo": "Who was right? The paper doesn't say, and humans aren't a perfect yardstick.",
+      "phrase": "yardstick.",
+      "shows": "the WHO WAS RIGHT? flag tilts on its stake in a draught from the door and thumps back upright in its cup, the slip and the column untouched, a plate reads WHO WAS RIGHT?",
+      "sfx": "creak",
+      "means": "who was right?",
+      "rehook": "",
+      "draw": {
+        "subject": "the WHO WAS RIGHT? flag",
+        "action": "tilts on its stake in a draught from the door and thumps back upright in its cup, the slip and the column untouched",
+        "emotion": "steady",
+        "annotation": "WHO WAS RIGHT?"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c19"
+      ],
+      "choreo": {
+        "primary": "the WHO WAS RIGHT? flag tilts on its stake in a draught from the door and thumps back upright in its cup, the slip and the column untouched, a plate reads WHO WAS RIGHT?",
+        "reaction": "the stake creaks",
+        "ambient": "a quiet office"
+      },
+      "t": "69.810-71.280",
+      "key": 26
+    },
+    {
+      "id": 29,
+      "shot": 9,
+      "at_s": 71.28,
+      "vo_line": 9,
+      "anchor": {
+        "vo_line": 9,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Since twenty twenty-one the forecaster on duty re-grades the day before, and band by band the forecast held up over ninety percent.",
+      "phrase": "Since twenty twenty-one the",
+      "shows": "the forecaster, a figure in a lagoon parka with a peach rim stamps RE-GRADED on the BACK of the face-down rating card on a wall board in the morning light, a plate reads SINCE 2021 \u00b7 YESTERDAY'S RATING, RE-GRADED",
+      "sfx": "stamp",
+      "means": "since 2021 \u00b7 yesterday's rating, re-graded",
+      "rehook": "",
+      "draw": {
+        "subject": "the forecaster, a figure in a lagoon parka with a peach rim",
+        "action": "stamps RE-GRADED on the BACK of the face-down rating card on a wall board in the morning light",
+        "emotion": "steady",
+        "annotation": "SINCE 2021 \u00b7 YESTERDAY'S RATING, RE-GRADED"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c15"
+      ],
+      "choreo": {
+        "primary": "the forecaster, a figure in a lagoon parka with a peach rim stamps RE-GRADED on the BACK of the face-down rating card on a wall board in the morning light, a plate reads SINCE 2021 \u00b7 YESTERDAY'S RATING, RE-GRADED",
+        "reaction": "the stamp's ink ring dries as a band of morning light sweeps across the wall board",
+        "ambient": "a quiet morning office"
+      },
+      "t": "71.280-76.030",
+      "key": 27
+    },
+    {
+      "id": 30,
+      "shot": 9,
+      "at_s": 76.03,
+      "vo_line": 9,
+      "anchor": {
+        "vo_line": 9,
+        "fraction": 0.0,
+        "offset": 4.75
+      },
+      "offset": 4.75,
+      "vo": "Since twenty twenty-one the forecaster on duty re-grades the day before, and band by band the forecast held up over ninety percent.",
+      "phrase": "band by band the",
+      "shows": "the humans' band columns rise above CORE's on the same shared scale, a plate reads HUMANS VS THEIR RE-GRADE \u00b7 91 TO 93% PER BAND",
+      "sfx": "ding",
+      "means": "humans vs their re-grade \u00b7 91 to 93% per band",
+      "rehook": "rehook: the human columns rise past CORE's on one shared scale",
+      "draw": {
+        "subject": "the humans' band columns",
+        "action": "rise above CORE's on the same shared scale",
+        "emotion": "steady",
+        "annotation": "HUMANS VS THEIR RE-GRADE \u00b7 91 TO 93% PER BAND"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c30"
+      ],
+      "choreo": {
+        "primary": "the humans' band columns rise above CORE's on the same shared scale, a plate reads HUMANS VS THEIR RE-GRADE \u00b7 91 TO 93% PER BAND",
+        "reaction": "CORE's face lifts to look up at them",
+        "ambient": "a quiet morning office"
+      },
+      "t": "76.030-80.160",
+      "key": 28
+    },
+    {
+      "id": 31,
+      "shot": 10,
+      "at_s": 80.16,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Now the hard part. Extreme appears once in its record, February eighteenth, twenty ten, a day outside the test seasons, so the test never asked.",
+      "phrase": "Now the hard part.",
+      "shows": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms splits across into a stack of winter discs on a snow bench outside under a flat grey sky, a plate reads ONE DISC PER WINTER",
+      "sfx": "crack",
+      "means": "one disc per winter",
+      "rehook": "",
+      "draw": {
+        "subject": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms",
+        "action": "splits across into a stack of winter discs on a snow bench outside under a flat grey sky",
+        "emotion": "uneasy",
+        "annotation": "ONE DISC PER WINTER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms splits across into a stack of winter discs on a snow bench outside under a flat grey sky, a plate reads ONE DISC PER WINTER",
+        "reaction": "snow sifts off the bench",
+        "ambient": "flat wind over snow"
+      },
+      "t": "80.160-83.790",
+      "key": 30
+    },
+    {
+      "id": 32,
+      "shot": 10,
+      "at_s": 83.79,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 3.63
+      },
+      "offset": 3.63,
+      "vo": "Now the hard part. Extreme appears once in its record, February eighteenth, twenty ten, a day outside the test seasons, so the test never asked.",
+      "phrase": "once in its record,",
+      "shows": "the bench slumps a notch under the stack as the one disc with a thick black Extreme band glows low down, a plate reads EXTREME \u00b7 ONCE IN THE 2009 TO 2025 RECORD \u00b7 FEBRUARY 18TH, 2010",
+      "sfx": "thud",
+      "means": "extreme \u00b7 once in the 2009 to 2025 record \u00b7 february 18th, 2010",
+      "rehook": "",
+      "draw": {
+        "subject": "the bench",
+        "action": "slumps a notch under the stack as the one disc with a thick black Extreme band glows low down",
+        "emotion": "uneasy",
+        "annotation": "EXTREME \u00b7 ONCE IN THE 2009 TO 2025 RECORD \u00b7 FEBRUARY 18TH, 2010"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c23"
+      ],
+      "choreo": {
+        "primary": "the bench slumps a notch under the stack as the one disc with a thick black Extreme band glows low down, a plate reads EXTREME \u00b7 ONCE IN THE 2009 TO 2025 RECORD \u00b7 FEBRUARY 18TH, 2010",
+        "reaction": "the black band glints",
+        "ambient": "flat wind over snow"
+      },
+      "kick": true,
+      "t": "83.790-87.710",
+      "key": 31
+    },
+    {
+      "id": 33,
+      "shot": 10,
+      "at_s": 87.71,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 7.55
+      },
+      "offset": 7.55,
+      "vo": "Now the hard part. Extreme appears once in its record, February eighteenth, twenty ten, a day outside the test seasons, so the test never asked.",
+      "phrase": "outside the test seasons,",
+      "shows": "a long steel probe lifts some held-out test discs onto a tray, and the black-banded disc stays in the stack, a plate reads NOT IN THE TEST SEASONS",
+      "sfx": "swish",
+      "means": "not in the test seasons",
+      "rehook": "",
+      "draw": {
+        "subject": "a long steel probe",
+        "action": "lifts some held-out test discs onto a tray, and the black-banded disc stays in the stack",
+        "emotion": "steady",
+        "annotation": "NOT IN THE TEST SEASONS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c24"
+      ],
+      "choreo": {
+        "primary": "a long steel probe lifts some held-out test discs onto a tray, and the black-banded disc stays in the stack, a plate reads NOT IN THE TEST SEASONS",
+        "reaction": "the tray clinks",
+        "ambient": "flat wind over snow"
+      },
+      "t": "87.710-89.990",
+      "key": 32
+    },
+    {
+      "id": 34,
+      "shot": 10,
+      "at_s": 89.99,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 9.83
+      },
+      "offset": 9.83,
+      "vo": "Now the hard part. Extreme appears once in its record, February eighteenth, twenty ten, a day outside the test seasons, so the test never asked.",
+      "phrase": "asked.",
+      "shows": "an empty cream question tag swings on the black-banded disc while CORE peers down at it, a plate reads THE TEST NEVER ASKED",
+      "sfx": "rustle",
+      "means": "the test never asked",
+      "rehook": "rehook: the empty question tag swings on the one disc the test never touched",
+      "draw": {
+        "subject": "an empty cream question tag",
+        "action": "swings on the black-banded disc while CORE peers down at it",
+        "emotion": "uneasy",
+        "annotation": "THE TEST NEVER ASKED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c24"
+      ],
+      "choreo": {
+        "primary": "an empty cream question tag swings on the black-banded disc while CORE peers down at it, a plate reads THE TEST NEVER ASKED",
+        "reaction": "the tag turns on its string",
+        "ambient": "flat wind over snow"
+      },
+      "t": "89.990-91.700",
+      "key": 33
+    },
+    {
+      "id": 35,
+      "shot": 11,
+      "at_s": 91.7,
+      "vo_line": 11,
+      "anchor": {
+        "vo_line": 11,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It's unvalidated beyond Turnagain Pass and skips travel advice.",
+      "phrase": "It's unvalidated beyond Turnagain",
+      "shows": "a line of marker wands plant themselves one by one around Turnagain Pass on a true map of the Kenai Peninsula, a plate reads TURNAGAIN PASS ONLY \u00b7 NOT VALIDATED ELSEWHERE",
+      "sfx": "pin",
+      "means": "turnagain pass only \u00b7 not validated elsewhere",
+      "rehook": "",
+      "draw": {
+        "subject": "a line of marker wands",
+        "action": "plant themselves one by one around Turnagain Pass on a true map of the Kenai Peninsula",
+        "emotion": "steady",
+        "annotation": "TURNAGAIN PASS ONLY \u00b7 NOT VALIDATED ELSEWHERE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c25"
+      ],
+      "choreo": {
+        "primary": "a line of marker wands plant themselves one by one around Turnagain Pass on a true map of the Kenai Peninsula, a plate reads TURNAGAIN PASS ONLY \u00b7 NOT VALIDATED ELSEWHERE",
+        "reaction": "each wand wobbles in",
+        "ambient": "high wind"
+      },
+      "t": "91.700-94.630",
+      "key": 34
+    },
+    {
+      "id": 36,
+      "shot": 11,
+      "at_s": 94.63,
+      "vo_line": 11,
+      "anchor": {
+        "vo_line": 11,
+        "fraction": 0.0,
+        "offset": 2.93
+      },
+      "offset": 2.93,
+      "vo": "It's unvalidated beyond Turnagain Pass and skips travel advice.",
+      "phrase": "travel advice.",
+      "shows": "the face-down rating card pinned as the map's legend lights the TRAVEL ADVICE tab on its back while CORE's mitten, reaching in from the map edge, stops short of it, a plate reads NO TRAVEL ADVICE \u00b7 \"OFTEN THE DETERMINING FACTOR\"",
+      "sfx": "rustle",
+      "means": "no travel advice \u00b7 \"often the determining factor\"",
+      "rehook": "",
+      "draw": {
+        "subject": "the face-down rating card pinned as the map's legend",
+        "action": "lights the TRAVEL ADVICE tab on its back while CORE's mitten, reaching in from the map edge, stops short of it",
+        "emotion": "steady",
+        "annotation": "NO TRAVEL ADVICE \u00b7 \"OFTEN THE DETERMINING FACTOR\""
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c26"
+      ],
+      "choreo": {
+        "primary": "the face-down rating card pinned as the map's legend lights the TRAVEL ADVICE tab on its back while CORE's mitten, reaching in from the map edge, stops short of it, a plate reads NO TRAVEL ADVICE \u00b7 \"OFTEN THE DETERMINING FACTOR\"",
+        "reaction": "CORE's arm strains",
+        "ambient": "high wind"
+      },
+      "t": "94.630-96.600",
+      "key": 35
+    },
+    {
+      "id": 37,
+      "shot": 12,
+      "at_s": 96.6,
+      "vo_line": 12,
+      "anchor": {
+        "vo_line": 12,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A model can bias decisions if it replaces, rather than checks, an independent assessment, the authors warn. So they say rate first.",
+      "phrase": "A model can bias",
+      "shows": "CORE's strata on the paper's open page, drawn as a blueprint diagram show faint pencil wobbles from past forecasters inside every winter layer, a plate reads \"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS",
+      "sfx": "scrape",
+      "means": "\"replaces, rather than checks\" \u00b7 the risk, per the authors",
+      "rehook": "",
+      "draw": {
+        "subject": "CORE's strata on the paper's open page, drawn as a blueprint diagram",
+        "action": "show faint pencil wobbles from past forecasters inside every winter layer",
+        "emotion": "uneasy",
+        "annotation": "\"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c20",
+        "c5"
+      ],
+      "choreo": {
+        "primary": "CORE's strata on the paper's open page, drawn as a blueprint diagram show faint pencil wobbles from past forecasters inside every winter layer, a plate reads \"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS",
+        "reaction": "the wobble lines shiver",
+        "ambient": "a quiet office"
+      },
+      "t": "96.600-98.530",
+      "key": 36
+    },
+    {
+      "id": 38,
+      "shot": 12,
+      "at_s": 98.53,
+      "vo_line": 12,
+      "anchor": {
+        "vo_line": 12,
+        "fraction": 0.0,
+        "offset": 1.93
+      },
+      "offset": 1.93,
+      "vo": "A model can bias decisions if it replaces, rather than checks, an independent assessment, the authors warn. So they say rate first.",
+      "phrase": "replaces, rather than checks,",
+      "shows": "a dashed ghost outline of CORE drifts down and settles over the face-down rating card, a plate reads \"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS",
+      "sfx": "hiss",
+      "means": "\"replaces, rather than checks\" \u00b7 the risk, per the authors",
+      "rehook": "",
+      "draw": {
+        "subject": "a dashed ghost outline of CORE",
+        "action": "drifts down and settles over the face-down rating card",
+        "emotion": "uneasy",
+        "annotation": "\"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c20"
+      ],
+      "choreo": {
+        "primary": "a dashed ghost outline of CORE drifts down and settles over the face-down rating card, a plate reads \"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS",
+        "reaction": "the card's corner curls",
+        "ambient": "a quiet office"
+      },
+      "t": "98.530-102.070",
+      "key": 47
+    },
+    {
+      "id": 39,
+      "shot": 12,
+      "at_s": 102.07,
+      "vo_line": 12,
+      "anchor": {
+        "vo_line": 12,
+        "fraction": 0.0,
+        "offset": 5.47
+      },
+      "offset": 5.47,
+      "vo": "A model can bias decisions if it replaces, rather than checks, an independent assessment, the authors warn. So they say rate first.",
+      "phrase": "warn. So they say",
+      "shows": "the ghost CORE tries to lift the card and flip it to its rating side, its dashed marks already reaching for the boxes, a plate reads \"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS",
+      "sfx": "scribble",
+      "means": "\"replaces, rather than checks\" \u00b7 the risk, per the authors",
+      "rehook": "",
+      "draw": {
+        "subject": "the ghost CORE",
+        "action": "tries to lift the card and flip it to its rating side, its dashed marks already reaching for the boxes",
+        "emotion": "uneasy",
+        "annotation": "\"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c20"
+      ],
+      "choreo": {
+        "primary": "the ghost CORE tries to lift the card and flip it to its rating side, its dashed marks already reaching for the boxes, a plate reads \"REPLACES, RATHER THAN CHECKS\" \u00b7 THE RISK, PER THE AUTHORS",
+        "reaction": "graphite dust drifts",
+        "ambient": "a quiet office"
+      },
+      "t": "102.070-103.270",
+      "key": 52
+    },
+    {
+      "id": 40,
+      "shot": 12,
+      "at_s": 103.27,
+      "vo_line": 12,
+      "anchor": {
+        "vo_line": 12,
+        "fraction": 0.0,
+        "offset": 6.67
+      },
+      "offset": 6.67,
+      "vo": "A model can bias decisions if it replaces, rather than checks, an independent assessment, the authors warn. So they say rate first.",
+      "phrase": "say rate first.",
+      "shows": "the forecaster's gloved hand presses the face-down card back flat, already rated, and the ghost breaks apart into dashes, a plate reads RATE FIRST \u00b7 THEN CHECK",
+      "sfx": "thud",
+      "means": "rate first \u00b7 then check",
+      "rehook": "",
+      "draw": {
+        "subject": "the forecaster's gloved hand",
+        "action": "presses the face-down card back flat, already rated, and the ghost breaks apart into dashes",
+        "emotion": "steady",
+        "annotation": "RATE FIRST \u00b7 THEN CHECK"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c21"
+      ],
+      "choreo": {
+        "primary": "the forecaster's gloved hand presses the face-down card back flat, already rated, and the ghost breaks apart into dashes, a plate reads RATE FIRST \u00b7 THEN CHECK",
+        "reaction": "the dashes drift off",
+        "ambient": "a quiet office"
+      },
+      "t": "103.270-105.260",
+      "key": 37
+    },
+    {
+      "id": 41,
+      "shot": 13,
+      "at_s": 105.26,
+      "vo_line": 13,
+      "anchor": {
+        "vo_line": 13,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Used that way, it can flag a day rated unlike similar conditions, but not set the rating.",
+      "phrase": "Used that way, it",
+      "shows": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms on the paper's open page, drawn as a blueprint diagram under a night lamp raises the same small flag over one generic archive day that sits apart from its neighbours, a plate reads CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING",
+      "sfx": "boing",
+      "means": "can flag days that diverge \u00b7 not the source of the rating",
+      "rehook": "rehook: CORE raises the same flag again over one day that sits apart",
+      "draw": {
+        "subject": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms on the paper's open page, drawn as a blueprint diagram under a night lamp",
+        "action": "raises the same small flag over one generic archive day that sits apart from its neighbours",
+        "emotion": "curious",
+        "annotation": "CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c22"
+      ],
+      "choreo": {
+        "primary": "CORE, a squat opaque packed-snow core with neutral winter strata, a face on its upper front and snow-mitten arms on the paper's open page, drawn as a blueprint diagram under a night lamp raises the same small flag over one generic archive day that sits apart from its neighbours, a plate reads CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING",
+        "reaction": "the flag ripples",
+        "ambient": "a quiet office at night"
+      },
+      "t": "105.260-108.230",
+      "key": 38
+    },
+    {
+      "id": 42,
+      "shot": 13,
+      "at_s": 108.23,
+      "vo_line": 13,
+      "anchor": {
+        "vo_line": 13,
+        "fraction": 0.0,
+        "offset": 2.97
+      },
+      "offset": 2.97,
+      "vo": "Used that way, it can flag a day rated unlike similar conditions, but not set the rating.",
+      "phrase": "similar conditions, but not",
+      "shows": "a fan of similar day pages spreads out beside the flagged one, rated alike while the flagged one sits apart, a plate reads CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING",
+      "sfx": "fold",
+      "means": "can flag days that diverge \u00b7 not the source of the rating",
+      "rehook": "",
+      "draw": {
+        "subject": "a fan of similar day pages",
+        "action": "spreads out beside the flagged one, rated alike while the flagged one sits apart",
+        "emotion": "curious",
+        "annotation": "CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c22"
+      ],
+      "choreo": {
+        "primary": "a fan of similar day pages spreads out beside the flagged one, rated alike while the flagged one sits apart, a plate reads CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING",
+        "reaction": "the pages settle in a fan",
+        "ambient": "a quiet office at night"
+      },
+      "t": "108.230-110.430",
+      "key": 39
+    },
+    {
+      "id": 43,
+      "shot": 13,
+      "at_s": 110.43,
+      "vo_line": 13,
+      "anchor": {
+        "vo_line": 13,
+        "fraction": 0.0,
+        "offset": 5.17
+      },
+      "offset": 5.17,
+      "vo": "Used that way, it can flag a day rated unlike similar conditions, but not set the rating.",
+      "phrase": "rating.",
+      "shows": "a dashed blueprint hand takes the flag and keeps the pencil while CORE's mittens stay folded, empty, a plate reads CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING",
+      "sfx": "knock",
+      "means": "can flag days that diverge \u00b7 not the source of the rating",
+      "rehook": "",
+      "draw": {
+        "subject": "a dashed blueprint hand",
+        "action": "takes the flag and keeps the pencil while CORE's mittens stay folded, empty",
+        "emotion": "steady",
+        "annotation": "CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c22"
+      ],
+      "choreo": {
+        "primary": "a dashed blueprint hand takes the flag and keeps the pencil while CORE's mittens stay folded, empty, a plate reads CAN FLAG DAYS THAT DIVERGE \u00b7 NOT THE SOURCE OF THE RATING",
+        "reaction": "the pencil taps the page",
+        "ambient": "a quiet office at night"
+      },
+      "t": "110.430-111.540",
+      "key": 40
+    },
+    {
+      "id": 44,
+      "shot": 13,
+      "at_s": 111.54,
+      "vo_line": 14,
+      "anchor": {
+        "vo_line": 14,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It's meant to capture the institutional knowledge of avalanche centers, for new forecasters and veterans checking biases.",
+      "phrase": "It's meant to capture",
+      "shows": "a drawer in CORE's side slides open full of winter discs and CORE lifts one out in its mitten and holds it toward the page edge, a plate reads \"CAPTURE THE INSTITUTIONAL KNOWLEDGE\" \u00b7 PER THE AUTHORS",
+      "sfx": "rattle",
+      "means": "\"capture the institutional knowledge\" \u00b7 per the authors",
+      "rehook": "",
+      "draw": {
+        "subject": "a drawer in CORE's side",
+        "action": "slides open full of winter discs and CORE lifts one out in its mitten and holds it toward the page edge",
+        "emotion": "proud",
+        "annotation": "\"CAPTURE THE INSTITUTIONAL KNOWLEDGE\" \u00b7 PER THE AUTHORS"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c27"
+      ],
+      "choreo": {
+        "primary": "a drawer in CORE's side slides open full of winter discs and CORE lifts one out in its mitten and holds it toward the page edge, a plate reads \"CAPTURE THE INSTITUTIONAL KNOWLEDGE\" \u00b7 PER THE AUTHORS",
+        "reaction": "the drawer rattles",
+        "ambient": "a quiet office at night"
+      },
+      "t": "111.540-115.430",
+      "key": 41
+    },
+    {
+      "id": 45,
+      "shot": 13,
+      "at_s": 115.43,
+      "vo_line": 14,
+      "anchor": {
+        "vo_line": 14,
+        "fraction": 0.0,
+        "offset": 3.89
+      },
+      "offset": 3.89,
+      "vo": "It's meant to capture the institutional knowledge of avalanche centers, for new forecasters and veterans checking biases.",
+      "phrase": "new forecasters and veterans",
+      "shows": "a dashed AIM inset of a newer forecaster and a veteran draws itself where the disc points, the newer one reaching for it and the veteran checking a worn notebook, a plate reads CAN HELP NEWER FORECASTERS \u00b7 AND SEASONED ONES' BIASES \u00b7 AN AIM",
+      "sfx": "step",
+      "means": "can help newer forecasters \u00b7 and seasoned ones' biases \u00b7 an aim",
+      "rehook": "",
+      "draw": {
+        "subject": "a dashed AIM inset of a newer forecaster and a veteran",
+        "action": "draws itself where the disc points, the newer one reaching for it and the veteran checking a worn notebook",
+        "emotion": "curious",
+        "annotation": "CAN HELP NEWER FORECASTERS \u00b7 AND SEASONED ONES' BIASES \u00b7 AN AIM"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c28"
+      ],
+      "choreo": {
+        "primary": "a dashed AIM inset of a newer forecaster and a veteran draws itself where the disc points, the newer one reaching for it and the veteran checking a worn notebook, a plate reads CAN HELP NEWER FORECASTERS \u00b7 AND SEASONED ONES' BIASES \u00b7 AN AIM",
+        "reaction": "the inset's dashes march",
+        "ambient": "a quiet office at night"
+      },
+      "t": "115.430-118.960",
+      "key": 42
+    },
+    {
+      "id": 46,
+      "shot": 14,
+      "at_s": 118.96,
+      "vo_line": 15,
+      "anchor": {
+        "vo_line": 15,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "So that example was never a verdict. By design the forecaster goes first, the archive second.",
+      "phrase": "So that example was",
+      "shows": "the rating card from the snow pit turns face up on the paper's blank blueprint page, its pencilled rating showing, a plate reads NOT THE SOURCE OF THE RATING \u00b7 AS DESIGNED",
+      "sfx": "swoosh",
+      "means": "not the source of the rating \u00b7 as designed",
+      "rehook": "",
+      "draw": {
+        "subject": "the rating card from the snow pit",
+        "action": "turns face up on the paper's blank blueprint page, its pencilled rating showing",
+        "emotion": "steady",
+        "annotation": "NOT THE SOURCE OF THE RATING \u00b7 AS DESIGNED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c19",
+        "c22"
+      ],
+      "choreo": {
+        "primary": "the rating card from the snow pit turns face up on the paper's blank blueprint page, its pencilled rating showing, a plate reads NOT THE SOURCE OF THE RATING \u00b7 AS DESIGNED",
+        "reaction": "the clip falls away",
+        "ambient": "a quiet office at dusk"
+      },
+      "t": "118.960-121.830",
+      "key": 43
+    },
+    {
+      "id": 47,
+      "shot": 14,
+      "at_s": 121.83,
+      "vo_line": 15,
+      "anchor": {
+        "vo_line": 15,
+        "fraction": 0.0,
+        "offset": 2.87
+      },
+      "offset": 2.87,
+      "vo": "So that example was never a verdict. By design the forecaster goes first, the archive second.",
+      "phrase": "design the forecaster goes",
+      "shows": "a dashed blueprint odds slip labelled AS DESIGNED slides in beside the card, and the card drops flat, the human's call on top, a plate reads RATE FIRST \u00b7 THEN CHECK",
+      "sfx": "tap",
+      "means": "rate first \u00b7 then check",
+      "rehook": "",
+      "draw": {
+        "subject": "a dashed blueprint odds slip labelled AS DESIGNED",
+        "action": "slides in beside the card, and the card drops flat, the human's call on top",
+        "emotion": "steady",
+        "annotation": "RATE FIRST \u00b7 THEN CHECK"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c21"
+      ],
+      "choreo": {
+        "primary": "a dashed blueprint odds slip labelled AS DESIGNED slides in beside the card, and the card drops flat, the human's call on top, a plate reads RATE FIRST \u00b7 THEN CHECK",
+        "reaction": "the slip's edge peeks out",
+        "ambient": "a quiet office at dusk"
+      },
+      "t": "121.830-124.350",
+      "key": 48
+    },
+    {
+      "id": 48,
+      "shot": 14,
+      "at_s": 124.35,
+      "vo_line": 15,
+      "anchor": {
+        "vo_line": 15,
+        "fraction": 0.0,
+        "offset": 5.39
+      },
+      "offset": 5.39,
+      "vo": "So that example was never a verdict. By design the forecaster goes first, the archive second.",
+      "phrase": "archive second.",
+      "shows": "the window behind the page glows with the pass at dusk as the card settles flat, a plate reads RATE FIRST \u00b7 THEN CHECK",
+      "sfx": "thud",
+      "means": "rate first \u00b7 then check",
+      "rehook": "",
+      "draw": {
+        "subject": "the window behind the page",
+        "action": "glows with the pass at dusk as the card settles flat",
+        "emotion": "steady",
+        "annotation": "RATE FIRST \u00b7 THEN CHECK"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c21"
+      ],
+      "choreo": {
+        "primary": "the window behind the page glows with the pass at dusk as the card settles flat, a plate reads RATE FIRST \u00b7 THEN CHECK",
+        "reaction": "the dusk light warms the page",
+        "ambient": "a quiet office at dusk"
+      },
+      "t": "124.350-125.280",
+      "key": 49
+    }
+  ]
+}

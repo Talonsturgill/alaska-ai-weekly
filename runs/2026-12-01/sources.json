@@ -1,0 +1,74 @@
+{
+ "run_date": "2026-12-01",
+ "title": "Goes Second",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"Machine Learning and Pattern Recognition for Public Avalanche Forecasting\" (Andrew Schauer and John Sykes, Chugach National Forest Avalanche Center and Simon Fraser University, International Snow Science Workshop 2026 proceedings)",
+   "outlet": "Chugach National Forest Avalanche Information Center",
+   "credit": "SCHAUER AND SYKES, ISSW 2026",
+   "url": "https://www.cnfaic.org/wp-content/uploads/2026/09/SchauerSykes_ISSW2026.pdf",
+   "claims": [
+    "c4",
+    "c5",
+    "c6",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22",
+    "c23",
+    "c24",
+    "c25",
+    "c26",
+    "c27",
+    "c28",
+    "c29",
+    "c30",
+    "c31",
+    "c32"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Daily avalanche forecasts for Turnagain Pass begin November 28th; Turnagain Pass winter motorized area opens November 25th (CNFAIC news, November 24th, 2026)",
+   "outlet": "Chugach National Forest Avalanche Information Center",
+   "credit": "CHUGACH AVALANCHE CENTER",
+   "url": "https://www.cnfaic.org/news/",
+   "claims": [
+    "c2",
+    "c3"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "International Snow Science Workshop 2026, Whistler, BC, September 28th to October 2nd",
+   "outlet": "ISSW 2026",
+   "credit": "ISSW 2026",
+   "url": "https://www.issw2026.com/",
+   "claims": [
+    "c7"
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "ISSW proceedings index, Montana State University Library",
+   "outlet": "Montana State University Library",
+   "credit": "ISSW PROCEEDINGS INDEX",
+   "url": "https://arc.lib.montana.edu/snow-science/search.php?q=Schauer",
+   "claims": [
+    "c7"
+   ]
+  }
+ ]
+}

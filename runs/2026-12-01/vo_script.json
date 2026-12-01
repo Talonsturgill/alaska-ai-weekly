@@ -1,0 +1,163 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "An AI that predicts avalanches on Turnagain Pass? Not quite, and that's the story.",
+   "claims": [
+    "narration"
+   ],
+   "t": "An AI that predicts avalanches on Turnagain Pass? Not quite, and that's the story."
+  },
+  {
+   "idx": 1,
+   "text": "The Chugach avalanche center in Girdwood set daily Turnagain forecasts to start November twenty-eighth.",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "t": "The Chugach avalanche center in Girdwood set daily Turnagain forecasts to start November twenty-eighth."
+  },
+  {
+   "idx": 2,
+   "text": "Forecasters rate the danger on five levels, Low to Extreme.",
+   "claims": [
+    "c4"
+   ],
+   "t": "Forecasters rate the danger on five levels, Low to Extreme."
+  },
+  {
+   "idx": 3,
+   "text": "Andrew Schauer of the center and John Sykes, also of Simon Fraser, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it.",
+   "claims": [
+    "c5",
+    "c6"
+   ],
+   "t": "Andrew Schauer of the center and John Sykes, also of Simon Fraser, call that a large degree of subjective judgment, so their paper builds a machine learning tool to suggest it."
+  },
+  {
+   "idx": 4,
+   "text": "It learned from Turnagain forecasts back to December twenty oh nine, and three weather stations on the pass.",
+   "claims": [
+    "c8",
+    "c9"
+   ],
+   "t": "It learned from Turnagain forecasts back to December twenty oh nine, and three weather stations on the pass."
+  },
+  {
+   "idx": 5,
+   "text": "It's built to go second. The forecaster enters the day's avalanche problems, then the model answers in odds.",
+   "claims": [
+    "c11",
+    "c29"
+   ],
+   "t": "It's built to go second. The forecaster enters the day's avalanche problems, then the model answers in odds."
+  },
+  {
+   "idx": 6,
+   "text": "On seasons it never saw, it scored seventy-three to seventy-nine percent by elevation, on a weighted measure where copying yesterday scored sixty-three to sixty-eight.",
+   "claims": [
+    "c13",
+    "c31",
+    "c14"
+   ],
+   "t": "On seasons it never saw, it scored seventy-three to seventy-nine percent by elevation, on a weighted measure where copying yesterday scored sixty-three to sixty-eight."
+  },
+  {
+   "idx": 7,
+   "text": "In the paper's example, November thirtieth, twenty twenty-three, it gave Considerable fifty-two percent in the alpine, not the forecaster's call.",
+   "claims": [
+    "c18",
+    "c19"
+   ],
+   "t": "In the paper's example, November thirtieth, twenty twenty-three, it gave Considerable fifty-two percent in the alpine, not the forecaster's call."
+  },
+  {
+   "idx": 8,
+   "text": "Who was right? The paper doesn't say, and humans aren't a perfect yardstick.",
+   "claims": [
+    "c19",
+    "c30"
+   ],
+   "t": "Who was right? The paper doesn't say, and humans aren't a perfect yardstick."
+  },
+  {
+   "idx": 9,
+   "text": "Since twenty twenty-one the forecaster on duty re-grades the day before, and band by band the forecast held up over ninety percent.",
+   "claims": [
+    "c15",
+    "c30"
+   ],
+   "t": "Since twenty twenty-one the forecaster on duty re-grades the day before, and band by band the forecast held up over ninety percent."
+  },
+  {
+   "idx": 10,
+   "text": "Now the hard part. Extreme appears once in its record, February eighteenth, twenty ten, a day outside the test seasons, so the test never asked.",
+   "claims": [
+    "c23",
+    "c24"
+   ],
+   "t": "Now the hard part. Extreme appears once in its record, February eighteenth, twenty ten, a day outside the test seasons, so the test never asked."
+  },
+  {
+   "idx": 11,
+   "text": "It's unvalidated beyond Turnagain Pass and skips travel advice.",
+   "claims": [
+    "c25",
+    "c26"
+   ],
+   "t": "It's unvalidated beyond Turnagain Pass and skips travel advice."
+  },
+  {
+   "idx": 12,
+   "text": "A model can bias decisions if it replaces, rather than checks, an independent assessment, the authors warn. So they say rate first.",
+   "claims": [
+    "c20",
+    "c21"
+   ],
+   "t": "A model can bias decisions if it replaces, rather than checks, an independent assessment, the authors warn. So they say rate first."
+  },
+  {
+   "idx": 13,
+   "text": "Used that way, it can flag a day rated unlike similar conditions, but not set the rating.",
+   "claims": [
+    "c22"
+   ],
+   "t": "Used that way, it can flag a day rated unlike similar conditions, but not set the rating."
+  },
+  {
+   "idx": 14,
+   "text": "It's meant to capture the institutional knowledge of avalanche centers, for new forecasters and veterans checking biases.",
+   "claims": [
+    "c27",
+    "c28"
+   ],
+   "t": "It's meant to capture the institutional knowledge of avalanche centers, for new forecasters and veterans checking biases."
+  },
+  {
+   "idx": 15,
+   "text": "So that example was never a verdict. By design the forecaster goes first, the archive second.",
+   "claims": [
+    "c22",
+    "c21"
+   ],
+   "t": "So that example was never a verdict. By design the forecaster goes first, the archive second."
+  }
+ ],
+ "caption_fixups": {
+  "November twenty-eighth": "November 28th",
+  "December twenty oh nine": "December 2009",
+  "seventy-three to seventy-nine percent": "73 to 79%",
+  "sixty-three to sixty-eight": "63 to 68%",
+  "November thirtieth, twenty twenty-three": "November 30th, 2023",
+  "fifty-two percent": "52%",
+  "twenty twenty-one": "2021",
+  "ninety percent": "90%",
+  "February eighteenth, twenty ten": "February 18th, 2010"
+ },
+ "caption_quotes": [
+  "a large degree of subjective judgment",
+  "replaces, rather than checks,",
+  "capture the institutional knowledge"
+ ],
+ "caption_split_after": []
+}

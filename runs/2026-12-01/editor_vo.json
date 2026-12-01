@@ -1,0 +1,34 @@
+{
+ "ship": true,
+ "rounds": 2,
+ "findings": [],
+ "applied_round2": [
+  {
+   "line": 2,
+   "risk": "'Each morning' unsupported, implies issuance",
+   "fix": "Forecasters rate the danger on five levels, Low to Extreme."
+  },
+  {
+   "line": 3,
+   "risk": "'Two of its forecasters' unsupported, drops Simon Fraser",
+   "fix": "applied with Sykes's dual affiliation"
+  },
+  {
+   "line": 4,
+   "risk": "scope, Turnagain zone only",
+   "fix": "It learned from Turnagain forecasts back to December twenty oh nine, and three weather stations on the pass."
+  },
+  {
+   "line": 13,
+   "risk": "handoff step not described",
+   "fix": "Used that way, it can flag a day rated unlike similar conditions, but not set the rating."
+  },
+  {
+   "line": 15,
+   "risk": "bare November thirtieth reads as yesterday",
+   "fix": "So that example was never a verdict. By design the forecaster goes first, the archive second."
+  }
+ ],
+ "script_sha256": "53c0ab32d7c2bca4db463b1d6c646ec170a6e941cbf0bbae147c0614e346346d",
+ "claims_sha256": "2eec2d674445870ed5956a432c43b0de3b17a276664b75b4c1d37730f0e26870"
+}

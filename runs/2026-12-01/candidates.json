@@ -1,0 +1,31 @@
+{
+ "locked_story": {
+  "headline": "The Chugach National Forest Avalanche Information Center's machine-learning danger-rating tool for Turnagain Pass (Schauer and Sykes, ISSW 2026, Whistler, September 28th to October 2nd): XGBoost trained on December 2009 to April 2025 forecasts and three Turnagain weather stations agrees with professional forecasters 73 to 79 percent, against 83 percent for forecasters checking their own calls the next day; built so the forecaster rates first and the model only checks, never sets, the rating. Pegged to the center's daily Turnagain Pass forecasts beginning November 28th, 2026.",
+  "found_at_rung": "primary_source_mining",
+  "note": "Science researcher surfaced the CNFAIC-hosted ISSW 2026 paper PDF (uploaded September 2026, created September 1st). The showrunner read all six pages directly (pdftotext). In-window peg from the CNFAIC news page: daily Turnagain Pass forecasts begin Saturday November 28th, motorized area opened November 25th. ISSW dates from issw2026.com. dedupe FRESH; no avalanche or CNFAIC film in dispatch_history.",
+  "date": "2026-11-28"
+ },
+ "rungs": [
+  {"rung": "in_window_sweep", "attempted": true, "candidates_found": 15, "note": "4 researchers (science/gov, energy/data centers/agency AI, fisheries/rural/health/defense, business/law wildcard), 78 WebSearch calls, many uncapped index fetches. All four called it a slow Thanksgiving and governor-transition week. agency-ai.json read: 6 records, 0 unreviewed, no new developments. alaskajournal.com 503, alaskabeacon.com 403, jber/eielson 403."},
+  {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 4, "note": "Inside round one: ADN, Alaska Public, KTOO, KYUK, KDLG, KUCB, KNBA, News-Miner, Juneau Empire, Must Read Alaska, Alaska's News Source, Alaska Native News, Anchorage Press, akbizmag, UAF, GI, NOAA Fisheries, AIDEA schedule, state public notices."},
+  {"rung": "widened_window", "attempted": true, "candidates_found": 4, "note": "30-day widen by three researchers: UA AI Engaged (covered 11-05 and 11-06), BBRSDA Naknek sonar (no AI), SEARHC Mayo (no AI), Waymo permit (covered 11-11)."},
+  {"rung": "primary_source_mining", "attempted": true, "candidates_found": 2, "note": "CNFAIC ISSW 2026 paper PDF read in full (LOCKED); AIDEA board agendas November 19th, 24th, 27th and December 4th read (no data center item)."}
+ ],
+ "candidates": [
+  {"headline": "CNFAIC machine-learning danger-rating tool for Turnagain Pass, daily forecasts begin November 28th", "verdict": "LOCKED", "why": "primary source read in full, ML is the subject, Alaska data and an Alaska agency, live peg (the forecast season opened three days ago), fresh subject, honest limits stated by the authors (one zone, checks not replaces, 73 to 79 vs 83)"},
+  {"headline": "Waymo DOT&PF permit for Fairbanks airport road testing November 27th to January 8th (News-Miner)", "verdict": "rejected", "why": "Waymo Fairbanks covered November 11th, a viewer would feel shown the same story"},
+  {"headline": "Senate-passed BAAJA permitting bill, data centers pay all their costs (Sullivan release, NPR)", "verdict": "rejected", "why": "no Alaska data center named, AI indirect, national bill"},
+  {"headline": "AIDEA lame-duck meetings, data center subsidiary in the background", "verdict": "rejected", "why": "AIDEA covered 11-13 and 11-25, no data center item on any agenda"},
+  {"headline": "Port MacKenzie rail and a coal-fired computing data center (Beacon/ADN)", "verdict": "rejected", "why": "no AI in the source"},
+  {"headline": "BBRSDA automated Naknek sonar count (National Fisherman)", "verdict": "rejected", "why": "automation, AI not stated, single trade source"},
+  {"headline": "UA regents delay AI Engaged vote (ADN, KTUU)", "verdict": "rejected", "why": "covered 11-05 and 11-06"},
+  {"headline": "Juneau math scores and AI homework (Juneau Empire)", "verdict": "rejected", "why": "AI link is a tutoring vendor's search study, correlational"},
+  {"headline": "SEARHC joins Mayo Clinic Care Network", "verdict": "rejected", "why": "no AI stated"},
+  {"headline": "Rural Health Transformation year two $273M", "verdict": "rejected", "why": "no technology angle yet"},
+  {"headline": "Southcentral gas deal buys one winter (ADN)", "verdict": "rejected", "why": "no AI"},
+  {"headline": "AIDEA $10M Augustine geothermal equity", "verdict": "rejected", "why": "no AI, vote outside window"},
+  {"headline": "YK Delta digital historical archive (KYUK)", "verdict": "rejected", "why": "no AI"},
+  {"headline": "FAU beluga drone AI (Alaska Native News)", "verdict": "rejected", "why": "no Alaska study site"},
+  {"headline": "Earth's Future Alaska glaciers XGBoost (Wells et al.)", "verdict": "rejected", "why": "Wiley 403, date unconfirmed"}
+ ]
+}
