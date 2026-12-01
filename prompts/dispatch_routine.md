@@ -19,8 +19,9 @@ Do not add a GitHub Actions publisher or change the routine's schedule.
 - Brand website CTA: the deadline alerts signup, https://alaskaaihq.com/subscribe/ with a
   per-platform tag (`?c=li`, `?c=fb`, `?c=ig`, `?c=yt`). Owner's ask, December 1st, 2026: grow
   the email list. Any link comment you write points here, and the helper's default already does.
-- Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, limited
-  to the accounts already connected to this profile. Do not connect new accounts during a run.
+- Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, plus
+  Threads, Bluesky, Pinterest, Telegram and Discord (December 1st, 2026, see their section below),
+  limited to the accounts already connected to this profile. Do not connect new accounts during a run.
 
 At wake, before production, run `python3 scripts/upload_post_rest.py read users` in the actual
 routine runtime. Use `read facebook-pages --query profile=<bound-user>` and
@@ -166,8 +167,8 @@ claim, history reconciliation and receipts as every other platform. Verify in `r
 the bound profile shows X connected and not needing reauthorization; if it does not, mark X
 BLOCKED with the reason and carry on.
 
-**Order and isolation.** Publish X LAST, after every other feed placement and Story of this
-edition has been submitted. An X problem of any kind (copy refused by the helper, a provider
+**Order and isolation.** Publish X after every other feed placement and Story of this
+edition has been submitted, and before Threads, Bluesky, Pinterest, Telegram and Discord. An X problem of any kind (copy refused by the helper, a provider
 error, a rate or plan cap, a pending or unknown result) never delays, skips or retries another
 platform, and never fails the edition. Report it on its own line as X FAILED, BLOCKED or UNKNOWN
 with the exact helper or provider message, in the Gmail draft and the final report like any other
@@ -205,6 +206,88 @@ Manifest example (shape only): `"platform": "x", "placement": "feed", "segment_i
 **Evidence.** Poll the original request like any other platform and record the X post ID and
 its `x.com` permalink when the provider returns them. Upload-Post's per-profile X cap on this
 plan is 10 posts in a rolling 24 hours; a cap refusal is X BLOCKED, never a retry loop.
+
+### Threads, Bluesky, Pinterest, Telegram and Discord (owner update, December 1st, 2026)
+
+The owner asked that every daily film also go to Threads, Bluesky, Pinterest, Telegram and
+Discord, written for each one, with no human review step. The owner is creating these accounts
+now, so a run uses each one only when it is already connected to this profile. Each is one more
+logical delivery (`platform` `threads`, `bluesky`, `pinterest`, `telegram` or `discord`,
+`placement` `feed`, `segment_index` 0) through the same helper, durable claim, history
+reconciliation and receipts as every other platform. Never connect, reconnect or set up an
+account, board, bot or webhook during a run.
+
+**Connected check first.** At wake, next to `read users`, run
+`python3 scripts/upload_post_rest.py connected --repository Talonsturgill/alaska-ai-weekly`.
+It reads `GET /api/uploadposts/users` and, when Pinterest is connected, the read-only
+`GET /api/uploadposts/pinterest/boards?profile=alaska_ai`. It writes nothing. Each platform comes
+back `CONNECTED` (the profile's `social_accounts` key is present, not empty and not flagged
+`reauth_required`), `NOT_CONNECTED` with the reason, or, for Pinterest, `NO_BOARD` when no single
+board is named like the brand (for example "Alaska AI" or "Alaska.Ai"). Pinterest posts only to the
+`board_id` this check returns. Record every result in run state and the delivery record. A platform
+that is not `CONNECTED` is skipped without a manifest, a dry run or a claim, and the Gmail draft
+and final report list it on its own line as NOT_CONNECTED (or NO_BOARD) with the reason. That is
+not a failure and never makes the edition's social delivery incomplete. If the check itself fails,
+skip all five and report them BLOCKED with the helper message.
+
+**Order and isolation.** These five post after every other destination of this edition, X
+included, in this order: Threads, Bluesky, Pinterest, Telegram, Discord. A problem on any of them
+(copy refused by the helper, a provider error, a rate or plan cap, a pending or unknown result)
+never delays, skips or retries another platform, and never fails the edition or the merge. Report
+each on its own line as PUBLISHED, FAILED, BLOCKED or UNKNOWN with the exact helper or provider
+message.
+
+**Copy written for each platform.** Write each post fresh from this edition's verified claims, in
+this channel's voice from `config/brand.yaml` and this file: plain, concrete, the most specific
+fact first, no question as a hook, no "thread" or "1/" markers, no "breaking", no emoji strings.
+Pass the post as the manifest `title`. Do not send `threads_title`, `bluesky_title`,
+`pinterest_title`, `telegram_title`, `discord_title` or `description`: the helper refuses them, so
+the text it checked is the text that posts. Every post and alt text keeps the owner's rules, and
+the helper refuses any break, so rewrite and re-run the dry run rather than forcing it:
+- No link, URL or bare domain in any text (Pinterest carries the site in its link field instead).
+- No em dash or en dash, no semicolon, no colon (write a time as "8 a.m."), never the words "gap",
+  "matters" or "pattern", never the "it's not X, it's Y" construction, "can't" and never "cannot".
+- Dates take the ordinal, month first ("August 10th"), and drop the year when it is this year.
+- At most one hashtag, and only a real tag people follow. No LinkedIn organization tags.
+- No `first_comment` on these five. The helper drops it, so each post stands alone.
+
+Per platform:
+- **Threads**: at most 500 characters, aim for 200 to 400. A hook line, then two or three short
+  lines with the detail a viewer would repeat. Optional `threads_topic_tag` (one topic, 1 to 50
+  characters, no period or ampersand, such as "Alaska AI") and `threads_alt_text` (at most 1,000
+  characters, what the film shows). Set `threads_is_made_with_ai` to `true` only where the other
+  platforms already disclose AI-generated media for this edition.
+- **Bluesky**: at most 300 characters, aim for 180 to 280. Optional `bluesky_tags` (up to 8 hidden
+  tags, comma-separated, no spaces) and `bluesky_alt_text` (at most 1,000 characters).
+- **Pinterest**: `title` is the pin title, at most 100 characters, the same plain searchable subject
+  as the YouTube title, without the literary title. `pinterest_description` is at most 500 characters,
+  two or three sentences on what the film shows. `pinterest_alt_text` is at most 500 characters. Pass
+  `pinterest_board_id` from the connected check. The helper sets `pinterest_link` to
+  https://alaskaaihq.com/ and refuses any other link.
+- **Telegram**: the caption, at most 1,024 characters (UTF-16 units), aim for 300 to 700. A hook line,
+  then a short paragraph with the key numbers. Plain text only; no parse mode.
+- **Discord**: the message, at most 2,000 characters, aim for 300 to 700. Same shape as Telegram.
+  Optional `discord_alt_text`.
+
+**Media.** Upload the released vertical master as a native video, never a link to it, and never
+trim, speed up or re-cut the released film for a platform. The helper checks the format, the file
+size and the real duration with ffprobe, and refuses the post if the probe fails:
+- Threads takes MP4 or MOV up to 300 seconds and 1 GB. Bluesky takes up to 10 minutes and 300 MB,
+  and needs the account's email verified in Bluesky. Pinterest takes 4 seconds to 15 minutes and 2 GB.
+- Telegram's bot upload limit is 50 MB. If the master is over it, send the released 720p rendition
+  (`dispatch_master_720.mp4`, the same cut at lower resolution). If neither fits, Telegram is BLOCKED
+  with the helper's size message.
+- Discord takes 10 MB per message on a server without boosts. Send the smallest released rendition.
+  A daily film is usually larger, so Discord is often BLOCKED with the helper's size message; report
+  it and carry on. Never re-encode or cut the film to fit.
+
+Manifest example (shape only): `"platform": "threads", "placement": "feed", "segment_index": 0,
+"media_type": "video", "media": [the released master], "title": "<Threads post>",
+"options": {"threads_topic_tag": "Alaska AI"}`.
+
+**Evidence.** Poll each original request like any other platform and record the post ID and the
+permalink the provider returns (threads.com or threads.net, bsky.app, pinterest.com or pin.it, t.me,
+discord.com). Telegram and Discord may return no public permalink; record the post ID and say so.
 
 ### Stories
 
@@ -295,6 +378,9 @@ the actual platform post ID/permalink or account media entry. Preserve failures 
 In the existing Gmail draft and final report list each platform and placement separately:
 PUBLISHED with verified post ID/link, FAILED with the provider error, BLOCKED with the missing
 setup/capability, UNKNOWN for an uncertain outcome, or NOT_APPLICABLE for an unsupported format.
+Threads, Bluesky, Pinterest, Telegram and Discord may also read NOT_CONNECTED or NO_BOARD from the
+connected check. Those five are reported on their own lines and never make the edition's social
+delivery incomplete.
 Story receipts include every segment and its order. Never mark the whole run's social delivery
 complete if any required destination is failed, pending, blocked or unknown. Production can remain
 successfully delivered under its original controller while social delivery is separately incomplete.
