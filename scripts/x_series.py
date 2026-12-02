@@ -23,7 +23,10 @@ Evidence, read December 2nd, 2026:
   - X's ranker weighs a reply 10 times a like, so one post a day ends on a real question.  high
 
 Budget per Alaska day: film 3, deck 4, agency stories up to 2 single posts, total 9 of 10, so
-one post of headroom always remains. Because every routine posts at the same clock times every
+one post of headroom always remains. Once a week (Friday, Alaska time) the weekly roundup adds one
+single post at 6:45 PM (scripts/post_windows.py "roundup"), which uses that headroom. Agency stories
+count scheduled X receipts in the social state, so a later agency story holds its X post rather
+than pass the cap. Because every routine posts at the same clock times every
 day, any rolling 24 hours holds at most one day's series.
 
 This file is shared by alaskaaicarousels and alaska-ai-weekly. Keep both copies identical.
