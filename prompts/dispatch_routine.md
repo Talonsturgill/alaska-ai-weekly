@@ -244,13 +244,14 @@ Pass the post as the manifest `title`. Do not send `threads_title`, `bluesky_tit
 `pinterest_title`, `telegram_title`, `discord_title` or `description`: the helper refuses them, so
 the text it checked is the text that posts. Every post and alt text keeps the owner's rules, and
 the helper refuses any break, so rewrite and re-run the dry run rather than forcing it:
-- No link, URL or bare domain in any text (Pinterest carries the site in its link field instead).
+- No link, URL or bare domain in any post text. The site link rides in the reply (Threads, Bluesky),
+  the button (Telegram) or the pin link (Pinterest), each set by the helper.
 - No em dash or en dash, no semicolon, no colon (write a time as "8 a.m."), never the words "gap",
   "matters" or "pattern", never the "it's not X, it's Y" construction, "can't" and never "cannot".
 - Dates take the ordinal, month first ("August 10th"), and drop the year when it is this year.
 - At most one hashtag, and only a real tag people follow. No LinkedIn organization tags.
-- No `first_comment` on Bluesky, Pinterest, Telegram or Discord. The helper drops it, so each post
-  stands alone. Threads is the one exception, below.
+- No `first_comment` on Pinterest, the Telegram film or Discord. The helper drops or refuses it. Threads and
+  Bluesky carry the signup link in a reply, below.
 
 Per platform:
 - **Threads** (tuned for Threads, December 1st, 2026): at most 500 characters, aim for 150 to 350.
@@ -269,17 +270,47 @@ Per platform:
   Optional `threads_alt_text` (at most 1,000 characters, what the film shows). Set
   `threads_is_made_with_ai` to `true` only where the other platforms already disclose
   AI-generated media for this edition.
-- **Bluesky**: at most 300 characters, aim for 180 to 280. Optional `bluesky_tags` (up to 8 hidden
-  tags, comma-separated, no spaces) and `bluesky_alt_text` (at most 1,000 characters).
-- **Pinterest**: `title` is the pin title, at most 100 characters, the same plain searchable subject
-  as the YouTube title, without the literary title. `pinterest_description` is at most 500 characters,
-  two or three sentences on what the film shows. `pinterest_alt_text` is at most 500 characters. Pass
-  `pinterest_board_id` from the connected check. The helper sets `pinterest_link` to
-  https://alaskaaihq.com/ and refuses any other link.
-- **Telegram**: the caption, at most 1,024 characters (UTF-16 units), aim for 300 to 700. A hook line,
-  then a short paragraph with the key numbers. Plain text only; no parse mode.
-- **Discord**: the message, at most 2,000 characters, aim for 300 to 700. Same shape as Telegram.
-  Optional `discord_alt_text`.
+**Bluesky, Pinterest and Telegram, each in its own shape (owner, December 2nd, 2026).** The owner
+asked that every post fit what works on each platform. Sources read December 2nd, 2026, with the
+confidence of each finding:
+- Bluesky does not push links down (its COO, quoted by eMarketer) and sends news sites real
+  traffic, but one post holds one embed, so the film stays in the post and the link goes in a reply
+  that shows as a link card (high on links, moderate on the card). Custom feeds and search read
+  tags and plain keywords (moderate). Bluesky readers reward plain, specific news and push back on
+  engagement bait (moderate).
+- Pinterest is a search engine. Its own guide asks for 9:16 vertical video, keyword-rich titles and
+  descriptions, and a link to the page that matches the pin (high).
+- Telegram pushes every channel post to every subscriber. A bold headline line and a short body read
+  best in the chat view, and a single video can carry a button under it (moderate). No reliable
+  study of Telegram timing exists (low).
+
+- **Bluesky**: at most 300 characters, aim for 180 to 280. Lead with the news in plain words, the
+  place and the number in the first line, written the way a local reporter posts. No question as a
+  hook and no "thoughts?". Use the words a person would search for (Alaska, the town or agency, AI)
+  in the text itself. Send `bluesky_tags` with 3 to 6 hidden tags that people follow or search, no
+  spaces, for example `Alaska,AlaskaNews,AI,AIPolicy,Anchorage`, and leave the visible hashtag out.
+  Send `bluesky_alt_text` (at most 1,000 characters) saying what the film shows. The helper adds the
+  reply under the post, the alerts signup link (`https://alaskaaihq.com/subscribe/?c=bs`) as a link
+  card, and sets the language to English. You may send your own `first_comment` instead, one line
+  under 300 characters with exactly one alaskaaihq.com link and no hashtag. Send no `bluesky_langs`,
+  `bluesky_link_url` or `bluesky_first_comment`, because the helper refuses them.
+- **Pinterest**: `title` is the pin title, at most 100 characters, a plain searchable line that
+  starts with the words a person types into Pinterest search ("Alaska AI policy", the agency or the
+  town, the subject), never a teaser and never the literary title. `pinterest_description` is at
+  most 500 characters, two or three sentences on what the film shows, with the same search words
+  used naturally once each, and no hashtags. `pinterest_alt_text` is at most 500 characters. Pass
+  `pinterest_board_id` from the connected check. The helper sets `pinterest_link` to the films page
+  https://alaskaaihq.com/videos/ and refuses any other link.
+- **Telegram**: the caption, at most 1,024 characters (UTF-16 units), aim for 300 to 700. The first
+  line is the headline, the news in one plain sentence. The helper sets it in bold (HTML parse mode),
+  so write plain text with no `<`, `>` or `&` (write "and"), and no markup of your own. Then a blank
+  line and a short paragraph with the key numbers and the date that is still ahead, if there is one.
+  The helper adds a "Get free deadline alerts" button under the film that opens the signup page
+  (`?c=tg`). Send no `first_comment`, `telegram_title`, `telegram_parse_mode` or
+  `telegram_reply_markup`, because the helper refuses them.
+- **Discord**: skipped by the owner on December 2nd, 2026, so it stays NOT_CONNECTED and is
+  reported that way. If it is ever connected, the message is at most 2,000 characters, aim for 300
+  to 700, same shape as Telegram, with optional `discord_alt_text`.
 
 **Media.** Upload the released vertical master as a native video, never a link to it, and never
 trim, speed up or re-cut the released film for a platform. The helper checks the format, the file

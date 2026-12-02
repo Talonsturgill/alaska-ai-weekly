@@ -596,8 +596,11 @@ class NewPlatformTests(unittest.TestCase):
                     self.assertEqual(fields['platform[]'], platform)
                     self.assertEqual(fields['user'], user)
                     self.assertEqual(identity['platform'], platform)
+                    # Threads, Alaska's Bluesky and Alaska's Telegram album carry the site link in a reply.
+                    replies = user == 'alaska_ai' and (
+                        platform == 'bluesky' or (platform == 'telegram' and routine != 'video'))
                     if platform != 'threads':
-                        self.assertNotIn('first_comment', fields)
+                        self.assertEqual('first_comment' in fields, replies)
                     self.assertEqual(path, '/upload' if routine == 'video' else '/upload_photos')
                     if user == 'alaska_ai':
                         self.assertTrue(fields['scheduled_date'].endswith('Z'))
@@ -610,8 +613,83 @@ class NewPlatformTests(unittest.TestCase):
             if platform == 'threads':
                 continue  # Threads carries the signup link in a reply, see test_signup_link_rides_in_the_reply
             for repo, user, routine in self.routes():
+                if user == 'alaska_ai' and platform in ('bluesky', 'telegram'):
+                    continue  # Alaska's own replies, see test_bluesky_reply_carries_the_site_link
                 _, fields, _, _ = rest.build(self.post(platform, repo, user, routine, first_comment='More at the site.'))
                 self.assertNotIn('first_comment', fields)
+
+    def alaska_routes(self):
+        return [route for route in self.routes() if route[1] == 'alaska_ai']
+
+    def test_bluesky_reply_carries_the_site_link(self):
+        for repo, user, routine in self.alaska_routes():
+            _, fields, _, _ = rest.build(self.post('bluesky', repo, user, routine))
+            self.assertEqual(fields['first_comment'], rest.SUBSCRIBE_CTA % 'bs')
+            self.assertEqual(fields['bluesky_langs'], 'en')
+            own = 'The full Alaska record for this edition https://alaskaaihq.com/archive/2026-12-01/'
+            _, fields, _, _ = rest.build(self.post('bluesky', repo, user, routine, first_comment=own))
+            self.assertEqual(fields['first_comment'], own)
+            for bad in ('More at the site.', 'Read it https://example.org/ now',
+                        'Two links https://alaskaaihq.com/ https://alaskaaihq.com/subscribe/',
+                        'The record: https://alaskaaihq.com/', 'Read it #AlaskaAI https://alaskaaihq.com/',
+                        'a' * 280 + ' https://alaskaaihq.com/'):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    rest.build(self.post('bluesky', repo, user, routine, first_comment=bad))
+            for option in ('bluesky_langs', 'bluesky_first_comment', 'bluesky_link_url'):
+                with self.subTest(option=option), self.assertRaises(ValueError):
+                    rest.build(self.post('bluesky', repo, user, routine, **{option: 'en'}))
+
+    def test_telegram_headline_button_and_reply(self):
+        for repo, user, routine in self.alaska_routes():
+            title = 'Anchorage put AI on the borough agenda.\nThe vote is December 9th.'
+            _, fields, _, _ = rest.build(self.post('telegram', repo, user, routine, title=title))
+            self.assertEqual(fields['title'], title)
+            self.assertEqual(fields['telegram_title'],
+                             '<b>Anchorage put AI on the borough agenda.</b>\nThe vote is December 9th.')
+            self.assertEqual(fields['telegram_parse_mode'], 'HTML')
+            if routine == 'video':
+                markup = json.loads(fields['telegram_reply_markup'])
+                self.assertEqual(markup, {'inline_keyboard': [[{'text': 'Get free deadline alerts',
+                                                                 'url': 'https://alaskaaihq.com/subscribe/?c=tg'}]]})
+                self.assertNotIn('first_comment', fields)
+                with self.assertRaises(ValueError):
+                    rest.build(self.post('telegram', repo, user, routine,
+                                         first_comment='Alerts https://alaskaaihq.com/subscribe/'))
+            else:
+                self.assertEqual(fields['first_comment'], rest.SUBSCRIBE_CTA % 'tg')
+                self.assertIs(fields['telegram_first_comment_as_reply'], True)
+                self.assertNotIn('telegram_reply_markup', fields)
+            for bad in ('AI and <b>Anchorage</b>', 'Anchorage & Juneau', 'A > B'):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    rest.build(self.post('telegram', repo, user, routine, title=bad))
+            for option in ('telegram_reply_markup', 'telegram_title', 'telegram_first_comment_as_reply'):
+                with self.subTest(option=option), self.assertRaises(ValueError):
+                    rest.build(self.post('telegram', repo, user, routine, **{option: 'x'}))
+
+    def test_pinterest_links_to_the_matching_page(self):
+        with tempfile.TemporaryDirectory() as root:
+            (Path(root) / '2026-12-01').mkdir()
+            (Path(root) / '2026-12-01' / 'index.html').write_text('<html></html>')
+            with patch.object(rest, 'ARCHIVE_ROOT', Path(root)):
+                for repo, user, routine in self.alaska_routes():
+                    _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine))
+                    expected = ('https://alaskaaihq.com/videos/' if routine == 'video'
+                                else 'https://alaskaaihq.com/archive/2026-12-01/')
+                    self.assertEqual(fields['pinterest_link'], expected)
+                    # The home page is still accepted and becomes the matching page.
+                    _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine,
+                                                           pinterest_link='https://alaskaaihq.com/'))
+                    self.assertEqual(fields['pinterest_link'], expected)
+                    with self.assertRaises(ValueError):
+                        rest.build(self.post('pinterest', repo, user, routine,
+                                             pinterest_link='https://alaskaaihq.com/archive/2026-11-30/'))
+                    if routine == 'video':
+                        continue
+                    m = self.post('pinterest', repo, user, routine)
+                    m['edition_id'] = '2026-12-02'  # no archive page built: the home page
+                    self.assertEqual(rest.build(m)[1]['pinterest_link'], 'https://alaskaaihq.com/')
+                    m['edition_id'] = '2026-12-02-agency-sb-14'
+                    self.assertEqual(rest.build(m)[1]['pinterest_link'], 'https://alaskaaihq.com/agency-ai/')
 
     def test_copy_rules_on_every_new_platform(self):
         bad = ['Read it at alaskaaihq.com today',
@@ -703,7 +781,8 @@ class NewPlatformTests(unittest.TestCase):
         for repo, user, routine in self.routes():
             _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine,
                                                    pinterest_description='Anchorage put AI on the borough agenda.'))
-            self.assertEqual(fields['pinterest_link'], 'https://alaskaaihq.com/')
+            if user != 'alaska_ai':
+                self.assertEqual(fields['pinterest_link'], 'https://alaskaaihq.com/')
             self.assertEqual(fields['pinterest_board_id'], '987654321098765432')
             for board in ('', 'board-name', None):
                 m = self.post('pinterest', repo, user, routine)
@@ -1031,6 +1110,29 @@ class PostingWindowTests(unittest.TestCase):
             saved = list(self.remote.results.values())[0]
             self.assertEqual(saved['scheduled_date'], '2026-12-04T00:00:00Z')
             self.assertEqual(saved['job_id'], 'j1')
+
+    def test_bluesky_weekend_splits_saturday_and_sunday(self):
+        import post_windows as pw
+        # Buffer, August 2026: weekday evenings, Saturday 5 PM, Sunday 9 AM (all AKST, UTC-9).
+        friday_night = self.at('2026-12-04T07:00:00Z')    # 10 PM Thursday Dec 3 in Alaska
+        self.assertEqual(pw.plan('bluesky', 'carousel', now=friday_night)['scheduled_date'], '2026-12-05T05:00:00Z')
+        saturday = self.at('2026-12-05T07:00:00Z')        # 10 PM Friday Dec 4
+        self.assertEqual(pw.plan('bluesky', 'carousel', now=saturday)['scheduled_date'], '2026-12-06T02:00:00Z')
+        sunday = self.at('2026-12-06T07:00:00Z')          # 10 PM Saturday Dec 5
+        self.assertEqual(pw.plan('bluesky', 'carousel', now=sunday)['scheduled_date'], '2026-12-06T18:00:00Z')
+        self.assertEqual(pw.plan('bluesky', 'video', now=sunday)['scheduled_date'], '2026-12-07T01:00:00Z')
+        rows = {(r['platform'], r['routine']): r for r in pw.table()}
+        self.assertEqual(rows[('bluesky', 'carousel')]['sunday'], '09:00')
+        self.assertEqual(rows[('x', 'video')]['weekend'], '09:00')
+
+    def test_no_window_at_ten_pm_or_later(self):
+        import post_windows as pw
+        for platform, slots in pw.WINDOWS.items():
+            for routine, times in slots.items():
+                for hhmm in times:
+                    hour, minute = map(int, hhmm.split(':'))
+                    late = hour * 60 + minute + (150 if routine == 'news' else 0)
+                    self.assertLess(late, 22 * 60, (platform, routine, hhmm))
 
     def test_daylight_time_shifts_utc(self):
         import post_windows as pw
