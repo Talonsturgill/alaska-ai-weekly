@@ -18,6 +18,11 @@ so two posts never land on the same platform at once:
   carousel  the daily deck (alaskaaicarousels)
   news      an agency-find story (alaskaaicarousels, manifest "slot": "news")
   news_2    a second agency-find story the same day ("slot": "news_2")
+  roundup   the weekly "what moved in Alaska AI this week" roundup (alaskaaicarousels, manifest
+            "slot": "roundup", owner, December 2nd, 2026). It is built on Thursday night and
+            posts in Friday's windows, so its weekday times are the ones that count. Each sits
+            clear of the film, deck and agency slots on its platform. X is 6:45 PM, the first
+            time at least 75 minutes after every other daily Alaska X slot (scripts/x_series.py).
 Stories follow their platform's feed slot, one minute apart per segment, in order.
 
 Evidence, read December 2nd, 2026 (Upload-Post get_best_times for profile alaska_ai in
@@ -52,21 +57,31 @@ import json
 import sys
 
 ZONE = 'America/Anchorage'
-ROUTINES = ('video', 'carousel', 'news', 'news_2')
+ROUTINES = ('video', 'carousel', 'news', 'news_2', 'roundup')
 # platform -> routine -> (weekday HH:MM, weekend HH:MM) or (weekday, Saturday, Sunday), Alaska local time.
 WINDOWS = {
-    'linkedin':  {'carousel': ('11:30', '09:00'), 'video': ('14:00', '10:30'), 'news': ('16:00', '12:00')},
-    'facebook':  {'video': ('09:00', '09:00'), 'carousel': ('19:00', '19:00'), 'news': ('13:00', '13:00')},
-    'instagram': {'video': ('12:00', '12:00'), 'carousel': ('17:00', '17:00'), 'news': ('10:00', '10:00')},
-    'tiktok':    {'video': ('15:00', '15:00'), 'carousel': ('19:00', '19:00'), 'news': ('10:00', '10:00')},
-    'youtube':   {'video': ('07:00', '08:00'), 'carousel': ('13:00', '13:00'), 'news': ('16:00', '16:00')},
-    'x':         {'video': ('09:00', '09:00'), 'carousel': ('12:00', '12:00'), 'news': ('15:00', '15:00')},
-    'threads':   {'carousel': ('08:00', '09:00'), 'video': ('10:00', '10:30'), 'news': ('11:30', '12:00')},
+    'linkedin':  {'carousel': ('11:30', '09:00'), 'video': ('14:00', '10:30'), 'news': ('16:00', '12:00'),
+                  'roundup': ('08:30', '13:30')},
+    'facebook':  {'video': ('09:00', '09:00'), 'carousel': ('19:00', '19:00'), 'news': ('13:00', '13:00'),
+                  'roundup': ('16:00', '16:00')},
+    'instagram': {'video': ('12:00', '12:00'), 'carousel': ('17:00', '17:00'), 'news': ('10:00', '10:00'),
+                  'roundup': ('14:30', '14:30')},
+    'tiktok':    {'video': ('15:00', '15:00'), 'carousel': ('19:00', '19:00'), 'news': ('10:00', '10:00'),
+                  'roundup': ('13:30', '13:30')},
+    'youtube':   {'video': ('07:00', '08:00'), 'carousel': ('13:00', '13:00'), 'news': ('16:00', '16:00'),
+                  'roundup': ('10:30', '10:30')},
+    'x':         {'video': ('09:00', '09:00'), 'carousel': ('12:00', '12:00'), 'news': ('15:00', '15:00'),
+                  'roundup': ('18:45', '18:45')},
+    'threads':   {'carousel': ('08:00', '09:00'), 'video': ('10:00', '10:30'), 'news': ('11:30', '12:00'),
+                  'roundup': ('13:00', '13:00')},
     'bluesky':   {'carousel': ('20:00', '17:00', '09:00'), 'video': ('21:00', '18:00', '16:00'),
-                  'news': ('19:00', '09:00', '18:00')},
-    'pinterest': {'carousel': ('18:00', '18:00'), 'video': ('19:00', '19:00'), 'news': ('17:00', '17:00')},
-    'telegram':  {'video': ('13:00', '13:00'), 'carousel': ('09:00', '09:00'), 'news': ('15:00', '15:00')},
-    'discord':   {'video': ('14:00', '14:00'), 'carousel': ('10:00', '10:00'), 'news': ('16:00', '16:00')},
+                  'news': ('19:00', '09:00', '18:00'), 'roundup': ('18:00', '15:30', '10:30')},
+    'pinterest': {'carousel': ('18:00', '18:00'), 'video': ('19:00', '19:00'), 'news': ('17:00', '17:00'),
+                  'roundup': ('20:00', '20:00')},
+    'telegram':  {'video': ('13:00', '13:00'), 'carousel': ('09:00', '09:00'), 'news': ('15:00', '15:00'),
+                  'roundup': ('11:00', '11:00')},
+    'discord':   {'video': ('14:00', '14:00'), 'carousel': ('10:00', '10:00'), 'news': ('16:00', '16:00'),
+                  'roundup': ('11:00', '11:00')},
 }
 CONFIDENCE = {'instagram': 'high', 'tiktok': 'high', 'facebook': 'moderate', 'youtube': 'moderate',
               'x': 'high', 'linkedin': 'moderate weekdays, low weekends', 'threads': 'moderate',
