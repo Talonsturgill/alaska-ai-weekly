@@ -1,0 +1,25 @@
+{
+ "locked_story": {
+  "headline": "Alaska's Legislative Council voted 8-0 on November 30th, with no questions, to approve a five-year, $439,355.04 Westlaw contract with West Publishing (Thomson Reuters) that adds AI research tools for Legislative Legal Services, the lawyers who draft the Legislature's bills, after a two-month trial and under an internal policy that bars confidential client information from AI tools.",
+  "found_at_rung": "in_window_sweep",
+  "note": "Energy/policy researcher surfaced it from the alaskanews.com Legislative Council meeting transcript (primary record of the meeting) and its write-up; no mainstream outlet covered it. dedupe FRESH on an honest distinctive set (first set collided only on the token 'thomson', Lucy Thomson of the 11-21 Character.AI story). Distinct subject from 11-09 (the Court System's AI transcript policy).",
+  "date": "2026-11-30"
+ },
+ "rungs": [
+  {"rung": "in_window_sweep", "attempted": true, "candidates_found": 10, "note": "4 researchers (science/gov, energy/policy/agency AI, fisheries/defense/rural, wildcard/primary sources), about 78 WebSearch calls plus about 120 uncapped index fetches. All four called it a slow post-Thanksgiving, governor-transition week. agency-ai.json read: one unreviewed item (DEED AI Ready Minecraft licenses, $498,946.90, November 18th). Blocked: seafoodsource, alaskajournal, jber/eielson, akleg BASIS (403), law.alaska.gov (404), research.noaa.gov (403)."},
+  {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 4, "note": "Inside round one: ADN, Alaska Public, Alaska Beacon index, KTOO, KYUK, KMXT, KRBD, KDLG, News-Miner, KUAC, Juneau Empire, Must Read Alaska, Alaska's News Source, Alaska Native News, alaskanews.com, UAF, GI, ACEP, USGS, NOAA Fisheries, AVO, NPFMC eAgenda, army.mil 11th Airborne, National Fisherman, Arctic Today."},
+  {"rung": "primary_source_mining", "attempted": true, "candidates_found": 2, "note": "NSF awards API for AK awardees (AI, ML, deep learning): UAF I-Corps explainable-AI bathymetry award 2630206 ($50,000, August, out of window); Checkbook Alaska via agency-ai.json (DEED Minecraft AI Ready payment)."}
+ ],
+ "candidates": [
+  {"headline": "Legislative Council approves $439,355 Westlaw contract with AI tools for the Legislature's lawyers, 8-0, no questions", "verdict": "LOCKED", "why": "primary record of the vote (meeting transcript), AI is the subject, an Alaska institution, in window (November 30th), unreported by mainstream outlets, honest tension (the branch that will write AI law now researches with AI) without a villain"},
+  {"headline": "Anchorage Mayor LaFrance says she will introduce an AI pricing ordinance (State of the City, November 30th)", "verdict": "runner-up", "why": "one sentence in a speech, no ordinance text filed, nothing to draw beyond the promise; hold as a follow-up when the ordinance is introduced"},
+  {"headline": "DEED pays $498,946.90 for AI Ready Minecraft licenses (Checkbook, November 18th)", "verdict": "runner-up", "why": "single Checkbook record, license count and reach unknown; carried lead"},
+  {"headline": "USCGC Storis tests Textron and Skyfront drones in the Arctic (Military Times, November 24th)", "verdict": "rejected", "why": "uncrewed aircraft, no AI angle in any source; core news dated November 17th"},
+  {"headline": "Kreiss-Tomkins inauguration December 7th and his AI platform", "verdict": "rejected", "why": "AI platform sourced from an October opinion column; nothing filed"},
+  {"headline": "Juneau math scores and AI homework help (Juneau Empire, November 30th)", "verdict": "rejected", "why": "AI claim is a tutoring company's paraphrased opinion"},
+  {"headline": "Rural Health Transformation year two, $273 million", "verdict": "rejected", "why": "no AI in the in-window article; AI imaging network covered 11-26"},
+  {"headline": "Yukon Coast permafrost mercury random forest (Communications Earth and Environment)", "verdict": "rejected", "why": "Canadian study area, no Alaska tie"},
+  {"headline": "FAU beluga drone AI (Alaska Native News)", "verdict": "rejected", "why": "no Alaska site or organization"},
+  {"headline": "UAF I-Corps explainable AI bathymetry award", "verdict": "carried", "why": "out of window, $50,000 customer discovery; carried lead"}
+ ]
+}

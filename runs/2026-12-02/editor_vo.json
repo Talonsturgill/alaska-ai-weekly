@@ -1,0 +1,8 @@
+{
+ "ship": true,
+ "round": 3,
+ "findings": [],
+ "history": "round 1: 9 findings applied; round 2: 4 findings applied (lines 10, 11, 13, 15); round 3: 1 finding (line 0 overstated the vote as deploying the tools) applied verbatim, every other line cleared by the editor",
+ "script_sha256": "49d2e6710ee11cd36eafc874a91852735cbe6dfe20fba8e4627f4845be99c883",
+ "claims_sha256": "daa5e4d73524b1339a5ab8eb0c7c73c82b027f1610aa718dc0629786552ad3d3"
+}

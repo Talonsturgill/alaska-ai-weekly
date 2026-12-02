@@ -1,0 +1,6 @@
+{
+ "round": 3,
+ "ship": true,
+ "divergence_score": 7,
+ "history": "r1 ship:false divergence 4 (flag hand-off relabel of 12-01, stowaway parcel, rubber-stamp read, sheepish Tabby, invented agenda); r2 ship:false divergence 7 (stale summary text, bills reaction, two maps); r3 ship:true"
+}

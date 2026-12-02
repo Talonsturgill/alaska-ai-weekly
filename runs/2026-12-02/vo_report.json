@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 0,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.99,
+    "heard": "Alaska's Legislative Council just approved AI tools for the Legislature's lawyers. Eight yeas, none know, no member questions. On November 30th, the Council approved a five-year West Law contract worth about $439,000. West Law is already one of two main research tools at Legislative Legal Services, the Legislature's own lawyers. What's new is inside the box. This time, the subscription includes West Law's AI tools. One tool, co-counsel, reviews documents and flags omissions and mischaracterizations in legal arguments, Alaska News reports. Legal Services director Emily Nauman said the office had been testing the tools for two months and staff received them well. So who wrote the rules? The office did. Its own policy bars confidential client information from AI tools. And, per Alaska News, lawyers must flag and review any work produced with AI. Per Alaska News, the vendor, a Thomson Reuters business, told the office user inputs aren't used to train its AI. Per Alaska News, year one costs about 43% more than now, rising 6% a year and the office sought a bid exemption. No source we read ties that rise to the AI. Now the fair case, West Law is already in use. Its AI tested first and policy bars client secrets from it. Nauman said the tools put the office in line with other branches of government, including the court system. Per Alaska News, the contract covers 15 attorneys, plus four in victims' rights, and Nauman cited tight legislative timelines. The chair objected for discussion. Nauman made the case in open session, then the role was called. But the safeguards made public on one office's policy and a vendor's promise. The council approved the contract, not those rules. Eight yeas, zero nays, and no member questions on the record.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.021,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 4.37,
+        "voiced_frac": 0.45,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 119.56,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 119.56,
+    "in_target_band": true,
+    "selection": "in the 112-130s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (3 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 37,
+    "seconds": 24.84,
+    "runtime_s": 119.12,
+    "share": 0.2085,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.52
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.99,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.981,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.993,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}
