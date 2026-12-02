@@ -56,6 +56,24 @@ def _axis_key(name):
     return re.sub(r"[‐-―]", "-", html.unescape(str(name))).strip()
 
 
+def canonical_axis(name, axes):
+    """The rubric's own name for an axis key. Seats have typed the full rubric name ('Motion &
+    animation craft') and, from 2026-12-02, a short lowercase key ('motion', 'sync'), which the
+    digest counted as separate axes and so split Motion's tally 29 + 8. A key that is a whole word
+    of exactly one rubric name maps to it, the first word winning ('illustration' is Illustration
+    craft, not VO-illustration sync); anything else stays as typed so nothing is silently dropped."""
+    k = _axis_key(name)
+    full = [_axis_key(a) for a in axes]
+    if k in full:
+        return k
+    low = k.lower()
+    for a in full:
+        if a.split()[0].lower() == low:
+            return a
+    hits = [a for a in full if low in [w.lower() for w in re.split(r"[\s&]+", a) if w]]
+    return hits[0] if len(hits) == 1 else k
+
+
 def axis_scores(card):
     """{axis: score} out of a judge card, whichever of the shapes the panel has used: `axes` as a
     dict or a list (through 2026-10-05) and `axis_scores` as a dict (from 2026-10-29)."""
@@ -99,7 +117,9 @@ def digest(items, axes, queue_text, upgrades_tail, end, days):
                 if head and re.search(re.escape(head), notes, re.I):
                     mentioned.setdefault(a, set()).add(date)
         else:
-            sc = axis_scores(obj)
+            sc = {}
+            for a, v in axis_scores(obj).items():
+                sc[canonical_axis(a, axes)] = min(v, sc.get(canonical_axis(a, axes), v))
             if sc:
                 cards += 1
                 lo = min(sc.values())
@@ -262,6 +282,21 @@ def self_test():
     checks.append((nd["cards"] == 1 and nd["weakest"].get("VO-illustration sync & entertainment") == 1
                    and nd["weakest"].get("Motion & animation craft") == 1,
                    "an axis_scores card counts, and a hyphen and an en dash are the same axis"))
+    # The 2026-12-02 card shape: short lowercase keys, which split Motion's count 29 + 8.
+    rub = ["Hook & retention", "Illustration craft & detail", "Motion & animation craft",
+           "VO\u2013illustration sync & entertainment", "Alaska authenticity & cultural respect"]
+    short = [("2026-12-02", "j1", "card", {"axis_scores": {"hook": 6.5, "motion": 6.5, "illustration": 7.1,
+                                                            "sync": 7.0, "alaska": 7.5}}),
+             ("2026-12-01", "j1", "card", {"axis_scores": {"Motion & animation craft": 6.4, "Hook & retention": 7.0}}),
+             ("2026-12-02", "j2", "card", {"axis_scores": {"sync": 6.0, "illustration": 7.0}})]
+    st, sd = digest(short, rub, "", "", dt.date(2026, 12, 2), 14)
+    checks.append((sd["weakest"] == {"Motion & animation craft": 2, "Hook & retention": 1,
+                                     "VO-illustration sync & entertainment": 1}
+                   and "| motion |" not in st and "| hook |" not in st,
+                   "short lowercase axis keys count as the rubric's axis (motion, hook, sync)"))
+    checks.append((canonical_axis("illustration", rub) == "Illustration craft & detail"
+                   and canonical_axis("weird", rub) == "weird",
+                   "a short key resolves on the first word, an unknown key stays as typed"))
     checks.append(("card note: round 1 card, ghost server" in nt, "a card's note reaches the digest"))
     seats = expand_cards({"j1": {"weighted_total": 7.3}, "j2": {"weighted_total": 7.1}, "median": 7.1,
                           "named_open_defects": ["moose finish lags"]})
