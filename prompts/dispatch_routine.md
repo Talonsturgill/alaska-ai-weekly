@@ -1290,7 +1290,9 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   infographic-2.5d, derived_from: scratch, fingerprint (palette, metaphor, layout axes), beats[]
   with draw + t + vo + sfx + means (+ `kick: true` on at most 3, §4.6), shots[] (framing, transition_in, thread, camera: composed stage3d
   CameraMoves ('craneDown+dollyThrough' or 'static:<reason>'), stage3d: 'planes' | 'flat:<reason>'),
-  hook block (pattern, frame1, headline 3 to 8 words, motion_by_s <= 1.3, loopback), audio_arc
+  hook block (pattern, frame1, headline 3 to 8 words, name, motion_by_s <= 1.3, loopback; the headline
+  carries `name`, a person, company, agency or town the viewer already knows, and one number, and never the
+  method: no model, machine learning or preprint on frame 1, see HOOK_CRAFT.md "Name and number"), audio_arc
   (build_steps, dip_at, riser_at, silence_at, payoff_at, button_pattern, optional `bed` nodes
   `{line, offset, level}`; dispatch_mix derives the bed arc and the riser beat from this block;
   `ambience` from `"rain"`, `"room"` (an interior at rest), `"wind"` (dusk wind and wire hum) and
