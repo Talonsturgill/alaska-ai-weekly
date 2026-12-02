@@ -8,7 +8,7 @@ import {EndCredits} from './lib/EndCredits';
 import {assertCropSafe} from './lib/cropsafe';
 import {CaptionBar} from './lib/captions';
 import {MONO, monoW} from './lib/prospect';
-import {HeldTravel} from './lib/heldidle';
+import {HeldTravel, HeldProp} from './lib/heldidle';
 import {Suit} from './lib/people';
 import {Hand} from './lib/hand';
 import {AlaskaOutline, akProject} from './lib/akgeo';
@@ -279,7 +279,7 @@ const RecordStrip: React.FC<{f: number; x: number; y: number; s?: number; feed?:
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <ContactShadow cx={0} cy={8} rx={190} ry={14} opacity={0.3} />
       {/* the strip */}
-      <HeldTravel f={f} x={-140} y={top} w={280} h={-120 - top} mode="cast" seed={13}>
+      <HeldProp f={f} px={(-140) + (280) / 2} py={(top) + (-120 - top)} w={280} h={-120 - top} seed={13} kind="rest" sheen={0.16}>
         <g>
           <rect x={-140} y={top} width={280} height={-120 - top} fill={C.paper} stroke={INK} strokeWidth={4} />
           {fd > 0.45 && <text x={0} y={top + 36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={19} fill={INK}>MEETING RECORD</text>}
@@ -297,7 +297,7 @@ const RecordStrip: React.FC<{f: number; x: number; y: number; s?: number; feed?:
             </g>
           )}
         </g>
-      </HeldTravel>
+      </HeldProp>
       {/* the typewriter */}
       <path d="M -190 0 L 190 0 L 160 -120 L -160 -120 Z" fill="#3B3F44" stroke={INK} strokeWidth={6} />
       <rect x={-200} y={-150} width={400} height={40} rx={18} fill="#2A2D31" stroke={INK} strokeWidth={5} />
@@ -308,6 +308,16 @@ const RecordStrip: React.FC<{f: number; x: number; y: number; s?: number; feed?:
     </g>
   );
 };
+
+/** the parcel's packing slip, declared: sits on the parcel's front below its stencil */
+const Slip: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s}) rotate(-3)`}>
+    <rect x={-95} y={-100} width={190} height={84} fill={C.paper} stroke={INK} strokeWidth={4} />
+    <text x={0} y={-72} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={INK}>PACKING SLIP</text>
+    <text x={0} y={-48} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>INCLUDES</text>
+    <text x={0} y={-26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>AI TOOLS</text>
+  </g>
+);
 
 /** a book spine on a shelf */
 const Spine: React.FC<{x: number; y: number; w: number; h: number; color: string; title: string; rot?: number}> = ({x, y, w, h, color, title, rot = 0}) => (
@@ -329,14 +339,14 @@ const Easel: React.FC<{f: number; x: number; y: number; s?: number; title: strin
       <path d="M -170 0 L -110 -560 M 170 0 L 110 -560 M 0 -40 L 0 -560" stroke={INK} strokeWidth={16} strokeLinecap="round" />
       <path d="M -170 0 L -110 -560 M 170 0 L 110 -560 M 0 -40 L 0 -560" stroke={C.oakD} strokeWidth={8} strokeLinecap="round" />
       <rect x={-190} y={-210} width={380} height={22} rx={6} fill={C.oak} stroke={INK} strokeWidth={5} />
-      <HeldTravel f={f} x={-180} y={-620} w={360} h={410} mode="cast" seed={11}>
+      <HeldProp f={f} px={(-180) + (360) / 2} py={(-620) + (410)} w={360} h={410} seed={11} kind="rest" sheen={0.16}>
         <g>
           <rect x={-180} y={-620} width={360} height={410} fill={C.paper} stroke={INK} strokeWidth={6} />
           {pg > 0.5 && <text x={0} y={-570} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={Math.min(28, 330 / (title.length * 0.62))} fill={INK}>{title}</text>}
           <line x1={-150} y1={-552} x2={150} y2={-552} stroke={INK} strokeWidth={3} />
           {children}
         </g>
-      </HeldTravel>
+      </HeldProp>
       {pg < 0.999 && (
         <g transform={`translate(0 -620) scale(1 ${Math.cos(Math.PI * pg)})`}>
           <rect x={-180} y={0} width={360} height={410} fill={pg < 0.5 ? '#EDE4CF' : '#D9CFB8'} stroke={INK} strokeWidth={6} />
@@ -385,7 +395,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} z0={1.04} z1={1.1}
       overlay={<>
-        <Plate text="WESTLAW RENEWAL · INCLUDES AI TOOLS" x={540} y={560} p={win(f, 10, b(2) - 2)} />
+        <Plate text="WESTLAW RENEWAL" x={540} y={560} p={win(f, 10, b(2) - 2)} />
         <Plate text="FOR THE LEGISLATURE'S LAWYERS" x={540} y={630} p={win(f, b(2) + 4, b(3) - 2)} tone="manila" />
         <Plate text="8 YEAS · 0 NAYS" x={540} y={700} p={win(f, b(3) + 30, b(4))} size={40} />
         <Plate text="THE RECORD'S LAST LINE?" x={540} y={770} p={win(f, b(4) + 4, 1e9)} />
@@ -398,13 +408,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
         <RecordStrip f={f} x={820} y={1150} s={0.7} feed={feed} unfold={0} glow={win(f, b(4) + 6, b(4) + 40)} />
         <g transform={`translate(${bump} ${dy})`}>
           <RenewalParcel f={f} x={400} y={1290} s={0.9} cues={[8, b(2), b(3) + 2, b(3) + 14, b(3) + 26]} label="WESTLAW RENEWAL" />
-          {/* the packing slip, declared from frame 1 */}
-          <g transform={`translate(${400 - 150} ${1290 - 170}) rotate(-4)`}>
-            <rect x={0} y={0} width={190} height={90} fill={C.paper} stroke={INK} strokeWidth={4} />
-            <text x={95} y={30} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={INK}>PACKING SLIP</text>
-            <text x={95} y={58} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>INCLUDES</text>
-            <text x={95} y={80} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>AI TOOLS</text>
-          </g>
+          <Slip x={400} y={1284} s={0.85} />
           {glint > 0 && (
             <g opacity={glint}>
               <path d={`M 440 ${1290 - 226 - 18 * glint} q 30 -14 54 6 l -14 10 q -16 -8 -40 4 Z`} fill={TB.brass} stroke={INK} strokeWidth={4} />
@@ -436,7 +440,7 @@ const Council: React.FC<{f: number; seed?: number; lit?: number; members?: boole
         const l = (i === 3 || i === 4) ? lean : 0;
         return (
           <g key={i} transform={`rotate(${l * (i === 3 ? 8 : -8)} ${x} 1030)`}>
-            <Suit f={f} x={x} y={1030} s={0.74} seed={seed * 10 + i} face={false} facing={turn > 0.5 ? -1 : 1}
+            <Suit f={f} x={x} y={1030} s={0.74} seed={seed * 10 + i} face facing={turn > 0.5 ? -1 : 1}
               coat={i % 2 ? C.charcoal : C.warmgrey} trousers="#2E2C2A" gain={0.8} cues={[Math.round(40 + i * 9)]} />
           </g>
         );
@@ -451,7 +455,8 @@ const Council: React.FC<{f: number; seed?: number; lit?: number; members?: boole
       ))}
       <rect data-band="ok" x={-80} y={1110} width={1240} height={900} fill={C.moss} />
       {Array.from({length: 10}).map((_, k) => <path key={k} data-band="ok" d={`M ${-80 + k * 130} 1110 L ${-200 + k * 160} 1990`} stroke={C.mossD} strokeWidth={3} opacity={0.6} />)}
-      <path data-band="ok" d="M -40 1760 C 200 1690 420 1840 700 1740 S 1000 1700 1140 1780" stroke={INK} strokeWidth={14} fill="none" />
+      {Array.from({length: 3}).map((_, k) => <ellipse key={k} data-band="ok" cx={200 + k * 340} cy={1200} rx={180} ry={26} fill="#2E4430" opacity={0.45} />)}
+      {Array.from({length: 60}).map((_, k) => <circle key={`p${k}`} data-band="ok" cx={h01(k, 3) * 1080} cy={1130 + h01(k, 5) * 800} r={2 + 2 * h01(k, 7)} fill={C.mossD} opacity={0.7} />)}
     </g>
   );
 };
@@ -473,13 +478,13 @@ const S2: React.FC<SceneProps> = ({p}) => {
       <SVG>
         <Council f={f} lit={lerp(1, 2, lin(f, 0, 30))} lean={lean} />
         <g transform={`translate(${lerp(1150, 560, slide)} 1040) rotate(${lerp(-14, -3, slide) + 3 * Math.sin(Math.PI * slide)})`}>
-          <HeldTravel f={f} x={-150} y={-40} w={300} h={90} mode="cast" seed={4}>
+          <HeldProp f={f} px={(-150) + (300) / 2} py={(-40) + (90)} w={300} h={90} seed={4} kind="rest" sheen={0.16}>
             <g>
               <ContactShadow cx={0} cy={54} rx={160} ry={10} opacity={0.3} />
               <path d="M -150 -40 L 150 -40 L 160 50 L -160 50 Z" fill={C.manila} stroke={INK} strokeWidth={5} />
               {slide > 0.45 && <text x={0} y={18} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>WESTLAW CONTRACT</text>}
             </g>
-          </HeldTravel>
+          </HeldProp>
           {roll > 0 && (
             <g transform="translate(0 -110)">
               <rect x={-150} y={-36} width={300} height={66} rx={8} fill={INK} stroke={C.brass} strokeWidth={4} />
@@ -551,13 +556,13 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <rect x={620} y={960} width={440} height={26} fill={C.oakD} stroke={INK} strokeWidth={5} />
         <Spine x={900} y={640} w={70} h={320} color="#7A2A2A" title="WESTLAW" />
         <Spine x={980} y={640} w={70} h={320} color="#2F4E6E" title="LEXISNEXIS" />
-        <Suit f={f} x={110} y={1250} s={1.1} seed={21} cues={[b(10), b(11)]} coat={C.warmgrey} trousers="#3A3632" longHair reach={0.4 + 0.5 * open} />
-        <Lab text="NAUMAN" x={110} y={1292} size={22} />
+        <Suit f={f} x={210} y={1250} s={1.1} seed={21} cues={[b(10), b(11)]} coat={C.warmgrey} trousers="#3A3632" longHair reach={Math.min(1, 0.2 + 1.2 * easeIO(f, 0, b(10) + 8))} />
+        <Lab text="NAUMAN" x={210} y={1272} size={22} />
         {lift < 0.05 && <Tabby f={f} x={440} y={1240} s={0.5} emotion="curious" look={0.5} cues={[b(10)]} />}
         <RenewalParcel f={f} x={440} y={1320} s={0.9} open={open} cues={[b(10)]} />
         {/* the packing slip unfolds big across the open lid */}
         <g transform={`translate(440 ${1320 - 300 - 120 * slip}) scale(${0.4 + 0.6 * slip}) rotate(${-3 * (1 - slip) + 2 * Math.sin(f / 13)})`} opacity={slip}>
-          <HeldTravel f={f} x={-230} y={-80} w={460} h={160} mode="cast" seed={17}><rect x={-230} y={-80} width={460} height={160} fill={C.paper} stroke={INK} strokeWidth={5} /></HeldTravel>
+          <HeldProp f={f} px={(-230) + (460) / 2} py={(-80) + (160)} w={460} h={160} seed={17} kind="rest" sheen={0.16}><rect x={-230} y={-80} width={460} height={160} fill={C.paper} stroke={INK} strokeWidth={5} /></HeldProp>
           <text x={0} y={-40} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>PACKING SLIP · WESTLAW RENEWAL</text>
           <line x1={-200} y1={-24} x2={200} y2={-24} stroke={INK} strokeWidth={3} />
           <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>SUBSCRIPTION</text>
@@ -599,7 +604,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           </g>
         ))}
         <g transform={`translate(${briefX} 1180)`}>
-          <HeldTravel f={f} x={-150} y={-380} w={300} h={380} mode="cast" seed={9}>
+          <HeldProp f={f} px={(-150) + (300) / 2} py={(-380) + (380)} w={300} h={380} seed={9} kind="rest" sheen={0.16}>
             <g>
               <rect x={-150} y={-380} width={300} height={380} fill={C.paper} stroke={INK} strokeWidth={5} />
               <text x={0} y={-342} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>ARGUMENT</text>
@@ -613,10 +618,10 @@ const S5: React.FC<SceneProps> = ({p}) => {
                 </g>
               )}
             </g>
-          </HeldTravel>
+          </HeldProp>
         </g>
         <Tabby f={f} x={760} y={1226} s={0.95} facing={-1} emotion={flag > 0.5 ? 'eager' : 'curious'} flag={flag} taken={taken} flagText="OMISSION?" cues={[b(14)]} />
-        <Hand f={f} x={lerp(1260, 640, reach) - 220 * taken} y={lerp(560, 860, reach) - 40 * taken} s={0.9} angle={120} grip="point" cues={[b(15)]} arm={420} sleeve="#4A5A6A" />
+        <Hand f={f} x={lerp(1260, 640, reach) - 220 * taken} y={lerp(560, 860, reach) - 40 * taken} s={0.9} angle={120} grip="point" cues={[b(15)]} arm={240} sleeve="#4A5A6A" />
       </SVG>
     </Frame>
   );
@@ -626,7 +631,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const pg = easeIO(f, 2, 22);
-  const tear = [lin(f, b(17) - 30, 20), lin(f, b(17) - 4, 20)];
+  const tear = [lin(f, b(17) - 30, 20)];
   const nod = (i: number) => Math.sin(Math.PI * clamp01((f - b(18) - i * 5) / 14)) * 8;
   return (
     <Frame p={p} z0={1.0} z1={1.06}
@@ -636,7 +641,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <Plate text={'"WELL RECEIVED BY OUR STAFF" · NAUMAN'} x={540} y={780} p={win(f, b(18) + 18, 1e9)} size={30} />
       </>}>
       <SVG>
-        <Office f={f} deskY={1240} lit={2} windowX={620} lamp={false} near="cable" seed={3} />
+        <Office f={f} deskY={1240} lit={2} windowX={620} lamp={false} near="bills" seed={3} />
         <Easel f={f} x={300} y={1300} s={0.8} title="TRIAL · AI TOOLS" page={pg} />
         {pg > 0.6 && <text x={300} y={926} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>2 MONTHS</text>}
         {pg > 0.6 && [0, 1].map((k) => <rect key={k} x={204 + k * 104} y={956} width={88} height={88} rx={6} fill={C.manilaL} stroke={INK} strokeWidth={4} />)}
@@ -644,7 +649,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <Lab text="NAUMAN" x={520} y={1290} size={22} />
         <g transform="translate(700 935)">
           <rect x={-70} y={-60} width={140} height={120} rx={6} fill={C.paper} stroke={INK} strokeWidth={4} />
-          <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>MONTH 3</text>
+          <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>MONTH 2</text>
           {tear.map((t, i) => t < 1 && (
             <g key={i} transform={`translate(${200 * t * (i ? 1 : -1)} ${380 * t * t}) rotate(${120 * t * (i ? 1 : -1)})`} opacity={1 - t * 0.6}>
               <rect x={-70} y={-60} width={140} height={120} rx={6} fill={i ? '#F3E6C6' : '#EFE3C9'} stroke={INK} strokeWidth={4} />
@@ -700,6 +705,8 @@ const S7: React.FC<SceneProps> = ({p}) => {
             {binder < 0.5 && <text x={150} y={110} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>OFFICE POLICY</text>}
           </g>
           {binder > 0.5 && [0, 1, 2, 3].map((k) => <rect key={k} x={-120} y={-170 + k * 36} width={240 - 40 * h01(k, 7)} height={12} rx={4} fill="#8A6E2E" opacity={0.6} />)}
+          {tape > 0.01 && <rect x={-170} y={-64} width={340 * tape} height={40} fill={C.manilaL} stroke={INK} strokeWidth={4} />}
+          {tape > 0.6 && <text x={0} y={-36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>OFFICE POLICY</text>}
         </g>
         <g transform="translate(220 1260)">
           <rect x={-170} y={0} width={340} height={70} fill={C.oakD} stroke={INK} strokeWidth={5} />
@@ -711,19 +718,20 @@ const S7: React.FC<SceneProps> = ({p}) => {
           <text x={0} y={6} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>CONFIDENTIAL</text>
         </g>
         {drawer > 0 && drawer < 1 && <rect x={50} y={1260 + 70 * (1 - drawer)} width={340} height={8} fill={INK} opacity={0.4} />}
-        <RenewalParcel f={f} x={560} y={1300} s={0.7} tape={tape} tapeText="OFFICE POLICY" open={1} cues={[b(20) + 20]} />
+        <RenewalParcel f={f} x={560} y={1300} s={0.7} open={1} cues={[b(20) + 20]} />
+        <Slip x={560} y={1296} s={0.6} />
         {/* Tabby on its shelf at right, with its out-tray */}
         <rect x={760} y={1000} width={300} height={22} fill={C.oakD} stroke={INK} strokeWidth={4} />
         <Tabby f={f} x={900} y={1000} s={0.5} facing={-1} emotion={f > b(21) && f < b(21) + 30 ? 'surprised' : 'steady'} look={-0.6 * folder * (1 - back)} cues={[b(21)]} />
         {/* a page out of Tabby's tray slides onto the desk; the hand tabs it AI-ASSISTED and ticks it */}
         <g transform={`translate(${lerp(900, 640, page)} ${lerp(1030, 1110, page)}) rotate(${lerp(-6, 2, page)})`}>
-          <HeldTravel f={f} x={-110} y={-130} w={220} h={260} mode="cast" seed={15}>
+          <HeldProp f={f} px={(-110) + (220) / 2} py={(-130) + (260)} w={220} h={260} seed={15} kind="rest" sheen={0.16}>
             <g>
               <rect x={-110} y={-130} width={220} height={260} fill={C.paper} stroke={INK} strokeWidth={4} />
               {Array.from({length: 7}).map((_, k) => <rect key={k} x={-86} y={-100 + k * 30} width={150 - 40 * h01(k, 3)} height={10} rx={4} fill="#C7BBA0" />)}
               {Array.from({length: 7}).map((_, k) => tick * 7 > k && <path key={`t${k}`} d={`M 76 ${-96 + k * 30} l 7 7 l 14 -16`} stroke="#3F3A60" strokeWidth={5} fill="none" strokeLinecap="round" />)}
             </g>
-          </HeldTravel>
+          </HeldProp>
           {press > 0 && (
             <g transform={`translate(-60 ${-150 + 22 * (1 - press)})`}>
               <rect x={-78} y={-18} width={166} height={36} rx={4} fill={C.manila} stroke={INK} strokeWidth={4} />
@@ -757,6 +765,8 @@ const S8: React.FC<SceneProps> = ({p}) => {
         {/* the inside of the office door, the slot, and the floor */}
         <rect data-band="ok" x={-80} y={-80} width={1240} height={1180} fill={C.sage} />
         <rect x={250} y={-80} width={580} height={1180} fill={C.oak} stroke={INK} strokeWidth={8} />
+        {Array.from({length: 14}).map((_, k) => <path key={k} d={`M ${270 + k * 40} -80 q ${10 * Math.sin(k)} 590 ${-6 + 12 * h01(k, 3)} 1180`} stroke={C.oakD} strokeWidth={3} fill="none" opacity={0.5} />)}
+        <rect x={790} y={-80} width={40} height={1180} fill={C.oakD} opacity={0.35} />
         {[0, 1].map((k) => <rect key={k} x={300} y={60 + k * 480} width={480} height={400} rx={8} fill="none" stroke={C.oakD} strokeWidth={10} />)}
         <rect x={360} y={120} width={360} height={240} fill="#D9E2DE" stroke={INK} strokeWidth={5} />
         <text x={540} y={230} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>LEGISLATIVE LEGAL SERVICES</text>
@@ -767,18 +777,20 @@ const S8: React.FC<SceneProps> = ({p}) => {
         </g>
         <rect data-band="ok" x={-80} y={1100} width={1240} height={900} fill="#7A5A3E" />
         {Array.from({length: 9}).map((_, k) => <line key={k} data-band="ok" x1={-80} y1={1130 + k * 90} x2={1160} y2={1130 + k * 90} stroke="#5E4430" strokeWidth={4} />)}
-        <rect data-band="ok" x={150} y={1520} width={780} height={300} rx={10} fill="#8E6E4E" stroke={INK} strokeWidth={4} />
+        <path d="M 400 1100 L 680 1100 L 820 1500 L 260 1500 Z" fill="#FFE9B0" opacity={0.28 + 0.03 * Math.sin(f / 9)} />
+        <rect data-band="ok" x={150} y={1520} width={780} height={300} rx={10} fill="#9A7A52" stroke={INK} strokeWidth={4} />
+        {Array.from({length: 26}).map((_, k) => <line key={k} data-band="ok" x1={170 + k * 29} y1={1535} x2={170 + k * 29 + 8} y2={1805} stroke="#7A5E3C" strokeWidth={4} opacity={0.7} />)}
         {/* the envelope falls from the slot and lands; the letter slides out and unfolds */}
         <g transform={`translate(${540 + 60 * fall + 260 * out} ${lerp(770, 1200, fall) + 60 * out}) rotate(${lerp(-4, 12, fall)})`}>
           <ContactShadow cx={0} cy={60} rx={200} ry={12} opacity={0.3 * fall} />
-          <HeldTravel f={f} x={-170} y={-60} w={340} h={120} mode="cast" seed={22}><rect x={-170} y={-60} width={340} height={120} fill={C.sky} stroke={INK} strokeWidth={5} /></HeldTravel>
+          <HeldProp f={f} px={(-170) + (340) / 2} py={(-60) + (120)} w={340} h={120} seed={22} kind="rest" sheen={0.16}><rect x={-170} y={-60} width={340} height={120} fill={C.sky} stroke={INK} strokeWidth={5} /></HeldProp>
           <path d="M -170 -60 L 0 10 L 170 -60" fill="none" stroke={INK} strokeWidth={4} />
           <text x={-70} y={40} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={INK}>WEST PUBLISHING</text>
         </g>
         {out > 0 && (
           <g transform={`translate(${lerp(560, 430, out)} ${lerp(1200, 1080, out)}) rotate(${lerp(10, -4, out)})`}>
             <g transform={`scale(1 ${0.35 + 0.65 * unfold})`}>
-              <HeldTravel f={f} x={-150} y={-120} w={300} h={250} mode="cast" seed={21}><rect x={-150} y={-120} width={300} height={250} fill="#EEF4F8" stroke={INK} strokeWidth={5} /></HeldTravel>
+              <HeldProp f={f} px={(-150) + (300) / 2} py={(-120) + (250)} w={300} h={250} seed={21} kind="rest" sheen={0.16}><rect x={-150} y={-120} width={300} height={250} fill="#EEF4F8" stroke={INK} strokeWidth={5} /></HeldProp>
               <rect x={-150} y={-120} width={300} height={22} fill="#8FB4C9" />
               <text x={0} y={-70} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>WEST PUBLISHING</text>
               {rows.map((r, i) => <text key={i} x={0} y={-14 + i * 46} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK} opacity={typed[i]}>{r.slice(0, Math.round(r.length * typed[i]))}</text>)}
@@ -799,13 +811,13 @@ const S9: React.FC<SceneProps> = ({p}) => {
   const steps = [0, 1, 2, 3].map((i) => drop(f, b(27) + i * 5, 240, 7));
   const tagIn = ease(f, b(28) - 10, 16);
   const pen = lin(f, b(29) - 4, 40);
-  const base = 260;
+  const base = 190;
   const hs = [base * 1.43, base * 1.43 * 1.06, base * 1.43 * 1.06 ** 2, base * 1.43 * 1.06 ** 3, base * 1.43 * 1.06 ** 4];
   const penPath = (t: number) => {
     const a = Math.PI * 2 * Math.min(1, t * 1.3);
     return [520 + 100 * Math.cos(a - Math.PI / 2), 1240 - hs[0] / 2 + 230 * Math.sin(a - Math.PI / 2) * 0.9];
   };
-  const [px, py] = pen < 0.75 ? penPath(pen) : [lerp(900, 1180, clamp01((pen - 0.75) * 5)), 1000 - 400 * clamp01((pen - 0.75) * 5)];
+  const [px, py] = pen < 0.75 ? penPath(pen) : [lerp(620, 1180, clamp01((pen - 0.75) * 4)), 1100 - 500 * clamp01((pen - 0.75) * 4)];
   return (
     <Frame p={p} z0={1.0} z1={1.05} bg="#E8E6D2"
       overlay={<>
@@ -813,7 +825,7 @@ const S9: React.FC<SceneProps> = ({p}) => {
         <Plate text="YEAR 1 ABOUT 43% MORE · PER ALASKANEWS" x={540} y={630} p={win(f, b(26) + 4, b(28) - 2)} size={32} />
         <Plate text="+6% A YEAR · PER ALASKANEWS" x={540} y={700} p={win(f, b(27) + 8, b(28) - 2)} />
         <Plate text="BID EXEMPTION SOUGHT · PER ALASKANEWS" size={30} x={540} y={770} p={win(f, b(28) + 4, b(29) - 2)} />
-        <Plate text="NO SOURCE WE READ TIES THE RISE TO THE AI" displayLines={['NO SOURCE WE READ', 'TIES THE RISE TO THE AI']} x={540} y={860} p={win(f, b(29) + 4, 1e9)} tone="manila" />
+        <Plate text="NO SOURCE WE READ TIES THE RISE TO THE AI" displayLines={['NO SOURCE WE READ', 'TIES THE RISE TO THE AI']} x={540} y={830} p={win(f, b(29) + 4, 1e9)} tone="manila" />
       </>}>
       <SVG>
         <rect data-band="ok" x={-80} y={-80} width={1240} height={2080} fill={C.oakD} />
@@ -827,25 +839,16 @@ const S9: React.FC<SceneProps> = ({p}) => {
         <HeldTravel f={f} x={210} y={700} w={680} h={545} mode="sweep" seed={23}>
         <g>
         <Block x={220} y={1240} w={110} h={base} label="NOW" dy={f < b(25) ? -300 : now} />
-        <Block x={350} y={1240} w={110} h={hs[0]} label="YEAR 1" dy={y1} />
-        {steps.map((d, i) => <Block key={i} x={480 + i * 96} y={1240} w={86} h={hs[i + 1]} label={`Y${i + 2}`} dy={d} />)}
+        {f >= b(26) - 9 && <Block x={350} y={1240} w={110} h={hs[0]} label="YEAR 1" dy={y1} />}
+        {steps.map((d, i) => f >= b(27) + i * 5 - 7 && <Block key={i} x={480 + i * 96} y={1240} w={86} h={hs[i + 1]} label={`Y${i + 2}`} dy={d} />)}
         </g>
         </HeldTravel>
         <line x1={220} y1={1240 - base} x2={460} y2={1240 - base} stroke={INK} strokeWidth={3} strokeDasharray="10 8" opacity={win(f, b(26) + 6, 1e9)} />
-        {/* the tag on the ring */}
-        <g transform={`translate(100 ${lerp(-200, 930, tagIn) - 1000 * easeIO(f, b(29) - 14, 12)}) rotate(${12 * Math.sin(f / 14) * (1 - 0.5 * tagIn)})`}>
-          <line x1={0} y1={-400} x2={0} y2={0} stroke={INK} strokeWidth={3} />
-          <path d="M -20 0 L 0 -20 L 290 -20 L 290 54 L 0 54 Z" fill={C.paper} stroke={INK} strokeWidth={4} transform="translate(20 0)" />
-          <text x={165} y={24} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>BID EXEMPTION SOUGHT</text>
-        </g>
-        <Tabby f={f} x={965} y={1240 - hs[0] - 200} s={0.32} facing={-1} emotion="steady" cues={[b(29)]} />
         {/* the pencil circles YEAR 1 and leaves a question mark in the margin */}
         {pen > 0 && (
           <g>
             <path d={`M ${520} ${1240 - hs[0] / 2 - 207} ${Array.from({length: Math.max(2, Math.round(40 * Math.min(1, pen / 0.75)))}).map((_, k, arr) => { const [x, y] = penPath((k / (arr.length - 1)) * Math.min(0.75, pen)); return `L ${x} ${y}`; }).join(' ')}`}
               stroke="#5A5650" strokeWidth={5} fill="none" opacity={0.85} />
-            {pen > 0.75 && <path d={`M 600 ${1240 - hs[0]} L ${600 + 300 * clamp01((pen - 0.75) * 6)} ${1240 - hs[0] - 80 * clamp01((pen - 0.75) * 6)}`} stroke="#5A5650" strokeWidth={5} strokeDasharray="6 12" fill="none" />}
-            {pen > 0.8 && <text x={960} y={1010} textAnchor="middle" fontFamily="Fraunces" fontWeight={700} fontSize={90} fill="#5A5650" opacity={clamp01((pen - 0.8) * 5)}>?</text>}
             <g transform={`translate(${px} ${py}) rotate(-35)`}>
               <rect x={-8} y={-150} width={16} height={140} rx={4} fill="#E0B33A" stroke={INK} strokeWidth={3} />
               <path d="M -8 -10 L 0 10 L 8 -10 Z" fill="#E8C99A" stroke={INK} strokeWidth={2} />
@@ -862,18 +865,19 @@ const S10: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const swing = easeIO(f, 0, 20);
   const cards = [b(31), b(32), b(33)].map((t) => ({y: drop(f, t, 300, 8), on: f >= t - 8}));
-  const labels = ['ALREADY IN USE', 'AI TESTED FIRST', 'POLICY BARS CLIENT SECRETS'];
+  const labels = ['ALREADY IN USE', 'AI TESTED 2 MONTHS', 'POLICY BARS CLIENT SECRETS'];
   return (
     <Frame p={p} z0={1.0} z1={1.05} bg={C.wall}
       overlay={<>
         <Plate text="THE FAIR CASE" x={540} y={560} p={win(f, 4, b(31) - 2)} size={40} />
         <Plate text="ALREADY IN USE" x={540} y={620} p={win(f, b(31) + 2, b(32))} tone="manila" />
-        <Plate text="AI TESTED FIRST" x={540} y={690} p={win(f, b(32) + 2, b(33))} tone="manila" />
+        <Plate text="AI TESTED 2 MONTHS" x={540} y={690} p={win(f, b(32) + 2, b(33))} tone="manila" />
         <Plate text="POLICY BARS CLIENT SECRETS" x={540} y={760} p={win(f, b(33) + 2, 1e9)} tone="manila" />
       </>}>
       <SVG>
         <Council f={f} lit={3} turn={swing} />
-        <RenewalParcel f={f} x={180} y={1060} s={0.45} open={1} tape={1} tapeText="OFFICE POLICY" />
+        <RenewalParcel f={f} x={180} y={1060} s={0.45} open={1} />
+        <Slip x={180} y={1056} s={0.42} />
         <g transform={`rotate(${lerp(25, 0, swing)} 820 1400)`}>
           <Easel f={f} x={820} y={1400} s={0.85} title="THE OFFICE'S CASE" page={1}>
             {cards.map((c, i) => c.on && (
@@ -885,8 +889,8 @@ const S10: React.FC<SceneProps> = ({p}) => {
             ))}
           </Easel>
         </g>
-        <Suit f={f} x={600} y={1290} s={1.0} seed={21} cues={[b(30), b(31), b(32), b(33)]} coat={C.warmgrey} trousers="#3A3632" longHair reach={0.5 + 0.3 * Math.sin(f / 16)} />
-        <Lab text="NAUMAN" x={600} y={1306} size={22} />
+        <Suit f={f} x={560} y={1290} s={1.0} seed={21} cues={[b(30), b(31), b(32), b(33)]} coat={C.warmgrey} trousers="#3A3632" longHair reach={0.25 + 0.15 * Math.sin(f / 16)} />
+        <Lab text="NAUMAN" x={560} y={1270} size={22} />
       </SVG>
     </Frame>
   );
@@ -899,7 +903,8 @@ const S11: React.FC<SceneProps> = ({p}) => {
   const arrow = easeIO(f, b(34) - 12, 24);
   const fit = {x: 300, y: 640, w: 480};
   const [jx, jy] = akProject(-134.42, 58.3, fit);
-  const cx = Math.min(fit.x + fit.w - 70, jx), cy = Math.min(fit.y + 230, jy);
+  const [ax, ay] = akProject(-149.9, 61.22, fit);
+  const cx = ax, cy = ay;
   return (
     <Frame p={p} z0={1.06} z1={1.12} bg={C.wall}
       overlay={<>
@@ -928,13 +933,13 @@ const S11: React.FC<SceneProps> = ({p}) => {
           </g>
         )}
         {arrow > 0 && (
-          <path d={`M 420 780 Q ${lerp(430, (420 + cx) / 2, arrow)} ${lerp(760, 700, arrow)} ${lerp(430, cx - 30, arrow)} ${lerp(790, cy - 90, arrow)}`}
+          <path d={`M ${jx} ${jy} Q ${lerp(jx, (jx + cx) / 2, arrow)} ${lerp(jy, Math.min(jy, cy) - 160, arrow)} ${lerp(jx, cx + 10, arrow)} ${lerp(jy, cy - 90, arrow)}`}
             stroke={INK} strokeWidth={10} fill="none" strokeDasharray="22 14" strokeLinecap="round" />
         )}
-        <circle cx={420} cy={780} r={14} fill={C.manila} stroke={INK} strokeWidth={4} />
-        <Lab text="LEGISLATURE" x={420} y={830} size={18} />
+        <circle cx={jx} cy={jy} r={14} fill={C.manila} stroke={INK} strokeWidth={4} />
+        <Lab text="LEGISLATURE" x={jx - 40} y={jy + 46} size={18} />
         <Suit f={f} x={930} y={1290} s={0.95} seed={21} cues={[b(49), b(34)]} coat={C.warmgrey} trousers="#3A3632" longHair reach={0.4 + 0.5 * arrow} facing={-1} />
-        <Lab text="NAUMAN" x={930} y={1306} size={22} />
+        <Lab text="NAUMAN" x={930} y={1270} size={22} />
       </SVG>
     </Frame>
   );
@@ -983,7 +988,10 @@ const S12: React.FC<SceneProps> = ({p}) => {
             <Worker f={f} x={360 + i * 120} y={1100} s={0.95} seed={i + 20} speed={fast} coat="#5A4E6E" />
           </g>
         ))}
-        <g data-band="ok">{[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={760 + k * 8} y={1600 - k * 30} width={240} height={28} rx={3} fill={[C.manila, C.manilaL][k % 2]} stroke={INK} strokeWidth={3} />)}</g>
+        <rect data-band="ok" x={120} y={1520} width={840} height={360} rx={30} fill="#8E5A4A" stroke={INK} strokeWidth={5} />
+        <rect data-band="ok" x={150} y={1550} width={780} height={300} rx={22} fill="none" stroke="#B98A6A" strokeWidth={6} strokeDasharray="20 12" />
+        <ellipse cx={540} cy={860} rx={520} ry={150} fill="#FFF6D8" opacity={0.14} />
+        <g transform={`translate(840 ${720 - 6 * Math.min(6, Math.floor(f / 20))})`}>{Array.from({length: Math.min(8, 2 + Math.floor(f / 20))}).map((_, k) => <rect key={k} x={0} y={-k * 12} width={120} height={12} fill={k % 2 ? C.manila : C.manilaL} stroke={INK} strokeWidth={2} />)}</g>
       </SVG>
     </Frame>
   );
@@ -1048,8 +1056,9 @@ const S14: React.FC<SceneProps> = ({p}) => {
           <RainWindow f={f} x={60} y={180} w={300} h={360} seed={8} />
           <rect data-band="ok" x={-80} y={1120} width={620} height={900} fill={C.oak} />
           <line x1={-80} y1={1120} x2={540} y2={1120} stroke={INK} strokeWidth={5} />
-          <RenewalParcel f={f} x={90} y={1250} s={0.4} open={1} tape={1} tapeText="OFFICE POLICY" />
-          <HeldTravel f={f} x={150} y={980} w={200} h={130} mode="cast" seed={25}><rect x={150} y={980} width={200} height={130} rx={6} fill={C.manila} stroke={INK} strokeWidth={5} /></HeldTravel>
+          <RenewalParcel f={f} x={130} y={1250} s={0.4} open={1} />
+          <Slip x={130} y={1246} s={0.38} />
+          <HeldProp f={f} px={(150) + (200) / 2} py={(980) + (130)} w={200} h={130} seed={25} kind="rest" sheen={0.16}><rect x={150} y={980} width={200} height={130} rx={6} fill={C.manila} stroke={INK} strokeWidth={5} /></HeldProp>
           <text x={250} y={1054} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={19} fill={INK}>OFFICE POLICY</text>
           <rect x={360} y={930 - noteLift} width={170} height={110} fill="#EEF4F8" stroke={INK} strokeWidth={4} />
           <rect x={360} y={930 - noteLift} width={170} height={14} fill="#8FB4C9" />
@@ -1083,14 +1092,15 @@ const S15: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} z0={1.04} z1={1.0}
       overlay={<>
         <Plate text="8 YEAS · 0 NAYS" x={540} y={560} p={win(f, 4, b(44) - 2)} size={40} />
-        <Plate text={'THE MEETING RECORD · "HEARING AND SEEING NONE"'} displayLines={['THE MEETING RECORD', '"HEARING AND SEEING NONE"']} x={540} y={660} p={win(f, b(44) + 18, 1e9)} size={32} />
+        <Plate text={'"HEARING AND SEEING NONE" · THE CHAIR'} displayLines={['"HEARING AND SEEING NONE"', 'THE CHAIR · THE MEETING RECORD']} x={540} y={660} p={win(f, b(44) + 18, 1e9)} size={32} />
       </>}>
       <SVG>
         <Office f={f} deskY={1180} lit={3} near="pencils" />
         <g transform={`translate(${-60 * unfold} ${-30 * unfold})`}><RecordStrip f={f} x={800} y={1290} s={0.85 + 0.12 * unfold} feed={1} unfold={unfold} glow={win(f, b(44), b(44) + 50)} /></g>
         <g transform={`translate(${lerp(-500, 540, easeIO(f, 0, 14))} 1010)`}><Toggles f={f} x={0} y={0} s={0.62} yea={Array.from({length: 8}).map(() => 1)} label={false} tally={tally} /></g>
         <g transform={`translate(0 ${settle})`}>
-          <RenewalParcel f={f} x={300} y={1300} s={0.62} open={1} tape={1} tapeText="OFFICE POLICY" cues={[4, 16, b(45) + 4]} />
+          <RenewalParcel f={f} x={300} y={1300} s={0.62} open={1} cues={[4, 16, b(45) + 4]} />
+          <Slip x={300} y={1296} s={0.55} />
         </g>
       </SVG>
     </Frame>
