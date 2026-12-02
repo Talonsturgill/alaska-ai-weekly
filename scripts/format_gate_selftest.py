@@ -37,7 +37,11 @@ IGNORE = ("differs on only", "spatial signature", "camera_strategy", "palette",
           "repeats the previous", "too close to",
           # The archived fixture predates the independent set-variety gate.
           # That gate is production-required, but is not a runtime-format rule.
-          "shot(s) declare no `stage`")
+          "shot(s) declare no `stage`",
+          # The archived fixture also predates the hook name and number rule
+          # (December 2nd, 2026), which is about the cold open, not the runtime.
+          "hook.name", "hook.headline has no number", "hook.headline does not contain",
+          "hook.headline opens on the method")
 
 
 def _pad(sb, end, target=120.0):

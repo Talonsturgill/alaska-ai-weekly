@@ -419,6 +419,9 @@ def main():
 
     # ---- 1e. HOOK / HERO / AUDIO_ARC blocks (docs/craft/HOOK_CRAFT.md, HERO_CRAFT.md, VOICE_AND_SCORE.md) ----
     HOOK_PATTERNS = {"anomaly-question", "in-medias-res", "bold-claim", "stakes-antagonist"}
+    HOOK_JARGON = ("machine learning", "deep learning", "neural", "algorithm", "random forest",
+                   "model", "models", "u-net", "unet", "preprint", "dataset", "classifier",
+                   "weighted", "regression", "training data", "large language")
     hk = sb.get("hook") or {}
     if not hk:
         problems.append("missing top-level `hook` block — the cold open is designed, not hoped for "
@@ -430,6 +433,33 @@ def main():
         if not (3 <= hw <= 8):
             problems.append(f"hook.headline is {hw} words; the burned-in frame-1 claim runs 5-8 words "
                             f"(hard band 3-8) and must survive the 120px shrink test")
+        # ---- THE HOOK NAMES SOMETHING AND COUNTS SOMETHING (December 2nd, 2026) ----
+        # Measured on the alaska_ai accounts, November 2026. Every film runs 128 to 144 s
+        # and the average watch is 7 to 43 s, with 30 to 50 percent of TikTok viewers gone
+        # by second 3. The Instagram films that held people (median watch 23.6 s, skip
+        # 24.5 percent) opened on a name people know plus one stark number: Alaska Air
+        # sued, Waymo in Fairbanks, 99 vs 29 percent, an 18 month data center pause. The
+        # ones that lost them (median 14.4 s, skip 33.6 percent) opened on the method,
+        # "a machine, deep learning", "random forest", a weighted percentage. The last
+        # fortnight's headlines drifted that way ("A LINE ON SIZE", "ONE LINE AT A TIME",
+        # "A MACHINE · DEEP LEARNING") and December 1st skipped at 68 percent.
+        # So frame 1 must carry the name and the number, and never the method.
+        hl = str(hk.get("headline", ""))
+        hname = str(hk.get("name", "")).strip()
+        if not hname:
+            problems.append("hook.name missing — name the person, company, agency or town the "
+                            "viewer already knows (Alaska Airlines, Fairbanks, the Legislature), "
+                            "and put it in the headline")
+        elif hname.lower() not in hl.lower():
+            problems.append(f"hook.headline does not contain hook.name '{hname}' — the known name "
+                            f"has to be on frame 1, not later in the film")
+        if not re.search(r"\d", hl):
+            problems.append("hook.headline has no number — frame 1 carries the one stark figure "
+                            "(a dollar amount, a vote, a percent, a count, days left)")
+        jargon = [w for w in HOOK_JARGON if re.search(rf"\b{w}\b", hl, re.I)]
+        if jargon:
+            problems.append(f"hook.headline opens on the method ({', '.join(jargon)}) — lead with "
+                            f"who and how much, the method belongs after second 10")
         try:
             if float(hk.get("motion_by_s", 99)) > 1.5:
                 problems.append("hook.motion_by_s > 1.5 — something must visibly change within the "

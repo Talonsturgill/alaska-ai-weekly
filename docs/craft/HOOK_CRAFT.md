@@ -29,6 +29,26 @@ underway (in medias res). A slow eased push over static scenery is drift, not a 
 register means documentary-legitimate motion (a decisive push, an accelerating timelapse, a hard
 first beat) — never gimmick speed-ramps.
 
+## Name and number (December 2nd, 2026, from our own numbers)
+
+Measured on the alaska_ai accounts through November 2026. Every film runs 128 to 144 seconds,
+the average watch is 7 to 43 seconds, and 30 to 50 percent of TikTok viewers are gone by second
+3. On Instagram the top eight films (median watch 23.6s, skip rate 24.5 percent) opened on a
+name people already know plus one stark number: Alaska Air sued, Waymo in Fairbanks, 99 vs 29
+percent, an 18 month data center pause. The bottom eight (median 14.4s, skip 33.6 percent)
+opened on the method: random forest, a weighted 73 to 79 percent, "a machine, deep learning".
+December 1st's open skipped at 68 percent.
+
+So the frame-1 headline must:
+- contain `hook.name`, the person, company, agency or town the viewer knows (Alaska Airlines,
+  Fairbanks, the Legislature, ENSTAR), never a description of one ("a hospital", "a line");
+- contain one number (the dollars, the vote, the percent, the count, the days left);
+- never lead with the method (model, machine learning, deep learning, neural, algorithm,
+  preprint, dataset, weighted). The method can come after second 10, once they have stayed.
+
+Good: "LEGISLATURE 8-0 · WESTLAW NOW HAS AI". Bad: "WESTLAW RENEWAL · INCLUDES AI TOOLS"
+(no number), "A MACHINE · DEEP LEARNING" (no name, all method).
+
 ## Four cold-open patterns (credible science-doc register — declare ONE per Dispatch)
 
 - **anomaly-question**: the strange fact made visual + the question as the headline. ("Why is
@@ -56,9 +76,11 @@ tail against head; it should feel like one motion.
 
 1. **PLAN**: storyboard.json declares a top-level `hook` block:
    `{"pattern": <one of the four above>, "frame1": "<what frame 0 shows, fully exposed>",
-   "headline": "<the burned-in text, 5-8 words>", "motion_by_s": <float <= 1.3>,
+   "headline": "<the burned-in text, 5-8 words, with the name and a number>",
+   "name": "<the known name, verbatim in the headline>", "motion_by_s": <float <= 1.3>,
    "loopback": "<how the tail rhymes with the head>"}`. storyboard_check fails without it,
-   validates the pattern vocab and the headline word count.
+   validates the pattern vocab, the headline word count, and that the headline carries
+   `name`, a digit, and none of the method words.
 2. **VERIFY (objective)**: quality_gate FIRST_FRAME check — frame 0 must carry poster-grade
    ink: edge energy (|laplace| mean) >= 4.0 AND luma std >= 30. (Calibration: the criticized
    2026-07-11 frame 0 scores 2.55 edge energy — no headline — and FAILS.) HOOK_WINDOW check —
