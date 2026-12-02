@@ -200,6 +200,33 @@ def suit_without_talk(src):
     return out
 
 
+MAP_INDEX = re.compile(r"\.map\(\s*\(\s*(?:\w+\s*,\s*)?(\w+)\s*\)\s*=>")
+
+
+def cloned_suit_rows(src):
+    """Lines of each <Suit ...> drawn inside a .map() whose skin, hair and longHair do not vary with the index:
+    one person copied down a row. Ep1202 S14 drew four council members from one tag that varied only coat,
+    and all three seats named "one figure copied four times" (machine pass 2026-12-02)."""
+    out = []
+    for m in re.finditer(r"<Suit\b", src):
+        maps = [mm for mm in MAP_INDEX.finditer(src, max(0, m.start() - 900), m.start())
+                if src.count("(", mm.start(), m.start()) > src.count(")", mm.start(), m.start())]
+        if not maps:
+            continue
+        idx = maps[-1].group(1)
+        t = tag_text(src, m.start())
+        varied = False
+        for attr in ("skin", "hair", "longHair", "tie"):
+            a = re.search(rf"\b{attr}=\{{", t)
+            if a:
+                val = t[a.end():a.end() + 200]
+                if re.search(rf"\b{re.escape(idx)}\b", val.split("} ")[0] if "} " in val else val):
+                    varied = True
+        if not varied:
+            out.append(src.count("\n", 0, m.start()) + 1)
+    return out
+
+
 def hero_name(art_path):
     try:
         hero = json.load(open(art_path)).get("casting", {}).get("hero", "")
@@ -253,6 +280,11 @@ def analyze(src, hero=None, ep_dir=None, reader=None):
         notes.append(f"<Suit> without `talk` at line(s) {', '.join(map(str, quiet))}: a held Suit owes talk={{1}} (a hand lifts, "
                      f"opens and returns every 2.2 s, scripts/suit_hold_check.py --talk); walk=, operate= or gain={{0}} "
                      f"are decisions and count")
+    clones = cloned_suit_rows(src)
+    if clones:
+        notes.append(f"<Suit> drawn in a .map() at line(s) {', '.join(map(str, clones))} varies none of skin, hair, longHair or "
+                     f"tie with the index: the row is one person copied (Ep1202 S14, all three seats). Index each from a "
+                     f"list, as Ep1202's roll-call row does: skin={{[...][i]}} hair={{[...][i]}} longHair={{i === 1 || ...}}")
     if ("<IdleFigure" in src or "figureIdle(" in src) and "cues" not in src:
         notes.append("IdleFigure/figureIdle used without `cues`: the shift lands on humanIdle's schedule, "
                      "not inside the beat strips; pass cues={[p.b(id), ...]} for the figure's beats")
@@ -317,6 +349,11 @@ def _self_test():
         bad.append("a Suit without talk should note")
     if any("without `talk`" in n for n in analyze(suit.replace("cues=", "talk={1} cues="))[1]):
         bad.append("a talking Suit should not note")
+    row = "const S1: React.FC<SceneProps> = ({p}) => <svg>{[0, 1].map((i) => <Suit key={i} f={p.f} x={i} y={2} talk={1} coat={i ? 'a' : 'b'} />)}</svg>;\n"
+    if not any("one person copied" in n for n in analyze(row)[1]):
+        bad.append("a Suit row varying only coat should note")
+    if any("one person copied" in n for n in analyze(row.replace("coat=", "skin={['#a', '#b'][i]} coat="))[1]):
+        bad.append("a Suit row indexing skin should not note")
     if not any("no `outline`" in n for n in analyze(fin_ok)[1]):
         bad.append("FigureFinish without outline should note")
     if any("no `outline`" in n for n in analyze(fin_ok.replace("w={2} h={3}>", "w={2} h={3} outline={4}>"))[1]):
