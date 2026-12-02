@@ -8,6 +8,14 @@ never sets a time. A scheduled post reads SCHEDULED with its job ID until the ne
 live. See "Posting windows" in `prompts/dispatch_routine.md`. `scripts/post_windows.py` must stay identical in
 Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
 
+## X series (owner, December 2nd, 2026)
+
+Each film becomes three X posts on @alaskaaihq, scheduled in the same run: the film (segment 0)
+and two standalone text posts (segments 1 and 2) at the times in `scripts/x_series.py`. See
+"X series" in `prompts/dispatch_routine.md`. `scripts/x_series.py` must stay identical in
+Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels. Alaska X posts are never
+threads.
+
 ## Daily social delivery update (owner, November 10th, 2026)
 
 For the daily routine, read the DAILY SOCIAL DELIVERY section in `prompts/dispatch_routine.md`.
@@ -16,7 +24,7 @@ without an editorial approval link. It supersedes older social-posting bans and 
 the email gates posting, including older phase documents. Preserve all existing release, rights,
 quality, merge, archive and Gmail draft checks. Never send email. No credentials or permissions
 are created by this update; missing authorized secure REST access is a reported social blocker.
-Only the three daily media-upload endpoints are writable. Do not use comment, DM, account
+Only the daily media-upload endpoints are writable (plus `upload_text`, for the X series text posts only). Do not use comment, DM, account
 management, feedback, edit or deletion endpoints. Other routines and unrelated external
 communications retain their existing restrictions.
 
