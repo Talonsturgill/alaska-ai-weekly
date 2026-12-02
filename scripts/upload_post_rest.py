@@ -19,6 +19,7 @@ import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
 import post_windows
+import x_series
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -70,6 +71,7 @@ OPTIONS = {
         'telegram_disable_notification', 'discord_alt_text',
     },
     'document': {'description', 'target_linkedin_page_id', 'visibility'},
+    'text': {'made_with_ai'},  # X series text posts only (scripts/x_series.py)
 }
 # Only outbound public copy, never comment text, upload media or receipts.
 PUBLIC_COPY_FIELDS = ('description', 'facebook_description', 'linkedin_description',
@@ -83,7 +85,7 @@ PUBLIC_URL = re.compile(
     r'(?<![\w@-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+'
     r'(?:[a-z]{2,63}|xn--[a-z0-9-]+)(?![\w-]))', re.I)
 ENDPOINTS = {'video': ('/upload', 'video'), 'photos': ('/upload_photos', 'photos[]'),
-             'document': ('/upload_document', 'document')}
+             'document': ('/upload_document', 'document'), 'text': ('/upload_text', None)}
 
 
 def CLOCK():
@@ -188,12 +190,15 @@ def x_contract(platform, placement, kind, media, title, options):
         require(not (options.keys() & X_OPTIONS), 'X options on another platform')
         return
     require(placement == 'feed', 'X has no Story placement')
-    require(kind in {'photos', 'video'}, 'X takes photos or one video, not a document')
+    require(kind in {'photos', 'video', 'text'}, 'X takes photos, one video or text, not a document')
     problems = x_copy_problems(title)
     require(not problems, '; '.join(problems))
     # No reply is sent: a link-only reply is emptied by the provider, and a plain reply adds nothing.
     options.pop('first_comment', None)
-    if kind == 'photos':
+    if kind == 'text':
+        require(not media, 'an X text post carries no media')
+        require('x_thread_image_layout' not in options, 'x_thread_image_layout is for photos')
+    elif kind == 'photos':
         for item in media:
             require(Path(item['path']).suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'},
                     'X images must be JPEG, PNG or WebP')
@@ -613,16 +618,35 @@ def build(manifest):
     require(platform in {'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube', 'x', *NEW_PLATFORMS}, 'unsupported platform')
     require(placement in {'feed', 'story'}, 'unsupported placement')
     require(type(manifest['segment_index']) is int and manifest['segment_index'] >= 0, 'invalid segment index')
-    require(placement == 'story' or manifest['segment_index'] == 0, 'feed segment index must be zero')
+    # X series (owner, December 2nd, 2026): on Alaska X, feed segments 1 and up are the extra
+    # standalone posts of one story, each in its own slot. See scripts/x_series.py.
+    series = placement == 'feed' and manifest['segment_index'] > 0
+    require(not series or (platform == 'x' and user == 'alaska_ai' and slot == routine
+                           and manifest['segment_index'] in x_series.SERIES[routine]),
+            'feed segment index must be zero, except an Alaska X series post in its x_series.py slot')
     require(kind in ENDPOINTS, 'unsupported media type')
-    require(kind == 'video' if routine == 'video' else kind in {'document', 'photos'}, 'media does not match routine')
+    if series:
+        require(kind in x_series.series_kinds(routine, manifest['segment_index']),
+                'X series segment %d takes %s' % (manifest['segment_index'],
+                                                  ' or '.join(x_series.series_kinds(routine, manifest['segment_index']))))
+    else:
+        require(kind != 'text', 'text posts are only for the Alaska X series')
+        require(kind == 'video' if routine == 'video' else kind in {'document', 'photos'}, 'media does not match routine')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
     require(routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
     require(placement != 'story' or platform in {'facebook', 'instagram'}, 'unsupported Story destination')
     media = manifest['media']
-    require(isinstance(media, list) and media, 'ordered media list required')
-    require((kind == 'photos' and placement == 'feed') or len(media) == 1, 'one media item required')
+    require(isinstance(media, list) and (media or kind == 'text'), 'ordered media list required')
+    require(kind == 'text' or (kind == 'photos' and placement == 'feed') or len(media) == 1, 'one media item required')
+    if series and kind == 'photos':
+        require(len(media) == 1, 'an X series image post carries exactly one image')
+    if platform == 'x' and user == 'alaska_ai':
+        # Every Alaska X post is one post, never a thread: X ranks a thread by its first post
+        # and the cap counts every tweet of it. Up to 4 images, the most one X post holds.
+        require(len(media) <= 4, 'an Alaska X post carries at most 4 images, never a thread')
+        require('x_thread_image_layout' not in manifest.get('options', {}),
+                'Alaska X posts are single posts; x_thread_image_layout is refused')
     for item in media:
         require(isinstance(item, dict) and set(item) == {'path', 'sha256'}, 'media needs local path and sha256; remote URLs are not accepted')
         require(isinstance(item['sha256'], str) and re.fullmatch('[a-f0-9]{64}', item['sha256']), 'invalid media SHA256')
@@ -696,7 +720,10 @@ def build(manifest):
     if user == 'alaska_ai':
         # Posting windows (owner, December 2nd, 2026). Every Alaska upload is scheduled into
         # its platform's best daily window in Alaska time. See scripts/post_windows.py.
-        schedule = post_windows.plan(platform, slot, placement, manifest['segment_index'], now=CLOCK())
+        if series:
+            schedule = x_series.plan(routine, manifest['segment_index'], now=CLOCK())
+        else:
+            schedule = post_windows.plan(platform, slot, placement, manifest['segment_index'], now=CLOCK())
     if schedule.get('scheduled_date'):
         # Scheduled uploads answer 202 with a job_id. Upload-Post's scheduler publishes them,
         # the same path the owner's scheduled X posts used on December 1st, 2026.

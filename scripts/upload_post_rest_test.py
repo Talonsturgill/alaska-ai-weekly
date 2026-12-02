@@ -487,6 +487,16 @@ class XTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rest.build(m)
             m['options']['x_thread_image_layout'] = '1,4,4'
+            if user == 'alaska_ai':
+                # Alaska X posts are single posts (owner, December 2nd, 2026): no thread at all.
+                with self.assertRaises(ValueError):
+                    rest.build(m)
+                m['media'] = self.slides[:4]
+                with self.assertRaises(ValueError):
+                    rest.build(m)
+                m['options'] = {}
+                rest.build(m)
+                continue
             _, fields, _, _ = rest.build(m)
             self.assertEqual(fields['x_thread_image_layout'], '1,4,4')
             for layout in ('4,4', '0,4,4,1', '5,4', '1,4,3'):
@@ -1140,6 +1150,134 @@ class PostingWindowTests(unittest.TestCase):
         self.assertEqual(pw.plan('x', 'video', now=self.at('2027-07-01T09:00:00Z'))['scheduled_date'],
                          '2027-07-01T17:00:00Z')
 
+
+
+class XSeriesTests(unittest.TestCase):
+    """Alaska X series (owner, December 2nd, 2026): several standalone X posts per story."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        path = Path(self.dir.name) / 'slide-03.jpg'
+        path.write_bytes(b'slide 3')
+        self.slide = [{'path': str(path), 'sha256': rest.file_hash(path)}]
+        path = Path(self.dir.name) / 'slide-05.jpg'
+        path.write_bytes(b'slide 5')
+        self.slide2 = [{'path': str(path), 'sha256': rest.file_hash(path)}]
+        film = Path(self.dir.name) / 'film.mp4'
+        film.write_bytes(b'film')
+        self.film = [{'path': str(film), 'sha256': rest.file_hash(film)}]
+        probe = patch.object(rest, 'x_video_seconds', return_value=58.0)
+        probe.start()
+        self.addCleanup(probe.stop)
+
+    def at(self, iso):
+        return datetime.fromisoformat(iso.replace('Z', '+00:00'))
+
+    def m(self, repo, segment, kind, media, title='Fairbanks schools tested an AI tutor in 40 classrooms.'):
+        return {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-12-03', 'user': 'alaska_ai',
+                'platform': 'x', 'placement': 'feed', 'segment_index': segment, 'media_type': kind,
+                'media': media, 'title': title, 'options': {}}
+
+    def build_at(self, iso, manifest):
+        with patch.object(rest, 'CLOCK', return_value=self.at(iso)):
+            return rest.build(manifest)
+
+    def test_series_posts_schedule_into_their_own_slots(self):
+        # 07:50Z Dec 3 is 10:50 PM Dec 2 in Alaska (AKST, UTC-9). Every slot is Thursday Dec 3.
+        cases = [('alaska-ai-weekly', 1, 'text', [], '2026-12-03T15:30:00Z', '/upload_text'),
+                 ('alaska-ai-weekly', 2, 'text', [], '2026-12-04T01:15:00Z', '/upload_text'),
+                 ('alaskaaicarousels', 1, 'photos', self.slide, '2026-12-03T16:45:00Z', '/upload_photos'),
+                 ('alaskaaicarousels', 2, 'text', [], '2026-12-03T19:30:00Z', '/upload_text'),
+                 ('alaskaaicarousels', 3, 'photos', self.slide2, '2026-12-03T22:30:00Z', '/upload_photos')]
+        for repo, segment, kind, media, when, endpoint in cases:
+            path, fields, sent, identity = self.build_at('2026-12-03T07:50:00Z', self.m(repo, segment, kind, media))
+            self.assertEqual(fields['scheduled_date'], when, (repo, segment))
+            self.assertEqual(path, endpoint)
+            self.assertEqual(identity['segment_index'], segment)
+            self.assertEqual(fields['platform[]'], 'x')
+            self.assertNotIn('first_comment', fields)
+
+    def test_text_transport_sends_no_file(self):
+        path, fields, media, _ = self.build_at('2026-12-03T07:50:00Z', self.m('alaskaaicarousels', 2, 'text', []))
+        self.assertEqual(media, [])
+        self.assertIsNone(rest.ENDPOINTS['text'][1])
+        completed = subprocess.CompletedProcess([], 0, '{"success": true, "job_id": "j1"}\n202', '')
+        with patch.object(rest.subprocess, 'run', return_value=completed) as run:
+            code, _ = rest.transport(path, fields, media, None)
+        self.assertEqual(code, 202)
+        args = run.call_args[0][0]
+        self.assertNotIn('--form', args)
+        self.assertTrue(args[-1].endswith('/upload_text'))
+
+    def test_series_refuses_wrong_media_wrong_slot_and_other_platforms(self):
+        refused = [self.m('alaska-ai-weekly', 1, 'video', self.film),        # film series is text
+                   self.m('alaska-ai-weekly', 3, 'text', []),                # no third film slot
+                   self.m('alaskaaicarousels', 4, 'text', []),               # no fourth deck slot
+                   self.m('alaskaaicarousels', 1, 'text', []),               # slot 1 is a slide
+                   self.m('alaskaaicarousels', 1, 'photos', self.slide + self.slide2),  # one image
+                   self.m('alaskaaicarousels', 2, 'text', self.slide),       # text has no media
+                   self.m('alaskaaicarousels', 0, 'text', []),               # anchor is never text
+                   self.m('alaskaaicarousels', 2, 'text', [], 'Read more at alaskaaihq.com today'),
+                   self.m('alaskaaicarousels', 2, 'text', [], 'The vote: yes')]
+        linked = self.m('alaskaaicarousels', 2, 'text', [])
+        linked['platform'] = 'threads'
+        refused.append(linked)
+        news = self.m('alaskaaicarousels', 2, 'text', [])
+        news['slot'] = 'news'
+        refused.append(news)
+        texas = self.m('alaskaaicarousels', 2, 'text', [])
+        texas['repository'], texas['user'] = 'Talonsturgill/TexasAIDocket', 'default'
+        refused.append(texas)
+        for manifest in refused:
+            with self.assertRaises(ValueError, msg=json.dumps({k: manifest[k] for k in ('repository', 'platform', 'segment_index', 'media_type', 'title')})):
+                self.build_at('2026-12-03T07:50:00Z', manifest)
+
+    def test_late_daytime_run_skips_a_passed_series_slot(self):
+        # 22:00Z Dec 3 is 1 PM Alaska: the 6:30 AM hook has passed, the 4:15 PM post has not.
+        with self.assertRaises(ValueError):
+            self.build_at('2026-12-03T22:00:00Z', self.m('alaska-ai-weekly', 1, 'text', []))
+        _, fields, _, _ = self.build_at('2026-12-03T22:00:00Z', self.m('alaska-ai-weekly', 2, 'text', []))
+        self.assertEqual(fields['scheduled_date'], '2026-12-04T01:15:00Z')
+
+    def test_series_receipts_are_separate_deliveries(self):
+        identities = set()
+        for segment, kind, media in ((1, 'photos', self.slide), (2, 'text', []), (3, 'photos', self.slide2)):
+            _, _, _, identity = self.build_at('2026-12-03T07:50:00Z', self.m('alaskaaicarousels', segment, kind, media))
+            identities.add(rest.digest(identity))
+        self.assertEqual(len(identities), 3)
+
+
+class XSeriesPlanTests(unittest.TestCase):
+    def test_day_stays_under_the_cap_with_headroom(self):
+        import x_series as xs
+        self.assertLessEqual(sum(xs.PLANNED.values()), xs.DAILY_X_BUDGET - xs.HEADROOM)
+
+    def test_every_alaska_x_slot_is_spaced(self):
+        import post_windows as pw
+        import x_series as xs
+        times = [pw.WINDOWS['x'][r][0] for r in ('video', 'carousel', 'news')]
+        times.append((datetime(2026, 1, 1, *map(int, pw.WINDOWS['x']['news'][0].split(':'))) + pw.NEWS_2_DELAY).strftime('%H:%M'))
+        times += [hhmm for segs in xs.SERIES.values() for hhmm, _, _ in segs.values()]
+        self.assertEqual(pw.WINDOWS['x']['video'][0], pw.WINDOWS['x']['video'][1])
+        minutes = sorted(int(t[:2]) * 60 + int(t[3:]) for t in times)
+        self.assertEqual(len(minutes), len(set(minutes)))
+        for a, b in zip(minutes, minutes[1:]):
+            self.assertGreaterEqual(b - a, xs.MIN_GAP.total_seconds() / 60, (a, b))
+
+    def test_check_catches_twins_threads_and_missing_anchor(self):
+        import x_series as xs
+        base = {'platform': 'x', 'edition_id': 'e', 'media_type': 'text', 'media': [], 'options': {}}
+        good = [dict(base, segment_index=0, title='Anchorage School District will pilot an AI tutor in 12 schools this spring.'),
+                dict(base, segment_index=1, title='Teachers get the final say on every grade the tutor suggests.'),
+                dict(base, segment_index=2, title='Would you want an AI tutor grading your kid\'s homework?')]
+        self.assertEqual(xs.check(good), [])
+        twin = good + [dict(base, segment_index=3, title='Anchorage School District pilots an AI tutor in 12 schools this spring.')]
+        self.assertTrue(xs.check(twin))
+        self.assertTrue(xs.check(good[1:]))
+        thread = [dict(good[0], options={'x_thread_image_layout': '1,4'})] + good[1:]
+        self.assertTrue(xs.check(thread))
+        self.assertTrue(xs.check(good + [dict(good[1])]))
 
 if __name__ == '__main__':
     unittest.main()

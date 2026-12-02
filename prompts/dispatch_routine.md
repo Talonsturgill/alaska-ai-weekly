@@ -207,6 +207,51 @@ Manifest example (shape only): `"platform": "x", "placement": "feed", "segment_i
 its `x.com` permalink when the provider returns them. Upload-Post's per-profile X cap on this
 plan is 10 posts in a rolling 24 hours; a cap refusal is X BLOCKED, never a retry loop.
 
+### X series — OWNER UPDATE, DECEMBER 2ND, 2026
+
+The owner wants X used for volume, because X is built for it: each film now becomes a short
+series of distinct X posts, all written and scheduled in this same run through Upload-Post, each
+at its own time. The film post above stays the anchor (segment 0, 9 a.m. Alaska time). This run
+adds two standalone text posts about the same story. `scripts/x_series.py` holds the slots and
+the evidence; `python3 scripts/x_series.py table` prints them.
+
+| segment | Alaska time | media | the post |
+|---|---|---|---|
+| 0 | 9 a.m. | the film | the anchor post above |
+| 1 | 6:30 a.m. | text only | the hook. The single sharpest fact or number of the film, said so it stands alone without the film |
+| 2 | 4:15 p.m. | text only | the Alaska angle. What it changes for a place, a job or a bill in Alaska, ending on one real question readers can answer from their own experience |
+
+Rules for the series:
+- **Each post is its own post.** A different first line, a different fact and a different
+  angle from the anchor and from each other. Never a reworded copy, never "1/", never "more
+  below", never a reply in a thread. Text posts get the highest median engagement on X (Buffer,
+  March 2026), so write them to be read and answered, not as teasers for the film.
+- **Same copy rules as the anchor.** Everything in "Copy written for X" holds: 280 weighted
+  characters, no link or domain, at most one hashtag, no em dash, en dash, semicolon or colon,
+  never the word "pattern", never "it's not X, it's Y", every fact already in the released
+  edition. The segment 2 question is a real one about the story, never "thoughts?" or "agree?",
+  and never bait that invites mutes.
+- **Manifests.** Same helper, same durable claim and receipts, one manifest per post:
+  `"platform": "x", "placement": "feed", "segment_index": 1` (or `2`), `"media_type": "text"`,
+  `"media": []`, `"title": "<X post>"`, `"options": {}`. The helper sends text posts to
+  `POST /api/upload_text` and schedules each into its slot from `scripts/x_series.py`. Never
+  set a time.
+- **Check them together first.** After writing all three X posts and before the first X upload,
+  run `python3 scripts/x_series.py check <anchor.json> <seg1.json> <seg2.json>`. It refuses two
+  posts that read alike or open the same way, a thread layout, or a missing anchor. Rewrite until
+  it passes. Then dry-run and upload the anchor first, then segment 1, then segment 2.
+- **Late runs.** When a run finishes during the Alaska day after a series slot has passed, the
+  helper refuses that post with "already passed today". Record it as X SERIES SKIPPED with that
+  message. It is not a failure and is never posted late.
+- **Isolation.** A series post problem never delays, skips or retries the anchor or any other
+  platform, and never fails the edition. Each series post is reported on its own line (X 1, X 2)
+  as SCHEDULED, SKIPPED, BLOCKED, FAILED or UNKNOWN, and reconciled by the next run like any
+  other scheduled post.
+- **Budget.** Per Alaska day the film uses 3 X posts, the deck 4 and agency stories at most 2,
+  which leaves one of the 10 free. Before the first series upload, count X posts for
+  `alaska_ai` as the X cap rule below says. If the series would leave fewer than 1 free, drop
+  segment 2 first, then segment 1. The anchor always goes first.
+
 ### Threads, Bluesky, Pinterest, Telegram and Discord (owner update, December 1st, 2026)
 
 The owner asked that every daily film also go to Threads, Bluesky, Pinterest, Telegram and
@@ -448,6 +493,9 @@ exactly as before. Never pick a time yourself. A manifest cannot carry `schedule
   scheduled time, and counts each post of a thread. Provider history shows only what has
   published, so when you count toward the cap also count the X receipts in the social state
   (`state --repository Talonsturgill/alaska-ai-weekly` for recent editions) whose `scheduled_date` falls inside the window.
+  The deck routine (Talonsturgill/alaskaaicarousels) adds 4 X posts a day and agency stories up
+  to 2, in slots this repository's state does not show, so count them from provider history and
+  `scripts/x_series.py` as well. Every Alaska X post is one post, never a thread.
 
 ### Completion and evidence
 
