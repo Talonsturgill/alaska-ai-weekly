@@ -42,6 +42,16 @@ It also FAILS a label that faces the reader wrong for 0.5 s or more: turned past
 upside down, or mirrored (machine pass 2026-11-15, after 11-15's turned-over timer read "60" as
 "09" for 4.5 s). See reads_wrong.
 
+And it FAILS a lib Suit's face that a prop, a label or another figure covers a third or more of for
+0.5 s or more while the head still partly shows (machine pass 2026-12-02, restage-head-height-collision:
+Ep1202's round 2 restage moved Hannan and Nauman down and the toggle rail up, the rail landed across both
+faces and only the panel saw it; no source gate modelled a prop against a head). The Suit's skull carries
+data-head; the probe hit-tests the face and its crown, ears and chin. A head wholly behind its cover is a
+person not shown, a NOTE by shot, since at a roll call every member must still be seen. Run against the
+shipped Ep1202 it names the round 2 rail (on ef9a993's S13) and, on the final cut, the TRIAL tag across
+the middle staff member in S6, members sliced by the S11 board edges and the S13 easel, and the S13 placard
+over two members' faces, all of which the panel named or shows.
+
 WHAT IT CAN'T SEE: HTML text (only SVG <text>), text clipped by a clipPath or mask (the hit test
 honours the clip, so the clipped part is simply not on the text), type under about 10 px, and the
 4:5 square cut. caption_band_check owns the caption band.
@@ -303,6 +313,59 @@ def describe_touch(run):
             f"x {pb[0]}-{pb[2]} y {pb[1]}-{pb[3]}")
 
 
+HEAD_FRAC = 0.35        # a third of a face under a prop reads as a prop across the face
+
+
+def aggregate_heads(data):
+    """(fails, notes): runs of a Suit head (data-head) covered HEAD_FRAC or more by art that is not its own
+    figure, per head, within one shot (machine pass 2026-12-02, restage-head-height-collision: Ep1202's
+    round 2 restage put the toggle rail across Hannan's and Nauman's faces, a round 3 hard blocker)."""
+    fails, notes, open_runs, prev_shot, hidden = [], [], {}, None, set()
+
+    def close(key):
+        run = open_runs.pop(key, None)
+        if not run:
+            return
+        run["frames"] = run["last"] - run["first"] + 1
+        (fails if run["frames"] >= MIN_FRAMES and not run["ok"] else notes).append(run)
+
+    for s in sorted(data["samples"], key=lambda s: s["frame"]):
+        if s["shot"] != prev_shot:
+            for key in list(open_runs):
+                close(key)
+            prev_shot = s["shot"]
+        seen = set()
+        for h in s.get("heads") or []:
+            if h["frac"] < HEAD_FRAC or h.get("whole"):
+                if h.get("whole"):
+                    hidden.add((s["shot"], tuple(h["box"][:1])))
+                continue
+            seen.add(h["id"])
+            run = open_runs.get(h["id"])
+            if not run:
+                open_runs[h["id"]] = run = {"shot": s["shot"], "first": s["frame"], "last": s["frame"], "max_frac": 0,
+                                            "by": {}, "box": h["box"], "ok": bool(h.get("ok"))}
+            run["last"] = s["frame"]
+            if h["frac"] > run["max_frac"]:
+                run["max_frac"], run["box"] = h["frac"], h["box"]
+            if h.get("by"):
+                run["by"][h["by"]] = run["by"].get(h["by"], 0) + 1
+        for key in list(open_runs):
+            if key not in seen:
+                close(key)
+    for key in list(open_runs):
+        close(key)
+    data["_hidden_heads"] = sorted({sh for sh, _ in hidden})
+    return fails, notes
+
+
+def describe_head(run):
+    t0, t1 = run["first"] / FPS, (run["last"] + 1) / FPS
+    b = run["box"]
+    return (f"S{run['shot']} {t0:.1f}-{t1:.1f}s ({run['frames']} frames) a Suit's head at x {b[0]}-{b[2]} y {b[1]}-{b[3]} "
+            f"is {round(run['max_frac'] * 100)} percent covered by {top(run['by'])}")
+
+
 def describe_facing(run):
     t0, t1 = run["first"] / FPS, (run["last"] + 1) / FPS
     how = (f"turned {run['turn']} degrees, so it reads upside down" if run["kind"] == "turned"
@@ -349,6 +412,9 @@ REMEDY = {
     "touch": "move one plate clear of the other by the overlap printed plus 12 px (the boxes are on screen, so "
              "they already carry the camera), retire one before the other lands, or put the label on the plate it "
              "belongs to; if the stack is deliberate, mark it data-overlap=\"ok\"",
+    "head": "move the prop off the face (after a restage, re-read every prop's screen y against every head), "
+            "move the figure, or draw the prop behind it; if the figure stands behind it on purpose, mark a parent "
+            "data-hidden=\"ok\"",
     "facing": "counter-rotate the <text> inside the turning group (rotate(-angle) about its own centre) so "
               "it stays upright, or hide it while the prop is past a quarter turn; never let a turn carry a label",
 }
@@ -384,6 +450,16 @@ def report(data, rel):
     if hidden:
         print(f"  NOTE {len(hidden)} run(s) where a label is fully covered, so not shown, e.g. "
               + "; ".join(describe(r) for r in hidden[:3]))
+    heads, head_notes = aggregate_heads(data)
+    for run in heads:
+        print(f"  FAIL {describe_head(run)}")
+        print(f"       fix: {REMEDY['head']}")
+    if data.get("_hidden_heads"):
+        print(f"  NOTE a Suit stands wholly behind a cover in shot(s) {', '.join(f'S{x}' for x in data['_hidden_heads'])}: "
+              f"not shown at all, which is staging; at a roll call or a count, every member is seen")
+    for run in head_notes[:4]:
+        why = "marked data-hidden=ok" if run["ok"] else "under 0.5 s"
+        print(f"  NOTE {describe_head(run)} ({why})")
     for run in facing:
         print(f"  FAIL {describe_facing(run)}")
         print(f"       fix: {REMEDY['facing']}")
@@ -397,8 +473,10 @@ def report(data, rel):
     if n == 0:
         print("label_footprint_check: measured NOTHING, which is a failure and not a pass")
         return 1, fails, notes
-    if facing or fails or touch:
+    if facing or fails or touch or heads:
         parts = []
+        if heads:
+            parts.append(f"{len(heads)} Suit head(s) covered by a prop or another figure")
         if facing:
             parts.append(f"{len(facing)} label(s) upside down or mirrored")
         if fails:
@@ -406,7 +484,7 @@ def report(data, rel):
         if touch:
             parts.append(f"{len(touch)} pair(s) of labels whose plates overlap {TOUCH_FAIL} px or more")
         print("\nlabel_footprint_check: " + ", ".join(parts) + ", for 0.5 s or more.")
-        return 1, fails + facing + touch, notes
+        return 1, fails + facing + touch + heads, notes
     print("label_footprint_check: clean, no label is cut by art or the frame edge, faces the reader wrong, "
           "or has its plate on another label's plate, for 0.5 s or more")
     return 0, fails, notes
@@ -489,6 +567,20 @@ def self_test():
     f, n = aggregate_touch(run(3))
     expect("a 3 px touch held 28 frames is a note", not f and len(n) == 1)
 
+    hd = lambda frac, **k: dict({"id": 7, "frac": frac, "on": 12, "box": [700, 800, 760, 870], "by": "a rect", "whole": False,
+                                 "ok": False}, **k)
+    hser = lambda fn: {"samples": [{"frame": f, "shot": 13, "labels": [], "heads": [fn(f)]} for f in range(0, 30, 3)],
+                       "frames": 10, "step": 3}
+    f, n = aggregate_heads(hser(lambda f: hd(1.0)))
+    expect("a toggle rail across a Suit's face for 28 frames fails (Ep1202 round 2)",
+           len(f) == 1 and "head at x 700-760" in describe_head(f[0]))
+    f, n = aggregate_heads(hser(lambda f: hd(1.0, whole=True)))
+    expect("a Suit wholly behind its cover is staging, not a fail", not f and not n)
+    f, n = aggregate_heads(hser(lambda f: hd(1.0, ok=True)))
+    expect("a head marked data-hidden=ok is a note", not f and len(n) == 1)
+    f, n = aggregate_heads(hser(lambda f: hd(0.2)))
+    expect("a prop over a fifth of a face is not a fail", not f and not n)
+
     # The browser half: a fixture episode with one defect of each kind and two controls.
     if not os.path.exists(FIXTURE):
         expect("fixture episode exists", False)
@@ -526,6 +618,10 @@ def self_test():
     expect("fixture: the stack marked data-overlap=ok is a note, not a fail",
            any(set(r["texts"]) == {"STACK", "ON PURPOSE"} and r["ok"] for r in touch_notes))
     expect("fixture: the touch names both plates on screen", bool(touch) and "on screen x" in describe_touch(touch[0]))
+    heads, head_notes = aggregate_heads(data)
+    expect("fixture: the Suit with a rail across its face fails as a covered head, and only it",
+           len(heads) == 1 and heads[0]["box"][0] < 300)
+    expect("fixture: the Suit wholly behind the board is staging, noted by shot", data.get("_hidden_heads") == [1])
     print("label_footprint_check self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 

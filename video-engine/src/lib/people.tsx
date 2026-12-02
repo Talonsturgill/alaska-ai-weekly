@@ -268,7 +268,9 @@ export const Suit: React.FC<SuitProps> = ({
                     as a second, ghosted contour on the 11-23 pilot and Cahill (machine pass 2026-11-23) */}
                 <ellipse cx={-38} cy={-258} rx={8.5} ry={12} fill={skin} stroke={INK} strokeWidth={3} />
                 <path d="M -40 -265 Q -35 -258 -40 -251" stroke={shade} strokeWidth={2.5} fill="none" strokeLinecap="round" />
-                <ellipse cx={0} cy={-262} rx={36} ry={42} fill={skin} stroke={INK} strokeWidth={5} />
+                {/* data-head marks the head for label_footprint_check's head-cover read (machine pass 2026-12-02,
+                    restage-head-height-collision); an attribute, so no pixel changes */}
+                <ellipse data-head="suit" cx={0} cy={-262} rx={36} ry={42} fill={skin} stroke={INK} strokeWidth={5} />
                 {/* form: a terminator crescent on the far side and a soft key highlight on the near cheek,
                     in place of the 11-21 centre blob the 11-22 panel read as a flat disc */}
                 <path d="M 8 -301 Q 38 -292 34 -262 Q 32 -230 6 -222 Q 24 -242 24 -262 Q 24 -284 8 -301 Z" fill={shade} opacity={0.62} />

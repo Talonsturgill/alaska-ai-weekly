@@ -6,8 +6,12 @@
 // down (FAIL as turned), beside a quarter-turn spine label and a turned "0" (both pass), and a plate parked
 // on another label's backing (FAIL as a touch) beside a tag on its own sign and a marked stack. Shot 2 pushes in 2x on
 // a card that then runs past the right frame edge (must FAIL as cut).
+// Machine pass 2026-12-02 (restage-head-height-collision): three lib Suits along the top of shot 1, one
+// with a rail across its face (must FAIL as a covered head, Ep1202's round 2 toggle rail), one wholly
+// behind a board (staging, passes) and one clear (passes).
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import {Suit} from '../lib/people';
 
 const MONO = 'monospace';
 const T: React.FC<{x: number; y: number; children: string; size?: number}> = ({x, y, children, size = 40}) => (
@@ -20,6 +24,11 @@ const ShotOne: React.FC = () => {
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
       <rect width={1080} height={1920} fill="#E8E2D0" />
+      <Suit f={f} x={180} y={330} s={0.5} seed={1} />
+      <rect x={120} y={186} width={130} height={26} fill="#6E4B2E" />
+      <Suit f={f} x={540} y={330} s={0.5} seed={2} />
+      <rect x={460} y={100} width={160} height={240} fill="#5A4E62" />
+      <Suit f={f} x={900} y={330} s={0.5} seed={3} />
       <T x={540} y={400}>CLEAR LABEL</T>
       <g transform="translate(540,700)">
         <rect x={-180} y={-40} width={360} height={60} fill="#F2C14E" stroke="#111" strokeWidth={4} />
