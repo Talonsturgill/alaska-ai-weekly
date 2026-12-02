@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 import upload_post_rest as rest
 
@@ -588,7 +589,10 @@ class NewPlatformTests(unittest.TestCase):
         for platform in rest.NEW_PLATFORMS:
             for repo, user, routine in self.routes():
                 with self.subTest(platform=platform, repo=repo):
-                    path, fields, media, identity = rest.build(self.post(platform, repo, user, routine))
+                    # Fixed late Alaska evening, so every Alaska route schedules for the next day.
+                    late = datetime(2026, 12, 3, 7, 50, tzinfo=timezone.utc)
+                    with patch.object(rest, 'CLOCK', return_value=late):
+                        path, fields, media, identity = rest.build(self.post(platform, repo, user, routine))
                     self.assertEqual(fields['platform[]'], platform)
                     self.assertEqual(fields['user'], user)
                     self.assertEqual(identity['platform'], platform)
