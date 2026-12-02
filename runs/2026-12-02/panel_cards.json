@@ -1,0 +1,60 @@
+{
+  "cut": 6,
+  "median": 7.09,
+  "j1": {
+    "weighted": 7.09,
+    "axis_scores": {"hook": 6.5, "illustration": 7.1, "motion": 6.7, "composition": 6.7, "color": 7.5, "typography": 7.5, "sound": 7.0, "sync": 7.0, "accuracy": 8.0, "alaska": 7.5, "writing": 7.0},
+    "concrete_defects": [
+      "S14 f109.6/f115.2 four council members identical, breaking the variation of S2/S10/S11/S13",
+      "S12 f100.1 top-down attorneys flat discs, one skin tone; gold stack covers the seventh top-row head",
+      "S9 f071.5 ledger page about 60% empty ruled paper, hero bars small",
+      "S11 f090.5 lower half of easel blank, Nauman's pointing arm enters the board edge with no hand",
+      "S13 f106.6 easel board mostly blank and hides one council member",
+      "Hook is a quiet box drop, not a scroll-stopper",
+      "Staff figures and Nauman barely change across the S6 strip",
+      "Only two ambience layers, hot gap at 86.88 s, 37 VO gaps over 0.35 s"
+    ],
+    "hard_blockers": []
+  },
+  "j2": {
+    "weighted": 7.02,
+    "axis_scores": {"hook": 6.9, "illustration": 7.0, "motion": 6.4, "composition": 6.7, "color": 7.3, "typography": 7.2, "sound": 7.0, "sync": 6.9, "accuracy": 7.8, "alaska": 7.3, "writing": 7.2},
+    "concrete_defects": [
+      "S14 four council members one figure copied four times",
+      "S14 lower 30% bare floor below the caption",
+      "S14 opens on a full-frame fade, not staging",
+      "S12 gold paper stack covers the rightmost top-row attorney head",
+      "S13 easel hides one council member, easel card mostly blank",
+      "Held figures have minimal idle life, Nauman slides rather than walks",
+      "Open and close bottom thirds are plain desk with loose pencils",
+      "Single outlet sourcing (attributed)"
+    ],
+    "hard_blockers": []
+  },
+  "j3": {
+    "weighted": 7.10,
+    "axis_scores": {"hook": 7.0, "illustration": 7.0, "motion": 6.6, "composition": 7.0, "color": 7.4, "typography": 7.1, "sound": 7.1, "sync": 7.1, "accuracy": 7.8, "alaska": 7.2, "writing": 7.0},
+    "concrete_defects": [
+      "S14 four council members identical copies",
+      "S14 lower 35% empty floor under the caption band",
+      "S14 opening is a dissolve, the room holds still",
+      "S11 f092.8 LEGISLATURE label overlaps COURTS label corner, icons overlap",
+      "S12 quote plate overlaps the yellow paper stack, attorneys are flat discs",
+      "S2 f014.3 faded duplicate WESTLAW CONTRACT plate beside the folder label",
+      "S13 easel covers a seated member, Hannan's placard arm holds still",
+      "S6 WELL RECEIVED plate settles onto the easel header, staff gestures too small",
+      "Single outlet for article-only claims (attributed)"
+    ],
+    "hard_blockers": []
+  },
+  "named_open_defects": [
+    "S14 council members are one repeated figure (all three seats)",
+    "S14 lower floor empty below the caption (all three seats, flow critic)",
+    "S13 easel hides a seated council member at roll call (all three seats, flow critic)",
+    "S12 gold paper stack overlaps an attorney head (j1, j2, flow critic)",
+    "Held figures lack idle life, Motion weakest axis (all three seats)",
+    "Hook is a quiet box drop (j1, j2)",
+    "VO 'Eight yes, none no' against the close's 'Eight yeas, zero nays' (cut 5 cards)"
+  ],
+  "flow_critic_cut6": {"verdict": "revise", "score": 7.3, "hard_blockers": ["S12 stack over two attorney heads", "S13 easel hides one seated member and clips another"]}
+}

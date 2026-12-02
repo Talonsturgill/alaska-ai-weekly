@@ -1,0 +1,74 @@
+{
+ "run_date": "2026-12-02",
+ "title": "It Came in the Box",
+ "treatment": "out/dispatch/treatment.md (the Explainer, with grafts from the Comedian, the Dramatist and the Enthusiast)",
+ "palette": {
+  "roles": {
+   "sky": "a flat sleet afternoon outside one tall window that never darkens: pewter cloud #8C969A over a slate-teal channel #3F5F63, a spruce ridge in black-green #1F3A33, sleet streaks, a small white ferry crossing far out; the time is carried by the office's ceiling light banks coming on one at a time, never by a darkening sky",
+   "ground": "interiors only: a sage plaster wall #C9D3B8 with a darker sage dado #A3B394, a honey oak desk #C8955A with grain, a moss-green carpet #4E6B4A in the council room; ink #26211C on every outline",
+   "hero": "TABBY, a low wide weighted desk tape-dispenser (about 2.2 to 1), glossy aubergine-magenta lacquer #8E2F6B with a lighter #B04A8A top light and a deep #5E1C47 shade, a curved brass snout #C9A045 at the front where a mustard flag #F2C230 feeds out over the cutting edge, a wound roll of flags visible on top, a cream face plate #FFF4DE on its flank with two ink eyes and a small mouth. Aubergine suits the story because it belongs to no institution in the frame (not the office's manila, not the vendor's blue, not the council's charcoal), so the tool reads as a tool. It hands its flag to a lawyer's hand and never decides",
+   "throughline": "the renewal parcel, a lidded cardboard box in kraft #C49A6C with a darker kraft side #A57C50, string and a stencilled WESTLAW RENEWAL; no hanging tag. The questions surface is not on the parcel: it is the council's printed agenda sheet, a line reading QUESTIONS FROM MEMBERS followed by the record's HEARING AND SEEING NONE",
+   "office_rules": "what the office wrote is ochre manila #C9A24A (a manila binder and manila policy tape) with ink type; manila is ONLY the office's own rules, a non-evaluative owner colour, never green",
+   "vendor": "the vendor's word is a pale blue sticky note #BFD9E8 with ink type; blue is ONLY the vendor's assurance",
+   "council": "eight aged-brass toggles #A8873E (Tabby's snout keeps the only bright brass) on a dark oak rail #6E4B2E; the council figures in charcoal #3A3A3C and warm grey #7A726A suits only (blue is reserved for the vendor's note)",
+   "accent": "desk lamp amber #F2B04A; plates cream #FFF4DE on ink; NO red flag anywhere in the film",
+   "money": "the price staircase blocks are graphite #6B6F76 with a lighter top #8A8F96, standing on their own on the desk beside the WESTLAW shelf spine, its tag hung on the spine; the parcel's AI starburst is turned away or covered whenever the staircase is on screen, so nothing pictures AI as the price rise"
+  },
+  "mood": "dry, curious and orderly, a rainy office afternoon where something small and bright rides in with the paperwork",
+  "divergence": "12-01 was Turnagain alpenglow (peach-rose, periwinkle, plum, lilac snow) with a snow-core hero; 11-30 a Bethel blue hour (glacier blue, slate, runway orange, gold, violet) with a chrome timer. This film is an interior in sage, honey oak and kraft under a pewter rain window, with one aubergine-magenta lacquer hero (#8E2F6B) with a brass snout and mustard flags. No snow on the ground, no blue hour, no peach sky. Honest overlap: 11-09 and 11-30 also had legal settings, so here there is no courtroom, no bench, no gavel and no walnut; the council is a long table with brass toggles. Declared overlaps from a longer look back: 11-13 and 11-24 used a pewter-sage overcast key (here it is an interior wall colour under a window, not the sky of the world); 11-28 used honey oak (here only the desk top); 11-21 used mustard (here only Tabby's small flags). The hero hue leaves the orange-red run of 11-10, 11-18, 11-19, 11-28 and 11-30."
+ },
+ "light": {
+  "overall": "one steady flat sleet afternoon; the clock is the ceiling light banks coming on one at a time in the office across the acts, so the film never darkens and nothing reads as 'getting worse'",
+  "key_fill_rim": "key cool from the window at upper left, fill warm from the desk lamp at right, a thin cream rim on Tabby and the parcel from the window side",
+  "depth": "three planes in every interior: far (window or wall, slow parallax drift), mid (the desk or table, the action), near (a lip under the caption band: desk edge with pencils, a carpet edge with a cable, a stack of bound bills); ContactShadow under every object on a surface",
+  "per_set": {
+   "research_room": {
+    "key": "window, upper left, cool pewter",
+    "fill": "desk lamp amber, right",
+    "rim": "cream on Tabby and parcel from the window",
+    "darkest": "#2A2622 under the desk",
+    "top_band": "the window with the channel, ridge and ferry plus the ceiling light bank",
+    "floor": "desk edge with pencils and a bound bill stack"
+   },
+   "council_room": {
+    "key": "the SAME overhead warm ceiling bank over the whole table, even left to right",
+    "fill": "cool window bounce from the back wall",
+    "rim": "thin warm rim on the figures from above",
+    "darkest": "#2E2A26 under the table",
+    "top_band": "ceiling light banks and a framed state map of Alaska on the back wall",
+    "floor": "moss carpet edge with a microphone cable"
+   },
+   "blueprint_cutaway": {
+    "key": "flat even light on a pale blue-grey drafting sheet #DCE3E2",
+    "fill": "none",
+    "rim": "none, ink lines carry form",
+    "darkest": "#26211C ink",
+    "top_band": "the sheet's title strip",
+    "floor": "the drafting sheet's bottom border and a pencil"
+   },
+   "split_shot": {
+    "key": "ONE even overhead key across both halves at the same value, no warm-cool split",
+    "fill": "even",
+    "rim": "same on both sides",
+    "darkest": "#2A2622",
+    "top_band": "the ceiling bank running continuously across the seam",
+    "floor": "one continuous desk-to-table edge"
+   }
+  }
+ },
+ "shape_language": "Tabby and the parcel are soft and handled, the council table, the shelf and the price staircase are long and ruled. That contrast says office versus contract, never good versus bad, so both halves of any split take the same light and the same finish.",
+ "casting": {
+  "hero": "Tabby (NET-NEW, lib/tabby.tsx): a low wide weighted desk tape-dispenser with a curved brass snout that feeds a flag out to a lawyer's hand; it never stamps, signs or decides. Distinct from 11-10 TakeANumberMachine (an upright vermilion ticket box), 11-24 PinFlag and Specs (red GPS flags and a faced Pi), 11-05 StampBot (a decider), and the last two heroes SnowCore and Dinger, in silhouette (low and wide with a snout), material (lacquer and brass) and hue (aubergine). shelf_check: ASSET_INDEX grep for dispenser, ticket, flag, tab, tag, parcel, crate and box found TakeANumberMachine, PinFlag, KraftTag, HangTag, ParcelSlip, Crate (depot and auction) and FlightCrate; none is a tool that hands a flag to a person.",
+  "throughline": "RenewalParcel (NET-NEW in lib/tabby.tsx): a lidded cardboard box. The shelf Crates are stencilled pine crates with no lid action and FlightCrate is an insulated medicine crate with gauges; this needs a hinged cardboard lid, a string, a tape lane and a sticky-note slot as params.",
+  "supporting": "Suit (lib/people.tsx): Hannan (the chair) raises an OBJECTION FOR DISCUSSION placard and lowers it; Nauman turns a presentation easel page; the eight council figures each throw their brass toggle in turn on the vote, and otherwise sit in chosen stillness with a breath. Hand (lib/hand.tsx) is the lawyer who takes each flag. The council agenda sheet carries QUESTIONS FROM MEMBERS. No Raven (third recent use); the Alaska cue is the window onto the channel and spruce ridge with a small ferry, and a framed Alaska map in the council room.",
+  "never": "no courtroom, no gavel, no snail, no timer; no Native imagery; no cartoon faces on real people"
+ },
+ "motion_language": "Paperwork physics: things thump, slide and peel. The parcel lands with squash and a dust puff, the lid lifts on a hinge with overshoot, tape unrolls along a path, flags peel off with a little curl and spring. Tabby bounces on its base on every flag it offers (anticipation squash, a push, overshoot) and earns motion blur on the flag pop. The camera pushes slowly and never punctuates beats; at most three board kicks (the parcel landing, the price staircase landing, the staircase's top block).",
+ "composition": {
+  "focal_hierarchy": "Tabby or the parcel is the brightest-finished thing in every frame it is in; plates sit in the top band y 560 to 800 and never on the hero",
+  "negative_space": "the window is the quiet field in office shots; the council table shot keeps a calm empty ceiling only above y 420",
+  "safe_area": "hero action and every plate inside y 420 to 1500 for the 1:1 square; feet and labels above y 1290; the band under the caption (1472 to 1920) is the desk edge or carpet near plane",
+  "signature_shot": "S13, the split, under ONE even key: on the office side Tabby feeds a flag out and the lawyer's Hand takes it (the tool working as designed), beside the manila binder and the blue vendor note; on the council side the eight toggles stand at YEA, the chair's objection placard lowered and the presentation easel open in frame, the agenda's QUESTIONS FROM MEMBERS line reading HEARING AND SEEING NONE. The seam is a plain table edge. Nothing is offered and refused."
+ },
+ "craft_advance": "none beyond the net-new Tabby and RenewalParcel assets this film needs"
+}

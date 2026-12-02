@@ -1,0 +1,43 @@
+{
+ "run_date": "2026-12-02",
+ "title": "It Came in the Box",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Legislative Council meeting transcript, November 30th, 2026 (AlaskaNews machine transcript of the public meeting)",
+   "outlet": "AlaskaNews",
+   "credit": "LEGISLATIVE COUNCIL TRANSCRIPT, NOVEMBER 30TH, VIA ALASKANEWS",
+   "url": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c12",
+    "c15"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "\"Alaska Legislature's lawyers get AI research tools in a new Westlaw contract\" (AlaskaNews, December 1st, 2026)",
+   "outlet": "AlaskaNews",
+   "credit": "ALASKANEWS",
+   "url": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "claims": [
+    "c11",
+    "c13",
+    "c14",
+    "c16",
+    "c17",
+    "c18",
+    "c19"
+   ]
+  }
+ ]
+}

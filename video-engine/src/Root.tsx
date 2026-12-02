@@ -103,12 +103,14 @@ import {Ep1128, ep1128Schema} from './Ep1128';
 import {Ep1129, ep1129Schema} from './Ep1129';
 import {Ep1130, ep1130Schema} from './Ep1130';
 import {Ep1201, ep1201Schema} from './Ep1201';
+import {Ep1202, ep1202Schema} from './Ep1202';
 import {ResearchAssetLook0912} from './ResearchAssetLook0912';
 import {FlightCrateLook} from './FlightCrateLook';
 import { EvidenceLook } from './EvidenceLook';
 import {RigLook, RigHoldLook, RigLightLook} from './RigLook';
 import {HeldPropLook} from './HeldPropLook';
 import {HeldTravelLook} from './HeldTravelLook';
+import {TabbyLook} from './TabbyLook';
 import {FigureLook} from './FigureLook';
 import {ForestLook} from './ForestLook';
 import {TimerLook} from './TimerLook';
@@ -141,6 +143,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="RigHoldLook" component={RigHoldLook} durationInFrames={3900} fps={30} width={1080} height={1920}/>
       <Composition id="RigLightLook" component={RigLightLook} durationInFrames={120} fps={30} width={1080} height={1920}/>
       <Composition id="HeldPropLook" component={HeldPropLook} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="TabbyLook" component={TabbyLook} durationInFrames={90} fps={30} width={1080} height={1920}/>
       <Composition id="HeldTravelLook" component={HeldTravelLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'sweep' as const}}/>
       <Composition id="FigureLook" component={FigureLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'rig' as const}}/>
       <Composition id="TimerLook" component={TimerLook} durationInFrames={60} fps={30} width={1080} height={1920}/>
@@ -194,6 +197,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Dispatch1201"
         component={Ep1201} durationInFrames={4020}
         fps={30} width={1080} height={1920} schema={ep1201Schema} defaultProps={{captions: []}}
+        calculateMetadata={({props})=>({durationInFrames:(props as {total?:number}).total??4020})}/>
+      <Composition id="Dispatch1202"
+        component={Ep1202} durationInFrames={4020}
+        fps={30} width={1080} height={1920} schema={ep1202Schema} defaultProps={{captions: []}}
         calculateMetadata={({props})=>({durationInFrames:(props as {total?:number}).total??4020})}/>
       <Composition id="Dispatch1130"
         component={Ep1130} durationInFrames={3820}

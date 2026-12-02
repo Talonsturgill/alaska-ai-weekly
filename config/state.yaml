@@ -4412,3 +4412,52 @@ dispatch_history:
       after the forecaster tears off the problems strip, split into winter discs where
       one black-banded disc never got tested, and a rating card that ends face up
       on top
+- date: '2026-12-02'
+  topic: Alaska Legislative Council renews Westlaw for Legislative Legal Services,
+    subscription now includes AI tools
+  slug: it-came-in-the-box
+  key_entities:
+  - Alaska Legislative Council
+  - Legislative Legal Services
+  - Emily Nauman
+  - Westlaw
+  - Thomson Reuters
+  - West Publishing
+  - CoCounsel
+  - AlaskaNews
+  archetype: Explainer
+  palette: Lamplit December office, sage plaster, honey oak, kraft parcel, aubergine
+    dispenser, ochre manila, moss council carpet
+  voice: Sulafat
+  stance: curious
+  angle: AI tools for the Alaska Legislature's own lawyers arrived inside a routine
+    Westlaw renewal, and the rules for them were written by Legislative Legal Services
+    itself while the council approved the contract eight to nothing without a member
+    question.
+  hero: Tabby
+  cast:
+  - Tabby
+  - RenewalParcel
+  - Suit
+  - Hand
+  - AlaskaOutline
+  composition:
+    pov: macro-closeup
+    motion_vector: assemble-build
+    hero_treatment: single-organic-hero
+    layout: single-object-void
+    register: tactile-collage
+    palette: 'Warm lamplit December office: sage plaster #C9D3B8 above a sage dado
+      #A3B394, honey oak desk #C8955A, kraft parcel #C49A6C, a bright silver rain
+      window #8C969A over a sea-green channel #3F5F63 and a black-green spruce ridge
+      #1F3A33, umber contour strokes #26211C; TABBY aubergine lacquer #8E2F6B, brass
+      snout #C9A045, mustard flags #F2C230; ochre manila #C9A24A kept for what the
+      office wrote; pale sky-tint #BFD9E8 kept for the vendor''s note; graphite #6B6F76
+      price blocks; aged-brass toggles #A8873E on rich oak #6E4B2E in a moss-carpet
+      council room #4E6B4A; a warm golden desk-lamp amber #F2B04A'
+    camera_strategy: rack-focus-macro
+    light_story: overcast-diffuse
+    metaphor: a declared renewal parcel opened at the desk with a flag-dispenser inside,
+      taped with the office's own manila policy, a vendor's letter through the mail
+      slot, a graphite price ledger, and a typed meeting record strip that unfolds
+      to the chair's words

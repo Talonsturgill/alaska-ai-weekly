@@ -1,0 +1,257 @@
+{
+ "run_date": "2026-12-02",
+ "fact_check_verdict": "PASS WITH FIXES, SINGLE OUTLET. One adversarial validator read the alaskanews.com Legislative Council transcript for November 30th, 2026 (a machine transcription of the public meeting, with speaker-label and spelling errors) and the outlet's December 1st article; the showrunner re-read the article. akleg.gov (the Nauman memo, docid 17141, and council minutes) returned 403 to every fetch, and no second outlet covered the vote, so every figure is attributed to the meeting record or to AlaskaNews and nothing is presented as independently confirmed. Fixes: the $88,000 average is moved to reserve (the transcript labels its speaker inconsistently); CoCounsel, the 43 percent rise, the 6 percent escalator, the user counts, the no-training assurance and the review rule are article-only (the article credits the memo) and carry PER ALASKANEWS; 'sole source' is never said, only 'wasn't competitively bid, per AlaskaNews'; Westlaw is already one of two primary research tools, so this is a renewal that includes AI tools, never 'buys Westlaw'; nothing says the AI caused the price rise; transcription artifacts ('AI's Westlaw tools', 'Celeste Legal Research Services') are never quoted; the mover is not named (labels unreliable). Legislative Legal Services is described as the Legislature's own lawyers, never as bill drafters (no fetched source says drafting).",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "On November 30th the Alaska Legislature's Legislative Council voted on a new Westlaw contract.",
+   "on_screen": "LEGISLATIVE COUNCIL \u00b7 NOVEMBER 30TH",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"I move that Legislative Council, under Section 040 of the Legislative Procurement Code, approve a 5-year contract in the amount of $439,355.04 with West Publishing Corporation, a Thomson Reuters business\"",
+   "requires": [
+    "the meeting record is the AlaskaNews transcript, attribute it as the meeting record"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "Five years, four hundred thirty-nine thousand dollars.",
+   "on_screen": "$439,355 \u00b7 5 YEARS",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"approve a 5-year contract in the amount of $439,355.04\"",
+   "requires": [
+    "the total over five years, never a yearly figure"
+   ]
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "The vendor is West Publishing, a Thomson Reuters business.",
+   "on_screen": "WEST PUBLISHING \u00b7 THOMSON REUTERS",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"West Publishing Corporation, a Thomson Reuters business\"",
+   "requires": []
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "It passed eight to nothing.",
+   "on_screen": "8 YEAS \u00b7 0 NAYS",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"8 Yeas, 0 nays. With 8 yeas and 0 nays, the motion has passed.\"",
+   "requires": [
+    "eight members voting, never 'the whole Legislature'"
+   ]
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "Before the roll call, no member asked a question.",
+   "on_screen": "\"HEARING AND SEEING NONE\" \u00b7 THE CHAIR",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"Hearing and seeing none, I'm going to remove my objection and ask Ms. Truitt to call the roll on the motion.\"",
+   "requires": [
+    "the chair, Rep. Sara Hannan, objected for discussion first and the director presented; no member asked a question; never imply the item was hidden or unexplained"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "Emily Nauman directs Legislative Legal Services, the Legislature's own lawyers.",
+   "on_screen": "EMILY NAUMAN \u00b7 DIRECTOR, LEGISLATIVE LEGAL SERVICES",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "labelled non-quotation: the transcript labels the speaker Legislative Legal Services Director and the article calls Nauman director of Legislative Legal Services",
+   "requires": [
+    "use the surname, no pronoun"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "Westlaw is already one of the office's two main research tools, with LexisNexis the other.",
+   "on_screen": "ALREADY 1 OF 2 MAIN RESEARCH TOOLS",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "verbatim_source": "\"Westlaw is one of two primary legal research tools used by Legislative Legal for our work\"",
+   "requires": [
+    "a renewal on new terms, never a first purchase of Westlaw"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "This time the subscription includes Westlaw's AI tools.",
+   "on_screen": "SUBSCRIPTION INCLUDES AI TOOLS",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "labelled non-quotation: Nauman told the council the subscription includes access to Westlaw's AI tools (the transcript's wording carries a transcription artifact, so it is not quoted)",
+   "requires": [
+    "included in the subscription, never 'the AI costs' any figure"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "The office had been testing them for two months.",
+   "on_screen": "TESTED FOR 2 MONTHS",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"which our office has been testing for the last 2 months\"",
+   "requires": []
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "Nauman said they've been well received by staff.",
+   "on_screen": "\"WELL RECEIVED BY OUR STAFF\" \u00b7 NAUMAN",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"and have been well received by our staff.\"",
+   "requires": []
+  },
+  {
+   "id": "c11",
+   "status": "verified-secondary",
+   "spoken": "One of them, CoCounsel, summarizes and reviews documents and flags omissions and mischaracterizations in legal arguments, per AlaskaNews's account of the office's memo.",
+   "on_screen": "COCOUNSEL \u00b7 REVIEWS DOCUMENTS \u00b7 PER ALASKANEWS",
+   "source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"CoCounsel summarizes and reviews documents and flags omissions and mischaracterizations in legal arguments\"",
+   "requires": [
+    "attribute to AlaskaNews (which cites the memo); the tool flags for a lawyer, never decides"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "An internal policy bars putting confidential client information into AI tools.",
+   "on_screen": "NO CONFIDENTIAL CLIENT INFO IN AI TOOLS",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"prohibits us from putting confidential client information into AI tools\"",
+   "requires": [
+    "the office's own internal policy, never a law or a council condition"
+   ]
+  },
+  {
+   "id": "c13",
+   "status": "verified-secondary",
+   "spoken": "And the policy has lawyers flag and review any work produced with AI, AlaskaNews reports.",
+   "on_screen": "AI WORK FLAGGED AND REVIEWED \u00b7 PER ALASKANEWS",
+   "source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"requires them to flag and review any work produced with AI\"",
+   "requires": [
+    "attribute to AlaskaNews; not said aloud at the meeting"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-secondary",
+   "spoken": "Thomson Reuters told the office user inputs aren't used to train its AI, per AlaskaNews.",
+   "on_screen": "INPUTS NOT USED FOR TRAINING \u00b7 PER THE VENDOR",
+   "source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"isn't used to train its AI\"",
+   "requires": [
+    "a vendor assurance, never a verified fact or a contract term"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "Nauman said the AI tools put the office in line with other branches of government, including the court system.",
+   "on_screen": "\"IN LINE WITH OTHER BRANCHES\" \u00b7 NAUMAN",
+   "source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"Use of these AI tools also puts us in line with other branches of government, including the court system.\"",
+   "requires": []
+  },
+  {
+   "id": "c16",
+   "status": "verified-secondary",
+   "spoken": "The contract covers fifteen attorneys in Legislative Legal and four in the Office of Victims' Rights, plus library and research staff, per AlaskaNews.",
+   "on_screen": "15 ATTORNEYS \u00b7 PER ALASKANEWS",
+   "source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"The contract covers 15 attorneys in Legislative Legal\"",
+   "requires": [
+    "attribute to AlaskaNews"
+   ]
+  },
+  {
+   "id": "c17",
+   "status": "verified-secondary",
+   "spoken": "The first year costs about forty-three percent more than the current contract, and it rises six percent a year after that, AlaskaNews reports.",
+   "on_screen": "YEAR 1 ABOUT 43% MORE \u00b7 THEN +6% A YEAR \u00b7 PER ALASKANEWS",
+   "source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"about 43% more\"",
+   "requires": [
+    "attribute to AlaskaNews; never say the AI caused the increase; figures reconcile to the $439,355 total ($77,940 rising 6 percent a year)"
+   ]
+  },
+  {
+   "id": "c18",
+   "status": "verified-secondary",
+   "spoken": "It wasn't competitively bid, AlaskaNews reports; the office asked for an exemption.",
+   "on_screen": "BID EXEMPTION SOUGHT \u00b7 PER ALASKANEWS",
+   "source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "second_source": "https://alaskanews.com/transcript/4d5fde96-3da9-43fd-85f8-9d559232d57b",
+   "verbatim_source": "\"the office asked for an exemption\"",
+   "requires": [
+    "attribute to AlaskaNews, never 'sole source' or 'no-bid deal' as a charge; the motion cites Section 040 of the Legislative Procurement Code"
+   ]
+  },
+  {
+   "id": "c19",
+   "status": "verified-secondary",
+   "spoken": "Nauman said the tools help staff working on tight legislative timelines, speeding legal research and citation checks, per AlaskaNews.",
+   "on_screen": "\"TIGHT LEGISLATIVE TIMELINES\" \u00b7 NAUMAN, PER ALASKANEWS",
+   "source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "second_source": "https://alaskanews.com/c/alaska-news/alaska-legislatures-lawyers-get-ai-research-tools-in-a-new-westlaw-contract",
+   "verbatim_source": "\"on tight legislative timelines\"",
+   "requires": [
+    "only the quoted fragment is Nauman's words as reported; the rest is AlaskaNews's paraphrase"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "fact": "Westlaw costs averaged about $88,000 a year, detailed in the memo",
+   "reason": "transcript speaker label inconsistent; the total carries the cost"
+  },
+  {
+   "id": "r2",
+   "fact": "The same meeting approved up to about $127,000 to replace a 25-year-old audiovisual system at the Fairbanks Legislative Information Office",
+   "reason": "off the story question"
+  },
+  {
+   "id": "r3",
+   "fact": "Current contract about $54,500 a year, new one starts at $77,940 (AlaskaNews)",
+   "reason": "c17's percentage carries it; fewer numbers on screen"
+  }
+ ],
+ "cut": [
+  {
+   "fact": "Sen. Gray Jackson made the motion",
+   "reason": "transcript speaker labels unreliable"
+  },
+  {
+   "fact": "sole-source / no-bid framing",
+   "reason": "transcript never says it; only the article's 'wasn't competitively bid'"
+  },
+  {
+   "fact": "the AI tools raised the price",
+   "reason": "no source says so"
+  }
+ ]
+}
