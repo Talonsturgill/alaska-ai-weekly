@@ -413,8 +413,10 @@ exactly as before. Never pick a time yourself. A manifest cannot carry `schedule
 - **Never cancel, edit or reschedule a scheduled job to change its time.** If a window is wrong,
   the fix is a pull request to `scripts/post_windows.py`, which must stay identical in
   Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
-- **X cap.** The 10 posts in a rolling 24 hours cap counts scheduled X posts at their scheduled
-  time. The Alaska routines schedule at most four X posts a day.
+- **X cap.** The cap of 10 X posts in a rolling 24 hours counts a scheduled X post at its
+  scheduled time, and counts each post of a thread. Provider history shows only what has
+  published, so when you count toward the cap also count the X receipts in the social state
+  (`state --repository Talonsturgill/alaska-ai-weekly` for recent editions) whose `scheduled_date` falls inside the window.
 
 ### Completion and evidence
 
