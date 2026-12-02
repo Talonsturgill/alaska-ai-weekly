@@ -277,7 +277,7 @@ export const RenewalParcel: React.FC<RenewalParcelProps> = ({
       <text x={0} y={top + H * 0.36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={labelSize} fill={TB.ink} opacity={0.82}>{label}</text>
       {/* lid, hinged at the back top edge: closed it sits on top; opening, its inside face stands up behind */}
       {op > 0.02 && (
-        <path d={`M ${-W / 2 - 10} ${top + 2} L ${W / 2 + 10} ${top + 2} L ${W / 2 - 4 + 14 * op} ${top - 150 * op} L ${-W / 2 + 4 - 14 * op} ${top - 150 * op} Z`}
+        <path d={`M ${-W / 2 - 10} ${top + 2} L ${W / 2 + 10} ${top + 2} L ${W / 2 - 24} ${top - 110 * op} L ${-W / 2 + 24} ${top - 110 * op} Z`}
           fill={TB.kraftD} stroke={TB.ink} strokeWidth={6} strokeLinejoin="round" />
       )}
       {op > 0.02 && <path d={`M ${-W / 2 + 20} ${top - 20 * op} L ${W / 2 - 20} ${top - 20 * op}`} stroke={TB.kraft} strokeWidth={6} opacity={0.6} />}
