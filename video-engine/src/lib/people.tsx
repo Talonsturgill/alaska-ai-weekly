@@ -77,6 +77,11 @@ export interface SuitProps {
   seated?: boolean;
   /** stool colour when seated */
   stool?: string;
+  /** 0..1 the figure TALKS between cues (machine pass 2026-12-02): every 2.2 s one hand, alternating, lifts
+   *  from the hip to the chest, opens and returns, the weight follows it and the head dips on the stress; a
+   *  reaching hand beats down and back instead. Default 0, so shipped films render as they did. Pass 1 for any
+   *  standing or seated Suit who holds the frame for longer than a beat (Ep1202 Nauman, Hannan, staff). */
+  talk?: number;
 }
 
 /** Stick throw in degrees for an operating figure: a continuous working wobble on two incommensurate
@@ -112,10 +117,38 @@ export function holdLife(f: number, seed: number, gain = 1) {
   };
 }
 
+/** The talk channel: which hand is gesturing (side -1 left, 1 right) and how far into it (env 0..1). One
+ *  gesture every TALK_PERIOD frames, its start jittered by the seed, rising in 9 frames, held with a small
+ *  pump for 16 and falling in 11, so an 8-frame judge strip (about 2.3 s) always holds one lift and one
+ *  return and never a continuous wobble (the 12-01 holdLife-on-rest-hands trial read as a flailing arm). */
+/** A hand that opens as it lifts: the 11 unit fist below 0.35, then a palm turned up and out with a thumb. */
+const TalkHand: React.FC<{x: number; y: number; open: number; side: -1 | 1; skin: string}> = ({x, y, open, side, skin}) => {
+  if (open < 0.35) return <circle cx={x} cy={y} r={11} fill={skin} stroke={INK} strokeWidth={3} />;
+  const o = Math.min(1, (open - 0.35) / 0.4);
+  return (
+    <g transform={`translate(${x},${y}) rotate(${side * -18 * o})`}>
+      <ellipse cx={side * 3 * o} cy={-2 * o} rx={11 + 4 * o} ry={11 - 3 * o} fill={skin} stroke={INK} strokeWidth={3} />
+      <path d={`M ${side * -6} ${-6} Q ${side * -12} ${-14 - 3 * o} ${side * -6} ${-17 - 3 * o}`} stroke={INK} strokeWidth={3} fill={skin} strokeLinecap="round" />
+    </g>
+  );
+};
+
+export const TALK_PERIOD = 66;
+export function talkBeat(f: number, seed: number): {env: number; side: -1 | 1; pump: number} {
+  const k = Math.floor((f + seed * 17) / TALK_PERIOD);
+  const jit = Math.floor(((Math.sin(k * 12.9898 + seed * 78.233) * 43758.5453) % 1 + 1) % 1 * 14);
+  const u = (f + seed * 17) - k * TALK_PERIOD - jit;
+  const sm = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  const env = u < 0 ? 0 : u < 9 ? sm(u / 9) : u < 25 ? 1 : u < 36 ? 1 - sm((u - 25) / 11) : 0;
+  const pump = u >= 9 && u < 25 ? Math.sin(((u - 9) / 16) * Math.PI) : 0;
+  const side: -1 | 1 = (k + seed) % 2 === 0 ? 1 : -1;
+  return {env, side, pump};
+}
+
 export const Suit: React.FC<SuitProps> = ({
   f, x, y, s = 1, seed = 1, cues = [], coat = '#3A4048', trousers = '#2A2E36', shirt = '#F2EEE6',
   skin = '#C99A78', hair = '#4A3A30', tie = false, longHair = false, reach = 0, reachL = 0, facing = 1,
-  walk = 0, keySide = 'left', rimColor = '#FFD7B0', gain = 1, face = true, operate = 0, seated = false, stool = '#4A4250',
+  walk = 0, keySide = 'left', rimColor = '#FFD7B0', gain = 1, face = true, operate = 0, seated = false, stool = '#4A4250', talk = 0,
 }) => {
   const op = Math.max(0, Math.min(1, operate));
   const drop = seated ? 62 : 0;
@@ -124,9 +157,19 @@ export const Suit: React.FC<SuitProps> = ({
   const tieColor = typeof tie === 'string' ? tie : tie ? '#9C3F2A' : null;
   const shade = '#9A6E52';
   const life = holdLife(f, seed, gain);
+  const tb = talkBeat(f, seed);
+  const tk = Math.max(0, Math.min(1, talk)) * Math.min(1, Math.max(0, gain));
+  // the talking side's lift (a resting hand rises to the chest) or beat (a reaching hand chops down and back)
+  const tR = tb.side > 0 ? tk * tb.env : 0, tL = tb.side < 0 ? tk * tb.env : 0;
+  const pR = tb.side > 0 ? tk * tb.pump : 0, pL = tb.side < 0 ? tk * tb.pump : 0;
   // a held reach works between cues: the hand travels with holdLife, scaled by how far the arm is out
-  const rx = 58 + reach * 70 + reach * life.hx, ry = -128 - reach * 70 + reach * life.hy;
-  const lx = -52 - reachL * 40 - reachL * life.hx * 0.8, ly = -128 - reachL * 80 + reachL * life.hy * 0.9;
+  const rx = 58 + reach * 70 + reach * life.hx + (1 - reach) * tR * 26 + pR * 4;
+  const ry = -128 - reach * 70 + reach * life.hy - (1 - reach) * tR * 62 + reach * tR * 22 - pR * 8;
+  const lx = -52 - reachL * 40 - reachL * life.hx * 0.8 - (1 - reachL) * tL * 24 - pL * 4;
+  const ly = -128 - reachL * 80 + reachL * life.hy * 0.9 - (1 - reachL) * tL * 58 + reachL * tL * 22 - pL * 8;
+  // the weight goes to the talking side and the head dips on the stress
+  const tSway = tk * tb.env * tb.side * 5, tNod = tk * (3 * tb.env + 2.5 * tb.pump);
+  const openR = (1 - reach) * tR, openL = (1 - reachL) * tL;
   return (
     <FigureFinish x={x} footY={y} w={140 * s} h={hgt} keySide={keySide} rimColor={rimColor} outline={3.5 * s} rimWidth={3.2 * s} rim={0.62} shade={0.5}>
       <IdleFigure f={f} x={x} footY={y} h={hgt} seed={seed} cues={cues} gain={gain}>
@@ -162,7 +205,7 @@ export const Suit: React.FC<SuitProps> = ({
                 </g>
               );
             })}
-            <g transform={`translate(${pose.shift * 0.4 + life.sway},${pose.dip + life.bob + drop}) rotate(${pose.lean + life.sway * 0.25} 0 -110)`}>
+            <g transform={`translate(${pose.shift * 0.4 + life.sway + tSway},${pose.dip + life.bob + drop}) rotate(${pose.lean + (life.sway + tSway) * 0.25} 0 -110)`}>
               <path d="M -50 -100 Q -56 -200 -30 -228 L 30 -228 Q 56 -200 50 -100 Q 0 -90 -50 -100 Z" fill={coat} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
               <path d="M -16 -226 L 0 -170 L 16 -226 Z" fill={shirt} stroke={INK} strokeWidth={3} />
               {tieColor && <path d="M -4 -200 L 4 -200 L 6 -150 L 0 -140 L -6 -150 Z" fill={tieColor} stroke={INK} strokeWidth={2} />}
@@ -201,20 +244,21 @@ export const Suit: React.FC<SuitProps> = ({
                 const aL = pose.armL + life.arm * (1 - reachL), aR = pose.armR - life.arm * (1 - reach);
                 const hlx = lx + aL * 6, hly = ly;
                 const hrx = rx, hry = ry + aR * 6;
-                const l = `M -40 -214 Q ${-64 + aL * 10 - reachL * 20 - reachL * life.ex} ${-170 - reachL * 30 + reachL * life.ey} ${hlx} ${hly}`;
-                const r = `M 40 -214 Q ${70 + reach * 30 + reach * life.ex} ${-190 + reach * 10 + reach * life.ey} ${hrx} ${hry}`;
+                // a lifted forearm swings the elbow out and down, so the arm bends at the elbow instead of rising stiff
+                const l = `M -40 -214 Q ${-64 + aL * 10 - reachL * 20 - reachL * life.ex + openL * 4} ${-170 - reachL * 30 + reachL * life.ey + openL * 34} ${hlx} ${hly}`;
+                const r = `M 40 -214 Q ${70 + reach * 30 + reach * life.ex - openR * 4} ${-190 + reach * 10 + reach * life.ey + openR * 46} ${hrx} ${hry}`;
                 return (
                   <>
                     <path d={l} stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" />
                     <path d={l} stroke={coat} strokeWidth={14} fill="none" strokeLinecap="round" />
-                    <circle cx={hlx} cy={hly} r={11} fill={skin} stroke={INK} strokeWidth={3} />
+                    <TalkHand x={hlx} y={hly} open={openL} side={-1} skin={skin} />
                     <path d={r} stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" />
                     <path d={r} stroke={coat} strokeWidth={14} fill="none" strokeLinecap="round" />
-                    <circle cx={hrx} cy={hry} r={11} fill={skin} stroke={INK} strokeWidth={3} />
+                    <TalkHand x={hrx} y={hry} open={openR} side={1} skin={skin} />
                   </>
                 );
               })()}
-              <g transform={`translate(${pose.headX * 0.4},${life.ny}) rotate(${pose.headRot + life.nod} 0 -250)`}>
+              <g transform={`translate(${pose.headX * 0.4},${life.ny}) rotate(${pose.headRot + life.nod + tNod} 0 -250)`}>
                 {longHair && <path d="M -40 -282 Q -54 -232 -36 -206 L -20 -214 Q -30 -250 -26 -282 Z M 40 -282 Q 54 -232 36 -206 L 20 -214 Q 30 -250 26 -282 Z" fill={hair} stroke={INK} strokeWidth={3} />}
                 {/* neck, with the jaw's cast shadow across its top */}
                 <path d="M -12 -232 L -12 -216 Q 0 -210 12 -216 L 12 -232 Z" fill={skin} stroke={INK} strokeWidth={3} />

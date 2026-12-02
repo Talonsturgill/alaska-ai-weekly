@@ -944,3 +944,6 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **A placard that turns past a quarter turn hides its type.** The swing-down end carried OBJECTION FOR DISCUSSION upside down; draw the text only while the board is within 60 degrees of upright.
 - **A long plate wider than 972 px needs size 30 or two display lines.** text_fit and zoom_clip failed the attribution plates at the default size.
 - **mirror_text reads nesting lexically.** A counter-mirrored flag label needs an alias (`const unmirror = facing`) so the check sees the label is not carried by the mirror.
+
+## The 2026-12-02 weekly machine pass (what the week's panels kept naming)
+- **A Suit that holds the frame talks: pass `talk={1}`.** (Queue suit-figure-rigid-held, repeat 3; Motion the lowest axis on 37 of 48 cards.) Every 2.2 s one hand, alternating, lifts from the hip to the chest, opens and returns, the weight follows and the head dips, standing or seated, so every eight-frame judge strip holds a lift and a return. holdLife alone (sway, nod) is what the 12-02 seats read as rigid on Nauman, Hannan and the S6 staff. `figure_rig_check` notes every `<Suit>` without it; `walk=`, `operate=` and `gain={0}` are decisions and count. Proof: `python3 scripts/suit_hold_check.py --talk`.

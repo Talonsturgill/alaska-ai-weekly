@@ -16,7 +16,11 @@ import {Suit} from './lib/people';
 
 export const SUIT_HOLD_CUES = [20];
 
-export const SuitHoldLook: React.FC<{pose?: 'reach' | 'stand'; frozen?: boolean}> = ({pose = 'reach', frozen = false}) => {
+// Machine pass 2026-12-02 (queue suit-figure-rigid-held, repeat 3): `talk` passes the Suit's talk channel,
+// and `seated` sits the figure, so scripts/suit_hold_check.py --talk can read a judge-length strip (eight
+// frames ten apart, the 2.3 s the 12-02 seats read on Nauman and Hannan) standing and seated, talking and not.
+// `skin` lets the check paint the hands a probe green it can find under the FigureFinish shade.
+export const SuitHoldLook: React.FC<{pose?: 'reach' | 'stand'; frozen?: boolean; talk?: number; seated?: boolean; skin?: string}> = ({pose = 'reach', frozen = false, talk = 0, seated = false, skin}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{backgroundColor: '#CFC4B0'}}>
@@ -24,7 +28,7 @@ export const SuitHoldLook: React.FC<{pose?: 'reach' | 'stand'; frozen?: boolean}
         <rect width={1080} height={1920} fill="#CFC4B0" />
         <rect x={0} y={1300} width={1080} height={200} fill="#8C6B4E" />
         <Suit f={f} x={540} y={1300} s={1.2} seed={13} cues={SUIT_HOLD_CUES} coat="#5E6E7A" face={false} longHair
-          facing={-1} reach={pose === 'reach' ? 1 : 0} gain={frozen ? 0 : 1} />
+          facing={-1} reach={pose === 'reach' ? 1 : 0} gain={frozen ? 0 : 1} talk={talk} seated={seated} {...(skin ? {skin} : {})} />
       </svg>
     </AbsoluteFill>
   );

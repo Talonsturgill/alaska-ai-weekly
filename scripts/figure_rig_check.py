@@ -190,6 +190,16 @@ def labels_in_finish(src):
     return out
 
 
+def suit_without_talk(src):
+    """Lines of each <Suit ...> draw that neither talks nor walks, operates or freezes."""
+    out = []
+    for m in re.finditer(r"<Suit\b", src):
+        t = tag_text(src, m.start())
+        if not re.search(r"\b(talk|walk|operate)=|gain=\{0\}", t):
+            out.append(src.count("\n", 0, m.start()) + 1)
+    return out
+
+
 def hero_name(art_path):
     try:
         hero = json.load(open(art_path)).get("casting", {}).get("hero", "")
@@ -235,6 +245,14 @@ def analyze(src, hero=None, ep_dir=None, reader=None):
             notes.append(f"<FigureFinish> at line {line} has no `outline`: pass the figure's ink line width in the "
                          f"parent's px (the lib Suit passes outline={{3.5 * s}} rimWidth={{3.2 * s}}) so the rim hugs "
                          f"the outline instead of drawing a ghost contour inside each limb")
+    # machine pass 2026-12-02 (suit-figure-rigid-held, repeat 3): a lib Suit that holds the frame and does not
+    # talk is the statue the panel names (Ep1202 Nauman S4, Hannan S13, staff S6). A note, not a fail: shipped
+    # films are unchanged, and walking, operating or gain={0} are decisions of their own.
+    quiet = suit_without_talk(src)
+    if quiet:
+        notes.append(f"<Suit> without `talk` at line(s) {', '.join(map(str, quiet))}: a held Suit owes talk={{1}} (a hand lifts, "
+                     f"opens and returns every 2.2 s, scripts/suit_hold_check.py --talk); walk=, operate= or gain={{0}} "
+                     f"are decisions and count")
     if ("<IdleFigure" in src or "figureIdle(" in src) and "cues" not in src:
         notes.append("IdleFigure/figureIdle used without `cues`: the shift lands on humanIdle's schedule, "
                      "not inside the beat strips; pass cues={[p.b(id), ...]} for the figure's beats")
@@ -294,6 +312,11 @@ def _self_test():
     no_cues = analyze(wrapped.replace("cues={[p.b(3)]}", ""))[1]
     if not no_cues:
         bad.append("IdleFigure without cues should note")
+    suit = "const S1: React.FC<SceneProps> = ({p}) => <svg><Suit f={p.f} x={1} y={2} cues={[p.b(1)]} /></svg>;\n"
+    if not any("without `talk`" in n for n in analyze(suit)[1]):
+        bad.append("a Suit without talk should note")
+    if any("without `talk`" in n for n in analyze(suit.replace("cues=", "talk={1} cues="))[1]):
+        bad.append("a talking Suit should not note")
     if not any("no `outline`" in n for n in analyze(fin_ok)[1]):
         bad.append("FigureFinish without outline should note")
     if any("no `outline`" in n for n in analyze(fin_ok.replace("w={2} h={3}>", "w={2} h={3} outline={4}>"))[1]):

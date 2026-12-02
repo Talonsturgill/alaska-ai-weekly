@@ -24,6 +24,20 @@ reaching (the hand travels about 15 px across a strip, read on the frame pair), 
 standing.
 
     python3 scripts/suit_hold_check.py      # exit 0 PASS, 1 FAIL, 2 could not render
+    python3 scripts/suit_hold_check.py --talk
+
+--talk (machine pass 2026-12-02, queue suit-figure-rigid-held, repeat 3: Ep1202 seat 1 read Nauman rigid
+from frame 3 to 8 of the S4 strip, 24.3 to 26.6 s, and Hannan locked across S13; same class as 12-01's
+seated forecaster, 11-26 Isaacs, 11-18 commissioner). The box-change measure above cannot see this: on a
+judge-length strip it is dominated by the torso sway (12-01 measured 17.6 against 17.8 percent with and
+without moving hands). So --talk reads the Suit's `talk` channel directly: it renders the standing and the
+seated figure with talk={1} and talk={0} at the SAME frames, eight frames ten apart (the 2.3 s strip the
+judges read) in five windows, and measures the share of the figure's box that differs between the two.
+That difference is exactly the gesture, sway and all else being equal. PASS needs, in EVERY window, at
+least TALK_FRAMES strip frames where the gesture changes TALK_FLOOR percent of the box (a lift that is
+seen, not a sub-pixel drift) and at least one frame back at rest (under 1 percent), so the strip holds a
+lift AND a return rather than an arm held up. Calibration, measured 2026-12-02 on this stand: 2 to 3
+frames per window at 4.9 to 7.5 percent (a third mid-lift at 2 to 4), standing and seated, rest frames 0.0.
 """
 import json
 import os
@@ -69,7 +83,63 @@ def measure(pose, frozen, tmp):
     return statistics.median(vals), vals
 
 
+TALK_WINDOWS = [90, 160, 230, 300, 370]
+TALK_BOX = (240, 840, 840, 1316)
+TALK_FLOOR, TALK_FRAMES = 4.0, 2
+
+
+def talk_main():
+    import numpy as np
+    from PIL import Image
+    frames = sorted({w + 10 * k for w in TALK_WINDOWS for k in range(8)})
+    fails = []
+    try:
+        with tempfile.TemporaryDirectory(prefix="suit-talk-") as tmp:
+            for seated in (False, True):
+                outs = {}
+                for talk in (0, 1):
+                    tag = f"{'seated' if seated else 'stand'}_{talk}"
+                    props = os.path.join(tmp, f"{tag}.json")
+                    with open(props, "w") as fh:
+                        json.dump({"pose": "stand", "seated": seated, "talk": talk, "frozen": False,
+                                   "scenes": [{"from": 0, "dur": 500}]}, fh)
+                    opts = os.path.join(tmp, f"{tag}_o.json")
+                    with open(opts, "w") as fh:
+                        json.dump({"source": SOURCE, "props": props, "component": "SuitHoldLook",
+                                   "frames": frames}, fh)
+                    outs[talk] = os.path.join(tmp, tag)
+                    r = subprocess.run(["node", os.path.join(REPO, "scripts", "held_beat_probe.cjs"), opts,
+                                        outs[talk]], cwd=REPO, capture_output=True, text=True, timeout=900)
+                    if r.returncode:
+                        raise RuntimeError(f"probe failed for {tag}:\n" + (r.stderr or r.stdout)[-1500:])
+
+                def grey(t, f):
+                    return np.asarray(Image.open(os.path.join(outs[t], f"f{f:05d}.png")).convert("L").crop(TALK_BOX),
+                                      dtype=np.int16)
+                name = "seated" if seated else "standing"
+                for w in TALK_WINDOWS:
+                    v = [float((np.abs(grey(1, w + 10 * k) - grey(0, w + 10 * k)) > 12).mean() * 100) for k in range(8)]
+                    lit = sum(x >= TALK_FLOOR for x in v)
+                    rest = sum(x < 1.0 for x in v)
+                    print(f"  {name:8s} strip {w}-{w + 70}: gesture {' '.join(f'{x:4.1f}' for x in v)}")
+                    if lit < TALK_FRAMES:
+                        fails.append(f"{name} strip {w}: the talk gesture shows in {lit} of 8 frames, under {TALK_FRAMES}")
+                    if not rest:
+                        fails.append(f"{name} strip {w}: no frame returns to rest, the hand is held up")
+    except (RuntimeError, OSError) as exc:
+        print(f"suit_hold_check --talk: could not render: {exc}")
+        return 2
+    if fails:
+        print("FAIL [suit_talk] " + "; ".join(fails))
+        return 1
+    print("PASS [suit_talk] a talking Suit lifts, opens and returns a hand inside every judge-length strip, "
+          "standing and seated")
+    return 0
+
+
 def main():
+    if "--talk" in sys.argv[1:]:
+        return talk_main()
     try:
         with tempfile.TemporaryDirectory(prefix="suit-hold-") as tmp:
             live, live_v = measure("reach", False, tmp)
