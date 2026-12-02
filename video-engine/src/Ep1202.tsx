@@ -445,8 +445,11 @@ const Council: React.FC<{f: number; seed?: number; lit?: number; members?: boole
         const l = (i === 3 || i === 4) ? lean : 0;
         return (
           <g key={i} transform={`rotate(${l * (i === 3 ? 3 : -3)} ${x} 1030)`}>
-            <Suit f={f} x={x} y={1030} s={0.74} seed={seed * 10 + i} face facing={turn > 0.5 ? -1 : 1}
-              coat={i % 2 ? C.charcoal : C.warmgrey} trousers="#2E2C2A" gain={0.8} cues={[Math.round(40 + i * 9)]} />
+            <Suit f={f} x={x} y={1030} s={0.74} seed={seed * 10 + i} face facing={((turn > 0.5) !== (i === 2 || i === 6)) ? -1 : 1}
+              coat={['#3A3E44', '#6E5A4E', '#4E5E4A', '#5E6E7A', '#7A5A44', '#3A3632', '#5A4E62', '#4A5A6A'][i]} trousers="#2E2C2A"
+              skin={['#C99A78', '#8E6248', '#E0B896', '#A87A58', '#D4A884', '#6E4A36', '#BE8E6A', '#E6C4A2'][i]}
+              hair={['#4A3A30', '#1E1A18', '#9A8A78', '#2A2220', '#B8A890', '#1A1614', '#6A4A30', '#3A2A20'][i]}
+              longHair={i === 1 || i === 4 || i === 7} reach={i % 3 === 0 ? 0.2 : 0} gain={1} cues={[Math.round(40 + i * 9)]} />
           </g>
         );
       })}
@@ -884,7 +887,7 @@ const S10: React.FC<SceneProps> = ({p}) => {
         <Plate text="THE FAIR CASE" x={540} y={560} p={win(f, 4, b(31) - 2)} size={40} />
         <Plate text="ALREADY IN USE" x={540} y={620} p={win(f, b(31) + 2, b(32))} tone="manila" />
         <Plate text="AI TESTED 2 MONTHS" x={540} y={690} p={win(f, b(32) + 2, b(33))} tone="manila" />
-        <Plate text="OFFICE POLICY BARS CLIENT SECRETS" displayLines={['OFFICE POLICY BARS', 'CLIENT SECRETS']} size={26} x={300} y={1110} p={win(f, b(33) + 2, 1e9)} tone="manila" />
+        <Plate text="OFFICE POLICY BARS CLIENT SECRETS" displayLines={['OFFICE POLICY BARS', 'CLIENT SECRETS']} size={26} x={300} y={1035} p={win(f, b(33) + 2, 1e9)} tone="manila" />
       </>}>
       <SVG>
         <Council f={f} lit={3} turn={swing} />
@@ -924,7 +927,7 @@ const S11: React.FC<SceneProps> = ({p}) => {
         <Plate text={'"IN LINE WITH OTHER BRANCHES" · NAUMAN'} size={30} x={540} y={1250} p={win(f, b(34) + 8, 1e9)} />
       </>}>
       <SVG>
-        <Council f={f} lit={3} members={false} />
+        <Council f={f} lit={3} />
         <rect x={240} y={580} width={600} height={560} fill={C.paper} stroke={INK} strokeWidth={8} />
         <AlaskaOutline x={fit.x} y={fit.y} w={fit.w} fill="#CFD8B8" stroke={INK} strokeWidth={4} />
         <g transform={`translate(${cx} ${cy})`}>
@@ -963,7 +966,7 @@ const S12: React.FC<SceneProps> = ({p}) => {
       overlay={<>
         <Plate text="15 ATTORNEYS · PER ALASKANEWS" x={540} y={580} p={win(f, 4, b(36) - 2)} />
         <Plate text="+4 VICTIMS' RIGHTS · PER ALASKANEWS" x={540} y={660} p={win(f, b(48) + 4, b(36) - 2)} />
-        <Plate text={'"TIGHT LEGISLATIVE TIMELINES" · NAUMAN, PER ALASKANEWS'} displayLines={['"TIGHT LEGISLATIVE TIMELINES"', 'NAUMAN, PER ALASKANEWS']} x={540} y={740} p={win(f, b(36) + 4, 1e9)} size={32} />
+        <Plate text={'"TIGHT LEGISLATIVE TIMELINES" · NAUMAN, PER ALASKANEWS'} displayLines={['"TIGHT LEGISLATIVE TIMELINES"', 'NAUMAN, PER ALASKANEWS']} x={540} y={580} p={win(f, b(36) + 4, 1e9)} size={32} />{/* plate-overlap-ok: 15 ATTORNEYS retires at b(36)-2, this lands at b(36)+4 */}
       </>}>
       <SVG>
         <rect data-band="ok" x={-80} y={-80} width={1240} height={2080} fill="#B9AE98" />
@@ -1022,7 +1025,7 @@ const S13: React.FC<SceneProps> = ({p}) => {
         <Plate text="ROLL CALL" x={540} y={700} p={win(f, b(39) + 4, 1e9)} />
       </>}>
       <SVG>
-        <Council f={f} lit={3} members={false} />
+        <Council f={f} lit={3} />
         <Suit f={f} x={300} y={1240} s={0.95} seed={31} cues={[b(37), b(39)]} coat={C.charcoal} trousers="#2E2C2A" reach={0.3 + 0.6 * up} face />
         {swingDn < 0.95 && <g opacity={1 - swingDn} transform={`translate(422 1052) rotate(${ang}) translate(0 -150)`}>
           <rect x={-6} y={0} width={12} height={160} fill={C.oakD} stroke={INK} strokeWidth={3} />
@@ -1067,6 +1070,10 @@ const S14: React.FC<SceneProps> = ({p}) => {
           <RainWindow f={f} x={60} y={180} w={300} h={360} seed={8} />
           <rect data-band="ok" x={-80} y={1120} width={620} height={900} fill={C.oak} />
           {Array.from({length: 9}).map((_, k) => <line key={k} data-band="ok" x1={-80} y1={1160 + k * 46} x2={540} y2={1160 + k * 46} stroke={C.oakD} strokeWidth={4} opacity={0.55} />)}
+          <ellipse data-band="ok" cx={280} cy={1300} rx={300} ry={130} fill="#FFF1C8" opacity={0.32} />
+          <ellipse data-band="ok" cx={280} cy={1300} rx={190} ry={80} fill="#FFF6DC" opacity={0.3} />
+          <ellipse data-band="ok" cx={150} cy={1320} rx={120} ry={22} fill={INK} opacity={0.22} />
+          <ellipse data-band="ok" cx={350} cy={1318} rx={90} ry={16} fill={INK} opacity={0.22} />
           <line x1={-80} y1={1120} x2={540} y2={1120} stroke={INK} strokeWidth={5} />
           <RenewalParcel f={f} x={130} y={1250} s={0.4} open={1} />
           <Slip x={130} y={1246} s={0.38} />
@@ -1082,7 +1089,10 @@ const S14: React.FC<SceneProps> = ({p}) => {
         <g opacity={0.4 + 0.6 * split}>
           <rect data-band="ok" x={540} y={1120} width={620} height={900} fill={C.moss} />
           {Array.from({length: 6}).map((_, k) => <rect key={k} data-band="ok" x={560} y={1150 + k * 64} width={580} height={22} rx={11} fill="#2E4430" opacity={0.35} />)}
-          {[0, 1, 2, 3].map((i) => <Suit key={i} f={f} x={610 + i * 140} y={1060} s={0.82} seed={40 + i} face coat={i % 2 ? C.charcoal : C.warmgrey} gain={0.8} cues={[b(42) + i * 6]} />)}
+          <ellipse data-band="ok" cx={830} cy={1250} rx={300} ry={130} fill="#FFF1C8" opacity={0.28} />
+          <ellipse data-band="ok" cx={830} cy={1250} rx={180} ry={70} fill="#FFF6DC" opacity={0.26} />
+          <ellipse data-band="ok" cx={850} cy={1140} rx={330} ry={26} fill={INK} opacity={0.25} />
+          {[0, 1, 2, 3].map((i) => <Suit key={i} f={f} x={620 + i * 118} y={1060} s={0.82} seed={40 + i} face coat={i % 2 ? C.charcoal : C.warmgrey} gain={0.8} cues={[b(42) + i * 6]} />)}
           <path d="M 540 930 L 1140 930 L 1160 1120 L 540 1120 Z" fill={C.roak} stroke={INK} strokeWidth={5} />
           <g transform="translate(830 1000)"><Toggles f={f} x={0} y={0} s={0.34} yea={Array.from({length: 8}).map(() => 1)} label={false} /></g>
           {folder > 0.02 && <rect x={lerp(1500, 640, folder)} y={1000} width={380} height={116} rx={4} fill={C.manilaL} stroke={INK} strokeWidth={5} transform={`rotate(${-12 * (1 - folder)} 830 1060)`} />}
