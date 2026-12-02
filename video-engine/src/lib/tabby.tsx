@@ -116,6 +116,8 @@ export const Tabby: React.FC<TabbyProps> = ({
   const fx = snX + 40 + 260 * tk, fy = snY - 6 - 40 * tk;
   const flagWob = 4 * Math.sin(f / 6) * fl * (1 - tk);
   const rollR = 44;
+  // the flag's label is counter-mirrored at run time; the parent mirror is applied outside `body`
+  const unmirror = facing;
   const rollCx = -34, rollCy = top - rollR + 16;
   const body = (
     <g transform={`translate(0 ${-hop * 18}) rotate(${rock} ${-W / 2} 0) scale(${1 + sq * 0.6} ${(1 - sq) * breath})`}>
@@ -159,8 +161,10 @@ export const Tabby: React.FC<TabbyProps> = ({
             fill={ghost ? 'none' : TB.flag} stroke={TB.ink} strokeWidth={5} strokeLinejoin="round" strokeDasharray={dash} />
           {!ghost && <rect x={3} y={-flagLen + 6} width={7} height={flagLen - 10} rx={3} fill="#fff" opacity={0.35} />}
           {flagText && fl > 0.6 && (
-            <text x={flagW / 2 + 4} y={-flagLen + 31} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={TB.ink}
-              opacity={clamp01((fl - 0.6) * 3)}>{flagText}</text>
+            <g transform={`translate(${flagW / 2 + 4} ${-flagLen + 31})`}>
+              <text x={0} y={0} transform={`scale(${unmirror} 1)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={TB.ink}
+                opacity={clamp01((fl - 0.6) * 3)}>{flagText}</text>
+            </g>
           )}
         </g>
       )}
