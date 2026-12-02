@@ -378,11 +378,51 @@ report the exact failed request and use only a separately supported request-boun
 helper deliberately has no force/retry flag. Do not create a new identity to evade this guard. Do not delete a live post
 or rewrite previously shipped artifacts to recover.
 
+### Posting windows (owner, December 2nd, 2026)
+
+The owner asked that every Alaska post land in its platform's best window of the day, every day
+including weekends, in Alaska time (America/Anchorage). Nothing posts at 10 PM or midnight Alaska
+time any more. The helper does this by itself. For profile `alaska_ai` it looks up the platform and
+routine in `scripts/post_windows.py` and sends Upload-Post's `scheduled_date` for the next window
+at least 30 minutes away. Keep running at the usual time and keep uploading right after release,
+exactly as before. Never pick a time yourself. A manifest cannot carry `scheduled_date`,
+`timezone` or any other time option, and the helper refuses them.
+`python3 scripts/post_windows.py --routine video` prints today's slots read-only.
+
+- **Scheduled is not published.** A scheduled upload answers HTTP 202 with a `job_id`, and the
+  receipt keeps `scheduled_date` and `job_id`. Confirm the job with
+  `read status --query job_id=<job_id>` (bounded retries). Record it in the Gmail draft and the
+  final report as `SCHEDULED` with the platform, placement, UTC time, Alaska time and job ID.
+  A destination with a confirmed scheduled job counts as delivered for this run's completion
+  check. A 202 with no job ID, or a job the status read cannot find, is UNKNOWN.
+- **Late runs.** When a run is late and today's window has already passed during the Alaska day
+  (6 a.m. to 6 p.m.), the helper posts at once rather than waiting a day. That receipt has no
+  `scheduled_date`, and you verify it live as before.
+- **Stories** get consecutive minutes inside one window, in order. Confirm each segment's
+  scheduled job before submitting the next one. That replaces verifying the live Story before
+  the next segment.
+- **Live checks move to the next run.** At startup, after the route preflight and before
+  production, read the previous edition's state
+  (`state --repository Talonsturgill/alaska-ai-weekly --edition-id <previous-edition-id>`). For every receipt whose
+  `scheduled_date` has passed, reconcile it by its `job_id` with `read status` and `read history`,
+  record the live post ID or permalink, and run any comment check this file asks for on that
+  post. Report the result in today's Gmail draft and final report under
+  "Yesterday's scheduled posts" as PUBLISHED, FAILED or UNKNOWN. The usual dedupe rules hold.
+  A failed or unknown scheduled post is reported, never reposted, and it never blocks today's
+  edition. A job whose time is still ahead is left alone.
+- **Never cancel, edit or reschedule a scheduled job to change its time.** If a window is wrong,
+  the fix is a pull request to `scripts/post_windows.py`, which must stay identical in
+  Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
+- **X cap.** The cap of 10 X posts in a rolling 24 hours counts a scheduled X post at its
+  scheduled time, and counts each post of a thread. Provider history shows only what has
+  published, so when you count toward the cap also count the X receipts in the social state
+  (`state --repository Talonsturgill/alaska-ai-weekly` for recent editions) whose `scheduled_date` falls inside the window.
+
 ### Completion and evidence
 
 Poll `read status --query request_id=<original-id>` for an asynchronous upload; an existing
-scheduled job uses `read status --query job_id=<original-id>`. This helper publishes immediately,
-not on a new schedule. Distinguish accepted/scheduled from published. Use bounded backoff
+scheduled job uses `read status --query job_id=<original-id>`. For `alaska_ai` this helper schedules
+into the posting windows above. Distinguish accepted/scheduled from published. Use bounded backoff
 and honor rate limits. An HTTP success, accepted upload, queue entry or overall success flag is
 not proof that every destination published. Inspect each platform's terminal result and retrieve
 the actual platform post ID/permalink or account media entry. Preserve failures and warnings.

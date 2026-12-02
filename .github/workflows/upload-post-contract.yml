@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/upload_post*.py'
+      - 'scripts/post_windows.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - '.github/workflows/upload-post-contract.yml'
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/upload_post*.py'
+      - 'scripts/post_windows.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - '.github/workflows/upload-post-contract.yml'

@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 import upload_post_rest as rest
 
@@ -588,14 +589,21 @@ class NewPlatformTests(unittest.TestCase):
         for platform in rest.NEW_PLATFORMS:
             for repo, user, routine in self.routes():
                 with self.subTest(platform=platform, repo=repo):
-                    path, fields, media, identity = rest.build(self.post(platform, repo, user, routine))
+                    # Fixed late Alaska evening, so every Alaska route schedules for the next day.
+                    late = datetime(2026, 12, 3, 7, 50, tzinfo=timezone.utc)
+                    with patch.object(rest, 'CLOCK', return_value=late):
+                        path, fields, media, identity = rest.build(self.post(platform, repo, user, routine))
                     self.assertEqual(fields['platform[]'], platform)
                     self.assertEqual(fields['user'], user)
                     self.assertEqual(identity['platform'], platform)
                     if platform != 'threads':
                         self.assertNotIn('first_comment', fields)
                     self.assertEqual(path, '/upload' if routine == 'video' else '/upload_photos')
-                    self.assertIs(fields['async_upload'], True)
+                    if user == 'alaska_ai':
+                        self.assertTrue(fields['scheduled_date'].endswith('Z'))
+                        self.assertNotIn('async_upload', fields)
+                    else:
+                        self.assertIs(fields['async_upload'], True)
 
     def test_no_comment_is_ever_sent(self):
         for platform in rest.NEW_PLATFORMS:
@@ -923,6 +931,112 @@ class ConnectedTests(unittest.TestCase):
         for query in ({}, {'profile': 'someone'}, {'user': 'alaska_ai'}):
             with self.assertRaises(ValueError):
                 rest.read('pinterest-boards', query, send=lambda *a: self.fail('network'))
+
+
+class PostingWindowTests(unittest.TestCase):
+    """Posting windows (owner, December 2nd, 2026). No provider calls."""
+    from datetime import datetime as _dt, timezone as _tz
+
+    def at(self, iso):
+        return self._dt.fromisoformat(iso.replace('Z', '+00:00'))
+
+    def setUp(self):
+        self.remote = MemoryState()
+        mock = patch.object(rest, 'GitState', return_value=self.remote)
+        mock.start()
+        self.addCleanup(mock.stop)
+
+    def build_at(self, iso, m):
+        with patch.object(rest, 'CLOCK', return_value=self.at(iso)):
+            return rest.build(m)
+
+    def test_every_platform_and_routine_has_a_window(self):
+        import post_windows as pw
+        for platform in ('linkedin', 'facebook', 'instagram', 'tiktok', 'youtube', 'x', *rest.NEW_PLATFORMS):
+            for routine in pw.ROUTINES:
+                self.assertIn('scheduled_date', pw.plan(platform, routine, now=self.at('2026-12-03T07:50:00Z')))
+
+    def test_deck_finished_late_evening_waits_for_next_day_slot(self):
+        # 07:50Z Dec 3 is 10:50 PM Dec 2 in Alaska. LinkedIn deck goes Thursday 11:30 AM AKST.
+        m = manifest('linkedin', 'document', repo='alaskaaicarousels')
+        _, fields, _, identity = self.build_at('2026-12-03T07:50:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-03T20:30:00Z')
+        self.assertNotIn('scheduled_date', identity)
+
+    def test_film_after_midnight_takes_same_day_slots(self):
+        # 09:36Z Dec 3 is 12:36 AM Dec 3 in Alaska. X film slot is 9 AM, Instagram noon.
+        _, fields, _, _ = self.build_at('2026-12-03T09:36:00Z', manifest('instagram', repo='alaska-ai-weekly'))
+        self.assertEqual(fields['scheduled_date'], '2026-12-03T21:00:00Z')
+        self.assertNotIn('async_upload', fields)
+
+    def test_weekend_slot_differs_where_evidence_says(self):
+        # Saturday Dec 5, 2026. LinkedIn deck weekend slot is 9 AM AKST.
+        m = manifest('linkedin', 'document', repo='alaskaaicarousels')
+        _, fields, _, _ = self.build_at('2026-12-05T08:00:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-05T18:00:00Z')
+
+    def test_late_daytime_run_posts_now_not_tomorrow(self):
+        # 1 PM AKST Dec 3, after the 9 AM X film slot. Posting now beats colliding with tomorrow's film.
+        _, fields, _, _ = self.build_at('2026-12-03T22:00:00Z', manifest('facebook', repo='alaska-ai-weekly'))
+        self.assertNotIn('scheduled_date', fields)
+        self.assertIs(fields['async_upload'], True)
+
+    def test_quick_evening_run_never_posts_at_night(self):
+        # The film routine fires 8:01 PM AKST. Finishing at 8:45 PM, every slot waits for tomorrow.
+        import post_windows as pw
+        for platform in pw.WINDOWS:
+            planned = pw.plan(platform, 'video', now=self.at('2026-12-03T05:45:00Z'))
+            self.assertTrue(planned['scheduled_date'] >= '2026-12-03T15:00:00Z', platform)
+
+    def test_story_segments_stay_in_order(self):
+        times = []
+        for index in range(3):
+            m = manifest('instagram', placement='story', repo='alaska-ai-weekly')
+            m['segment_index'] = index
+            m['options'] = {}
+            times.append(self.build_at('2026-12-03T09:36:00Z', m)[1]['scheduled_date'])
+        self.assertEqual(times, sorted(times))
+        self.assertEqual(len(set(times)), 3)
+
+    def test_news_slots_only_for_the_deck_repo(self):
+        m = manifest('instagram', kind='photos', repo='alaskaaicarousels')
+        m['slot'] = 'news'
+        _, fields, _, _ = self.build_at('2026-12-03T09:36:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-03T19:00:00Z')
+        m['slot'] = 'news_2'
+        _, fields, _, _ = self.build_at('2026-12-03T09:36:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-03T21:30:00Z')
+        film = manifest('instagram', repo='alaska-ai-weekly')
+        film['slot'] = 'news'
+        with self.assertRaises(ValueError):
+            rest.build(film)
+
+    def test_texas_is_untouched(self):
+        _, fields, _, _ = self.build_at('2026-12-03T07:50:00Z', manifest('facebook'))
+        self.assertNotIn('scheduled_date', fields)
+        self.assertIs(fields['async_upload'], True)
+
+    def test_manifest_cannot_pick_its_own_time(self):
+        m = manifest('instagram', repo='alaska-ai-weekly')
+        m['options'] = {'scheduled_date': '2026-12-03T05:00:00Z'}
+        with self.assertRaises(ValueError):
+            rest.build(m)
+
+    def test_scheduled_receipt_keeps_job_and_time(self):
+        with tempfile.TemporaryDirectory() as d:
+            with patch.object(rest, 'CLOCK', return_value=self.at('2026-12-03T07:50:00Z')):
+                result = rest.upload(manifest('tiktok', repo='alaska-ai-weekly'),
+                                     d, send=lambda *a: (202, {'job_id': 'j1', 'request_id': 'r1'}))
+            self.assertEqual(result['scheduled_date'], '2026-12-04T00:00:00Z')
+            saved = list(self.remote.results.values())[0]
+            self.assertEqual(saved['scheduled_date'], '2026-12-04T00:00:00Z')
+            self.assertEqual(saved['job_id'], 'j1')
+
+    def test_daylight_time_shifts_utc(self):
+        import post_windows as pw
+        # July 1, 2027 is AKDT (UTC-8): the 9 AM X film slot is 17:00Z.
+        self.assertEqual(pw.plan('x', 'video', now=self.at('2027-07-01T09:00:00Z'))['scheduled_date'],
+                         '2027-07-01T17:00:00Z')
 
 
 if __name__ == '__main__':
