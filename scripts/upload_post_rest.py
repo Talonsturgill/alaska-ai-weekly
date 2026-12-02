@@ -328,7 +328,37 @@ def image_size(path, name):
     return width, height
 
 
-def new_platform_contract(platform, placement, kind, media, title, options, edition_id):
+# Threads, tuned for Threads (owner, December 1st, 2026). Sources read December 1st, 2026:
+# Meta's Threads API docs (one topic tag per post, sent as its own field; an in-text hashtag is
+# the "not preferred" way and only the first one counts), Meta's March 2025 note that posts with
+# a topic "generally receive more views", and Buffer's 2025 Threads data (link posts have the
+# lowest median engagement). So every post carries the brand topic tag through the API, no
+# hashtag in the text and no link in the post, and the signup link goes in a reply under it.
+# Each brand keeps its own topic and its own signup link: Alaska AI's reply is the alerts signup,
+# and Texas sends a reply only when its routine writes one, pointing at its own site.
+THREADS_TOPIC_TAGS = {'alaska_ai': 'Alaska', 'default': 'Texas'}
+THREADS_REPLIES = {'alaska_ai': SUBSCRIBE_CTA % 'th'}
+THREADS_REPLY_SITES = {'alaska_ai': 'alaskaaihq.com', 'default': 'texasaidocket.com'}
+
+
+def threads_native(options, reply, check, user):
+    require(user in THREADS_TOPIC_TAGS, 'Threads needs a bound brand profile')
+    brand_tag = THREADS_TOPIC_TAGS[user]
+    tag = options.setdefault('threads_topic_tag', brand_tag)
+    require(tag == brand_tag, 'the Threads topic tag for this brand is always ' + brand_tag)
+    reply = THREADS_REPLIES.get(user) if reply is None else reply
+    if reply is None:
+        return
+    require(isinstance(reply, str), 'the Threads reply must be text')
+    links = [word for word in reply.split() if PUBLIC_URL.search(word)]
+    site = THREADS_REPLY_SITES[user]
+    require(len(links) == 1 and re.match(r'https://(?:www\.)?' + re.escape(site) + r'(?:/|$)', links[0]),
+            'the Threads reply carries exactly one link, to https://' + site + '/')
+    check(' '.join(word for word in reply.split() if word not in links), 'Threads reply', 400, hashtags=0)
+    options['first_comment'] = reply
+
+
+def new_platform_contract(platform, placement, kind, media, title, options, edition_id, user=None):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place; refuse their
     options anywhere else."""
     if platform not in NEW_PLATFORMS:
@@ -338,8 +368,9 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
     name, limits = NEW_PLATFORM_NAMES[platform], NEW_PLATFORM_LIMITS[platform]
     require(placement == 'feed', name + ' has no Story placement')
     require(kind in {'photos', 'video'}, name + ' takes photos or one video, not a document')
-    # The post stands alone: no reply or comment is sent on these platforms.
-    options.pop('first_comment', None)
+    # The post stands alone on Bluesky, Pinterest, Telegram and Discord: no reply is sent there.
+    # Threads keeps a link-free post and carries the signup link in its own reply (see below).
+    reply = options.pop('first_comment', None)
     extra = options.keys() - NEW_PLATFORM_OPTIONS[platform][kind]
     require(not extra, 'unsupported %s option: %s' % (name, ', '.join(sorted(extra))))
 
@@ -348,7 +379,9 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
         require(not problems, '; '.join(problems))
 
     check(title, 'Pinterest title' if platform == 'pinterest' else name + ' post',
-          limits['text'], limits['measure'])
+          limits['text'], limits['measure'], hashtags=0 if platform == 'threads' else 1)
+    if platform == 'threads':
+        threads_native(options, reply, check, user)
     for key in ('threads_is_made_with_ai', 'bluesky_gallery', 'telegram_disable_notification'):
         require(key not in options or type(options[key]) is bool, key + ' must be true or false')
     if platform == 'pinterest':
@@ -537,7 +570,7 @@ def build(manifest):
             options.setdefault('first_comment', SUBSCRIBE_CTA % {
                 'facebook': 'fb', 'instagram': 'ig', 'youtube': 'yt'}[platform])
     x_contract(platform, placement, kind, media, manifest['title'], options)
-    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'])
+    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'], user)
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
