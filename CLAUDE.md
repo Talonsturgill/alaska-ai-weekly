@@ -1,5 +1,13 @@
 # Alaska.Ai — Weekly Facebook Post
 
+## Posting windows (owner, December 2nd, 2026)
+
+Every Alaska upload is scheduled into its platform's best window of the day, every day, in Alaska
+time. `scripts/upload_post_rest.py` does it automatically from `scripts/post_windows.py`, so a run
+never sets a time. A scheduled post reads SCHEDULED with its job ID until the next run confirms it
+live. See "Posting windows" in `prompts/dispatch_routine.md`. `scripts/post_windows.py` must stay identical in
+Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
+
 ## Daily social delivery update (owner, November 10th, 2026)
 
 For the daily routine, read the DAILY SOCIAL DELIVERY section in `prompts/dispatch_routine.md`.

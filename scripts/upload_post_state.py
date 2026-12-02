@@ -22,7 +22,7 @@ REPOSITORIES = {'Talonsturgill/alaska-ai-weekly', 'Talonsturgill/alaskaaicarouse
                 'Talonsturgill/TexasAIDispatch', 'Talonsturgill/TexasAIDocket'}
 IDENTITY_KEYS = {'repository', 'edition_id', 'user', 'platform', 'placement', 'segment_index'}
 RESULT_KEYS = {'state', 'request_id', 'job_id', 'http_status', 'platform_post_id',
-               'post_url', 'error_code', 'failure_stage'}
+               'post_url', 'error_code', 'failure_stage', 'scheduled_date'}
 
 
 class StateBlocked(RuntimeError):

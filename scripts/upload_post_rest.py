@@ -18,6 +18,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
+import post_windows
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -82,6 +83,11 @@ PUBLIC_URL = re.compile(
     r'(?:[a-z]{2,63}|xn--[a-z0-9-]+)(?![\w-]))', re.I)
 ENDPOINTS = {'video': ('/upload', 'video'), 'photos': ('/upload_photos', 'photos[]'),
              'document': ('/upload_document', 'document')}
+
+
+def CLOCK():
+    """Current UTC time. Tests replace it; nothing else should."""
+    return datetime.now(timezone.utc)
 
 
 def canonical(value):
@@ -522,10 +528,14 @@ def build(manifest):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'slot'}, 'invalid manifest fields')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
+    # An agency-find story posts from the deck repo in its own window (owner, December 2nd, 2026).
+    slot = manifest.get('slot', routine)
+    require(slot == routine or (routine == 'carousel' and slot in {'news', 'news_2'}),
+            'slot must be news or news_2, and only for the deck repository')
     require(manifest['user'] == user, 'profile does not match repository')
     require(isinstance(manifest['edition_id'], str) and manifest['edition_id'].strip(), 'edition ID required')
     platform, placement, kind = (manifest[k] for k in ('platform', 'placement', 'media_type'))
@@ -611,7 +621,16 @@ def build(manifest):
     elif 'privacyStatus' in options:
         raise ValueError('YouTube privacy on another platform')
     fields = {'user': user, 'platform[]': platform, 'title': manifest['title'], **options}
-    if kind != 'document':
+    schedule = {}
+    if user == 'alaska_ai':
+        # Posting windows (owner, December 2nd, 2026). Every Alaska upload is scheduled into
+        # its platform's best daily window in Alaska time. See scripts/post_windows.py.
+        schedule = post_windows.plan(platform, slot, placement, manifest['segment_index'], now=CLOCK())
+    if schedule.get('scheduled_date'):
+        # Scheduled uploads answer 202 with a job_id. Upload-Post's scheduler publishes them,
+        # the same path the owner's scheduled X posts used on December 1st, 2026.
+        fields['scheduled_date'] = schedule['scheduled_date']
+    elif kind != 'document':
         fields['async_upload'] = True
     identity = {k: manifest[k] for k in ('repository', 'edition_id', 'user', 'platform', 'placement', 'segment_index')}
     return ENDPOINTS[kind][0], fields, media, identity
@@ -713,6 +732,9 @@ def save_local_receipt(receipt, info):
 def compact_receipt(info):
     """Public minimal recovery data; never persist raw provider content to Git."""
     result = {'state': info['state']}
+    scheduled = info.get('scheduled_date')
+    if isinstance(scheduled, str) and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', scheduled):
+        result['scheduled_date'] = scheduled
     if 'http_status' in info:
         result['http_status'] = info['http_status']
     for key in ('request_id', 'job_id'):
@@ -753,6 +775,9 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
     info = {'identity': identity, 'fingerprint': fingerprint, 'endpoint': path,
             'receipt': str(receipt), 'state': 'UNKNOWN',
             'started_at': datetime.now(timezone.utc).isoformat()}
+    if fields.get('scheduled_date'):
+        # Accepted means queued for this time, not published. Verify after it passes.
+        info['scheduled_date'] = fields['scheduled_date']
     if dry_run:
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
