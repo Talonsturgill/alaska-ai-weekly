@@ -21,12 +21,50 @@ a wording fix made after the editor is a wording fix nobody checked.
   python3 scripts/editor_vo_check.py --stamp    # binds that verdict to the current script and claims
   python3 scripts/editor_vo_check.py            # exit 0 when the receipt is current, 1 otherwise
   python3 scripts/editor_vo_check.py --self-test
+
+--stamp also refuses a script whose opening and closing lines phrase one count two ways (machine
+pass 2026-12-02, queue vo-hook-vs-outro-framing): Ep1202 opened on "Eight yes, none no" and closed
+on "Eight yeas, zero nays", the editor flagged it at the panel after Gate 0F had passed the script,
+and a listener hears two different tallies. A tally is a quantity (a number word, a digit, none,
+zero, all) directly before a vote word (yes, yea, aye, no, nay and their plurals). When the first two
+and the last two lines both carry tallies, their quantity words and vote words must match.
 """
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
+
+_QTY = set("zero none no all one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+           "fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty".split())
+_VOTE = {"yes", "yeses", "yea", "yeas", "aye", "ayes", "no", "noes", "nay", "nays"}
+
+
+def tallies(text):
+    """[(quantity, vote word)] in the order spoken, e.g. "Eight yes, none no" -> [(eight, yes), (none, no)]."""
+    w = re.findall(r"[a-z0-9]+", text.lower())
+    out, i = [], 0
+    while i < len(w) - 1:
+        if (w[i] in _QTY or w[i].isdigit()) and w[i + 1] in _VOTE:
+            out.append((w[i], w[i + 1]))
+            i += 2          # the vote word is never the next tally's quantity ("none no, no member")
+        else:
+            i += 1
+    return out
+
+
+def bookend_tallies(script):
+    """None when the count is phrased the same at both ends (or only once), else the message."""
+    lines = [ln.strip() for ln in script.splitlines() if ln.strip()]
+    if len(lines) < 3:
+        return None
+    a, b = tallies(" ".join(lines[:2])), tallies(" ".join(lines[-2:]))
+    if not a or not b or a == b:
+        return None
+    say = lambda t: ", ".join(f"{q} {v}" for q, v in t)
+    return (f"the opening says the count as '{say(a)}' and the close as '{say(b)}': a listener hears two tallies. "
+            f"Phrase it the same way at both ends (one quantity word and one vote word each), then re-read and stamp")
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(REPO, "out", "dispatch")
@@ -50,6 +88,12 @@ def stamp(out=OUT):
         n = len(rec.get("findings") or [])
         return 1, (f"editor_vo_check: the editor returned ship {rec.get('ship')!r} with {n} finding(s). "
                    "Fix the script and re-run the editor; a verdict that does not ship is never stamped")
+    try:
+        why = bookend_tallies(open(os.path.join(out, "vo_script.txt")).read())
+    except OSError:
+        why = None
+    if why:
+        return 1, f"editor_vo_check: not stamped, {why}"
     rec["script_sha256"] = _sha(os.path.join(out, "vo_script.txt"))
     rec["claims_sha256"] = _sha(os.path.join(out, "claims.json"))
     with open(rp, "w") as fh:
@@ -97,7 +141,22 @@ def _self_test():
         open(os.path.join(d, "claims.json"), "w").write('{"claims": [{"id": "c1"}]}')
         if check(d)[0] != 1:
             bad.append("a claims edit after the stamp should fail")
-    print("editor_vo_check self-test:", "FAIL " + "; ".join(bad) if bad else "PASS (6 cases)")
+        # 12-02: "Eight yes, none no" at the hook against "Eight yeas, zero nays" at the close
+        open(os.path.join(d, "vo_script.txt"), "w").write(
+            "The council approved it. Eight yes, none no, no member questions.\nMiddle line.\nAnother.\n"
+            "The council approved the contract.\nEight yeas, zero nays, and no member questions.\n")
+        json.dump({"ship": True, "findings": []}, open(os.path.join(d, "editor_vo.json"), "w"))
+        if stamp(d)[0] != 1:
+            bad.append("a count phrased two ways at open and close must not stamp")
+        open(os.path.join(d, "vo_script.txt"), "w").write(
+            "Eight yeas, zero nays.\nMiddle.\nAnother.\nClose.\nEight yeas, zero nays, on the record.\n")
+        if stamp(d)[0] != 0:
+            bad.append("the same count at both ends should stamp")
+        if tallies("Eight yes, none no, no member questions") != [("eight", "yes"), ("none", "no")]:
+            bad.append("a vote word is not the next tally's quantity")
+        if tallies("No member questions, no source ties it") != []:
+            bad.append("'no member' is not a tally")
+    print("editor_vo_check self-test:", "FAIL " + "; ".join(bad) if bad else "PASS (10 cases)")
     return 1 if bad else 0
 
 

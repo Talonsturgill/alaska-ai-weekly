@@ -1225,6 +1225,10 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   ship:true, then `python3 scripts/editor_vo_check.py --stamp`. `vo_synth_gemini.py` refuses to synth
   unless that stamp matches the current script and claims, so any later wording edit needs a fresh
   read. 11-09's editor found five wording risks only after the synth and they cost a re-synth.
+  The editor also reads the first two and last two lines TOGETHER (12-02): the hook's verb and the
+  outro's verb must describe the same act ("approved AI tools" against "approved the contract, not
+  those rules" was a cut-1 editor flag after 0F passed), and `--stamp` refuses a count phrased two ways
+  at the ends ("Eight yes, none no" against "Eight yeas, zero nays").
 
 ## PHASE 5: BUILD (Remotion + voice + aligned captions)  (`run_cost.py phase voice`, then `build`)
 

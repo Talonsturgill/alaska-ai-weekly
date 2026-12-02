@@ -1,16 +1,17 @@
 {
   "last_pass": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "shipped": [
-      "paper-sweep-chrome (engine advance): HeldTravel mode=\"cast\" in lib/heldidle.tsx, a soft oval shadow on a Lissajous path; held_travel_look_check measures it (+2.26 points, column-band share 0.50 against shadow 0.93); DISPATCH_STANDARD now names cast for paper",
-      "paper-sweep-chrome (gate half): held_beat_check --source advisory NOTE for any sweep or shadow travel wrapped around paper (11 in Ep1201, 3 in Ep1129, 0 in Ep1130)",
-      "sfx-kinds-vs-beat-count: sfx_names.max_beats and carried_by, board_report and beat_gaps print the sfx capacity while the board is written (12-01 board, 48 beats on 14 kinds, at most 48)"
+      "suit-figure-rigid-held and seated-suit-rest-hands-pinned (engine advance d126742): lib Suit talk channel, a hand lifts, opens and returns every 66 frames, standing and seated; suit_hold_check --talk PASS on judge-length strips",
+      "cloned-suit-row (977a9f6): figure_rig_check notes a Suit row varying only coat",
+      "restage-head-height-collision (1b492ad): label_footprint_check fails a prop over a Suit's face for 0.5 s",
+      "vo-hook-vs-outro-framing (214c18e): Gate 0F stamp refuses a count phrased two ways at open and close",
+      "week_digest short axis keys (3d9fd45): short lowercase keys map to rubric axes"
     ],
     "escalated": [
-      "seated-suit-rest-hands-pinned (repeat 2): tried and reverted, no better on a judge-length strip; next a seated row on SuitHoldLook",
-      "gate0-round-count: not reached, needs an art-direction snapshot before a redesign",
-      "caption-scorer-hair-under-bar (owner decision on the caption bar, still open)",
-      "gate0-critic-rounds cap (owner decision on the round cap, still open)"
+      "heldtravel-cast-smudge: five-item cap, next measure cast vs HeldProp rest on cream paper",
+      "gate0-critic-rounds cap (owner decision, still open)",
+      "caption-scorer-hair-under-bar (owner decision on the caption bar, still open)"
     ]
   },
   "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py."
