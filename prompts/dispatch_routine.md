@@ -882,6 +882,15 @@ payments that name AI and that nobody has reported. Each is a primary-source lea
 behind it, which is the strongest kind of story this channel can run. Every figure still goes
 through Phase 2 against the linked state record, and ALASKA ONLY: never mix in another state.
 
+WHAT ALASKA AI ALREADY COVERED (owner, 2026-12-02). WebFetch `https://alaskaaihq.com/coverage.json`
+with the agency feed. It is the site's one record of what every carousel, agency story and video
+already told, matched to the agency and bill tracker leads. A lead under `covered` is NOT new, even
+when agency-ai.json lists it, so never pitch it as news; check `covered[<key>]` for the story that
+told it. A covered lead comes back only from `updates` (its record or bill moved after the last
+story), and then only framed as an update. `leads` are the uncovered tracker finds, `fresh` ones
+newest. They are ONE input among many: weigh them against the beat sweep, never make them the
+whole slate, and never pick one just because it is on the list. ALASKA ONLY.
+
 ## PHASE 2: SOVEREIGN FACT-CHECK (hard gate)  (`run_cost.py phase factcheck`)
 
 One or two independent adversarial validators try to BREAK each candidate's claims: every
@@ -1522,7 +1531,11 @@ breaks a house rule.
 2b. PUBLISH TO THE SITE FEED: `python3 scripts/publish_feed.py --id <run-slug> --date <date> --title
    "<display title>" --caption "<1-2 sentence VERIFIED summary, fact-check-safe language only>"
    --video-url "<verified 9:16 URL>" --poster-url "<verified poster URL>" --video-mobile-url
-   "<verified 720p URL>" --poster-thumb-url "<verified thumb URL>"`. It prepends the entry to
+   "<verified 720p URL>" --poster-thumb-url "<verified thumb URL>" --topic "<the ledger topic line>"
+   --entities "<the same comma-separated key entities as dedupe.py add>" [--covers "<coverage.json
+   lead keys this film tells, e.g. record:deed-ai-ready-minecraft-licenses,bill:34-sb-2>"]`. Topic,
+   entities and covers are how alaskaaihq.com/coverage.json knows what this film covered, so the
+   trackers stop listing it as new. It prepends the entry to
    docs/videos/videos.json in Talonsturgill/alaskaaicarousels and pushes it (idempotent by --id).
    If it exits non-zero, do NOT block or roll back delivery, but surface the failure in the draft's
    note so the owner knows the site feed is stale and why.

@@ -127,6 +127,14 @@ def main():
                          "whenever the rendition was produced (Phase 7 step 1 produces it).")
     ap.add_argument("--poster-thumb-url", default="",
                     help="permanent 540x960 JPEG poster thumb URL (~<80KB vs the 300-600KB PNG)")
+    # What this film covered, for alaskaaihq.com/coverage.json (alaskaaicarousels
+    # scripts/coverage.py). Optional so older calls keep working, but the routine
+    # passes them so the trackers stop listing a told story as a new lead.
+    ap.add_argument("--topic", default="", help="the dedupe ledger topic line")
+    ap.add_argument("--entities", default="", help="comma-separated key entities, as dedupe.py add")
+    ap.add_argument("--covers", default="",
+                    help="comma-separated coverage lead keys this film tells, e.g. "
+                         "record:<id>,bill:34-sb-2,notice:<id>,payments:<hash>")
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--branch", default="main")
     a = ap.parse_args()
@@ -142,6 +150,12 @@ def main():
     a.poster_url = clean_url("poster-url", a.poster_url, required=False)
     a.video_mobile_url = clean_url("video-mobile-url", a.video_mobile_url, required=False)
     a.poster_thumb_url = clean_url("poster-thumb-url", a.poster_thumb_url, required=False)
+    a.topic = clean_text("topic", a.topic)
+    entities = [clean_text("entities", e) for e in a.entities.split(",") if e.strip()]
+    covers = [c.strip() for c in a.covers.split(",") if c.strip()]
+    for c in covers:
+        if not re.fullmatch(r"(record|notice|payments|bill):[A-Za-z0-9._-]{1,80}", c):
+            sys.exit(f"publish_feed: --covers key is not a coverage lead key: {c!r}")
 
     with tempfile.TemporaryDirectory(prefix="feedpub_") as td:
         # shallow, blob-less clone: we only need the manifest, not site history/media
@@ -168,6 +182,12 @@ def main():
             entry["video_mobile"] = a.video_mobile_url
         if a.poster_thumb_url:
             entry["poster_thumb"] = a.poster_thumb_url
+        if a.topic:
+            entry["topic"] = a.topic
+        if entities:
+            entry["entities"] = entities
+        if covers:
+            entry["covers"] = covers
         vids = [v for v in vids if v.get("id") != a.id]  # idempotent replace
         vids.insert(0, entry)                             # newest first
         m["videos"] = vids
