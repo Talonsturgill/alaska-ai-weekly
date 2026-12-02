@@ -11,7 +11,8 @@ time as Upload-Post `scheduled_date`. Manifests never carry a time of their own,
 routine cannot forget the schedule. This file is shared by alaskaaicarousels and
 alaska-ai-weekly. Keep both copies identical.
 
-Times are local Alaska wall-clock times, (weekday, weekend). Each routine has its own slot
+Times are local Alaska wall-clock times, (weekday, weekend), or (weekday, Saturday, Sunday) where
+the evidence splits the weekend. Each routine has its own slot
 so two posts never land on the same platform at once:
   video     the daily film (alaska-ai-weekly)
   carousel  the daily deck (alaskaaicarousels)
@@ -29,10 +30,19 @@ America/Anchorage, plus Buffer's 2026 per-platform studies and Sprout Social 202
   linkedin   Sprout 11 AM to 5 PM midweek, Buffer Sat 9 AM. Own data unusable,   moderate weekdays,
              nearly every past post went out near 11 PM.                         low weekends
   threads    Buffer 2026, 9 AM to noon. Owner asked for mornings, every day.     moderate
-  bluesky    Buffer 2026, evenings (Sat 5 PM best).                              low
-  pinterest  Sprout 2026, 10 AM to 1 PM midweek.                                 low
-  telegram   Popsters 2026, late afternoon.                                      low
-  discord    no published study.                                                 unknown
+  bluesky    Buffer, August 2026, 3 million posts in each audience's local time:  moderate
+             weekday peaks in the evening (Monday 6 PM, Tuesday to Thursday 9 PM,
+             Friday 8 PM), Saturday 5 PM best of the week, Sunday 9 AM.
+             Re-read December 2nd, 2026 (tuning task).
+  pinterest  Pinterest is search, so a pin keeps earning for months and the hour    low
+             matters least. Evenings and weekends lead (eClincher 2026, 8 to 11 PM),
+             9 AM to 3 PM second (RecurPost, 2 million posts). Pinterest search is
+             national, so 6 to 7 PM Alaska is 9 to 11 PM in the Lower 48.
+  telegram   No rigorous study. Subscribers get a push, so the slot follows the       low
+             news day: morning for the deck, early afternoon for the film
+             (Postmypost 2025, unsourced). Re-check from channel views once the
+             channel passes 500 subscribers and Telegram shows statistics.
+  discord    no published study. Skipped by the owner, December 2nd, 2026.        unknown
 Most followers outside Alaska live in the Lower 48 (Instagram, December 2026), so slots
 also avoid late evening Eastern time where the evidence allows.
 """
@@ -43,7 +53,7 @@ import sys
 
 ZONE = 'America/Anchorage'
 ROUTINES = ('video', 'carousel', 'news', 'news_2')
-# platform -> routine -> (weekday HH:MM, weekend HH:MM), Alaska local time.
+# platform -> routine -> (weekday HH:MM, weekend HH:MM) or (weekday, Saturday, Sunday), Alaska local time.
 WINDOWS = {
     'linkedin':  {'carousel': ('11:30', '09:00'), 'video': ('14:00', '10:30'), 'news': ('16:00', '12:00')},
     'facebook':  {'video': ('09:00', '09:00'), 'carousel': ('19:00', '19:00'), 'news': ('13:00', '13:00')},
@@ -52,14 +62,15 @@ WINDOWS = {
     'youtube':   {'video': ('07:00', '08:00'), 'carousel': ('13:00', '13:00'), 'news': ('16:00', '16:00')},
     'x':         {'video': ('09:00', '09:00'), 'carousel': ('12:00', '12:00'), 'news': ('15:00', '15:00')},
     'threads':   {'carousel': ('08:00', '09:00'), 'video': ('10:00', '10:30'), 'news': ('11:30', '12:00')},
-    'bluesky':   {'video': ('17:00', '17:00'), 'carousel': ('15:00', '15:00'), 'news': ('13:00', '13:00')},
-    'pinterest': {'video': ('11:00', '11:00'), 'carousel': ('12:00', '12:00'), 'news': ('10:00', '10:00')},
+    'bluesky':   {'carousel': ('20:00', '17:00', '09:00'), 'video': ('21:00', '18:00', '16:00'),
+                  'news': ('19:00', '09:00', '18:00')},
+    'pinterest': {'carousel': ('18:00', '18:00'), 'video': ('19:00', '19:00'), 'news': ('17:00', '17:00')},
     'telegram':  {'video': ('13:00', '13:00'), 'carousel': ('09:00', '09:00'), 'news': ('15:00', '15:00')},
     'discord':   {'video': ('14:00', '14:00'), 'carousel': ('10:00', '10:00'), 'news': ('16:00', '16:00')},
 }
 CONFIDENCE = {'instagram': 'high', 'tiktok': 'high', 'facebook': 'moderate', 'youtube': 'moderate',
               'x': 'high', 'linkedin': 'moderate weekdays, low weekends', 'threads': 'moderate',
-              'bluesky': 'low', 'pinterest': 'low', 'telegram': 'low', 'discord': 'unknown'}
+              'bluesky': 'moderate', 'pinterest': 'low', 'telegram': 'low', 'discord': 'unknown'}
 NEWS_2_DELAY = timedelta(minutes=150)  # a second agency story the same day waits 2.5 hours
 LEAD = timedelta(minutes=30)           # Upload-Post needs a future time; uploads can take minutes
 # A run that missed today's slot posts at once between 6 AM and 6 PM Alaska time. After 6 PM a
@@ -109,8 +120,10 @@ def local_to_utc(local_date, hhmm):
 def slot_on(local_date, platform, routine):
     """UTC time of this platform/routine slot on one Alaska calendar date."""
     base = 'news' if routine == 'news_2' else routine
-    weekday, weekend = WINDOWS[platform][base]
-    moment = local_to_utc(local_date, weekend if local_date.weekday() >= 5 else weekday)
+    times = WINDOWS[platform][base]
+    weekday, saturday, sunday = times if len(times) == 3 else (times[0], times[1], times[1])
+    hhmm = {5: saturday, 6: sunday}.get(local_date.weekday(), weekday)
+    moment = local_to_utc(local_date, hhmm)
     return moment + (NEWS_2_DELAY if routine == 'news_2' else timedelta(0))
 
 
@@ -144,9 +157,13 @@ def plan(platform, routine, placement='feed', segment_index=0, now=None):
 def table():
     rows = []
     for platform, slots in WINDOWS.items():
-        for routine, (weekday, weekend) in slots.items():
-            rows.append({'platform': platform, 'routine': routine, 'weekday': weekday,
-                         'weekend': weekend, 'confidence': CONFIDENCE[platform]})
+        for routine, times in slots.items():
+            row = {'platform': platform, 'routine': routine, 'weekday': times[0]}
+            if len(times) == 3:
+                row.update(saturday=times[1], sunday=times[2])
+            else:
+                row['weekend'] = times[1]
+            rows.append({**row, 'confidence': CONFIDENCE[platform]})
     return rows
 
 

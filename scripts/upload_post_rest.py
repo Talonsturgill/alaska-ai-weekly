@@ -74,8 +74,9 @@ OPTIONS = {
 # Only outbound public copy, never comment text, upload media or receipts.
 PUBLIC_COPY_FIELDS = ('description', 'facebook_description', 'linkedin_description',
                       'tiktok_description', 'youtube_description', 'youtube_title')
+SUBSCRIBE_URL = 'https://alaskaaihq.com/subscribe/?c=%s'
 SUBSCRIBE_CTA = ('Get a free email when the public can still weigh in on Alaska AI decisions '
-                 'https://alaskaaihq.com/subscribe/?c=%s')
+                 + SUBSCRIBE_URL)
 
 PUBLIC_URL = re.compile(
     r'(?:\b[a-z][a-z0-9+.-]*://|\bwww\.|'
@@ -364,6 +365,70 @@ def threads_native(options, reply, check, user):
     options['first_comment'] = reply
 
 
+# Bluesky, Pinterest and Telegram, each in its own shape (owner, December 2nd, 2026). Sources read
+# December 2nd, 2026:
+# - Bluesky does not depromote links (COO Rose Wang, quoted by eMarketer) and sends publishers
+#   real referral traffic, but a Bluesky post holds one embed. The slides or the film stay in the
+#   post and the site link rides in a reply, where Upload-Post resolves it into a link card. Hidden
+#   tags feed custom feeds and search, and the language tag puts the post in English feeds.
+# - Telegram pushes every channel post to every subscriber. A bold first line is the channel
+#   headline (HTML parse mode). The film carries one URL button under the video. An album cannot
+#   carry a button (Bot API sendMediaGroup), so the deck's link goes in a reply under the album.
+# - Pinterest is search. Pinterest's own guide asks for a link to the page that matches the pin,
+#   so the deck pin opens that edition's archive page and the film pin opens the films page.
+SOCIAL_REPLY_TAGS = {'bluesky': 'bs', 'telegram': 'tg'}
+SITE_LINK = re.compile(r'https://(?:www\.)?alaskaaihq\.com(?:/|$)')
+TELEGRAM_BUTTON = 'Get free deadline alerts'
+ARCHIVE_ROOT = Path(__file__).resolve().parent.parent / 'docs' / 'archive'
+
+
+def site_reply(reply, label, check, limit=None, measure='chars'):
+    """A reply that carries exactly one alaskaaihq.com link and otherwise keeps the copy rules."""
+    require(isinstance(reply, str) and reply.strip(), label + ' must be text')
+    words = reply.split()
+    links = [word for word in words if PUBLIC_URL.search(word)]
+    require(len(links) == 1 and bool(SITE_LINK.match(links[0])),
+            label + ' carries exactly one link, to https://alaskaaihq.com/')
+    require(limit is None or copy_length(reply, measure) <= limit, '%s is over %d characters' % (label, limit or 0))
+    check(' '.join(word for word in words if word not in links), label, hashtags=0)
+    return reply
+
+
+def bluesky_native(options, reply, check):
+    reply = SUBSCRIBE_CTA % SOCIAL_REPLY_TAGS['bluesky'] if reply is None else reply
+    options['first_comment'] = site_reply(reply, 'Bluesky reply', check, 300)
+    options['bluesky_langs'] = 'en'
+
+
+def telegram_native(options, title, kind, reply, check):
+    require(not re.search(r'[<>&]', title), 'Telegram text has no <, > or &, write "and"')
+    head, _, rest = title.partition('\n')
+    options['telegram_title'] = '<b>' + head.strip() + '</b>' + ('\n' + rest if rest else '')
+    options['telegram_parse_mode'] = 'HTML'
+    if kind == 'video':
+        require(reply is None, 'the Telegram film carries the signup button, send no first_comment')
+        options['telegram_reply_markup'] = json.dumps(
+            {'inline_keyboard': [[{'text': TELEGRAM_BUTTON, 'url': SUBSCRIBE_URL % SOCIAL_REPLY_TAGS['telegram']}]]},
+            separators=(',', ':'))
+    else:
+        reply = SUBSCRIBE_CTA % SOCIAL_REPLY_TAGS['telegram'] if reply is None else reply
+        options['first_comment'] = site_reply(reply, 'Telegram reply', check, 1024, 'utf16')
+        options['telegram_first_comment_as_reply'] = True
+
+
+def pinterest_destination(kind, edition_id):
+    """The page that matches the pin: the film page, the deck edition's archive page when it is
+    built, the agency tracker for an agency story, otherwise the home page."""
+    if kind == 'video':
+        return BRAND_SITE + 'videos/'
+    edition = edition_id if isinstance(edition_id, str) else ''
+    if '-agency-' in edition:
+        return BRAND_SITE + 'agency-ai/'
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', edition) and (ARCHIVE_ROOT / edition / 'index.html').is_file():
+        return BRAND_SITE + 'archive/' + edition + '/'
+    return BRAND_SITE
+
+
 def new_platform_contract(platform, placement, kind, media, title, options, edition_id, user=None):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place; refuse their
     options anywhere else."""
@@ -374,8 +439,8 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
     name, limits = NEW_PLATFORM_NAMES[platform], NEW_PLATFORM_LIMITS[platform]
     require(placement == 'feed', name + ' has no Story placement')
     require(kind in {'photos', 'video'}, name + ' takes photos or one video, not a document')
-    # The post stands alone on Bluesky, Pinterest, Telegram and Discord: no reply is sent there.
-    # Threads keeps a link-free post and carries the signup link in its own reply (see below).
+    # Threads, Bluesky and Telegram keep a link-free post and carry one site link in a reply (or,
+    # for the Telegram film, a button). Pinterest carries it in the pin link. Discord stands alone.
     reply = options.pop('first_comment', None)
     extra = options.keys() - NEW_PLATFORM_OPTIONS[platform][kind]
     require(not extra, 'unsupported %s option: %s' % (name, ', '.join(sorted(extra))))
@@ -388,6 +453,10 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
           limits['text'], limits['measure'], hashtags=0 if platform == 'threads' else 1)
     if platform == 'threads':
         threads_native(options, reply, check, user)
+    elif platform == 'bluesky' and user == 'alaska_ai':
+        bluesky_native(options, reply, check)
+    elif platform == 'telegram' and user == 'alaska_ai':
+        telegram_native(options, title, kind, reply, check)
     for key in ('threads_is_made_with_ai', 'bluesky_gallery', 'telegram_disable_notification'):
         require(key not in options or type(options[key]) is bool, key + ' must be true or false')
     if platform == 'pinterest':
@@ -396,8 +465,10 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
                 'Pinterest needs the brand board ID from the connected check')
         if 'pinterest_description' in options:
             check(options['pinterest_description'], 'Pinterest description', PINTEREST_DESCRIPTION_MAX)
-        require(options.get('pinterest_link', BRAND_SITE) == BRAND_SITE, 'the Pinterest link must be ' + BRAND_SITE)
-        options['pinterest_link'] = BRAND_SITE
+        destination = pinterest_destination(kind, edition_id) if user == 'alaska_ai' else BRAND_SITE
+        require(options.get('pinterest_link', destination) in {BRAND_SITE, destination},
+                'the Pinterest link must be ' + destination)
+        options['pinterest_link'] = destination
         frame = options.get('pinterest_cover_image_key_frame_time')
         require(frame is None or (type(frame) is int and 0 <= frame <= 900),
                 'pinterest_cover_image_key_frame_time must be whole seconds into the video')
