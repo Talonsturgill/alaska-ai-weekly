@@ -1279,5 +1279,38 @@ class XSeriesPlanTests(unittest.TestCase):
         self.assertTrue(xs.check(thread))
         self.assertTrue(xs.check(good + [dict(good[1])]))
 
+class FollowLineTests(unittest.TestCase):
+    """No follow line on any Alaska post (owner, December 3rd, 2026)."""
+
+    def test_follow_lines_are_stripped(self):
+        for line in ('Follow for a new Alaska AI story every day.',
+                     'Follow for what moves in Alaska AI every week.',
+                     'Follow for every new Alaska agency AI find.',
+                     'follow us for daily Alaska AI news',
+                     'Follow @alaskaai_ for more.',
+                     'Follow along for the next one.'):
+            text = 'The avalanche model waits for the forecaster.\n\n' + line
+            self.assertEqual(rest.strip_follow_line(text), 'The avalanche model waits for the forecaster.')
+            self.assertEqual(rest.strip_follow_line(line + '\n\nSecond paragraph.'), 'Second paragraph.')
+            self.assertEqual(rest.strip_follow_line('No results came with it. ' + line), 'No results came with it.')
+
+    def test_ordinary_copy_is_untouched(self):
+        for text in ('Follow the money to the borough assembly.\n\nMore below.',
+                     'Readers who follow policy will want this.',
+                     'The board voted. Follow the money from there.',
+                     'A plain caption.'):
+            self.assertEqual(rest.strip_follow_line(text), text)
+
+    def test_alaska_upload_drops_the_line_everywhere(self):
+        m = manifest('youtube', 'video', repo='alaska-ai-weekly')
+        m['title'] = 'An avalanche model built to wait.\n\nFollow for a new Alaska AI story every day.'
+        m['options'] = {'youtube_title': 'Avalanche model for Alaska forecasters',
+                        'youtube_description': 'Body.\n\nFollow for a new Alaska AI story every day.',
+                        'privacyStatus': 'public'}
+        fields = rest.build(m)[1]
+        self.assertEqual(fields['title'], 'An avalanche model built to wait.')
+        self.assertEqual(fields['youtube_description'], 'Body.')
+
+
 if __name__ == '__main__':
     unittest.main()
