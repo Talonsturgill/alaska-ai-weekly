@@ -111,6 +111,7 @@ import {RigLook, RigHoldLook, RigLightLook} from './RigLook';
 import {HeldPropLook} from './HeldPropLook';
 import {HeldTravelLook} from './HeldTravelLook';
 import {TabbyLook} from './TabbyLook';
+import {VoyagerLook} from './VoyagerLook';
 import {FigureLook} from './FigureLook';
 import {ForestLook} from './ForestLook';
 import {TimerLook} from './TimerLook';
@@ -144,6 +145,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="RigLightLook" component={RigLightLook} durationInFrames={120} fps={30} width={1080} height={1920}/>
       <Composition id="HeldPropLook" component={HeldPropLook} durationInFrames={600} fps={30} width={1080} height={1920}/>
       <Composition id="TabbyLook" component={TabbyLook} durationInFrames={90} fps={30} width={1080} height={1920}/>
+      <Composition id="VoyagerLook" component={VoyagerLook} durationInFrames={90} fps={30} width={1080} height={1920}/>
       <Composition id="HeldTravelLook" component={HeldTravelLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'sweep' as const}}/>
       <Composition id="FigureLook" component={FigureLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'rig' as const}}/>
       <Composition id="TimerLook" component={TimerLook} durationInFrames={60} fps={30} width={1080} height={1920}/>
