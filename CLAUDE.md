@@ -1,5 +1,12 @@
 # Alaska.Ai — Weekly Facebook Post
 
+## Music (owner, December 3rd, 2026)
+
+Every Alaska film's music is composed by `scripts/house_music.py` through `scripts/get_music.py`.
+No third-party music, ever, whatever its licence: a Pinterest video was muted for copyright because
+its Kevin MacLeod CC BY bed matched a fingerprint claim. `scripts/house_music.py` must stay
+identical in Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
+
 ## Posting windows (owner, December 2nd, 2026)
 
 Every Alaska upload is scheduled into its platform's best window of the day, every day, in Alaska
