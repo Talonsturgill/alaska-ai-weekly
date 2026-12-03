@@ -165,6 +165,35 @@ director's-notes Pace paragraph MUST name the target runtime. The same 288-word 
 is a two-minute piece and the read must fill it. See `docs/craft/VO_DIRECTION.md` step 7;
 that paragraph is now required text rather than a suggestion.
 
+## 2.8 The under-a-minute format (added 2026-12-03 with the third length change)
+
+Owner, 2026-12-03, on making the daily film half as long: *"do that in a way that doesn't break
+the automation or degrade the quality... do not degrade the quality."* The film now runs 50 to 58
+seconds against a 55 second target, and it makes ONE point. §2.6 and §2.7 stay in force for any
+piece long enough to reach them; their gates are length-derived, so a short board is simply never
+long enough to trip them. Plan of record: `docs/craft/SHORT_FORMAT.md`.
+
+**A. SHORT BY THE SCRIPT, NEVER BY THE PICTURE OR THE READ.** The length comes out of the words
+(118 to 132, `config/state.yaml`). The beat cadence (median 2.5 to 4s, never over 5s), the shot
+length (about 8 to 11s each, 5 to 7 shots), the sfx density (one event per 7.5s), the render
+settings, the voice, the captions and the hook rule are exactly what they were at two minutes.
+A short film that got short by holding frames, thinning the sound or reading faster has lost
+quality, and the critics return it.
+
+**B. ONE POINT, TOLD WHOLE.** Three movements: the hook (0 to 3s, a known name and a number), the
+proof (to about 35s: the mechanism and the one fact that shows the point, with the rehook inside
+25 to 38s), and the turn and button (about 35 to 55s: the fair case as one drawn beat, then the
+button that pays the hook). A second story is cut, not compressed: compression is where coherence
+dies (owner, 2026-07-21), and at fifty-five seconds there is no room to recover from it.
+
+**C. THE RETENTION PLAN IS TWO MOVES.** The 25 to 38s drift cliff is still real and the rehook
+still answers it. The promise the hook plants (`open_loop`) pays in the button. Nothing else is
+needed: a viewer is never far enough in to wonder how much longer it is.
+
+**D. THE CUT TEST replaces the padding test.** For every middle beat: would the film be worse
+without it? A beat that restates the point is cut; the time goes to the picture holding the one
+fact longer, never to a second fact.
+
 ## 3. The reveal grammar (how a beat lands COOL, not just clear)
 
 Every major reveal follows **telegraph -> disclose -> hold**:

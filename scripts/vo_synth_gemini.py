@@ -437,11 +437,20 @@ def _pace_line(target, lo=None):
     pauses" generalized to "the marked short pauses") landed 118.7 s at 22.7 percent. The
     unit still names the format (TWO MINUTE PIECE, so _pace_names_runtime holds); the seconds
     name the aim, halfway from the band floor to the target, rounded to 5 (115 for 112 and 120).
+    Below sixty seconds the unit is SHORT PIECE, UNDER ONE MINUTE and the seconds name the target.
     """
     mins = target / 60.0
-    unit = (f"{_num_words(round(mins)).upper()} MINUTE PIECE" if abs(mins - round(mins)) < 0.05
-            else f"{_num_words(round(target)).upper()} SECOND PIECE")
-    aim = target if lo is None else 5 * round((lo + target) / 2 / 5)
+    if target < 60:
+        # THE UNDER-A-MINUTE FORMAT (owner, 2026-12-03). The unit names the ceiling the owner
+        # set, UNDER ONE MINUTE, never "one minute", which invites a read that runs to sixty;
+        # the seconds name the target itself. The halfway aim below exists to stop a two-minute
+        # read padding out to the band top; at this length the band is eight seconds wide and
+        # the words band, not the aim, is what holds it, so naming the target is the honest steer.
+        unit, aim = "SHORT PIECE, UNDER ONE MINUTE", target
+    else:
+        unit = (f"{_num_words(round(mins)).upper()} MINUTE PIECE" if abs(mins - round(mins)) < 0.05
+                else f"{_num_words(round(target)).upper()} SECOND PIECE")
+        aim = target if lo is None else 5 * round((lo + target) / 2 / 5)
     return (f"Pace: MEASURED and unhurried, never padded. THIS IS A {unit}, about "
             f"{_num_words(round(aim))} seconds, and the read must fill it, so let every sentence "
             f"land and take an easy breath at each period, a natural beat rather than a long "
@@ -454,9 +463,11 @@ def _pace_names_runtime(head, target):
     m = re.search(r"^Pace:.*$", head, re.M)
     if not m:
         return False
-    line = m.group(0).lower()
+    line = m.group(0).lower().replace("-", " ")
     mins = target / 60.0
-    ok = {str(int(target)), _num_words(round(target)).lower()}
+    ok = {str(int(target)), _num_words(round(target)).lower().replace("-", " ")}
+    if target < 60:
+        ok.add("under one minute")
     if abs(mins - round(mins)) < 0.05:
         ok |= {f"{_num_words(round(mins))} minute".lower(), f"{int(round(mins))} minute"}
     return any(tok in line for tok in ok)

@@ -121,6 +121,20 @@ escalation, a promised payoff arriving, a reversal — or the schema filled in w
 copy? Does the beat timing read jittered and front-loaded, with the back half allowed slightly
 longer holds? A board that satisfies the fields but would still pace like a metronome fails YOU.
 
+THE UNDER-A-MINUTE FORMAT (owner, 2026-12-03; docs/craft/ENGAGEMENT.md 2.8). The daily board is
+50 to 58 seconds and makes ONE point. Judge it against the same bar the long films had:
+
+- IS IT ONE POINT? Read the board's `angle` thesis, then every beat. A beat that carries a second
+  story is cut, not compressed; name it.
+- IS THE PICTURE AS DENSE AS IT WAS? 5 to 7 shots, a beat every 2.5 to 4 seconds, at least one
+  scale-class reveal at the escalation point. A board that reached 55 seconds by holding frames is a
+  quality loss; return revise.
+- DOES THE BUTTON PAY THE HOOK? The hook names a known name and a number; the `open_loop` it plants
+  pays in the button. Say whether it does, every time.
+- IS THE FAIR CASE A DRAWN BEAT? Under a minute it is one beat, not a scene, but it is never skipped.
+
+The two-minute block below binds only a board longer than 110 seconds.
+
 THE TWO-MINUTE GATE (docs/craft/ENGAGEMENT.md 2.7). Above 110s the board must declare a
 throughline object, a second open loop, a rehook in the 88-104s window, and a scale-class
 reveal in each THIRD. `storyboard_check.py` verifies those fields EXIST. You judge whether the

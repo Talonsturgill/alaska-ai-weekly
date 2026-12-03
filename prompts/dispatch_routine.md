@@ -1052,9 +1052,10 @@ ANALYST agents. Each reads the full fact-check-safe set (and its sources) plus c
   or PDF, every results table and appendix, not the abstract or a news write-up) and search it for
   X. Name the tables and sections searched in the proposal. The first 10-28 angle said the preprint
   had no held-out Alaska number, Table 7 reported one for every site, and the back half was rebuilt.
-- A SECOND MOVEMENT: a take fully stated in forty seconds can't carry two minutes. Name the fact
-  that recontextualises the first, and the strongest fair case against the thesis that deserves a
-  scene of its own.
+- ONE MAIN POINT (owner, 2026-12-03: the film is UNDER ONE MINUTE). Name the single point the film
+  makes, the one fact that proves it, and the strongest fair case against it in one sentence. Every
+  other fact is a candidate for the post copy, not the film. A take that needs a second movement to
+  land is the wrong take for this format; find the sharper one.
 
 Then they ARGUE: at least one full round of cross-challenge (supported or reflex? too sour, too
 credulous, tone-deaf to local concern, missing the more interesting story, booster or scold?). A
@@ -1098,17 +1099,16 @@ No-spawn agents, ONE PITCH EACH, before any storyboard. Each pitch: LOGLINE; COL
 seconds, as a picture); ESCALATION (how beats 2 to 8 raise the stakes); THE TURN (the earned pivot,
 drawn: a fair counter-point, a real limit, a surprising upside or an open question, NOT a mandatory
 downbeat); THE BUTTON (the last line and image, looping to the open); AT LEAST THREE SIGHT GAGS with
-timestamps; and, MANDATORY at 120 seconds, a RETENTION PLAN with all four of:
-- THE TEST (Act 3, roughly 60 to 95s): the strongest fair case AGAINST the angle, DRAWN at full
-  strength as a named scene.
-- THE THROUGHLINE OBJECT: ONE object introduced by 10s that visibly changes state at every act
-  boundary and lands in the button; name its four or five states.
-- THE TWO LOOPS: a promise made by 20s and withheld until 85s or later, and a SECOND promise planted
-  between 35 and 60s and paid clear of the first.
-- THE PADDING TEST on their own Act 3: would a 90-second cut have been WORSE without each beat?
-Then the room ARGUES THE TWO-MINUTE QUESTION as its own round: each pitcher red-teams the others'
-retention plans (where does it sag at 80s, is Act 3 a test or a restatement, is the object visible at
-every boundary, do the payoffs collide).
+timestamps; and, MANDATORY in the under-a-minute format (owner, 2026-12-03), a RETENTION PLAN with
+all four of:
+- THE ONE POINT: the single sentence the film proves, and the one fact that proves it.
+- THE PROMISE: the question the hook plants in the first 3 seconds, which the button pays.
+- THE FAIR CASE: the strongest point AGAINST the angle, DRAWN as one beat, not skipped.
+- THE CUT TEST on their own middle: would the film be WORSE without each beat? A beat that only
+  restates, or carries a second story, is cut.
+Then the room ARGUES THE ONE-POINT QUESTION as its own round: each pitcher red-teams the others'
+plans (is it one point or two, does the rehook at 25 to 38s land, is the fair case drawn or waved
+at, does the button pay the hook's promise).
 
 The four lenses: THE COMEDIAN (laughs and charm: personified objects, ironic cutaways, absurd scale,
 a recurring background gag that pays off); THE DRAMATIST (tension: the opposing force, which can be a
@@ -1146,28 +1146,36 @@ build or consciously revise the plan and say why in the retro.
 
 ### 4.2 The VO (write it to be performed)
 
-THE FORMAT IS 120 SECONDS (owner, 2026-08-05). Read the words band out of config/state.yaml, never
-from prose (it was narrowed to ~262 to 282 words on 2026-08-07 after a 300-word run landed at 133.4
-seconds). The accepted runtime band is 112 to 130 seconds; exceeding it costs a trim and a re-synth.
-Do NOT plan from a words-per-minute figure (the archive ranges 136 to 165 with the director's notes).
-Owner review 2026-11-19 (One Thousand Knocks): retain the visual craft and readable narration,
-but cut for momentum. Aim for 112 to 120 seconds when the story fits, not 127 seconds by default.
-Trim repeated setup and shorten routine pauses to about 0.2 to 0.4s; reserve longer rests for
+THE FORMAT IS UNDER ONE MINUTE (owner, 2026-12-03: "do not degrade the quality"). Target 55
+seconds; the accepted runtime band is 50 to 58 seconds, so the delivered film never reaches sixty.
+Read the words band out of config/state.yaml, never from prose (118 to 132 words on 2026-12-03,
+derived from the archive fit in scripts/vo_length_estimate.py). Exceeding the band costs a trim and
+a re-synth. Do NOT plan from a words-per-minute figure, and NEVER make it short by speeding up the
+read, cutting the render or thinning the picture: the length comes out of the SCRIPT. Run
+`python3 scripts/vo_length_estimate.py` on the script before any synth.
+Owner review 2026-11-19 (One Thousand Knocks) still holds: retain the visual craft and readable
+narration, cut for momentum. Shorten routine pauses to about 0.2 to 0.4s; reserve longer rests for
 deliberate reveals. Before rendering, inspect measured line gaps: aim for no more than 15% of
-runtime in gaps of at least 0.35s (the reviewed cut spent about 25% there). Fix padding in the
-script, delivery and anchors rather than speeding up the finished narration.
+runtime in gaps of at least 0.35s. Fix padding in the script, delivery and anchors rather than
+speeding up the finished narration.
+The plan of record for this format, what moved and what deliberately did not, is
+docs/craft/SHORT_FORMAT.md. The two-minute format (2026-08-05 to 2026-12-02,
+docs/craft/TWO_MINUTE_UPGRADE.md, its 112 to 130 band, 24 to 40 beats, three rehooks, two loops and
+the throughline) is retired; its gates are length-derived, so they still bind any board long enough
+to reach them.
 
 THE PACE LINE IN THE DIRECTOR'S NOTES MUST NAME THE RUNTIME. It is the length control, measured
 2026-08-05 by scripts/vo_length_probe.py: the same 288 words ran 105s with "Pace: BRISK" and 121s
-with a line saying it is a two minute piece the read must fill. docs/craft/VO_DIRECTION.md step 7
-carries the required text; use it verbatim and write your own Style line around it.
+with a line naming the runtime. For this format it says SHORT PIECE, UNDER ONE MINUTE, about
+fifty-five seconds. docs/craft/VO_DIRECTION.md step 7 carries the required text; use it verbatim and
+write your own Style line around it. vo_synth_gemini.py replaces a Pace line that does not name it.
 
-THE EXTRA THIRTY SECONDS CARRY NEW STORY, NEVER THE SAME STORY SLOWER. Read
-docs/craft/ENGAGEMENT.md 2.7 (and 2.6) before writing. FOUR acts: Act 1 (0 to 30) the question and
-the mechanism, Act 2 (30 to 60) the complication, Act 3 (60 to 95) THE TEST, where the fair
-counter-point gets a SCENE at full strength and the film survives it or narrows honestly, Act 4 (95
-to 120) the turn and the button. Apply the PADDING TEST to every Act 3 beat and cut what fails; let
-the film run 112.
+ONE POINT, TOLD WHOLE. A short film is the same craft with fewer facts, never the same facts said
+faster. Read docs/craft/ENGAGEMENT.md 2.8 before writing. THREE movements: the hook (0 to 3s, the
+known name and the number), the proof (3 to about 35s: the mechanism and the one fact that shows the
+point, with the rehook inside 25 to 38s), and the turn and button (about 35 to 55s: the fair case in
+one drawn beat, then the button that pays the hook's promise). Apply the CUT TEST to every middle
+beat; a second story is cut, not compressed.
 
 Short punchy sentences (they clone best and caption cleanest). Conversational, concrete, zero
 filler. No em/en dashes, no semicolons; contractions fine. Numbers and acronyms written phonetically
@@ -1202,16 +1210,19 @@ with hungry eyes", action: "reaches sparking plug toward the North Slope pin whi
 emotion: "greedy", annotation: "at least 1 GW"}. BAD: {subject: "map of Alaska", action: "is shown"}.
 If a beat can't be phrased "X does Y", it does not pass Gate 0.
 
-24 to 40 beats at 120 seconds; flow_check.py derives the floor from the piece's length (piece_end /
-5). Start-to-start gap <= 5s, beats cover the whole VO, every beat names a concrete sound (whoosh,
-tick, boom, lock, riser, paper-rustle, klaxon, pop).
-- THREE REHOOKS: a beat in each of 25 to 38s, 55 to 72s and 88 to 104s declares `rehook`.
-- TWO OPEN LOOPS, staggered: `open_loop {plant_t, pay_t, what}` planted by 20s, paid at 85s or later,
-  spanning >= 60s; `open_loop_2` planted between 35 and 60s, paid >= 25s later and NOT within 8s of
-  the primary payoff.
-- THE THROUGHLINE OBJECT is mandatory above 110s:
-  `throughline {object, states:[{at_s, state}], lands_in_button}`, introduced by 10s, changing state
-  at every act boundary, its final state the film's argument.
+14 to 20 beats at 55 seconds, the same density the two-minute films ran; flow_check.py derives the
+floor from the piece's length (piece_end /
+5, so 11 at 55s) and the sfx floor the same way (runtime / 7.5, never below 8). Start-to-start gap
+<= 5s, beats cover the whole VO, every beat names a concrete sound (whoosh, tick, boom, lock, riser,
+paper-rustle, klaxon, pop).
+- ONE REHOOK: a beat inside 25 to 38s declares `rehook`. The later windows (55 to 72s, 88 to 104s)
+  only bind a piece that runs through them, which a film under a minute never does.
+- ONE PROMISE: declare `open_loop {plant_t, pay_t, what}`, planted by the hook (3s) and paid in the
+  button. flow_check binds loop spans only from 75s up (planted by 20s, paid at 85s or later,
+  spanning >= 60s, a second loop NOT within 8s of the first), so under a minute this is the room's
+  discipline rather than a gate, and the scorer checks it.
+- THE THROUGHLINE OBJECT is mandatory only above 110s (introduced by 10s). Use one under a minute
+  only when the story already has it.
 
 ### 4.3a The library mandate: COMPOSE FROM THE SHELF FIRST — AUTHORITATIVE
 
@@ -1307,8 +1318,8 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   names every beat anchored to a word the new read no longer says.
 - ENGAGEMENT (docs/craft/ENGAGEMENT.md, read in the directors room): `reveals` [{t, type, what,
   hold_s 0.4 to 0.8}] with at least ONE scale-class reveal (scale-pullback, morph-to-chart,
-  build-on) IN EACH THIRD at 120s, the first at the escalation point; `rehook` in each drift window;
-  both open loops and the throughline as in §4.3. Beat timing is JITTERED (front-loaded in the first
+  build-on), at the escalation point (one per half from 75s up, one per third from 110s up);
+  `rehook` in the 25 to 38s window; the promise as in §4.3. Beat timing is JITTERED (front-loaded in the first
   10s, never 3 near-identical gaps in a row). flow_check enforces FRONTLOAD, METRONOME, REHOOK and
   OPEN LOOP. After any VO or anchor edit, `python3 scripts/beat_gaps.py --only-flagged` names each
   beat pair over the 5.0 s ceiling or inside a metronome run before Gate 0A does (2026-10-28),
@@ -1357,7 +1368,7 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   ship:true. The plan is then BINDING and Phase 6 checks the render against it. No scene code until
   0D ships.
 - GATE 0E (NAIVE COLD-READ, the smartness gate): an editor agent shown ONLY the final VO text (plus
-  "this is the narration of a two minute video" and the no-spawn line) returns JSON with (a) a
+  "this is the narration of a video under one minute" and the no-spawn line) returns JSON with (a) a
   retelling as a causal chain, (b) who each named actor is AS ESTABLISHED BY THE TEXT ALONE, (c) the
   single question the piece answers. If it can't do all three without guessing it returns ship:false
   with the first line where it got lost. Rewrite the VO (§4.2) and re-run to ship:true BEFORE any
@@ -1391,7 +1402,7 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
       gemini-2.5-pro on the random 500), VO_TAKES takes, keeps the BEST by scripts/vo_soundcheck.py,
       and writes vo.wav, vo_lines.json, words.json, captions.json and vo_report.json. A failed take
       is fixed IN THE PLAN (re-invoke vo-director with the diagnosis), then re-synth; never ship one.
-   Target 112 to 120s (hard acceptance band stays 112 to 130s); if slow, TRIM THE SCRIPT (build_scenes.py retimes from vo_lines.json). Build
+   Target 55s (hard acceptance band 50 to 58s, so the film stays under a minute); if slow, TRIM THE SCRIPT (build_scenes.py retimes from vo_lines.json). Build
    scenes in parallel while takes cook. Disclose the SynthID watermark in the draft.
 2. **MUSIC + SFX.** Map the Phase 3.5 stance through `angle_to_mood` in config/music_sources.yaml
    and source ONE fresh track with that mood and a NAMED composer (get_music.py; never a recent

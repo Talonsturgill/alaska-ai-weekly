@@ -17,6 +17,9 @@ builds three boards from a real shipped one and asserts the gates react correctl
   PADDED      the 86s story with filler beats out to 120s and nothing else -> must FAIL,
               and must fail with the SPECIFIC two-minute rules, not by accident
   LEGACY      the shipped 86s board, untouched                             -> must PASS
+  SHORT       the same film cut to 55s, one point, same cadence            -> must PASS
+              (the under-a-minute format, owner 2026-12-03), and the same 55s with half
+              its beats must FAIL, because short never means a thinner picture
 
 Divergence/ledger failures are ignored throughout: a synthetic board reuses a real
 board's composition on purpose, and the ledger is right to say so. This test is about the
@@ -114,6 +117,41 @@ def _conform(sb):
     return out
 
 
+def _cut(sb, target=55.0):
+    """The UNDER-A-MINUTE board (owner, 2026-12-03): the same film told as one point in 55s.
+
+    Cut the way the format asks a run to cut, by dropping the back of the story rather than
+    stretching or squeezing anything: every beat, shot and reveal keeps its own time, the last
+    shot ends at the new runtime, and the audio arc's late marks move inside it. The cadence and
+    shot lengths are therefore exactly the shipped film's, which is the quality condition.
+    """
+    out = copy.deepcopy(sb)
+    t0 = lambda x: float(str(x).split("-")[0])
+    out["beats"] = [b for b in out["beats"] if t0(b["t"]) < target - 1.0]
+    for i, b in enumerate(out["beats"]):
+        b["i"] = i + 1
+    shots = [s_ for s_ in out["shots"] if t0(s_["t"]) < target - 3.0]
+    a, _e = str(shots[-1]["t"]).split("-")
+    shots[-1]["t"] = f"{a}-{target}"
+    out["shots"] = shots
+    out["reveals"] = [r for r in out.get("reveals", []) if float(r["t"]) < target - 2.0]
+    aa = out.get("audio_arc") or {}
+    aa.update({"riser_at": target - 13.0, "dip_at": target - 6.0, "silence_at": target - 2.5})
+    aa.pop("second_dip_at", None)
+    aa.pop("second_dip_note", None)
+    ol = out.get("open_loop") or {}
+    if ol.get("pay_t") is not None and float(ol["pay_t"]) > target:
+        ol["pay_t"] = target - 3.0
+    # the one rehook the short format keeps, inside 25-38s
+    if not any(b.get("rehook") and 25 <= t0(b["t"]) <= 38 for b in out["beats"]):
+        for b in out["beats"]:
+            if 25 <= t0(b["t"]) <= 38:
+                b["rehook"] = "the count turns for the first time"
+                break
+    out["total_seconds"] = target
+    return out
+
+
 def run_gates(sb, tag):
     """Run both runtime gates on a board; return the list of runtime-relevant problems."""
     d = tempfile.mkdtemp(prefix=f"gate_{tag}_")
@@ -194,6 +232,27 @@ def main():
                          f"{needle!r})")
         else:
             print(f"    [ok] caught by the {name} rule")
+
+    # ---- SHORT: the under-a-minute format (owner, 2026-12-03) must pass, at the same cadence ----
+    import flow_check
+    short = _cut(base, 55.0)
+    short_problems = run_gates(short, "short")
+    print(f"\nSHORT   (55s, {len(short['beats'])} beats, {len(short['shots'])} shots, the same cadence): "
+          f"{len(short_problems)} runtime problem(s)")
+    for q in short_problems:
+        print("    ", q[:150])
+    if short_problems:
+        fails.append("SHORT 55s board must pass the runtime rules (the two-minute rules must not bind it)")
+    need = flow_check.math.ceil(55.0 / flow_check.CFG["beats"]["max_gap_s"])
+    if len(short["beats"]) < need:
+        fails.append(f"SHORT board fixture has {len(short['beats'])} beats, under the derived floor {need}")
+    thin = _cut(base, 55.0)
+    thin["beats"] = thin["beats"][::2]          # the same 55s with half the picture: must FAIL
+    thin_problems = run_gates(thin, "thin")
+    if not any("beats_min" in q or "max_gap" in q for q in thin_problems):
+        fails.append("a 55s board with half its beats was NOT caught by the beat floor or the never-rest gap")
+    else:
+        print("    [ok] a 55s board thinned to half its beats is caught (short never means thinner)")
 
     # ---- CONFORMING: a real two-minute board must pass ----
     good = _conform(padded)

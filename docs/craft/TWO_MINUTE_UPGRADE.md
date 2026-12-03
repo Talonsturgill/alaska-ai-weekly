@@ -1,5 +1,9 @@
 # THE TWO-MINUTE UPGRADE — plan of record
 
+> **SUPERSEDED 2026-12-03** by `docs/craft/SHORT_FORMAT.md`: the daily film is now under one minute.
+> This file stays as the record of the 120 s format, whose length-derived gates still bind any
+> board long enough to reach them.
+
 Owner directive, 2026-08-05: *"upgrade the videos from around ninety seconds to around two
 minutes... nothing changes except for the length... but we gotta make sure that we hold
 engagement... this all starts with the preplanning. Those guys in the beginning, they gotta be
