@@ -275,6 +275,7 @@ NEW_PLATFORM_LIMITS = {
                 'video_bytes': 10 * MB, 'video_types': {'.mp4', '.mov', '.webm'}, 'alt': 1024},
 }
 PINTEREST_DESCRIPTION_MAX = 500
+PINTEREST_FILM = 'dispatch_master_pinterest.mp4'
 PINTEREST_IMAGE_BOX = ((600, 900), (2000, 3000))
 NEW_PLATFORM_OPTIONS = {
     'threads': {'photos': {'threads_topic_tag', 'threads_is_made_with_ai'},
@@ -498,6 +499,14 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
         frame = options.get('pinterest_cover_image_key_frame_time')
         require(frame is None or (type(frame) is int and 0 <= frame <= 900),
                 'pinterest_cover_image_key_frame_time must be whole seconds into the video')
+        # Pinterest matched the CC BY Kevin MacLeod bed in a pin's video and muted it (owner,
+        # December 3rd, 2026). Every other platform keeps that track and its credit. Pinterest
+        # takes Alaska video only as the film's music-free cut, which scripts/pinterest_cut.py
+        # makes, and the deck lanes send Pinterest images only.
+        if kind == 'video' and user == 'alaska_ai':
+            require([Path(item['path']).name for item in media] == [PINTEREST_FILM],
+                    'Alaska Pinterest video must be the music-free cut ' + PINTEREST_FILM
+                    + ' (scripts/pinterest_cut.py), never a video with the music bed')
     if 'threads_topic_tag' in options:
         tag = options['threads_topic_tag']
         require(isinstance(tag, str) and 1 <= len(tag) <= 50 and not re.search(r'[.&]', tag),

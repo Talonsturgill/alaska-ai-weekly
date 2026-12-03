@@ -363,6 +363,15 @@ trim, speed up or re-cut the released film for a platform. The helper checks the
 size and the real duration with ffprobe, and refuses the post if the probe fails:
 - Threads takes MP4 or MOV up to 300 seconds and 1 GB. Bluesky takes up to 10 minutes and 300 MB,
   and needs the account's email verified in Bluesky. Pinterest takes 4 seconds to 15 minutes and 2 GB.
+- **Pinterest gets the music-free cut, and only Pinterest (owner, December 3rd, 2026).** Pinterest
+  matched the Kevin MacLeod bed in a pin and muted it for copyright. Every other platform keeps the
+  released master with its track and its credit exactly as before. For Pinterest alone, run
+  `python3 scripts/pinterest_cut.py` after the masters are encoded and upload
+  `out/dispatch/dispatch_master_pinterest.mp4`. It is the released picture copied as is, with the
+  film's own voice, effects and ambience mix and no music (`audio/master_no_music.wav`, written by
+  `dispatch_mix.py`). The helper refuses any other Alaska video on Pinterest. If the script exits 3
+  (no music-free audio this run), Pinterest is SKIPPED with its message, and that never fails the
+  edition. Never strip, swap or remove the music on any other platform.
 - Telegram's bot upload limit is 50 MB. If the master is over it, send the released 720p rendition
   (`dispatch_master_720.mp4`, the same cut at lower resolution). If neither fits, Telegram is BLOCKED
   with the helper's size message.

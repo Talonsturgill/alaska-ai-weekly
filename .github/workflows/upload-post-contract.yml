@@ -5,6 +5,8 @@ on:
       - 'scripts/upload_post*.py'
       - 'scripts/post_windows.py'
       - 'scripts/x_series.py'
+      - 'scripts/pinterest_cut.py'
+      - 'scripts/dispatch_mix.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - '.github/workflows/upload-post-contract.yml'
@@ -14,6 +16,8 @@ on:
       - 'scripts/upload_post*.py'
       - 'scripts/post_windows.py'
       - 'scripts/x_series.py'
+      - 'scripts/pinterest_cut.py'
+      - 'scripts/dispatch_mix.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - '.github/workflows/upload-post-contract.yml'
@@ -33,3 +37,7 @@ jobs:
         run: python3 scripts/linkedin_mentions_test.py
       - name: Durable ownership and interrupted delivery (local Git only)
         run: python3 scripts/upload_post_state_test.py
+      - name: Pinterest music-free cut (local only)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && python3 scripts/pinterest_cut.py --self-test
+      - name: Mixer still parses
+        run: python3 -c "import ast; ast.parse(open('scripts/dispatch_mix.py').read())"
