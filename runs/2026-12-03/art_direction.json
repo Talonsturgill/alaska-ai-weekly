@@ -1,0 +1,38 @@
+{
+ "run_date": "2026-12-03",
+ "title": "The Boat That Stayed",
+ "treatment": "out/dispatch/treatment.md (the Explainer, with grafts from the Comedian, the Dramatist and the Enthusiast)",
+ "palette": {
+  "roles": {
+   "sky": "breaking-cloud Bering daylight, never flat pewter and never sleet: sunlit nacre cloud #A9B4B6 split by butter-yellow gaps #F4EBD2 that rake across the swell, a clear horizon #CFD8D3, gulls; the light changes by set (see light.per_set)",
+   "ground": "the sea is the ground: a saturated bottle-hued swell #2E5A5C (never 12-02's slate-teal) with crests #5F8A86 and foam #F2F7F2; below the waterline a seafoam water column #2E8C86 sinking to abyssal petrol #0E3A48; Dutch Harbor's dock in driftwood planks #8A6A4E on tarred pilings #2A2622 under verdant treeless slopes #6E9A5E with snow patches",
+   "hero": "VOYAGER, a long low gunmetal hull #46525E with a sky-bounce top third #6A7884 and a cream foam line at the waterline so it never merges into the sea, a signal orange wing sail #F26A2E (lit edge #FF9A62, shade #B8441A). Its face is in its own anatomy: two round porthole eyes ringed in steel #B9C2C8 set in the bow, the sheer line as a brow, NO plate, NO mouth, NO blush. Expression comes from the hull and wing (bow dips for effort, lifts for pride, wing feathers in strain); reactions are reflexes (squint, blink), never glances that decide. Orange belongs to the boat alone (the pennant is its own track); the RETURN TO PORT buoy is cream and ink, the tape measure yellow #F2C230",
+   "ice": "only in the ice-edge shot: pack floes in cold mint-white #E8F4F2 with blue-grey shadow faces #A9C3C8 on still water",
+   "map": "the true-coastline map is chart paper #EDE6D3 with land in sage #B9C29E, sea in pale teal #A7C9C5, the route ribbon in the hero's orange, the Arctic Circle a dashed ink line",
+   "accent": "plates cream #FFF4DE on ink #1B2430; the instrument case is navy #33475A with a plain steel clasp, unopened, no seal, no sheet, a cream tag; nothing red"
+  },
+  "mood": "brisk, plucky and plain: a small boat doing a long job in grey water, told like a ship's log with a wink",
+  "divergence": "12-02 was a lamplit sage and kraft office interior; 12-01 peach-rose alpenglow over snow; 11-30 blue-hour airstrip; 11-28 umber drafting den; 11-24 a Quinhagak mudflat seen from a drone. This film is exterior open sea in breaking-cloud daylight with a light arc by set with one saturated orange hero, a green-slate (not cobalt) sea capped below half of any frame except the cutaway, and a cutaway water column the shelf last used on 07-30 under ice. Honest overlaps: 11-24 also had an uncrewed vehicle over Bering Sea coast (here the vehicle is a boat, the frame is open water, the hero is orange not grey); 11-14 used a ringed seal (here a cameo at the ice edge, not a hero). Gate 0D round 1 caught the flat pewter light as 12-02's sleet afternoon relabelled and the cream face plate as Tabby's; both replaced."
+ },
+ "light": {
+  "overall": "an arc by set, not one value: departure under low cloud, chart under even light, open sea with moving cloud shadows and sun gaps, the ice edge the one full-sun frame with hard cast shadows, the gust a darker cloud deck with wind streaks and spray, no rain, snow or sleet, the cutaway seafoam to petrol, the deck bright with spray, the button under a full moon",
+  "key_fill_rim": "key from upper left; fill from sea bounce; a cream rim on the wing's trailing edge; at the ice edge a hard butter key with cast shadows; in the moon shot a cool key from the moon and the harbor's warm dock lamp as fill",
+  "depth": "three planes on every sea shot: far horizon with gulls and cloud bands, mid sea with the hero, a near swell crest in the lower third that crosses the frame; the cutaway adds the water column with particles and a drifting kelp frond as the fixed current reference",
+  "per_set": "S1 Dutch Harbor low cloud, wet planks; S2 chart paper even light; S3 buoy open sea with cloud shadows; S4 high vantage with sun gaps sweeping and a day to dusk to day sweep; S5 ice edge full sun; S6 squall; S7 cutaway; S8 bright deck with spray; S9 full moon over the harbor"
+ },
+ "shape_language": "long, low and horizontal (the hull, the swell lines, the horizon, the ribbon route) against ONE tall vertical (the wing). Everything the sea does is a rounded swell; everything the boat does is a straight line (the winch line, the mast, the wake). The ice is the only faceted, angular shape. The instrument case is a small square, the only box in the film.",
+ "casting": {
+  "hero": "Voyager (lib/voyager.tsx, net-new 2026-12-03): the shelf has no uncrewed sail boat; FishingBoat has a wheelhouse and a crew. Emotions steady, determined, strain, calm, proud.",
+  "throughline": "the crab's tally marks on the Dutch Harbor piling under a moon that rounds (thin at the open, full at the button); no calendar (12-02 tore calendar pages)",
+  "supporting": "KingCrab (fauna.tsx) on the piling scratching tallies; BaldEagle (fauna.tsx) landing on the empty deck looking for a captain (Dutch Harbor's famous eagles; the raven was cut as a fourth recent use and too close to coastal storytelling); Puffin blown backwards in the gust; RingedSeal (iceseal.tsx) surfacing in a lead at the ice edge; CTDProbe (lib/voyager.tsx); AlaskaOutline and akProject (lib/akgeo.tsx) for the true chart, the route drawn as a schematic swoop with ROUTE ILLUSTRATIVE",
+  "never": "no person aboard, no wheel, no joystick, no antenna beam or dashed line to anyone, no cord to the dock, no AI chip or brain; no Native iconography; no NOAA logo or office name; no orange outside the boat; no person or hand ever places anything on the deck; no wax seal or stamp on the case; the boat never appears at the end"
+ },
+ "motion_language": "the sea never stops: swell lines drift, the hull bobs and pitches on two incommensurate sines, foam slides aft. Hero moves get anticipation and overshoot: the heel into the gust snaps over and settles, the winch drum spins up, the line pays out with an ease and a small bounce at depth. The crab scratches a tally with a claw-tip stroke and wood curls drop. The route ribbon draws on with an ease and a soft overshoot at each waypoint. Camera: slow push on held beats, one crane-down through the waterline into the cutaway.",
+ "composition": {
+  "focal_hierarchy": "the boat first (the orange wing is the most saturated shape in every frame it is in), the overlay plate second, the cameo animal third; at the button the boat is absent and the glade carries the route's shape in cream-silver, never orange; the glade runs north and dissolves, never returning to the harbor",
+  "negative_space": "breaking-cloud sky above the wing, nacre cloud bands, butter gaps and gulls; rain lines only in the S6 squall; the lower third under the caption is always a near swell crest, dock planks, deck or deep water with particles",
+  "safe_area": "the wing top and the porthole eyes stay inside y 420 to 1500 for the square; the hull sits near y 1000 to 1150; plates in the overlay at y 560 to 820; nothing important under y 1300",
+  "signature_shot": "the waterline cutaway: the frame splits at the surface, above it the propeller wash churns, below it the winch line drops a lit sensor down the water column past drifting particles while a kelp frond slides past on the current and the sensor stays registered, as the camera cranes down with it"
+ },
+ "craft_advance": "the net-new Voyager and CTDProbe, built as a reusable lib family (lib/voyager.tsx) with heel, hold, winch, cues and a ghost mode"
+}

@@ -1,0 +1,250 @@
+{
+ "run_date": "2026-12-03",
+ "fact_check_verdict": "PASS WITH FIXES, SINGLE PRIMARY SOURCE. One adversarial validator read Saildrone's own December 2nd news post (saildrone.com/news/saildrone-extends-operational-reach-arctic) and its two same-day reprints (Seapower Magazine, which runs it as the release, and Ocean News and Technology, a rewrite). They are not independent, so every mission figure is attributed to Saildrone. NOAA confirmed nothing the validator could reach (research.noaa.gov and pmel.noaa.gov returned 403). Fixes: 'first Voyager' only, never first Saildrone or first uncrewed vessel, because the release says Saildrone has run USVs in the Arctic for years; the 30-knot gusts are never tied to the ice edge or to the Chukchi Sea; no NOAA office and no dates are named; 'weather and ocean observations', never sea-ice data; NO source says AI, autonomy, autonomous or remotely piloted, so the film says 'no one aboard' and never claims how it is steered; no results were published with the announcement; the Baltic 92 percent and 170,000 figures belong to another mission and are cut; Saildrone's 2015 to 2019 NOAA campaigns are unverified and cut.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "Saildrone launched its Voyager from Dutch Harbor, Alaska.",
+   "on_screen": "DUTCH HARBOR, ALASKA",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://seapowermagazine.org/saildrone-extends-its-operational-reach-in-the-arctic/",
+   "verbatim_source": "\"Saildrone deployed a Voyager from Dutch Harbor, Alaska, for a mission spanning approximately 3,600 nautical miles\"",
+   "requires": [
+    "say Dutch Harbor, never Unalaska",
+    "attribute the mission to Saildrone"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "The Voyager is ten meters long.",
+   "on_screen": "10 METERS",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"Saildrone ran a three-month mission for NOAA using a 10-meter Voyager\"",
+   "requires": []
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "No one is aboard.",
+   "on_screen": "NO ONE ABOARD",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"Unmanned systems can extend operational reach in these environments without exposing onboard crews to hazardous conditions.\"",
+   "requires": [
+    "never say AI, autonomous, self-steering or remotely piloted, no source says how it is steered",
+    "an empty deck or empty wheel, never a hand at a remote"
+   ]
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "It ran a three-month mission for NOAA.",
+   "on_screen": "3 MONTHS OUT OF DUTCH HARBOR",
+   "source": "https://seapowermagazine.org/saildrone-extends-its-operational-reach-in-the-arctic/",
+   "second_source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "verbatim_source": "\"Saildrone ran a three-month mission for NOAA\"",
+   "requires": [
+    "never name a NOAA office or give months or dates",
+    "never say NOAA confirmed or announced it"
+   ]
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "About thirty-six hundred nautical miles, Saildrone says.",
+   "on_screen": "ABOUT 3,600 NAUTICAL MILES",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"for a mission spanning approximately 3,600 nautical miles\"",
+   "requires": [
+    "keep ABOUT on every surface",
+    "say nautical miles"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "It went through the Bering Strait twice.",
+   "on_screen": "BERING STRAIT \u00b7 TWICE",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://seapowermagazine.org/saildrone-extends-its-operational-reach-in-the-arctic/",
+   "verbatim_source": "\"including two transits through the Bering Strait.\"",
+   "requires": []
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "It was the first time a Voyager crossed the Arctic Circle.",
+   "on_screen": "FIRST VOYAGER ACROSS THE ARCTIC CIRCLE",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"this expedition marked the first time a Voyager crossed the Arctic Circle.\"",
+   "requires": [
+    "say first Voyager, never first Saildrone, first drone or first uncrewed vessel"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "Saildrone says it worked right at the edge of the sea ice.",
+   "on_screen": "AT THE ICE EDGE",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"Saildrone operated a Voyager in immediate proximity to the Arctic ice edge, where shifting sea ice creates challenges for navigation.\"",
+   "requires": [
+    "never tie the 30-knot gusts to the ice edge"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "It kept working through gusts of thirty knots.",
+   "on_screen": "GUSTS OF 30 KNOTS",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"The USV maintained operations despite rough conditions with wind gusts of 30 knots.\"",
+   "requires": [
+    "never place the gusts at the ice edge or in the Chukchi Sea, draw them in open water"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "A powered winch lowered an ocean instrument, a CTD, and brought it back up.",
+   "on_screen": "OCEAN SENSOR \u00b7 POWERED WINCH",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://seapowermagazine.org/saildrone-extends-its-operational-reach-in-the-arctic/",
+   "verbatim_source": "\"used a powered winch to deploy and retrieve a conductivity, temperature, and depth (CTD) instrument\"",
+   "requires": []
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "Its hybrid electric motor held it in place.",
+   "on_screen": "HOLDS STATION",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://seapowermagazine.org/saildrone-extends-its-operational-reach-in-the-arctic/",
+   "verbatim_source": "\"Hybrid electric propulsion enables station keeping, helping the USV maintain position during specialized operations.\"",
+   "requires": []
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "In the Chukchi Sea, going back to port can take a long time and interrupt the work, Saildrone says.",
+   "on_screen": "FROM THE CHUKCHI \u00b7 PER SAILDRONE",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"This endurance is particularly valuable in remote waters like the Chukchi Sea, where returning to port can require significant transit time and interrupt ongoing operations.\"",
+   "requires": [
+    "attribute to Saildrone",
+    "no number of hours or days"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "Saildrone's Matt Womble said the challenge is sustaining a presence long enough to understand what's happening.",
+   "on_screen": "\"SUSTAINING A PRESENCE LONG ENOUGH TO UNDERSTAND WHAT'S HAPPENING\"",
+   "source": "https://seapowermagazine.org/saildrone-extends-its-operational-reach-in-the-arctic/",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"The challenge in the Arctic isn't just reaching these remote waters; it's sustaining a presence long enough to understand what's happening.\"",
+   "requires": [
+    "attribute as MATT WOMBLE \u00b7 SAILDRONE",
+    "title is vice president for government relations",
+    "never use he, she or his for Womble"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "The mission tested whether its measurements hold up, and no results came with the announcement.",
+   "on_screen": "NO RESULTS PUBLISHED YET",
+   "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "verbatim_source": "\"assessed the accuracy and reliability of measurements collected in challenging high-latitude conditions.\"",
+   "requires": [
+    "labelled non-quotation for the absence: the announcement and both reprints publish no results, data or accuracy findings",
+    "say no results came with the announcement, never that the data failed or that NOAA withheld it",
+    "draw the data as sealed or unopened, never as a bad reading"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "what": "The release frames the Chukchi and Beaufort as strategically important for national security, shipping and regional economies",
+   "reason": "framing, not the one point"
+  },
+  {
+   "id": "r2",
+   "what": "KUCB 2016: Saildrones studied the Bering Sea around St. Paul fur seals",
+   "reason": "background only"
+  },
+  {
+   "id": "c12",
+   "what": "It collected weather and ocean observations.",
+   "reason": "verified but neither voiced nor painted in the under-a-minute cut; kept for the post copy",
+   "claim": {
+    "id": "c12",
+    "status": "verified-primary",
+    "spoken": "It collected weather and ocean observations.",
+    "on_screen": "WEATHER AND OCEAN DATA",
+    "source": "https://seapowermagazine.org/saildrone-extends-its-operational-reach-in-the-arctic/",
+    "second_source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+    "verbatim_source": "\"to collect meteorological and oceanographic (METOC) observations\"",
+    "requires": [
+     "never say sea ice data"
+    ]
+   }
+  },
+  {
+   "id": "c16",
+   "what": "Saildrone has run uncrewed boats in the Arctic for years.",
+   "reason": "verified but neither voiced nor painted in the under-a-minute cut; kept for the post copy",
+   "claim": {
+    "id": "c16",
+    "status": "verified-primary",
+    "spoken": "Saildrone has run uncrewed boats in the Arctic for years.",
+    "on_screen": "SAILDRONE \u00b7 ARCTIC FOR YEARS",
+    "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+    "second_source": "https://www.kucb.org/science-environment/2016-09-14/with-saildrones-researchers-learn-more-about-st-pauls-fur-seals",
+    "verbatim_source": "\"While Saildrone has operated USVs in the Arctic for years,\"",
+    "requires": [
+     "no campaign years or findings"
+    ]
+   }
+  },
+  {
+   "id": "c17",
+   "what": "It ran its instruments on power it made aboard.",
+   "reason": "verified but neither voiced nor painted in the under-a-minute cut; kept for the post copy",
+   "claim": {
+    "id": "c17",
+    "status": "verified-primary",
+    "spoken": "It ran its instruments on power it made aboard.",
+    "on_screen": "ONBOARD POWER",
+    "source": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+    "second_source": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+    "verbatim_source": "\"The mission tested the Voyager's ability to operate specialized scientific instruments using onboard power generation\"",
+    "requires": []
+   }
+  }
+ ],
+ "cut": [
+  {
+   "what": "92 percent fleet uptime and 170,000 contacts",
+   "reason": "Royal Danish Navy mission in the Baltic, not this one"
+  },
+  {
+   "what": "Saildrone NOAA Arctic campaigns 2015 to 2019 out of Dutch Harbor",
+   "reason": "NOAA pages 403 or 404, unverified"
+  },
+  {
+   "what": "any AI, autonomy or remote piloting claim",
+   "reason": "no source says it"
+  }
+ ]
+}

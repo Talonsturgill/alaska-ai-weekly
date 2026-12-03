@@ -1,0 +1,1228 @@
+{
+  "run_date": "2026-12-03",
+  "slug": "the-boat-that-stayed",
+  "title": "The Boat That Stayed",
+  "concept": "Saildrone sent its ten-meter Voyager, a sail boat with no one aboard, from Dutch Harbor on three months of NOAA work: about 3,600 nautical miles, the Bering Strait twice, the first Voyager across the Arctic Circle, work at the sea ice edge, through 30-knot gusts, and a powered winch lowering an ocean sensor while its motor held it in place. Per Saildrone, a trip back to port from the Chukchi takes a long time, and its Matt Womble calls the challenge sustaining a presence long enough to understand what's happening. All of it is Saildrone's account, and no results came with the announcement. Drawn as a plucky orange-winged boat with porthole eyes in its bow, a king crab waving it off from a Dutch Harbor piling under a thin moon that is full by the end, a true chart, a RETURN TO PORT arrow that runs off the frame, a waterline cutaway, and an unopened instrument case bolted to the deck with a NO RESULTS PUBLISHED YET tag.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 55.36,
+  "fingerprint": {
+    "pov": "eye-level-immersive",
+    "motion_vector": "horizontal-traverse",
+    "hero_treatment": "single-organic-hero",
+    "layout": "stacked-layers",
+    "register": "maritime-log",
+    "palette": "Breaking-cloud Bering daylight: sunlit nacre cloud #A9B4B6 split by butter-yellow gaps #F4EBD2, a saturated bottle-hued swell #2E5A5C, crests #5F8A86, foam #F2F7F2; a seafoam water column #2E8C86 sinking to abyssal petrol #0E3A48; tarred pilings #2A2622, driftwood planks #8A6A4E, verdant treeless Unalaska slopes #6E9A5E; VOYAGER a gunmetal hull #46525E carrying the film's sole tangerine, its wing #F26A2E; mint floes #E8F4F2 near the pack; buff chartstock #EDE6D3 with lichen coast #B9C29E; an unopened navy instrument case #33475A with a plain clasp; keylines #1B2430",
+    "camera_strategy": "waterline-crane",
+    "light_story": "bright-breaking-cloud-daylight",
+    "metaphor": "a small orange-winged boat with porthole eyes working alone in northern water, a crab waving it off under a thin moon that is full by the end, a buoy arrow to a port that runs off the frame, and an unopened instrument case with a blank results sheet"
+  },
+  "signature_shot": 7,
+  "palette": "Breaking-cloud Bering daylight: sunlit nacre cloud #A9B4B6 split by butter-yellow gaps #F4EBD2, a saturated bottle-hued swell #2E5A5C, crests #5F8A86, foam #F2F7F2; a seafoam water column #2E8C86 sinking to abyssal petrol #0E3A48; tarred pilings #2A2622, driftwood planks #8A6A4E, verdant treeless Unalaska slopes #6E9A5E; VOYAGER a gunmetal hull #46525E carrying the film's sole tangerine, its wing #F26A2E; mint floes #E8F4F2 near the pack; buff chartstock #EDE6D3 with lichen coast #B9C29E; an unopened navy instrument case #33475A with a plain clasp; keylines #1B2430",
+  "divergence_note": "Against the last four films: 12-02 a lamplit sage and kraft office interior with a faced flag-dispenser; 12-01 peach-rose alpenglow over Turnagain snow with a faced snow core; 11-30 a Bethel blue-hour airstrip and hangar; 11-29 an August aspen forest seen from orbit. This film is exterior open sea in bright breaking-cloud daylight with one signal-orange hero boat, a green-slate sea, a true-coastline chart, and a waterline cutaway. Honest overlaps: 11-24 also had an uncrewed vehicle near the Bering Sea (a drone over a mudflat, grey, seen from above; here a boat at eye level); 11-14 had a ringed seal hero (here a two-second cameo); 12-02 had a cream face plate on its hero, so this hero has no plate and no mouth, only porthole eyes in its own bow; 12-02 tore desk calendar pages, so this film keeps time with a moon that is thin at the open and full at the button.",
+  "treatment": {
+    "title": "The Boat That Stayed",
+    "summary": "# The Boat That Stayed (treatment, 2026-12-03)\nWinner, THE EXPLAINER (\"The Boat That Didn't Come Home\"), judged by the showrunner against the Comedian (\"Any Day Now\"), the Dramatist (\"The Long Leash\") and the Enthusiast (\"The Sea Said Go Home\").\nJudge reasoning. All four cast the net-new Voyager as hero with a face on the hull, an empty deck, a sealed data case for the fair case (c15), a puffin blown backwards in the gust, and gusts and ice edge in separate shots, which settled the casting and the turn. The Explainer wins on the one point drawn as a mechanism: the waterline cutaway shows the winch lowering the CTD while the motor holds station, so \"it stayed and kept working\" is a picture with the sound off, and the true-coastline map makes \"out past the Bering Strait\" a place. The Dramatist's PORT bungee cord lost because a cord tied to the hull reads as a tow or a tether to a remote operator, which c3 forbids. The Comedian's \"still out there\" button lost because it implies the boat never came back, which no claim says. The Enthusiast's faced Sea risked mythic imagery.\nGrafts. From the Comedian, the recurring background gag: a king crab on the Dutch Harbor dock with a tear-off calendar that sheds the three months (c4 made physical) and the RETURN TO PORT arrow that runs off frame (c13). From the Enthusiast, the gull that lands on the empty deck looking for a captain (c3) and the Arctic Circle as a dashed line on the water with a FIRST VOYAGER pennant (c7). From the Dramatist, the pewter overcast Bering daylight and the closing line.\nRed-team fixes. Never AI, autonomous or remote piloting; no cord, antenna beam or joystick anywhere. First VOYAGER only. Gusts in open water with no ice in frame; the ice edge is calm and separate. No NOAA office, no dates, no forecast. The FishingBoat U-turn is cut (it reads as crewed boats quitting). The sealed case is never drawn as a bad reading. No claim where the boat docked at the end.",
+    "judge_reasoning": "Judge reasoning. All four cast the net-new Voyager as hero with a face on the hull, an empty deck, a sealed data case for the fair case (c15), a puffin blown backwards in the gust, and gusts and ice edge in separate shots, which settled the casting and the turn. The Explainer wins on the one point drawn as a mechanism: the waterline cutaway shows the winch lowering the CTD while the motor holds station, so \"it stayed and kept working\" is a picture with the sound off, and the true-coastline map makes \"out past the Bering Strait\" a place. The Dramatist's PORT bungee cord lost because a cord tied to the hull reads as a tow or a tether to a remote operator, which c3 forbids. The Comedian's \"still out there\" button lost because it implies the boat never came back, which no claim says. The Enthusiast's faced Sea risked mythic imagery."
+  },
+  "angle": {
+    "thesis": "Saildrone's Voyager put in three months of work for NOAA out of Dutch Harbor with no one aboard, past the Bering Strait where, per Saildrone, a trip back to port takes a long time; that endurance is the achievement, and whether its readings hold up is still unreported, because no results came with the announcement.",
+    "falsifiability": "False if the boat did not stay and work through the mission (it ran three months, kept working through 30-knot gusts, held station and ran a winched CTD on its own power, c4, c9, c11, c10, c17), or, on its second half, if results were published with the announcement (c15 says none were). All three analysts checked c4, c13, c15 and c16.",
+    "one_point": "Three months of work past the Bering Strait, with no one aboard.",
+    "proof_fact": "c4 (three months for NOAA) with c3 (no one aboard) and c9 (kept working through 30-knot gusts); c13 and c14 say why time on station is the hard part, per Saildrone.",
+    "supporting_facts": [
+      "It left Dutch Harbor (c1), a ten-meter Voyager (c2) with no one aboard (c3), about 3,600 nautical miles (c5), the Bering Strait twice (c6), the first Voyager across the Arctic Circle (c7).",
+      "It kept working: gusts of 30 knots in open water (c9), right at the ice edge (c8), a powered winch lowering a CTD (c10) while the motor held it in place (c11), on power made aboard (c17).",
+      "Saildrone's Matt Womble: the challenge is sustaining a presence long enough to understand what's happening (c14)."
+    ],
+    "counterpoint": "Every figure is Saildrone's own account, the mission was a test of whether the measurements hold up, and no results came with the announcement (c15). The film says so in one drawn beat: the data case stays sealed.",
+    "stance": "celebratory",
+    "valence_defense": "A genuine first for this boat class, in Alaska waters, from an Alaska port. Withholding the win would be reflexive. The open item is the one the mission set itself, not a manufactured catch.",
+    "who_it_serves": "Bering and Chukchi mariners and coastal communities who depend on marine weather, Dutch Harbor as a staging port, and researchers who need long records of these waters.",
+    "cross_challenge": [
+      "B (source) to A and C: 'stayed' must not slide into 'the data is good'; accepted, c15 is drawn as a sealed case and the VO says no results came with the announcement.",
+      "A (endurance) to B: making the unpublished results the one point turns a real first into a cliffhanger about a press release; accepted, the results are the fair case, not the point.",
+      "C (Alaska) to A: endurance in the abstract is not Alaska; accepted, the port (Dutch Harbor) and the waters (Bering Strait, Chukchi) carry the place, and nothing claims a forecast improved.",
+      "All: never AI, autonomous or remote piloting (c3); first VOYAGER only (c7); gusts in open water, never at the ice edge (c9)."
+    ],
+    "runners_up": [
+      {
+        "angle": "B: the question to watch is whether the measurements hold up",
+        "lost_because": "makes the absence of results the point; it is the fair case instead"
+      },
+      {
+        "angle": "C: the northern seas can now be watched for months from an Alaska port",
+        "lost_because": "'can now be watched' overreaches one test mission; its place-first framing was grafted in"
+      }
+    ],
+    "gate0f_note": "Gate 0F ruled 'it stayed out' unsupported (no source says it never returned to port mid-mission); the film says three months of work and kept working, never that it never came back."
+  },
+  "claim_map": {
+    "1": [
+      "c1",
+      "c4"
+    ],
+    "2": [
+      "c4",
+      "c1"
+    ],
+    "10": [
+      "narration"
+    ],
+    "3": [
+      "c2"
+    ],
+    "4": [
+      "c3"
+    ],
+    "5": [
+      "c5"
+    ],
+    "6": [
+      "c6"
+    ],
+    "7": [
+      "c7"
+    ],
+    "8": [
+      "c13"
+    ],
+    "9": [
+      "c13"
+    ],
+    "11": [
+      "c14"
+    ],
+    "12": [
+      "c14"
+    ],
+    "13": [
+      "c8"
+    ],
+    "14": [
+      "c9"
+    ],
+    "15": [
+      "c9"
+    ],
+    "16": [
+      "c10"
+    ],
+    "17": [
+      "c11"
+    ],
+    "18": [
+      "c15"
+    ],
+    "19": [
+      "c15"
+    ],
+    "20": [
+      "c4",
+      "c1"
+    ],
+    "21": [
+      "c3"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "frame1": "Dutch Harbor's dock under green treeless slopes, Voyager's orange wing already swinging upright as the boat drops off the lift into the harbor, a king crab on the near piling raising a claw under a thin moon",
+    "headline": "3 MONTHS OUT OF DUTCH HARBOR",
+    "name": "Dutch Harbor",
+    "motion_by_s": 0.3,
+    "loopback": "Frame 1 has the boat leaving Dutch Harbor under a thin new moon; the last shot has the same boat working far out at sea under a full moon, a scene from the three months, with the moonlight laid in the shape of its route."
+  },
+  "open_loop": {
+    "plant_t": 1.0,
+    "pay_t": 50.84,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "snap",
+    "what": "What do three months out there look like? Planted by the thin new moon over Dutch Harbor as the crab waves the boat off; paid when the moon is full over the boat working at sea and the moonlight lays the route it ran."
+  },
+  "throughline": {
+    "object": "the moon over the boat",
+    "lands_in_button": "a full moon over Voyager working at sea",
+    "states": [
+      {
+        "at_s": 1.0,
+        "state": "T0 a thin new moon over Dutch Harbor"
+      },
+      {
+        "at_s": 50.84,
+        "state": "T1 a full moon over the boat at sea"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 9.86,
+      "type": "scale-pullback",
+      "what": "from the boat at the dock the view pulls back to the whole Bering Sea chart and the route",
+      "hold_s": 0.7
+    },
+    {
+      "t": 38.62,
+      "type": "build-on",
+      "what": "the frame splits at the waterline and the camera cranes down the water column after the lit sensor",
+      "hold_s": 0.6
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "line": 4,
+        "offset": 0.0,
+        "level": 0.8
+      },
+      {
+        "line": 6,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "line": 8,
+        "offset": 0.0,
+        "level": 0.85
+      },
+      {
+        "line": 9,
+        "offset": 0.0,
+        "level": 0.7
+      },
+      {
+        "at_s": 50.24,
+        "level": 0.35
+      },
+      {
+        "at_s": 51.34,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.4,
+        "level": 0.0
+      }
+    ],
+    "ambience": "wind",
+    "build_steps": 3,
+    "dip_at": 50.34,
+    "riser_at": 38.62,
+    "silence_at": 50.34,
+    "payoff_at": 50.84,
+    "button_pattern": "callback",
+    "interrupt_at": 35.12,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "Out of Dutch Harbor",
+      "vo_line": 0,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "dutch-harbor-dock",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "single-organic-hero",
+      "camera": "truckAcross",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "Voyager at x540 y1060",
+      "means": "Voyager drops off a dock lift into Dutch Harbor and slides out under green treeless slopes while a king crab on a piling waves it off under a thin moon; a tape measure snaps 10 METERS along the hull and a bald eagle walks the empty deck looking for a captain",
+      "ambient": "harbor water lapping, gulls",
+      "hero": {
+        "name": "Voyager + dock lift + crab + tape + bald eagle",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary Voyager 50%, secondary the crab 30%, tertiary the eagle 20%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-9.860"
+    },
+    {
+      "title": "How far",
+      "vo_line": 2,
+      "framing": "data-panel",
+      "scale": "extreme-wide",
+      "height": "overhead",
+      "stage": "chart-table",
+      "pov": "top-down-map",
+      "layout": "single-object-void",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "data-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "pull-out",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the strait at x540 y880",
+      "means": "On a true-coastline chart an orange ribbon runs north from Dutch Harbor, threads the Bering Strait into the Chukchi Sea, breaks a dashed Arctic Circle line where a pennant pops up, and loops back down through the strait",
+      "ambient": "a quiet chart room",
+      "hero": {
+        "name": "chart + route ribbon + strait + Arctic Circle line + pennant",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the ribbon 50%, secondary the strait 30%, tertiary the counter 20%"
+      },
+      "id": 2,
+      "start_s": 9.86,
+      "t": "9.860-19.280"
+    },
+    {
+      "title": "Port is far",
+      "vo_line": 4,
+      "framing": "push-detail",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "open-sea-buoy",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "structure-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "whip-pan",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the buoy and Voyager at x540 y1000",
+      "means": "The buoy sign reading RETURN TO PORT swings round and its arrow telescopes off the left edge of the frame while Voyager works on in the swell",
+      "ambient": "open sea wind and a buoy bell",
+      "hero": {
+        "name": "buoy sign + telescoping arrow",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the arrow 55%, secondary the buoy 30%, tertiary the bell 15%"
+      },
+      "id": 3,
+      "start_s": 19.28,
+      "t": "19.280-24.420"
+    },
+    {
+      "title": "Long enough",
+      "vo_line": 5,
+      "framing": "alt-vantage",
+      "scale": "wide",
+      "height": "high",
+      "stage": "open-sea-high",
+      "pov": "top-down-map",
+      "layout": "single-object-void",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "single-organic-hero",
+      "camera": "craneDown",
+      "transition_in": "hard-cut",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "Voyager from above at x540 y960",
+      "means": "From high above, Voyager trims its wing in the swell as an attribution tag swings down from the pylon, a log card types Womble's words, and cloud shadow and sun gaps sweep over it from day to dusk and back",
+      "ambient": "open sea wind",
+      "hero": {
+        "name": "attribution tag + log card + sky",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the card 45%, secondary the tag 30%, tertiary the sky 25%"
+      },
+      "id": 4,
+      "start_s": 24.42,
+      "t": "24.420-32.680"
+    },
+    {
+      "title": "The ice edge",
+      "vo_line": 6,
+      "framing": "subject-portrait",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "ice-edge",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "Voyager and the seal at x540 y1040",
+      "means": "In the film's one full-sun frame Voyager noses along a calm mint-white pack ice edge as floes part and a ringed seal surfaces in the lead and blinks at it",
+      "ambient": "still water against ice",
+      "hero": {
+        "name": "Voyager + pack ice + ringed seal",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Voyager 50%, secondary the ice 30%, tertiary the seal 20%"
+      },
+      "id": 5,
+      "start_s": 32.68,
+      "t": "32.680-35.120"
+    },
+    {
+      "title": "The gust",
+      "vo_line": 7,
+      "framing": "alt-vantage",
+      "scale": "close",
+      "height": "low",
+      "stage": "open-sea-gust",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "hard-cut",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "Voyager at x540 y1000",
+      "means": "In open water with no ice in sight wind streaks and spray rip in, Voyager heels hard and snaps back, and a gull is blown backwards past the wing",
+      "ambient": "gusting wind and spray",
+      "hero": {
+        "name": "Voyager heeling + gust streaks + gull",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Voyager 55%, secondary the gust 25%, tertiary the gull 20%"
+      },
+      "id": 6,
+      "start_s": 35.12,
+      "t": "35.120-38.620"
+    },
+    {
+      "title": "Holding station",
+      "vo_line": 8,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "waterline-cutaway",
+      "pov": "cross-section-cutaway",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "craneDown",
+      "transition_in": "push-in",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the waterline at x540 y760",
+      "means": "The frame splits at the waterline: above, the stern propeller churns a wash; below, the winch line drops a lit ocean sensor down the water column as the camera cranes down with it and a kelp frond drifts past the still sensor",
+      "ambient": "underwater hush and the surface churn above",
+      "hero": {
+        "name": "stern winch drum + propeller wash + line + sensor + kelp frond",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the sensor and line 45%, secondary the wash 35%, tertiary the kelp 20%"
+      },
+      "id": 7,
+      "start_s": 38.62,
+      "t": "38.620-44.020"
+    },
+    {
+      "title": "Not yet reported",
+      "vo_line": 9,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "eye",
+      "stage": "bright-deck",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "data-as-subject",
+      "camera": "riseWith",
+      "transition_in": "graphic-match",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the case at x540 y1000",
+      "means": "Rising out of the water the camera finds a navy instrument case bolted into a deck hatch, its plain clasp shut and spray beading on the closed lid, and a NO RESULTS PUBLISHED YET tag drops and swings",
+      "ambient": "spray on a deck",
+      "hero": {
+        "name": "instrument case + clasp + tag + deck",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the case 55%, secondary the tag 30%, tertiary the deck 15%"
+      },
+      "id": 8,
+      "start_s": 44.02,
+      "t": "44.020-50.840"
+    },
+    {
+      "title": "Three months",
+      "vo_line": 10,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "night-sea-moon",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "truckAcross",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "Voyager and the glade at x540 y1000",
+      "means": "At night far out at sea under a full moon, Voyager works with its winch line down while the moonlight on the swell behind it lays a broken glade in the shape of the chart's route ribbon",
+      "ambient": "open sea at night, a soft swell",
+      "hero": {
+        "name": "Voyager at night + full moon + moon glade",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Voyager 45%, secondary the glade 35%, tertiary the moon 20%"
+      },
+      "id": 9,
+      "start_s": 50.84,
+      "t": "50.840-55.360"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Saildrone sent a boat from Dutch Harbor on three months of NOAA work.",
+      "phrase": "Saildrone sent a boat",
+      "shows": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow drops off the dock's lift into Dutch Harbor with a splash and its wing swings upright as it slides out past the pilings, while the crab on the piling raises a claw at it under a thin new moon, a plate reads 3 MONTHS OUT OF DUTCH HARBOR",
+      "sfx": "splash",
+      "means": "3 months out of dutch harbor",
+      "rehook": "",
+      "draw": {
+        "subject": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow",
+        "action": "drops off the dock's lift into Dutch Harbor with a splash and its wing swings upright as it slides out past the pilings, while the crab on the piling raises a claw at it under a thin new moon",
+        "emotion": "determined",
+        "annotation": "3 MONTHS OUT OF DUTCH HARBOR"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c1",
+        "c4"
+      ],
+      "choreo": {
+        "primary": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow drops off the dock's lift into Dutch Harbor with a splash and its wing swings upright as it slides out past the pilings, while the crab on the piling raises a claw at it under a thin new moon, a plate reads 3 MONTHS OUT OF DUTCH HARBOR",
+        "reaction": "the dock planks shudder and gulls lift",
+        "ambient": "harbor water lapping, gulls"
+      },
+      "kick": true,
+      "t": "0.000-4.070",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 4.07,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 4.07
+      },
+      "offset": 4.07,
+      "vo": "Saildrone sent a boat from Dutch Harbor on three months of NOAA work.",
+      "phrase": "NOAA work.",
+      "shows": "the king crab on a Dutch Harbor piling waves the boat off with a big claw snap as it slides past the piling, the thin moon above the slopes, a plate reads SAILDRONE \u00b7 FOR NOAA",
+      "sfx": "snap",
+      "means": "saildrone \u00b7 for noaa",
+      "rehook": "",
+      "draw": {
+        "subject": "the king crab on a Dutch Harbor piling",
+        "action": "waves the boat off with a big claw snap as it slides past the piling, the thin moon above the slopes",
+        "emotion": "curious",
+        "annotation": "SAILDRONE \u00b7 FOR NOAA"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4",
+        "c1"
+      ],
+      "choreo": {
+        "primary": "the king crab on a Dutch Harbor piling waves the boat off with a big claw snap as it slides past the piling, the thin moon above the slopes, a plate reads SAILDRONE \u00b7 FOR NOAA",
+        "reaction": "the boat's porthole eyes blink back at the crab",
+        "ambient": "harbor water lapping, gulls"
+      },
+      "t": "4.070-5.380",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 5.38,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A ten-meter model called Voyager, with no one aboard.",
+      "phrase": "A ten-meter model called",
+      "shows": "a yellow tape measure snaps out along the hull from transom to bow and locks beside the painted VOYAGER on the hull, a plate reads 10 METERS \u00b7 VOYAGER",
+      "sfx": "snap",
+      "means": "10 meters \u00b7 voyager",
+      "rehook": "",
+      "draw": {
+        "subject": "a yellow tape measure",
+        "action": "snaps out along the hull from transom to bow and locks beside the painted VOYAGER on the hull",
+        "emotion": "steady",
+        "annotation": "10 METERS \u00b7 VOYAGER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c2"
+      ],
+      "choreo": {
+        "primary": "a yellow tape measure snaps out along the hull from transom to bow and locks beside the painted VOYAGER on the hull, a plate reads 10 METERS \u00b7 VOYAGER",
+        "reaction": "the tape's hook bounces on the bow",
+        "ambient": "harbor water lapping, gulls"
+      },
+      "t": "5.380-8.710",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 1,
+      "at_s": 8.71,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 3.33
+      },
+      "offset": 3.33,
+      "vo": "A ten-meter model called Voyager, with no one aboard.",
+      "phrase": "aboard.",
+      "shows": "a bald eagle lands on the empty deck, walks the hatches looking for a captain and squawks at the empty wing pylon, a plate reads NO ONE ABOARD",
+      "sfx": "flap",
+      "means": "no one aboard",
+      "rehook": "",
+      "draw": {
+        "subject": "a bald eagle",
+        "action": "lands on the empty deck, walks the hatches looking for a captain and squawks at the empty wing pylon",
+        "emotion": "puzzled",
+        "annotation": "NO ONE ABOARD"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "a bald eagle lands on the empty deck, walks the hatches looking for a captain and squawks at the empty wing pylon, a plate reads NO ONE ABOARD",
+        "reaction": "the boat's porthole eyes blink at the eagle's feet",
+        "ambient": "harbor water lapping, gulls"
+      },
+      "t": "8.710-9.860",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 9.86,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "About thirty-six hundred nautical miles, through the Bering Strait twice.",
+      "phrase": "About thirty-six hundred nautical",
+      "shows": "an orange route ribbon on a true-coastline Alaska chart unspools north from a pulsing Dutch Harbor pin up the Bering Sea in a schematic swoop tagged ROUTE ILLUSTRATIVE, a plate reads ABOUT 3,600 NAUTICAL MILES",
+      "sfx": "whoosh",
+      "means": "about 3,600 nautical miles",
+      "rehook": "",
+      "draw": {
+        "subject": "an orange route ribbon on a true-coastline Alaska chart",
+        "action": "unspools north from a pulsing Dutch Harbor pin up the Bering Sea in a schematic swoop tagged ROUTE ILLUSTRATIVE",
+        "emotion": "determined",
+        "annotation": "ABOUT 3,600 NAUTICAL MILES"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c5"
+      ],
+      "choreo": {
+        "primary": "an orange route ribbon on a true-coastline Alaska chart unspools north from a pulsing Dutch Harbor pin up the Bering Sea in a schematic swoop tagged ROUTE ILLUSTRATIVE, a plate reads ABOUT 3,600 NAUTICAL MILES",
+        "reaction": "a tally counter on the chart corner rolls",
+        "ambient": "a quiet chart room"
+      },
+      "t": "9.860-13.490",
+      "key": 5
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 13.49,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 3.63
+      },
+      "offset": 3.63,
+      "vo": "About thirty-six hundred nautical miles, through the Bering Strait twice.",
+      "phrase": "twice.",
+      "shows": "the route ribbon threads up through the Bering Strait between the two coasts into the CHUKCHI SEA lettered on the chart, a plate reads BERING STRAIT \u00b7 TWICE",
+      "sfx": "swish",
+      "means": "bering strait \u00b7 twice",
+      "rehook": "",
+      "draw": {
+        "subject": "the route ribbon",
+        "action": "threads up through the Bering Strait between the two coasts into the CHUKCHI SEA lettered on the chart",
+        "emotion": "steady",
+        "annotation": "BERING STRAIT \u00b7 TWICE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the route ribbon threads up through the Bering Strait between the two coasts into the CHUKCHI SEA lettered on the chart, a plate reads BERING STRAIT \u00b7 TWICE",
+        "reaction": "the strait's two capes pulse as it passes",
+        "ambient": "a quiet chart room"
+      },
+      "t": "13.490-15.710",
+      "key": 6
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 15.71,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.83
+      },
+      "offset": 0.83,
+      "vo": "It became the first Voyager to cross the Arctic Circle.",
+      "phrase": "first Voyager to cross",
+      "shows": "the route ribbon breaks a dashed line on the water marked ARCTIC CIRCLE, a little orange pennant pops up on the line, and the ribbon loops back down through the strait, a plate reads FIRST VOYAGER ACROSS THE ARCTIC CIRCLE",
+      "sfx": "pop",
+      "means": "first voyager across the arctic circle",
+      "rehook": "",
+      "draw": {
+        "subject": "the route ribbon",
+        "action": "breaks a dashed line on the water marked ARCTIC CIRCLE, a little orange pennant pops up on the line, and the ribbon loops back down through the strait",
+        "emotion": "proud",
+        "annotation": "FIRST VOYAGER ACROSS THE ARCTIC CIRCLE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "the route ribbon breaks a dashed line on the water marked ARCTIC CIRCLE, a little orange pennant pops up on the line, and the ribbon loops back down through the strait, a plate reads FIRST VOYAGER ACROSS THE ARCTIC CIRCLE",
+        "reaction": "the dashed line's ends flap like a finish tape",
+        "ambient": "a quiet chart room"
+      },
+      "t": "15.710-19.280",
+      "key": 7
+    },
+    {
+      "id": 8,
+      "shot": 3,
+      "at_s": 19.28,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Saildrone says a trip back to port from the Chukchi can take a long time.",
+      "phrase": "Saildrone says a trip",
+      "shows": "a buoy sign reading RETURN TO PORT swings round on its post in the swell, its arrow pointing back south, a plate reads RETURN TO PORT",
+      "sfx": "creak",
+      "means": "return to port",
+      "rehook": "",
+      "draw": {
+        "subject": "a buoy sign reading RETURN TO PORT",
+        "action": "swings round on its post in the swell, its arrow pointing back south",
+        "emotion": "steady",
+        "annotation": "RETURN TO PORT"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "a buoy sign reading RETURN TO PORT swings round on its post in the swell, its arrow pointing back south, a plate reads RETURN TO PORT",
+        "reaction": "the buoy rocks and its bell tilts",
+        "ambient": "open sea wind and a buoy bell"
+      },
+      "t": "19.280-21.830",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 21.83,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 2.55
+      },
+      "offset": 2.55,
+      "vo": "Saildrone says a trip back to port from the Chukchi can take a long time.",
+      "phrase": "Chukchi can take a",
+      "shows": "the RETURN TO PORT arrow telescopes out along the water and runs off the left edge of the frame, then keeps going, a plate reads FROM THE CHUKCHI \u00b7 PER SAILDRONE",
+      "sfx": "slide",
+      "means": "from the chukchi \u00b7 per saildrone",
+      "rehook": "",
+      "draw": {
+        "subject": "the RETURN TO PORT arrow",
+        "action": "telescopes out along the water and runs off the left edge of the frame, then keeps going",
+        "emotion": "surprised",
+        "annotation": "FROM THE CHUKCHI \u00b7 PER SAILDRONE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "the RETURN TO PORT arrow telescopes out along the water and runs off the left edge of the frame, then keeps going, a plate reads FROM THE CHUKCHI \u00b7 PER SAILDRONE",
+        "reaction": "the buoy bell clangs and rings ripple out",
+        "ambient": "open sea wind and a buoy bell"
+      },
+      "t": "21.830-24.420",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 4,
+      "at_s": 24.42,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Saildrone's Matt Womble calls the challenge sustaining a presence long enough to understand what's happening.",
+      "phrase": "Saildrone's Matt Womble calls",
+      "shows": "an attribution tag swings down on its string from the wing pylon as the wing sail rotates to trim in the swell, seen from high above, a plate reads MATT WOMBLE \u00b7 SAILDRONE",
+      "sfx": "tick",
+      "means": "matt womble \u00b7 saildrone",
+      "rehook": "",
+      "draw": {
+        "subject": "an attribution tag",
+        "action": "swings down on its string from the wing pylon as the wing sail rotates to trim in the swell, seen from high above",
+        "emotion": "steady",
+        "annotation": "MATT WOMBLE \u00b7 SAILDRONE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c14"
+      ],
+      "choreo": {
+        "primary": "an attribution tag swings down on its string from the wing pylon as the wing sail rotates to trim in the swell, seen from high above, a plate reads MATT WOMBLE \u00b7 SAILDRONE",
+        "reaction": "the tag spins once and settles",
+        "ambient": "open sea wind"
+      },
+      "t": "24.420-27.830",
+      "key": 11
+    },
+    {
+      "id": 11,
+      "shot": 4,
+      "at_s": 27.83,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 3.41
+      },
+      "offset": 3.41,
+      "vo": "Saildrone's Matt Womble calls the challenge sustaining a presence long enough to understand what's happening.",
+      "phrase": "sustaining a presence long",
+      "shows": "a weathered log card on the pylon types the quote in time with the words while cloud shadows and sun gaps sweep over the boat and the swell, a plate reads \"SUSTAINING A PRESENCE LONG ENOUGH TO UNDERSTAND WHAT'S HAPPENING\"",
+      "sfx": "type",
+      "means": "\"sustaining a presence long enough to understand what's happening\"",
+      "rehook": "",
+      "draw": {
+        "subject": "a weathered log card on the pylon",
+        "action": "types the quote in time with the words while cloud shadows and sun gaps sweep over the boat and the swell",
+        "emotion": "steady",
+        "annotation": "\"SUSTAINING A PRESENCE LONG ENOUGH TO UNDERSTAND WHAT'S HAPPENING\""
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c14"
+      ],
+      "choreo": {
+        "primary": "a weathered log card on the pylon types the quote in time with the words while cloud shadows and sun gaps sweep over the boat and the swell, a plate reads \"SUSTAINING A PRESENCE LONG ENOUGH TO UNDERSTAND WHAT'S HAPPENING\"",
+        "reaction": "the card flutters in the wind",
+        "ambient": "open sea wind"
+      },
+      "t": "27.830-30.690",
+      "key": 12
+    },
+    {
+      "id": 12,
+      "shot": 4,
+      "at_s": 30.69,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 6.27
+      },
+      "offset": 6.27,
+      "vo": "Saildrone's Matt Womble calls the challenge sustaining a presence long enough to understand what's happening.",
+      "phrase": "understand what's happening.",
+      "shows": "the sky over the boat dims to dusk and lifts to day again in one sweep while the boat keeps working in place, a plate reads DAY INTO DUSK",
+      "sfx": "bell",
+      "means": "day into dusk",
+      "rehook": "",
+      "draw": {
+        "subject": "the sky over the boat",
+        "action": "dims to dusk and lifts to day again in one sweep while the boat keeps working in place",
+        "emotion": "steady",
+        "annotation": "DAY INTO DUSK"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the sky over the boat dims to dusk and lifts to day again in one sweep while the boat keeps working in place, a plate reads DAY INTO DUSK",
+        "reaction": "the swell glints as the light returns",
+        "ambient": "open sea wind"
+      },
+      "t": "30.690-32.680",
+      "key": 10
+    },
+    {
+      "id": 13,
+      "shot": 5,
+      "at_s": 32.68,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It worked at the sea ice edge.",
+      "phrase": "It worked at the",
+      "shows": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow noses along a calm pack ice edge in full sun as two floes part and a ringed seal surfaces in the lead beside the bow, a plate reads AT THE ICE EDGE",
+      "sfx": "crack",
+      "means": "at the ice edge",
+      "rehook": "",
+      "draw": {
+        "subject": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow",
+        "action": "noses along a calm pack ice edge in full sun as two floes part and a ringed seal surfaces in the lead beside the bow",
+        "emotion": "curious",
+        "annotation": "AT THE ICE EDGE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow noses along a calm pack ice edge in full sun as two floes part and a ringed seal surfaces in the lead beside the bow, a plate reads AT THE ICE EDGE",
+        "reaction": "the seal blinks and the porthole eyes blink back",
+        "ambient": "still water against ice"
+      },
+      "t": "32.680-35.120",
+      "key": 13
+    },
+    {
+      "id": 14,
+      "shot": 6,
+      "at_s": 35.12,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It also kept working through thirty-knot gusts.",
+      "phrase": "It also kept working",
+      "shows": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow heels hard over as wind streaks and spray rip across open water with no ice, snow or sleet in sight, squints, and snaps back up, a plate reads GUSTS OF 30 KNOTS",
+      "sfx": "hiss",
+      "means": "gusts of 30 knots",
+      "rehook": "rehook: the one hard hit of the film, the boat knocked over and snapping back up",
+      "draw": {
+        "subject": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow",
+        "action": "heels hard over as wind streaks and spray rip across open water with no ice, snow or sleet in sight, squints, and snaps back up",
+        "emotion": "strain",
+        "annotation": "GUSTS OF 30 KNOTS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow heels hard over as wind streaks and spray rip across open water with no ice, snow or sleet in sight, squints, and snaps back up, a plate reads GUSTS OF 30 KNOTS",
+        "reaction": "a gull flaps hard and is blown backwards past the mast",
+        "ambient": "gusting wind and spray"
+      },
+      "kick": true,
+      "t": "35.120-37.210",
+      "key": 14
+    },
+    {
+      "id": 15,
+      "shot": 6,
+      "at_s": 37.21,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 2.09
+      },
+      "offset": 2.09,
+      "vo": "It also kept working through thirty-knot gusts.",
+      "phrase": "gusts.",
+      "shows": "a glaucous-winged gull tumbles backwards past the wing in the gust while the boat holds its line, a plate reads OPEN WATER",
+      "sfx": "flutter",
+      "means": "open water",
+      "rehook": "",
+      "draw": {
+        "subject": "a glaucous-winged gull",
+        "action": "tumbles backwards past the wing in the gust while the boat holds its line",
+        "emotion": "surprised",
+        "annotation": "OPEN WATER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "a glaucous-winged gull tumbles backwards past the wing in the gust while the boat holds its line, a plate reads OPEN WATER",
+        "reaction": "spray sheets off the bow",
+        "ambient": "gusting wind and spray"
+      },
+      "t": "37.210-38.620",
+      "key": 15
+    },
+    {
+      "id": 16,
+      "shot": 7,
+      "at_s": 38.62,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A powered winch lowered an ocean sensor as the motor held the boat in place.",
+      "phrase": "A powered winch lowered",
+      "shows": "the stern winch drum spins up and pays out a line through the waterline as the camera cranes down into the water column, a plate reads OCEAN SENSOR \u00b7 POWERED WINCH",
+      "sfx": "whirr",
+      "means": "ocean sensor \u00b7 powered winch",
+      "rehook": "",
+      "draw": {
+        "subject": "the stern winch drum",
+        "action": "spins up and pays out a line through the waterline as the camera cranes down into the water column",
+        "emotion": "steady",
+        "annotation": "OCEAN SENSOR \u00b7 POWERED WINCH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "the stern winch drum spins up and pays out a line through the waterline as the camera cranes down into the water column, a plate reads OCEAN SENSOR \u00b7 POWERED WINCH",
+        "reaction": "particles drift up past the line",
+        "ambient": "underwater hush and the surface churn above"
+      },
+      "t": "38.620-41.410",
+      "key": 16
+    },
+    {
+      "id": 17,
+      "shot": 7,
+      "at_s": 41.41,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 2.79
+      },
+      "offset": 2.79,
+      "vo": "A powered winch lowered an ocean sensor as the motor held the boat in place.",
+      "phrase": "motor held the boat",
+      "shows": "Voyager's stern propeller churns a wash at the surface while the lit sensor hangs dead still on its line and a kelp frond drifts past it on the current, a plate reads HOLDS STATION",
+      "sfx": "bubble",
+      "means": "holds station",
+      "rehook": "",
+      "draw": {
+        "subject": "Voyager's stern propeller",
+        "action": "churns a wash at the surface while the lit sensor hangs dead still on its line and a kelp frond drifts past it on the current",
+        "emotion": "calm",
+        "annotation": "HOLDS STATION"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "Voyager's stern propeller churns a wash at the surface while the lit sensor hangs dead still on its line and a kelp frond drifts past it on the current, a plate reads HOLDS STATION",
+        "reaction": "the wash rings spread above",
+        "ambient": "underwater hush and the surface churn above"
+      },
+      "t": "41.410-44.910",
+      "key": 17
+    },
+    {
+      "id": 18,
+      "shot": 8,
+      "at_s": 44.91,
+      "vo_line": 9,
+      "anchor": {
+        "vo_line": 9,
+        "fraction": 0.0,
+        "offset": 0.89
+      },
+      "offset": 0.89,
+      "vo": "That's Saildrone's account. The trip tested the boat's readings, and no results came with the announcement.",
+      "phrase": "account. The trip tested",
+      "shows": "a small navy instrument case bolted into a deck hatch slides into view as the camera rises out of the water, its plain clasp shut and spray beading on the closed lid, a plate reads PER SAILDRONE",
+      "sfx": "clink",
+      "means": "per saildrone",
+      "rehook": "",
+      "draw": {
+        "subject": "a small navy instrument case bolted into a deck hatch",
+        "action": "slides into view as the camera rises out of the water, its plain clasp shut and spray beading on the closed lid",
+        "emotion": "steady",
+        "annotation": "PER SAILDRONE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c15"
+      ],
+      "choreo": {
+        "primary": "a small navy instrument case bolted into a deck hatch slides into view as the camera rises out of the water, its plain clasp shut and spray beading on the closed lid, a plate reads PER SAILDRONE",
+        "reaction": "spray beads run down the lid",
+        "ambient": "spray on a deck"
+      },
+      "t": "44.910-48.650",
+      "key": 18
+    },
+    {
+      "id": 19,
+      "shot": 8,
+      "at_s": 48.65,
+      "vo_line": 9,
+      "anchor": {
+        "vo_line": 9,
+        "fraction": 0.0,
+        "offset": 4.63
+      },
+      "offset": 4.63,
+      "vo": "That's Saildrone's account. The trip tested the boat's readings, and no results came with the announcement.",
+      "phrase": "results came with the",
+      "shows": "a cream tag on the case clasp drops on its string and swings, the case unopened, a plate reads NO RESULTS PUBLISHED YET",
+      "sfx": "tap",
+      "means": "no results published yet",
+      "rehook": "",
+      "draw": {
+        "subject": "a cream tag on the case clasp",
+        "action": "drops on its string and swings, the case unopened",
+        "emotion": "steady",
+        "annotation": "NO RESULTS PUBLISHED YET"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c15"
+      ],
+      "choreo": {
+        "primary": "a cream tag on the case clasp drops on its string and swings, the case unopened, a plate reads NO RESULTS PUBLISHED YET",
+        "reaction": "spray runs off the tag",
+        "ambient": "spray on a deck"
+      },
+      "t": "48.650-50.840",
+      "key": 19
+    },
+    {
+      "id": 20,
+      "shot": 9,
+      "at_s": 50.84,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Saildrone sent it out of Dutch Harbor for three months, with no one aboard.",
+      "phrase": "Saildrone sent it out",
+      "shows": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow works at night under a full moon far out at sea, its prop churning a small wash as it holds its place, the thin moon of the open now round, a plate reads 3 MONTHS OUT OF DUTCH HARBOR",
+      "sfx": "swell",
+      "means": "3 months out of dutch harbor",
+      "rehook": "",
+      "draw": {
+        "subject": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow",
+        "action": "works at night under a full moon far out at sea, its prop churning a small wash as it holds its place, the thin moon of the open now round",
+        "emotion": "calm",
+        "annotation": "3 MONTHS OUT OF DUTCH HARBOR"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c4",
+        "c1"
+      ],
+      "choreo": {
+        "primary": "Voyager, a long low blue-steel boat with a tall signal-orange wing sail and two round porthole eyes in its bow works at night under a full moon far out at sea, its prop churning a small wash as it holds its place, the thin moon of the open now round, a plate reads 3 MONTHS OUT OF DUTCH HARBOR",
+        "reaction": "the swell lifts the hull and the eyes blink",
+        "ambient": "open sea at night, a soft swell"
+      },
+      "t": "50.840-53.150",
+      "key": 20
+    },
+    {
+      "id": 21,
+      "shot": 9,
+      "at_s": 53.15,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 2.31
+      },
+      "offset": 2.31,
+      "vo": "Saildrone sent it out of Dutch Harbor for three months, with no one aboard.",
+      "phrase": "three months, with no",
+      "shows": "the sea behind the boat catches the moonlight in a broken cream-silver glade laid in the chart ribbon's shape, with a small kink where the pennant broke the Arctic Circle, that dissolves into the swell, a plate reads NO ONE ABOARD",
+      "sfx": "ping",
+      "means": "no one aboard",
+      "rehook": "",
+      "draw": {
+        "subject": "the sea behind the boat",
+        "action": "catches the moonlight in a broken cream-silver glade laid in the chart ribbon's shape, with a small kink where the pennant broke the Arctic Circle, that dissolves into the swell",
+        "emotion": "proud",
+        "annotation": "NO ONE ABOARD"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "the sea behind the boat catches the moonlight in a broken cream-silver glade laid in the chart ribbon's shape, with a small kink where the pennant broke the Arctic Circle, that dissolves into the swell, a plate reads NO ONE ABOARD",
+        "reaction": "the boat's empty deck shines in the moonlight",
+        "ambient": "open sea at night, a soft swell"
+      },
+      "t": "53.150-55.360",
+      "key": 21
+    }
+  ]
+}
