@@ -84,16 +84,18 @@ SUBSCRIBE_CTA = ('Get a free email when the public can still weigh in on Alaska 
 # story every day." makes the publication read like an automation. The owner wants it gone from
 # every Alaska post on every platform, so any such line is removed from all public copy here,
 # whatever a routine wrote, before the upload is built.
-FOLLOW_LINE = re.compile(
-    r'^[ \t]*follow\b(?:[ \t]+(?:us|@\S+|alaska[ .]?ai\S*))?[ \t]+(?:for|along)\b[^\n]*\n?',
-    re.IGNORECASE | re.MULTILINE)
+_FOLLOW = r'follow\b(?:[ \t]+(?:us|@\S+|alaska[ .]?ai\S*))?[ \t]+(?:for|along)\b'
+# A follow line on its own line, or a follow sentence run on at the end of a paragraph, as a
+# Pinterest description flattens it.
+FOLLOW_LINE = re.compile(r'^[ \t]*' + _FOLLOW + r'[^\n]*\n?', re.IGNORECASE | re.MULTILINE)
+FOLLOW_SENTENCE = re.compile(r'(?<=[.!?])[ \t]+' + _FOLLOW + r'[^.!?\n]*[.!?]?', re.IGNORECASE)
 
 
 def strip_follow_line(text):
     """Return text with every follow-for line removed and the blank lines it leaves tidied."""
     if not isinstance(text, str):
         return text
-    cleaned = FOLLOW_LINE.sub('', text)
+    cleaned = FOLLOW_SENTENCE.sub('', FOLLOW_LINE.sub('', text))
     if cleaned == text:
         return text
     return re.sub(r'\n{3,}', '\n\n', cleaned).strip()

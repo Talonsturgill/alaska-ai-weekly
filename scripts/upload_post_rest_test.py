@@ -1292,10 +1292,12 @@ class FollowLineTests(unittest.TestCase):
             text = 'The avalanche model waits for the forecaster.\n\n' + line
             self.assertEqual(rest.strip_follow_line(text), 'The avalanche model waits for the forecaster.')
             self.assertEqual(rest.strip_follow_line(line + '\n\nSecond paragraph.'), 'Second paragraph.')
+            self.assertEqual(rest.strip_follow_line('No results came with it. ' + line), 'No results came with it.')
 
     def test_ordinary_copy_is_untouched(self):
         for text in ('Follow the money to the borough assembly.\n\nMore below.',
                      'Readers who follow policy will want this.',
+                     'The board voted. Follow the money from there.',
                      'A plain caption.'):
             self.assertEqual(rest.strip_follow_line(text), text)
 
