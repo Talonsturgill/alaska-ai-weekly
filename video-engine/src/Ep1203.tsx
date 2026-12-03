@@ -379,7 +379,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <Lab text="ARCTIC CIRCLE" x={circleY(-151)[0]} y={circleY(-151)[1] + 30} size={22} />
         <Lab text="CHUKCHI SEA" x={P(-166, 70.2)[0]} y={P(-166, 70.2)[1]} size={24} fill={C.chartSea} />
         <Lab text="BERING SEA" x={P(-175, 61.8)[0]} y={P(-175, 61.8)[1]} size={24} fill={C.chartSea} />
-        <Lab text="ROUTE ILLUSTRATIVE" x={190} y={540} size={20} />
+        <Lab text="ROUTE ILLUSTRATIVE" x={190} y={680} size={20} />
         <HeldTravel f={f} x={800} y={460} w={200} h={200} mode="sweep" seed={2}><g transform={`translate(900 560) rotate(${4 * Math.sin(f / 40)})`}>
           <circle r={78} fill={C.chart} stroke={INK} strokeWidth={5} />
           <path d="M 0 -70 L 16 0 L 0 70 L -16 0 Z" fill={VY.wing} stroke={INK} strokeWidth={4} />
