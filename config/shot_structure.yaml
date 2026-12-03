@@ -21,8 +21,11 @@
 #      must be a real visual discontinuity at each declared boundary, not just a relabel. A 'oner' FAILS.
 
 rule:
-  min_shots: 8                 # >= 8 distinct shots in ~120s (a scene change at least every ~15s)
-  target_shots: [9, 13]        # aim for 9-13 (~9-13s each) at 120s. RAISED from 7-10 at 90s, on the
+  min_shots: 5                 # fallback only: storyboard_check derives the floor from runtime / 16s
+  target_shots: [5, 7]         # aim for 5-7 (~8-11s each) in the under-a-minute format (owner, 2026-12-03).
+                               # It was 9-13 at 120s, 7-10 at 90s and 5-8 at 60s; the count tracks
+                               # the runtime so the per-shot seconds stay where they were. History of
+                               # the 120s raise: 9-13 (~9-13s each) at 120s. RAISED from 7-10 at 90s, on the
                                # same reasoning that raised it from 5-8 at 60s: holding the old count
                                # over a longer runtime stretches every shot toward the 16s oner ceiling,
                                # which is exactly the failure this file exists to stop. The per-shot

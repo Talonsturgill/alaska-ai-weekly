@@ -90,6 +90,20 @@ is a slide — name its timestamp and the missing channels. Never prescribe came
 punch for an impact (owner, 2026-10-03: a whole-frame kick on every beat was "overstimulating"; the
 board may flag at most three). Prescribe the object's own reaction: squash, overshoot, a star, dust.
 
+THE UNDER-A-MINUTE FORMAT (owner, 2026-12-03; docs/craft/ENGAGEMENT.md 2.8). The daily film now
+runs 50 to 58 seconds and makes ONE point. The owner's condition was "do not degrade the quality",
+so a short film is judged against the same craft bar, with less room to hide:
+
+- Is it ONE point, or two compressed? A middle that changes subject is a second film squeezed in,
+  and it reads rushed no matter how clean each frame is. Name the beat where it changes subject.
+- Is the cadence the same density the long films had (median gap 2.5 to 4s, never over 5s)? A short
+  film that got short by holding shots longer has thinned the picture; send it back.
+- Does the rehook inside 25 to 38s land as a real turn, and does the button pay the promise the
+  hook planted? Under a minute those two are the whole retention plan.
+- Is the fair case DRAWN as a beat, or waved at in one spoken clause over a held frame?
+
+The two-minute rules below bind only a piece longer than 110 seconds (an archived film or a re-run).
+
 THE TWO-MINUTE SEQUENCE PROBLEM (docs/craft/ENGAGEMENT.md 2.7). A 120-second piece is not a
 90-second piece with more in it; it is a piece whose second half has to earn its own attention.
 At 90s the viewer's implicit question at 70s is "where is this going". At 120s the question at

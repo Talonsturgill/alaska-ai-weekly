@@ -359,8 +359,17 @@ def analyze(dirp):
         ev = json.loads(ev_p.read_text())
         events = ev.get("events", ev) if isinstance(ev, dict) else ev
         R["metrics"]["sfx_events"] = len(events)
-        if len(events) < sc["min_events_total"]:
-            R["problems"].append(f"sfx_min_total: only {len(events)} sfx events (< {sc['min_events_total']}); "
+        # DERIVED FROM THE PIECE'S LENGTH, like the beat floor (2026-12-03, the under-a-minute
+        # format). The flat floor was hand-raised at every format change (8 at 60s, 12 at 90s,
+        # 16 at 120s), which is one sound event per 7.5 seconds every time. Computing it keeps
+        # that density at any length and keeps a two-minute board's floor at 16.
+        sfx_need = sc["min_events_total"]
+        _pe_sfx = piece_runtime(sb, beats) or None
+        if _pe_sfx and sc.get("seconds_per_event"):
+            sfx_need = max(sc.get("min_events_floor", 8), math.ceil(_pe_sfx / sc["seconds_per_event"] - 1e-9))
+        R["metrics"]["sfx_events_required"] = sfx_need
+        if len(events) < sfx_need:
+            R["problems"].append(f"sfx_min_total: only {len(events)} sfx events (< {sfx_need}); "
                                  f"under-sonified")
         shots = sb.get("shots") or []
         if shots and events:

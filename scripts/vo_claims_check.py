@@ -86,6 +86,13 @@ QUANT = re.compile(
     r"half|most|fewest|largest|smallest|only one|not one|exactly once|every|all of)\b", re.I)
 MIN_CLAIMS_PER_MIN = 7.0    # a 2-minute film owes ~14 facts, not 13
 MIN_CLAIM_COVERAGE = 0.70   # >=70% of what was verified must actually reach the narration
+# ... but never more than a film of this length can carry at the house density (owner 2026-12-03,
+# the under-a-minute format). The coverage floor was a fraction of the research, which is length-
+# blind: the films shipped 10-02 to 12-02 carried 7.0 to 13.6 claims a minute, median 9.1, from 14
+# to 36 verified claims. At 55 s, 70 percent of a 28-claim research set is 20 claims, 22 a minute,
+# which is a crammed film, not a dense one. So the floor is capped at the shipped median density:
+# a 55 s film owes about 9 claims, a 120 s film still owes 70 percent of anything up to 26.
+COVERAGE_CAP_PER_MIN = 9.0
 PROVISIONAL_WORDS_PER_SECOND = 2.4
 
 def caption_row_dangles(script):
@@ -361,9 +368,12 @@ def _plan_self_test():
     ok = not p and any(x.startswith("headroom: 14 distinct") for x in n)
     print(f"  [{'x' if ok else ' '}] 14 at 120s pass with a headroom note for a 130s take")
     fails += [] if ok else ["headroom note missing"]
-    print(f"  [{'x' if _band_top() == 130.0 else ' '}] the band top is read from config/state.yaml "
-          f"({_band_top()})")
-    fails += [] if _band_top() == 130.0 else ["band top not read"]
+    import yaml
+    want = float(max((yaml.safe_load(open(os.path.join(REPO, "config", "state.yaml"))) or {})
+                     .get("dispatch_seconds_band") or [0]))
+    print(f"  [{'x' if _band_top() == want else ' '}] the band top is read from config/state.yaml "
+          f"({_band_top()} against {want})")
+    fails += [] if _band_top() == want else ["band top not read"]
     print("SELF-TEST", "FAIL" if fails else "PASS")
     return 1 if fails else 0
 
@@ -572,6 +582,8 @@ def main():
     if secs > 0 and used:
         per_min = len(used) / secs * 60.0
         coverage = len(used) / total_claims
+        coverage_need = min(math.ceil(MIN_CLAIM_COVERAGE * total_claims - 1e-9),
+                            math.ceil(COVERAGE_CAP_PER_MIN * secs / 60.0 - 1e-9))
         if per_min < MIN_CLAIMS_PER_MIN:
             runtime_kind = "PROVISIONAL estimated " if before_synth else ""
             problems.append(
@@ -579,12 +591,14 @@ def main():
                 f"under the {MIN_CLAIMS_PER_MIN} floor. This is the signature of a stretched film: "
                 f"the runtime grew and the story did not. Either put more of the record on screen "
                 f"or make the film shorter.")
-        if coverage < MIN_CLAIM_COVERAGE:
+        if len(used) < coverage_need:
             unused = sorted(set(claims) - used, key=lambda x: int(re.sub(r"\D", "", x) or 0))
             problems.append(
                 f"STORY DENSITY: the narration uses {len(used)} of {total_claims} verified claims "
-                f"({coverage:.0%}, floor {MIN_CLAIM_COVERAGE:.0%}). Unused: {', '.join(unused)}. "
-                f"Research that never reaches the film is a film telling less than it knows.")
+                f"({coverage:.0%}); a {secs:.0f}s film owes {coverage_need} (floor "
+                f"{MIN_CLAIM_COVERAGE:.0%}, capped at {COVERAGE_CAP_PER_MIN:g} a minute). Unused: "
+                f"{', '.join(unused)}. Research that never reaches the film is a film telling less "
+                f"than it knows.")
 
     if problems:
         print("FAIL [vo_claims_check] the narration violates the fact-check-safe set.")

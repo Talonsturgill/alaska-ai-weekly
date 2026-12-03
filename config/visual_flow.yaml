@@ -28,6 +28,8 @@ sfx:
   events_json: audio/sfx_events.json
   min_events_per_shot: 1       # every shot has at least one motivated sound event
   min_events_total: 16         # a 120s piece with fewer than this is under-sonified (12 at 90s, 8 at 60s)
+  seconds_per_event: 7.5       # the floor is DERIVED: ceil(runtime / 7.5), never below min_events_floor
+  min_events_floor: 8          # (flow_check.py, 2026-12-03). 16 at 120s, 8 under a minute; same density.
   kinds: [pop, whoosh, riser, hit, ambient, tick, boom, lock, pulse]   # the elemental grammar + our extensions
   lift_db_floor: 1.0           # a planned event must lift the master's local band by >= this vs its neighborhood
   duck_under_vo: true          # SFX sit under the VO; the audio gate already enforces VO dominance + -14 LUFS
