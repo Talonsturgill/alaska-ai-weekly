@@ -10,7 +10,7 @@ import {CaptionBar} from './lib/captions';
 import {MONO, monoW} from './lib/prospect';
 import {HeldTravel, HeldProp} from './lib/heldidle';
 import {AlaskaOutline, akProject} from './lib/akgeo';
-import {KingCrab, BaldEagle, Puffin} from './lib/fauna';
+import {KingCrab, BaldEagle} from './lib/fauna';
 import {RingedSeal} from './lib/iceseal';
 import {Voyager, CTDProbe, VY} from './lib/voyager';
 import {IdleFigure} from './lib/figureidle';
@@ -282,17 +282,16 @@ const Dock: React.FC<{f: number; night?: number}> = ({f, night = 0}) => (
 const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   // the boat drops off the lift onto the water and slides out to the right
-  const drop = f < 10 ? -120 * (1 - (f / 10) ** 2) : -16 * Math.exp(-(f - 10) / 6) * Math.abs(Math.sin((f - 10) / 2.4));
+  const drop = f < 4 ? -150 : f < 12 ? -150 * (1 - ((f - 4) / 8) ** 2) : -18 * Math.exp(-(f - 12) / 6) * Math.abs(Math.sin((f - 12) / 2.4));
   const slide = easeIO(f, 6, 230);
   const bx = lerp(470, 600, slide);
-  const splash = clamp01((f - 8) / 4) * clamp01((34 - f) / 18);
-  const tally = clamp01((f - 40) / 40) + clamp01((f - b(2) + 2) / 12) * 0.0;
+  const splash = clamp01((f - 11) / 4) * clamp01((38 - f) / 18);
   const tapeT = ease(f, b(3) - 2, 12);
   const eagleIn = easeIO(f, b(4) - 26, 24);
   const eagleWalk = lin(f, b(4) - 2, 60);
   const ex = lerp(1240, 520, eagleIn) + 160 * eagleWalk;
   const ey = lerp(560, 1020, eagleIn);
-  const claw = (f > 40 && f < 82) ? Math.max(0, Math.sin((f - 40) / 3)) : (f > b(2) - 2 && f < b(2) + 12 ? 1 : 0);
+  const claw = f > 20 && f < 60 ? Math.max(0, Math.sin((f - 20) / 3)) : (f > b(2) - 4 && f < b(2) + 30 ? Math.max(0, Math.sin((f - b(2) + 4) / 2.6)) : 0);
   return (
     <Frame p={p} z0={1.0} z1={1.06}
       overlay={<>
@@ -326,12 +325,12 @@ const S1: React.FC<SceneProps> = ({p}) => {
           </g>
         )}
         {/* the bald eagle lands on the empty deck and walks it looking for a captain */}
-        {f > b(4) - 26 && <BaldEagle f={f} x={ex} y={ey} scale={0.55} facing={-1} />}
         <Dock f={f} />
-        <HeldTravel f={f} x={104} y={830} w={92} h={460} mode="shadow" seed={1}><Piling x={150} y={1250} h={420} tallies={tally} /></HeldTravel>
+        <HeldTravel f={f} x={104} y={830} w={92} h={460} mode="shadow" seed={1}><Piling x={150} y={1250} h={420} tallies={0} /></HeldTravel>
         <g transform={`translate(${230} ${1010}) rotate(-90)`}>
           <KingCrab f={f} x={0} y={0} scale={0.6} clawSnap={claw} />
         </g>
+        {f > b(4) - 26 && <BaldEagle f={f} x={ex} y={ey} scale={0.9} facing={-1} />}
         <Moon x={880} y={250} r={44} phase={0.05} f={f} />
         <NearSwell f={f} seed={1} />
       </SVG>
@@ -344,7 +343,7 @@ const FIT = {x: 170, y: 640, w: 1040};
 const P = (lon: number, lat: number) => akProject(lon, lat, FIT);
 const ROUTE: [number, number][] = [
   [-166.53, 53.92], [-167.6, 56.2], [-168.3, 59.0], [-168.9, 62.0], [-169.0, 64.4], [-168.85, 65.75], [-168.4, 67.0],
-  [-167.6, 67.9], [-166.4, 68.3], [-165.9, 67.6], [-166.9, 66.9], [-168.6, 66.1], [-168.95, 65.4], [-168.6, 63.6], [-168.0, 61.0],
+  [-167.6, 67.9], [-166.4, 68.3], [-165.9, 67.6], [-166.9, 66.9], [-168.3, 66.0], [-168.45, 65.4], [-167.4, 63.6], [-166.8, 61.0],
 ];
 const CHUKOTKA: [number, number][] = [[-169.65, 66.08], [-170.3, 66.3], [-172, 67.0], [-175, 67.6], [-178, 68.4], [-179.95, 68.9], [-179.95, 64.9], [-177.4, 64.7], [-176, 65.2], [-174.5, 64.6], [-173.2, 64.35], [-172.4, 64.45], [-171.2, 65.1], [-171.0, 65.6], [-170.2, 65.75]];
 const pathOf = (pts: [number, number][]) => pts.map(([lo, la], i) => { const [x, y] = P(lo, la); return `${i ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`; }).join(' ');
@@ -380,16 +379,17 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <Lab text="ARCTIC CIRCLE" x={circleY(-151)[0]} y={circleY(-151)[1] + 30} size={22} />
         <Lab text="CHUKCHI SEA" x={P(-166, 70.2)[0]} y={P(-166, 70.2)[1]} size={24} fill={C.chartSea} />
         <Lab text="BERING SEA" x={P(-175, 61.8)[0]} y={P(-175, 61.8)[1]} size={24} fill={C.chartSea} />
-        <Lab text="ROUTE ILLUSTRATIVE" x={760} y={1420} size={20} />
-        <g transform={`translate(900 280) rotate(${4 * Math.sin(f / 40)})`}>
+        <Lab text="ROUTE ILLUSTRATIVE" x={190} y={540} size={20} />
+        <HeldTravel f={f} x={800} y={460} w={200} h={200} mode="sweep" seed={2}><g transform={`translate(900 560) rotate(${4 * Math.sin(f / 40)})`}>
           <circle r={78} fill={C.chart} stroke={INK} strokeWidth={5} />
           <path d="M 0 -70 L 16 0 L 0 70 L -16 0 Z" fill={VY.wing} stroke={INK} strokeWidth={4} />
           <path d="M -70 0 L 0 16 L 70 0 L 0 -16 Z" fill={C.chartD} stroke={INK} strokeWidth={4} />
           <text x={0} y={-90} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>N</text>
-        </g>
+        </g></HeldTravel>
         {/* the route ribbon */}
         <path d={pathOf(ROUTE)} stroke={INK} strokeWidth={16} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${routeLen * draw} ${routeLen}`} />
         <path d={pathOf(ROUTE)} stroke={VY.wing} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${routeLen * draw} ${routeLen}`} />
+        {(() => { const u = clamp01(draw) * routeLen; let acc = 0; for (let i = 1; i < ROUTE.length; i++) { const [a0, a1] = P(...ROUTE[i - 1]); const [c0, c1] = P(...ROUTE[i]); const L = Math.hypot(c0 - a0, c1 - a1); if (acc + L >= u) { const t = (u - acc) / Math.max(1, L); return draw > 0.01 && draw < 0.999 ? <g><circle cx={lerp(a0, c0, t)} cy={lerp(a1, c1, t)} r={26} fill={VY.wing} opacity={0.3} /><circle cx={lerp(a0, c0, t)} cy={lerp(a1, c1, t)} r={13} fill={C.cream} stroke={INK} strokeWidth={4} /></g> : null; } acc += L; } return null; })()}
         {/* the Dutch Harbor pin */}
         <g>
           <circle cx={dhx} cy={dhy} r={16 + 8 * Math.abs(Math.sin(f / 8))} fill={VY.wing} opacity={0.3} />
@@ -409,14 +409,21 @@ const S2: React.FC<SceneProps> = ({p}) => {
             <path d={`M 0 -90 L ${70 + 6 * Math.sin(f / 4)} -74 L 0 -56 Z`} fill={VY.wing} stroke={INK} strokeWidth={4} />
           </g>
         )}
-        {/* a tally counter on the chart corner */}
-        <HeldTravel f={f} x={710} y={940} w={300} h={88} mode="sweep" seed={2}><g transform="translate(860 984)">
-          <rect x={-150} y={-44} width={300} height={88} rx={10} fill={INK} stroke={INK} strokeWidth={4} />
-          <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={44} fill={C.cream}>{tally.toLocaleString('en-US')}</text>
-          <text x={0} y={-52} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>NAUTICAL MILES, ABOUT</text>
-        </g></HeldTravel>
         <rect data-band="ok" x={-100} y={1480} width={1280} height={460} fill={C.chartD} />
-        {Array.from({length: 5}).map((_, k) => <rect key={k} data-band="ok" x={60 + k * 210 + 6 * Math.sin(f / 30 + k)} y={1520 + 30 * h01(k, 2)} width={160} height={40} rx={4} fill={C.chart} stroke={INK} strokeWidth={3} transform={`rotate(${-4 + 8 * h01(k, 5)} ${140 + k * 210} 1540)`} />)}
+        {/* the chart table's near edge: a scale bar, brass dividers walking the route, a pencil */}
+        <g data-band="ok">
+          <rect x={80} y={1520} width={420} height={26} fill={C.chart} stroke={INK} strokeWidth={4} />
+          {Array.from({length: 6}).map((_, k) => <rect key={k} x={80 + k * 70} y={1520} width={35} height={26} fill={k % 2 ? C.chart : INK} />)}
+          <g transform={`translate(760 1600) rotate(${-20 + 14 * Math.sin(f / 22)})`}>
+            <line x1={0} y1={0} x2={-60} y2={220} stroke="#B88A2E" strokeWidth={10} strokeLinecap="round" />
+            <line x1={0} y1={0} x2={60} y2={220} stroke="#B88A2E" strokeWidth={10} strokeLinecap="round" />
+            <circle r={18} fill="#D9A93E" stroke={INK} strokeWidth={4} />
+          </g>
+          <g transform="translate(300 1740) rotate(-12)">
+            <rect x={-260} y={-14} width={480} height={28} rx={6} fill={C.tape} stroke={INK} strokeWidth={4} />
+            <path d="M 220 -14 L 270 0 L 220 14 Z" fill={C.chart} stroke={INK} strokeWidth={4} />
+          </g>
+        </g>
       </SVG>
     </Frame>
   );
@@ -474,7 +481,7 @@ const QUOTE = ['"SUSTAINING A PRESENCE', 'LONG ENOUGH TO', 'UNDERSTAND', 'WHAT\'
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const tag = ease(f, b(11), 16);
-  const typed = lin(f, b(12), Math.max(20, p.dur - b(12) - 30));
+  const typed = lin(f, b(11) + 6, Math.max(20, p.dur - b(11) - 40));
   const dusk = Math.sin(Math.PI * clamp01((f - b(10) + 8) / 46));
   const trim = 0.5 + 0.5 * Math.sin(f / 26);
   const shadowX = ((f * 3.2) % 1600) - 400;
@@ -484,21 +491,16 @@ const S4: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={(ff) => ({z: lerp(1.18, 1.04, easeIO(ff, 0, p.dur)), fx: 540, fy: lerp(900, 980, easeIO(ff, 0, p.dur))})}
       overlay={<>
-        <Plate text="MATT WOMBLE · SAILDRONE" x={540} y={600} p={win(f, b(11) + 2, 1e9)} />
-        <Plate text="ON STATION" x={540} y={1240} tone="dark" p={win(f, b(10) + 4, 1e9)} />
+        <Plate text="MATT WOMBLE · SAILDRONE" x={540} y={1250} tone="dark" p={win(f, b(11) + 2, 1e9)} />
       </>}>
       <SVG>
         {/* high vantage: the sea fills the frame, a thin sky band at the top */}
         <Sky f={f} seed={4} gaps={1} horizonY={300} />
         <Sea f={f} y={300} seed={4} />
         {/* cloud shadows and sun gaps sweep over the sea */}
-        <ellipse cx={shadowX} cy={900} rx={420} ry={180} fill={INK} opacity={0.18} />
-        <ellipse cx={shadowX - 700} cy={1250} rx={360} ry={150} fill={C.gap} opacity={0.18} />
+        <ellipse cx={shadowX} cy={900} rx={420} ry={180} fill={INK} opacity={0.1} style={{filter: 'blur(24px)'}} />
+        <ellipse cx={shadowX - 700} cy={1250} rx={360} ry={150} fill={C.gap} opacity={0.22} style={{filter: 'blur(24px)'}} />
         <Voyager f={f} x={540} y={980} s={0.9} trim={trim} emotion="steady" swell={1.2} cues={[b(11), b(10)]} />
-        {/* the attribution tag hangs from the pylon on its own string */}
-        <g transform={`translate(${600} ${560 + 80 * tag})`} opacity={tag}>
-          <line x1={0} y1={-80 * tag} x2={0} y2={0} stroke={INK} strokeWidth={3} />
-        </g>
         {/* the log card types the quote */}
         <HeldProp f={f} px={540} py={1490} w={860} h={250} kind="hang" seed={4} sheen={0.14}>
           <g transform="translate(540 1490)">
@@ -526,6 +528,8 @@ const Floe: React.FC<{x: number; y: number; w: number; f: number; seed: number; 
     <g>
       <path d={d} transform="translate(0 16)" fill={C.iceShade} stroke={INK} strokeWidth={4} />
       <path d={d} fill={C.ice} stroke={INK} strokeWidth={4} />
+      <path d={`M ${pts[0][0]} ${pts[0][1]} L ${x + drift} ${y} L ${pts[2][0]} ${pts[2][1]} Z`} fill={C.iceShade} opacity={0.55} />
+      <path d={`M ${pts[4][0]} ${pts[4][1]} L ${x + drift} ${y} L ${pts[5][0]} ${pts[5][1]} Z`} fill="#FFFFFF" opacity={0.7} />
       <path d={`M ${x + drift - w * 0.5} ${y - 4} L ${x + drift + w * 0.3} ${y - 10}`} stroke="#fff" strokeWidth={5} opacity={0.8} />
       <ellipse cx={x + drift + w * 0.2} cy={y + 30} rx={w * 0.6} ry={10} fill={INK} opacity={0.2} />
     </g>
@@ -556,6 +560,24 @@ const S5: React.FC<SceneProps> = ({p}) => {
   );
 };
 
+/** a glaucous-winged gull side-on, wings in a flapping M, white head and body, grey mantle, yellow bill with a red spot */
+const Gull: React.FC<{f: number; s?: number}> = ({f, s = 1}) => {
+  const flap = Math.sin(f / 2.2);
+  return (
+    <g transform={`scale(${s})`}>
+      <path d={`M -10 -6 Q -50 ${-40 - 30 * flap} -96 ${-20 - 40 * flap} Q -60 ${-14 - 10 * flap} -20 4 Z`} fill="#B9C3C8" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d={`M -88 ${-22 - 38 * flap} L -96 ${-20 - 40 * flap} L -84 ${-14 - 34 * flap}`} fill="none" stroke={INK} strokeWidth={4} />
+      <ellipse cx={0} cy={0} rx={38} ry={16} fill="#FFFFFF" stroke={INK} strokeWidth={3.5} />
+      <path d="M -36 2 L -58 -8 L -54 10 Z" fill="#E6EAEC" stroke={INK} strokeWidth={3} />
+      <circle cx={32} cy={-12} r={13} fill="#FFFFFF" stroke={INK} strokeWidth={3.5} />
+      <circle cx={36} cy={-15} r={2.6} fill={INK} />
+      <path d="M 43 -12 L 62 -9 L 44 -5 Z" fill="#F2C230" stroke={INK} strokeWidth={2.5} />
+      <circle cx={55} cy={-8} r={2} fill="#C8243B" />
+      <path d={`M 4 4 Q 40 ${-30 - 34 * flap} 70 ${-40 - 44 * flap} Q 44 ${-12 - 14 * flap} 14 10 Z`} fill="#A7B2B8" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+    </g>
+  );
+};
+
 // ------------------------------------------------------------------ S6 The gust (b14 heel + rehook, b15 puffin)
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
@@ -581,8 +603,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
           const t = clamp01((hit - k) / 18);
           return t > 0 && t < 1 ? <circle key={k} cx={820 - 260 * t + 20 * k} cy={1040 - 120 * Math.sin(Math.PI * t) - 6 * k} r={8 + 4 * h01(k, 1)} fill={C.foam} stroke={INK} strokeWidth={2} /> : null;
         })}
-        <g transform={`translate(${lerp(1160, -120, puffT)} ${560 + 140 * Math.sin(puffT * 6)}) rotate(${puffT * 540})`}>
-          <Puffin f={f} x={0} y={0} scale={0.6} facing={1} flap={1} />
+        <g transform={`translate(${lerp(1180, -160, puffT)} ${800 + 40 * Math.sin(puffT * 6)}) rotate(${-25 + 45 * Math.sin(puffT * 5)})`}>
+          <Gull f={f} s={1.3} />
         </g>
         <NearSwell f={f * 1.6} seed={6} tone="#183A3C" />
       </SVG>
@@ -596,12 +618,12 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const WL = 640;
   const pay = easeIO(f, b(16), 70);
   const crane = easeIO(f, b(16) + 6, 90);
-  const depth = 120 + 360 * pay;
+  const depth = 110 + 290 * pay;
   const settle = pay >= 1 ? 4 * Math.exp(-(f - b(16) - 70) / 10) * Math.sin((f - b(16) - 70) / 3) : 0;
   const kelpX = 1200 - ((f * 3.4) % 1500);
   const wash = clamp01((f - b(17) + 10) / 12);
   return (
-    <Frame p={p} cam={(ff) => ({z: 1.12, fx: 540, fy: lerp(880, 1020, crane)})} bg={C.petrol}
+    <Frame p={p} cam={(ff) => ({z: 1.12, fx: 540, fy: lerp(860, 960, crane)})} bg={C.petrol}
       overlay={<>
         <Plate text="OCEAN SENSOR · POWERED WINCH" displayLines={['OCEAN SENSOR', 'POWERED WINCH']} x={540} y={600} p={win(f, b(16) + 4, b(17) - 2)} />
         <Plate text="HOLDS STATION" x={540} y={730} size={40} tone="orange" p={win(f, b(17) + 2, 1e9)} />
@@ -623,8 +645,8 @@ const S7: React.FC<SceneProps> = ({p}) => {
           {Array.from({length: 5}).map((_, k) => <path key={k} d={`M ${(k % 2 ? 6 : -6)} ${-30 - k * 50} q ${k % 2 ? 40 : -40} -10 ${k % 2 ? 60 : -60} 14 q ${k % 2 ? -30 : 30} 10 ${k % 2 ? -60 : 60} -14 Z`} fill={C.kelp} stroke={INK} strokeWidth={3} />)}
         </g>
         {/* the boat at the surface, its hull cut by the waterline */}
-        <Voyager f={f} x={600} y={WL + 30} s={1.0} cues={[b(16), b(17)]} hold={wash} winch={1} depth={depth + settle} probe={false} emotion="calm" swell={0.3} />
-        <line x1={600 - 230 - 44} y1={WL - 30} x2={600 - 230 - 44} y2={WL + 30 + depth + settle} stroke={INK} strokeWidth={4} />
+        <Voyager f={f} x={600} y={WL - 6} s={1.0} cues={[b(16), b(17)]} hold={wash} winch={1} depth={depth + settle} probe={false} emotion="calm" swell={0.3} />
+        <line x1={600 - 230 - 44} y1={WL - 60} x2={600 - 230 - 44} y2={WL + 30 + depth + settle} stroke={INK} strokeWidth={4} />
         <HeldTravel f={f} x={250} y={WL + 30 + depth} w={150} h={210} mode="sweep" seed={7}><CTDProbe x={600 - 274} y={WL + 30 + depth + settle} s={1.1} f={f * 0.2} glow={pay} label="CTD" /></HeldTravel>
         {/* the surface line across the frame */}
         <path data-band="ok" d={`M -120 ${WL} ${Array.from({length: 14}).map((_, k) => `Q ${-60 + k * 100} ${WL - 10 * Math.sin(f / 9 + k)} ${-20 + k * 100} ${WL}`).join(' ')}`} stroke={C.foam} strokeWidth={6} fill="none" />
@@ -658,8 +680,14 @@ const S8: React.FC<SceneProps> = ({p}) => {
           <path data-band="ok" d="M -120 1010 L 1200 950 L 1200 2000 L -120 2000 Z" fill={VY.hull} stroke={INK} strokeWidth={6} />
           <path data-band="ok" d="M -120 1010 L 1200 950 L 1200 980 L -120 1040 Z" fill={VY.deck} stroke={INK} strokeWidth={4} />
           {Array.from({length: 8}).map((_, k) => <line key={k} data-band="ok" x1={-120 + k * 180} y1={1040 - k * 8} x2={-200 + k * 200} y2={2000} stroke={VY.hullD} strokeWidth={4} />)}
-          <rect x={860} y={300} width={150} height={680} fill={VY.wing} stroke={INK} strokeWidth={7} />
-          <rect x={880} y={320} width={24} height={640} fill={VY.wingL} opacity={0.6} />
+          {Array.from({length: 24}).map((_, k) => <path key={`gr${k}`} data-band="ok" d={`M ${-80 + (k % 8) * 180 + 30} ${1180 + Math.floor(k / 8) * 230} q 20 30 10 70`} stroke={VY.hullL} strokeWidth={3} fill="none" opacity={0.5} />)}
+          <ellipse data-band="ok" cx={470} cy={1340} rx={360} ry={60} fill="#9FB3C0" opacity={0.25 + 0.1 * Math.sin(f / 9)} />
+          <defs><linearGradient id="foot8" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor={VY.wingD} /><stop offset="0.3" stopColor={VY.wing} /><stop offset="0.6" stopColor={VY.wingL} /><stop offset="1" stopColor={VY.wingD} /></linearGradient></defs>
+          <path d="M 640 960 L 1180 900 L 1180 1060 L 560 1080 Z" fill={INK} opacity={0.22} />
+          <path d="M 870 200 Q 845 600 862 930 L 1048 920 Q 1070 600 1010 200 Q 940 170 870 200 Z" fill="url(#foot8)" stroke={INK} strokeWidth={7} />
+          {[380, 560, 740].map((y) => <path key={y} d={`M ${858 - (y - 380) * 0.01} ${y} Q 950 ${y + 14} ${1036 + (y - 380) * 0.02} ${y}`} stroke={VY.wingD} strokeWidth={4} fill="none" />)}
+          <rect x={840} y={918} width={230} height={52} rx={10} fill={VY.steel} stroke={INK} strokeWidth={6} />
+          {[870, 920, 990, 1040].map((x) => <circle key={x} cx={x} cy={944} r={7} fill={VY.steelD} stroke={INK} strokeWidth={2.5} />)}
           {/* the case, bolted into a hatch, clasp shut */}
           <HeldProp f={f} px={470} py={1240} w={420} h={260} seed={8} kind="rest" sheen={0.16}>
             <g>
@@ -670,7 +698,7 @@ const S8: React.FC<SceneProps> = ({p}) => {
               {[290, 650].map((x) => <circle key={x} cx={x} cy={1240} r={10} fill={VY.steel} stroke={INK} strokeWidth={3} />)}
               <rect x={440} y={1020} width={60} height={46} rx={6} fill={VY.steel} stroke={INK} strokeWidth={5} />
               <rect x={458} y={1036} width={24} height={14} rx={3} fill={INK} />
-              {Array.from({length: 9}).map((_, k) => <circle key={k} cx={290 + h01(k, 8) * 380} cy={1000 + ((h01(k, 9) * 200 + f * 0.8 * (1 + h01(k, 2))) % 220)} r={4 + 3 * h01(k, 3)} fill={C.foam} opacity={0.8} stroke={INK} strokeWidth={1} />)}
+              {Array.from({length: 6}).map((_, k) => { const cx = 300 + h01(k, 8) * 360, cy = 1050 + ((h01(k, 9) * 150 + f * 0.9 * (1 + h01(k, 2))) % 170); return <g key={k}><path d={`M ${cx} ${cy - 9} Q ${cx + 6} ${cy} ${cx} ${cy + 5} Q ${cx - 6} ${cy} ${cx} ${cy - 9} Z`} fill="#CFE3EA" opacity={0.75} /><circle cx={cx - 1.5} cy={cy - 1} r={1.6} fill="#fff" /></g>; })}
             </g>
           </HeldProp>
           <ContactShadow cx={470} cy={1262} rx={250} ry={14} opacity={0.35} />
@@ -701,55 +729,63 @@ const S8: React.FC<SceneProps> = ({p}) => {
   );
 };
 
-// ------------------------------------------------------------------ S9 Three months (b20 third tally, b21 moon glade)
+// ------------------------------------------------------------------ S9 Three months (b20 the boat at work under a full moon, b21 the moon glade)
+// A scene from the three months, never a claim about where the boat is now: no dock, no waiting figure, no tally.
 const S9: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const tally = 2 + clamp01((f - b(20) + 2) / 18);
-  const claw = f > b(20) - 4 && f < b(20) + 14 ? Math.max(0, Math.sin((f - b(20)) / 2.5)) : 0;
-  const glade = easeIO(f, b(21) - 6, 22);
-  const cloudOff = easeIO(f, b(21) - 8, 20);
-  const fade = clamp01((f - b(21) - 30) / 60);
-  const pts: [number, number][] = ROUTE.slice(0, 10).map(([lo, la]) => {
-    const [x, y] = P(lo, la);
-    return [lerp(560, 520 + (x - 720) * 0.9, 1), 1240 - (1240 - y) * 0.55];
+  const HZ = 860;
+  const glade = easeIO(f, b(21) - 6, 30);
+  const fade = clamp01((f - b(21) - 40) / 50);
+  const cloudOff = easeIO(f, b(20) - 6, 26);
+  // the chart ribbon's polyline, laid flat on the swell in perspective behind the boat
+  const raw = ROUTE.slice(0, 10).map(([lo, la]) => P(lo, la));
+  const minY = Math.min(...raw.map((q) => q[1])), maxY = Math.max(...raw.map((q) => q[1]));
+  const pts = raw.map(([x, y]) => {
+    const t = (maxY - y) / Math.max(1, maxY - minY); // 0 near, 1 far
+    const yy = lerp(1290, HZ + 20, Math.pow(t, 0.8));
+    const sc = lerp(1.6, 0.35, t);
+    return [720 + (x - raw[0][0]) * sc * 1.3, yy] as [number, number];
   });
-  const glD = 'M ' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ');
-  const gl = (() => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; })();
-  const [kx, ky] = pts[6];
+  const segs = pts.slice(1).map((q, i) => [pts[i], q] as [[number, number], [number, number]]);
+  const kink = pts[6];
   return (
-    <Frame p={p} z0={1.0} z1={1.07} bg={C.night} grade={{vignette: 0.28, warmth: 0.0}}
+    <Frame p={p} z0={1.0} z1={1.07} bg={C.night} grade={{vignette: 0.26, warmth: 0.0, bloom: 0.08}}
       overlay={<>
         <Plate text="3 MONTHS OUT OF DUTCH HARBOR" x={540} y={565} size={38} p={win(f, b(20) + 4, 1e9)} />
         <Plate text="NO ONE ABOARD" x={540} y={650} size={36} p={win(f, b(21) + 2, 1e9)} />
       </>}>
       <SVG>
-        <rect data-band="ok" x={-120} y={-60} width={1320} height={1000} fill={C.night} />
-        {Array.from({length: 40}).map((_, k) => <circle key={k} cx={h01(k, 9) * 1080} cy={40 + h01(k, 11) * 620} r={1.5 + 1.5 * h01(k, 4)} fill={C.moon} opacity={0.35 + 0.3 * Math.sin(f / 10 + k)} />)}
-        <Moon x={600} y={300} r={66} phase={1} f={f} />
-        <path d={`M ${420 + 600 * cloudOff} 330 q 60 -70 160 -30 q 70 -60 160 0 q 60 10 50 50 L ${420 + 600 * cloudOff} 360 Z`} fill="#3A4E62" stroke={INK} strokeWidth={4} />
-        {glade > 0.3 && Array.from({length: 18}).map((_, k) => { const ph = ((f * 2 + k * 23) % 40) / 40; return <ellipse key={`sh${k}`} cx={420 + 240 * h01(k, 3) + 60 * ph} cy={960 + 300 * h01(k, 6)} rx={30 + 50 * ph} ry={5} fill={C.moon} opacity={(1 - ph) * 0.7 * (1 - fade)} />; })}
-        <Slopes f={f} y={900} night={1} />
-        <rect data-band="ok" x={-120} y={900} width={1320} height={1100} fill={C.nightL} />
-        {Array.from({length: 10}).map((_, k) => <path key={k} data-band="ok" d={`M -100 ${930 + k * 36} q 300 -10 640 0 t 640 0`} stroke="#3E5A70" strokeWidth={3} fill="none" transform={`translate(${-((f * (0.6 + k * 0.1)) % 320)} 0)`} />)}
-        {/* the moon glade runs north in the route's shape, flares at the Circle point and dissolves */}
-        <path d={glD} stroke={C.moon} strokeWidth={34} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.85 * (1 - fade)}
-          strokeDasharray={`${gl * glade} ${gl}`} />
-        <path d={glD} stroke="#FFFFFF" strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.6 * (1 - fade)} strokeDasharray={`${gl * glade} ${gl}`} />
-        {glade > 0.6 && <circle cx={kx} cy={ky} r={10 + 26 * win(f, b(21) + 20, b(21) + 60)} fill={C.moon} opacity={0.5 * (1 - fade)} />}
-        {/* the dock lamp's warm fill and the dock */}
-        {(() => { const on = easeIO(f, b(20) - 2, 8); return (
-          <g>
-            <circle cx={960} cy={1120} r={60 + 260 * on} fill={C.lamp} opacity={0.08 + 0.22 * on} />
-            <path d={`M 900 1310 L 1020 1310 L ${1060 + 40 * on} ${1310 + 600 * on} L ${860 - 40 * on} ${1310 + 600 * on} Z`} fill={C.lamp} opacity={0.35 * on} data-band="ok" />
-            <rect x={950} y={1100} width={20} height={150} fill="#151311" stroke={INK} strokeWidth={3} />
-            <circle cx={960} cy={1100} r={18} fill={on > 0.5 ? C.lamp : '#5A5040'} stroke={INK} strokeWidth={4} />
-          </g>); })()}
-        {(() => { const m = easeIO(f, b(21) - 4, 12); return <path d={`M 560 ${930} L ${560 + 460 * m} 1300 L ${560 - 460 * m} 1300 Z`} fill={C.moon} opacity={0.32 * m * (1 - fade)} />; })()}
-        <Dock f={f} night={1} />
-        <HeldTravel f={f} x={284} y={810} w={92} h={480} mode="shadow" seed={9}><Piling x={330} y={1250} h={440} tallies={tally} night={1} /></HeldTravel>
-        <g transform={`translate(${430 + 120 * claw} ${1020 - 60 * claw}) rotate(${-90 + 20 * claw})`}>
-          <KingCrab f={f} x={0} y={0} scale={0.9} clawSnap={claw} scuttle={claw} />
-        </g>
+        <rect data-band="ok" x={-120} y={-60} width={1320} height={HZ + 80} fill={C.night} />
+        {Array.from({length: 46}).map((_, k) => <circle key={k} cx={h01(k, 9) * 1080} cy={30 + h01(k, 11) * 760} r={1.5 + 1.6 * h01(k, 4)} fill={C.moon} opacity={0.3 + 0.3 * Math.sin(f / 10 + k)} />)}
+        <circle cx={880} cy={470} r={80 + 200 * win(f, b(21) - 4, b(21) + 40)} fill={C.moon} opacity={0.14 * win(f, b(21) - 4, b(21) + 40)} />
+        <Moon x={880} y={470} r={74} phase={1} f={f} />
+        <path d={`M ${700 + 520 * cloudOff} 500 q 60 -70 160 -30 q 70 -60 160 0 q 60 10 50 50 L ${700 + 520 * cloudOff} 530 Z`} fill="#33485C" stroke={INK} strokeWidth={4} />
+        <rect data-band="ok" x={-120} y={HZ} width={1320} height={1200} fill={C.nightL} />
+        {Array.from({length: 12}).map((_, k) => {
+          const yy = HZ + 14 + Math.pow(k / 12, 1.6) * 1100;
+          return <path key={k} data-band="ok" d={`M -160 ${yy} q 160 ${-6 - k} 320 0 t 320 0 t 320 0 t 320 0 t 320 0`} stroke="#3E5A70" strokeWidth={2 + k * 0.4} fill="none" transform={`translate(${-((f * (0.6 + k * 0.12)) % 320)} 0)`} />;
+        })}
+        {/* the moon's own column on the water under it */}
+        {Array.from({length: 10}).map((_, k) => <rect key={`mc${k}`} x={730 + 20 * Math.sin(f / 7 + k)} y={HZ + 20 + k * 40} width={60 - k * 3} height={6} rx={3} fill={C.moon} opacity={0.35} />)}
+        {/* the glade: broken cream-silver dashes laid along the route, a kink where the pennant broke the Circle, dissolving into the swell */}
+        {segs.map(([q0, q1], i) => {
+          const t0 = i / segs.length;
+          const on = clamp01((glade - t0) * segs.length);
+          if (on <= 0) return null;
+          const n = 6;
+          return Array.from({length: n}).map((_, k) => {
+            const u = (k + 0.5) / n;
+            if (u > on) return null;
+            const x = lerp(q0[0], q1[0], u) + 6 * Math.sin(f / 6 + i * 3 + k);
+            const y = lerp(q0[1], q1[1], u);
+            const w = lerp(70, 18, (y - HZ) < 0 ? 1 : 1 - (y - HZ) / (1290 - HZ));
+            return <rect key={`${i}-${k}`} x={x - w / 2} y={y - 3} width={w} height={8} rx={4} fill={C.moon} opacity={0.9 * (1 - fade) * (0.6 + 0.4 * Math.sin(f / 5 + k + i))} />;
+          });
+        })}
+        {glade > 0.6 && <circle cx={kink[0]} cy={kink[1]} r={8 + 20 * win(f, b(21) + 10, b(21) + 50)} fill="none" stroke={C.moon} strokeWidth={4} opacity={0.8 * (1 - fade)} />}
+        {/* the boat at work under the full moon, winch line down, prop wash churning */}
+        <HeldTravel f={f} x={20} y={560} w={640} h={660} mode="sweep" seed={9}><Voyager f={f} x={330} y={1180} s={1.1} hold={1} emotion="calm" cues={[b(20), b(21)]} swell={0.8} /></HeldTravel>
+        {(() => { const t = clamp01((f - b(20) + 4) / 36); return t > 0 && t < 1 ? <path d={`M ${-300 + 1500 * t} 1300 q 120 -110 260 -20 q 80 40 200 30 L ${-300 + 1500 * t + 460} 1340 L ${-300 + 1500 * t} 1340 Z`} fill="#4A6680" stroke={INK} strokeWidth={4} opacity={Math.sin(Math.PI * t)} /> : null; })()}
         <NearSwell f={f} seed={9} tone="#1C3044" />
       </SVG>
     </Frame>
