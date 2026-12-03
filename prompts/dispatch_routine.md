@@ -86,9 +86,10 @@ the AI does, where in Alaska and who uses it, in the words a person would type i
 60 characters, no colon. The edition's literary title may follow it after a middle dot only if it
 still fits. Example shape: "AI drone maps a Mat-Su swamp for flood crews · Past the Flight Line".
 Never a teaser or a pun in place of the subject. The facts in it come from the verified
-claims only. Every public caption except the YouTube title ends with one link-free follow line on
-its own, such as "Follow for a new Alaska AI story every day." It obeys the copy rules and adds no
-claim.
+claims only. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
+an end card with a line like "Follow for a new Alaska AI story every day" or any other follow
+for daily or weekly AI line. It makes the publication read like an automation. The upload
+helper strips any such line it finds.
 
 LinkedIn organization tags (owner, November 30th, 2026). Before the LinkedIn dry run, tag the
 organizations the released LinkedIn post (`post.txt`) names so the post reaches their followers.
