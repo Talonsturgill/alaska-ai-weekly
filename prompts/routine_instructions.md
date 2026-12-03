@@ -215,10 +215,10 @@ PHASE 4: PRODUCE LIKE A FILM STUDIO (dimensional-first; vary everything)
   config/brand.yaml > comma_discipline.
 - VOICE: pick from config/voices.yaml to fit the story's tone and VARY it run-to-run. Kokoro
   (Apache-2.0) is the publish backbone; edge-tts drafts only.
-- MUSIC, SOURCE A FRESH TRACK EVERY RUN (do not reuse a past track, do not default to a synth).
-  Search reputable FREE-TO-USE sources (Pixabay, FMA, ccMixter, Incompetech), confirm commercial
-  use + NAMED composer, fetch via scripts/get_music.py, export DISPATCH_MUSIC, put the CREDIT in
-  the Gmail draft. The synth bed is a CRASH-NET only; the MUSIC gate FAILS a synth mix.
+- MUSIC, COMPOSED IN HOUSE EVERY RUN. `python scripts/get_music.py --mood <mood> --out
+  out/dispatch/music_bed.wav` writes an original score (scripts/house_music.py, seeded by date and
+  mood) and its credit; export DISPATCH_MUSIC=out/dispatch/music_bed.wav and put the CREDIT in the
+  Gmail draft. NO THIRD-PARTY MUSIC, EVER (owner, December 3rd, 2026): a Pinterest video was muted for copyright because its Kevin MacLeod CC BY bed matched a fingerprint claim, and any library track (Pixabay, FMA, ccMixter, Incompetech, archive.org, a platform's own library) can be claimed the same way whatever its licence. Never download or pass recorded music.
 
 PHASE 4.5: STORYBOARD & DIVERGENCE GATE (GATE 0, HARD STOP BEFORE ANY CODE)
 Unchanged in substance: DESIGN FROM SCRATCH (never open a prior scene file for inspiration); write
