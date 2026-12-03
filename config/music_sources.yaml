@@ -1,8 +1,3 @@
-# RETIRED POOL (owner, December 3rd, 2026). No third-party music is used any more: a Pinterest video
-# was muted for copyright because its Kevin MacLeod CC BY bed matched a fingerprint claim.
-# scripts/get_music.py composes every bed with scripts/house_music.py and never downloads these.
-# The entries stay only as the mood vocabulary and history scripts/valence.py and get_music read.
-#
 # BACKUP music pool for the Dispatch routine.
 #
 # PRIMARY behavior is NOT this file: every run, the routine RESEARCHES a FRESH track that fits the

@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
-"""Compose the Dispatch music bed in house, and emit the credit for the Gmail draft and end card.
+"""Fetch + prepare the Dispatch music bed, and emit the credit for the Gmail draft.
 
-NO THIRD-PARTY MUSIC, EVER (owner, December 3rd, 2026). A Pinterest deck video was muted for
-copyright: its bed was a Kevin MacLeod CC BY track, and Pinterest, Meta and YouTube match audio
-against fingerprint databases where that catalogue (and Pixabay's, ccMixter's and the rest) sits
-under other people's claims. A licence does not stop a fingerprint match. So every bed is now an
-original score composed for this film by scripts/house_music.py from the date and the story's
-committed mood. Nothing is downloaded.
+PRIMARY (every run): the routine RESEARCHES a fresh royalty-free track that fits THIS story, then
+passes it here to download + validate + credit:
+  python scripts/get_music.py --url <direct audio url> --title "T" --composer "C" \
+      --license "CC BY 4.0" --source "pixabay.com" --out out/dispatch/music_bed.wav
 
-  python scripts/get_music.py --out out/dispatch/music_bed.wav                # mood from the angle
-  python scripts/get_music.py --mood hopeful --out out/dispatch/music_bed.wav
-
---url and --pool are retired: passing them still composes the house score (and says so), so an
-unattended run that follows an old prompt still ships clean audio.
+BACKUP (only if the live search fails): pick a verified track from config/music_sources.yaml:
+  python scripts/get_music.py --pool --mood ambient --out out/dispatch/music_bed.wav
 
 It downloads, converts to 44.1k stereo WAV, VALIDATES it is real audio (>=20s, not a 404/HTML page),
 and writes the credit to music_credit.json (and prints `CREDIT: ...`). The WAV path is the LAST
@@ -179,41 +174,9 @@ def _self_test():
     assert fetch_track(t, dst, fake({t["url"]: 60000, t["mirror"]: 60000})) == t["url"]
     assert fetch_track(t, dst, fake({t["mirror"]: 70000})) == ""
     assert fetch_track({"url": t["url"]}, dst, fake({t["url"]: 70000})) == t["url"]
-    out = os.path.join(d, "music_bed.wav")
-    rec = compose_bed(out, "wonder", "2026-12-03", 12.0)
-    assert rec["music_source"] == "composed" and rec["mood"] == "curious" and dur(out) >= 11.5, rec
-    assert json.load(open(os.path.join(d, "music_credit.json")))["wav"] == out
-    print(f"get_music self-test: PASS (house score composes and records its credit, dead url falls through to the mirror, a wrong-size file is refused, "
+    print(f"get_music self-test: PASS (dead url falls through to the mirror, a wrong-size file is refused, "
           f"{len(pool)} pool entries all carry a sized mirror)")
     return 0
-
-def house_mood(mood):
-    """The house score's mood: the typed word if given, else the angle's committed stance."""
-    import house_music as _H
-    if mood:
-        return _H.mood_of(mood)
-    up, down, had = _V.stance()
-    if down and not up:
-        return "measured"
-    if up and not down:
-        return "hopeful"
-    return "curious"
-
-
-def compose_bed(out, mood="", seed="", seconds=100.0):
-    """Compose the bed, write music_credit.json beside it, return the credit record."""
-    import datetime as _dt
-    import house_music as _H
-    m = house_mood(mood)
-    seed = seed or _dt.date.today().isoformat()
-    meta = _H.render(__import__("pathlib").Path(out), float(seconds), seed, m)
-    credit_path = os.path.join(os.path.dirname(os.path.abspath(out)), "music_credit.json")
-    rec = {"title": meta["title"], "composer": meta["composer"], "license": meta["licence"],
-           "source": meta["source"], "credit": meta["credit"], "url": "", "mood": m, "seed": seed,
-           "bpm": meta["bpm"], "music_source": "composed", "wav": out, "duration": round(dur(out) or seconds, 1)}
-    json.dump(rec, open(credit_path, "w"), indent=2)
-    return rec
-
 
 def main():
     if "--self-test" in sys.argv:
@@ -223,27 +186,12 @@ def main():
     ap.add_argument("--license", default=""); ap.add_argument("--source", default=""); ap.add_argument("--credit", default="")
     ap.add_argument("--pool", action="store_true"); ap.add_argument("--mood", default="")
     ap.add_argument("--out", default="out/dispatch/music_bed.wav")
-    ap.add_argument("--seed", default="", help="seeds the score; defaults to today's date")
-    ap.add_argument("--seconds", type=float, default=100.0, help="bed length; the mix loops and trims it")
     a = ap.parse_args()
     # machine pass 2026-11-28 (music-bed-not-built): 11-28 passed --out music.mp3, so the credit named an
     # mp3 and the mix found no music_bed.wav. The output is a WAV the mix reads, so refuse anything else.
     if not a.out.lower().endswith(".wav"):
         print(f"--out must be the WAV the mix reads (out/dispatch/music_bed.wav), not {a.out}", file=sys.stderr); sys.exit(2)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    if a.url or a.pool:
-        print("get_music: --url and --pool are retired. Third-party music gets films muted for copyright "
-              "(Pinterest, December 3rd, 2026). Composing the house score instead.", file=sys.stderr)
-    tone_advice()
-    rec = compose_bed(a.out, a.mood, a.seed, a.seconds)
-    print(f"(house score: {rec['mood']}, {rec['bpm']:.0f} bpm, seed {rec['seed']})", file=sys.stderr)
-    print("CREDIT: " + rec["credit"])
-    print(a.out)   # LAST line = the prepared wav
-    return
-
-
-def _retired_download(a):
-    """The old third-party path, kept only so its helpers stay importable. Never called."""
     if a.pool or not a.url:
         t = pool_pick(a.mood)
         if not t: print("no pool track available", file=sys.stderr); sys.exit(2)

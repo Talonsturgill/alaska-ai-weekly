@@ -881,8 +881,8 @@ DEDUPE_WINDOW_DAYS in scripts/dedupe.py.
 - **Pipeline.** `scripts/make_cut.sh` (one cut, one job), `scripts/wait_for.py` (wait in one call),
   `scripts/run_bg.sh`, `scripts/probe_frames.sh` (a few frames in one strip, about a minute),
   `scripts/run_cost.py` (the cost meter).
-- **Scripts.** scripts/dedupe.py; scripts/get_music.py (composes the house score with scripts/house_music.py;
-  no downloads, no third-party music); scripts/upload_video.py (permanent GitHub media-branch links, verify HTTP 200);
+- **Scripts.** scripts/dedupe.py; scripts/get_music.py (archive.org reachable; Kevin MacLeod CC-BY
+  proven); scripts/upload_video.py (permanent GitHub media-branch links, verify HTTP 200);
   scripts/dispatch_email.py (1:1-square-primary buttons; omit --temporary, links are permanent);
   scripts/caption_check.py + config/linkedin_caption_rubric.yaml; scripts/make_review_sheets.py
   (contact sheets + motion filmstrips); scripts/build_evidence.py (the panel pack, sampled from the
@@ -1421,10 +1421,9 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
       is fixed IN THE PLAN (re-invoke vo-director with the diagnosis), then re-synth; never ship one.
    Target 55s (hard acceptance band 50 to 58s, so the film stays under a minute); if slow, TRIM THE SCRIPT (build_scenes.py retimes from vo_lines.json). Build
    scenes in parallel while takes cook. Disclose the SynthID watermark in the draft.
-2. **MUSIC + SFX.** Compose the bed: `python scripts/get_music.py --mood <mood> --out out/dispatch/music_bed.wav`
-   (the mood is the Phase 3.5 stance through `angle_to_mood`; with no --mood it reads the angle). It
-   writes an original score from scripts/house_music.py and music_credit.json; the credit goes in the
-   draft and the end card as always. NO THIRD-PARTY MUSIC, EVER (owner, December 3rd, 2026): a Pinterest video was muted for copyright because its Kevin MacLeod CC BY bed matched a fingerprint claim, and any library track (Pixabay, FMA, ccMixter, Incompetech, archive.org, a platform's own library) can be claimed the same way whatever its licence. Never download, add or pass any recorded music. SFX from the VARIANT FOLEY BANK (assets/sfx via scripts/sfx_bank.py,
+2. **MUSIC + SFX.** Map the Phase 3.5 stance through `angle_to_mood` in config/music_sources.yaml
+   and source ONE fresh track with that mood and a NAMED composer (get_music.py; never a recent
+   track; credit in the draft). SFX from the VARIANT FOLEY BANK (assets/sfx via scripts/sfx_bank.py,
    `resolve(kind, episode_seed=DATE)`, 6 sibling takes per kind; curated CC0 at
    assets/sfx/real/<kind>*.wav win). Motivated SFX on every beat (>=8 events, >=1 per shot),
    PERFORMED per event (owner, 2026-07-21): class gain tiers (hero ~-11 dBFS / standard ~-15 /
