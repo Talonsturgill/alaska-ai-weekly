@@ -568,6 +568,9 @@ class NewPlatformTests(unittest.TestCase):
         film = Path(self.dir.name) / 'film.mp4'
         film.write_bytes(b'film')
         self.film = [{'path': str(film), 'sha256': rest.file_hash(film)}]
+        cut = Path(self.dir.name) / rest.PINTEREST_FILM
+        cut.write_bytes(b'cut')
+        self.pinterest_film = [{'path': str(cut), 'sha256': rest.file_hash(cut)}]
         seconds = patch.object(rest, 'media_seconds', return_value=128.0)
         self.seconds = seconds.start()
         self.addCleanup(seconds.stop)
@@ -589,6 +592,8 @@ class NewPlatformTests(unittest.TestCase):
         kind = 'video' if routine == 'video' else 'photos'
         if media is None:
             media = self.film if kind == 'video' else self.slides[:5 if platform == 'pinterest' else 10]
+            if kind == 'video' and platform == 'pinterest' and user == 'alaska_ai':
+                media = self.pinterest_film
         if platform == 'pinterest':
             options.setdefault('pinterest_board_id', '987654321098765432')
         return {'repository': repo, 'edition_id': '2026-12-01', 'user': user, 'platform': platform,
@@ -630,6 +635,19 @@ class NewPlatformTests(unittest.TestCase):
 
     def alaska_routes(self):
         return [route for route in self.routes() if route[1] == 'alaska_ai']
+
+    def test_alaska_pinterest_video_is_the_music_free_cut(self):
+        # Pinterest muted a pin over its CC BY music bed (owner, December 3rd, 2026). Every other
+        # platform keeps the track; Alaska Pinterest video must be the music-free cut.
+        for repo, user, routine in self.alaska_routes():
+            for media in (self.film, self.pinterest_film + self.film):
+                with self.subTest(repo=repo), self.assertRaises(ValueError):
+                    m = self.post('pinterest', repo, user, routine, media=media)
+                    m['media_type'] = 'video'
+                    rest.build(m)
+            for platform in ('threads', 'bluesky', 'telegram'):
+                if routine == 'video':
+                    rest.build(self.post(platform, repo, user, routine))
 
     def test_bluesky_reply_carries_the_site_link(self):
         for repo, user, routine in self.alaska_routes():

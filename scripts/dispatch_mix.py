@@ -807,6 +807,48 @@ def ambience_self_test():
     return 1 if bad else 0
 
 
+PINTEREST_AUDIO = "master_no_music.wav"
+
+
+def pinterest_audio(voice_stem, background_stem):
+    """The same mix with the music bed left out, for the Pinterest cut alone (owner, December 3rd,
+    2026). Pinterest matched the CC BY Kevin MacLeod bed in a pin and muted it. Every other platform
+    keeps the track and its credit, so master.wav is untouched; this writes a second file from the
+    same voice and effects stems, mastered to the same loudness and true peak. A failure here never
+    fails the film: scripts/pinterest_cut.py then finds no file and Pinterest is skipped."""
+    out = os.path.join(AUD, PINTEREST_AUDIO)
+    premix = os.path.join(AUD, "premix_no_music.wav")
+    try:
+        if os.path.exists(out):
+            os.remove(out)
+        from speech_priority import mix_files
+        mix_files(voice_stem, background_stem, premix, os.path.join(AUD, "speech_priority_no_music.json"), SR, FF)
+        p = subprocess.run([FF, "-i", premix, "-af", "loudnorm=I=-14:TP=-2.0:LRA=7:print_format=json",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        a = json.loads(re.search(r"\{[^{}]*input_i[^{}]*\}", p.stderr, re.S).group(0))
+        ln = (f"loudnorm=I=-14:TP=-2.0:LRA=11:linear=true"
+              f":measured_I={a['input_i']}:measured_TP={a['input_tp']}"
+              f":measured_LRA={a['input_lra']}:measured_thresh={a['input_thresh']}"
+              f":offset={a['target_offset']}")
+        for restore in (1.0, 0.6, 0.2, -0.2):
+            run([FF, "-y", "-i", premix, "-af",
+                 f"{ln},volume=-0.4dB,alimiter=limit=0.6:attack=0.5:release=40:level=false,volume={restore}dB",
+                 "-ar", str(SR), "-ac", "2", out])
+            chk = subprocess.run([sys.executable, os.path.join(HERE, "mix_aac_check.py"), "--wav", out,
+                                  "--report", os.path.join(AUD, "aac_check_no_music.json")],
+                                 capture_output=True, text=True)
+            if chk.returncode == 0:
+                break
+        print("wrote", out, "(Pinterest cut, no music bed)")
+    except (Exception, SystemExit) as exc:
+        if os.path.exists(out):
+            os.remove(out)
+        print(f"dispatch_mix: Pinterest no-music audio SKIPPED ({exc}); Pinterest will be skipped today")
+    finally:
+        if os.path.exists(premix):
+            os.remove(premix)
+
+
 def main():
     if sys.argv[1:2] == ["--ambience-self-test"]:
         sys.exit(ambience_self_test())
@@ -1130,6 +1172,7 @@ def main():
                                  f"audio_arc.ambience / ambience_level so the room plays through it")
     priority["master_sha256"] = audio_sha(master)
     json.dump(priority, open(report_path, "w"), indent=2, allow_nan=False)
+    pinterest_audio(voice_stem, background_stem)
     os.remove(premix)
     os.remove(voice_stem)
     os.remove(background_stem)
