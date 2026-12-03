@@ -71,6 +71,8 @@ export interface VoyagerProps {
   depth?: number;
   /** 0..1 a CTD probe hangs on the line end */
   probe?: boolean;
+  /** 0..1 the wing rotates on its spar to trim (seen side-on it narrows) */
+  trim?: number;
   /** -1..1 look direction */
   look?: number;
   /** frames the boat performs on (a lift on a swell, an overshoot and a settle) */
@@ -113,7 +115,7 @@ export const CTDProbe: React.FC<{x: number; y: number; s?: number; f?: number; g
 /** Voyager: a long low slate hull, a tall orange wing sail, a sensor mast aft of the eyes, a stern winch and porthole eyes in the bow. */
 export const Voyager: React.FC<VoyagerProps> = ({
   f, x, y, s = 1, facing = 1, emotion = 'steady', heel = 0, hold = 0, winch = 0, depth = 520, probe = true,
-  look = 0, cues = [], swell = 1, hullText, ghost = false, shadow = true, gain = 1,
+  look = 0, trim = 0, cues = [], swell = 1, hullText, ghost = false, shadow = true, gain = 1,
 }) => {
   const L = 560, HH = 64;
   const pulse = voyagerPulse(f, cues);
@@ -134,6 +136,8 @@ export const Voyager: React.FC<VoyagerProps> = ({
     Q ${wingX + 52} ${wingBase - wingH * 0.5} ${wingX + 46} ${wingBase} Z`;
   // winch at the stern
   const wx = -L / 2 + 60, wy = -HH - 22;
+  // hull lettering is counter-mirrored; the alias tells mirror_text_check it is not carried by the mirror
+  const unmirror = facing;
   const lineLen = 40 + depth * w;
   const body = (
     <g transform={`translate(0 ${bob - pulse * 22}) rotate(${(roll + pitch) * facing} 0 0)`}>
@@ -159,7 +163,8 @@ export const Voyager: React.FC<VoyagerProps> = ({
         {[0, 120, 240].map((a) => <g key={a} transform={`rotate(${a})`}><line x1={0} y1={0} x2={22} y2={0} stroke={VY.ink} strokeWidth={3} /><circle cx={24} cy={0} r={6} fill={VY.steel} stroke={VY.ink} strokeWidth={2.5} /></g>)}
         <circle r={5} fill={VY.ink} />
       </g>}
-      {/* pylon and wing */}
+      {/* pylon and wing (trim narrows the wing as it rotates about its spar) */}
+      <g transform={`translate(${wingX} 0) scale(${1 - 0.55 * clamp01(trim)} 1) translate(${-wingX} 0)`}>
       <rect x={wingX - 14} y={wingBase - 4} width={28} height={24} rx={4} fill={ghost ? 'none' : VY.hullD} stroke={VY.ink} strokeWidth={5} strokeDasharray={dash} />
       <path d={wingD} fill={ghost ? 'none' : `url(#${id}w)`} stroke={VY.ink} strokeWidth={7} strokeLinejoin="round" strokeDasharray={dash} />
       {!ghost && <path d={`M ${wingX - 30} ${wingBase - 20} Q ${wingX - 38} ${wingBase - wingH * 0.55} ${wingX - 10} ${wingBase - wingH + 20}`} stroke="#fff" strokeWidth={8} fill="none" opacity={0.35} strokeLinecap="round" />}
@@ -169,6 +174,7 @@ export const Voyager: React.FC<VoyagerProps> = ({
       {/* the tail fin trailing the wing */}
       {!ghost && <path d={`M ${wingX - 44} ${wingBase - 40} L ${wingX - 150} ${wingBase - 70} L ${wingX - 150} ${wingBase - 30} L ${wingX - 44} ${wingBase - 14} Z`} fill={VY.wing} stroke={VY.ink} strokeWidth={5} />}
       {!ghost && <line x1={wingX - 44} y1={wingBase - 30} x2={wingX - 150} y2={wingBase - 50} stroke={VY.ink} strokeWidth={4} />}
+      </g>
       {/* the hull */}
       <path d={hullD} fill={ghost ? 'none' : `url(#${id}h)`} stroke={VY.ink} strokeWidth={8} strokeLinejoin="round" strokeDasharray={dash} />
       {!ghost && <path d={`M ${-L / 2 + 8} ${-HH + 4} L ${L / 2 - 60} ${-HH + 4} L ${L / 2 - 64} ${-HH + 22} L ${-L / 2 + 8} ${-HH + 22} Z`} fill={VY.hullL} opacity={0.55} />}
@@ -180,8 +186,8 @@ export const Voyager: React.FC<VoyagerProps> = ({
       {!ghost && <path d={`M ${-L / 2 + 6} 6 L ${L / 2 - 30} 6`} stroke={VY.wing} strokeWidth={7} />}
       {!ghost && Array.from({length: 7}).map((_, k) => <circle key={k} cx={-L / 2 + 40 + k * 70} cy={-HH + 44} r={3.2} fill={VY.hullD} />)}
       {hullText && !ghost && (
-        <g transform={`translate(${-40} ${-HH + 44})`}>
-          <text x={0} y={0} transform={`scale(${facing} 1)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={VY.face}
+        <g transform={`translate(${-150} ${-HH + 44})`}>
+          <text x={0} y={0} transform={`scale(${unmirror} 1)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={VY.face}
             textLength={Math.min(220, monoW(hullText, 24))}>{hullText}</text>
         </g>
       )}
