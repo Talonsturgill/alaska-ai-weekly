@@ -970,6 +970,20 @@ story), and then only framed as an update. `leads` are the uncovered tracker fin
 newest. They are ONE input among many: weigh them against the beat sweep, never make them the
 whole slate, and never pick one just because it is on the list. ALASKA ONLY.
 
+WHAT ALASKA AI VIEWERS WATCH (owner, 2026-12-03, "view driven development"). WebFetch
+`https://alaskaaihq.com/views.json` with the coverage file. The daily carousels run writes it from
+Upload-Post's per-post numbers for the alaska_ai profile: each platform's `winners` and `losers` by
+beat, hook, length, format and time of day, with lift against that platform's own 30-day median at
+the same post age, and `today.mode`. Use it only as a TIE-BREAK in Phase 3 and in the hook, never
+over an editorial gate: among stories that pass every gate, prefer a winning beat on the platforms
+that carry the views (`platform_share_of_views`), and lead the hook in a winning hook style (a hard
+number or a named actor up front usually wins, a flat statement loses). On an `explore` day test ONE
+lever that has no proven result instead, so the loop keeps learning. Every rule still holds: the
+film stays under a minute, sourcing and fact-check are unchanged, and a loser is never a reason to
+skip a story that matters to Alaska. Record the call in the retro as `views: <mode>, <lever>, <value>`.
+If the fetch fails or `updated` is older than 3 days, carry on without it and say so in the retro.
+ALASKA ONLY.
+
 ## PHASE 2: SOVEREIGN FACT-CHECK (hard gate)  (`run_cost.py phase factcheck`)
 
 One or two independent adversarial validators try to BREAK each candidate's claims: every
