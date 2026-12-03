@@ -1333,7 +1333,9 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   Since 2026-11-11 it also runs `scripts/board_claims_check.py`: every beat with a plate carries
   `claims`, the claims.json ids it shows (`["narration"]` for a framing line that asserts nothing),
   and a status word on a plate (CLOSED, APPROVED, VALIDATED, NOW SERVING) must be said by a cited
-  claim. Read its `[board-claims-note]` lines before the critics do. Since 2026-11-17 a beat whose
+  claim. Read its `[board-claims-note]` lines before the critics do; one names an ending staged
+  where the subject left from (its berth, dock or named port) when no claim says where it ended (12-03).
+  Since 2026-11-17 a beat whose
   plate or phrase carries a percentage and whose `shows` draws a share states it as a ratio ("6 of
   10 cards", "4 in 20 out of step") within 10 points of that percentage; "most" or a bare count
   fails. The scene draws exactly that ratio. Since 2026-11-19 an "N of M" on a VO line's plates

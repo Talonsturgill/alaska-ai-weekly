@@ -31,6 +31,12 @@ mechanical, so they run before a critic is spent:
         the 11-19 cut-1 hard blocker, 69 RUNNING then OF 3,648 beside 400 installed, 69 operational).
   NOTE  the plate's content words found in none of its cited claims, for the author to read before
         the critics do. Advisory: framing words (ASKED, SAYS, POST) are legitimate.
+  NOTE  (machine pass 2026-12-03, queue ending-implies-location) the LAST shot is staged at the
+        place a claim says the subject left from (a named place after from / out of / left, a berth,
+        dock, slip, hangar or home port, in the shot's stage, means or drawn action) while no claim says where the
+        subject ended (returned, came back, arrived, recovered, docked). An ending is a claim about
+        where the story stopped: on 12-03 Gate 0B blocked the boat on the horizon at its berth ("still
+        out there") and the editor hard-blocked the empty berth with tally marks ("never came back").
 
     python3 scripts/board_claims_check.py [storyboard.json] [claims.json]
     python3 scripts/board_claims_check.py --self-test
@@ -192,7 +198,40 @@ def analyze(sb, claims):
                 notes.append(f"beat {bid} plate {ann!r}: {', '.join(w.upper() for w in loose)} in none of "
                              f"{', '.join(x for x in cited if x in by_id)}")
     problems += denominator_problems(sb, by_id)
+    notes += ending_notes(sb, by_id)
     return {"problems": problems, "notes": notes, "checked": checked, "skipped": ""}
+
+
+DEPART_RE = re.compile(r"\b(?:from|out of|left|departed|departing|leaving)\s+((?:[A-Z][\w'.-]*\s?){1,3})")
+HOME_RE = re.compile(r"\b(berth|dock|slip|mooring|home port|homeport|hangar|pier|quay|harbou?r|marina|launch ramp)\b", re.I)
+ARRIVE_RE = re.compile(r"\b(returned|returns|came back|comes back|arrived|arrives|recovered|docked|"
+                       r"ended (?:in|at|up)|back (?:in|at) (?:port|the|its|[A-Z]))\b")
+
+
+def ending_notes(sb, by_id):
+    """NOTE when the last shot sits where the subject left from and no claim says where it ended."""
+    shots = sb.get("shots") or []
+    if len(shots) < 2:
+        return []
+    spoken = [str(c.get("spoken") or "") for c in by_id.values()]
+    places = {m.group(1).strip().rstrip(",.").split(",")[0] for t in spoken for m in DEPART_RE.finditer(t)}
+    places = {p for p in places if p.lower() not in STOP}
+    if not places or any(ARRIVE_RE.search(t) for t in spoken):
+        return []
+    last = shots[-1]
+    lid = last.get("id")
+    beats = [b for b in sb.get("beats") or [] if b.get("shot") == lid]
+    # the staging only: stage, means, subject and action, never the plate text a beat prints
+    text = " ".join(str(last.get(k) or "") for k in ("stage", "means", "centered")) + " " + " ".join(
+        str((b.get("draw") or {}).get(k) or "") for b in beats for k in ("subject", "action"))
+    why = [p for p in sorted(places) if p.lower() in text.lower()]
+    why += sorted({m.group(1).lower() for m in HOME_RE.finditer(text)})
+    if not why:
+        return []
+    return [f"shot {lid} (the ending) is staged at {', '.join(why)}, where the claims say the subject left "
+            f"from ({', '.join(sorted(places))}), and no claim says where it ended. An empty berth reads "
+            "\"never came back\" and a boat at it reads \"came home\": end on the work itself, or cite the "
+            "claim that says where it stopped"]
 
 
 def denominator_problems(sb, by_id):
@@ -280,6 +319,23 @@ def _self_test():
             ("69 RUNNING then OF 400 INSTALLED passes (11-19 shipped)",
              dboard("69 RUNNING · PER THE CONTRACTOR", "OF 400 INSTALLED · 3,648 PLANNED"), 0)]:
         got = analyze(sb, c45)["problems"]
+        cases.append((name, sb, want))
+        if len(got) != want:
+            bad.append(f"{name}: got {len(got)} {got}")
+    dep = {"claims": [{"id": "c1", "spoken": "Saildrone launched its Voyager from Dutch Harbor, Alaska."},
+                      {"id": "c13", "spoken": "Going back to port can take a long time, Saildrone says."}]}
+    def eboard(last_stage, last_shows=""):
+        return {"run_date": "2026-12-03", "shots": [{"id": 1, "stage": "dawn-harbor-chart"},
+                                                     {"id": 2, "stage": last_stage}],
+                "beats": [{"id": 1, "shot": 2, "draw": {"subject": "the scene", "action": last_shows,
+                                                         "annotation": "3 MONTHS OUT OF DUTCH HARBOR"}}]}
+    for name, sb, cl, want in [
+            ("12-03 0D ending: empty home berth with tally marks", eboard("dutch-harbor-home-berth", "tally marks on the empty berth"), dep, 1),
+            ("12-03 shipped ending: at sea under the moon", eboard("night-sea-moon", "the glade on the swell"), dep, 0),
+            ("the plate naming the place is not staging", eboard("night-sea-moon", "the boat holds station"), dep, 0),
+            ("a claim says it came back", eboard("dutch-harbor-home-berth"),
+             {"claims": dep["claims"] + [{"id": "c2", "spoken": "It returned to Dutch Harbor in October."}]}, 0)]:
+        got = [n for n in analyze(sb, cl)["notes"] if "(the ending)" in n]
         cases.append((name, sb, want))
         if len(got) != want:
             bad.append(f"{name}: got {len(got)} {got}")

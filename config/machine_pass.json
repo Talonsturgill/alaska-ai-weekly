@@ -1,17 +1,17 @@
 {
   "last_pass": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "shipped": [
-      "suit-figure-rigid-held and seated-suit-rest-hands-pinned (engine advance d126742): lib Suit talk channel, a hand lifts, opens and returns every 66 frames, standing and seated; suit_hold_check --talk PASS on judge-length strips",
-      "cloned-suit-row (977a9f6): figure_rig_check notes a Suit row varying only coat",
-      "restage-head-height-collision (1b492ad): label_footprint_check fails a prop over a Suit's face for 0.5 s",
-      "vo-hook-vs-outro-framing (214c18e): Gate 0F stamp refuses a count phrased two ways at open and close",
-      "week_digest short axis keys (3d9fd45): short lowercase keys map to rubric axes"
+      "puffin-reads-penguin (engine advance): lib Puffin bill, eye ring, collar and feet rebuilt, and lib Gull added (fly or perch), proved on the SeabirdLook stand",
+      "incompetech-unreachable: all 33 pool tracks carry a sized archive.org mirror and get_music falls through to it, refusing a wrong-size file",
+      "ending-implies-location: Gate 0A board-claims note when the last shot is staged at the departure place and no claim says where the subject ended",
+      "caption-rounds-double-record: caption_rounds record refuses a card identical to the last recorded round",
+      "repeated words on a plate and in the art (digest theme): new advisory repeat_text_check as a make_cut NOTE step"
     ],
     "escalated": [
-      "heldtravel-cast-smudge: five-item cap, next measure cast vs HeldProp rest on cream paper",
-      "gate0-critic-rounds cap (owner decision, still open)",
-      "caption-scorer-hair-under-bar (owner decision on the caption bar, still open)"
+      "gate0-critic-rounds cap (owner decision, still open, repeat 15)",
+      "heldtravel-cast-smudge: not reached, five-item cap",
+      "caption-scorer-hair-under-bar (owner decision, still open)"
     ]
   },
   "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py."

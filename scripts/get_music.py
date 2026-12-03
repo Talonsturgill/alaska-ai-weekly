@@ -27,6 +27,24 @@ def download(url, dst):
     origin = f"{urlparse(url).scheme}://{urlparse(url).netloc}/"
     r = sh(["curl", "-sSL", "--max-time", "240", "-A", "Mozilla/5.0", "-e", origin, "-o", dst, url])
     return r.returncode == 0 and os.path.exists(dst) and os.path.getsize(dst) > 50_000
+def fetch_track(track, dst, get=None):
+    """Download the track from `url`, then from `mirror` (machine pass 2026-12-03, incompetech-unreachable:
+    incompetech.com reset every connection and the run sourced its bed by hand). A pool entry's
+    `size_bytes` is the measured length of the one true file; a download of any other size is refused,
+    so the mirror can't credit one title while playing another. Returns the url that delivered, or ""."""
+    get = get or download
+    want = int(track.get("size_bytes") or 0)
+    for url in [u for u in (track.get("url"), track.get("mirror")) if u]:
+        if os.path.exists(dst):
+            os.remove(dst)
+        if not get(url, dst):
+            print(f"download failed: {url}", file=sys.stderr)
+            continue
+        if want and os.path.getsize(dst) != want:
+            print(f"size {os.path.getsize(dst)} != size_bytes {want}, not this track: {url}", file=sys.stderr)
+            continue
+        return url
+    return ""
 def to_wav(src, out, cap=180):
     r = sh(["ffmpeg", "-y", "-t", str(cap), "-i", src, "-ac", "2", "-ar", "44100", out])
     return r.returncode == 0 and os.path.exists(out) and dur(out) >= 20.0
@@ -136,7 +154,33 @@ def kept_credit(path, url):
         return str(prev.get("credit", "")).strip()
     return ""
 
+def _self_test():
+    """Hermetic: a dead primary falls through to the mirror; a wrong-size mirror is refused; every pool
+    entry with a mirror carries its size."""
+    import yaml
+    pool = (yaml.safe_load(open(_POOL)) or {}).get("pool", [])
+    bad = [t["title"] for t in pool if "incompetech.com" in str(t.get("url")) and not (t.get("mirror") and t.get("size_bytes"))]
+    assert not bad, f"incompetech pool entries without a sized mirror: {bad}"
+    d = tempfile.mkdtemp()
+    dst = os.path.join(d, "t.mp3")
+    def fake(sizes):
+        def get(url, p):
+            if sizes.get(url) is None:
+                return False
+            open(p, "wb").write(b"x" * sizes[url]); return True
+        return get
+    t = {"url": "https://incompetech.example/a.mp3", "mirror": "https://archive.example/a.mp3", "size_bytes": 60000}
+    assert fetch_track(t, dst, fake({t["mirror"]: 60000})) == t["mirror"]
+    assert fetch_track(t, dst, fake({t["url"]: 60000, t["mirror"]: 60000})) == t["url"]
+    assert fetch_track(t, dst, fake({t["mirror"]: 70000})) == ""
+    assert fetch_track({"url": t["url"]}, dst, fake({t["url"]: 70000})) == t["url"]
+    print(f"get_music self-test: PASS (dead url falls through to the mirror, a wrong-size file is refused, "
+          f"{len(pool)} pool entries all carry a sized mirror)")
+    return 0
+
 def main():
+    if "--self-test" in sys.argv:
+        sys.exit(_self_test())
     ap = argparse.ArgumentParser()
     ap.add_argument("--url"); ap.add_argument("--title", default=""); ap.add_argument("--composer", default="")
     ap.add_argument("--license", default=""); ap.add_argument("--source", default=""); ap.add_argument("--credit", default="")
@@ -151,15 +195,19 @@ def main():
     if a.pool or not a.url:
         t = pool_pick(a.mood)
         if not t: print("no pool track available", file=sys.stderr); sys.exit(2)
-        track = {k: t.get(k, "") for k in ("url", "title", "composer", "license", "source", "credit")}
+        track = {k: t.get(k, "") for k in ("url", "mirror", "size_bytes", "title", "composer", "license", "source", "credit")}
         print(f"(pool fallback: {track['title']})", file=sys.stderr)
     else:
         track = dict(url=a.url, title=a.title, composer=a.composer, license=a.license, source=a.source, credit=a.credit)
     tmp = tempfile.mktemp(suffix=os.path.splitext(track["url"])[1] or ".mp3")
-    if not download(track["url"], tmp):
-        print("download failed: " + track["url"], file=sys.stderr); sys.exit(1)
+    got = fetch_track(track, tmp)
+    if not got:
+        print("download failed from every source: " + track["url"], file=sys.stderr); sys.exit(1)
+    if got != track["url"]:
+        print(f"(mirror used: {got})", file=sys.stderr)
+    track["fetched_from"] = got
     if not to_wav(tmp, a.out):
-        print("not valid audio / convert failed: " + track["url"], file=sys.stderr); sys.exit(1)
+        print("not valid audio / convert failed: " + got, file=sys.stderr); sys.exit(1)
     # 11-28: rebuilding the bed for the same track recomputed a differently worded credit, the end card
     # still painted the old one, and credits_check failed in preflight. Same url, no --credit: keep it.
     credit_path = os.path.join(os.path.dirname(os.path.abspath(a.out)), "music_credit.json")
