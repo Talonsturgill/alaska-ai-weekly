@@ -143,6 +143,12 @@ def record(card_path, post=POST, ledger=LEDGER, rubric=RUBRIC):
     scores = card_scores(card, weights)
     r = {"sha": hashlib.sha256(text.encode()).hexdigest(), "text": text, "scores": scores,
          "total": total(scores, weights), "hard_fails": list(card.get("hard_fails") or [])}
+    last = data["rounds"][-1] if data["rounds"] else None
+    if last and (last["sha"], last["scores"], last["hard_fails"]) == (r["sha"], r["scores"], r["hard_fails"]):
+        # 2026-12-03: round 1 recorded twice (stdin, then the file) read "round 4 of 5" after three
+        # real rounds and spent a cycle of the rubric's cap. Same text, same card is not a round.
+        raise ValueError(f"refused: this card and post.txt are identical to round {len(data['rounds'])}, "
+                         "already recorded; rescore after a rewrite, not the same round twice")
     data["rounds"].append(r)
     r["target"] = pick_target(data["rounds"], thr, weights)
     save(data, ledger)
@@ -288,6 +294,13 @@ def _self_test():
         # the 10-11 shape: Hook is the weighted shortfall; hashtags a little low too
         d = rnd({hook: 7.5, tags: 8.0, pov: 8.0}, "v1")
         assert d["rounds"][-1]["target"] == hook, d["rounds"][-1]["target"]
+        # the 12-03 double record: the same card on the same text is refused and the ledger is unchanged
+        try:
+            record(card, post, ledger)
+            raise AssertionError("a duplicate round was recorded")
+        except ValueError as exc:
+            assert "identical to round 1" in str(exc), exc
+        assert len(load(ledger)["rounds"]) == 1
         # the scorer hops to hashtags as "weakest", but Hook is still the biggest weighted shortfall: keep it
         d = rnd({hook: 7.6, tags: 7.4, pov: 8.0}, "v2")
         assert d["rounds"][-1]["target"] == hook
@@ -325,7 +338,7 @@ def _self_test():
         assert verify(os.path.join(tmp, "absent.json"), ledger)[0] == 0
         print("caption_rounds self-test: PASS (target = largest weighted shortfall, held until it stalls twice; "
               f"STOP at the rubric's {cap} cycles with the best clean round; hard fails never capped; "
-              "brief names the Hook pattern and the shipped cards' lowest criteria; verify refuses an unrecorded final card)")
+              "a duplicate card on unchanged text refused; brief names the Hook pattern and the shipped cards' lowest criteria; verify refuses an unrecorded final card)")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

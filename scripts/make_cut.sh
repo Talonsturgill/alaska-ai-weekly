@@ -96,6 +96,10 @@ step caption_band      2 python3 scripts/caption_band_check.py
 # lettered={false}. Reads the episode source only.
 step plate_scale       2 python3 scripts/plate_scale_check.py
 step say_it_show_it    2 python3 scripts/say_it_show_it_check.py
+# Machine pass 2026-12-03 (digest: the same words on a plate and in the art, 11-21, 11-25, 12-01, 12-03,
+# named by every seat). Advisory: a NOTE per scene where a plate repeats a drawn label, two plates match,
+# or one segment sits on three surfaces. Keep the words in one place before the render, not after a panel.
+step repeat_text       0 python3 scripts/repeat_text_check.py
 # Machine pass 2026-10-22, a repeat offender (10-21, 10-22 twice). These four read only the episode
 # source and episode_props.json, yet ran only inside preflight, after the render. The 10-22 re-cut
 # lost a 24 minute render to an 11 px plate overlap and a plate 6 px past the crop margin, both

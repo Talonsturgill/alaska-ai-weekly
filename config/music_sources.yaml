@@ -7,6 +7,12 @@
 #
 # Always put the track's `credit` line in the Gmail draft.
 pool:
+  # MIRRORS ADDED 2026-12-03 machine pass (incompetech-unreachable: incompetech.com reset every
+  # connection, curl 35, and the run had to find a bed by hand). Each `mirror` is the same file in
+  # the archive.org item abook-music-incompetech-cc-by-4.0 (or -b), CC BY 4.0, measured that day
+  # byte for byte against incompetech's Content-Length (`size_bytes`). get_music.py tries `url`, then
+  # `mirror`, and refuses a download whose size differs from `size_bytes`, so a mirror can never
+  # credit one track while playing another.
   # ADDED 2026-11-28 machine pass (music-pool-drained, repeat 4: the curious/wonder branch fell back to a
   # track played inside 30 days on 11-18, 11-25, 11-27 and 11-28). Five at once, each downloaded in full and
   # measured with ffprobe: Clean Soul 306.7 s, Ascending the Vale 247.6 s, Gymnopedie No 1 187.1 s, Meditation Impromptu 02 249.1 s, Silver Blue Light 350.1 s.
@@ -14,6 +20,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clean%20Soul.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Clean%20Soul.mp3"
+    size_bytes: 12271405
     license: "CC BY 4.0"
     credit: '"Clean Soul" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     duration_s: 306.7
@@ -22,6 +30,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ascending%20the%20Vale.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Ascending%20the%20Vale.mp3"
+    size_bytes: 7926743
     license: "CC BY 4.0"
     credit: '"Ascending the Vale" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     duration_s: 247.6
@@ -30,6 +40,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Gymnopedie%20No%201.mp3"
+    size_bytes: 7487656
     license: "CC BY 4.0"
     credit: '"Gymnopedie No 1" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     duration_s: 187.1
@@ -38,6 +50,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2002.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Meditation%20Impromptu%2002.mp3"
+    size_bytes: 8261798
     license: "CC BY 4.0"
     credit: '"Meditation Impromptu 02" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     duration_s: 249.1
@@ -46,6 +60,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Silver%20Blue%20Light.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Silver%20Blue%20Light.mp3"
+    size_bytes: 14004669
     license: "CC BY 4.0"
     credit: '"Silver Blue Light" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     duration_s: 350.1
@@ -55,6 +71,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreams%20Become%20Real.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Dreams%20Become%20Real.mp3"
+    size_bytes: 13124519
     license: "CC BY 4.0"
     credit: '"Dreams Become Real" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [wonder, curious, dreamy, hopeful]
@@ -62,6 +80,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lightless%20Dawn.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Lightless%20Dawn.mp3"
+    size_bytes: 15197957
     license: "CC BY 4.0"
     credit: '"Lightless Dawn" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [ambient, cold, vast, reflective, glacial]
@@ -69,6 +89,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Echoes%20of%20Time%20v2.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Echoes%20of%20Time%20v2.mp3"
+    size_bytes: 11408320
     license: "CC BY 4.0"
     credit: '"Echoes of Time v2" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [epic, hopeful, cinematic, reflective, wonder]
@@ -76,6 +98,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Anguish.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Anguish.mp3"
+    size_bytes: 7653395
     license: "CC BY 4.0"
     credit: '"Anguish" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [tense, somber, dark, urgent]
@@ -83,6 +107,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Descent.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-The%20Descent.mp3"
+    size_bytes: 7672813
     license: "CC BY 4.0"
     credit: '"The Descent" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [dark, ominous, deep, ambient]
@@ -100,6 +126,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hidden%20Agenda.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Hidden%20Agenda.mp3"
+    size_bytes: 5404137
     license: "CC BY 4.0"
     credit: '"Hidden Agenda" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [newsy, driving, mysterious, sneaky]
@@ -107,6 +135,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Aretes.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Aretes.mp3"
+    size_bytes: 11203429
     license: "CC BY 4.0"
     credit: '"Aretes" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [wonder, curious, calm, hopeful]
@@ -114,6 +144,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Life%20of%20Riley.mp3"
+    size_bytes: 7533831
     license: "CC BY 4.0"
     credit: '"Life of Riley" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [uplifting, hopeful, warm, celebratory, playful]
@@ -121,6 +153,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Easy%20Lemon.mp3"
+    size_bytes: 5057420
     license: "CC BY 4.0"
     credit: '"Easy Lemon" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [curious, light, wry, delicate, warm]
@@ -128,6 +162,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreamer.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Dreamer.mp3"
+    size_bytes: 6532428
     license: "CC BY 4.0"
     credit: '"Dreamer" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [reflective, warm, gentle, pondering]
@@ -135,6 +171,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lasting%20Hope.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Lasting%20Hope.mp3"
+    size_bytes: 5866781
     license: "CC BY 4.0"
     credit: '"Lasting Hope" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [hopeful, warm, uplifting, gentle]
@@ -142,6 +180,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Floating%20Cities.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Floating%20Cities.mp3"
+    size_bytes: 5892113
     license: "CC BY 4.0"
     credit: '"Floating Cities" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [wonder, curious, hopeful, inspiring]
@@ -149,6 +189,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Investigations.mp3"
+    size_bytes: 3745876
     license: "CC BY 4.0"
     credit: '"Investigations" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [newsy, driving, pondering, mysterious]
@@ -156,6 +198,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Wallpaper.mp3"
+    size_bytes: 8804339
     license: "CC BY 4.0"
     credit: '"Wallpaper" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [curious, light, quirky, gentle]
@@ -163,6 +207,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Monkeys%20Spinning%20Monkeys.mp3"
+    size_bytes: 5005207
     license: "CC BY 4.0"
     credit: '"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [playful, comedic, bouncy, light]
@@ -170,6 +216,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Scheming%20Weasel%20faster.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Scheming%20Weasel%20faster.mp3"
+    size_bytes: 3664410
     license: "CC BY 4.0"
     credit: '"Scheming Weasel" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [sneaky, comedic, mischievous]
@@ -177,6 +225,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Carefree.mp3"
+    size_bytes: 6566713
     license: "CC BY 4.0"
     credit: '"Carefree" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [warm, upbeat, friendly, hopeful]
@@ -184,6 +234,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Wholesome.mp3"
+    size_bytes: 14556390
     license: "CC BY 4.0"
     credit: '"Wholesome" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [warm, hopeful, gentle, celebratory]
@@ -191,6 +243,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Inspired.mp3"
+    size_bytes: 9156393
     license: "CC BY 4.0"
     credit: '"Inspired" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [uplifting, hopeful, bright, celebratory]
@@ -198,6 +252,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frost%20Waltz.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Frost%20Waltz.mp3"
+    size_bytes: 5526812
     license: "CC BY 4.0"
     credit: '"Frost Waltz" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [wonder, delicate, wintry, curious]
@@ -205,6 +261,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Volatile%20Reaction.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Volatile%20Reaction.mp3"
+    size_bytes: 5293585
     license: "CC BY 4.0"
     credit: '"Volatile Reaction" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [driving, urgent, tense, newsy]
@@ -212,6 +270,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast%20-%20Elevator.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Local%20Forecast%20-%20Elevator.mp3"
+    size_bytes: 7570404
     license: "CC BY 4.0"
     credit: '"Local Forecast - Elevator" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [wry, deadpan, bureaucratic, comedic]
@@ -219,6 +279,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Thinking%20Music.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Thinking%20Music.mp3"
+    size_bytes: 6270785
     license: "CC BY 4.0"
     credit: '"Thinking Music" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [curious, quirky, pondering]
@@ -226,6 +288,8 @@ pool:
     composer: "Kevin MacLeod"
     source: "incompetech.com"
     url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Amazing%20Plan.mp3"
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Amazing%20Plan.mp3"
+    size_bytes: 3485696
     license: "CC BY 4.0"
     credit: '"Amazing Plan" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [scheming, deadpan, caper, wry]
@@ -242,6 +306,8 @@ pool:
     composer: Kevin MacLeod
     source: incompetech.com
     url: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deep%20Haze.mp3
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Deep%20Haze.mp3"
+    size_bytes: 4885001
     license: CC BY 4.0
     credit: '"Deep Haze" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [wonder, ambient, pondering, deep, curious]
@@ -249,6 +315,8 @@ pool:
     composer: Kevin MacLeod
     source: incompetech.com
     url: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Note%20Two.mp3
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Long%20Note%20Two.mp3"
+    size_bytes: 18641758
     license: CC BY 4.0
     credit: '"Long Note Two" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [delicate, pondering, reflective, curious]
@@ -259,6 +327,8 @@ pool:
     composer: Kevin MacLeod
     source: incompetech.com
     url: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ice%20Flow.mp3
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Ice%20Flow.mp3"
+    size_bytes: 5695952
     license: CC BY 4.0
     credit: '"Ice Flow" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [wonder, curious, wintry, delicate]
@@ -266,6 +336,8 @@ pool:
     composer: Kevin MacLeod
     source: incompetech.com
     url: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Light%20Thought%20var%201.mp3
+    mirror: "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Light%20Thought%20var%201.mp3"
+    size_bytes: 6501471
     license: CC BY 4.0
     credit: '"Light Thought var 1" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0'
     mood: [curious, pondering, light, delicate]

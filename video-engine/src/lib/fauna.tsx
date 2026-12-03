@@ -1021,36 +1021,105 @@ export const Puffin: React.FC<{
     <g transform={`translate(${x + waddle},${y}) scale(${scale * facing},${scale}) rotate(${waddle * 0.6})`}>
       <FormGradient id={id} t={t} />
       <ContactShadow cx={0} cy={2} rx={54} ry={12} opacity={0.3} blur={9} />
-      {/* orange feet */}
-      {[-16, 14].map((fx, i) => (
-        <path key={i} d={`M${fx},-6 l-8,8 l10,0 l-4,-8 l8,8 l6,-2 Z`} fill="#f08a2e" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
-      ))}
       {/* tuxedo body: black back, white front */}
       <path d="M-44,-64 q-10,-64 22,-96 q30,-28 62,-8 q26,18 24,62 q-2,44 -22,66 q-44,18 -74,-6 q-10,-8 -12,-18 Z"
         fill={`url(#${id})`} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-26,-58 q-6,-52 18,-76 q22,-18 38,-2 q18,20 14,54 q-4,38 -18,52 q-32,10 -52,-28 Z" fill="#f2f6f8" stroke={INK} strokeWidth={4} />
       <RimLight d="M-44,-64 q-10,-64 22,-96 q30,-28 62,-8" w={3.5} opacity={0.55} />
+      {/* big orange webbed feet, drawn OVER the belly and pointing forward (machine pass 2026-12-03:
+          the old feet sat under the body in shadow, and with no feet and a small beak the bird read
+          as a penguin at 0.6). Short orange shanks, then a three-toed web splayed toward the bill. */}
+      {[[-14, 0], [16, 1]].map(([fx, k]) => (
+        <g key={k} transform={`translate(${fx},-14)`}>
+          <path d="M-4,-10 l0,12 l8,0 l0,-12 Z" fill="#e8662a" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M-6,0 q14,-4 36,4 l-6,5 l4,5 q-18,4 -38,-2 q-4,-6 4,-12 Z" fill="#f2782c" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+          <path d="M2,4 l18,3 M2,8 l16,6" stroke="#b9471a" strokeWidth={2} strokeLinecap="round" />
+        </g>
+      ))}
       {/* stubby wing (fast whirr when flapping) */}
       <g transform={`translate(-30,-96) rotate(${wing})`}>
         <path d="M0,0 q-34,10 -44,38 q22,10 40,-4 q10,-16 4,-34 Z" fill={t.core} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       </g>
-      {/* head: white face disc + the BILL */}
+      {/* black collar: the band that parts the white face from the white breast (a penguin's white runs
+          straight up into its face; a puffin's does not) */}
+      <path d="M-14,-118 q30,12 62,-2 l2,14 q-34,14 -66,2 Z" fill={t.core} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+      {/* head: grey-white face disc + the BILL */}
       <g transform={`translate(18,-136) rotate(${tilt})`}>
         <circle r={34} fill={t.base} stroke={INK} strokeWidth={5.5} />
-        <circle cx={8} cy={2} r={24} fill="#f2f6f8" stroke={INK} strokeWidth={4} />
-        {/* oversized parrot bill: orange with a yellow ridge */}
-        <path d="M26,-8 q30,-8 44,6 q-8,22 -32,20 q-16,-2 -18,-14 q0,-8 6,-12 Z" fill="#f08a2e" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
-        <path d="M28,-10 q26,-6 40,6 l-6,5 q-16,-10 -34,-4 Z" fill="#ffd23e" stroke={INK} strokeWidth={3} />
-        {/* eye + the little horn tick */}
+        <circle cx={6} cy={4} r={25} fill="#e9edf0" stroke={INK} strokeWidth={4} />
+        {/* the puffin bill: a TALL laterally flat triangle as deep as the face, a grey-yellow base plate,
+            a red-orange blade with two pale grooves, and a yellow rosette at the gape */}
+        <g transform="translate(22,0) scale(1.22) translate(-22,0)">
+        <path d="M24,-24 q24,6 44,26 q-10,14 -44,22 q-6,-24 0,-48 Z" fill="#e4552c" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+        <path d="M24,-24 q9,2 14,5 q-4,22 0,40 q-7,2 -14,3 q-6,-24 0,-48 Z" fill="#d9c98a" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+        <path d="M44,-12 q-3,14 0,26 M54,-4 q-2,9 0,16" fill="none" stroke="#f6c64a" strokeWidth={3} strokeLinecap="round" />
+        <path d="M30,2 l38,0" stroke={INK} strokeWidth={2.5} strokeLinecap="round" />
+        <circle cx={24} cy={6} r={4.5} fill="#f6c64a" stroke={INK} strokeWidth={2} />
+        </g>
+        {/* eye with its red ring, and the dark line that runs back from it */}
         {blink ? (
-          <path d="M2,-8 q6,4 12,0" fill="none" stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+          <path d="M0,-8 q6,4 12,0" fill="none" stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
         ) : (
           <>
-            <circle cx={8} cy={-8} r={5.5} fill={INK} />
-            <circle cx={10} cy={-10} r={1.8} fill="#fff" />
+            <circle cx={6} cy={-8} r={7} fill="#d84a32" stroke={INK} strokeWidth={2} />
+            <circle cx={6} cy={-8} r={4.5} fill={INK} />
+            <circle cx={8} cy={-10} r={1.6} fill="#fff" />
           </>
         )}
-        <path d="M4,-16 q4,-8 12,-8" fill="none" stroke={INK} strokeWidth={2.5} strokeLinecap="round" />
+        <path d="M-1,-6 q-10,4 -18,2" fill="none" stroke="#5b6670" strokeWidth={2.5} strokeLinecap="round" />
+        <path d="M2,-17 q4,-9 12,-9" fill="none" stroke={INK} strokeWidth={2.5} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+
+// ---------------------------------------------------------------- GULL
+// NET-NEW 2026-12-03 (machine pass, queue puffin-reads-penguin). The glaucous-winged gull, promoted
+// from Ep1203's episode-local bird, because the shelf had a Puffin and no gull and 12-03 cast the
+// Puffin in the gull's role at 0.6, where it read as a penguin. White head and body, pale grey mantle,
+// yellow bill with the red gonys spot, pink legs. `mode` 'fly' beats the wings in an M (`flap` 0..1
+// scales the stroke, 0 is a glide); 'perch' folds them along the back with a breath and a head bob.
+export const Gull: React.FC<{
+  x: number; y: number; scale?: number; f: number; facing?: 1 | -1; mode?: 'fly' | 'perch'; flap?: number;
+}> = ({x, y, scale = 1, f, facing = 1, mode = 'fly', flap = 1}) => {
+  const fl = Math.max(0, Math.min(1, flap));
+  const w = mode === 'fly' ? fl * Math.sin(f / 2.2) + (1 - fl) * 0.15 * Math.sin(f / 16) : 0;
+  const bob = mode === 'perch' ? 2.5 * Math.sin(f / 17) : 0;
+  const breath = mode === 'perch' ? 1 + 0.015 * Math.sin(f / 13) : 1;
+  return (
+    <g transform={`translate(${x},${y}) scale(${scale * facing},${scale})`}>
+      {mode === 'perch' && (
+        <>
+          <ContactShadow cx={0} cy={2} rx={34} ry={7} opacity={0.28} blur={6} />
+          {[-8, 8].map((lx) => (
+            <path key={lx} d={`M${lx},-18 l0,16 l8,2 M${lx},-2 l-6,2`} fill="none" stroke="#d98b8b" strokeWidth={4} strokeLinecap="round" />
+          ))}
+        </>
+      )}
+      <g transform={`translate(0,${mode === 'perch' ? -34 : 0}) scale(1,${breath})`}>
+        {mode === 'fly' && (
+          <>
+            <path d={`M -10 -6 Q -50 ${-40 - 30 * w} -96 ${-20 - 40 * w} Q -60 ${-14 - 10 * w} -20 4 Z`} fill="#B9C3C8" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+            <path d={`M -88 ${-22 - 38 * w} L -96 ${-20 - 40 * w} L -84 ${-14 - 34 * w}`} fill="none" stroke={INK} strokeWidth={4} />
+          </>
+        )}
+        <ellipse cx={0} cy={0} rx={38} ry={16} fill="#FFFFFF" stroke={INK} strokeWidth={3.5} />
+        <path d="M -34 6 Q 0 18 34 6 Q 10 12 -34 6 Z" fill="#C9D2D6" />
+        <path d="M -36 2 L -58 -8 L -54 10 Z" fill="#E6EAEC" stroke={INK} strokeWidth={3} />
+        {mode === 'perch' ? (
+          <path d="M -30 -8 Q 4 -18 26 -6 Q 4 4 -48 0 Z" fill="#B9C3C8" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+        ) : (
+          <path d="M -30 -6 Q 0 -12 28 -8" stroke="#8E9AA0" strokeWidth={6} fill="none" opacity={0.8} />
+        )}
+        <g transform={`translate(0,${bob})`}>
+          <circle cx={32} cy={-12} r={13} fill="#FFFFFF" stroke={INK} strokeWidth={3.5} />
+          <circle cx={36} cy={-15} r={2.6} fill={INK} />
+          <path d="M 43 -12 L 62 -9 L 44 -5 Z" fill="#F2C230" stroke={INK} strokeWidth={2.5} />
+          <circle cx={55} cy={-8} r={2} fill="#C8243B" />
+        </g>
+        {mode === 'fly' && (
+          <path d={`M 4 4 Q 40 ${-30 - 34 * w} 70 ${-40 - 44 * w} Q 44 ${-12 - 14 * w} 14 10 Z`} fill="#A7B2B8" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+        )}
       </g>
     </g>
   );
