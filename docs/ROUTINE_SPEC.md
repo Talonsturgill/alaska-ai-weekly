@@ -207,14 +207,22 @@ PHASE 4: PRODUCE LIKE A MOVIE PRODUCER (illustrate first; vary everything)
   the draft is written and graded in its own two-gate loop, see PHASE 6B.)
 - VOICE: pick from config/voices.yaml to fit the story's tone and VARY it run-to-run (publish
   in a Kokoro voice, Apache-2.0; edge-tts drafts only).
-- MUSIC, COMPOSED IN HOUSE EVERY RUN (owner, December 3rd, 2026). A Pinterest video was muted for
-  copyright because its Kevin MacLeod CC BY bed matched a fingerprint claim. Any library track can
-  be claimed that way whatever its licence, so no third-party music is ever used again. Compose
-  the bed for this story's mood:
-      python scripts/get_music.py --mood "<mood>" --out out/dispatch/music_bed.wav
-  It writes an original score from scripts/house_music.py (seeded by date and mood) and
-  music_credit.json. Export DISPATCH_MUSIC=out/dispatch/music_bed.wav and put the printed CREDIT in
-  the Gmail draft. --url and --pool are retired and compose the house score instead.
+- MUSIC, SOURCE A FRESH TRACK EVERY RUN (do not reuse a past track, do not default to a synth).
+  Actively RESEARCH a real piece of music that fits THIS story's mood, energy, and pacing (cold and
+  ambient for sea ice, taut and electronic for a detector, warm and hopeful for a community win,
+  etc.). Search reputable FREE-TO-USE sources, Pixabay Music (no attribution required), Free Music
+  Archive, ccMixter, Incompetech / Kevin MacLeod (CC BY), and pick something with real craft, NOT
+  generic stock filler. Confirm it is genuinely free for commercial use and has a NAMED composer.
+  Then fetch + prepare it (downloads, validates it is real audio, writes the credit):
+      python scripts/get_music.py --url "<direct audio url>" --title "<T>" --composer "<C>" \
+          --license "<e.g. CC BY 4.0>" --source "<site>" --out out/dispatch/music_bed.wav
+  Export DISPATCH_MUSIC=out/dispatch/music_bed.wav so audio_v3.py uses it, and put the printed
+  CREDIT line (composer, title, license, source) in the Gmail draft, always. If the live search
+  genuinely fails, fall back to the VETTED pool: `python scripts/get_music.py --pool --mood "<mood>"`
+  (config/music_sources.yaml). The synth bed is a CRASH-NET only, NOT shippable: the MUSIC check in
+  quality_gate.py FAILS any mix that used the synth (or no) track, so the self-healing loop must
+  diagnose why sourcing failed (bad URL, blocked host, license unclear), fix it, get a REAL track on,
+  and re-mix before it can pass. Never ship synth or lame/generic music.
 
 PHASE 4.5: STORYBOARD & DIVERGENCE GATE (GATE 0, HARD STOP BEFORE ANY CODE)
 This phase exists because the routine's deadliest failure mode is a BIAS TO ACTION: open the repo,
