@@ -6,8 +6,8 @@ import {MONO, monoW} from './prospect';
  * VOYAGER family (net-new 2026-12-03, "The Boat That Stayed").
  *
  * Voyager is a side-view UNCREWED sail boat: a long low slate hull, a tall rigid wing sail in signal
- * orange, a short sensor mast with a wind cup, a stern winch drum, and a cream face plate on its flank
- * (two eyes and a mouth) so the boat itself carries the feeling. Its deck has NO cockpit, no wheel and no
+ * orange, a short sensor mast with a wind cup, a stern winch drum, and two steel-ringed porthole eyes in
+ * its bow (the sheer line is the brow) so the boat itself carries the feeling. Its deck has NO cockpit, no wheel and no
  * seat: nobody is aboard, and the asset never draws a pilot, a joystick or an antenna beam to a remote
  * operator, because a story about an uncrewed vessel rarely sources how it is steered.
  * Its acts: it HEELS to a gust (heel), it HOLDS STATION with a prop wash at the stern (hold), it PAYS OUT
@@ -15,7 +15,8 @@ import {MONO, monoW} from './prospect';
  *
  * CTDProbe is the ocean instrument it lowers: a pale cylinder in a cage with sensor fins, drawn at the end
  * of the line. Shape language: the hull is long and low, the wing is a tall single blade, the opposite of
- * the shelf's FishingBoat (a high wheelhouse and a mast with booms).
+ * the shelf's FishingBoat (a high wheelhouse and a mast with booms). The face is two porthole eyes in the bow with the sheer line
+ * as a brow, never a plate or a mouth, so the boat emotes with its eyes, its bow and its wing.
  */
 export const VY = {
   ink: '#1B2430',
@@ -109,7 +110,7 @@ export const CTDProbe: React.FC<{x: number; y: number; s?: number; f?: number; g
   );
 };
 
-/** Voyager: a long low slate hull, a tall orange wing sail, a sensor mast, a stern winch and a cream face plate. */
+/** Voyager: a long low slate hull, a tall orange wing sail, a sensor mast aft of the eyes, a stern winch and porthole eyes in the bow. */
 export const Voyager: React.FC<VoyagerProps> = ({
   f, x, y, s = 1, facing = 1, emotion = 'steady', heel = 0, hold = 0, winch = 0, depth = 520, probe = true,
   look = 0, cues = [], swell = 1, hullText, ghost = false, shadow = true, gain = 1,
@@ -131,10 +132,6 @@ export const Voyager: React.FC<VoyagerProps> = ({
   const wingX = 40, wingBase = -HH - 18, wingH = 470;
   const wingD = `M ${wingX - 44} ${wingBase} Q ${wingX - 56} ${wingBase - wingH * 0.55} ${wingX - 18} ${wingBase - wingH} Q ${wingX + 10} ${wingBase - wingH - 18} ${wingX + 30} ${wingBase - wingH + 4}
     Q ${wingX + 52} ${wingBase - wingH * 0.5} ${wingX + 46} ${wingBase} Z`;
-  const eyeY = -HH + 26, faceX = 150;
-  const brow = em === 'strain' ? 7 : em === 'surprised' ? -10 : em === 'determined' ? 5 : em === 'proud' ? -4 : 0;
-  const mouthD = em === 'proud' || em === 'calm' ? 'M -18 -3 Q 0 11 18 -3' : em === 'strain' ? 'M -18 2 L -6 -2 L 6 2 L 18 -2'
-    : em === 'determined' ? 'M -16 0 L 16 -2' : em === 'surprised' ? 'M -8 0 Q 0 -8 8 0 Q 0 10 -8 0' : 'M -16 0 Q 0 6 16 0';
   // winch at the stern
   const wx = -L / 2 + 60, wy = -HH - 22;
   const lineLen = 40 + depth * w;
@@ -156,9 +153,9 @@ export const Voyager: React.FC<VoyagerProps> = ({
         </g>
       )}
       {/* the sensor mast at the bow with a wind cup */}
-      <line x1={L / 2 - 110} y1={-HH} x2={L / 2 - 110} y2={-HH - 150} stroke={VY.ink} strokeWidth={9} strokeDasharray={dash} />
-      <line x1={L / 2 - 110} y1={-HH} x2={L / 2 - 110} y2={-HH - 150} stroke={ghost ? 'none' : VY.steel} strokeWidth={4} />
-      {!ghost && <g transform={`translate(${L / 2 - 110} ${-HH - 160}) rotate(${(f * 14) % 360})`}>
+      <line x1={L / 2 - 210} y1={-HH} x2={L / 2 - 210} y2={-HH - 150} stroke={VY.ink} strokeWidth={9} strokeDasharray={dash} />
+      <line x1={L / 2 - 210} y1={-HH} x2={L / 2 - 210} y2={-HH - 150} stroke={ghost ? 'none' : VY.steel} strokeWidth={4} />
+      {!ghost && <g transform={`translate(${L / 2 - 210} ${-HH - 160}) rotate(${(f * 14) % 360})`}>
         {[0, 120, 240].map((a) => <g key={a} transform={`rotate(${a})`}><line x1={0} y1={0} x2={22} y2={0} stroke={VY.ink} strokeWidth={3} /><circle cx={24} cy={0} r={6} fill={VY.steel} stroke={VY.ink} strokeWidth={2.5} /></g>)}
         <circle r={5} fill={VY.ink} />
       </g>}
@@ -174,6 +171,7 @@ export const Voyager: React.FC<VoyagerProps> = ({
       {!ghost && <line x1={wingX - 44} y1={wingBase - 30} x2={wingX - 150} y2={wingBase - 50} stroke={VY.ink} strokeWidth={4} />}
       {/* the hull */}
       <path d={hullD} fill={ghost ? 'none' : `url(#${id}h)`} stroke={VY.ink} strokeWidth={8} strokeLinejoin="round" strokeDasharray={dash} />
+      {!ghost && <path d={`M ${-L / 2 + 8} ${-HH + 4} L ${L / 2 - 60} ${-HH + 4} L ${L / 2 - 64} ${-HH + 22} L ${-L / 2 + 8} ${-HH + 22} Z`} fill={VY.hullL} opacity={0.55} />}
       {!ghost && <path d={`M ${-L / 2 + 10} ${-HH + 10} L ${L / 2 - 80} ${-HH + 10}`} stroke="#fff" strokeWidth={7} opacity={0.25} strokeLinecap="round" />}
       {/* the empty deck: a pale strip, hatches and cleats, no cockpit */}
       {!ghost && <rect x={-L / 2 + 8} y={-HH - 10} width={L - 90} height={12} rx={5} fill={VY.deck} stroke={VY.ink} strokeWidth={4} />}
@@ -182,7 +180,7 @@ export const Voyager: React.FC<VoyagerProps> = ({
       {!ghost && <path d={`M ${-L / 2 + 6} 6 L ${L / 2 - 30} 6`} stroke={VY.wing} strokeWidth={7} />}
       {!ghost && Array.from({length: 7}).map((_, k) => <circle key={k} cx={-L / 2 + 40 + k * 70} cy={-HH + 44} r={3.2} fill={VY.hullD} />)}
       {hullText && !ghost && (
-        <g transform={`translate(${-60} ${-HH + 42})`}>
+        <g transform={`translate(${-40} ${-HH + 44})`}>
           <text x={0} y={0} transform={`scale(${facing} 1)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={VY.face}
             textLength={Math.min(220, monoW(hullText, 24))}>{hullText}</text>
         </g>
@@ -199,21 +197,35 @@ export const Voyager: React.FC<VoyagerProps> = ({
           <path d="M -26 -2 L -40 10" stroke={VY.ink} strokeWidth={6} strokeLinecap="round" />
         </g>
       )}
-      {/* face plate on the flank, toward the bow */}
-      <rect x={faceX - 62} y={-HH + 2} width={124} height={58} rx={22} fill={ghost ? 'none' : VY.face} stroke={VY.ink} strokeWidth={5} strokeDasharray={dash} />
-      {!ghost && (
-        <g transform={`translate(${faceX + look * 7} 0)`}>
-          <ellipse cx={-24} cy={eyeY} rx={11} ry={13 * blink} fill="#fff" stroke={VY.ink} strokeWidth={3.5} />
-          <ellipse cx={24} cy={eyeY} rx={11} ry={13 * blink} fill="#fff" stroke={VY.ink} strokeWidth={3.5} />
-          {blink > 0.5 && <g><circle cx={-22 + look * 4} cy={eyeY + 2} r={6} fill={VY.ink} /><circle cx={26 + look * 4} cy={eyeY + 2} r={6} fill={VY.ink} />
-            <circle cx={-20 + look * 4} cy={eyeY - 1} r={2} fill="#fff" /><circle cx={28 + look * 4} cy={eyeY - 1} r={2} fill="#fff" /></g>}
-          <path d={`M -36 ${eyeY - 18 + brow} L -12 ${eyeY - 21 - brow * 0.4}`} stroke={VY.ink} strokeWidth={4.5} strokeLinecap="round" />
-          <path d={`M 36 ${eyeY - 18 + brow} L 12 ${eyeY - 21 - brow * 0.4}`} stroke={VY.ink} strokeWidth={4.5} strokeLinecap="round" />
-          <ellipse cx={-42} cy={eyeY + 16} rx={8} ry={5} fill={VY.cheek} opacity={0.65} />
-          <ellipse cx={42} cy={eyeY + 16} rx={8} ry={5} fill={VY.cheek} opacity={0.65} />
-          <path d={mouthD} transform={`translate(0 ${eyeY + 22})`} stroke={VY.ink} strokeWidth={4.5} fill={em === 'surprised' ? VY.ink : 'none'} strokeLinecap="round" />
-        </g>
-      )}
+      {/* the face is in the boat's own bow: two round porthole eyes ringed in steel, the sheer line above them as a brow.
+          No plate, no mouth, no blush (2026-12-03 Gate 0D: a cream face plate was the 12-02 hero's idiom). */}
+      {!ghost && (() => {
+        const ex = [L / 2 - 150, L / 2 - 82];
+        const ey = -HH + 30;
+        const lid = em === 'strain' ? 0.55 : em === 'determined' ? 0.32 : em === 'surprised' ? -0.1 : em === 'calm' ? 0.4 : 0.18;
+        const open = blink < 0.5 ? 0.08 : 1;
+        const browTilt = em === 'strain' ? 6 : em === 'determined' ? 4 : em === 'surprised' ? -6 : em === 'proud' ? -3 : 0;
+        return (
+          <g>
+            {ex.map((cx, i) => (
+              <g key={i} transform={`translate(${cx} ${ey})`}>
+                <circle r={21} fill={VY.steel} stroke={VY.ink} strokeWidth={4.5} />
+                <circle r={14.5} fill="#F6F3EA" stroke={VY.ink} strokeWidth={2.5} />
+                <ellipse cx={look * 4} cy={1.5} rx={7.5} ry={8.5 * open} fill={VY.ink} />
+                {open > 0.5 && <circle cx={look * 4 + 2.6} cy={-2.4} r={2.4} fill="#fff" />}
+                {/* an upper lid that lowers for effort, a cast tick under the ring */}
+                <path d={`M -14.5 ${-14.5 + 29 * Math.max(0, lid) * open + (1 - open) * 26} L 14.5 ${-14.5 + 29 * Math.max(0, lid) * open + (1 - open) * 26} L 14.5 -15 L -14.5 -15 Z`}
+                  fill={VY.hullD} opacity={0.95} clipPath={undefined} />
+                <path d="M -15 17 Q 0 23 15 17" stroke={VY.hullD} strokeWidth={3} fill="none" opacity={0.6} />
+                {[0, 90, 180, 270].map((r) => <circle key={r} cx={18.5 * Math.cos((r + 45) * Math.PI / 180)} cy={18.5 * Math.sin((r + 45) * Math.PI / 180)} r={1.8} fill={VY.ink} />)}
+              </g>
+            ))}
+            {/* the sheer line over the eyes acts as the brow */}
+            <path d={`M ${ex[0] - 30} ${ey - 26 + browTilt} Q ${(ex[0] + ex[1]) / 2} ${ey - 33 - browTilt * 0.3} ${ex[1] + 30} ${ey - 26 + browTilt * 0.6}`}
+              stroke={VY.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+          </g>
+        );
+      })()}
       {/* station keeping: the stern prop churns a wash */}
       {hl > 0.01 && !ghost && Array.from({length: 7}).map((_, k) => {
         const ph = ((f * 1.6 + k * 13) % 60) / 60;
@@ -228,10 +240,11 @@ export const Voyager: React.FC<VoyagerProps> = ({
       {!ghost && (
         <g>
           {/* bow wave and hull foam at the waterline, drawn over the hull foot */}
-          {Array.from({length: 9}).map((_, k) => {
-            const xx = -L / 2 + k * (L / 8);
-            return <ellipse key={k} cx={xx + 6 * Math.sin(f / 9 + k)} cy={26 + bob * 0.4} rx={34} ry={8} fill={VY.wash} opacity={0.75} stroke={VY.ink} strokeWidth={1.5} />;
-          })}
+          <path d={`M ${-L / 2 - 10} ${24 + bob * 0.4} ${Array.from({length: 14}).map((_, k) => {
+            const xx = -L / 2 + (k + 0.5) * (L / 14) + 4 * Math.sin(f / 9 + k);
+            const yy = 24 + bob * 0.4 - (4 + 5 * Math.abs(Math.sin(k * 2.3 + f / 11)));
+            return `Q ${xx - 10} ${yy} ${xx + L / 28} ${24 + bob * 0.4}`;
+          }).join(' ')} L ${L / 2 - 10} ${32 + bob * 0.4} L ${-L / 2 - 10} ${32 + bob * 0.4} Z`} fill={VY.wash} stroke={VY.ink} strokeWidth={2} opacity={0.9} />
           <path d={`M ${L / 2 - 20} ${22 + bob * 0.5} q 30 -16 64 -4 q -22 4 -40 14 Z`} fill={VY.wash} stroke={VY.ink} strokeWidth={2.5} />
         </g>
       )}
