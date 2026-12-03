@@ -4461,3 +4461,58 @@ dispatch_history:
       taped with the office's own manila policy, a vendor's letter through the mail
       slot, a graphite price ledger, and a typed meeting record strip that unfolds
       to the chair's words
+- date: '2026-12-03'
+  topic: 'Saildrone''s uncrewed Voyager worked a three-month NOAA mission out of Dutch
+    Harbor (Saildrone announcement December 2nd): about 3,600 nautical miles, the
+    Bering Strait twice, the first Voyager across the Arctic Circle, work at the ice
+    edge and through 30-knot gusts, a winched CTD while its motor held station; Saildrone''s
+    own account, no results published'
+  slug: three-months-no-one-aboard
+  key_entities:
+  - Saildrone
+  - Voyager uncrewed surface vessel
+  - NOAA Arctic mission
+  - Dutch Harbor
+  - Arctic Circle
+  - Chukchi Sea ice edge
+  archetype: ''
+  palette: 'Breaking-cloud Bering daylight: sunlit nacre cloud #A9B4B6 split by butter-yellow
+    gaps #F4EBD2, a saturated bottle-hued swell #2E5A5C, crests #5F8A86, foam #F2F7F2;
+    a seafoam water column #2E8C86 sinking to abyssal petrol #0E3A48; tarred pilings
+    #2A2622, driftwood planks #8A6A4E, verdant treeless Unalaska slopes #6E9A5E; VOYAGER
+    a gunmetal hull #46525E carrying the film''s sole tangerine, its wing #F26A2E;
+    mint floes #E8F4F2 near the pack; buff chartstock #EDE6D3 with lichen coast #B9C29E;
+    an unopened navy instrument case #33475A with a plain clasp; keylines #1B2430'
+  voice: Gemini Sulafat
+  stance: celebratory
+  angle: Saildrone's Voyager put in three months of work for NOAA out of Dutch Harbor
+    with no one aboard; that endurance is the achievement, and whether its readings
+    hold up is still unreported
+  hero: Voyager
+  cast:
+  - Voyager
+  - CTDProbe
+  - KingCrab
+  - BaldEagle
+  - RingedSeal
+  - AlaskaOutline
+  composition:
+    pov: eye-level-immersive
+    motion_vector: horizontal-traverse
+    hero_treatment: single-organic-hero
+    layout: stacked-layers
+    register: maritime-log
+    palette: 'Breaking-cloud Bering daylight: sunlit nacre cloud #A9B4B6 split by
+      butter-yellow gaps #F4EBD2, a saturated bottle-hued swell #2E5A5C, crests #5F8A86,
+      foam #F2F7F2; a seafoam water column #2E8C86 sinking to abyssal petrol #0E3A48;
+      tarred pilings #2A2622, driftwood planks #8A6A4E, verdant treeless Unalaska
+      slopes #6E9A5E; VOYAGER a gunmetal hull #46525E carrying the film''s sole tangerine,
+      its wing #F26A2E; mint floes #E8F4F2 near the pack; buff chartstock #EDE6D3
+      with lichen coast #B9C29E; an unopened navy instrument case #33475A with a plain
+      clasp; keylines #1B2430'
+    camera_strategy: waterline-crane
+    light_story: bright-breaking-cloud-daylight
+    metaphor: a small orange-winged boat with porthole eyes working alone in northern
+      water, a crab waving it off under a thin moon that is full by the end, a buoy
+      arrow to a port that runs off the frame, and an unopened instrument case with
+      a blank results sheet

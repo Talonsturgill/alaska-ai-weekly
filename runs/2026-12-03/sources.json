@@ -1,0 +1,66 @@
+{
+ "run_date": "2026-12-03",
+ "title": "The Boat That Stayed",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"Saildrone Extends Its Operational Reach in the Arctic\" (Saildrone news, December 2nd, 2026)",
+   "outlet": "Saildrone",
+   "credit": "SAILDRONE ANNOUNCEMENT, DECEMBER 2ND",
+   "url": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c15",
+    "c16",
+    "c17"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "\"Saildrone extends its operational reach in the Arctic\" (Seapower Magazine, December 2nd, 2026, the release as published)",
+   "outlet": "Seapower Magazine",
+   "credit": "SEAPOWER MAGAZINE",
+   "url": "https://seapowermagazine.org/saildrone-extends-its-operational-reach-in-the-arctic/",
+   "claims": [
+    "c1",
+    "c4",
+    "c6",
+    "c10",
+    "c11",
+    "c12",
+    "c14"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "\"Saildrone Voyager completes first Arctic Circle mission with NOAA\" (Ocean News and Technology, December 2nd, 2026)",
+   "outlet": "Ocean News and Technology",
+   "credit": "OCEAN NEWS AND TECHNOLOGY",
+   "url": "https://oceannews.com/news/milestones/saildrone-voyager-completes-first-arctic-circle-mission-with-noaa",
+   "claims": [
+    "c2",
+    "c3",
+    "c5",
+    "c7",
+    "c8",
+    "c9",
+    "c13",
+    "c14",
+    "c15",
+    "c17"
+   ]
+  }
+ ]
+}

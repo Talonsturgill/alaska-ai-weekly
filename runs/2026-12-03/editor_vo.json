@@ -1,0 +1,33 @@
+{
+ "ship": true,
+ "rounds": 3,
+ "findings": [
+  {
+   "line": 4,
+   "risk": "'stops the work' dropped c13's hedge and 'so the boat stayed out' was unsourced causation",
+   "fix": "applied: Saildrone says a trip back to port from the Chukchi can take a long time."
+  },
+  {
+   "line": 5,
+   "risk": "gusts and ice edge tied in one clause",
+   "fix": "applied: split into 'It worked at the sea ice edge.' and 'It also kept working through thirty-knot gusts.'"
+  },
+  {
+   "line": 6,
+   "risk": "'held the boat still' overstated c11",
+   "fix": "applied: held the boat in place"
+  },
+  {
+   "line": 8,
+   "risk": "'the announcement had no results' could read as no outcome",
+   "fix": "applied: no results came with the announcement"
+  },
+  {
+   "line": 10,
+   "risk": "'stayed' and 'kept working for three months' unsupported; outro must repeat hook's act",
+   "fix": "applied: Saildrone sent it out of Dutch Harbor for three months, with no one aboard."
+  }
+ ],
+ "script_sha256": "404f49e1a382f844b84a14579019e032908ff5cb001ccc6bc2ce5a4e0997e5cc",
+ "claims_sha256": "96c36525e506de2a7941c0526b779253249f98c80b5774d964120c53ad1b66f6"
+}

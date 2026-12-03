@@ -1,0 +1,109 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Saildrone sent a boat from Dutch Harbor on three months of NOAA work.",
+   "claims": [
+    "c1",
+    "c4"
+   ],
+   "t": "Saildrone sent a boat from Dutch Harbor on three months of NOAA work."
+  },
+  {
+   "idx": 1,
+   "text": "A ten-meter model called Voyager, with no one aboard.",
+   "claims": [
+    "c2",
+    "c3"
+   ],
+   "t": "A ten-meter model called Voyager, with no one aboard."
+  },
+  {
+   "idx": 2,
+   "text": "About thirty-six hundred nautical miles, through the Bering Strait twice.",
+   "claims": [
+    "c5",
+    "c6"
+   ],
+   "t": "About thirty-six hundred nautical miles, through the Bering Strait twice."
+  },
+  {
+   "idx": 3,
+   "text": "It became the first Voyager to cross the Arctic Circle.",
+   "claims": [
+    "c7"
+   ],
+   "t": "It became the first Voyager to cross the Arctic Circle."
+  },
+  {
+   "idx": 4,
+   "text": "Saildrone says a trip back to port from the Chukchi can take a long time.",
+   "claims": [
+    "c13"
+   ],
+   "t": "Saildrone says a trip back to port from the Chukchi can take a long time."
+  },
+  {
+   "idx": 5,
+   "text": "Saildrone's Matt Womble calls the challenge sustaining a presence long enough to understand what's happening.",
+   "claims": [
+    "c14"
+   ],
+   "t": "Saildrone's Matt Womble calls the challenge sustaining a presence long enough to understand what's happening."
+  },
+  {
+   "idx": 6,
+   "text": "It worked at the sea ice edge.",
+   "claims": [
+    "c8"
+   ],
+   "t": "It worked at the sea ice edge."
+  },
+  {
+   "idx": 7,
+   "text": "It also kept working through thirty-knot gusts.",
+   "claims": [
+    "c9"
+   ],
+   "t": "It also kept working through thirty-knot gusts."
+  },
+  {
+   "idx": 8,
+   "text": "A powered winch lowered an ocean sensor as the motor held the boat in place.",
+   "claims": [
+    "c10",
+    "c11"
+   ],
+   "t": "A powered winch lowered an ocean sensor as the motor held the boat in place."
+  },
+  {
+   "idx": 9,
+   "text": "That's Saildrone's account. The trip tested the boat's readings, and no results came with the announcement.",
+   "claims": [
+    "c15"
+   ],
+   "t": "That's Saildrone's account. The trip tested the boat's readings, and no results came with the announcement."
+  },
+  {
+   "idx": 10,
+   "text": "Saildrone sent it out of Dutch Harbor for three months, with no one aboard.",
+   "claims": [
+    "c1",
+    "c4",
+    "c3"
+   ],
+   "t": "Saildrone sent it out of Dutch Harbor for three months, with no one aboard."
+  }
+ ],
+ "caption_fixups": {
+  "thirty-six hundred": "3,600",
+  "thirty-knot": "30-knot",
+  "ten-meter": "10-meter"
+ },
+ "caption_quotes": [
+  "sustaining a presence long enough to understand what's happening"
+ ],
+ "caption_split_after": [
+  "Saildrone's Matt Womble calls the challenge"
+ ]
+}

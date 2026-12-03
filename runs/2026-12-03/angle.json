@@ -1,0 +1,32 @@
+{
+ "thesis": "Saildrone's Voyager put in three months of work for NOAA out of Dutch Harbor with no one aboard, past the Bering Strait where, per Saildrone, a trip back to port takes a long time; that endurance is the achievement, and whether its readings hold up is still unreported, because no results came with the announcement.",
+ "falsifiability": "False if the boat did not stay and work through the mission (it ran three months, kept working through 30-knot gusts, held station and ran a winched CTD on its own power, c4, c9, c11, c10, c17), or, on its second half, if results were published with the announcement (c15 says none were). All three analysts checked c4, c13, c15 and c16.",
+ "one_point": "Three months of work past the Bering Strait, with no one aboard.",
+ "proof_fact": "c4 (three months for NOAA) with c3 (no one aboard) and c9 (kept working through 30-knot gusts); c13 and c14 say why time on station is the hard part, per Saildrone.",
+ "supporting_facts": [
+  "It left Dutch Harbor (c1), a ten-meter Voyager (c2) with no one aboard (c3), about 3,600 nautical miles (c5), the Bering Strait twice (c6), the first Voyager across the Arctic Circle (c7).",
+  "It kept working: gusts of 30 knots in open water (c9), right at the ice edge (c8), a powered winch lowering a CTD (c10) while the motor held it in place (c11), on power made aboard (c17).",
+  "Saildrone's Matt Womble: the challenge is sustaining a presence long enough to understand what's happening (c14)."
+ ],
+ "counterpoint": "Every figure is Saildrone's own account, the mission was a test of whether the measurements hold up, and no results came with the announcement (c15). The film says so in one drawn beat: the data case stays sealed.",
+ "stance": "celebratory",
+ "valence_defense": "A genuine first for this boat class, in Alaska waters, from an Alaska port. Withholding the win would be reflexive. The open item is the one the mission set itself, not a manufactured catch.",
+ "who_it_serves": "Bering and Chukchi mariners and coastal communities who depend on marine weather, Dutch Harbor as a staging port, and researchers who need long records of these waters.",
+ "cross_challenge": [
+  "B (source) to A and C: 'stayed' must not slide into 'the data is good'; accepted, c15 is drawn as a sealed case and the VO says no results came with the announcement.",
+  "A (endurance) to B: making the unpublished results the one point turns a real first into a cliffhanger about a press release; accepted, the results are the fair case, not the point.",
+  "C (Alaska) to A: endurance in the abstract is not Alaska; accepted, the port (Dutch Harbor) and the waters (Bering Strait, Chukchi) carry the place, and nothing claims a forecast improved.",
+  "All: never AI, autonomous or remote piloting (c3); first VOYAGER only (c7); gusts in open water, never at the ice edge (c9)."
+ ],
+ "runners_up": [
+  {
+   "angle": "B: the question to watch is whether the measurements hold up",
+   "lost_because": "makes the absence of results the point; it is the fair case instead"
+  },
+  {
+   "angle": "C: the northern seas can now be watched for months from an Alaska port",
+   "lost_because": "'can now be watched' overreaches one test mission; its place-first framing was grafted in"
+  }
+ ],
+ "gate0f_note": "Gate 0F ruled 'it stayed out' unsupported (no source says it never returned to port mid-mission); the film says three months of work and kept working, never that it never came back."
+}

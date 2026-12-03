@@ -1,0 +1,22 @@
+{
+  "locked_story": {
+    "headline": "Saildrone's 10-meter Voyager uncrewed surface vessel, launched from Dutch Harbor, finished a three-month NOAA Arctic mission of about 3,600 nautical miles and became the first Voyager to cross the Arctic Circle, lowering a winched CTD at the Chukchi ice edge (Saildrone announcement via Seapower and Ocean News, December 2nd)",
+    "found_at_rung": "in_window_sweep",
+    "note": "Science/gov researcher surfaced it. dedupe first set collided only on the tokens 'bering sea' with the 11-24 hyperspectral drone preprint (a different subject); honest distinctive set FRESH. Framed as robotics and autonomy, never as AI, because no source says AI."
+  },
+  "rungs": [
+    {"rung": "in_window_sweep", "attempted": true, "candidates_found": 9, "note": "4 researchers (science/gov, energy/policy, defense/fisheries/rural, wildcard/business), 80 WebSearch calls (all four hit their 20 cap) plus about 120 uncapped index fetches. All four called it a slow week (governor transition, Thanksgiving, the November 30th tsunami warning). agency-ai.json: 0 unreviewed; coverage.json leads are 2025-26 records already on the site. bills.json: no moves. Blocked: kenaipeninsulaonline.com (DNS), alaskabeacon.com articles (403), alaskajournal.com (503), saildrone press page (404)."},
+    {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 3, "note": "ADN, Alaska Public, KTUU, Alaska Beacon, KTOO, Juneau Empire, News-Miner, KYUK, KUCB, KDLG, KNOM, National Fisherman, AK Business, Mat-Su Sentinel, Anchorage Press, APD news headlines read; no in-window AI headline at the major outlets."}
+  ],
+  "candidates": [
+    {"headline": "Saildrone Voyager first Arctic Circle crossing for NOAA out of Dutch Harbor", "date": "2026-12-02", "verdict": "LOCKED", "why": "in window, Alaska waters and port, primary company announcement in two trade outlets, a robotics story with a strong picture; stance rotation wants a non-mixed story after a mixed and curious run"},
+    {"headline": "Alaska Airlines IAM members picket at SeaTac for contract protection against AI and outsourcing", "date": "2026-11-23", "verdict": "runner-up", "why": "real AI labor angle but the event is in Washington, key quote only in a search snippet, and Alaska Air Group led the 11-30 film"},
+    {"headline": "Mat-Su residents ask the Assembly for an 18-month to 2-year data center moratorium", "date": "2026-12-02", "verdict": "rejected", "why": "single AI-assisted outlet, names mangled in its own transcript, overlaps the moratorium films of 11-07 and 11-18"},
+    {"headline": "Anchorage Assembly member asks about retailer facial recognition", "date": "2026-12-03", "verdict": "rejected", "why": "the exchange is reported only by one AI-assisted outlet; the primary slide deck has no AI"},
+    {"headline": "AIDEA spending and DNR reconsideration decisions due near December 10th", "date": "2026-11-23", "verdict": "rejected", "why": "no decision yet, covered subjects, AI angle absent from in-window articles"},
+    {"headline": "Army data center bases 'bring your own power', Air Force Alaska land offer", "date": "2026-12-01", "verdict": "rejected", "why": "Alaska only a mention, no news on the Alaska offer"},
+    {"headline": "Deckhand logbook app for Alaska fixed-gear fleet", "date": "2026-12-01", "verdict": "rejected", "why": "no AI, vendor promotion"},
+    {"headline": "APD drone deployment notices", "date": "2026-11-30", "verdict": "rejected", "why": "no AI, no news peg"},
+    {"headline": "RED FLAG-Alaska range support contract", "date": "2026-12-03", "verdict": "rejected", "why": "no AI"}
+  ]
+}
