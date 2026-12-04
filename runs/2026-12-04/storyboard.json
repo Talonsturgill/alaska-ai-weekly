@@ -1,0 +1,1212 @@
+{
+  "run_date": "2026-12-04",
+  "slug": "one-went-east",
+  "title": "One Went East",
+  "concept": "Geomorphic AI, a company that screens old exploration records with AI, is looking for a partner for Kisa, about 85 miles from Bethel in the Kilbuck Mountains, where an earlier explorer drilled six holes in 2007. Per the old records the company hasn't verified yet, all six went through rock with some gold in it; five went south, southeast or straight down and the best was the only hole drilled east, which per CEO Mark Sumner has had no follow-up since, and he says they still don't know how far that rock runs. No resource is claimed and drilling needs an Alaska permit first. Drawn as a warm whiteprint drafting world: HEADING, the 2007 plan's east arrow, points east from frame 1 and never turns; the plan's Alaska inset grows into a chart; a plain violet records bar reads every sheet in a plan drawer alike and leaves no mark; the plan tilts into an isometric sandstone block whose six drill lines carry ink ticks and the east line is ruled in magenta when the release's words land; a hard cut to a separate SECTION \u00b7 LOOKING NORTH sheet follows the east trace under settling dust to a vertical boundary past which the paper is blank; on a snowy ridge the sheet takes a NOT YET VERIFIED stamp and a dash in its RESOURCE row while an empty permit holder swings on an already shut gate and DrillBit waits; the button rises back to the hook's overhead plan and pulls back to a wide blank sheet east of the drawing.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 56.38,
+  "fingerprint": {
+    "pov": "cross-section-cutaway",
+    "motion_vector": "vertical-descent",
+    "hero_treatment": "data-as-subject",
+    "layout": "single-object-void",
+    "register": "blueprint-technical",
+    "palette": "Diazo whiteprint: violet ruling #4B4DA8 on sheet #F3F1EA, sandstone strata #C9A27A banded with burnt-sienna #7A5A3E, a cream arrow #FFF8E8, one highlighter magenta #FF3D8B, stamp-red #C7303A",
+    "camera_strategy": "rise-reveal",
+    "light_story": "noon-hard",
+    "metaphor": "a drafted arrow on a 2007 drill plan that swivels east, tilts into a rock block, rides its own magenta line to the edge of the drawing and stops where the paper goes blank"
+  },
+  "signature_shot": 4,
+  "palette": "Diazo whiteprint: violet ruling #4B4DA8 on sheet #F3F1EA, sandstone strata #C9A27A banded with burnt-sienna #7A5A3E, a cream arrow #FFF8E8, one highlighter magenta #FF3D8B, stamp-red #C7303A",
+  "divergence_note": "Against the last four films: 12-03 open sea in breaking-cloud daylight with an orange boat; 12-02 a lamplit sage and kraft office with a faced flag dispenser; 12-01 peach-rose alpenglow over Turnagain snow with a faced snow core; 11-30 a Bethel blue-hour airstrip and hangar. This film is a warm diazo whiteprint drafting world with violet ruling, an isometric sandstone and umber block, a cream paper arrow hero and one highlighter magenta line. Honest overlaps: 10-22 covered the same company with a cool slate cutaway, a vermilion line and DrillBit asleep under a tarp (here warm strata, magenta, DrillBit awake behind a gate); 11-30 was also Bethel (here Bethel is a pin on a chart, nothing of the town is drawn); 11-28 was an umber drafting den with a pen-nib hero (here no desk, lamp or pen, the paper is the world); 11-29 had a magenta line over aspens from orbit.",
+  "treatment": {
+    "title": "One Went East",
+    "summary": "# One Went East (treatment, 2026-12-04)\nWinner, THE EXPLAINER (\"One Went East\"), judged by the showrunner against the Comedian (\"On Hold Since 2007\"), the Dramatist (\"Six Holes. One Still Waiting.\") and the Enthusiast (\"The Arrow That Went East\").\nJudge reasoning. All four found the same one point and the same fair case (a shut, tagged 2007 core box, DrillBit asleep behind a PERMIT FIRST gate, an empty partner chair), so the scroll-stop and the signature picture decided it. The Explainer makes the one point a mechanism the muted viewer can follow: six collar dots on a 2007 drill plan tilt ninety degrees into a cross-section and become six drill lines, five going south, southeast or straight down (the release's own Table 1 azimuths) and one, the best, going east, and past the end of that line the drawing simply stops on blank paper. \"It can't tell you what's in the ground\" is then literally the edge of the drawing. The Comedian's archive aisle and flip phone were the funniest but carried a second story (the box phoning for a partner); the Dramatist's six pins on snow were the strongest hook picture but the ridge-snow world competes with the cross-section; the Enthusiast's sieve risked reading as panning for gold.\nGrafts. From the Comedian and the Dramatist, the HERO: a 2007 core box with a face built from its own anatomy (latch eyes, lid brow, the core slots as a grin), which holds \"gold in the core, per old records\" in its body and is never opened. From the Comedian, the AI as a flat scanner bar that reads PAPER only (never light falling on the ground), and the wall calendar stuck on 2007. From the Dramatist, the red NOT YET VERIFIED tag on the hasp and the PERMIT FIRST gate. From the Enthusiast, the one hot colour on the east line and a palette with no gold yellow, so nothing in the art reads as a strike.\nRed-team fixes. Never \"the AI found gold\", no sparkle, glint, nugget, vein, ounces, value or Donlin. Gold is one flat thin tick per core, labelled OLD RECORDS. No person drills, no rig operates; the 2007 operator is unnamed and never Geomorphic. Mark Sumner is a quote card only, no face. No local, tribal or Native reaction and no iconography. The other five holes are drawn south, southeast and vertical exactly per Table 1, never a shared direction. The box stays shut at the end.\nGate 0D re-cast (round 1 to 3). The core-box hero (Kip), the hasp tag, the calendar and the \"box stays shut\" ending were CUT as the third shut-box idiom in a row and a faced core after 12-01. The hero is HEADING, the 2007 drill plan's east arrow (the Enthusiast's idea); the records bar reads all six holes evenly and leaves no mark; the magenta annotation arrives with the c7 plate; DrillBit is awake behind the gate; the fair case is a red stamp on the plan's title block, an empty RESOURCE row and the PERMIT FIRST gate; the button ends on blank paper marked UNDRILLED \u00b7 EXTENT UNKNOWN.",
+    "judge_reasoning": "Judge reasoning. All four found the same one point and the same fair case (a shut, tagged 2007 core box, DrillBit asleep behind a PERMIT FIRST gate, an empty partner chair), so the scroll-stop and the signature picture decided it. The Explainer makes the one point a mechanism the muted viewer can follow: six collar dots on a 2007 drill plan tilt ninety degrees into a cross-section and become six drill lines, five going south, southeast or straight down (the release's own Table 1 azimuths) and one, the best, going east, and past the end of that line the drawing simply stops on blank paper. \"It can't tell you what's in the ground\" is then literally the edge of the drawing. The Comedian's archive aisle and flip phone were the funniest but carried a second story (the box phoning for a partner); the Dramatist's six pins on snow were the strongest hook picture but the ridge-snow world competes with the cross-section; the Enthusiast's sieve risked reading as panning for gold."
+  },
+  "angle": {
+    "thesis": "Geomorphic AI's first named Alaska project is an archive find: a 2007 drill program near Bethel where all six holes went through rock with some gold in it and the best hole was never followed up, which is a real, cheap kind of work an AI screen of old records can do, but a lead in old files is not gold in the ground, and only a partner, a permit and new drilling can tell which this is.",
+    "falsifiability": "False if the pitch did not rest on old records (it does: the 2007 database and drill plan, reconciled and digitized, c13, plus a 2025 survey, c14) or if the 2007 east hole had been followed up (c8 says no); false on its second half if the records alone could settle value, which the release rules out (results historical and unverified c15, no resource c16). All three analysts read the release's Qualified Person notes.",
+    "one_point": "AI can find the hole nobody followed up. It can't tell you what's in the ground.",
+    "proof_fact": "c5 + c6 + c7 + c8 (six 2007 holes, gold in all six per the old records, the best one the only hole drilled east, no follow-up since 2007), surfaced by the company's AI records screen (c1, c2), against c15 and c16.",
+    "supporting_facts": [
+      "The company uses AI to screen old exploration records (c1) and calls finding overlooked projects like Kisa in old records its specialty (c2).",
+      "About 85 miles southeast of Bethel in the Kilbuck Mountains (c3, c4), six holes in 2007 (c5), gold in all six per the old records (c6), the best the only hole drilled east (c7), no follow-up since 2007 per the CEO (c8), and he says they still don't know how far it goes (c9).",
+      "What's on offer is the old paper made readable: the 2007 drill records reconciled and the drill plan digitized (c13); the claims cover about 12,600 acres (c11); it's looking for a partner (c12)."
+    ],
+    "counterpoint": "Every drill and sample result is from old records the company hasn't verified yet, there's no mineral resource and none is claimed, and any drilling needs an Alaska permit first (c15, c16, c17). Drawn as one beat: the old core box stays closed under a tag, the drill bit stays asleep beside a PERMIT FIRST gate.",
+    "stance": "curious",
+    "valence_defense": "Resurfacing an untested direction from a six-for-six drill program is genuine, cheap work and a plausible win for idle Alaska ground, so doom would be manufactured; the numbers are unverified history with no resource and no partner, so celebrating would cheer a lead as a find. Curious is what the reporting supports.",
+    "who_it_serves": "Southwest Alaska readers near Bethel and the Kilbucks, Alaskans weighing what the state's decades of exploration paper are worth, and anyone sorting AI claims in mining from AI hype.",
+    "cross_challenge": [
+      "B (verification) to A and C: 'AI pulled a lead back out' must never become 'AI found gold'; accepted, c1 is a records screen, c6 is gold in core per old records, and the turn draws the closed box.",
+      "A (archive) to B: making 'AI can't tell you' the whole point reads as a sneer at a tool that did its job; accepted, the film credits the find first and then names what is still ahead.",
+      "C (Alaska) to A and B: the abstract archive is not Alaska; accepted, Bethel, the Kilbuck Mountains and state claims carry the place. No local or tribal reaction is reported, so none is drawn.",
+      "All: no Donlin comparison (the release warns against it), no ounces, no value, no 'strike', no description of the model."
+    ],
+    "runners_up": [
+      {
+        "angle": "A: Alaska's best AI-era prospects may already be sitting in its old exploration files",
+        "lost_because": "'may already be' generalizes from one case; its archive picture was grafted in"
+      },
+      {
+        "angle": "C: AI turned a forgotten 2007 hole into a live Alaska project",
+        "lost_because": "'live project' leans booster with no partner and no permit; its place-first framing was grafted in"
+      }
+    ],
+    "continuity_note": "The 2026-10-22 film (The Hair Above the Ground) covered Geomorphic AI arriving in Alaska with no property named; this is the first named Alaska project, 43 days later. A follow-up, outside the 30-day window, never framed as news the audience saw."
+  },
+  "claim_map": {
+    "1": [
+      "c3",
+      "c5",
+      "c7"
+    ],
+    "2": [
+      "c3"
+    ],
+    "3": [
+      "c7"
+    ],
+    "4": [
+      "c5"
+    ],
+    "5": [
+      "c4"
+    ],
+    "6": [
+      "c1"
+    ],
+    "7": [
+      "c1"
+    ],
+    "8": [
+      "c2",
+      "c6"
+    ],
+    "9": [
+      "c6"
+    ],
+    "10": [
+      "c18"
+    ],
+    "22": [
+      "c7",
+      "c6"
+    ],
+    "11": [
+      "c7"
+    ],
+    "12": [
+      "c8",
+      "c9"
+    ],
+    "13": [
+      "c8"
+    ],
+    "14": [
+      "c9"
+    ],
+    "15": [
+      "c9"
+    ],
+    "16": [
+      "c15",
+      "c2"
+    ],
+    "17": [
+      "c15"
+    ],
+    "18": [
+      "c16"
+    ],
+    "19": [
+      "c17"
+    ],
+    "20": [
+      "c1"
+    ],
+    "21": [
+      "c19",
+      "c9"
+    ]
+  },
+  "hook": {
+    "pattern": "anomaly-question",
+    "frame1": "A warm whiteprint 2007 drill plan seen from above, six collar dots inking on with five violet arrows flicking out south, southeast and down by 0.8 s and the cream sixth arrow already pointing east, the odd one out, the headline burned in",
+    "headline": "BETHEL \u00b7 6 HOLES \u00b7 1 WENT EAST",
+    "name": "BETHEL",
+    "motion_by_s": 0.3,
+    "loopback": "Frame 1 is the plan from above with the sixth arrow pointing east; the last shot rises back to the same overhead plan and pulls back until the drawing is a small patch with HEADING pointing east off its edge onto blank paper marked UNDRILLED \u00b7 EXTENT UNKNOWN."
+  },
+  "open_loop": {
+    "plant_t": 5.21,
+    "pay_t": 53.51,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "swish",
+    "what": "Why does one arrow point east, and what is out there? Planted when HEADING opens its eyes pointing east; paid when the east line ends at blank paper marked UNDRILLED \u00b7 EXTENT UNKNOWN and the VO says only new drilling shows how far that rock runs."
+  },
+  "throughline": {
+    "object": "HEADING, the east arrow",
+    "lands_in_button": "HEADING at the east collar pointing to blank paper",
+    "states": [
+      {
+        "at_s": 5.21,
+        "state": "T0 a cream arrow pointing east on a flat 2007 plan"
+      },
+      {
+        "at_s": 29.45,
+        "state": "T1 standing at the collar of the magenta east line in the rock"
+      },
+      {
+        "at_s": 50.0,
+        "state": "T2 pointing down the line to the edge of the drawing"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 18.16,
+      "type": "morph-to-chart",
+      "what": "the flat plan tilts ninety degrees into an isometric rock block and its dots become six drill lines",
+      "hold_s": 0.7
+    },
+    {
+      "t": 53.51,
+      "type": "scale-pullback",
+      "what": "the camera rises to the overhead plan and pulls back until the drawing is a small patch beside a wide blank sheet east of it",
+      "hold_s": 0.7
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "line": 3,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "line": 5,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 0.8
+      },
+      {
+        "at_s": 49.4,
+        "level": 0.35
+      },
+      {
+        "at_s": 50.5,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.4,
+        "level": 0.0
+      }
+    ],
+    "ambience": "room",
+    "build_steps": 3,
+    "dip_at": 49.5,
+    "riser_at": 31.26,
+    "silence_at": 49.5,
+    "payoff_at": 50.0,
+    "button_pattern": "callback",
+    "interrupt_at": 29.45,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "One went east",
+      "vo_line": 0,
+      "framing": "push-detail",
+      "scale": "medium",
+      "height": "overhead",
+      "stage": "drill-plan-sheet",
+      "pov": "top-down-map",
+      "layout": "single-object-void",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "single-organic-hero",
+      "camera": "craneDown",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "HEADING at x540 y960",
+      "means": "Seen from above, six collar dots ink onto a warm whiteprint 2007 drill plan whose title block carries a small Alaska inset, five violet arrows flick out south, southeast and down, and HEADING, the sixth, is already drafted pointing east",
+      "ambient": "a quiet drafting room, paper",
+      "hero": {
+        "name": "HEADING + six collar dots + five violet arrows + title block",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary HEADING 50%, secondary the five arrows 30%, tertiary the title block 20%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-6.560"
+    },
+    {
+      "title": "Where",
+      "vo_line": 1,
+      "framing": "map-territory",
+      "scale": "extreme-wide",
+      "height": "overhead",
+      "stage": "sw-alaska-chart",
+      "pov": "top-down-map",
+      "layout": "map-territory",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "landscape-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the Kisa pin at x620 y900",
+      "means": "The title block's Alaska inset grows into a true-coastline chart of Southwest Alaska with its Bethel dot and dashed line carried across, and the Kilbuck Mountains rise around the Kisa pin",
+      "ambient": "a quiet room, paper",
+      "hero": {
+        "name": "Southwest Alaska chart + Bethel pin + dashed line + Kilbuck ridges",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the ridges and pin 50%, secondary the line 30%, tertiary Bethel 20%"
+      },
+      "id": 2,
+      "start_s": 6.56,
+      "t": "6.560-11.960"
+    },
+    {
+      "title": "The records",
+      "vo_line": 2,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "plan-drawer",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
+      "motion_vector": "scroll-data",
+      "hero_treatment": "structure-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the drawer at x540 y1000",
+      "means": "The chart folds into a flat-file plan drawer that slides open on old sheets with the 2007 plan among them, and a plain violet ruled bar sweeps every sheet alike and leaves no mark",
+      "ambient": "a quiet records room, a drawer runner",
+      "hero": {
+        "name": "flat-file plan drawer + old sheets + 2007 plan + records bar",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the bar 45%, secondary the plan 35%, tertiary the folders 20%"
+      },
+      "id": 3,
+      "start_s": 11.96,
+      "t": "11.960-18.160"
+    },
+    {
+      "title": "The tilt",
+      "vo_line": 3,
+      "framing": "data-panel",
+      "scale": "wide",
+      "height": "high",
+      "stage": "iso-rock-block",
+      "pov": "cross-section-cutaway",
+      "layout": "single-object-void",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "data-as-subject",
+      "camera": "craneDown",
+      "transition_in": "morph",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the block at x540 y900",
+      "means": "The plan, its Alaska inset riding its corner, lifts onto a sandstone block and tilts ninety degrees into an isometric cutaway; its six dots drop into six drill lines, ink ticks on all six, five re-inking south, southeast and down, and the east one ruled in magenta",
+      "ambient": "low rock rumble under paper",
+      "hero": {
+        "name": "isometric block + six drill lines + ticks + compass rose + HEADING",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary the east line 45%, secondary the five lines 35%, tertiary the ticks 20%"
+      },
+      "id": 4,
+      "start_s": 18.16,
+      "t": "18.160-31.260"
+    },
+    {
+      "title": "No follow-up",
+      "vo_line": 5,
+      "framing": "alt-vantage",
+      "scale": "close",
+      "height": "eye",
+      "stage": "section-sheet",
+      "pov": "cross-section-cutaway",
+      "layout": "fullbleed-split",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "single-organic-hero",
+      "camera": "truckAcross",
+      "transition_in": "hard-cut",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the line tip at x600 y960",
+      "means": "A separate SECTION \u00b7 LOOKING NORTH sheet at eye height: HEADING trucks east along the magenta trace under settling dust to where the drawn strata stop at a vertical boundary and blank hatched paper begins",
+      "ambient": "a deep hush in rock",
+      "hero": {
+        "name": "section sheet + magenta trace + HEADING + strata + blank hatched paper",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary HEADING 45%, secondary the line tip 35%, tertiary the blank paper 20%"
+      },
+      "id": 5,
+      "start_s": 31.26,
+      "t": "31.260-40.520"
+    },
+    {
+      "title": "Not yet",
+      "vo_line": 7,
+      "framing": "subject-portrait",
+      "scale": "medium",
+      "height": "low",
+      "stage": "permit-gate-ridge",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the gate and HEADING at x540 y1060",
+      "means": "On a snowy Kilbuck ridge in later sun the sheet arrives pinned to a gate post, takes a red NOT YET VERIFIED stamp and a dash in its RESOURCE row, while an empty permit holder swings on the shut gate and DrillBit waits awake behind it",
+      "ambient": "mountain wind over snow",
+      "hero": {
+        "name": "gate + post + plan title block + stamp + DrillBit + HEADING",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the gate 40%, secondary HEADING 35%, tertiary DrillBit 25%"
+      },
+      "id": 6,
+      "start_s": 40.52,
+      "t": "40.520-50.000"
+    },
+    {
+      "title": "How far",
+      "vo_line": 9,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "overhead",
+      "stage": "drill-plan-sheet",
+      "pov": "top-down-map",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "data-as-subject",
+      "camera": "riseWith",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the plan and its east line at x540 y900",
+      "means": "The records bar sweeps the plan on the block once, then the camera rises to the hook's overhead plan and pulls back until HEADING points east off the drawing onto blank paper marked UNDRILLED \u00b7 EXTENT UNKNOWN",
+      "ambient": "a quiet drafting room",
+      "hero": {
+        "name": "2007 plan + the plain violet records bar + the camera + blank sheet",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the plan and its east line 45%, secondary the blank sheet 35%, tertiary the records bar 20%"
+      },
+      "id": 7,
+      "start_s": 50.0,
+      "t": "50.000-56.380"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Six holes, about eighty-five miles from Bethel. Only one went east.",
+      "phrase": "Six holes, about eighty-five",
+      "shows": "six collar dots on a warm whiteprint 2007 drill plan ink on and five thin violet arrows flick out of them south, southeast and down, while the sixth, HEADING, a cream arrow, is already drafted pointing east, the odd one out, under a title block reading KISA \u00b7 DRILL PLAN \u00b7 2007, a plate reads BETHEL \u00b7 6 HOLES \u00b7 1 WENT EAST",
+      "sfx": "pencil",
+      "means": "bethel \u00b7 6 holes \u00b7 1 went east",
+      "rehook": "",
+      "draw": {
+        "subject": "six collar dots on a warm whiteprint 2007 drill plan",
+        "action": "ink on and five thin violet arrows flick out of them south, southeast and down, while the sixth, HEADING, a cream arrow, is already drafted pointing east, the odd one out, under a title block reading KISA \u00b7 DRILL PLAN \u00b7 2007",
+        "emotion": "curious",
+        "annotation": "BETHEL \u00b7 6 HOLES \u00b7 1 WENT EAST"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c3",
+        "c5",
+        "c7"
+      ],
+      "choreo": {
+        "primary": "six collar dots on a warm whiteprint 2007 drill plan ink on and five thin violet arrows flick out of them south, southeast and down, while the sixth, HEADING, a cream arrow, is already drafted pointing east, the odd one out, under a title block reading KISA \u00b7 DRILL PLAN \u00b7 2007, a plate reads BETHEL \u00b7 6 HOLES \u00b7 1 WENT EAST",
+        "reaction": "the title block's ruled lines draw on",
+        "ambient": "a quiet drafting room, paper"
+      },
+      "t": "0.000-1.670",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 1.67,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 1.67
+      },
+      "offset": 1.67,
+      "vo": "Six holes, about eighty-five miles from Bethel. Only one went east.",
+      "phrase": "eighty-five miles from Bethel.",
+      "shows": "the title block's small Alaska inset inks a Bethel dot and runs a dashed tick from it to a Kisa pin that drops in, a plate reads ABOUT 85 MILES FROM BETHEL",
+      "sfx": "pin",
+      "means": "about 85 miles from bethel",
+      "rehook": "",
+      "draw": {
+        "subject": "the title block's small Alaska inset",
+        "action": "inks a Bethel dot and runs a dashed tick from it to a Kisa pin that drops in",
+        "emotion": "steady",
+        "annotation": "ABOUT 85 MILES FROM BETHEL"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "the title block's small Alaska inset inks a Bethel dot and runs a dashed tick from it to a Kisa pin that drops in, a plate reads ABOUT 85 MILES FROM BETHEL",
+        "reaction": "the pin's shadow wobbles and settles",
+        "ambient": "a quiet drafting room, paper"
+      },
+      "t": "1.670-5.210",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 5.21,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 5.21
+      },
+      "offset": 5.21,
+      "vo": "Six holes, about eighty-five miles from Bethel. Only one went east.",
+      "phrase": "east.",
+      "shows": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes lifts a hair off the sheet and its tick eyes pop open as a small compass letter E inks beside its head; its direction never changes, a plate reads E",
+      "sfx": "swish",
+      "means": "e",
+      "rehook": "",
+      "draw": {
+        "subject": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes",
+        "action": "lifts a hair off the sheet and its tick eyes pop open as a small compass letter E inks beside its head; its direction never changes",
+        "emotion": "curious",
+        "annotation": "E"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes lifts a hair off the sheet and its tick eyes pop open as a small compass letter E inks beside its head; its direction never changes, a plate reads E",
+        "reaction": "the five violet arrows' tips turn to look at it",
+        "ambient": "a quiet drafting room, paper"
+      },
+      "kick": true,
+      "t": "5.210-6.560",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 2,
+      "at_s": 6.56,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "In two thousand seven, an earlier explorer drilled them in the Kilbuck Mountains.",
+      "phrase": "In two thousand seven,",
+      "shows": "the title block's Alaska inset grows to fill the frame and becomes a true-coastline chart of Southwest Alaska, its Bethel dot and dashed line carried across to the Kisa pin, a plate reads 2007 \u00b7 6 HOLES",
+      "sfx": "whoosh",
+      "means": "2007 \u00b7 6 holes",
+      "rehook": "",
+      "draw": {
+        "subject": "the title block's Alaska inset",
+        "action": "grows to fill the frame and becomes a true-coastline chart of Southwest Alaska, its Bethel dot and dashed line carried across to the Kisa pin",
+        "emotion": "steady",
+        "annotation": "2007 \u00b7 6 HOLES"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c5"
+      ],
+      "choreo": {
+        "primary": "the title block's Alaska inset grows to fill the frame and becomes a true-coastline chart of Southwest Alaska, its Bethel dot and dashed line carried across to the Kisa pin, a plate reads 2007 \u00b7 6 HOLES",
+        "reaction": "the chart's sea wash ripples under the line",
+        "ambient": "a quiet room, paper"
+      },
+      "t": "6.560-10.130",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 10.13,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 3.57
+      },
+      "offset": 3.57,
+      "vo": "In two thousand seven, an earlier explorer drilled them in the Kilbuck Mountains.",
+      "phrase": "Kilbuck Mountains.",
+      "shows": "ink-hatched mountain ridges rise and unfold out of the paper around the Kisa pin like a pop-up book, a plate reads KILBUCK MOUNTAINS",
+      "sfx": "pop",
+      "means": "kilbuck mountains",
+      "rehook": "",
+      "draw": {
+        "subject": "ink-hatched mountain ridges",
+        "action": "rise and unfold out of the paper around the Kisa pin like a pop-up book",
+        "emotion": "curious",
+        "annotation": "KILBUCK MOUNTAINS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "ink-hatched mountain ridges rise and unfold out of the paper around the Kisa pin like a pop-up book, a plate reads KILBUCK MOUNTAINS",
+        "reaction": "the ridges cast small shadows on the chart",
+        "ambient": "a quiet room, paper"
+      },
+      "t": "10.130-11.960",
+      "key": 5
+    },
+    {
+      "id": 6,
+      "shot": 3,
+      "at_s": 11.96,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Now Geomorphic AI, a different company, screens old records with AI.",
+      "phrase": "Now Geomorphic AI, a",
+      "shows": "a shallow flat-file plan drawer at eye level slides open as the chart folds on its creases and slips in, the 2007 drill plan lying among old sheets with HEADING awake on it, still pointing east, a plate reads GEOMORPHIC AI",
+      "sfx": "slide",
+      "means": "geomorphic ai",
+      "rehook": "",
+      "draw": {
+        "subject": "a shallow flat-file plan drawer at eye level",
+        "action": "slides open as the chart folds on its creases and slips in, the 2007 drill plan lying among old sheets with HEADING awake on it, still pointing east",
+        "emotion": "steady",
+        "annotation": "GEOMORPHIC AI"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a shallow flat-file plan drawer at eye level slides open as the chart folds on its creases and slips in, the 2007 drill plan lying among old sheets with HEADING awake on it, still pointing east, a plate reads GEOMORPHIC AI",
+        "reaction": "a sheet's corner flips up and settles",
+        "ambient": "a quiet records room, a drawer runner"
+      },
+      "t": "11.960-15.970",
+      "key": 6
+    },
+    {
+      "id": 7,
+      "shot": 3,
+      "at_s": 15.97,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 4.01
+      },
+      "offset": 4.01,
+      "vo": "Now Geomorphic AI, a different company, screens old records with AI.",
+      "phrase": "records with AI.",
+      "shows": "a plain violet ruled records bar with no face and no glow sweeps down the whole drawer at an even read speed, every sheet and all six arrows lifting a hair alike as it passes, and leaves no mark on any of them, a plate reads SCREENS OLD RECORDS",
+      "sfx": "swoosh",
+      "means": "screens old records",
+      "rehook": "",
+      "draw": {
+        "subject": "a plain violet ruled records bar with no face and no glow",
+        "action": "sweeps down the whole drawer at an even read speed, every sheet and all six arrows lifting a hair alike as it passes, and leaves no mark on any of them",
+        "emotion": "steady",
+        "annotation": "SCREENS OLD RECORDS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a plain violet ruled records bar with no face and no glow sweeps down the whole drawer at an even read speed, every sheet and all six arrows lifting a hair alike as it passes, and leaves no mark on any of them, a plate reads SCREENS OLD RECORDS",
+        "reaction": "the sheets settle flat behind it",
+        "ambient": "a quiet records room, a drawer runner"
+      },
+      "t": "15.970-18.160",
+      "key": 7
+    },
+    {
+      "id": 8,
+      "shot": 4,
+      "at_s": 18.16,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Geomorphic says all six went through rock with some gold in it, per old records.",
+      "phrase": "Geomorphic says all six",
+      "shows": "the 2007 drill plan lifts out of the drawer onto a warm sandstone block and tilts ninety degrees with it into an isometric cutaway as the six collar dots drop into six drill lines at their real azimuths and dips, HEADING riding the tilt at the east collar, a plate reads PER GEOMORPHIC AI",
+      "sfx": "page",
+      "means": "per geomorphic ai",
+      "rehook": "",
+      "draw": {
+        "subject": "the 2007 drill plan",
+        "action": "lifts out of the drawer onto a warm sandstone block and tilts ninety degrees with it into an isometric cutaway as the six collar dots drop into six drill lines at their real azimuths and dips, HEADING riding the tilt at the east collar",
+        "emotion": "curious",
+        "annotation": "PER GEOMORPHIC AI"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c2",
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the 2007 drill plan lifts out of the drawer onto a warm sandstone block and tilts ninety degrees with it into an isometric cutaway as the six collar dots drop into six drill lines at their real azimuths and dips, HEADING riding the tilt at the east collar, a plate reads PER GEOMORPHIC AI",
+        "reaction": "a compass rose on the block's top face spins and settles on north",
+        "ambient": "low rock rumble under paper"
+      },
+      "t": "18.160-21.070",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 4,
+      "at_s": 21.07,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 2.91
+      },
+      "offset": 2.91,
+      "vo": "Geomorphic says all six went through rock with some gold in it, per old records.",
+      "phrase": "gold in it, per",
+      "shows": "six short ink ticks strike all six drill lines at the same weight while one cream OLD RECORDS flag on a pin drops in beside the set, a plate reads GOLD IN ALL 6 HOLES \u00b7 OLD RECORDS",
+      "sfx": "tick",
+      "means": "gold in all 6 holes \u00b7 old records",
+      "rehook": "",
+      "draw": {
+        "subject": "six short ink ticks",
+        "action": "strike all six drill lines at the same weight while one cream OLD RECORDS flag on a pin drops in beside the set",
+        "emotion": "steady",
+        "annotation": "GOLD IN ALL 6 HOLES \u00b7 OLD RECORDS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "six short ink ticks strike all six drill lines at the same weight while one cream OLD RECORDS flag on a pin drops in beside the set, a plate reads GOLD IN ALL 6 HOLES \u00b7 OLD RECORDS",
+        "reaction": "the flag flutters once",
+        "ambient": "low rock rumble under paper"
+      },
+      "t": "21.070-23.680",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 4,
+      "at_s": 23.68,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Five went south, southeast or straight down, and the best was the only one drilled east.",
+      "phrase": "Five went south, southeast",
+      "shows": "five violet drill lines re-ink one after another, south, southeast and straight down, under the compass rose, a plate reads 5 SOUTH, SOUTHEAST OR DOWN",
+      "sfx": "clack",
+      "means": "5 south, southeast or down",
+      "rehook": "",
+      "draw": {
+        "subject": "five violet drill lines",
+        "action": "re-ink one after another, south, southeast and straight down, under the compass rose",
+        "emotion": "steady",
+        "annotation": "5 SOUTH, SOUTHEAST OR DOWN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c18"
+      ],
+      "choreo": {
+        "primary": "five violet drill lines re-ink one after another, south, southeast and straight down, under the compass rose, a plate reads 5 SOUTH, SOUTHEAST OR DOWN",
+        "reaction": "each line's collar dot pulses as it re-inks",
+        "ambient": "low rock rumble under paper"
+      },
+      "t": "23.680-27.570",
+      "key": 10
+    },
+    {
+      "id": 11,
+      "shot": 4,
+      "at_s": 27.57,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 3.89
+      },
+      "offset": 3.89,
+      "vo": "Five went south, southeast or straight down, and the best was the only one drilled east.",
+      "phrase": "best was the only",
+      "shows": "the east collar swells as a faint pencil graze starts out of it along its drafted line, not yet inked, a plate reads THE BEST ONE \u00b7 OLD RECORDS",
+      "sfx": "squeak",
+      "means": "the best one \u00b7 old records",
+      "rehook": "",
+      "draw": {
+        "subject": "the east collar",
+        "action": "swells as a faint pencil graze starts out of it along its drafted line, not yet inked",
+        "emotion": "curious",
+        "annotation": "THE BEST ONE \u00b7 OLD RECORDS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7",
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the east collar swells as a faint pencil graze starts out of it along its drafted line, not yet inked, a plate reads THE BEST ONE \u00b7 OLD RECORDS",
+        "reaction": "the five violet lines hold still",
+        "ambient": "low rock rumble under paper"
+      },
+      "t": "27.570-29.450",
+      "key": 22
+    },
+    {
+      "id": 12,
+      "shot": 4,
+      "at_s": 29.45,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 5.77
+      },
+      "offset": 5.77,
+      "vo": "Five went south, southeast or straight down, and the best was the only one drilled east.",
+      "phrase": "east.",
+      "shows": "the sixth drill line is ruled over in highlighter magenta at its 48 degree dip to the east as HEADING plants its heel on the collar, a held beat before the plate, a plate reads THE ONLY HOLE DRILLED EAST",
+      "sfx": "snap",
+      "means": "the only hole drilled east",
+      "rehook": "",
+      "draw": {
+        "subject": "the sixth drill line",
+        "action": "is ruled over in highlighter magenta at its 48 degree dip to the east as HEADING plants its heel on the collar, a held beat before the plate",
+        "emotion": "steady",
+        "annotation": "THE ONLY HOLE DRILLED EAST"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "the sixth drill line is ruled over in highlighter magenta at its 48 degree dip to the east as HEADING plants its heel on the collar, a held beat before the plate, a plate reads THE ONLY HOLE DRILLED EAST",
+        "reaction": "HEADING's barbs lift",
+        "ambient": "low rock rumble under paper"
+      },
+      "t": "29.450-31.260",
+      "key": 11
+    },
+    {
+      "id": 13,
+      "shot": 5,
+      "at_s": 31.26,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Geomorphic's CEO, Mark Sumner, says that hole's had no follow-up since then.",
+      "phrase": "Geomorphic's CEO, Mark Sumner,",
+      "shows": "a separate drafting sheet titled SECTION \u00b7 LOOKING NORTH hard-cuts in at eye height, the magenta trace running down through drawn strata with HEADING trucking east along it, a plate reads MARK SUMNER \u00b7 CEO, GEOMORPHIC AI",
+      "sfx": "riser",
+      "means": "mark sumner \u00b7 ceo, geomorphic ai",
+      "rehook": "rehook: a hard cut off the diagram onto a new sheet that follows the east hole",
+      "draw": {
+        "subject": "a separate drafting sheet titled SECTION \u00b7 LOOKING NORTH",
+        "action": "hard-cuts in at eye height, the magenta trace running down through drawn strata with HEADING trucking east along it",
+        "emotion": "curious",
+        "annotation": "MARK SUMNER \u00b7 CEO, GEOMORPHIC AI"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c8",
+        "c9"
+      ],
+      "choreo": {
+        "primary": "a separate drafting sheet titled SECTION \u00b7 LOOKING NORTH hard-cuts in at eye height, the magenta trace running down through drawn strata with HEADING trucking east along it, a plate reads MARK SUMNER \u00b7 CEO, GEOMORPHIC AI",
+        "reaction": "the sheet settles on the table with a small bounce",
+        "ambient": "a deep hush in rock"
+      },
+      "t": "31.260-34.990",
+      "key": 12
+    },
+    {
+      "id": 14,
+      "shot": 5,
+      "at_s": 34.99,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 3.73
+      },
+      "offset": 3.73,
+      "vo": "Geomorphic's CEO, Mark Sumner, says that hole's had no follow-up since then.",
+      "phrase": "follow-up since then.",
+      "shows": "a film of flat grey drafting dust settles onto the untouched magenta line and HEADING's back as time passes, with nothing else moving, a plate reads THAT HOLE \u00b7 NO FOLLOW-UP SINCE 2007",
+      "sfx": "rustle",
+      "means": "that hole \u00b7 no follow-up since 2007",
+      "rehook": "",
+      "draw": {
+        "subject": "a film of flat grey drafting dust",
+        "action": "settles onto the untouched magenta line and HEADING's back as time passes, with nothing else moving",
+        "emotion": "wary",
+        "annotation": "THAT HOLE \u00b7 NO FOLLOW-UP SINCE 2007"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "a film of flat grey drafting dust settles onto the untouched magenta line and HEADING's back as time passes, with nothing else moving, a plate reads THAT HOLE \u00b7 NO FOLLOW-UP SINCE 2007",
+        "reaction": "HEADING blinks the dust off its tick eyes",
+        "ambient": "a deep hush in rock"
+      },
+      "t": "34.990-36.740",
+      "key": 13
+    },
+    {
+      "id": 15,
+      "shot": 5,
+      "at_s": 36.74,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "He says they still don't know how far that rock runs.",
+      "phrase": "He says they still",
+      "shows": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes trucks east to where the drawn strata stop at a vertical boundary just east of the trace and blank paper with a pale violet hatch begins, a plate reads \"WE STILL DON'T KNOW HOW FAR THE KISA BRECCIA EXTENDS\"",
+      "sfx": "rush",
+      "means": "\"we still don't know how far the kisa breccia extends\"",
+      "rehook": "",
+      "draw": {
+        "subject": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes",
+        "action": "trucks east to where the drawn strata stop at a vertical boundary just east of the trace and blank paper with a pale violet hatch begins",
+        "emotion": "curious",
+        "annotation": "\"WE STILL DON'T KNOW HOW FAR THE KISA BRECCIA EXTENDS\""
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes trucks east to where the drawn strata stop at a vertical boundary just east of the trace and blank paper with a pale violet hatch begins, a plate reads \"WE STILL DON'T KNOW HOW FAR THE KISA BRECCIA EXTENDS\"",
+        "reaction": "the hatch lines shimmer faintly",
+        "ambient": "a deep hush in rock"
+      },
+      "t": "36.740-39.370",
+      "key": 14
+    },
+    {
+      "id": 16,
+      "shot": 5,
+      "at_s": 39.37,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 2.63
+      },
+      "offset": 2.63,
+      "vo": "He says they still don't know how far that rock runs.",
+      "phrase": "runs.",
+      "shows": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes stops at the boundary and leans sideways toward the blank paper east of it, a plate reads HOW FAR? \u00b7 UNKNOWN",
+      "sfx": "click",
+      "means": "how far? \u00b7 unknown",
+      "rehook": "",
+      "draw": {
+        "subject": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes",
+        "action": "stops at the boundary and leans sideways toward the blank paper east of it",
+        "emotion": "curious",
+        "annotation": "HOW FAR? \u00b7 UNKNOWN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes stops at the boundary and leans sideways toward the blank paper east of it, a plate reads HOW FAR? \u00b7 UNKNOWN",
+        "reaction": "a fleck of paper lifts off the edge",
+        "ambient": "a deep hush in rock"
+      },
+      "t": "39.370-40.520",
+      "key": 15
+    },
+    {
+      "id": 17,
+      "shot": 6,
+      "at_s": 40.52,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "But every drill result is from old records Geomorphic hasn't verified yet.",
+      "phrase": "But every drill result",
+      "shows": "the section sheet peels off and arrives pinned to a gate post on a snowy Kilbuck ridge, its title block facing out, HEADING standing below it facing east at a gate that is already shut, a plate reads OLD RECORDS \u00b7 PER GEOMORPHIC AI",
+      "sfx": "thud",
+      "means": "old records \u00b7 per geomorphic ai",
+      "rehook": "",
+      "draw": {
+        "subject": "the section sheet",
+        "action": "peels off and arrives pinned to a gate post on a snowy Kilbuck ridge, its title block facing out, HEADING standing below it facing east at a gate that is already shut",
+        "emotion": "steady",
+        "annotation": "OLD RECORDS \u00b7 PER GEOMORPHIC AI"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c15",
+        "c2"
+      ],
+      "choreo": {
+        "primary": "the section sheet peels off and arrives pinned to a gate post on a snowy Kilbuck ridge, its title block facing out, HEADING standing below it facing east at a gate that is already shut, a plate reads OLD RECORDS \u00b7 PER GEOMORPHIC AI",
+        "reaction": "the post shudders and snow slides off its cap",
+        "ambient": "mountain wind over snow"
+      },
+      "t": "40.520-44.590",
+      "key": 16
+    },
+    {
+      "id": 18,
+      "shot": 6,
+      "at_s": 44.59,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 4.07
+      },
+      "offset": 4.07,
+      "vo": "But every drill result is from old records Geomorphic hasn't verified yet.",
+      "phrase": "verified yet.",
+      "shows": "a red rubber stamp drops and strikes the title block, a plate reads RESULTS \u00b7 HISTORICAL \u00b7 NOT YET VERIFIED",
+      "sfx": "stamp",
+      "means": "results \u00b7 historical \u00b7 not yet verified",
+      "rehook": "",
+      "draw": {
+        "subject": "a red rubber stamp",
+        "action": "drops and strikes the title block",
+        "emotion": "steady",
+        "annotation": "RESULTS \u00b7 HISTORICAL \u00b7 NOT YET VERIFIED"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c15"
+      ],
+      "choreo": {
+        "primary": "a red rubber stamp drops and strikes the title block, a plate reads RESULTS \u00b7 HISTORICAL \u00b7 NOT YET VERIFIED",
+        "reaction": "HEADING looks from the stamp to the camera with a level face",
+        "ambient": "mountain wind over snow"
+      },
+      "kick": true,
+      "t": "44.590-46.060",
+      "key": 17
+    },
+    {
+      "id": 19,
+      "shot": 6,
+      "at_s": 46.06,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "No resource is claimed, and drilling needs an Alaska permit first.",
+      "phrase": "No resource is claimed,",
+      "shows": "a small rubber block-stamp prints a single dash into the title block's empty RESOURCE row, a plate reads NO RESOURCE CLAIMED",
+      "sfx": "thunk",
+      "means": "no resource claimed",
+      "rehook": "",
+      "draw": {
+        "subject": "a small rubber block-stamp",
+        "action": "prints a single dash into the title block's empty RESOURCE row",
+        "emotion": "steady",
+        "annotation": "NO RESOURCE CLAIMED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c16"
+      ],
+      "choreo": {
+        "primary": "a small rubber block-stamp prints a single dash into the title block's empty RESOURCE row, a plate reads NO RESOURCE CLAIMED",
+        "reaction": "the row's ruling settles",
+        "ambient": "mountain wind over snow"
+      },
+      "t": "46.060-49.170",
+      "key": 18
+    },
+    {
+      "id": 20,
+      "shot": 6,
+      "at_s": 49.17,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 3.11
+      },
+      "offset": 3.11,
+      "vo": "No resource is claimed, and drilling needs an Alaska permit first.",
+      "phrase": "permit first.",
+      "shows": "an empty permit tag holder on the gate's latch swings in a gust with nothing in it as DrillBit, awake and upright behind the shut gate, looks from the holder to the trail and waits, a plate reads ALASKA PERMIT FIRST",
+      "sfx": "rattle",
+      "means": "alaska permit first",
+      "rehook": "",
+      "draw": {
+        "subject": "an empty permit tag holder on the gate's latch",
+        "action": "swings in a gust with nothing in it as DrillBit, awake and upright behind the shut gate, looks from the holder to the trail and waits",
+        "emotion": "steady",
+        "annotation": "ALASKA PERMIT FIRST"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c17"
+      ],
+      "choreo": {
+        "primary": "an empty permit tag holder on the gate's latch swings in a gust with nothing in it as DrillBit, awake and upright behind the shut gate, looks from the holder to the trail and waits, a plate reads ALASKA PERMIT FIRST",
+        "reaction": "snow blows off the gate bar",
+        "ambient": "mountain wind over snow"
+      },
+      "t": "49.170-50.000",
+      "key": 19
+    },
+    {
+      "id": 21,
+      "shot": 7,
+      "at_s": 50.0,
+      "vo_line": 9,
+      "anchor": {
+        "vo_line": 9,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "AI can screen old records. New drilling is what would show how far that rock runs.",
+      "phrase": "AI can screen old",
+      "shows": "the plain violet records bar sweeps once across the 2007 plan on the block's top face and on over the blank paper east of it, reading every line alike and leaving no mark on either, then exits and the frame holds before the camera rises, a plate reads AI CAN SCREEN OLD RECORDS",
+      "sfx": "roll",
+      "means": "ai can screen old records",
+      "rehook": "",
+      "draw": {
+        "subject": "the plain violet records bar",
+        "action": "sweeps once across the 2007 plan on the block's top face and on over the blank paper east of it, reading every line alike and leaving no mark on either, then exits and the frame holds before the camera rises",
+        "emotion": "steady",
+        "annotation": "AI CAN SCREEN OLD RECORDS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "the plain violet records bar sweeps once across the 2007 plan on the block's top face and on over the blank paper east of it, reading every line alike and leaving no mark on either, then exits and the frame holds before the camera rises, a plate reads AI CAN SCREEN OLD RECORDS",
+        "reaction": "the compass rose settles on north",
+        "ambient": "a quiet drafting room"
+      },
+      "t": "50.000-53.510",
+      "key": 20
+    },
+    {
+      "id": 22,
+      "shot": 7,
+      "at_s": 53.51,
+      "vo_line": 9,
+      "anchor": {
+        "vo_line": 9,
+        "fraction": 0.0,
+        "offset": 3.51
+      },
+      "offset": 3.51,
+      "vo": "AI can screen old records. New drilling is what would show how far that rock runs.",
+      "phrase": "drilling is what would",
+      "shows": "the camera rises to the hook's overhead plan and pulls back until the inked drawing is a small patch, and HEADING's tip taps the edge of the drawing, pointing east onto a wide blank sheet, a plate reads UNDRILLED \u00b7 EXTENT UNKNOWN",
+      "sfx": "tap",
+      "means": "undrilled \u00b7 extent unknown",
+      "rehook": "",
+      "draw": {
+        "subject": "the camera",
+        "action": "rises to the hook's overhead plan and pulls back until the inked drawing is a small patch, and HEADING's tip taps the edge of the drawing, pointing east onto a wide blank sheet",
+        "emotion": "curious",
+        "annotation": "UNDRILLED \u00b7 EXTENT UNKNOWN"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c19",
+        "c9"
+      ],
+      "choreo": {
+        "primary": "the camera rises to the hook's overhead plan and pulls back until the inked drawing is a small patch, and HEADING's tip taps the edge of the drawing, pointing east onto a wide blank sheet, a plate reads UNDRILLED \u00b7 EXTENT UNKNOWN",
+        "reaction": "HEADING's tick eyes look along its line to the edge of the drawing",
+        "ambient": "a quiet drafting room"
+      },
+      "t": "53.510-56.380",
+      "key": 21
+    }
+  ]
+}

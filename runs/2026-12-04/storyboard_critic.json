@@ -1,0 +1,6 @@
+{
+ "round": 2,
+ "ship": true,
+ "blockers": [],
+ "note": "r1 ship:false (swivel and wake-after-sweep read as the AI picking the east hole, S5 a zoom on S4, loop paid twice, blank zone at the tip, gate swinging shut); r2 ship:true with build notes applied (concept text, bar crosses the blank and exits before the rise, hold before the lift)"
+}

@@ -1,0 +1,98 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Six holes, about eighty-five miles from Bethel. Only one went east.",
+   "claims": [
+    "c3",
+    "c5",
+    "c7"
+   ],
+   "t": "Six holes, about eighty-five miles from Bethel. Only one went east."
+  },
+  {
+   "idx": 1,
+   "text": "In two thousand seven, an earlier explorer drilled them in the Kilbuck Mountains.",
+   "claims": [
+    "c5",
+    "c4"
+   ],
+   "t": "In two thousand seven, an earlier explorer drilled them in the Kilbuck Mountains."
+  },
+  {
+   "idx": 2,
+   "text": "Now Geomorphic AI, a different company, screens old records with AI.",
+   "claims": [
+    "c1"
+   ],
+   "t": "Now Geomorphic AI, a different company, screens old records with AI."
+  },
+  {
+   "idx": 3,
+   "text": "Geomorphic says all six went through rock with some gold in it, per old records.",
+   "claims": [
+    "c6"
+   ],
+   "t": "Geomorphic says all six went through rock with some gold in it, per old records."
+  },
+  {
+   "idx": 4,
+   "text": "Five went south, southeast or straight down, and the best was the only one drilled east.",
+   "claims": [
+    "c18",
+    "c7"
+   ],
+   "t": "Five went south, southeast or straight down, and the best was the only one drilled east."
+  },
+  {
+   "idx": 5,
+   "text": "Geomorphic's CEO, Mark Sumner, says that hole's had no follow-up since then.",
+   "claims": [
+    "c8"
+   ],
+   "t": "Geomorphic's CEO, Mark Sumner, says that hole's had no follow-up since then."
+  },
+  {
+   "idx": 6,
+   "text": "He says they still don't know how far that rock runs.",
+   "claims": [
+    "c9"
+   ],
+   "t": "He says they still don't know how far that rock runs."
+  },
+  {
+   "idx": 7,
+   "text": "But every drill result is from old records Geomorphic hasn't verified yet.",
+   "claims": [
+    "c15"
+   ],
+   "t": "But every drill result is from old records Geomorphic hasn't verified yet."
+  },
+  {
+   "idx": 8,
+   "text": "No resource is claimed, and drilling needs an Alaska permit first.",
+   "claims": [
+    "c16",
+    "c17"
+   ],
+   "t": "No resource is claimed, and drilling needs an Alaska permit first."
+  },
+  {
+   "idx": 9,
+   "text": "AI can screen old records. New drilling is what would show how far that rock runs.",
+   "claims": [
+    "c1",
+    "c9"
+   ],
+   "t": "AI can screen old records. New drilling is what would show how far that rock runs."
+  }
+ ],
+ "caption_fixups": {
+  "eighty-five": "85",
+  "two thousand seven": "2007"
+ },
+ "caption_quotes": [],
+ "caption_split_after": [
+  "But every drill result"
+ ]
+}

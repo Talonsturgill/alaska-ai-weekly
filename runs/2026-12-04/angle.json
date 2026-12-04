@@ -1,0 +1,26 @@
+{
+ "thesis": "Geomorphic AI's first named Alaska project is an archive find: a 2007 drill program near Bethel where all six holes went through rock with some gold in it and the best hole was never followed up, which is a real, cheap kind of work an AI screen of old records can do, but a lead in old files is not gold in the ground, and only a partner, a permit and new drilling can tell which this is.",
+ "falsifiability": "False if the pitch did not rest on old records (it does: the 2007 database and drill plan, reconciled and digitized, c13, plus a 2025 survey, c14) or if the 2007 east hole had been followed up (c8 says no); false on its second half if the records alone could settle value, which the release rules out (results historical and unverified c15, no resource c16). All three analysts read the release's Qualified Person notes.",
+ "one_point": "AI can find the hole nobody followed up. It can't tell you what's in the ground.",
+ "proof_fact": "c5 + c6 + c7 + c8 (six 2007 holes, gold in all six per the old records, the best one the only hole drilled east, no follow-up since 2007), surfaced by the company's AI records screen (c1, c2), against c15 and c16.",
+ "supporting_facts": [
+  "The company uses AI to screen old exploration records (c1) and calls finding overlooked projects like Kisa in old records its specialty (c2).",
+  "About 85 miles southeast of Bethel in the Kilbuck Mountains (c3, c4), six holes in 2007 (c5), gold in all six per the old records (c6), the best the only hole drilled east (c7), no follow-up since 2007 per the CEO (c8), and he says they still don't know how far it goes (c9).",
+  "What's on offer is the old paper made readable: the 2007 drill records reconciled and the drill plan digitized (c13); the claims cover about 12,600 acres (c11); it's looking for a partner (c12)."
+ ],
+ "counterpoint": "Every drill and sample result is from old records the company hasn't verified yet, there's no mineral resource and none is claimed, and any drilling needs an Alaska permit first (c15, c16, c17). Drawn as one beat: the old core box stays closed under a tag, the drill bit stays asleep beside a PERMIT FIRST gate.",
+ "stance": "curious",
+ "valence_defense": "Resurfacing an untested direction from a six-for-six drill program is genuine, cheap work and a plausible win for idle Alaska ground, so doom would be manufactured; the numbers are unverified history with no resource and no partner, so celebrating would cheer a lead as a find. Curious is what the reporting supports.",
+ "who_it_serves": "Southwest Alaska readers near Bethel and the Kilbucks, Alaskans weighing what the state's decades of exploration paper are worth, and anyone sorting AI claims in mining from AI hype.",
+ "cross_challenge": [
+  "B (verification) to A and C: 'AI pulled a lead back out' must never become 'AI found gold'; accepted, c1 is a records screen, c6 is gold in core per old records, and the turn draws the closed box.",
+  "A (archive) to B: making 'AI can't tell you' the whole point reads as a sneer at a tool that did its job; accepted, the film credits the find first and then names what is still ahead.",
+  "C (Alaska) to A and B: the abstract archive is not Alaska; accepted, Bethel, the Kilbuck Mountains and state claims carry the place. No local or tribal reaction is reported, so none is drawn.",
+  "All: no Donlin comparison (the release warns against it), no ounces, no value, no 'strike', no description of the model."
+ ],
+ "runners_up": [
+  {"angle": "A: Alaska's best AI-era prospects may already be sitting in its old exploration files", "lost_because": "'may already be' generalizes from one case; its archive picture was grafted in"},
+  {"angle": "C: AI turned a forgotten 2007 hole into a live Alaska project", "lost_because": "'live project' leans booster with no partner and no permit; its place-first framing was grafted in"}
+ ],
+ "continuity_note": "The 2026-10-22 film (The Hair Above the Ground) covered Geomorphic AI arriving in Alaska with no property named; this is the first named Alaska project, 43 days later. A follow-up, outside the 30-day window, never framed as news the audience saw."
+}

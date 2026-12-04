@@ -1,0 +1,56 @@
+{
+ "run_date": "2026-12-04",
+ "title": "One Went East",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"Geomorphic AI Seeks Joint-Venture Partner for Kisa-Golden Dyke Gold Project in Southwest Alaska\" (Geomorphic AI release via Newsfile, December 1st, 2026)",
+   "outlet": "Geomorphic AI",
+   "credit": "GEOMORPHIC AI RELEASE, DECEMBER 1ST",
+   "url": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "\"Geomorphic AI seeks Kisa gold project JV\" (North of 60 Mining News, Shane Lasley, December 2nd, 2026)",
+   "outlet": "North of 60 Mining News",
+   "credit": "NORTH OF 60 MINING NEWS",
+   "url": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14"
+   ]
+  }
+ ]
+}
