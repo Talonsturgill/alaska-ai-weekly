@@ -54,7 +54,7 @@ MUST_KEEP = [
     "1.00 to ~1.07", "~2.5x", "piece_end /\n5", "config/owner_release.json",
     "at most 3 a film and 20 s apart", "`kick: true`", "NO FIRST PERSON IN THE CAPTION",
     # the under-a-minute format (owner, 2026-12-03)
-    "UNDER ONE MINUTE", "50 to 58", "docs/craft/SHORT_FORMAT.md", "ONE REHOOK", "THE CUT TEST",
+    "UNDER ONE MINUTE", "40 to 45", "dispatch_delivered_max_seconds", "docs/craft/SHORT_FORMAT.md", "ONE REHOOK", "THE CUT TEST",
 ]
 
 # Commands the history tells a run to type; each must appear in the runbook in the same form.

@@ -22,17 +22,17 @@ class PaceLineTest(unittest.TestCase):
         self.assertTrue(vs._pace_names_runtime(line, 120.0))
 
     def test_generated_line_is_the_probe_line(self):
-        self.assertEqual(vs._pace_line(55.0, 50.0), vo_length_probe.PACE_MODES["anchored"])
+        self.assertEqual(vs._pace_line(43.0, 40.0), vo_length_probe.PACE_MODES["anchored"])
         self.assertEqual(vs._pace_line(120.0, 112.0), vo_length_probe.PACE_MODES["anchored_two_minute"])
 
     def test_under_a_minute_line_names_the_ceiling_and_the_target(self):
-        line = vs._pace_line(55.0, 50.0)
+        line = vs._pace_line(43.0, 40.0)
         self.assertIn("UNDER ONE MINUTE", line)
-        self.assertIn("about fifty-five seconds", line)
+        self.assertIn("about forty-three seconds", line)
         self.assertNotIn("TWO MINUTE", line)
-        self.assertTrue(vs._pace_names_runtime(line, 55.0))
+        self.assertTrue(vs._pace_names_runtime(line, 43.0))
         # an old two-minute line copied into a short film's notes is replaced, not trusted
-        self.assertFalse(vs._pace_names_runtime(vo_length_probe.PACE_MODES["anchored_two_minute"], 55.0))
+        self.assertFalse(vs._pace_names_runtime(vo_length_probe.PACE_MODES["anchored_two_minute"], 43.0))
 
     def test_without_a_band_floor_the_seconds_name_the_target(self):
         self.assertIn("about one hundred and twenty seconds", vs._pace_line(120.0))

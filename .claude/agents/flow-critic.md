@@ -91,7 +91,7 @@ punch for an impact (owner, 2026-10-03: a whole-frame kick on every beat was "ov
 board may flag at most three). Prescribe the object's own reaction: squash, overshoot, a star, dust.
 
 THE UNDER-A-MINUTE FORMAT (owner, 2026-12-03; docs/craft/ENGAGEMENT.md 2.8). The daily film now
-runs 50 to 58 seconds and makes ONE point. The owner's condition was "do not degrade the quality",
+runs 40 to 45 seconds of voice, under sixty with its credits, and makes ONE point. The owner's condition was "do not degrade the quality",
 so a short film is judged against the same craft bar, with less room to hide:
 
 - Is it ONE point, or two compressed? A middle that changes subject is a second film squeezed in,

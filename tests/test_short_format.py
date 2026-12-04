@@ -1,7 +1,7 @@
 """The under-a-minute format (owner, 2026-12-03): "do not degrade the quality".
 
 The film is made short by the script alone. These pin the parts a later edit could quietly undo:
-the band never reaches sixty seconds, the words band lands inside it, the Pace line names it, and
+the band never reaches sixty seconds, the delivered film with its credits stays under sixty, the words band lands inside it, the Pace line names it, and
 the sound floor keeps the same density at the shorter length instead of a flat two-minute count.
 """
 import json
@@ -31,6 +31,20 @@ class ShortFormatTest(unittest.TestCase):
         self.assertLess(hi, 60, "the delivered film must stay under one minute")
         self.assertTrue(lo <= st["dispatch_target_seconds"] <= hi)
 
+    def test_delivered_film_with_credits_stays_under_a_minute(self):
+        """The band is the voice. The film that ships adds the tail and the credits (2026-12-04:
+        the first short film read 55.4 s and shipped at 69.7 s)."""
+        import build_scenes
+        st = _state()
+        cap = float(st["dispatch_delivered_max_seconds"])
+        self.assertLess(cap, 60, "the delivered ceiling itself must be under a minute")
+        self.assertEqual(build_scenes.delivered_max_seconds(), cap)
+        _, hi = st["dispatch_seconds_band"]
+        worst = hi + 2.5 + build_scenes.CREDITS_S   # longest tail build_scenes allows
+        self.assertLessEqual(round(worst * build_scenes.FPS), cap * build_scenes.FPS,
+                             f"a voice at the band top delivers {worst:.1f}s with its credits")
+        self.assertGreaterEqual(build_scenes.CREDITS_MIN_S, 10.0, "the owner's credits floor may not go down")
+
     def test_words_band_predicts_inside_the_seconds_band(self):
         lo, hi, wlo, whi = vo_length_estimate.band()
         per_word, per_sentence, pts, _ = vo_length_estimate.model()
@@ -57,11 +71,11 @@ class ShortFormatTest(unittest.TestCase):
         return [p for p in R["problems"] if p.startswith("sfx_min_total")], R["metrics"].get("sfx_events_required")
 
     def test_sfx_floor_tracks_the_runtime_at_the_same_density(self):
-        probs, need = self._sfx_problems(55.0, 8)
+        probs, need = self._sfx_problems(43.0, 8)
         self.assertEqual(need, 8)
         self.assertEqual(probs, [])
-        probs, _ = self._sfx_problems(55.0, 7)
-        self.assertTrue(probs, "a 55 s film with 7 sound events is under-sonified")
+        probs, _ = self._sfx_problems(43.0, 7)
+        self.assertTrue(probs, "a 43 s film with 7 sound events is under-sonified")
         probs, need = self._sfx_problems(120.0, 15)
         self.assertEqual(need, 16, "a two-minute board keeps its floor of 16")
         self.assertTrue(probs)

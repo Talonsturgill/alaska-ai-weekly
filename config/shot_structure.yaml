@@ -22,7 +22,7 @@
 
 rule:
   min_shots: 5                 # fallback only: storyboard_check derives the floor from runtime / 16s
-  target_shots: [5, 7]         # aim for 5-7 (~8-11s each) in the under-a-minute format (owner, 2026-12-03).
+  target_shots: [4, 6]         # aim for 4-6 (~8-11s each) at 43 s of voice (2026-12-04; 5-7 at 55 s on 2026-12-03).
                                # It was 9-13 at 120s, 7-10 at 90s and 5-8 at 60s; the count tracks
                                # the runtime so the per-shot seconds stay where they were. History of
                                # the 120s raise: 9-13 (~9-13s each) at 120s. RAISED from 7-10 at 90s, on the
