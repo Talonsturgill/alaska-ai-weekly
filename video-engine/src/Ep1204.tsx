@@ -10,6 +10,7 @@ import {CaptionBar} from './lib/captions';
 import {MONO, monoW, DrillBit} from './lib/prospect';
 import {AlaskaOutline, akProject} from './lib/akgeo';
 import {HoleArrow, Gate, DP} from './lib/drillplan';
+import {HeldTravel} from './lib/heldidle';
 import {IDS} from './Ep1204Ids';
 
 // One Went East, 2026-12-04. art_direction.json: a warm diazo whiteprint drafting world (violet ruling on warm paper), an isometric
@@ -140,6 +141,47 @@ const Paper: React.FC<{f: number; seed?: number; grid?: boolean}> = ({f, seed = 
     ))}
     {Array.from({length: 22}).map((_, k) => (
       <path key={`fb${k}`} data-band="ok" d={`M ${h01(k, seed) * 1080} ${h01(k, seed + 2) * 1900} q 14 ${-6 + 12 * h01(k, 4)} 30 ${2 * Math.sin(f / 40 + k)}`} stroke={C.tooth} strokeWidth={2.2} fill="none" opacity={0.9} />
+    ))}
+  </g>
+);
+
+
+/** the near plane under the caption bar: the drafting table's front edge with a ruler, a pencil and eraser crumbs, laid out per act */
+const TableEdge: React.FC<{f: number; v?: number}> = ({f, v = 0}) => {
+  const rx = [120, 380, 60, 260][v % 4], px = [700, 160, 620, 760][v % 4], pr = [-8, 6, -14, 10][v % 4];
+  return (
+    <g>
+      <rect data-band="ok" x={-100} y={1470} width={1280} height={520} fill={C.table} />
+      <rect data-band="ok" x={-100} y={1470} width={1280} height={26} fill={C.wood} stroke={INK} strokeWidth={4} />
+      {Array.from({length: 9}).map((_, i) => <path key={i} data-band="ok" d={`M ${-60 + i * 140} ${1540 + 40 * h01(i, v)} q 60 -10 120 0`} stroke="#BDB49C" strokeWidth={4} fill="none" />)}
+      <g data-band="ok" transform={`translate(${rx} 1600) rotate(${-3 + v})`}>
+        <rect x={0} y={0} width={620} height={70} rx={6} fill="#EAD9AA" stroke={INK} strokeWidth={4} />
+        {Array.from({length: 31}).map((_, i) => <line key={i} x1={10 + i * 20} y1={0} x2={10 + i * 20} y2={i % 5 ? 18 : 32} stroke={INK} strokeWidth={2.5} />)}
+        <rect x={4} y={64} width={612} height={10} fill="#000" opacity={0.15} />
+      </g>
+      <g data-band="ok" transform={`translate(${px + 4 * Math.sin(f / 30)} 1760) rotate(${pr})`}>
+        <rect x={0} y={-14} width={300} height={28} rx={4} fill="#E9B44C" stroke={INK} strokeWidth={4} />
+        <rect x={260} y={-14} width={30} height={28} fill="#C9C2B0" stroke={INK} strokeWidth={3} />
+        <path d="M 0 -14 L -46 0 L 0 14 Z" fill="#F3D9A8" stroke={INK} strokeWidth={4} />
+        <path d="M -30 -5 L -46 0 L -30 5 Z" fill={INK} />
+        <rect x={10} y={20} width={280} height={8} fill="#000" opacity={0.15} />
+      </g>
+      {Array.from({length: 7}).map((_, i) => <circle key={`cr${i}`} data-band="ok" cx={px - 80 + 26 * i + 10 * h01(i, v + 3)} cy={1840 + 20 * h01(i, v + 5)} r={4 + 3 * h01(i, 7)} fill="#B9AE98" stroke={INK} strokeWidth={1.5} />)}
+    </g>
+  );
+};
+
+/** the near snow plane at the gate: drifts, two survey stakes and a flagged lath */
+const SnowNear: React.FC<{f: number}> = ({f}) => (
+  <g>
+    <path data-band="ok" d="M -100 1500 Q 200 1440 520 1490 T 1180 1460 L 1180 1990 L -100 1990 Z" fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+    {Array.from({length: 8}).map((_, i) => <path key={i} data-band="ok" d={`M ${i * 150 - 40} ${1580 + 40 * h01(i, 9)} q 50 -14 100 0`} stroke="#DCDDE6" strokeWidth={5} fill="none" />)}
+    {[180, 860].map((x, i) => (
+      <g key={i} data-band="ok">
+        <ContactShadow cx={x} cy={1640} rx={30} ry={8} opacity={0.35} blur={4} />
+        <rect x={x - 9} y={1500} width={18} height={140} fill="#C8A26E" stroke={INK} strokeWidth={4} />
+        <path d={`M ${x + 9} 1510 q ${30 + 8 * Math.sin(f / 5 + i)} 8 ${56} ${4 * Math.sin(f / 4 + i)} L ${x + 9} 1540 Z`} fill="#E7643C" stroke={INK} strokeWidth={3} />
+      </g>
     ))}
   </g>
 );
@@ -314,16 +356,19 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const inset = ease(f, b(2) - 4, 14);
   const MW = 1700;
   const [bx0, by0] = akProject(-161.7558, 60.7922, {x: 0, y: 0, w: MW});
-  const IX = 880, IY = 730; // inset card centre
+  const IX = 870, IY = 830; // inset card centre
   const iox = IX - 90 - bx0, ioy = IY + 10 - by0;
   const [bx, by] = akProject(-161.7558, 60.7922, {x: iox, y: ioy, w: MW});
   const [kx, ky] = akProject(KISA[0], KISA[1], {x: iox, y: ioy, w: MW});
   return (
-    <Frame p={p} z0={1.04} z1={1.0}>
+    <Frame p={p} overlay={<>
+        <Plate x={540} text="BETHEL · 6 HOLES · ONE WENT EAST" y={560} size={42} tone="dark" p={1} />
+        <Plate x={540} text="ABOUT 85 MILES FROM BETHEL" y={1250} size={32} p={ease(f, b(2), 12)} />
+      </>} z0={1.04} z1={1.0}>
       <SVG>
         <Paper f={f} seed={3} />
-        <g transform={`translate(${OX} ${OY}) scale(1.18) translate(${-OX} ${-OY})`}>
-        <Block f={f} k={0} draw={draw} collars={clamp01(f / 12)} ox={OX} oy={OY} title={0} />
+        <g transform={`translate(${OX} ${OY + 120 * (1 - snapO(f, 0, 14))}) rotate(${-6 * (1 - snapO(f, 0, 14))}) scale(1.18) translate(${-OX} ${-OY})`}>
+        <HeldTravel f={f} x={OX - 290} y={OY - 290} w={580} h={580} mode="cast" seed={1}><Block f={f} k={0} draw={draw} collars={clamp01(f / 12)} ox={OX} oy={OY} title={0} /></HeldTravel>
         {HOLES.filter((h) => !h.east).map((h, i) => {
           const e = holeEnd(h, clamp01(draw * 1.3 - i * 0.06));
           const [x, y] = P(e.e, e.n, 0, 0, OX, OY);
@@ -332,11 +377,11 @@ const S1: React.FC<SceneProps> = ({p}) => {
           return h.dip === 90 ? <circle key={h.id} cx={x} cy={y} r={20 * draw} fill="none" stroke={C.violet} strokeWidth={5} /> :
             <path key={h.id} d="M -18 -14 L 10 0 L -18 14" transform={`translate(${x} ${y}) rotate(${a - look * (h.az > 160 ? 1 : 0.6)}) scale(${draw})`} stroke={C.violet} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
         })}
-        <HoleArrow x={cx + 150} y={cy} f={f} s={0.78} rot={0} len={230} eyes={lerp(0.05, 1, wake)} mood={wake > 0.5 ? 'curious' : 'sleepy'} look={0.6} lift={2 + 10 * wake} squash={-0.25 * Math.max(0, 1 - Math.abs(f - b(3) - 3) / 6)} />
-        {f > b(3) && <Lab text="E" x={cx + 330} y={cy - 70} size={30} fill={C.paper} op={ease(f, b(3) + 2, 10)} />}
+        <HoleArrow x={cx + 150} y={cy} f={f} s={0.78} rot={0} len={230} eyes={lerp(0.05, 1, wake)} mood={wake > 0.5 ? 'curious' : 'sleepy'} look={0.6} lift={2 + 10 * wake + 60 * Math.sin(Math.PI * clamp01((f - b(3) + 2) / 14))} squash={-0.3 * Math.max(0, 1 - Math.abs(f - b(3) - 12) / 4)} />
+        {f > b(3) && <Lab text="E" x={cx + 250} y={cy - 96} size={30} fill={C.paper} op={ease(f, b(3) + 2, 10)} />}
         </g>
         {/* the title block with its Alaska inset: Bethel, a dashed tick, the Kisa pin */}
-        <g>
+        <g transform={`rotate(${-18 * (1 - snapO(f, b(2) - 10, 14))} ${IX - 170} ${IY - 130})`}>
           <ContactShadow cx={IX} cy={IY + 140} rx={170} ry={14} opacity={0.25} blur={6} />
           <rect x={IX - 170} y={IY - 130} width={340} height={260} rx={4} fill="#FFFDF6" stroke={INK} strokeWidth={5} transform={`rotate(3 ${IX} ${IY})`} />
           <defs><clipPath id="s1inset"><rect x={IX - 160} y={IY - 76} width={320} height={196} /></clipPath></defs>
@@ -347,12 +392,11 @@ const S1: React.FC<SceneProps> = ({p}) => {
             <line x1={bx} y1={by} x2={lerp(bx, kx, inset)} y2={lerp(by, ky, inset)} stroke={INK} strokeWidth={4} strokeDasharray="10 7" />
             {inset > 0.9 && <g transform={`translate(${kx} ${ky - 40 * (1 - snapO(f, b(2) + 8, 10))})`}><line x1={0} y1={0} x2={0} y2={-28} stroke={INK} strokeWidth={3} /><circle cx={0} cy={-32} r={9} fill={C.cream} stroke={INK} strokeWidth={3} /></g>}
           </g>
-          <text x={IX - 150} y={IY - 96} fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.violet}>KISA · DRILL PLAN</text>
-          <text x={IX + 150} y={IY - 96} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>2007</text>
+          <text x={IX - 136} y={IY - 96} fontFamily={MONO} fontWeight={800} fontSize={21} fill={C.violet}>KISA · DRILL PLAN</text>
+          <text x={IX + 134} y={IY - 96} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={21} fill={INK}>2007</text>
           {inset > 0.5 && <text x={bx - 10} y={by + 34} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK} opacity={inset}>BETHEL</text>}
         </g>
-        <Plate text="BETHEL · 6 HOLES · ONE WENT EAST" y={530} size={44} tone="dark" p={1} />
-        <Plate text="ABOUT 85 MILES FROM BETHEL" y={1250} size={32} p={ease(f, b(2), 12)} />
+        <TableEdge f={f} v={0} />
       </SVG>
     </Frame>
   );
@@ -370,17 +414,20 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const line = ease(f, 8, 30);
   const ridges = ease(f, b(5) - 4, 20);
   return (
-    <Frame p={p} cam={(ff) => ({z: lerp(1.6, 1.0, easeIO(ff, 0, 34)), fx: lerp(kx, 540, easeIO(ff, 0, 34)), fy: lerp(ky, 900, easeIO(ff, 0, 34))})}>
+    <Frame p={p} overlay={<>
+        <Plate x={540} text="2007 · 6 HOLES" y={1250} size={38} tone="plate" p={ease(f, 6, 10) * (1 - ease(f, b(5) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="KILBUCK MOUNTAINS" y={1250} size={38} tone="plate" p={ease(f, b(5) - 2, 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+      </>} cam={(ff) => ({z: lerp(1.6, 1.0, easeIO(ff, 0, 34)), fx: lerp(kx, 540, easeIO(ff, 0, 34)), fy: lerp(ky, 900, easeIO(ff, 0, 34))})}>
       <SVG>
         <rect data-band="ok" x={-200} y={-200} width={1480} height={2400} fill={C.wash} />
         {Array.from({length: 30}).map((_, k) => <path key={k} data-band="ok" d={`M -200 ${k * 70 + ((f * 0.4) % 70)} q 300 -10 640 0 t 640 0 t 640 0`} stroke="#C7D0E2" strokeWidth={2} fill="none" />)}
-        <AlaskaOutline x={ox} y={oy} w={MW} fill={C.paper} stroke={C.violet} strokeWidth={4} shadow={8} />
+        <HeldTravel f={f} x={-100} y={300} w={1280} h={1200} mode="cast" seed={2}><AlaskaOutline x={ox} y={oy} w={MW} fill={C.paper} stroke={C.violet} strokeWidth={4} shadow={8} /></HeldTravel>
         {/* the Kuskokwim, a violet thread through Bethel */}
         <path d={`M ${bx - 160} ${by - 220} C ${bx - 60} ${by - 120} ${bx - 40} ${by - 40} ${bx} ${by} S ${bx - 90} ${by + 140} ${bx - 200} ${by + 260}`} stroke={C.violetL} strokeWidth={6} fill="none" />
         {/* the Kilbuck ridges rising out of the paper around Kisa */}
         {Array.from({length: 9}).map((_, i) => {
           const rx = kx - 170 + (i % 5) * 80 + (i > 4 ? 40 : 0), ry = ky - 50 + (i > 4 ? 70 : 0) - 40 * h01(i, 3);
-          const hgt = (70 + 40 * h01(i, 5)) * snapO(f, b(5) - 6 + i * 2, 12);
+          const hgt = (110 + 60 * h01(i, 5)) * snapO(f, b(5) - 6 + i * 3, 14);
           return (
             <g key={i} opacity={ridges}>
               <path d={`M ${rx - 60} ${ry} L ${rx} ${ry - hgt} L ${rx + 60} ${ry} Z`} fill={C.ridge} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
@@ -406,8 +453,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
           {[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={-18 + (i % 3) * 18} cy={-100 + Math.floor(i / 3) * 18} r={4} fill={i === 4 ? C.cream : C.violet} stroke={INK} strokeWidth={1.4} />)}
         </g>
         <Lab text="KISA" x={kx + 78} y={ky - 100} size={24} op={pull} />
-        <Plate text="2007 · 6 HOLES" y={560} size={40} p={ease(f, 6, 12)} />
-        <Plate text="KILBUCK MOUNTAINS" y={1220} size={36} p={ease(f, b(5), 12)} />
+        <TableEdge f={f} v={1} />
       </SVG>
     </Frame>
   );
@@ -419,7 +465,10 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const sweep = clamp01((f - b(7) + 6) / Math.max(24, p.dur - (b(7) - 6) - 18));
   const barY = lerp(640, 1240, sweep);
   return (
-    <Frame p={p} z0={1.0} z1={1.06} bg="#EDE7D8">
+    <Frame p={p} overlay={<>
+        <Plate x={540} text="GEOMORPHIC AI" y={560} size={40} tone="dark" p={ease(f, 4, 10) * (1 - ease(f, b(7) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="SCREENS OLD RECORDS" y={560} size={40} tone="dark" p={ease(f, b(7) - 2, 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+      </>} z0={1.0} z1={1.06} bg="#EDE7D8">
       <SVG>
         <rect data-band="ok" x={-200} y={-200} width={1480} height={2400} fill="#EDE7D8" />
         {/* a daylight window shape thrown on the back wall */}
@@ -469,8 +518,6 @@ const S3: React.FC<SceneProps> = ({p}) => {
             <rect x={-470} y={22} width={940} height={10} fill={INK} opacity={0.18} />
           </g>
         )}
-        <Plate text="GEOMORPHIC AI" y={540} size={44} tone="dark" p={ease(f, 4, 12)} />
-        <Plate text="SCREENS OLD RECORDS" y={1240} size={34} p={ease(f, b(7), 12)} />
       </SVG>
     </Frame>
   );
@@ -489,11 +536,17 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const ang = eastAngle(k);
   const plant = Math.max(0, 1 - Math.abs(f - b(11) - 2) / 7);
   return (
-    <Frame p={p} cam={(ff) => ({z: lerp(1.0, 1.08, easeIO(ff, 0, p.dur)), fx: 540, fy: lerp(900, 940, easeIO(ff, 0, p.dur))})}>
+    <Frame p={p} overlay={<>
+        <Plate x={540} text="PER GEOMORPHIC AI" y={560} size={30} p={ease(f, 8, 12) * (1 - ease(f, b(9) - 6, 8))} />
+        <Plate x={540} text="GOLD IN ALL 6 HOLES · OLD RECORDS" y={1250} size={32} tone="plate" p={ease(f, b(9), 10) * (1 - ease(f, b(10) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="5 SOUTH, SOUTHEAST OR DOWN" y={1250} size={32} tone="plate" p={ease(f, b(10) - 2, 10) * (1 - ease(f, b(22) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="THE BEST ONE · OLD RECORDS" y={1250} size={32} tone="plate" p={ease(f, b(22) - 2, 10) * (1 - ease(f, b(11) + 6, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="THE ONLY HOLE DRILLED EAST" y={1250} size={32} tone="hot" p={ease(f, b(11) + 8, 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+      </>} cam={(ff) => ({z: lerp(1.0, 1.08, easeIO(ff, 0, p.dur)), fx: 540, fy: lerp(900, 940, easeIO(ff, 0, p.dur))})}>
       <SVG>
         <Paper f={f} seed={5} />
         <g transform={`translate(0 ${80 * (1 - lift)})`} opacity={0.4 + 0.6 * lift}>
-          <Block f={f} k={k} draw={1} ticks={ticks} reink={reink} east={east} dim={clamp01((f - b(22)) / 10) * 0.6} flag={flag} />
+          <HeldTravel f={f} x={BX - 520} y={BY - 300} w={1040} h={1100} mode="shadow" seed={4}><Block f={f} k={k} draw={1} ticks={ticks} reink={reink} east={east} dim={clamp01((f - b(22)) / 10) * 0.6} flag={flag} /></HeldTravel>
           {pencil > 0.01 && east < 0.05 && (() => {
             const [x1, y1] = eastAt(0.35 * pencil, k);
             return <line x1={ex} y1={ey} x2={x1} y2={y1} stroke={C.violetL} strokeWidth={4} strokeDasharray="8 8" />;
@@ -502,11 +555,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
           <HoleArrow x={ex + 70 * Math.cos((ang * Math.PI) / 180)} y={ey - 50 + 70 * Math.sin((ang * Math.PI) / 180)} f={f} s={0.5} rot={ang} len={200} eyes={1}
             mood={east > 0.5 ? 'proud' : 'curious'} look={0.8} lift={10 - 8 * plant} squash={0.4 * plant} />
         </g>
-        <Plate text="PER GEOMORPHIC AI" y={480} size={30} p={ease(f, 8, 12) * (1 - ease(f, b(9) - 6, 8))} />
-        <Plate text="GOLD IN ALL 6 HOLES · OLD RECORDS" y={1250} size={32} p={ease(f, b(9), 12) * (1 - ease(f, b(10) - 4, 8))} />
-        <Plate text="5 SOUTH, SOUTHEAST OR DOWN" y={1250} size={32} p={ease(f, b(10), 12) * (1 - ease(f, b(22) - 4, 8))} />
-        <Plate text="THE BEST ONE · OLD RECORDS" y={1250} size={32} p={ease(f, b(22), 12) * (1 - ease(f, b(11) - 4, 8))} />
-        <Plate text="THE ONLY HOLE DRILLED EAST" y={1250} size={36} tone="hot" p={ease(f, b(11) + 9, 10)} />
+        <TableEdge f={f} v={2} />
       </SVG>
     </Frame>
   );
@@ -529,12 +578,17 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const dust = ease(f, b(13) - 6, 40);
   const [tx, ty] = secAt(1);
   return (
-    <Frame p={p} cam={(ff) => ({z: 1.12, fx: lerp(460, 600, easeIO(ff, 0, p.dur)), fy: 1010})}>
+    <Frame p={p} overlay={<>
+        <Plate x={540} text="MARK SUMNER · CEO, GEOMORPHIC AI" y={1250} size={30} tone="dark" p={ease(f, 2, 10) * (1 - ease(f, b(13) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="THAT HOLE · NO FOLLOW-UP SINCE 2007" y={1250} size={30} tone="dark" p={ease(f, b(13) - 2, 10) * (1 - ease(f, b(14) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="HOW FAR? · UNKNOWN" y={1250} size={30} tone="dark" p={ease(f, b(15), 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text={'"WE STILL DON\'T KNOW HOW FAR THE KISA BRECCIA EXTENDS"'} displayLines={['"WE STILL DON\'T KNOW HOW FAR', 'THE KISA BRECCIA EXTENDS"']} y={555} size={32} p={ease(f, b(14), 12) * (1 - ease(f, b(15) + 20, 8))} />
+      </>} cam={(ff) => ({z: 1.12, fx: lerp(500, 556, easeIO(ff, 0, p.dur)), fy: 1010})}>
       <SVG>
         <Paper f={f} seed={11} grid={false} />
-        <rect x={40} y={690} width={1000} height={700} fill="#FBF9F2" stroke={INK} strokeWidth={6} />
-        <text x={70} y={740} fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.violet}>SECTION · LOOKING NORTH</text>
-        <text x={1010} y={740} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>W  &lt;  &gt;  E</text>
+        <HeldTravel f={f} x={40} y={690} w={1000} h={700} mode="cast" seed={5}><rect data-band="ok" x={40} y={690} width={1000} height={700} fill="#FBF9F2" stroke={INK} strokeWidth={6} /></HeldTravel>
+        <text x={110} y={760} fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.violet}>SECTION · LOOKING NORTH</text>
+        <text x={960} y={760} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>W  &lt;  &gt;  E</text>
         {/* drawn strata, stopping at the vertical boundary */}
         {[[SY, 950, C.sand], [950, 1050, C.sienna], [1050, 1190, C.sand], [1190, 1370, C.sienna]].map(([y0, y1, col], i) => (
           <g key={i}>
@@ -544,6 +598,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         ))}
         <path d={`M 60 ${SY} Q 200 ${SY - 26} 360 ${SY - 8} T ${BOUND} ${SY - 14}`} stroke={C.moss} strokeWidth={14} fill="none" />
         <path d={`M 60 ${SY - 8} Q 200 ${SY - 34} 360 ${SY - 16} T ${BOUND} ${SY - 22}`} stroke={C.snow} strokeWidth={8} fill="none" />
+        <HeldTravel f={f} x={60} y={SY} w={BOUND - 60} h={520} mode="shadow" seed={8}><rect x={60} y={SY} width={BOUND - 60} height={500} fill="none" /></HeldTravel>
         {/* the blank, undrilled paper east of the boundary */}
         <rect x={BOUND} y={SY - 40} width={460} height={550} fill="#FBF9F2" />
         {Array.from({length: 14}).map((_, i) => <line key={i} x1={BOUND + 10 + i * 34} y1={SY - 30} x2={BOUND - 60 + i * 34} y2={SY + 500} stroke={C.hatch} strokeWidth={4} opacity={0.9} />)}
@@ -558,22 +613,17 @@ const S5: React.FC<SceneProps> = ({p}) => {
           const [dx, dy] = secAt(0.05 + (i / 18) * 0.9);
           return dust > 0.02 && <circle key={i} cx={dx + 8 * Math.sin(i * 3)} cy={dy - 150 + 140 * ph} r={3 + 2 * h01(i, 2)} fill="#9E9A90" opacity={0.6 * (1 - ph) * dust} />;
         })}
-        <HoleArrow x={hx} y={hy - 46} f={f} s={0.48} rot={lerp(48, 0, toEdge) - 10 * lean} len={190} eyes={1} mood={f > b(13) && f < b(14) ? 'wary' : 'curious'} look={0.9}
-          lift={6 + 8 * lean} squash={-0.2 * lean} />
+        <HoleArrow x={hx} y={hy - 46} f={f} s={0.48} rot={lerp(48, 0, toEdge) - 28 * lean} len={190} eyes={1} mood={f > b(13) && f < b(14) ? 'wary' : 'curious'} look={0.9}
+          lift={6 + 40 * lean + 10 * Math.sin(f / 5) * ride * (1 - toEdge)} squash={-0.3 * lean} />
         {/* the quote card on its pin at the collar */}
-        <g transform={`translate(${SX + 40} ${SY - 150 - 80 * (1 - snapO(f, 2, 14))}) rotate(${5 * Math.sin(f / 9) * (1 - ease(f, 20, 30))})`} opacity={ease(f, 0, 6)}>
+        <g transform={`translate(${SX + 40} ${SY - 150 - 80 * (1 - snapO(f, 2, 14))}) rotate(${9 * Math.sin(f / 9)})`} opacity={ease(f, 0, 6)}>
           <ContactShadow cx={0} cy={140} rx={20} ry={5} opacity={0.4} blur={3} />
           <line x1={0} y1={-10} x2={0} y2={140} stroke={INK} strokeWidth={4} />
           <circle cx={0} cy={-14} r={8} fill={C.red} stroke={INK} strokeWidth={3} />
           <rect x={-70} y={-96} width={140} height={80} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
           <text x={0} y={-48} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={44} fill={C.violet}>"</text>
         </g>
-      </SVG>
-      <SVG>
-        <Plate text="MARK SUMNER · CEO, GEOMORPHIC AI" y={520} size={30} tone="dark" p={ease(f, 2, 12) * (1 - ease(f, b(13) - 6, 8))} />
-        <Plate text="THAT HOLE · NO FOLLOW-UP SINCE 2007" y={520} size={30} tone="dark" p={ease(f, b(13), 12) * (1 - ease(f, b(14) - 6, 8))} />
-        <Plate displayLines={['"WE STILL DON\'T KNOW HOW FAR', 'THE KISA BRECCIA EXTENDS"']} y={540} size={32} p={ease(f, b(14), 12) * (1 - ease(f, b(15) - 4, 8))} />
-        <Plate text="HOW FAR? · UNKNOWN" y={1250} size={36} p={ease(f, b(15), 10)} />
+        <TableEdge f={f} v={3} />
       </SVG>
     </Frame>
   );
@@ -585,9 +635,14 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const stamp = snapO(f, b(17) - 4, 10);
   const dash = snapO(f, b(18) - 3, 8);
   const hit = Math.max(0, 1 - Math.abs(f - b(17)) / 6);
-  const gust = Math.sin(f / 5) * (0.3 + 0.7 * ease(f, b(19) - 6, 10)) * 22;
+  const gust = Math.sin(f / 4) * (0.25 + 0.75 * ease(f, b(19) - 6, 10)) * 38;
   return (
-    <Frame p={p} z0={1.0} z1={1.07} bg={C.skyLow}>
+    <Frame p={p} overlay={<>
+        <Plate x={540} text="OLD RECORDS · PER GEOMORPHIC AI" y={580} size={30} tone="plate" p={ease(f, 4, 10) * (1 - ease(f, b(17) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="RESULTS · HISTORICAL · NOT YET VERIFIED" y={580} size={30} tone="red" p={ease(f, b(17) - 2, 10) * (1 - ease(f, b(18) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="NO RESOURCE CLAIMED" y={580} size={30} tone="dark" p={ease(f, b(18) - 2, 10) * (1 - ease(f, b(19) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="ALASKA PERMIT FIRST" y={580} size={30} tone="red" p={ease(f, b(19) - 2, 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+      </>} z0={1.0} z1={1.07} bg={C.skyLow}>
       <SVG>
         <defs>
           <linearGradient id="s6sky" x1="0" x2="0" y1="0" y2="1">
@@ -605,16 +660,16 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <path data-band="ok" d="M 0 1240 Q 400 1180 720 1150 T 1280 1090" stroke="#E6E3DA" strokeWidth={60} fill="none" />
         {Array.from({length: 10}).map((_, i) => { const ph = ((f * 1.6 + i * 23) % 100) / 100; return <circle key={`sn${i}`} cx={-40 + ph * 1200} cy={700 + 60 * h01(i, 4) + 30 * Math.sin(ph * 6)} r={4} fill="#FFFFFF" opacity={0.8 * Math.sin(Math.PI * ph)} />; })}
         {/* DrillBit, awake and upright behind the shut gate, looking from the empty holder to the trail and waiting */}
-        <DrillBit x={960} y={1110} f={f} scale={0.66} facing={-1} tilt={0} tarp={0} eyes={1} brow={f > b(19) ? 6 : 0} />
-        <Gate x={400} y={1150} w={460} f={f} open={0} s={1} />
+        <DrillBit x={905} y={1110} f={f} scale={0.66} facing={-1} tilt={0.12 * Math.sin(Math.PI * clamp01((f - b(19)) / 30))} tarp={0} eyes={1} brow={f > b(19) ? 6 : 0} twitch={ease(f, b(19), 10) * 0.6} />
+        <HeldTravel f={f} x={420} y={900} w={440} h={260} mode="sweep" seed={6}><Gate x={440} y={1150} w={400} f={f} open={0} s={1} /></HeldTravel>
         {/* the empty permit tag holder on the latch, swinging in the gust */}
-        <g transform={`translate(860 1000) rotate(${gust})`}>
+        <g transform={`translate(840 1000) rotate(${gust}) scale(2)`}>
           <line x1={0} y1={0} x2={0} y2={40} stroke={INK} strokeWidth={4} />
           <rect x={-46} y={40} width={92} height={70} rx={6} fill="none" stroke={INK} strokeWidth={5} />
           <rect x={-38} y={48} width={76} height={54} rx={3} fill={C.paper} opacity={0.35} />
         </g>
         {/* the post with the section sheet pinned to it, title block out */}
-        <g transform={`translate(250 ${820 + 4 * hit - 420 * (1 - arrive)})`}>
+        <g transform={`translate(330 ${820 + 4 * hit - 420 * (1 - arrive)})`}>
           <rect x={-14} y={0} width={28} height={330} fill="#5A564F" stroke={INK} strokeWidth={4} />
           <rect x={-170} y={-40} width={340} height={250} rx={4} fill="#FBF9F2" stroke={INK} strokeWidth={5} />
           <circle cx={0} cy={-26} r={7} fill={C.red} stroke={INK} strokeWidth={2.5} />
@@ -626,22 +681,19 @@ const S6: React.FC<SceneProps> = ({p}) => {
             </g>
           ))}
           <text x={60} y={52} fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>6</text>
-          {f > b(18) - 4 && <g transform={`translate(80 ${150 - 160 * (1 - dash)})`}><line x1={-40} y1={0} x2={40} y2={0} stroke={INK} strokeWidth={7} strokeLinecap="round" /></g>}
+          {f > b(18) - 4 && <g transform={`translate(80 ${150 - 420 * (1 - dash)}) rotate(${-30 * (1 - dash)})`}><line x1={-40} y1={0} x2={40} y2={0} stroke={INK} strokeWidth={7} strokeLinecap="round" /></g>}
           {f > b(17) - 6 && (
-            <g transform={`translate(30 ${92 - 260 * (1 - stamp)}) rotate(-8) scale(${1 + 0.12 * hit})`}>
-              <rect x={-120} y={-24} width={240} height={48} rx={6} fill="none" stroke={C.red} strokeWidth={6} />
-              <text x={0} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={C.red}>NOT YET VERIFIED</text>
+            <g transform={`translate(92 ${92 - 520 * (1 - stamp)}) rotate(${-8 - 20 * (1 - stamp)}) scale(${1.15 + 0.2 * hit})`}>
+              <rect x={-126} y={-24} width={252} height={48} rx={6} fill="none" stroke={C.red} strokeWidth={6} />
+              <text x={0} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={C.red}>NOT YET VERIFIED</text>
             </g>
           )}
         </g>
-        <ContactShadow cx={250} cy={1150} rx={40} ry={10} opacity={0.4} blur={5} />
+        <ContactShadow cx={330} cy={1150} rx={40} ry={10} opacity={0.4} blur={5} />
         {/* HEADING, facing east at the shut gate */}
-        <HoleArrow x={230} y={1250} f={f} s={0.55} rot={0} len={220} eyes={1} mood={f > b(17) ? 'level' : 'curious'} look={f > b(17) && f < b(18) ? -0.3 : 0.7} lift={8} />
+        <HoleArrow x={290} y={1250} f={f} s={0.55} rot={0} len={220} eyes={1} mood={f > b(17) ? 'level' : 'curious'} look={f > b(17) && f < b(18) ? -0.3 : 0.7} lift={8} />
         </g>
-        <Plate text="OLD RECORDS · PER GEOMORPHIC AI" y={520} size={30} p={ease(f, 4, 10) * (1 - ease(f, b(17) - 4, 8))} />
-        <Plate text="RESULTS · HISTORICAL · NOT YET VERIFIED" y={520} size={30} tone="red" p={ease(f, b(17), 10) * (1 - ease(f, b(18) - 4, 8))} />
-        <Plate text="NO RESOURCE CLAIMED" y={520} size={36} tone="dark" p={ease(f, b(18), 10) * (1 - ease(f, b(19) - 4, 8))} />
-        <Plate text="ALASKA PERMIT FIRST" y={520} size={40} tone="red" p={ease(f, b(19), 10)} />
+        <SnowNear f={f} />
       </SVG>
     </Frame>
   );
@@ -659,11 +711,14 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const ang = eastAngle(k);
   const tap = Math.max(0, 1 - Math.abs(f - b(21) - 30) / 8);
   return (
-    <Frame p={p} z0={1.04} z1={1.0}>
+    <Frame p={p} overlay={<>
+        <Plate x={540} text="AI CAN SCREEN OLD RECORDS" y={1250} size={34} tone="plate" p={ease(f, 2, 10) * (1 - ease(f, b(21) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="UNDRILLED · EXTENT UNKNOWN" y={1250} size={34} tone="dark" p={ease(f, b(21) - 2, 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+      </>} z0={1.04} z1={1.0}>
       <SVG>
         <Paper f={f} seed={9} />
         <g transform={`translate(${OX} ${OY}) scale(${sc}) translate(${-OX} ${-OY})`}>
-          <Block f={f} k={k} draw={1} ticks={1} reink={1} east={1} dim={0.6} flag={0} ox={OX} oy={OY} />
+          <HeldTravel f={f} x={OX - 520} y={OY - 300} w={1040} h={1100} mode="shadow" seed={7}><Block f={f} k={k} draw={1} ticks={1} reink={1} east={1} dim={0.6} flag={0} ox={OX} oy={OY} /></HeldTravel>
           <HoleArrow x={ex + (90 + 120 * pull) * Math.cos((ang * Math.PI) / 180)} y={ey - 50 * (1 - pull) + 90 * Math.sin((ang * Math.PI) / 180)} f={f} s={0.5 + 0.25 * pull} rot={ang} len={200} eyes={1}
             mood="curious" look={0.9} lift={8 * k} squash={-0.3 * tap} />
         </g>
@@ -679,12 +734,11 @@ const S7: React.FC<SceneProps> = ({p}) => {
         {/* the plain violet records bar: across the drawing and the blank alike, no mark, then gone */}
         {sweep > 0 && sweep < 1 && (
           <g transform={`translate(540 ${lerp(560, 1320, sweep)})`}>
-            <rect x={-500} y={-18} width={1000} height={36} rx={10} fill={C.violet} stroke={INK} strokeWidth={5} />
+            <rect x={-500} y={-34} width={1000} height={68} rx={14} fill={C.violet} stroke={INK} strokeWidth={6} />
             {Array.from({length: 26}).map((_, i) => <line key={i} x1={-480 + i * 38} y1={-10} x2={-480 + i * 38} y2={i % 4 ? 0 : 8} stroke={C.cream} strokeWidth={3} />)}
           </g>
         )}
-        <Plate text="AI CAN SCREEN OLD RECORDS" y={520} size={34} p={ease(f, 2, 12) * (1 - ease(f, b(21) - 6, 8))} />
-        <Plate text="UNDRILLED · EXTENT UNKNOWN" y={1250} size={36} tone="dark" p={ease(f, b(21), 12)} />
+        <TableEdge f={f} v={0} />
       </SVG>
     </Frame>
   );
