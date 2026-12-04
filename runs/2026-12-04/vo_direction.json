@@ -1,0 +1,116 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: warm, curious and plain, genuine interest in an archive find, never hype and never a sneer. Small reveal on east in the hook, lean in on no follow-up since two thousand seven, then the fair case plain, level and unhurried, and a calm, firm button. Sentence breaks are brief, about a quarter to a third of a second. Pace: the runtime-anchored under-a-minute line, verbatim.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: warm, natural, conversational, quietly curious. An old drill program near Bethel pulled back out of the files, told with genuine interest in the find, never hype and never a sneer. Land east in the opening as a small reveal. Lean in, intrigued, on no follow-up since two thousand seven. When the read turns to the old records, the missing resource and the permit, go plain and level, unhurried but not slow, simply fair. Close calm and firm, curiosity still in it. The sentence breaks are brief, about a quarter to a third of a second.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about fifty-five\nseconds, and the read must fill it, so let every sentence land and take an easy breath at each period,\na natural beat rather than a long pause. Keep every rest short, about a quarter second. Do not rush the\nnumbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {
+  "Geomorphic": "jee-oh-MOR-fik",
+  "Kilbuck": "KIL-buck",
+  "Bethel": "BETH-ul",
+  "Sumner": "SUM-ner"
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Six holes, about eighty-five miles from Bethel. Only one went east.",
+   "intent": "hook",
+   "emphasis": "east",
+   "energy": 4,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "Set the scene evenly, a brief beat, then lift onto east as a small reveal that plants the film's question."
+  },
+  {
+   "idx": 1,
+   "text": "In two thousand seven, an earlier explorer drilled them in the Kilbuck Mountains.",
+   "intent": "setup",
+   "emphasis": "earlier",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Settle down from the hook into plain history; leaning on earlier sets up that this is someone else's old work."
+  },
+  {
+   "idx": 2,
+   "text": "Now Geomorphic AI, a different company, screens old records with AI.",
+   "intent": "setup",
+   "emphasis": "old",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Lift on Now into the present, with genuine interest in the idea of mining the old paper."
+  },
+  {
+   "idx": 3,
+   "text": "Geomorphic says all six went through rock with some gold in it, per old records.",
+   "intent": "stat",
+   "emphasis": "six",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Land all six carefully and level, attribution kept audible, so it reads as reported history, not a strike."
+  },
+  {
+   "idx": 4,
+   "text": "Five went south, southeast or straight down, and the best was the only one drilled east.",
+   "intent": "reveal",
+   "emphasis": "east",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Move briskly through the five, then brighten on east as the hook pays off."
+  },
+  {
+   "idx": 5,
+   "text": "Geomorphic's CEO, Mark Sumner, says that hole's had no follow-up since then.",
+   "intent": "reveal",
+   "emphasis": "no",
+   "energy": 5,
+   "tags": [],
+   "pause_before": true,
+   "why": "The rehook: a natural beat before, then lean in, intrigued, on no follow-up, the peak of the curiosity."
+  },
+  {
+   "idx": 6,
+   "text": "He says they still don't know how far that rock runs.",
+   "intent": "stakes",
+   "emphasis": "far",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Ease off the peak into open wonder; this is the question the button returns to."
+  },
+  {
+   "idx": 7,
+   "text": "But every drill result is from old records Geomorphic hasn't verified yet.",
+   "intent": "reveal",
+   "emphasis": "verified",
+   "energy": 2,
+   "tags": [],
+   "pause_before": true,
+   "why": "The fair turn: a beat before But, then plain and level, a fact stated without a gotcha."
+  },
+  {
+   "idx": 8,
+   "text": "No resource is claimed, and drilling needs an Alaska permit first.",
+   "intent": "stakes",
+   "emphasis": "permit",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Grounded and unhurried, a touch firmer than the line before so the fair case does not go flat."
+  },
+  {
+   "idx": 9,
+   "text": "AI can screen old records. New drilling is what would show how far that rock runs.",
+   "intent": "button",
+   "emphasis": "new",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Credit the tool, a brief beat, then land new drilling calm and firm, ending down with curiosity intact. The line to land."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: warm, natural, conversational, quietly curious. An old drill program near Bethel pulled back out of the files, told with genuine interest in the find, never hype and never a sneer. Land east in the opening as a small reveal. Lean in, intrigued, on no follow-up since two thousand seven. When the read turns to the old records, the missing resource and the permit, go plain and level, unhurried but not slow, simply fair. Close calm and firm, curiosity still in it. The sentence breaks are brief, about a quarter to a third of a second.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about fifty-five\nseconds, and the read must fill it, so let every sentence land and take an easy breath at each period,\na natural beat rather than a long pause. Keep every rest short, about a quarter second. Do not rush the\nnumbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nSix holes, about eighty-five miles from Bethel. Only one went east.\nIn two thousand seven, an earlier explorer drilled them in the Kilbuck Mountains.\nNow Geomorphic AI, a different company, screens old records with AI.\nGeomorphic says all six went through rock with some gold in it, per old records.\nFive went south, southeast or straight down, and the best was the only one drilled east.\nGeomorphic's CEO, Mark Sumner, says that hole's had no follow-up since then.\nHe says they still don't know how far that rock runs.\nBut every drill result is from old records Geomorphic hasn't verified yet.\nNo resource is claimed, and drilling needs an Alaska permit first.\nAI can screen old records. New drilling is what would show how far that rock runs."
+}

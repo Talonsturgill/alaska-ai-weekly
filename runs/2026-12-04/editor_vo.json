@@ -1,0 +1,14 @@
+{
+ "ship": true,
+ "rounds": 5,
+ "findings": [],
+ "history": [
+  "r1 ship:false (about on 85 miles, Geomorphic vs the 2007 driller, Sumner unaffiliated, it runs pronoun, c15 scope, outro overreach and act mismatch)",
+  "r2 ship:false (It says after AI read as the AI claiming; outro absolute contradicted c6)",
+  "r3 ship:true",
+  "r4 ship:true after the length trim (per old records, since then, old records)",
+  "r5 ship:true after the film editor's overreach flags (gold-bearing, Only)"
+ ],
+ "script_sha256": "8a5ba8e892339424d6acad39525ca431ace0a6d56d4c54286190ba502859598c",
+ "claims_sha256": "3a573df6c24f908ca80813033a07177b7db31206f7b7db4a75f4dab26cf514d6"
+}

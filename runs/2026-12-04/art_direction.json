@@ -1,0 +1,85 @@
+{
+ "run_date": "2026-12-04",
+ "title": "One Went East",
+ "treatment": "out/dispatch/treatment.md (the Explainer, with the Enthusiast's east arrow as hero after Gate 0D round 1)",
+ "palette": {
+  "roles": {
+   "paper": "a diazo whiteprint world in WARM daylight: sheet white #F3F1EA with a faint buff tooth #E6E1D3; ruled linework in diazo violet #4B4DA8; keylines #16172A",
+   "ground": "the cross-section block is WARM sandstone and umber, never 10-22's cool slate: sandstone #C9A27A (lit top #E2C49C, shade #9E7A55), umber #7A5A3E (shade #5A412C), a thin moss overburden #8A9A5A under snow #F7F6F1 on the ridge. No band is drawn as an ore zone or a breccia body: bands are plain layered rock, and NO band continues past the east line's tip (c9, the extent is unknown)",
+   "hero": "HEADING, the east arrow from the 2007 drill plan: a fat ink-outlined arrow in plan-paper cream #FFF8E8 with a diazo violet drafted edge. Its magenta is a RULED ANNOTATION drafted onto it when the release's own words land (the THE ONLY HOLE DRILLED EAST plate, c7, and PER GEOMORPHIC AI), never put there by the records bar. Its face is its own anatomy: the barbs are its brows, two survey tick marks on the shaft open into eyes, the collar dot at the tail is its heel. No mouth, no plate, no blush. Its swivel in the hook starts from the plan's drafted 2007 orientation under a title block reading KISA \u00b7 DRILL PLAN \u00b7 2007, so the direction is the historical heading being re-drawn, not a choice made today",
+   "map": "the locator is the same warm paper: a true-coastline Southwest Alaska outline in violet line, the sea a pale wash #DCE3EE, Bethel a pin, the Kilbuck Mountains as ink-hatched ridges in umber",
+   "accent": "ONE hot colour, highlighter magenta #FF3D8B, belongs to the east hole alone (Heading's ruled annotation and the east drill line), arriving with the c7 plate. The records bar is a NON-glowing ruled violet bar that sweeps the whole sheet and reads all six holes evenly, leaving NO mark, and is separated in time and space from the moment the magenta arrives. The other five holes are diazo violet. The note of gold is a short INK tick on ALL SIX drill lines at the same weight, with one cream flag OLD RECORDS for the set, never yellow, never a glow. Fair-case red #C7303A on the NOT YET VERIFIED stamp and the gate stripes only. Plates cream #FFF4DE on ink #16172A"
+  },
+  "mood": "clear, dry and a little wry: a drafting-table explainer where the drawing makes the argument, and the end of the line is the end of what anyone knows",
+  "divergence": "12-03 breaking-cloud Bering daylight, open sea, an orange boat; 12-02 lamplit sage and kraft office interior with a faced flag dispenser and an unopened parcel; 12-01 peach-rose alpenglow over Turnagain snow with a faced snow core; 10-22 (the last Geomorphic film) dark spruce-ink night, vellum maps, cool slate rock, steel #8E99A3, a brass plumb bob, one vermilion thread, DrillBit asleep under a tarp. This film is warm daylight paper with violet ruling, warm sandstone and umber strata, a paper-cream arrow hero and ONE highlighter magenta accent. Honest overlaps with 10-22, each answered: a rock cutaway (here warm sandstone in an isometric block, there cool slate bands); a single hot line (here magenta highlighter on the hero, there vermilion flight lines); DrillBit returns (here AWAKE, upright, no tarp, no Zzz, parked behind the PERMIT FIRST gate looking at it, a new staged state, because nothing has been drilled); a hang tag is NOT used. No box, case or parcel anywhere (12-02 and 12-03 used shut ones). No calendar (12-02 tore pages). No faced core (12-01). Further honest overlaps: 11-29 (aspen leafminer) carried a magenta line over green aspens seen from orbit, and 12-02's hero was aubergine-magenta; here the magenta is a highlighter annotation on warm paper in a drafting world, on one drill line only. 11-28 was an umber drafting DEN (a desk, a lamp, a pen-nib hero); here there is no desk, no lamp and no pen, the paper IS the world, and the ruling is violet."
+ },
+ "light": {
+  "overall": "even warm technical daylight on paper with a key from upper left, so every set reads like a fresh print; depth comes from paper layers each casting a soft drop shadow; the gate set at the end is the only one with a lower, later sun",
+  "key_fill_rim": "key upper left on every set; fill from paper bounce; a cream rim on Heading's upper edge so the cream arrow never melts into the paper; contact shadows under Heading when it stands, the gate, DrillBit and every stamp",
+  "depth": "lib/lighting GradeLayer plus three to four paper planes per shot with parallax under the camera; the section is an ISOMETRIC block with a lit top face (the plan, with a compass rose) and two darker cut faces, so the tilt from plan to section reads as a solid block turning",
+  "per_set": {
+   "plan": {
+    "key": "upper left, warm white",
+    "fill": "paper bounce",
+    "rim": "cream on Heading",
+    "darkest": "#16172A keylines",
+    "top_band": "#F3F1EA",
+    "floor": "a darker buff table edge #CFC7B2"
+   },
+   "locator": {
+    "key": "upper left",
+    "fill": "paper bounce",
+    "rim": "none",
+    "darkest": "#16172A",
+    "top_band": "#F3F1EA",
+    "floor": "#E6E1D3"
+   },
+   "records": {
+    "key": "upper left, warm",
+    "fill": "bounce off stacked paper",
+    "rim": "cream on the drill plan sheet",
+    "darkest": "#3A2E22 shelf shadow",
+    "top_band": "#EDE7D8",
+    "floor": "a umber shelf #7A5A3E",
+    "argues": "a records drawer in daylight, not a fluorescent archive: the paper is ordinary and findable"
+   },
+   "section": {
+    "key": "upper left on the block's top face",
+    "fill": "paper bounce on the cut faces",
+    "rim": "cream on the block's top edge",
+    "darkest": "#5A412C umber cut face",
+    "top_band": "#F3F1EA sky paper",
+    "floor": "the block's base shadow"
+   },
+   "gate": {
+    "key": "lower, later warm sun from the left",
+    "fill": "snow bounce",
+    "rim": "warm on the gate stripes and DrillBit's shoulder",
+    "darkest": "#16172A",
+    "top_band": "#F6E7D2",
+    "floor": "snow #F7F6F1"
+   }
+  }
+ },
+ "shape_language": "a deliberate contrast between the RULED and the UNDRAWN: everything recorded is drafted (straight ruled drill lines, crisp layers, stencils); past the east line's tip the paper is left blank with a pale violet hatch #D9DAEE and a small label UNDRILLED \u00b7 EXTENT UNKNOWN paired with the Sumner quote card (c9), never 'nothing known' (Riversgold sampled the ridge in 2018); Heading is a fat soft-cornered arrow among thin ruled lines",
+ "casting": {
+  "hero": "HEADING (net-new, lib/drillplan.tsx `HoleArrow`): the 2007 drill plan's east arrow, cream paper with a violet edge, a ruled magenta annotation (arrives with the c7 plate), barb brows and tick-mark eyes, idle breath and a swivel",
+  "supporting": [
+   "DrillBit (lib/prospect.tsx) AWAKE and upright behind the gate, looking at it, no tarp, no Zzz",
+   "AlaskaOutline/akProject (lib/akgeo) for the true-coastline locator",
+   "the records screen (episode-local, a violet ruled bar, no face, no glow)",
+   "a quote card for Mark Sumner (text only, no face)",
+   "a PERMIT FIRST gate (episode-local)"
+  ],
+  "net_new_reason": "the shelf has FatArrow (a HUD arrow) but no drafted drill-plan arrow that can be a character, stand on a block, swivel, and point into undrawn paper; the story's news is literally a direction on a page"
+ },
+ "motion_language": "drafting motion: lines DRAW ON (trim-path) with anticipation; Heading's swivel east has an anticipation dip and an overshoot; the plan tilts ninety degrees into the isometric section on an eased camera; stamps STRIKE and settle; the records bar sweeps the whole sheet at constant read speed and leaves no mark; later, separately, the magenta annotation is ruled onto Heading as the c7 plate lands (draw-on, anticipation, small overshoot); Heading breathes, blinks its tick eyes and leans; motion blur only on the swivel and the tilt",
+ "composition": {
+  "focal_hierarchy": "Heading and the east line first, the other five lines second, plates third",
+  "negative_space": "the blank UNDRILLED \u00b7 EXTENT UNKNOWN paper past the east line's tip, which grows in the button",
+  "safe_area": "every plate and the east tip inside y 420 to 1300 for the 1:1 square; captions below 1336",
+  "signature_shot": "the TILT: the 2007 drill plan seen from above with six collar dots and a compass rose tilts ninety degrees into an isometric sandstone block; the dots drop into six drill lines at their real azimuths (five south, southeast or straight down in violet, the east one at its 48 degree dip in magenta), and past the east tip the drawing stops at blank paper marked UNDRILLED \u00b7 EXTENT UNKNOWN"
+ },
+ "craft_advance": "none; the film needs one reusable net-new asset (HoleArrow)",
+ "gate0d": "round 1 ship:false (third shut-box hero in a row, faced core after SnowCore, 10-22's colour grammar: cool slate, steel hex, one red line, sleeping DrillBit, hang tag; calendar; cyan AI glow; tilt geometry; strata honesty; gold teeth). Round 2 re-cast all of it as above. Round 2 ship:false on one blocker (the AI bar was the magenta's source, reading as 'the AI picked the east hole'); round 3 moved the magenta's origin to the c7 plate, ticks on all six lines, UNDRILLED \u00b7 EXTENT UNKNOWN, a 2007 title block for the swivel, and honest 11-29, 12-02 and 11-28 overlaps."
+}

@@ -4516,3 +4516,52 @@ dispatch_history:
       water, a crab waving it off under a thin moon that is full by the end, a buoy
       arrow to a port that runs off the frame, and an unopened instrument case with
       a blank results sheet
+- date: '2026-12-04'
+  topic: 'Geomorphic AI seeks a joint-venture partner for Kisa-Golden Dyke near Bethel
+    (release December 1st, North of 60 Mining News December 2nd): an AI screen of
+    old records, six 2007 holes with some gold per the old records, the best the only
+    one drilled east with no follow-up since 2007, results historical and unverified,
+    no resource, permit first'
+  slug: one-went-east
+  key_entities:
+  - Geomorphic AI
+  - Golden Dyke Exploration
+  - Kisa
+  - Kuskokwim Mineral Belt
+  - Kilbuck Mountains
+  - Bethel
+  - Mark Sumner
+  - Riversgold
+  - North of 60 Mining News
+  - drill records
+  archetype: ''
+  palette: 'Diazo whiteprint: violet ruling #4B4DA8 on sheet #F3F1EA, sandstone strata
+    #C9A27A banded with burnt-sienna #7A5A3E, a cream arrow #FFF8E8, one highlighter
+    magenta #FF3D8B, stamp-red #C7303A'
+  voice: Gemini Sulafat
+  stance: curious
+  angle: 'Geomorphic AI''s first named Alaska project is an archive find: a 2007 drill
+    program near Bethel where all six holes went through rock with some gold in it
+    and the best hole was never followed up, which is a real, cheap kind of work an
+    AI screen of old records can do, but a lead in old files is not gold in the ground,
+    and only a partner, a permit and new drilling can tell which this is.'
+  hero: HoleArrow
+  cast:
+  - HoleArrow
+  - DrillBit
+  - Gate
+  - AlaskaOutline
+  composition:
+    pov: cross-section-cutaway
+    motion_vector: vertical-descent
+    hero_treatment: data-as-subject
+    layout: single-object-void
+    register: blueprint-technical
+    palette: 'Diazo whiteprint: violet ruling #4B4DA8 on sheet #F3F1EA, sandstone
+      strata #C9A27A banded with burnt-sienna #7A5A3E, a cream arrow #FFF8E8, one
+      highlighter magenta #FF3D8B, stamp-red #C7303A'
+    camera_strategy: rise-reveal
+    light_story: noon-hard
+    metaphor: a drafted arrow on a 2007 drill plan that swivels east, tilts into a
+      rock block, rides its own magenta line to the edge of the drawing and stops
+      where the paper goes blank

@@ -1,0 +1,263 @@
+{
+ "run_date": "2026-12-04",
+ "fact_check_verdict": "PASS WITH FIXES. One adversarial validator read both sources live (company release December 1st at geomorphic.ai, Newsfile 326559; North of 60 Mining News, Shane Lasley, December 2nd, updated December 3rd). N60 rewrites the release, so every project fact is the company's. Fixes applied: c6 'hit gold' overstated, now 'went through rock with some gold in it, going by the old records'; c8 narrowed to that hole and attributed to the CEO (Riversgold sampled the ridge in 2018); c2 no longer puts 'the AI found Kisa' in the company's mouth; c12 drops 'to pay for drilling'; c11 'held' not 'filed'; c14 names no agency and is not 'first magnetic map'; c15 limited to drill and sample results; 'about' kept on every distance and area. Nothing cut. Donlin comparison stays out, as the release warns.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "A company called Geomorphic AI uses AI to screen old exploration records.",
+   "on_screen": "GEOMORPHIC AI",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "verbatim_source": "\"The Company uses AI to screen geological databases and historical exploration records for overlooked mineral systems\"",
+   "requires": [
+    "the AI screens records, never 'the AI found gold' or 'the AI discovered a deposit'",
+    "never describe the model, no source does"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "It says finding overlooked projects like Kisa in old records is its specialty.",
+   "on_screen": "PER GEOMORPHIC AI",
+   "source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "second_source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "verbatim_source": "\"Finding overlooked projects like Kisa in historical exploration records is our specialty,\" said Sumner.",
+   "requires": [
+    "never put 'the AI found Kisa' in the company's mouth; the AI link is Mining News' paraphrase, say 'Mining News reports' if voiced"
+   ]
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "Kisa sits about 85 miles southeast of Bethel.",
+   "on_screen": "ABOUT 85 MILES FROM BETHEL",
+   "source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "second_source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "verbatim_source": "\"Located about 85 miles southeast of Bethel\" / release: \"about 140 km east-southeast of Bethel\"",
+   "requires": [
+    "about, never exact"
+   ]
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "It's in the Kilbuck Mountains of Southwest Alaska.",
+   "on_screen": "KILBUCK MOUNTAINS",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "verbatim_source": "\"The Project lies in the Kilbuck Mountains\" / N60: \"in the Kuskokwim Mineral Belt of Southwest Alaska\"",
+   "requires": []
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "In 2007, a company drilled six holes there.",
+   "on_screen": "2007 \u00b7 6 HOLES",
+   "source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "second_source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "verbatim_source": "\"In 2007, 1,019 meters of drilling was carried out in six holes at Kisa Breccia\"",
+   "requires": [
+    "the 2007 driller was an earlier operator, never Geomorphic"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary-single",
+   "spoken": "The company says all six went through rock with some gold in it, going by the old records.",
+   "on_screen": "GOLD IN ALL 6 HOLES \u00b7 OLD RECORDS",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/ (Table 1, CSA Global 2017, an intercept listed for each of K07-01 to K07-06)",
+   "verbatim_source": "\"All six diamond holes drilled at Kisa in 2007 intersected gold.\"",
+   "requires": [
+    "intersected gold means gold in the core at low grades, never 'struck it rich', a vein, nuggets or a mine",
+    "historical and not verified by the company"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "The best one was the only hole drilled east across the rock.",
+   "on_screen": "THE ONLY HOLE DRILLED EAST",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "verbatim_source": "\"The best intercept came from the only hole drilled east across it\"",
+   "requires": []
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "The CEO says that hole has had no follow-up since 2007.",
+   "on_screen": "THAT HOLE \u00b7 NO FOLLOW-UP SINCE 2007",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "verbatim_source": "\"that hole has seen no follow-up since 2007,\" said Geomorphic AI CEO Mark Sumner",
+   "requires": [
+    "this is about that hole and drilling; Riversgold sampled rock at Golden Dyke in 2018, so never say nobody has worked the area since 2007"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "Mark Sumner, the CEO, says they still don't know how far it goes.",
+   "on_screen": "\"WE STILL DON'T KNOW HOW FAR THE KISA BRECCIA EXTENDS\"",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "verbatim_source": "\"We still don't know how far the Kisa Breccia extends.\"",
+   "requires": [
+    "Mark Sumner, CEO, Geomorphic AI"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "The company says gold-bearing rock crops out along a ridge about two and a half miles long, and it's never been drilled.",
+   "on_screen": "ABOUT 2.5-MILE RIDGE \u00b7 NEVER DRILLED",
+   "source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "second_source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "verbatim_source": "\"no drilling has tested the gold-bearing rhyolite dykes and sills that outcrop along a roughly 2.5-mile-long stretch of the Golden Dyke ridge\" / release: \"roughly 4 km Golden Dyke ridge, which remains undrilled\"",
+   "requires": [
+    "per the company",
+    "about"
+   ]
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "Since November, the company has held state mining claims covering about twelve thousand six hundred acres.",
+   "on_screen": "ABOUT 12,600 ACRES \u00b7 STATE CLAIMS",
+   "source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "second_source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "verbatim_source": "\"a roughly 12,600-acre package of state mining claims\" / release: \"80 State of Alaska MTRSC mining claims ... which were filed in November 2026\"",
+   "requires": [
+    "state mining claims, never ownership of the land"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "Now it's looking for a joint-venture partner.",
+   "on_screen": "SEEKING A PARTNER",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "verbatim_source": "\"Geomorphic invites prospective partners to review the project data and discuss a joint venture or earn-in.\" / About: \"advances projects through joint ventures, earn-in agreements and other partnerships\"",
+   "requires": [
+    "no partner has signed; never say a partner would pay for drilling"
+   ]
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "Its data package includes the 2007 drill records, reconciled, and the old drill plan, digitized.",
+   "on_screen": "2007 DRILL PLAN \u00b7 DIGITIZED",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "verbatim_source": "\"The data package includes the reconciled 2007 drill database, the operator's digitized drill plan\"",
+   "requires": []
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "The company says a 2025 survey flown over the area is the first published one of its kind there.",
+   "on_screen": "2025 AIRBORNE SURVEY",
+   "source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html",
+   "second_source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "verbatim_source": "\"Airborne magnetic and radiometric surveys completed in 2025 as part of the U.S. Geological Survey's Earth MRI program provide the first published geophysical coverage\"",
+   "requires": [
+    "name no agency (sources differ)",
+    "never 'first map of the magnetism'",
+    "a magnetic target is not gold"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary-single",
+   "spoken": "Every drill and sample result is from old records the company hasn't verified yet.",
+   "on_screen": "RESULTS \u00b7 HISTORICAL \u00b7 NOT YET VERIFIED",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "",
+   "verbatim_source": "\"All results are historical and have yet to be verified by the Company.\"",
+   "requires": [
+    "the fair case; draw it, don't wave at it"
+   ]
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary-single",
+   "spoken": "There's no mineral resource, and the company claims none.",
+   "on_screen": "NO RESOURCE CLAIMED",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "",
+   "verbatim_source": "\"No current Mineral Resource or Mineral Reserve exists for the Project, none is implied\"",
+   "requires": [
+    "never 'a gold mine', never a value or ounces"
+   ]
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary-single",
+   "spoken": "Any drilling needs an approved Alaska mining permit first.",
+   "on_screen": "PERMIT FIRST",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "",
+   "verbatim_source": "\"Drilling and other ground-disturbing work require an approved Application for Permits to Mine in Alaska.\"",
+   "requires": []
+  },
+  {
+   "id": "c18",
+   "status": "verified-primary-single",
+   "spoken": "The other five went south, southeast or straight down.",
+   "on_screen": "5 SOUTH, SOUTHEAST OR DOWN",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/ (Table 1 azimuths 182, 148, vertical, 172, 156, CSA Global 2017)",
+   "verbatim_source": "Table 1 headings: \"Drilled east, across the breccia\" (K07-05, 090 / -48) and \"Drilled south, southeast or vertically\" (K07-01 182, K07-02 148, K07-03 vertical, K07-04 172, K07-06 156)",
+   "requires": [
+    "only K07-05 points east; the other five south, southeast or vertical, never a single shared direction"
+   ]
+  },
+  {
+   "id": "c19",
+   "status": "verified-primary-single",
+   "spoken": "No holes have been drilled east of that one.",
+   "on_screen": "UNDRILLED \u00b7 EXTENT UNKNOWN",
+   "source": "https://geomorphic.ai/news/kisa-golden-dyke-joint-venture/",
+   "second_source": "https://www.miningnewsnorth.com/story/2026/12/04/news-nuggets/geomorphic-ai-seeks-kisa-gold-project-jv/9981.html (\"the only hole drilled east across it\")",
+   "verbatim_source": "\"No holes have been drilled east, north, northwest or west of K07-05.\"",
+   "requires": [
+    "undrilled past that hole, never 'nothing known' or unexplored (Riversgold sampled the ridge in 2018)"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "what": "K07-05: 131.7 m at 0.64 g/t gold from surface, including 48.8 m at 1.19 g/t (both sources)",
+   "reason": "grams per tonne needs a lesson the film has no room for; post copy only"
+  },
+  {
+   "id": "r2",
+   "what": "Geomorphic AI was founded early in 2026, focused on Alaska and Peru (N60)",
+   "reason": "post copy"
+  },
+  {
+   "id": "r3",
+   "what": "Riversgold 2018: 24 rock chips, nine over 2 g/t (both)",
+   "reason": "post copy"
+  },
+  {
+   "id": "r4",
+   "what": "Donlin Gold is in the same belt, 196 km north-northeast (release)",
+   "reason": "invites a size comparison the release itself warns against; cut from the film"
+  }
+ ],
+ "cut": [
+  {
+   "what": "any local, tribal or Calista reaction",
+   "reason": "no source reports one; never imply one"
+  },
+  {
+   "what": "how the AI works (model, training)",
+   "reason": "no source says"
+  }
+ ]
+}

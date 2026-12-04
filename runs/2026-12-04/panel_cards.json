@@ -1,0 +1,103 @@
+{
+ "j1": {
+  "weighted": 7.04,
+  "axis_scores": {
+   "hook": 6.8,
+   "illustration": 6.8,
+   "motion": 6.4,
+   "composition": 6.6,
+   "color": 7.3,
+   "typography": 7.0,
+   "sound": 7.0,
+   "sync": 7.1,
+   "accuracy": 8.0,
+   "alaska": 7.5,
+   "writing": 8.0
+  },
+  "concrete_defects": [
+   "18-31s S4 isometric block runs off both frame edges; desk props cropped at the bottom edge",
+   "50-53s S7 HEADING sits off its collar on the closing plan; ILLUSTRATION tag collides with the plan corner",
+   "31-40s S5 three beats near still (2.0 to 2.7 percent)",
+   "40.5-50s S6 bottom 23 percent empty snow; HEADING tucks against the caption plate",
+   "whole film top 25 percent bare paper",
+   "47-50s S6 permit holder swing too slight; DrillBit only blinks",
+   "37.9-40s S5 SUMNER card touches the quote plate",
+   "7.6-11.5s S2 Kilbuck ridges flat-shaded"
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "weighted": 7.1,
+  "axis_scores": {
+   "hook": 7.0,
+   "illustration": 6.7,
+   "motion": 6.3,
+   "composition": 6.6,
+   "color": 7.6,
+   "typography": 7.0,
+   "sound": 6.8,
+   "sync": 7.0,
+   "accuracy": 8.6,
+   "alaska": 7.8,
+   "writing": 7.8
+  },
+  "concrete_defects": [
+   "2.5-6.1s S1 Bethel pin covers the T of BETHEL in the inset",
+   "S1 top 420 px empty grid",
+   "S1 plan view draws the vertical hole as a line",
+   "12.2-14.4s S3 drawer only scales, no runner travel",
+   "10.3s S2 ridge rise small",
+   "18.4-30.8s S4 drill lines read as overlays, not inside the block; lines cross",
+   "22.7s S4 desk props cropped",
+   "31.7-35.2s S5 near frozen",
+   "32.8s S5 UNDRILLED printed 20 s before the button",
+   "42.9-49.5s S6 DrillBit near the left edge, HEADING behind the caption band, empty snow",
+   "44.6s S6 stamp sound reads chime",
+   "53.0s S7 chip on the plan corner; HEADING west of the dots",
+   "53.7-55.9s S7 magenta line drops out of the shrunken plan"
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "weighted": 7.07,
+  "axis_scores": {
+   "hook": 6.8,
+   "illustration": 6.8,
+   "motion": 6.3,
+   "composition": 6.5,
+   "color": 7.4,
+   "typography": 7.0,
+   "sound": 7.0,
+   "sync": 7.0,
+   "accuracy": 8.4,
+   "alaska": 7.6,
+   "writing": 8.0
+  },
+  "concrete_defects": [
+   "2.5s S1 Bethel pin on the T of BETHEL",
+   "6.1s S1 HEADING's shaft crosses the other collars",
+   "all shots top 22 percent empty grid",
+   "11.5s S2 ridges plain cones; unlabeled river stroke",
+   "21-31s S4 drill lines lie on the top face, the block never cut away",
+   "22.7s S4 desk props cropped; plates bury the block base",
+   "35.2s S5 dust beat frozen",
+   "32.8s S5 UNDRILLED shown early",
+   "37.9s S5 HEADING points down the trace",
+   "44.6-46s S6 stamp strike not seen in the strip",
+   "48s S6 DrillBit at the left edge, HEADING touches the caption",
+   "53s S7 chip collision, plan differs from S1",
+   "53.6-55.9s S7 HEADING covers the shrunken plan",
+   "VO gaps of 0.9 to 1.3 s on static picture"
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "S4 drill lines read as overlays rather than inside a cutaway (j2, j3)",
+  "S5 section and dust beats near still (j1, j2, j3)",
+  "top 22 to 28 percent of the frame empty paper (j1, j2, j3)",
+  "S6 empty snow under the caption, DrillBit near the edge (j1, j2, j3)",
+  "S7 HEADING off its collar and the magenta line lost in the pullback (j1, j2, j3)",
+  "S1 Bethel pin covers the T in the inset (j2, j3)",
+  "S2 Kilbuck ridges flat (j1, j2, j3)"
+ ]
+}
