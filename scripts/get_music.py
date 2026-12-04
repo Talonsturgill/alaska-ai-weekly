@@ -82,18 +82,67 @@ def committed_valence():
     return _V.raw()
 
 
-def recent_bed_moods(n=5):
+# machine pass 2026-12-04 (music-pool-ignores-recency): 12-04's --pool --mood curious drew Frost
+# Waltz, played 11-11, while Clean Soul, Silver Blue Light and Gymnopedie No 1 had not played in 30
+# days. pool_pick never looked at what had played, and recent_bed_moods read a `music` key that
+# config/state.yaml's dispatch_history has never carried and a `tracks` key the pool file does not
+# have, so it returned [] on every run and the SWING advice never fired. The record of what played is
+# runs/<date>/music_credit.json, one per shipped film; both now read it.
+RECENCY_DAYS = 30
+
+
+def played_beds(runs_dir=None):
+    """[(date, title)] of every shipped bed, oldest first, from runs/<date>/music_credit.json."""
+    runs_dir = runs_dir or os.path.join(_REPO, "runs")
+    out = []
+    try:
+        names = sorted(os.listdir(runs_dir))
+    except OSError:
+        return out
+    for d in names:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            continue
+        try:
+            title = str(json.load(open(os.path.join(runs_dir, d, "music_credit.json"))).get("title", "")).strip()
+        except (OSError, ValueError):
+            continue
+        if title:
+            out.append((d, title))
+    return out
+
+
+def recent_titles(days=RECENCY_DAYS, today=None, runs_dir=None):
+    """{lowercased title: last date played} for beds shipped in the `days` before `today`."""
+    import datetime as _dt
+    today = today or _dt.date.today().isoformat()
+    t0 = _dt.date.fromisoformat(today)
+    out = {}
+    for d, title in played_beds(runs_dir):
+        age = (t0 - _dt.date.fromisoformat(d)).days
+        if 0 <= age <= days:
+            out[title.lower()] = d
+    return out
+
+
+def fresh_first(cands, recent):
+    """The candidates not played in the window; if every one has played, the least recently played."""
+    if not cands:
+        return cands
+    fresh = [t for t in cands if str(t.get("title", "")).lower() not in recent]
+    if fresh:
+        return fresh
+    oldest = min(recent.get(str(t.get("title", "")).lower(), "") for t in cands)
+    return [t for t in cands if recent.get(str(t.get("title", "")).lower(), "") == oldest]
+
+
+def recent_bed_moods(n=5, runs_dir=None):
     """Moods of the last n shipped beds, so a run can tell whether the stack is already grey."""
     try:
         import yaml
-        st = yaml.safe_load(open(os.path.join(_REPO, "config", "state.yaml"))) or {}
-        hist = (st.get("dispatch_history") or [])[-n:]
-        pool = {t["title"]: t.get("mood", []) for t in yaml.safe_load(open(_POOL))["tracks"]}
+        pool = {str(t["title"]).lower(): t.get("mood", []) for t in (yaml.safe_load(open(_POOL)) or {}).get("pool", [])}
         out = []
-        for e in hist:
-            for title, moods in pool.items():
-                if title.lower() in str(e.get("music", "")).lower():
-                    out += [m.lower() for m in moods]
+        for _d, title in played_beds(runs_dir)[-n:]:
+            out += [m.lower() for m in pool.get(title.lower(), [])]
         return out
     except Exception:
         return []
@@ -135,14 +184,24 @@ def pool_pick(mood):
               f"DOWN set. Falling back to the warm/upbeat branch. Override only by changing the "
               f"angle, which is the thing that should decide this.")
         mood = ""
+    recent = recent_titles()
     if not mood and wants_up:
         up = [t for t in pool if _V.is_warm_tagset(t.get("mood", []))]
         if up:
-            return random.choice(up)
+            return _choose(up, recent)
     if mood:
         m = [t for t in pool if mood.lower() in [x.lower() for x in t.get("mood", [])]]
         pool = m or pool
-    return random.choice(pool) if pool else None
+    return _choose(pool, recent) if pool else None
+
+
+def _choose(cands, recent, quiet=False):
+    picks = fresh_first(cands, recent)
+    skipped = len(cands) - len(picks)
+    if skipped and not quiet:
+        print(f"  recency: {skipped} of {len(cands)} candidate tracks played in the last {RECENCY_DAYS} days; "
+              f"choosing from {len(picks)}")
+    return random.choice(picks)
 
 def kept_credit(path, url):
     """the credit string already recorded for this same track, or "" (a different track gets a new one)"""
@@ -174,8 +233,25 @@ def _self_test():
     assert fetch_track(t, dst, fake({t["url"]: 60000, t["mirror"]: 60000})) == t["url"]
     assert fetch_track(t, dst, fake({t["mirror"]: 70000})) == ""
     assert fetch_track({"url": t["url"]}, dst, fake({t["url"]: 70000})) == t["url"]
+    # recency (12-04): the record is runs/<date>/music_credit.json, the window is inclusive
+    rd = os.path.join(d, "runs")
+    for day, title in (("2026-11-11", "Frost Waltz"), ("2026-12-01", "Clean Soul"), ("2026-12-03", "Feelin Good")):
+        os.makedirs(os.path.join(rd, day)); json.dump({"title": title}, open(os.path.join(rd, day, "music_credit.json"), "w"))
+    os.makedirs(os.path.join(rd, "2026-12-02"))  # a run with no bed is skipped, not fatal
+    rec = recent_titles(today="2026-12-04", runs_dir=rd)
+    assert set(rec) == {"frost waltz", "clean soul", "feelin good"}, rec
+    assert set(recent_titles(today="2026-12-20", runs_dir=rd)) == {"clean soul", "feelin good"}
+    cur = [{"title": "Frost Waltz"}, {"title": "Clean Soul"}, {"title": "Gymnopedie No 1"}]
+    assert [t["title"] for t in fresh_first(cur, rec)] == ["Gymnopedie No 1"]
+    assert [t["title"] for t in fresh_first(cur[:2], rec)] == ["Frost Waltz"]   # all played: the oldest
+    for _ in range(20):
+        assert _choose(cur, rec, quiet=True)["title"] == "Gymnopedie No 1"
+    assert played_beds(rd)[-1] == ("2026-12-03", "Feelin Good")
+    real = played_beds()
+    assert real and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", x) for x, _ in real), "runs/*/music_credit.json unreadable"
     print(f"get_music self-test: PASS (dead url falls through to the mirror, a wrong-size file is refused, "
-          f"{len(pool)} pool entries all carry a sized mirror)")
+          f"{len(pool)} pool entries all carry a sized mirror; recency reads {len(real)} shipped beds and "
+          f"a played track is never drawn while an unplayed one is in the branch)")
     return 0
 
 def main():

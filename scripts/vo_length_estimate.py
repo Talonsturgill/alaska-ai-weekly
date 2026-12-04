@@ -126,6 +126,95 @@ def backtest(points):
     return sum(abs(e) for e in errs) / len(errs), sum(errs) / len(errs)
 
 
+# GAP SHARE, FORECAST FROM THE SCRIPT (machine pass 2026-12-04; queue vo-pause-share-over-aim). The
+# owner's pacing measure (2026-11-19) is the share of runtime in gaps of 0.35 s or more, aimed at 15
+# percent, and vo_synth_gemini measures it only AFTER a synth. 12-04 delivered 22 percent at 12 sentences
+# in 128 words, and 12 of the 13 films measured since 11-22 shipped over the aim (mean 20.3 percent).
+# Every period and comma is a place the reader can stop: over those 13 films the gap share tracks BREAKS
+# (sentences plus commas) per 100 words, and a one-variable fit on it has a leave-one-out error of 1.3
+# points against 1.9 for guessing the mean. That is a steer, like the runtime fit, so it is refitted from
+# runs/ on every call and only printed. Merging two sentences is the lever for both numbers.
+MIN_GAP_FILMS = 8
+
+
+def breaks(text: str) -> int:
+    _w, n = counts(text)
+    return n + text.count(",")
+
+
+def gap_points(runs=RUNS):
+    """[(breaks per 100 words, measured gap share, date)] for every shipped film whose report has one."""
+    out = []
+    for d in sorted(os.listdir(runs)) if os.path.isdir(runs) else []:
+        try:
+            text = open(os.path.join(runs, d, "vo_script.txt")).read()
+            g = json.load(open(os.path.join(runs, d, "vo_report.json"))).get("gap_share")
+        except (OSError, ValueError, AttributeError):
+            continue
+        w = len(text.split())
+        if isinstance(g, dict) and isinstance(g.get("share"), (int, float)) and w:
+            out.append((100.0 * breaks(text) / w, float(g["share"]), d))
+    return out
+
+
+def fit_line(pts):
+    """Ordinary least squares share = a + b * density; None when degenerate."""
+    n = len(pts)
+    if n < 2:
+        return None
+    mx = sum(p[0] for p in pts) / n
+    my = sum(p[1] for p in pts) / n
+    sxx = sum((p[0] - mx) ** 2 for p in pts)
+    if sxx < 1e-9:
+        return None
+    b = sum((p[0] - mx) * (p[1] - my) for p in pts) / sxx
+    return my - b * mx, b
+
+
+def gap_backtest(pts):
+    """Leave-one-out MAE of the line, and of the mean, in share units."""
+    e_fit, e_mean = [], []
+    for i, p in enumerate(pts):
+        rest = pts[:i] + pts[i + 1:]
+        ab = fit_line(rest)
+        if ab is None:
+            continue
+        e_fit.append(abs(ab[0] + ab[1] * p[0] - p[1]))
+        e_mean.append(abs(sum(r[1] for r in rest) / len(rest) - p[1]))
+    if not e_fit:
+        return None
+    return sum(e_fit) / len(e_fit), sum(e_mean) / len(e_mean)
+
+
+def gap_aim():
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import vo_synth_gemini as _g
+        return float(_g.GAP_SHARE_AIM)
+    except Exception:
+        return 0.15
+
+
+def gap_forecast(text, runs=RUNS):
+    """(forecast share, breaks, breaks to merge for the aim or 0, films fitted) or None without a fit
+    that beats the mean."""
+    pts = gap_points(runs)
+    if len(pts) < MIN_GAP_FILMS:
+        return None
+    ab, bt = fit_line(pts), gap_backtest(pts)
+    if ab is None or bt is None or ab[1] <= 0 or bt[0] >= bt[1]:
+        return None
+    w = len(text.split())
+    if not w:
+        return None
+    nb = breaks(text)
+    share = ab[0] + ab[1] * 100.0 * nb / w
+    aim = gap_aim()
+    target_density = (aim - ab[0]) / ab[1]
+    merge = max(0, int(round(nb - target_density * w / 100.0))) if share > aim else 0
+    return share, nb, merge, len(pts)
+
+
 def band():
     """Read the bands out of state.yaml rather than restating them (the 2026-08-06 lesson:
     a number restated in a second place will be wrong in one of them)."""
@@ -160,6 +249,15 @@ def main() -> int:
           f"{'inside' if lo <= est <= hi else 'OUTSIDE'}")
     print(f"  model: {PER_WORD:.4f} s/word + {PER_SENTENCE:.4f} s/sentence, fitted on "
           f"{source} (treat as a steer)")
+
+    gf = gap_forecast(text)
+    if gf:
+        share, nb, merge, nfit = gf
+        print(f"  gap share forecast {share:.0%} of runtime in gaps of 0.35 s or more (aim {gap_aim():.0%}), "
+              f"from {nb} breaks (sentences plus commas), fitted on {nfit} shipped films")
+        if merge:
+            print(f"  PAUSES: about {merge} fewer breaks would forecast the aim. Merge short sentences and drop "
+                  f"list commas before the synth; it costs no facts and it also shortens the read.")
 
     if est > hi:
         over = est - hi
@@ -200,6 +298,21 @@ def self_test() -> int:
         if at_lo < lo or at_hi > hi:
             bad.append(f"words band {wlo}-{whi} predicts {at_lo:.1f}-{at_hi:.1f} s, outside the "
                        f"{lo:g}-{hi:g} s band: re-derive dispatch_vo_words_band from this fit")
+    gp = gap_points()
+    if len(gp) >= MIN_GAP_FILMS:
+        ab, bt = fit_line(gp), gap_backtest(gp)
+        print(f"  gap share: {len(gp)} films, share = {ab[0]:.3f} + {ab[1]:.4f} x breaks/100w, "
+              f"leave-one-out MAE {bt[0]:.3f} against {bt[1]:.3f} for the mean")
+        dense = "One. Two. Three, four, five. Six. Seven, eight. Nine. Ten. " * 6
+        loose = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen. " * 6
+        fd, fl = gap_forecast(dense), gap_forecast(loose)
+        if fd and fl and not fd[0] > fl[0]:
+            bad.append("gap forecast does not rise with breaks per word")
+        if fd and not fd[2] > 0:
+            bad.append("a break-dense script over the aim names no breaks to merge")
+    a0, b0 = fit_line([(1, 0.1, ""), (3, 0.3, "")])
+    if abs(a0) > 1e-9 or abs(b0 - 0.1) > 1e-9:
+        bad.append("fit_line does not reproduce an exact line")
     for line in bad:
         print("  FAIL " + line)
     print("vo_length_estimate self-test: " + ("FAIL" if bad else "PASS"))

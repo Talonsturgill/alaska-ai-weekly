@@ -224,6 +224,14 @@ export const HeldProp: React.FC<{
 // straight edge, no lit gap, darkening only, wandering across the prop on a slow two-axis path so
 // it never leaves it and never stops. held_travel_look_check measures it: it lifts the held beat
 // as 'shadow' does, and its change is not a column band (the 'shadow' delta is).
+//
+// SUPERSEDED FOR PALE PAPER (machine pass 2026-12-04; queue heldtravel-cast-smudge, repeat 1). The
+// next two films that followed the paragraph above were both named for it: 12-02's cast on the cream
+// binder and policy card read as "a grey stain" to the round 1 panel, and 12-04's cast and shadow on
+// the whiteprint plan and chart were "grey blobs" to seat 1 and the flow critic. A dark oval over
+// paper near #F3F1EA is a smudge, not a shadow. A card, a page, a sheet, a plan or a chart on pale
+// paper takes <HeldProp kind="rest" sheen={0}> (both runs' fix), and held_beat_check --source names
+// any sweep, shadow or cast still wrapped around paper, or a bare shadow/cast box on a pale ground.
 // =============================================================================
 
 export type TravelMode = 'sweep' | 'shadow' | 'runner' | 'cast';
