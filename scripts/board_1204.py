@@ -20,7 +20,7 @@ W = lambda w, n=1: (w, n)
 H = "HEADING, the 2007 drill plan's fat cream paper east arrow with a violet drafted edge, barb brows and survey tick-mark eyes"
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
- (1, 0, 0.0, "pencil", "six collar dots on a warm whiteprint 2007 drill plan", "ink on and five thin violet arrows flick out of them south, southeast and down, while the sixth, HEADING, a cream arrow, is already drafted pointing east, the odd one out, under a title block reading KISA · DRILL PLAN · 2007", "curious", "BETHEL · 6 HOLES · ONE WENT EAST", "the title block's ruled lines draw on", ""),
+ (1, 0, 0.0, "pencil", "six collar dots on a warm whiteprint 2007 drill plan", "ink on and five thin violet arrows flick out of them south, southeast and down, while the sixth, HEADING, a cream arrow, is already drafted pointing east, the odd one out, under a title block reading KISA · DRILL PLAN · 2007", "curious", "BETHEL · 6 HOLES · 1 WENT EAST", "the title block's ruled lines draw on", ""),
  (2, 0, W("eighty-five"), "pin", "the title block's small Alaska inset", "inks a Bethel dot and runs a dashed tick from it to a Kisa pin that drops in", "steady", "ABOUT 85 MILES FROM BETHEL", "the pin's shadow wobbles and settles", ""),
  (3, 0, W("east."), "swish", H, "lifts a hair off the sheet and its tick eyes pop open as a small compass letter E inks beside its head; its direction never changes", "curious", "E", "the five violet arrows' tips turn to look at it", ""),
  (4, 1, 0.0, "whoosh", "the title block's Alaska inset", "grows to fill the frame and becomes a true-coastline chart of Southwest Alaska, its Bethel dot and dashed line carried across to the Kisa pin", "steady", "2007 · 6 HOLES", "the chart's sea wash ripples under the line", ""),
@@ -115,7 +115,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "angle": json.loads((OUT / "angle.json").read_text()),
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
         "hook": {"pattern": "anomaly-question", "frame1": "A warm whiteprint 2007 drill plan seen from above, six collar dots inking on with five violet arrows flicking out south, southeast and down by 0.8 s and the cream sixth arrow already pointing east, the odd one out, the headline burned in",
-                 "headline": "BETHEL · 6 HOLES · ONE WENT EAST", "name": "BETHEL", "motion_by_s": 0.3,
+                 "headline": "BETHEL · 6 HOLES · 1 WENT EAST", "name": "BETHEL", "motion_by_s": 0.3,
                  "loopback": "Frame 1 is the plan from above with the sixth arrow pointing east; the last shot rises back to the same overhead plan and pulls back until the drawing is a small patch with HEADING pointing east off its edge onto blank paper marked UNDRILLED · EXTENT UNKNOWN."},
         "open_loop": {"plant_t": round(b_at(3), 3), "pay_t": b_at(21), "plant_glow_s": 0.5, "plant_sfx": "swish",
                       "what": "Why does one arrow point east, and what is out there? Planted when HEADING opens its eyes pointing east; paid when the east line ends at blank paper marked UNDRILLED · EXTENT UNKNOWN and the VO says only new drilling shows how far that rock runs."},

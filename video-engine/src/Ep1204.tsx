@@ -10,7 +10,7 @@ import {CaptionBar} from './lib/captions';
 import {MONO, monoW, DrillBit} from './lib/prospect';
 import {AlaskaOutline, akProject} from './lib/akgeo';
 import {HoleArrow, Gate, DP} from './lib/drillplan';
-import {HeldTravel} from './lib/heldidle';
+import {HeldTravel, HeldProp} from './lib/heldidle';
 import {IDS} from './Ep1204Ids';
 
 // One Went East, 2026-12-04. art_direction.json: a warm diazo whiteprint drafting world (violet ruling on warm paper), an isometric
@@ -149,6 +149,7 @@ const Paper: React.FC<{f: number; seed?: number; grid?: boolean}> = ({f, seed = 
 /** the near plane under the caption bar: the drafting table's front edge with a ruler, a pencil and eraser crumbs, laid out per act */
 const TableEdge: React.FC<{f: number; v?: number}> = ({f, v = 0}) => {
   const rx = [120, 380, 60, 260][v % 4], px = [700, 160, 620, 760][v % 4], pr = [-8, 6, -14, 10][v % 4];
+  const extra = v % 4;
   return (
     <g>
       <rect data-band="ok" x={-100} y={1470} width={1280} height={520} fill={C.table} />
@@ -166,6 +167,10 @@ const TableEdge: React.FC<{f: number; v?: number}> = ({f, v = 0}) => {
         <path d="M -30 -5 L -46 0 L -30 5 Z" fill={INK} />
         <rect x={10} y={20} width={280} height={8} fill="#000" opacity={0.15} />
       </g>
+      {extra === 1 && <g data-band="ok" transform="translate(760 1640) rotate(-12)"><path d="M 0 0 L 220 0 L 0 160 Z" fill="#CFE3E6" opacity={0.75} stroke={INK} strokeWidth={4} /><path d="M 40 30 L 140 30 L 40 104 Z" fill={C.table} stroke={INK} strokeWidth={3} /></g>}
+      {extra === 2 && [0, 1, 2, 3, 4].map((i) => <path key={`rk${i}`} data-band="ok" d={`M ${120 + i * 70} ${1880 - 20 * h01(i, 2)} l 24 -22 l 30 8 l 6 26 l -34 12 Z`} fill={i % 2 ? C.sand : C.sienna} stroke={INK} strokeWidth={3} />)}
+      {extra === 2 && <g data-band="ok" transform="translate(860 1880)"><circle cx={0} cy={0} r={38} fill="#DDE7EE" opacity={0.6} stroke={INK} strokeWidth={6} /><rect x={30} y={22} width={90} height={18} rx={8} transform="rotate(35 30 22)" fill="#3A3A3A" stroke={INK} strokeWidth={3} /></g>}
+      {extra === 3 && <g data-band="ok" transform="translate(120 1860) rotate(-6)"><rect x={0} y={-30} width={200} height={60} rx={6} fill="#F0EBDD" stroke={INK} strokeWidth={4} />{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={10 + i * 38} y={-20} width={30} height={40} fill={i % 2 ? INK : C.paper} stroke={INK} strokeWidth={2} />)}</g>}
       {Array.from({length: 7}).map((_, i) => <circle key={`cr${i}`} data-band="ok" cx={px - 80 + 26 * i + 10 * h01(i, v + 3)} cy={1840 + 20 * h01(i, v + 5)} r={4 + 3 * h01(i, 7)} fill="#B9AE98" stroke={INK} strokeWidth={1.5} />)}
     </g>
   );
@@ -187,8 +192,8 @@ const SnowNear: React.FC<{f: number}> = ({f}) => (
 );
 
 // ---- the block: one projection from the plan seen from above (k=0) to the isometric block (k=1) ----
-const BX = 540, BY = 760; // block top-face centre on screen
-const S0 = 290; // half-size of the top face in plan px
+const BX = 540, BY = 700; // block top-face centre on screen
+const S0 = 320; // half-size of the top face in plan px
 const DEPTH = 430;
 /** plan coords (e east, n north, z depth down) to screen for a morph k from plan (0) to isometric (1). */
 const P = (e: number, n: number, zd: number, k: number, ox = BX, oy = BY): [number, number] => {
@@ -362,13 +367,13 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const [kx, ky] = akProject(KISA[0], KISA[1], {x: iox, y: ioy, w: MW});
   return (
     <Frame p={p} overlay={<>
-        <Plate x={540} text="BETHEL · 6 HOLES · ONE WENT EAST" y={560} size={42} tone="dark" p={1} />
+        <Plate x={540} text="BETHEL · 6 HOLES · 1 WENT EAST" y={560} size={42} tone="dark" p={1} />
         <Plate x={540} text="ABOUT 85 MILES FROM BETHEL" y={1250} size={32} p={ease(f, b(2), 12)} />
       </>} z0={1.04} z1={1.0}>
       <SVG>
         <Paper f={f} seed={3} />
-        <g transform={`translate(${OX} ${OY + 120 * (1 - snapO(f, 0, 14))}) rotate(${-6 * (1 - snapO(f, 0, 14))}) scale(1.18) translate(${-OX} ${-OY})`}>
-        <HeldTravel f={f} x={OX - 290} y={OY - 290} w={580} h={580} mode="cast" seed={1}><Block f={f} k={0} draw={draw} collars={clamp01(f / 12)} ox={OX} oy={OY} title={0} /></HeldTravel>
+        <g transform={`translate(${OX} ${OY + 260 * (1 - snapO(f, 0, 16))}) rotate(${-12 * (1 - snapO(f, 0, 16))}) scale(1.18) translate(${-OX} ${-OY})`}>
+        <HeldProp f={f} px={OX} py={OY + 290} w={580} h={580} seed={1} kind="rest" sheen={0}><Block f={f} k={0} draw={draw} collars={clamp01(f / 12)} ox={OX} oy={OY} title={0} /></HeldProp>
         {HOLES.filter((h) => !h.east).map((h, i) => {
           const e = holeEnd(h, clamp01(draw * 1.3 - i * 0.06));
           const [x, y] = P(e.e, e.n, 0, 0, OX, OY);
@@ -377,11 +382,11 @@ const S1: React.FC<SceneProps> = ({p}) => {
           return h.dip === 90 ? <circle key={h.id} cx={x} cy={y} r={20 * draw} fill="none" stroke={C.violet} strokeWidth={5} /> :
             <path key={h.id} d="M -18 -14 L 10 0 L -18 14" transform={`translate(${x} ${y}) rotate(${a - look * (h.az > 160 ? 1 : 0.6)}) scale(${draw})`} stroke={C.violet} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
         })}
-        <HoleArrow x={cx + 150} y={cy} f={f} s={0.78} rot={0} len={230} eyes={lerp(0.05, 1, wake)} mood={wake > 0.5 ? 'curious' : 'sleepy'} look={0.6} lift={2 + 10 * wake + 60 * Math.sin(Math.PI * clamp01((f - b(3) + 2) / 14))} squash={-0.3 * Math.max(0, 1 - Math.abs(f - b(3) - 12) / 4)} />
+        <HoleArrow x={cx + 150 + 50 * Math.sin(Math.PI * clamp01((f - b(3) + 7) / 14))} y={cy} f={f} s={0.78} rot={0} len={230} eyes={lerp(0.05, 1, wake)} mood={wake > 0.5 ? 'curious' : 'sleepy'} look={0.6} lift={2 + 10 * wake + 110 * Math.sin(Math.PI * clamp01((f - b(3) + 7) / 14))} squash={-0.3 * Math.max(0, 1 - Math.abs(f - b(3) - 12) / 4)} />
         {f > b(3) && <Lab text="E" x={cx + 250} y={cy - 96} size={30} fill={C.paper} op={ease(f, b(3) + 2, 10)} />}
         </g>
         {/* the title block with its Alaska inset: Bethel, a dashed tick, the Kisa pin */}
-        <g transform={`rotate(${-18 * (1 - snapO(f, b(2) - 10, 14))} ${IX - 170} ${IY - 130})`}>
+        <g transform={`translate(${620 * (1 - snapO(f, b(2) - 6, 14))} 0) rotate(${8 * (1 - snapO(f, b(2) - 6, 14))} ${IX} ${IY})`}>
           <ContactShadow cx={IX} cy={IY + 140} rx={170} ry={14} opacity={0.25} blur={6} />
           <rect x={IX - 170} y={IY - 130} width={340} height={260} rx={4} fill="#FFFDF6" stroke={INK} strokeWidth={5} transform={`rotate(3 ${IX} ${IY})`} />
           <defs><clipPath id="s1inset"><rect x={IX - 160} y={IY - 76} width={320} height={196} /></clipPath></defs>
@@ -421,12 +426,13 @@ const S2: React.FC<SceneProps> = ({p}) => {
       <SVG>
         <rect data-band="ok" x={-200} y={-200} width={1480} height={2400} fill={C.wash} />
         {Array.from({length: 30}).map((_, k) => <path key={k} data-band="ok" d={`M -200 ${k * 70 + ((f * 0.4) % 70)} q 300 -10 640 0 t 640 0 t 640 0`} stroke="#C7D0E2" strokeWidth={2} fill="none" />)}
-        <HeldTravel f={f} x={-100} y={300} w={1280} h={1200} mode="cast" seed={2}><AlaskaOutline x={ox} y={oy} w={MW} fill={C.paper} stroke={C.violet} strokeWidth={4} shadow={8} /></HeldTravel>
+        <AlaskaOutline x={ox} y={oy} w={MW} fill={C.paper} stroke={C.violet} strokeWidth={4} shadow={8} />
         {/* the Kuskokwim, a violet thread through Bethel */}
         <path d={`M ${bx - 160} ${by - 220} C ${bx - 60} ${by - 120} ${bx - 40} ${by - 40} ${bx} ${by} S ${bx - 90} ${by + 140} ${bx - 200} ${by + 260}`} stroke={C.violetL} strokeWidth={6} fill="none" />
+        <HeldProp f={f} px={kx + 200} py={ky + 120} w={520} h={300} seed={2} kind="rest" sheen={0}>
         {/* the Kilbuck ridges rising out of the paper around Kisa */}
         {Array.from({length: 9}).map((_, i) => {
-          const rx = kx - 170 + (i % 5) * 80 + (i > 4 ? 40 : 0), ry = ky - 50 + (i > 4 ? 70 : 0) - 40 * h01(i, 3);
+          const rx = kx + 40 + (i % 5) * 80 + (i > 4 ? 40 : 0), ry = ky + 20 + (i > 4 ? 80 : 0) - 40 * h01(i, 3);
           const hgt = (110 + 60 * h01(i, 5)) * snapO(f, b(5) - 6 + i * 3, 14);
           return (
             <g key={i} opacity={ridges}>
@@ -437,6 +443,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
             </g>
           );
         })}
+        </HeldProp>
         {/* the dashed line from Bethel to Kisa */}
         <line x1={bx} y1={by} x2={lerp(bx, kx, line)} y2={lerp(by, ky, line)} stroke={INK} strokeWidth={6} strokeDasharray="18 12" strokeDashoffset={-f * 1.5} />
         <g>
@@ -476,6 +483,16 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {[0, 1].map((i) => <line key={i} data-band="ok" x1={830 + i * 0} y1={120} x2={900} y2={620} stroke="#E2D9C2" strokeWidth={10} />)}
         {/* the cabinet and the open drawer, seen from above at a slant */}
         <rect data-band="ok" x={80} y={1340} width={920} height={700} fill={C.woodD} stroke={INK} strokeWidth={6} />
+        {[0, 1, 2].map((i) => (
+          <g key={i} data-band="ok">
+            <rect x={110} y={1372 + i * 170} width={860} height={150} rx={6} fill={i % 2 ? C.wood : C.woodL} stroke={INK} strokeWidth={5} />
+            <rect x={110} y={1372 + i * 170} width={860} height={20} fill="#FFFFFF" opacity={0.12} />
+            <rect x={470} y={1420 + i * 170} width={140} height={44} rx={6} fill="#D8D2C2" stroke={INK} strokeWidth={4} />
+            <rect x={480} y={1430 + i * 170} width={120} height={24} fill={C.cream} stroke={INK} strokeWidth={2} />
+            <path d={`M 470 ${1484 + i * 170} q 70 26 140 0`} stroke="#5A564F" strokeWidth={8} fill="none" strokeLinecap="round" />
+            {[0, 1, 2, 3].map((j) => <path key={j} d={`M 140 ${1400 + i * 170 + j * 28} q 200 ${-6 + j * 3} 400 0 t 400 0`} stroke={C.woodD} strokeWidth={2} fill="none" opacity={0.35} />)}
+          </g>
+        ))}
         <g transform={`translate(0 ${lerp(80, 0, open)})`}>
           <polygon points="120,620 960,620 1010,1300 70,1300" fill={C.woodL} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
           <polygon points="150,650 930,650 970,1270 110,1270" fill="#6E5440" stroke={INK} strokeWidth={4} />
@@ -546,7 +563,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
       <SVG>
         <Paper f={f} seed={5} />
         <g transform={`translate(0 ${80 * (1 - lift)})`} opacity={0.4 + 0.6 * lift}>
-          <HeldTravel f={f} x={BX - 520} y={BY - 300} w={1040} h={1100} mode="shadow" seed={4}><Block f={f} k={k} draw={1} ticks={ticks} reink={reink} east={east} dim={clamp01((f - b(22)) / 10) * 0.6} flag={flag} /></HeldTravel>
+          <HeldProp f={f} px={BX} py={BY + 760} w={1100} h={1060} seed={4} kind="rest" sheen={0}><Block f={f} k={k} draw={1} ticks={ticks} reink={reink} east={east} dim={clamp01((f - b(22)) / 10) * 0.6} flag={flag} /></HeldProp>
           {pencil > 0.01 && east < 0.05 && (() => {
             const [x1, y1] = eastAt(0.35 * pencil, k);
             return <line x1={ex} y1={ey} x2={x1} y2={y1} stroke={C.violetL} strokeWidth={4} strokeDasharray="8 8" />;
@@ -572,9 +589,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const ride = easeIO(f, 6, Math.max(20, b(14) + 30 - 6));
   const toEdge = easeIO(f, b(14) + 30, 36);
   const lean = ease(f, b(15), 14);
-  const [px0, py0] = secAt(lerp(0.08, 0.7, ride));
-  const hx = lerp(px0, BOUND - 80, toEdge);
-  const hy = lerp(py0, secAt(0.7)[1], toEdge);
+  const [hx, hy] = secAt(lerp(0.06, 0.94, Math.min(1, ride * 0.75 + toEdge * 0.25)));
   const dust = ease(f, b(13) - 6, 40);
   const [tx, ty] = secAt(1);
   return (
@@ -583,12 +598,12 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <Plate x={540} text="THAT HOLE · NO FOLLOW-UP SINCE 2007" y={1250} size={30} tone="dark" p={ease(f, b(13) - 2, 10) * (1 - ease(f, b(14) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="HOW FAR? · UNKNOWN" y={1250} size={30} tone="dark" p={ease(f, b(15), 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text={'"WE STILL DON\'T KNOW HOW FAR THE KISA BRECCIA EXTENDS"'} displayLines={['"WE STILL DON\'T KNOW HOW FAR', 'THE KISA BRECCIA EXTENDS"']} y={555} size={32} p={ease(f, b(14), 12) * (1 - ease(f, b(15) + 20, 8))} />
-      </>} cam={(ff) => ({z: 1.12, fx: lerp(500, 556, easeIO(ff, 0, p.dur)), fy: 1010})}>
+      </>} cam={(ff) => ({z: 1.0, fx: 540, fy: 960})} grade={{vignette: 0.4, warmth: -0.03}}>
       <SVG>
         <Paper f={f} seed={11} grid={false} />
-        <HeldTravel f={f} x={40} y={690} w={1000} h={700} mode="cast" seed={5}><rect data-band="ok" x={40} y={690} width={1000} height={700} fill="#FBF9F2" stroke={INK} strokeWidth={6} /></HeldTravel>
-        <text x={110} y={760} fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.violet}>SECTION · LOOKING NORTH</text>
-        <text x={960} y={760} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>W  &lt;  &gt;  E</text>
+        <rect data-band="ok" x={60} y={690} width={960} height={700} fill="#EEE8D8" stroke={INK} strokeWidth={6} />
+        <text x={90} y={760} fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.violet}>SECTION · LOOKING NORTH</text>
+        <text x={980} y={760} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>W  &lt;  &gt;  E</text>
         {/* drawn strata, stopping at the vertical boundary */}
         {[[SY, 950, C.sand], [950, 1050, C.sienna], [1050, 1190, C.sand], [1190, 1370, C.sienna]].map(([y0, y1, col], i) => (
           <g key={i}>
@@ -598,11 +613,14 @@ const S5: React.FC<SceneProps> = ({p}) => {
         ))}
         <path d={`M 60 ${SY} Q 200 ${SY - 26} 360 ${SY - 8} T ${BOUND} ${SY - 14}`} stroke={C.moss} strokeWidth={14} fill="none" />
         <path d={`M 60 ${SY - 8} Q 200 ${SY - 34} 360 ${SY - 16} T ${BOUND} ${SY - 22}`} stroke={C.snow} strokeWidth={8} fill="none" />
-        <HeldTravel f={f} x={60} y={SY} w={BOUND - 60} h={520} mode="shadow" seed={8}><rect x={60} y={SY} width={BOUND - 60} height={500} fill="none" /></HeldTravel>
         {/* the blank, undrilled paper east of the boundary */}
-        <rect x={BOUND} y={SY - 40} width={460} height={550} fill="#FBF9F2" />
+        <rect x={BOUND} y={SY - 40} width={440} height={550} fill="#F6F3EA" />
         {Array.from({length: 14}).map((_, i) => <line key={i} x1={BOUND + 10 + i * 34} y1={SY - 30} x2={BOUND - 60 + i * 34} y2={SY + 500} stroke={C.hatch} strokeWidth={4} opacity={0.9} />)}
+        {[950, 1050, 1190].map((yy) => <line key={yy} x1={BOUND} y1={yy} x2={BOUND + 300} y2={yy + 6} stroke={C.violetL} strokeWidth={3} strokeDasharray="6 14" opacity={0.7} />)}
         <line x1={BOUND} y1={SY - 60} x2={BOUND} y2={1370} stroke={C.violet} strokeWidth={5} strokeDasharray="16 10" />
+        <text x={BOUND + 24} y={SY + 30} fontFamily={MONO} fontWeight={800} fontSize={22} fill={C.violet}>UNDRILLED</text>
+        <text x={BOUND + 24} y={SY + 58} fontFamily={MONO} fontWeight={800} fontSize={18} fill={C.violet}>EXTENT UNKNOWN</text>
+        <HeldProp f={f} px={SX + 160} py={SY + 400} w={460} h={420} seed={5} kind="rest" sheen={0}>
         {/* the east trace in magenta, under settling grey dust */}
         <line x1={SX} y1={SY} x2={tx} y2={ty} stroke={C.violet} strokeWidth={11} strokeLinecap="round" />
         <line x1={SX} y1={SY} x2={tx} y2={ty} stroke={C.hi} strokeWidth={15} opacity={0.9} />
@@ -613,15 +631,17 @@ const S5: React.FC<SceneProps> = ({p}) => {
           const [dx, dy] = secAt(0.05 + (i / 18) * 0.9);
           return dust > 0.02 && <circle key={i} cx={dx + 8 * Math.sin(i * 3)} cy={dy - 150 + 140 * ph} r={3 + 2 * h01(i, 2)} fill="#9E9A90" opacity={0.6 * (1 - ph) * dust} />;
         })}
-        <HoleArrow x={hx} y={hy - 46} f={f} s={0.48} rot={lerp(48, 0, toEdge) - 28 * lean} len={190} eyes={1} mood={f > b(13) && f < b(14) ? 'wary' : 'curious'} look={0.9}
+        <HoleArrow x={hx} y={hy - 46} f={f} s={0.48} rot={48 - 40 * lean} len={190} eyes={1} mood={f > b(13) && f < b(14) ? 'wary' : 'curious'} look={0.9}
           lift={6 + 40 * lean + 10 * Math.sin(f / 5) * ride * (1 - toEdge)} squash={-0.3 * lean} />
+        </HeldProp>
         {/* the quote card on its pin at the collar */}
-        <g transform={`translate(${SX + 40} ${SY - 150 - 80 * (1 - snapO(f, 2, 14))}) rotate(${9 * Math.sin(f / 9)})`} opacity={ease(f, 0, 6)}>
+        <g transform={`translate(${SX + 300} ${SY - 150 - 80 * (1 - snapO(f, 2, 14))}) rotate(${9 * Math.sin(f / 9)})`} opacity={ease(f, 0, 6)}>
           <ContactShadow cx={0} cy={140} rx={20} ry={5} opacity={0.4} blur={3} />
           <line x1={0} y1={-10} x2={0} y2={140} stroke={INK} strokeWidth={4} />
           <circle cx={0} cy={-14} r={8} fill={C.red} stroke={INK} strokeWidth={3} />
-          <rect x={-70} y={-96} width={140} height={80} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
-          <text x={0} y={-48} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={44} fill={C.violet}>"</text>
+          <rect x={-96} y={-96} width={192} height={80} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
+          <text x={-64} y={-50} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={40} fill={C.violet}>"</text>
+          <text x={14} y={-48} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>SUMNER</text>
         </g>
         <TableEdge f={f} v={3} />
       </SVG>
@@ -635,13 +655,16 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const stamp = snapO(f, b(17) - 4, 10);
   const dash = snapO(f, b(18) - 3, 8);
   const hit = Math.max(0, 1 - Math.abs(f - b(17)) / 6);
-  const gust = Math.sin(f / 4) * (0.25 + 0.75 * ease(f, b(19) - 6, 10)) * 38;
+  const ring = (a: number) => (f < a ? 0 : Math.exp(-(f - a) / 14) * Math.sin((f - a) / 2.2));
+  const swing = 10 * ring(b(17) - 3) + 14 * ring(b(18) - 4) + 6 * ring(b(19) - 3);
+  const hop = (a: number) => 70 * Math.sin(Math.PI * clamp01((f - a) / 14));
+  const gust = Math.sin(f / 6) * (0.3 + 0.7 * ease(f, b(19) - 6, 10)) * 12 * Math.exp(-Math.max(0, f - b(19) - 20) / 40);
   return (
     <Frame p={p} overlay={<>
         <Plate x={540} text="OLD RECORDS · PER GEOMORPHIC AI" y={580} size={30} tone="plate" p={ease(f, 4, 10) * (1 - ease(f, b(17) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="RESULTS · HISTORICAL · NOT YET VERIFIED" y={580} size={30} tone="red" p={ease(f, b(17) - 2, 10) * (1 - ease(f, b(18) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="NO RESOURCE CLAIMED" y={580} size={30} tone="dark" p={ease(f, b(18) - 2, 10) * (1 - ease(f, b(19) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
-        <Plate x={540} text="ALASKA PERMIT FIRST" y={580} size={30} tone="red" p={ease(f, b(19) - 2, 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="ALASKA PERMIT FIRST" y={580} size={30} tone="plate" p={ease(f, b(19) - 2, 10)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
       </>} z0={1.0} z1={1.07} bg={C.skyLow}>
       <SVG>
         <defs>
@@ -652,7 +675,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         </defs>
         <rect data-band="ok" x={-200} y={-200} width={1480} height={1300} fill="url(#s6sky)" />
         <circle cx={160} cy={360} r={70} fill="#FFE7B8" opacity={0.9} />
-        <g transform="translate(540 1180) scale(1.28) translate(-540 -1180)">
+        <g transform="translate(540 1180) scale(1.14) translate(-540 -1180)">
         <path data-band="ok" d="M -200 860 L 80 640 L 260 780 L 470 560 L 700 790 L 880 650 L 1280 860 L 1280 1100 L -200 1100 Z" fill={C.ridge} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
         <path data-band="ok" d="M 470 560 L 520 610 L 490 640 L 450 600 Z M 80 640 L 120 676 L 60 690 Z M 880 650 L 930 690 L 860 700 Z" fill={C.snow} stroke={INK} strokeWidth={3} />
         <path data-band="ok" d="M -200 1040 Q 300 930 640 990 T 1280 960 L 1280 2200 L -200 2200 Z" fill={C.snow} stroke={INK} strokeWidth={5} />
@@ -661,37 +684,43 @@ const S6: React.FC<SceneProps> = ({p}) => {
         {Array.from({length: 10}).map((_, i) => { const ph = ((f * 1.6 + i * 23) % 100) / 100; return <circle key={`sn${i}`} cx={-40 + ph * 1200} cy={700 + 60 * h01(i, 4) + 30 * Math.sin(ph * 6)} r={4} fill="#FFFFFF" opacity={0.8 * Math.sin(Math.PI * ph)} />; })}
         {/* DrillBit, awake and upright behind the shut gate, looking from the empty holder to the trail and waiting */}
         <DrillBit x={905} y={1110} f={f} scale={0.66} facing={-1} tilt={0.12 * Math.sin(Math.PI * clamp01((f - b(19)) / 30))} tarp={0} eyes={1} brow={f > b(19) ? 6 : 0} twitch={ease(f, b(19), 10) * 0.6} />
-        <HeldTravel f={f} x={420} y={900} w={440} h={260} mode="sweep" seed={6}><Gate x={440} y={1150} w={400} f={f} open={0} s={1} /></HeldTravel>
-        {/* the empty permit tag holder on the latch, swinging in the gust */}
-        <g transform={`translate(840 1000) rotate(${gust}) scale(2)`}>
-          <line x1={0} y1={0} x2={0} y2={40} stroke={INK} strokeWidth={4} />
-          <rect x={-46} y={40} width={92} height={70} rx={6} fill="none" stroke={INK} strokeWidth={5} />
-          <rect x={-38} y={48} width={76} height={54} rx={3} fill={C.paper} opacity={0.35} />
+        <HeldProp f={f} px={590} py={1150} w={440} h={260} seed={6} kind="rest" sheen={0}><Gate x={380} y={1150} w={420} f={f} open={0} s={1} /></HeldProp>
+        {/* the empty permit tag holder: a small metal sleeve hung from the latch on a ring, a damped swing in the gust */}
+        <g transform={`translate(800 1010) rotate(${gust})`}>
+          <circle cx={0} cy={0} r={7} fill="none" stroke={INK} strokeWidth={4} />
+          <rect x={-34} y={8} width={68} height={56} rx={5} fill="#9AA3AC" stroke={INK} strokeWidth={4} />
+          <rect x={-26} y={16} width={52} height={40} rx={3} fill={C.cream} stroke={INK} strokeWidth={2.5} />
+          <path d="M -30 12 L 30 12" stroke="#D9E0E6" strokeWidth={3} />
+          <ellipse cx={4} cy={74} rx={30} ry={6} fill="#000" opacity={0.18} />
         </g>
-        {/* the post with the section sheet pinned to it, title block out */}
-        <g transform={`translate(330 ${820 + 4 * hit - 420 * (1 - arrive)})`}>
-          <rect x={-14} y={0} width={28} height={330} fill="#5A564F" stroke={INK} strokeWidth={4} />
-          <rect x={-170} y={-40} width={340} height={250} rx={4} fill="#FBF9F2" stroke={INK} strokeWidth={5} />
-          <circle cx={0} cy={-26} r={7} fill={C.red} stroke={INK} strokeWidth={2.5} />
-          <text x={-150} y={-4} fontFamily={MONO} fontWeight={800} fontSize={18} fill={C.violet}>KISA · 2007</text>
+        {/* the SECTION · LOOKING NORTH sheet, carried in from S5 and tacked to the gate's hinge post */}
+        <g transform={`translate(380 ${760 + 4 * hit - 520 * (1 - arrive)}) rotate(${-4 * (1 - arrive) + 1.5 * Math.sin(f / 17) + swing})`}>
+          <ContactShadow cx={8} cy={258} rx={150} ry={10} opacity={0.25} blur={6} />
+          <rect x={-170} y={-60} width={340} height={300} rx={4} fill="#FBF9F2" stroke={INK} strokeWidth={5} />
+          <circle cx={0} cy={-46} r={8} fill={C.red} stroke={INK} strokeWidth={2.5} />
+          <text x={-150} y={-22} fontFamily={MONO} fontWeight={800} fontSize={16} fill={C.violet}>SECTION · LOOKING NORTH</text>
+          {[[0, C.sand], [1, C.sienna], [2, C.sand]].map(([i, col]) => <rect key={i as number} x={-156} y={-8 + (i as number) * 22} width={180} height={22} fill={col as string} stroke={INK} strokeWidth={2} />)}
+          <rect x={24} y={-8} width={132} height={66} fill="#F6F3EA" stroke={C.violet} strokeWidth={2} strokeDasharray="6 4" />
+          <line x1={-140} y1={-8} x2={-60} y2={58} stroke={C.hi} strokeWidth={7} />
+          <text x={40} y={46} fontFamily={MONO} fontWeight={800} fontSize={13} fill={C.violet}>KISA · 2007</text>
           {['HOLES', 'RESULTS', 'RESOURCE'].map((r, i) => (
             <g key={r}>
-              <line x1={-160} y1={20 + i * 52} x2={160} y2={20 + i * 52} stroke={INK} strokeWidth={2.5} />
-              <text x={-150} y={52 + i * 52} fontFamily={MONO} fontWeight={800} fontSize={18} fill={INK}>{r}</text>
+              <line x1={-160} y1={94 + i * 44} x2={160} y2={94 + i * 44} stroke={INK} strokeWidth={2.5} />
+              <text x={-150} y={124 + i * 44} fontFamily={MONO} fontWeight={800} fontSize={18} fill={INK}>{r}</text>
             </g>
           ))}
-          <text x={60} y={52} fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>6</text>
-          {f > b(18) - 4 && <g transform={`translate(80 ${150 - 420 * (1 - dash)}) rotate(${-30 * (1 - dash)})`}><line x1={-40} y1={0} x2={40} y2={0} stroke={INK} strokeWidth={7} strokeLinecap="round" /></g>}
+          <text x={70} y={124} fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>6</text>
+          {f > b(18) - 4 && <g transform={`translate(90 ${206 - 420 * (1 - dash)}) rotate(${-30 * (1 - dash)})`}><line x1={-34} y1={0} x2={34} y2={0} stroke={INK} strokeWidth={7} strokeLinecap="round" /></g>}
           {f > b(17) - 6 && (
-            <g transform={`translate(92 ${92 - 520 * (1 - stamp)}) rotate(${-8 - 20 * (1 - stamp)}) scale(${1.15 + 0.2 * hit})`}>
-              <rect x={-126} y={-24} width={252} height={48} rx={6} fill="none" stroke={C.red} strokeWidth={6} />
-              <text x={0} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={C.red}>NOT YET VERIFIED</text>
+            <g transform={`translate(80 ${160 - 520 * (1 - stamp)}) rotate(${-6 - 20 * (1 - stamp)}) scale(${1 + 0.12 * hit})`}>
+              <rect x={-74} y={-20} width={148} height={40} rx={6} fill="none" stroke={C.red} strokeWidth={5} />
+              <text x={0} y={-2} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={C.red}>NOT YET</text>
+              <text x={0} y={14} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={C.red}>VERIFIED</text>
             </g>
           )}
         </g>
-        <ContactShadow cx={330} cy={1150} rx={40} ry={10} opacity={0.4} blur={5} />
-        {/* HEADING, facing east at the shut gate */}
-        <HoleArrow x={290} y={1250} f={f} s={0.55} rot={0} len={220} eyes={1} mood={f > b(17) ? 'level' : 'curious'} look={f > b(17) && f < b(18) ? -0.3 : 0.7} lift={8} />
+                {/* HEADING, facing east at the shut gate */}
+        <HoleArrow x={250} y={1290} f={f} s={0.55} rot={0} len={220} eyes={1} mood={f > b(17) ? 'level' : 'curious'} look={f > b(17) && f < b(18) ? -0.5 : f > b(19) ? 1 : 0.6} lift={8 + 4 * Math.sin(f / 11) + hop(b(17) - 6) + hop(b(18) - 7) + hop(b(19) - 6)} squash={0.15 * Math.sin(f / 11)} />
         </g>
         <SnowNear f={f} />
       </SVG>
@@ -701,15 +730,20 @@ const S6: React.FC<SceneProps> = ({p}) => {
 
 const S7: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  // the bar sweeps the plan on the block and on over the blank paper east of it, exits, a held beat, then the camera rises to the overhead plan and pulls back
-  const sweep = clamp01((f - 4) / 40);
-  const k = 1 - easeIO(f, 56, 26);
-  const pull = easeIO(f, b(21) - 4, 34);
-  const sc = lerp(1, 0.74, pull);
-  const OX = lerp(540, 400, pull), OY = 900;
+  // the bar sweeps the plan on the block and on over the blank paper east of it, exits, a held beat, then the camera rises to the
+  // overhead plan (the hook's whiteprint) and pulls back until the drawing is a small patch beside a wide blank sheet
+  const sweep = clamp01((f - 4) / 36);
+  const k = 1 - easeIO(f, 50, 26);
+  const pull = easeIO(f, b(21) - 6, 34);
+  const sc = lerp(1, 0.42, pull);
+  const OX = lerp(540, 250, pull), OY = lerp(800, 900, pull);
   const [ex, ey] = eastAt(0, k, OX, OY);
   const ang = eastAngle(k);
-  const tap = Math.max(0, 1 - Math.abs(f - b(21) - 30) / 8);
+  const edgeX = OX + (S0 + 30) * sc;
+  const tap = Math.max(0, 1 - Math.abs(f - b(21)) / 8);
+  const hopT = 210 * Math.sin(Math.PI * clamp01((f - b(21) + 7) / 14));
+  const headX = lerp(ex + 90 * Math.cos((ang * Math.PI) / 180), edgeX - 120, pull);
+  const headY = lerp(ey - 50 + 90 * Math.sin((ang * Math.PI) / 180), OY, pull);
   return (
     <Frame p={p} overlay={<>
         <Plate x={540} text="AI CAN SCREEN OLD RECORDS" y={1250} size={34} tone="plate" p={ease(f, 2, 10) * (1 - ease(f, b(21) - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
@@ -717,23 +751,21 @@ const S7: React.FC<SceneProps> = ({p}) => {
       </>} z0={1.04} z1={1.0}>
       <SVG>
         <Paper f={f} seed={9} />
-        <g transform={`translate(${OX} ${OY}) scale(${sc}) translate(${-OX} ${-OY})`}>
-          <HeldTravel f={f} x={OX - 520} y={OY - 300} w={1040} h={1100} mode="shadow" seed={7}><Block f={f} k={k} draw={1} ticks={1} reink={1} east={1} dim={0.6} flag={0} ox={OX} oy={OY} /></HeldTravel>
-          <HoleArrow x={ex + (90 + 120 * pull) * Math.cos((ang * Math.PI) / 180)} y={ey - 50 * (1 - pull) + 90 * Math.sin((ang * Math.PI) / 180)} f={f} s={0.5 + 0.25 * pull} rot={ang} len={200} eyes={1}
-            mood="curious" look={0.9} lift={8 * k} squash={-0.3 * tap} />
-        </g>
-        {/* the wide blank sheet east of the drawing, marked by a dashed edge */}
         {pull > 0.02 && (
           <g opacity={pull}>
-            <rect x={OX + 200} y={600} width={1080 - OX - 200} height={640} fill={C.paper} />
-            {Array.from({length: 12}).map((_, i) => <line key={i} x1={OX + 220 + i * 40} y1={610} x2={OX + 160 + i * 40} y2={1230} stroke={C.hatch} strokeWidth={4} />)}
-            <line x1={OX + 200} y1={580} x2={OX + 200} y2={1250} stroke={C.violet} strokeWidth={4} strokeDasharray="14 10" />
-            <circle cx={OX + 200} cy={OY} r={10 + 30 * tap} fill="none" stroke={C.hi} strokeWidth={4} opacity={tap} />
+            <rect x={edgeX} y={560} width={1080 - edgeX + 40} height={720} fill="#F6F3EA" />
+            {Array.from({length: 16}).map((_, i) => { const dk = clamp01((f - b(21) + 5 - i * 0.4) / 8); return <line key={i} x1={edgeX + 20 + i * 44} y1={580} x2={edgeX + 20 + i * 44 - 60 * dk} y2={580 + 680 * dk} stroke={C.hatch} strokeWidth={9} />; })}
+            <line x1={edgeX} y1={560} x2={edgeX} y2={1280} stroke={C.violet} strokeWidth={5} strokeDasharray="16 10" />
+            <text x={edgeX + 30} y={620} fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.violet}>UNDRILLED</text>
           </g>
         )}
-        {/* the plain violet records bar: across the drawing and the blank alike, no mark, then gone */}
+        <g transform={`translate(${OX} ${OY}) scale(${sc}) translate(${-OX} ${-OY})`}>
+          <HeldProp f={f} px={OX} py={OY + 760} w={1100} h={1060} seed={7} kind="rest" sheen={0}><Block f={f} k={k} draw={1} ticks={1} reink={1} east={1} dim={0.6} flag={0} ox={OX} oy={OY} /></HeldProp>
+        </g>
+        <HoleArrow x={headX - 180 * (1 - easeIO(f, b(21) - 5, 10))} y={headY - hopT * 0.3} f={f} s={0.5 + 0.15 * pull} rot={ang} len={200} eyes={1} mood="curious" look={0.9} lift={8 * k} squash={-0.3 * tap} />
+        {pull > 0.5 && <circle cx={edgeX} cy={headY} r={20 + 90 * tap} fill="none" stroke={C.hi} strokeWidth={4} opacity={tap} />}
         {sweep > 0 && sweep < 1 && (
-          <g transform={`translate(540 ${lerp(560, 1320, sweep)})`}>
+          <g transform={`translate(540 ${lerp(480, 1320, sweep)})`}>
             <rect x={-500} y={-34} width={1000} height={68} rx={14} fill={C.violet} stroke={INK} strokeWidth={6} />
             {Array.from({length: 26}).map((_, i) => <line key={i} x1={-480 + i * 38} y1={-10} x2={-480 + i * 38} y2={i % 4 ? 0 : 8} stroke={C.cream} strokeWidth={3} />)}
           </g>

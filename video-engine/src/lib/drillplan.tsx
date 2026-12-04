@@ -47,6 +47,11 @@ export const HoleArrow: React.FC<{
         <path d={`M${-L / 2 + 6},${T * 0.25} L${hx},${T * 0.25} L${hx},${HW * 0.55} L${hx + HL * 0.62},${T * 0.25}`} fill="none" stroke={DP.creamShade} strokeWidth={T * 0.9} strokeLinejoin="round" opacity={0.75} />
         {/* the drafted violet inner edge */}
         <polygon points={pts} fill="none" stroke={edge} strokeWidth={3} strokeDasharray="0" transform="scale(0.93,0.86)" opacity={0.85} />
+        {/* drafted scale ticks along the top edge and a few paper fibres, so the hero is the most finished object on the sheet */}
+        {Array.from({length: Math.max(2, Math.floor(L / 26))}).map((_, i) => (
+          <line key={`tk${i}`} x1={-L / 2 + 22 + i * 26} y1={-T + 3} x2={-L / 2 + 22 + i * 26} y2={-T + (i % 4 === 0 ? 14 : 8)} stroke={edge} strokeWidth={2.4} />
+        ))}
+        {[0.18, 0.42, 0.66].map((u, i) => <path key={`fb${i}`} d={`M ${-L / 2 + L * u} ${T * 0.1} q 10 ${-4 + i * 3} 22 ${2}`} stroke={DP.creamShade} strokeWidth={2} fill="none" />)}
         {/* the highlighter stroke, a translucent band drawn tail to head */}
         {hiLen > 2 && <path d={`M${-L / 2 + 8},0 L${-L / 2 + 8 + hiLen},0`} stroke={DP.hi} strokeWidth={T * 1.25} strokeLinecap="butt" opacity={0.72} style={{mixBlendMode: 'multiply'}} />}
         {/* the collar dot at the tail, its heel */}
