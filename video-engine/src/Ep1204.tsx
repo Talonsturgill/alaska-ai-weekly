@@ -635,9 +635,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
           lift={6 + 40 * lean + 10 * Math.sin(f / 5) * ride * (1 - toEdge)} squash={-0.3 * lean} />
         </HeldProp>
         {/* the quote card on its pin at the collar */}
-        <g transform={`translate(${SX + 300} ${SY - 150 - 80 * (1 - snapO(f, 2, 14))}) rotate(${9 * Math.sin(f / 9)})`} opacity={ease(f, 0, 6)}>
-          <ContactShadow cx={0} cy={140} rx={20} ry={5} opacity={0.4} blur={3} />
-          <line x1={0} y1={-10} x2={0} y2={140} stroke={INK} strokeWidth={4} />
+        <g transform={`translate(${SX + 400} ${SY - 150 - 80 * (1 - snapO(f, 2, 14))}) rotate(${9 * Math.sin(f / 9)})`} opacity={ease(f, 0, 6)}>
+          <line x1={0} y1={-10} x2={0} y2={60} stroke={INK} strokeWidth={4} />
           <circle cx={0} cy={-14} r={8} fill={C.red} stroke={INK} strokeWidth={3} />
           <rect x={-96} y={-96} width={192} height={80} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
           <text x={-64} y={-50} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={40} fill={C.violet}>"</text>
@@ -683,7 +682,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <path data-band="ok" d="M 0 1240 Q 400 1180 720 1150 T 1280 1090" stroke="#E6E3DA" strokeWidth={60} fill="none" />
         {Array.from({length: 10}).map((_, i) => { const ph = ((f * 1.6 + i * 23) % 100) / 100; return <circle key={`sn${i}`} cx={-40 + ph * 1200} cy={700 + 60 * h01(i, 4) + 30 * Math.sin(ph * 6)} r={4} fill="#FFFFFF" opacity={0.8 * Math.sin(Math.PI * ph)} />; })}
         {/* DrillBit, awake and upright behind the shut gate, looking from the empty holder to the trail and waiting */}
-        <DrillBit x={905} y={1110} f={f} scale={0.66} facing={-1} tilt={0.12 * Math.sin(Math.PI * clamp01((f - b(19)) / 30))} tarp={0} eyes={1} brow={f > b(19) ? 6 : 0} twitch={ease(f, b(19), 10) * 0.6} />
+        <DrillBit x={175} y={1250} f={f} scale={0.55} facing={1} tilt={0} tarp={0} eyes={1} brow={0} />
         <HeldProp f={f} px={590} py={1150} w={440} h={260} seed={6} kind="rest" sheen={0}><Gate x={380} y={1150} w={420} f={f} open={0} s={1} /></HeldProp>
         {/* the empty permit tag holder: a small metal sleeve hung from the latch on a ring, a damped swing in the gust */}
         <g transform={`translate(800 1010) rotate(${gust})`}>
@@ -720,7 +719,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
           )}
         </g>
                 {/* HEADING, facing east at the shut gate */}
-        <HoleArrow x={250} y={1290} f={f} s={0.55} rot={0} len={220} eyes={1} mood={f > b(17) ? 'level' : 'curious'} look={f > b(17) && f < b(18) ? -0.5 : f > b(19) ? 1 : 0.6} lift={8 + 4 * Math.sin(f / 11) + hop(b(17) - 6) + hop(b(18) - 7) + hop(b(19) - 6)} squash={0.15 * Math.sin(f / 11)} />
+        <HoleArrow x={340} y={1290} f={f} s={0.55} rot={0} len={220} eyes={1} mood={f > b(17) ? 'level' : 'curious'} look={f > b(17) && f < b(18) ? -0.5 : f > b(19) ? 1 : 0.6} lift={8 + 4 * Math.sin(f / 11) + hop(b(17) - 6) + hop(b(18) - 7) + hop(b(19) - 6)} squash={0.15 * Math.sin(f / 11)} />
         </g>
         <SnowNear f={f} />
       </SVG>
