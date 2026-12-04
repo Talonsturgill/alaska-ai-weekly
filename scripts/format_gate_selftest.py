@@ -17,8 +17,10 @@ builds three boards from a real shipped one and asserts the gates react correctl
   PADDED      the 86s story with filler beats out to 120s and nothing else -> must FAIL,
               and must fail with the SPECIFIC two-minute rules, not by accident
   LEGACY      the shipped 86s board, untouched                             -> must PASS
-  SHORT       the same film cut to 55s, one point, same cadence            -> must PASS
-              (the under-a-minute format, owner 2026-12-03), and the same 55s with half
+  SHORT       the same film cut to the target voice length (config/state.yaml, 43s since
+              2026-12-04 so the film WITH its credits stays under sixty), one point,
+              same cadence -> must PASS (the under-a-minute format, owner 2026-12-03),
+              and the same cut with half
               its beats must FAIL, because short never means a thinner picture
 
 Divergence/ledger failures are ignored throughout: a synthetic board reuses a real
@@ -117,20 +119,41 @@ def _conform(sb):
     return out
 
 
-def _cut(sb, target=55.0):
-    """The UNDER-A-MINUTE board (owner, 2026-12-03): the same film told as one point in 55s.
+def _short_target():
+    """The voice target from config/state.yaml, never restated here (43 s on 2026-12-04)."""
+    import yaml
+    st = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "state.yaml")))
+    return float(st["dispatch_target_seconds"])
+
+
+def _cut(sb, target=None):
+    """The UNDER-A-MINUTE board (owner, 2026-12-03): the same film told as one point at the target.
 
     Cut the way the format asks a run to cut, by dropping the back of the story rather than
     stretching or squeezing anything: every beat, shot and reveal keeps its own time, the last
     shot ends at the new runtime, and the audio arc's late marks move inside it. The cadence and
     shot lengths are therefore exactly the shipped film's, which is the quality condition.
     """
+    target = _short_target() if target is None else target
     out = copy.deepcopy(sb)
     t0 = lambda x: float(str(x).split("-")[0])
     out["beats"] = [b for b in out["beats"] if t0(b["t"]) < target - 1.0]
     for i, b in enumerate(out["beats"]):
         b["i"] = i + 1
     shots = [s_ for s_ in out["shots"] if t0(s_["t"]) < target - 3.0]
+    # Scale variety is not a runtime rule, so restage it the way a run would at this length: a
+    # kept shot that repeats a scale takes an unused one from the shots the cut dropped (at 43 s
+    # the first four shots of the 08-05 film read insert, wide, insert, close).
+    dropped = [s_.get("scale") for s_ in out["shots"][len(shots):] if s_.get("scale")]
+    seen = set()
+    for s_ in shots:
+        sc = s_.get("scale")
+        if sc in seen:
+            spare = next((d for d in dropped if d not in seen and d not in {x.get("scale") for x in shots}), None)
+            if spare:
+                s_["scale"] = spare
+                dropped.remove(spare)
+        seen.add(s_.get("scale"))
     a, _e = str(shots[-1]["t"]).split("-")
     shots[-1]["t"] = f"{a}-{target}"
     out["shots"] = shots
@@ -235,24 +258,25 @@ def main():
 
     # ---- SHORT: the under-a-minute format (owner, 2026-12-03) must pass, at the same cadence ----
     import flow_check
-    short = _cut(base, 55.0)
+    S = _short_target()
+    short = _cut(base, S)
     short_problems = run_gates(short, "short")
-    print(f"\nSHORT   (55s, {len(short['beats'])} beats, {len(short['shots'])} shots, the same cadence): "
+    print(f"\nSHORT   ({S:g}s, {len(short['beats'])} beats, {len(short['shots'])} shots, the same cadence): "
           f"{len(short_problems)} runtime problem(s)")
     for q in short_problems:
         print("    ", q[:150])
     if short_problems:
-        fails.append("SHORT 55s board must pass the runtime rules (the two-minute rules must not bind it)")
-    need = flow_check.math.ceil(55.0 / flow_check.CFG["beats"]["max_gap_s"])
+        fails.append(f"SHORT {S:g}s board must pass the runtime rules (the two-minute rules must not bind it)")
+    need = flow_check.math.ceil(S / flow_check.CFG["beats"]["max_gap_s"])
     if len(short["beats"]) < need:
         fails.append(f"SHORT board fixture has {len(short['beats'])} beats, under the derived floor {need}")
-    thin = _cut(base, 55.0)
-    thin["beats"] = thin["beats"][::2]          # the same 55s with half the picture: must FAIL
+    thin = _cut(base, S)
+    thin["beats"] = thin["beats"][::2]          # the same cut with half the picture: must FAIL
     thin_problems = run_gates(thin, "thin")
     if not any("beats_min" in q or "max_gap" in q for q in thin_problems):
-        fails.append("a 55s board with half its beats was NOT caught by the beat floor or the never-rest gap")
+        fails.append(f"a {S:g}s board with half its beats was NOT caught by the beat floor or the never-rest gap")
     else:
-        print("    [ok] a 55s board thinned to half its beats is caught (short never means thinner)")
+        print(f"    [ok] a {S:g}s board thinned to half its beats is caught (short never means thinner)")
 
     # ---- CONFORMING: a real two-minute board must pass ----
     good = _conform(padded)

@@ -4,13 +4,19 @@ default_byline: BY TALON
 default_kicker: WEEKLY BRIEF
 default_motto: what's moving in alaska ai, this week
 default_coords: 61°13′N  ·  149°54′W
-dispatch_target_seconds: 55
+# THE DELIVERED FILM STAYS UNDER SIXTY (2026-12-04). The seconds band is the VOICE: last word.
+# build_scenes.py then adds the story tail (1.0 to 2.5 s) and the end credits (12.3 s, the owner's
+# 10 s readable floor plus the sign-off, which may not go down). The 2026-12-03 film read 55.4 s and
+# delivered 69.7 s. So the voice band is 40 to 45 and the whole film, credits included, lands about
+# 56 to 58 s, never over dispatch_delivered_max_seconds (build_scenes.py and ship_gate.py enforce it).
+dispatch_target_seconds: 43
 dispatch_seconds_band:
-- 50
-- 58
+- 40
+- 45
 dispatch_vo_words_band:
-- 118
-- 132
+- 94
+- 104
+dispatch_delivered_max_seconds: 59.9
 dispatch_history:
 - date: 2026-06-24
   topic: Cook Inlet beluga acoustic AI (NOAA + Microsoft AI for Good)

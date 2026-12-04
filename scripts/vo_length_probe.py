@@ -99,11 +99,13 @@ PACE_MODES = {
               "natural breaths only, no long pauses, do not drag. Vary the tone line to line so "
               "no two sentences sound the same."),
     # THE UNDER-A-MINUTE FORMAT (owner, 2026-12-03). Not yet measured by this probe: no TTS key in
-    # the session that made the change. It is the line vo_synth_gemini._pace_line(55, 50) builds,
-    # and the first daily runs at 55 s are its measurement (vo_report.json seconds and gap_share);
-    # re-run this probe with `--band 50,58` when a key is to hand and record the takes here.
+    # the session that made the change. It is the line vo_synth_gemini._pace_line(43, 40) builds
+    # (43 s of voice since 2026-12-04, so the film with its credits stays under sixty), and the
+    # daily runs are its measurement (vo_report.json seconds and gap_share); re-run this probe with
+    # `--band 40,45` when a key is to hand and record the takes here. The 2026-12-03 run read the
+    # 55 s version of this line at 131 words in 55.4 s.
     "anchored": ("Pace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, "
-                 "about fifty-five seconds, and the read must fill it, so let every sentence land "
+                 "about forty-three seconds, and the read must fill it, so let every sentence land "
                  "and take an easy breath at each period, a natural beat rather than a long pause. "
                  "Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone "
                  "line to line so no two sentences sound the same."),

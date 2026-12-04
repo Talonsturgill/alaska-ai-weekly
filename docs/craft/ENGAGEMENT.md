@@ -168,23 +168,24 @@ that paragraph is now required text rather than a suggestion.
 ## 2.8 The under-a-minute format (added 2026-12-03 with the third length change)
 
 Owner, 2026-12-03, on making the daily film half as long: *"do that in a way that doesn't break
-the automation or degrade the quality... do not degrade the quality."* The film now runs 50 to 58
-seconds against a 55 second target, and it makes ONE point. §2.6 and §2.7 stay in force for any
+the automation or degrade the quality... do not degrade the quality."* The voice now runs 40 to 45
+seconds against a 43 second target (2026-12-04: the band is the voice, and the 12.3 s credits
+follow it, so the delivered film stays under sixty), and it makes ONE point. §2.6 and §2.7 stay in force for any
 piece long enough to reach them; their gates are length-derived, so a short board is simply never
 long enough to trip them. Plan of record: `docs/craft/SHORT_FORMAT.md`.
 
 **A. SHORT BY THE SCRIPT, NEVER BY THE PICTURE OR THE READ.** The length comes out of the words
-(118 to 132, `config/state.yaml`). The beat cadence (median 2.5 to 4s, never over 5s), the shot
-length (about 8 to 11s each, 5 to 7 shots), the sfx density (one event per 7.5s), the render
+(94 to 104, `config/state.yaml`). The beat cadence (median 2.5 to 4s, never over 5s), the shot
+length (about 8 to 11s each, 4 to 6 shots), the sfx density (one event per 7.5s), the render
 settings, the voice, the captions and the hook rule are exactly what they were at two minutes.
 A short film that got short by holding frames, thinning the sound or reading faster has lost
 quality, and the critics return it.
 
 **B. ONE POINT, TOLD WHOLE.** Three movements: the hook (0 to 3s, a known name and a number), the
-proof (to about 35s: the mechanism and the one fact that shows the point, with the rehook inside
-25 to 38s), and the turn and button (about 35 to 55s: the fair case as one drawn beat, then the
+proof (to about 30s: the mechanism and the one fact that shows the point, with the rehook inside
+25 to 38s), and the turn and button (about 30 to 43s: the fair case as one drawn beat, then the
 button that pays the hook). A second story is cut, not compressed: compression is where coherence
-dies (owner, 2026-07-21), and at fifty-five seconds there is no room to recover from it.
+dies (owner, 2026-07-21), and at forty-three seconds there is no room to recover from it.
 
 **C. THE RETENTION PLAN IS TWO MOVES.** The 25 to 38s drift cliff is still real and the rehook
 still answers it. The promise the hook plants (`open_loop`) pays in the button. Nothing else is

@@ -424,8 +424,42 @@ def check_beats_delivered():
         print(f"  beat delivery (ADVISORY): could not run ({e}); beats not delivery-checked")
 
 
+def delivered_max_seconds():
+    """The delivered-film ceiling from config/state.yaml, or None (two-minute format, no cap)."""
+    try:
+        import yaml
+        st = yaml.safe_load((ROOT / "config" / "state.yaml").read_text()) or {}
+    except Exception:
+        return None
+    cap, target = st.get("dispatch_delivered_max_seconds"), st.get("dispatch_target_seconds")
+    if cap is None or target is None or float(target) >= 60:
+        return None
+    return float(cap)
+
+
+def check_delivered_length():
+    """THE DELIVERED FILM STAYS UNDER SIXTY (2026-12-04), measured on the bytes that ship.
+
+    The 2026-12-03 film passed every voice-length gate at 55.4 s and shipped at 69.7 s, because the
+    end credits are added after the voice. This reads the master itself, credits included.
+    """
+    import subprocess as sp
+    cap = delivered_max_seconds()
+    vid = RENDER / "dispatch_master.mp4"
+    if cap is None or not vid.exists():
+        return
+    dur = float(sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "csv=p=0", str(vid)], capture_output=True, text=True
+                       ).stdout.strip() or 0)
+    if dur > cap:
+        fail([f"the delivered film runs {dur:.2f}s, over the {cap:g}s ceiling in config/state.yaml.",
+              "The film is UNDER ONE MINUTE with its credits. Do not cut the credits or speed the "
+              "read: trim the script, re-synth, run build_scenes.py and render again."])
+
+
 def cmd_check(a):
     check_render_is_current()
+    check_delivered_length()
     check_not_blank()
     check_beats_delivered()
     problems = []

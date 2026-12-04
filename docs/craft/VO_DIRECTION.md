@@ -98,7 +98,7 @@ Read ONLY the transcript below aloud as speech. The lines above "Transcript:" ar
 # AUDIO PROFILE: <narrator name + one-line persona>
 ### DIRECTOR'S NOTES
 Style: <warm, natural, conversational, the angle's emotional register, dry wit where earned>
-Pace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about fifty-five
+Pace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three
 seconds, and the read must fill it, so let every sentence land and take an easy breath at each period,
 a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the
 numbers. Vary the tone line to line so no two sentences sound the same.

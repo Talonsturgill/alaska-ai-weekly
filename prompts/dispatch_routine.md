@@ -1170,10 +1170,14 @@ build or consciously revise the plan and say why in the retro.
 
 ### 4.2 The VO (write it to be performed)
 
-THE FORMAT IS UNDER ONE MINUTE (owner, 2026-12-03: "do not degrade the quality"). Target 55
-seconds; the accepted runtime band is 50 to 58 seconds, so the delivered film never reaches sixty.
-Read the words band out of config/state.yaml, never from prose (118 to 132 words on 2026-12-03,
-derived from the archive fit in scripts/vo_length_estimate.py). Exceeding the band costs a trim and
+THE FORMAT IS UNDER ONE MINUTE (owner, 2026-12-03: "do not degrade the quality"). THE BAND IS THE
+VOICE AND THE CREDITS COME AFTER IT (2026-12-04): the 12-03 film read 55.4 s and shipped at 69.7 s,
+because build_scenes.py adds the tail and the 12.3 s end credits (the owner's 10 s readable floor,
+which never goes down). So the voice targets 43 seconds in an accepted band of 40 to 45 seconds,
+and the delivered film, credits included, lands about 56 to 58 s and never over
+`dispatch_delivered_max_seconds` (59.9). build_scenes.py refuses a longer film and ship_gate.py
+measures the master. Read the words band out of config/state.yaml, never from prose (94 to 104
+words on 2026-12-04, derived from the archive fit in scripts/vo_length_estimate.py). Exceeding the band costs a trim and
 a re-synth. Do NOT plan from a words-per-minute figure, and NEVER make it short by speeding up the
 read, cutting the render or thinning the picture: the length comes out of the SCRIPT. Run
 `python3 scripts/vo_length_estimate.py` on the script before any synth.
@@ -1191,13 +1195,13 @@ to reach them.
 THE PACE LINE IN THE DIRECTOR'S NOTES MUST NAME THE RUNTIME. It is the length control, measured
 2026-08-05 by scripts/vo_length_probe.py: the same 288 words ran 105s with "Pace: BRISK" and 121s
 with a line naming the runtime. For this format it says SHORT PIECE, UNDER ONE MINUTE, about
-fifty-five seconds. docs/craft/VO_DIRECTION.md step 7 carries the required text; use it verbatim and
+forty-three seconds. docs/craft/VO_DIRECTION.md step 7 carries the required text; use it verbatim and
 write your own Style line around it. vo_synth_gemini.py replaces a Pace line that does not name it.
 
 ONE POINT, TOLD WHOLE. A short film is the same craft with fewer facts, never the same facts said
 faster. Read docs/craft/ENGAGEMENT.md 2.8 before writing. THREE movements: the hook (0 to 3s, the
-known name and the number), the proof (3 to about 35s: the mechanism and the one fact that shows the
-point, with the rehook inside 25 to 38s), and the turn and button (about 35 to 55s: the fair case in
+known name and the number), the proof (3 to about 30s: the mechanism and the one fact that shows the
+point, with the rehook inside 25 to 38s), and the turn and button (about 30 to 43s: the fair case in
 one drawn beat, then the button that pays the hook's promise). Apply the CUT TEST to every middle
 beat; a second story is cut, not compressed.
 
@@ -1234,9 +1238,9 @@ with hungry eyes", action: "reaches sparking plug toward the North Slope pin whi
 emotion: "greedy", annotation: "at least 1 GW"}. BAD: {subject: "map of Alaska", action: "is shown"}.
 If a beat can't be phrased "X does Y", it does not pass Gate 0.
 
-14 to 20 beats at 55 seconds, the same density the two-minute films ran; flow_check.py derives the
+11 to 17 beats at 43 seconds, the same density the two-minute films ran; flow_check.py derives the
 floor from the piece's length (piece_end /
-5, so 11 at 55s) and the sfx floor the same way (runtime / 7.5, never below 8). Start-to-start gap
+5, so 9 at 43s) and the sfx floor the same way (runtime / 7.5, never below 8). Start-to-start gap
 <= 5s, beats cover the whole VO, every beat names a concrete sound (whoosh, tick, boom, lock, riser,
 paper-rustle, klaxon, pop).
 - ONE REHOOK: a beat inside 25 to 38s declares `rehook`. The later windows (55 to 72s, 88 to 104s)
@@ -1428,7 +1432,7 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
       gemini-2.5-pro on the random 500), VO_TAKES takes, keeps the BEST by scripts/vo_soundcheck.py,
       and writes vo.wav, vo_lines.json, words.json, captions.json and vo_report.json. A failed take
       is fixed IN THE PLAN (re-invoke vo-director with the diagnosis), then re-synth; never ship one.
-   Target 55s (hard acceptance band 50 to 58s, so the film stays under a minute); if slow, TRIM THE SCRIPT (build_scenes.py retimes from vo_lines.json). Build
+   Target 43s of voice (hard acceptance band 40 to 45s, so the film WITH its credits stays under a minute); if slow, TRIM THE SCRIPT (build_scenes.py retimes from vo_lines.json). Build
    scenes in parallel while takes cook. Disclose the SynthID watermark in the draft.
 2. **MUSIC + SFX.** Map the Phase 3.5 stance through `angle_to_mood` in config/music_sources.yaml
    and source ONE fresh track with that mood and a NAMED composer (get_music.py; never a recent
