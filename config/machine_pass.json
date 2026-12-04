@@ -1,16 +1,14 @@
 {
   "last_pass": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "shipped": [
-      "puffin-reads-penguin (engine advance): lib Puffin bill, eye ring, collar and feet rebuilt, and lib Gull added (fly or perch), proved on the SeabirdLook stand",
-      "incompetech-unreachable: all 33 pool tracks carry a sized archive.org mirror and get_music falls through to it, refusing a wrong-size file",
-      "ending-implies-location: Gate 0A board-claims note when the last shot is staged at the departure place and no claim says where the subject ended",
-      "caption-rounds-double-record: caption_rounds record refuses a card identical to the last recorded round",
-      "repeated words on a plate and in the art (digest theme): new advisory repeat_text_check as a make_cut NOTE step"
+      "music-pool-ignores-recency: get_music pool_pick draws only tracks unplayed in 30 days (from runs/*/music_credit.json, 53 beds) while any remain, else the longest ago; recent_bed_moods now reads the real record",
+      "heldtravel-cast-smudge (repeat 1): held_beat_check flags cast as well as sweep and shadow on paper and pale-paper props, and the remedy is HeldProp kind rest sheen 0; the 12-01 advice marked superseded",
+      "held-beat-symmetric-motion: the BOOKEND remedy says the action must be monotonic across the frame 1 to frame 8 window",
+      "vo-pause-share-over-aim (partly): vo_length_estimate forecasts gap share from breaks per 100 words and says how many breaks to merge"
     ],
     "escalated": [
-      "gate0-critic-rounds cap (owner decision, still open, repeat 15)",
-      "heldtravel-cast-smudge: not reached, five-item cap",
+      "gate0-critic-rounds cap (owner decision, still open, repeat 16)",
       "caption-scorer-hair-under-bar (owner decision, still open)"
     ]
   },

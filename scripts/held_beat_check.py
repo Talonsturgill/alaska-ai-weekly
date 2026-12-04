@@ -129,8 +129,10 @@ def held_solved(strips, video, floor=HELD_FLOOR):
 
 REMEDY = ("give each held thing a TRAVELLING element, <HeldTravel> from lib/heldidle.tsx (a sweep "
           "across it, a runner along its cord or rail, a shadow drifting over it), at the lib's default "
-          "strength and mode=\"shadow\" on a white or pale ground, where a light sweep moves nothing, "
-          "with the prop as its children so the travel is masked to the prop; not a camera move")
+          "strength and mode=\"shadow\" on snow or a white wall, where a light sweep moves nothing, "
+          "with the prop as its children so the travel is masked to the prop; a card, page or chart on "
+          "pale paper takes <HeldProp kind=\"rest\" sheen={0}> instead (a cast or shadow there reads as a "
+          "grey smudge, 12-02 and 12-04); not a camera move")
 
 
 def plan_windows(out_dir=os.path.join(REPO, "out", "dispatch")):
@@ -395,9 +397,15 @@ def small_gestures(src, set_min=SET_MIN_PX, tip_min=TIP_MIN_DEG, ids=None):
 # HELD_FLOOR; the remedy is the board action drawn as travel on the hero, not a stronger sweep.
 OPEN_S = 6.0
 CLOSE_S = 12.0
+# MONOTONIC ACROSS THE WINDOW (machine pass 2026-12-04; queue held-beat-symmetric-motion). The measure
+# compares frame 1 with frame 8 of a strip window centred on the beat, so a hop, a bob or a nod that
+# leaves and comes back inside those eight frames cancels to nothing: three 12-04 bookend strips stayed
+# HELD after hops were added. The remedy says so, so the next fix is a travel and not another bounce.
 BOOKEND_REMEDY = ("draw the board action itself on the hook and the closing beats: the hero or the named "
                   "prop travels, turns or strikes across the strip (strike(), a rotation, a path), "
-                  "a light sweep or a plate fade is not the action")
+                  "a light sweep or a plate fade is not the action. Make it MONOTONIC across the 8-frame "
+                  "window (frame 1 against frame 8, centred on the beat): a travel, a turn or a draw-on "
+                  "that ends somewhere else, never a hop, bob or nod that returns to where it began")
 
 
 def bookend_held(low, vo_end, open_s=OPEN_S, close_s=CLOSE_S):
@@ -493,8 +501,10 @@ def loose_travels(source_text):
 
 
 PAPER_COMP = re.compile(r"<((?:[A-Z][a-z0-9]*)*(?:Card|Page|Paper|Sheet|Poster|Form|Clipboard|Letter|Memo|Slip|"
-                        r"Ticket|Receipt|Folder|Notebook|Binder|Report|Envelope)s?)\b")
-PAPER_FILL = re.compile(r"<rect\b[^>]*\bfill=\{?[\"']?[^\s>]*(?:parchment|paper|cream|ivory|page)", re.I)
+                        r"Ticket|Receipt|Folder|Notebook|Binder|Report|Envelope|Plan|Chart)s?)\b")
+PALE_WORDS = r"(?:parchment|paper|cream|ivory|page|whiteprint|tooth|linen|bone)"
+PAPER_FILL = re.compile(r"<rect\b[^>]*\bfill=\{?[\"']?[^\s>]*" + PALE_WORDS, re.I)
+PALE_LUMA = 0.82        # a ground this light shows a darkening oval as grey (12-02 #F7F1E3, 12-04 #F3F1EA)
 
 
 def _tag_end(src, start):
@@ -512,31 +522,114 @@ def _tag_end(src, start):
     return len(src)
 
 
+def _hex_luma(h):
+    h = h.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    if not re.fullmatch(r"[0-9a-fA-F]{6}", h):
+        return None
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _is_pale(expr, src):
+    """True for a colour expression that paints pale paper: a light hex literal, a palette key whose own
+    literal in this file is light, or a key named for paper (C.paper, DP.cream, SC.parchment)."""
+    expr = (expr or "").strip().strip("{}").strip().strip("\"'")
+    if not expr:
+        return False
+    if expr.startswith("#"):
+        return _pale_hex(expr)
+    key = expr.split(".")[-1]
+    m = re.search(r"\b%s\s*:\s*['\"](#[0-9a-fA-F]{3,6})['\"]" % re.escape(key), src)
+    if m:
+        return _pale_hex(m.group(1))
+    return bool(re.fullmatch(PALE_WORDS + r"\w*", key, re.I))
+
+
+def _pale_hex(h):
+    """Light and near-neutral: paper, not a lit window (#FFD9A0) or a saturated card."""
+    lu = _hex_luma(h)
+    if lu is None or lu < PALE_LUMA:
+        return False
+    h = h.lstrip("#")
+    h = "".join(c * 2 for c in h) if len(h) == 3 else h
+    ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return max(ch) - min(ch) <= 0.2
+
+
+def _local_def(src, name):
+    """The source of a component defined in this file (const or function), up to the next top-level one."""
+    m = re.search(r"\n(?:export )?(?:const|function) %s\b" % re.escape(name), src)
+    if not m:
+        return ""
+    n = re.search(r"\n(?:export )?(?:const|function) [A-Z]", src[m.end():])
+    return src[m.end():m.end() + (n.start() if n else len(src) - m.end())]
+
+
+def _paper_comp_in(body, src):
+    """A component in `body`, defined in this file, that draws a <rect> filled pale paper (one level)."""
+    for c in dict.fromkeys(re.findall(r"<([A-Z]\w*)", body)):
+        d = _local_def(src, c)
+        if any(_is_pale(f, src) for f in re.findall(r"<rect\b[^>]*?\bfill=(\{[^}]*\}|\"[^\"]*\")", d)):
+            return c
+    return None
+
+
+def _ground_at(src, pos):
+    """The bg expression of the <Frame> enclosing `pos` (its own bg=, else the Frame component's default)."""
+    starts = [m for m in re.finditer(r"<Frame\b", src[:pos])]
+    if not starts:
+        return None
+    m = starts[-1]
+    attrs = src[m.end():_tag_end(src, m.end())]
+    bm = re.search(r"\bbg=(\{[^}]*\}|\"[^\"]*\"|'[^']*')", attrs)
+    if bm:
+        return bm.group(1)
+    dm = re.search(r"\bbg\s*=\s*([\w.#'\"]+)\s*[,}]", src)
+    return dm.group(1) if dm else None
+
+
 def paper_travels(source_text):
-    """[(line, mode, what)] for every 'sweep' or 'shadow' <HeldTravel> wrapped around paper: a component
-    named for a paper thing (RatingCard, ArchivePage, Poster ...) or a <rect> filled parchment, paper,
-    cream, ivory or page colour.
+    """[(line, mode, what)] for every 'sweep', 'shadow' or 'cast' <HeldTravel> on paper: wrapped around a
+    component named for a paper thing (RatingCard, ArchivePage, Poster, DrillPlan ...) or a <rect>
+    filled a paper colour, or, for the two DARKENING modes ('shadow', 'cast'), wrapped around a
+    component defined in the episode that draws a pale-paper <rect>, or a bare box on a pale Frame ground.
 
     WHY (machine pass 2026-12-01; queue paper-sweep-chrome). Both band modes are straight near-vertical
     bands with a lit gap between two faces, and on paper the gap reads as a specular highlight: Ep1201
     wrapped its RatingCards, the archive page and the danger poster in mode="shadow", and all three
-    seats wrote "vertical specular sweep bands", "chrome-sheened". lib/heldidle.tsx mode="cast" is one
-    soft oval shadow and held_travel_look_check measures it as a blob (0.50 column share against the
-    shadow's 0.93) at the same lift. A runner, a cast, or a gain={0} travel is not named."""
+    seats wrote "vertical specular sweep bands", "chrome-sheened".
+    WHY CAST TOO (machine pass 2026-12-04; queue heldtravel-cast-smudge, repeat 1). The 12-01 remedy
+    was mode="cast", and it failed on the next two films that used it: 12-02's cast on the cream binder
+    and policy card was "a grey stain" to the round 1 panel, and 12-04's cast and shadow over the
+    whiteprint plan and chart were "grey blobs" to seat 1 and the flow critic, because a dark oval at
+    0.38 over #F3F1EA paper is a grey smudge, not a shadow. Both runs fixed it the same way, with
+    <HeldProp kind="rest" sheen={0}>, so that is the remedy the NOTE names. A runner or a gain={0}
+    travel is not named."""
     out = []
     for m in re.finditer(r"<HeldTravel\b", source_text):
         end = _tag_end(source_text, m.end())
         attrs = source_text[m.end():end]
         mm = re.search(r"\bmode=\{?\s*[\"']([a-z]+)[\"']", attrs)
         mode = mm.group(1) if mm else ("sweep" if "mode=" not in attrs else "")
-        if mode not in ("sweep", "shadow") or re.search(r"\bgain=\{\s*0\s*\}", attrs):
+        if mode not in ("sweep", "shadow", "cast") or re.search(r"\bgain=\{\s*0\s*\}", attrs):
             continue
+        darkens = mode in ("shadow", "cast")
         if attrs.rstrip().endswith("/"):
-            continue                       # a bare box names no prop; loose_travels speaks to it
+            # a bare box names no prop (loose_travels speaks to it), but a darkening one on a pale Frame
+            # ground paints its oval straight onto the paper
+            if darkens and _is_pale(_ground_at(source_text, m.start()), source_text):
+                out.append((source_text.count("\n", 0, m.start()) + 1, mode, "pale ground (bare box)"))
+            continue
         close = source_text.find("</HeldTravel>", end)
         body = source_text[end:close if close > 0 else len(source_text)]
         comp = PAPER_COMP.search(body)
         what = comp.group(1) if comp else ("a paper-filled rect" if PAPER_FILL.search(body) else None)
+        if not what and darkens:
+            # the wrapped form masks the travel to the children's pixels, so what it darkens is whatever
+            # the children paint: a local Sheet, MapSheet or Filing that draws a pale rect is paper
+            what = _paper_comp_in(body, source_text)
         if what:
             out.append((source_text.count("\n", 0, m.start()) + 1, mode, what))
     return out
@@ -686,7 +779,24 @@ def _self_test():
                        "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"cast\"><RatingCard f={f} /></HeldTravel>\n"
                        "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"shadow\"><Office f={f} /></HeldTravel>\n"
                        "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"sweep\" gain={0}><Poster /></HeldTravel>\n")
-    assert pt == [(1, "shadow", "RatingCard"), (4, "sweep", "a paper-filled rect")], f"paper_travels read {pt}"
+    assert pt == [(1, "shadow", "RatingCard"), (4, "sweep", "a paper-filled rect"), (5, "cast", "RatingCard")], \
+        f"paper_travels read {pt}"
+    # 12-04 (heldtravel-cast-smudge): a darkening travel over art on a pale Frame ground is named, a sweep
+    # there is not (it lifts, it doesn't stain), and a dark ground is never named
+    pg = ("const C = {paper: '#F3F1EA', night: '#1B2233', lamp: '#FFD9A0'};\n"
+          "const Frame = ({p, bg = C.paper, children}) => <g />;\n"
+          "const Plan = ({f}) => <g><rect fill={C.paper} /></g>;\n"
+          "const Window = ({f}) => <g><rect fill={C.lamp} /></g>;\n"
+          "<Frame p={p}>\n<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"cast\" />\n"
+          "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"sweep\" />\n"
+          "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"shadow\"><Trace f={f} /></HeldTravel>\n</Frame>\n"
+          "<Frame p={p} bg={C.night}>\n<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"shadow\" />\n</Frame>\n"
+          "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"cast\"><Plan f={f} /></HeldTravel>\n"
+          "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"shadow\"><Window f={f} /></HeldTravel>\n")
+    assert paper_travels(pg) == [(6, "cast", "pale ground (bare box)"), (13, "cast", "Plan")], \
+        f"pale paper read {paper_travels(pg)}"
+    assert "MONOTONIC" in BOOKEND_REMEDY and "never a hop" in BOOKEND_REMEDY, "bookend remedy lost the monotonic rule"
+    assert "HeldProp kind=\"rest\" sheen={0}" in REMEDY, "held remedy still sends pale paper to a darkening travel"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
@@ -823,10 +933,11 @@ def main_source(argv):
         except OSError:
             paper = []
         if paper:
-            print(f"  NOTE {len(paper)} HeldTravel sweep/shadow on paper (line "
+            print(f"  NOTE {len(paper)} HeldTravel on paper (line "
                   + ", ".join(f"{ln} {md} on {what}" for ln, md, what in paper[:10])
-                  + "): straight bands on a card or page read as chrome; use mode=\"cast\", one soft oval "
-                  "shadow (paper-sweep-chrome, advisory)")
+                  + "): bands on a card or page read as chrome and a cast or shadow over pale paper reads as "
+                  "a grey smudge (12-01, 12-02, 12-04 panels); give a paper prop <HeldProp kind=\"rest\" "
+                  "sheen={0}> instead (heldtravel-cast-smudge, advisory)")
         if small:
             print(f"  NOTE {len(small)} envelope-driven move(s) under the strip minimum: a set-down or travel "
                   f"{SET_MIN_PX:g} px or more on screen, a brake or tip {TIP_MIN_DEG:g} to 12 degrees with an "
