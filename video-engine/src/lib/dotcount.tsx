@@ -185,7 +185,7 @@ export const FalseRock: React.FC<{
             <circle key={i} cx={-70 + 145 * h01(i, seed)} cy={-100 * h01(i, seed + 4)} r={1.4 + 1.6 * h01(i, 9)} fill={i % 3 ? '#E8EAEA' : '#3F4446'} opacity={0.7} />
           ))}
           {/* lichen */}
-          {[[-52, -22, 14, DC.lichen], [44, -52, 11, DC.lichen2], [-10, -88, 9, DC.lichen], [58, -14, 8, DC.lichen2], [-62, -58, 7, DC.lichen2]].map(([lx, ly2, r, c], i) => (
+          {[[-52, -22, 14, DC.lichen], [44, -52, 11, shape === 'oval' ? '#E8E2C8' : DC.lichen2], [-10, -88, 9, DC.lichen], [58, -14, 8, shape === 'oval' ? '#E8E2C8' : DC.lichen2], [-62, -58, 7, shape === 'oval' ? '#CFD8B0' : DC.lichen2]].map(([lx, ly2, r, c], i) => (
             <g key={i}>
               <circle cx={lx as number} cy={ly2 as number} r={r as number} fill={c as string} stroke={INK} strokeWidth={1.6} opacity={0.92} />
               <circle cx={(lx as number) + (r as number) * 0.8} cy={(ly2 as number) + 3} r={(r as number) * 0.45} fill={c as string} stroke={INK} strokeWidth={1.2} />
@@ -295,7 +295,6 @@ export const AerialCaribou: React.FC<{x: number; y: number; s?: number; rot?: nu
       <g transform={`translate(13 ${graze * 0.2}) rotate(${graze + head})`}>
         <ellipse cx={4} cy={0} rx={5} ry={4.4} fill={DC.rump} stroke={INK} strokeWidth={1.6} />
         <ellipse cx={11} cy={0} rx={4.2} ry={3.2} fill={DC.coatD} stroke={INK} strokeWidth={1.4} />
-        <path d="M 9 -2 l 4 -7 l 3 2 M 9 2 l 4 7 l 3 -2" fill="none" stroke="#E6D9BE" strokeWidth={1.8} strokeLinecap="round" />
       </g>
       {dot !== 'none' && <Dot x={-1} y={-1} r={7} color={dot === 'lemon' ? DC.lemon : DC.orange} p={dotP} />}
     </g>

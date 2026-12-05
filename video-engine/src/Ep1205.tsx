@@ -161,11 +161,10 @@ const Bench: React.FC<{f: number; top?: number; window?: boolean}> = ({f, top = 
     {window && (
       <g data-band="ok">
         <rect x={-40} y={150} width={330} height={540} fill="#BFDDEA" stroke={INK} strokeWidth={6} />
-        <path d="M -40 520 L 40 470 L 110 500 L 190 440 L 290 480 L 290 690 L -40 690 Z" fill="#7FA36A" stroke={INK} strokeWidth={3} />
-        {[30, 90, 160, 230].map((tx, i) => <path key={i} d={`M ${tx} ${560 - (i % 2) * 20} l 16 -70 l 16 70 Z`} fill="#3F6B47" stroke={INK} strokeWidth={2.5} />)}
+        <path d="M -40 560 L 60 560 L 60 500 L 150 500 L 150 540 L 290 540 L 290 690 L -40 690 Z" fill="#C9B9A3" stroke={INK} strokeWidth={3} />
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={-20 + i * 70} y={580} width={30} height={40} fill="#E9F1F4" stroke={INK} strokeWidth={2} />)}
         <line x1={125} y1={150} x2={125} y2={690} stroke={INK} strokeWidth={6} />
         <line x1={-40} y1={420} x2={290} y2={420} stroke={INK} strokeWidth={6} />
-        <path d={`M 290 200 L ${560 + 20 * Math.sin(f / 60)} ${top} L 420 ${top} L 290 640 Z`} fill="#FFFFFF" opacity={0.18} />
       </g>
     )}
     <rect data-band="ok" x={-200} y={top} width={1480} height={1920 - top} fill="url(#benchtop)" />
@@ -181,12 +180,22 @@ const Near: React.FC<{f: number; v?: number; bench?: boolean}> = ({f, v = 0, ben
     <g>
       <rect data-band="ok" x={-100} y={1480} width={1280} height={460} fill={bench ? '#DDE4E7' : C.rim} />
       <rect data-band="ok" x={-100} y={1480} width={1280} height={22} fill={bench ? '#FFFFFF' : '#56616B'} stroke={INK} strokeWidth={4} />
+      {bench ? (
+      <g data-band="ok" transform={`translate(${lx} 1700)`}>
+        <ContactShadow cx={0} cy={110} rx={80} ry={14} opacity={0.35} blur={6} />
+        <path d="M -22 -60 L -22 -10 L -70 100 L 70 100 L 22 -10 L 22 -60 Z" fill="#E8F4F6" opacity={0.85} stroke={INK} strokeWidth={6} />
+        <path d="M -52 60 L 52 60 L 70 100 L -70 100 Z" fill="#9FD3C9" stroke={INK} strokeWidth={4} />
+        <rect x={-30} y={-74} width={60} height={16} rx={4} fill="#C9D3D8" stroke={INK} strokeWidth={4} />
+        <path d="M -12 -40 L -12 30" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" opacity={0.8} />
+      </g>
+      ) : (
       <g data-band="ok" transform={`translate(${lx} 1720)`}>
         <ContactShadow cx={10} cy={70} rx={90} ry={16} opacity={0.4} blur={6} />
         <circle cx={0} cy={0} r={74} fill="#DDEFF2" opacity={0.55} stroke={INK} strokeWidth={8} />
         <path d="M -40 -36 A 56 56 0 0 1 20 -54" stroke="#FFFFFF" strokeWidth={8} fill="none" strokeLinecap="round" />
         <rect x={56} y={44} width={130} height={30} rx={12} transform="rotate(38 56 44)" fill="#2F343A" stroke={INK} strokeWidth={4} />
       </g>
+      )}
       <g data-band="ok" transform={`translate(${cx} 1650)`}>
         <ContactShadow cx={0} cy={130} rx={80} ry={14} opacity={0.4} blur={6} />
         {[-26, 0, 24].map((px, i) => <rect key={i} x={px - 7} y={-40 - i * 14} width={14} height={120} rx={4} fill={['#3A4047', '#2F7F86', '#9AA4AB'][i]} stroke={INK} strokeWidth={3} transform={`rotate(${-8 + i * 8 + Math.sin(f / 40 + i)} ${px} 80)`} />)}
@@ -374,7 +383,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
         {rowOn > 0 && (
           <g opacity={rowOn} transform={`translate(${fpx - 150 - 120 * (1 - rowOn)} ${fpy + 120 - 140 * (1 - rowOn)}) rotate(${3 * Math.sin(f / 12) + 12 * (1 - rowOn)})`}>
             <line x1={150} y1={-120} x2={150} y2={-14} stroke={C.cream} strokeWidth={3} />
-            <Lab text="ONE HERD · TWO COUNTRIES · DECEMBER 3RD" x={0} y={0} size={16} fill={C.cream} />
+            <Lab text="ONE HERD · TWO COUNTRIES" x={0} y={0} size={18} fill={C.cream} />
           </g>
         )}
         <Odo x={lerp(760, 820, shrink)} y={lerp(400, 540, shrink)} value={count} f={f} s={lerp(0.8, 0.62, shrink)} lock={lock} />
@@ -392,7 +401,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const py = 700 + 10 * Math.sin(f / 14);
   const un = easeIO(f, t6 - 8, 30);
   const stripLen = 1400 * un;
-  const sway = 10 * Math.sin(f / 10);
+  const sway = 46 * Math.sin(f / 13);
   return (
     <Frame p={p} bg="#9CC7DE" z0={1.0} z1={1.05} grade={{warmth: 0.06}} overlay={<>
         <Plate x={540} text="UP TO 25,000 x 25,000 PIXELS" y={1250} size={34} tone="hot" p={ease(f, t6 - 4, 6)} />
@@ -422,6 +431,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <ellipse cx={px - 40} cy={1300} rx={90} ry={14} fill="#000" opacity={0.18} />
         {un > 0 && (
           <g>
+            <path d={`M ${px - 12} ${py + 84} q ${sway} ${stripLen * 0.5} ${sway * 2} ${stripLen}`} stroke="#000" strokeWidth={130} fill="none" opacity={0.18} />
             <path d={`M ${px - 30} ${py + 70} q ${sway} ${stripLen * 0.5} ${sway * 2} ${stripLen}`} stroke="#FBFAF4" strokeWidth={130} fill="none" />
             <path d={`M ${px - 30} ${py + 70} q ${sway} ${stripLen * 0.5} ${sway * 2} ${stripLen}`} stroke={DC.moss} strokeWidth={110} fill="none" />
             {Array.from({length: 18}).map((_, i) => {
@@ -437,19 +447,19 @@ const S2: React.FC<SceneProps> = ({p}) => {
             })}
             <path d={`M ${px - 95} ${py + 70} q ${sway} ${stripLen * 0.5} ${sway * 2} ${stripLen}`} stroke={INK} strokeWidth={4} fill="none" />
             <path d={`M ${px + 35} ${py + 70} q ${sway} ${stripLen * 0.5} ${sway * 2} ${stripLen}`} stroke={INK} strokeWidth={4} fill="none" />
+            <path d={`M ${px - 96} ${py + 74} q 66 -22 132 0 q -10 18 -66 18 q -56 0 -66 -18 Z`} fill="#F2EEE2" stroke={INK} strokeWidth={4} />
           </g>
         )}
-        <BushPlane x={px} y={py} f={f} scale={1.5} mode="fly" body={C.plane} />
+        <BushPlane x={px} y={py} f={f} scale={1.5} mode="fly" body={C.plane} tail="" />
         <g transform={`translate(${px - 30} ${py + 54})`}>
           <rect x={-46} y={-8} width={92} height={30} rx={14} fill="#E8E2D2" stroke={INK} strokeWidth={4} />
           <rect x={-46} y={10} width={92} height={8} fill={C.teal} />
           <circle cx={0} cy={22} r={12} fill="#2C3E50" stroke={INK} strokeWidth={4} />
           <circle cx={-4} cy={18} r={4} fill={Math.sin(f / 5) > 0 ? '#9FE3E8' : '#FFFFFF'} />
         </g>
-        <Lab text="ABOUT 450 M UP · 2017 SURVEY" x={Math.min(760, px + 60)} y={py - 120} size={22} op={ease(f, 2, 6)} />
+        <Lab text="ABOUT 450 M UP · 2017 SURVEY" x={Math.min(700, Math.max(260, px))} y={py - 210} size={22} op={ease(f, 2, 6)} />
         <Ticker x={830} y={1080} f={f} s={0.95} strain={ease(f, t6 - 6, 10)} cues={[t6]} />
         <Lab text="COUNTED BY HAND" x={830} y={1120} size={22} op={ease(f, t6, 6)} />
-        <Near f={f} v={1} bench />
       </SVG>
     </Frame>
   );
@@ -510,7 +520,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
             <SurveyPhoto x={170} y={900} w={760} h={330} seed={33}>
               {NEW.map((c, i) => <AerialCaribou key={i} x={c.x} y={c.y} s={1.1} rot={c.rot} seed={i} dot="lemon" dotP={workK * NEW.length > i ? clamp01((workK * NEW.length - i) * 2) : 0} />)}
             </SurveyPhoto>
-            <g transform="translate(790 932) rotate(-4)">
+            <g transform="translate(300 932) rotate(-4)">
               <rect x={-118} y={-22} width={236} height={44} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
               <text x={0} y={8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>NEVER TRAINED ON</text>
             </g>
@@ -553,8 +563,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const t12 = b(12), t13 = b(13), t14 = b(14), t15 = b(15);
-  const dab = f >= t12 + 6 ? clamp01((f - t12 - 6) / 6) : 0;
-  const dabSq = f >= t12 && f < t12 + 14 ? Math.sin(Math.PI * clamp01((f - t12) / 14)) : 0;
+  const dab = f >= t12 + 3 ? clamp01((f - t12 - 3) / 4) : 0;
+  const dabSq = f < t12 + 10 ? Math.sin(Math.PI * clamp01((f - t12 + 2) / 12)) : 0;
   const wall = easeIO(f, t13 - 10, 18);
   const pop = (d: number) => {
     const k = clamp01((f - t13 - d) / 10);
@@ -564,15 +574,14 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const swing = card > 0 ? 14 * Math.exp(-(f - t14) / 18) * Math.sin((f - t14) / 3) + (f > t15 ? 8 * Math.exp(-(f - t15) / 14) * Math.sin((f - t15) / 2.6) : 0) : 0;
   const tagDrop = clamp01((f - t15) / 8);
   const shuffle = 30 * easeIO(f, t13 + 18, 14) - 30 * easeIO(f, t15 - 6, 8);
-  const lineY = 1190;
+  const lineY = 1100;
   const rockX0 = 560;
-  const rockX = lerp(rockX0, 165, wall);
+  const rockX = lerp(rockX0, 190, wall);
   return (
-    <Frame p={p} bg={C.plaster} cam={() => ({z: lerp(1.55, 1.12, wall), fx: lerp(rockX0, 540, wall), fy: lerp(1080, 960, wall)})} overlay={<>
+    <Frame p={p} bg={C.plaster} cam={() => ({z: lerp(1.75, 1.0, wall), fx: lerp(rockX0, 540, wall), fy: lerp(1030, 900, wall)})} overlay={<>
         <Plate x={540} text="FALSE ALARM" y={1250} size={36} tone="hot" p={ease(f, t12 + 8, 8) * (1 - ease(f, t13 - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="ROCKS · LOGS · SNOW PATCHES · WAVES" y={1250} size={32} tone="plate" p={ease(f, t13, 8) * (1 - ease(f, t14 - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
-        <Plate x={540} text="ANOTHER YEAR · 5 PHOTOS · 1 HERD" y={1250} size={32} tone="plate" p={ease(f, t14 + 4, 8) * (1 - ease(f, t15 - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
-        <Plate x={540} text="OFF BY 3.1%" y={1250} size={38} tone="plate" p={ease(f, t15, 8)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="ANOTHER YEAR · 5 PHOTOS · 1 HERD" y={1250} size={32} tone="plate" p={ease(f, t14 + 4, 8)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
       </>}>
       <SVG>
         <Bench f={f} top={1110} window={false} />
@@ -587,6 +596,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
           {Array.from({length: 8}).map((_, i) => (
             <g key={i}>
               <line x1={40} y1={1100 - i * 84} x2={1040} y2={1100 - i * 84} stroke="#B9B09C" strokeWidth={3} />
+              {i > 0 && i < 7 && <text x={1000} y={1092 - i * 84} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={22} fill="#8F8672">{i}</text>}
             </g>
           ))}
           <path d="M 120 1060 q 20 -6 40 0 q 10 4 26 -2" stroke={DC.lemon} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8} />
@@ -603,12 +613,12 @@ const S4: React.FC<SceneProps> = ({p}) => {
                   </SurveyPhoto>
                 </g>
               ))}
-              <Lab text="CENTRAL ARCTIC" x={52} y={216} size={14} />
+              <Lab text="CENTRAL ARCTIC" x={0} y={30} size={20} />
               {tagDrop > 0 && (
                 <g transform={`translate(110 ${250 + 40 * tagDrop}) rotate(${10 * Math.sin((f - t15) / 3) * Math.exp(-(f - t15) / 20)})`}>
                   <line x1={0} y1={-40 * tagDrop} x2={0} y2={0} stroke={INK} strokeWidth={2.5} />
-                  <rect x={-58} y={0} width={116} height={40} rx={5} fill={C.cream} stroke={INK} strokeWidth={4} />
-                  <text x={0} y={27} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>3.1%</text>
+                  <rect x={-96} y={0} width={192} height={50} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
+                  <text x={0} y={34} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>OFF BY 3.1%</text>
                 </g>
               )}
             </g>
@@ -625,8 +635,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
           <FalseRock f={f} x={rockX} y={lineY} scale={lerp(1.0, 1.35, wall)} shape="oval" mood={dab > 0 ? (wall > 0.5 ? 'deadpan' : 'startled') : 'smug'} dot={dab}
             lookUp={dab > 0 && f < t12 + 34 ? 1 : 0} look={f > t12 + 34 && wall < 0.5 ? -0.9 : f > t14 ? 0.8 : 0} cues={[t12 + 16, t13, t14]} seed={4} />
         </g>
-        {wall < 0.98 && (
-          <g opacity={1 - wall}>
+        {wall < 0.3 && (
+          <g opacity={1 - clamp01(wall * 3.4)}>
             <Dauber f={f} x={rockX - 20} y={lineY - 70 - 60 * (1 - dabSq) + 60} scale={0.8} press={dabSq * 0.9} mood={dab > 0.5 ? 'proud' : 'focused'}
               look={0.2} lookY={1} lift={0} cues={[t12, t13]} seed={5} />
           </g>
@@ -641,10 +651,10 @@ const S4: React.FC<SceneProps> = ({p}) => {
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t16 = b(16), t17 = b(17);
-  const push = easeIO(f, t17 - 4, Math.max(20, dur - t17));
+  const push = easeIO(f, t17 - 24, Math.max(30, dur - t17 + 10));
   const PX = 90, PY = 520, PS = 0.96; // the photo on the bench
   const rx = PX + ROCK.x * PS, ry = PY + ROCK.y * PS;
-  const cam = () => ({z: lerp(1.0, 2.2, push), fx: lerp(540, rx, push), fy: lerp(940, ry - 30, push)});
+  const cam = () => ({z: lerp(1.0, 2.8, push), fx: lerp(540, rx, push), fy: lerp(940, ry - 40, push)});
   const tickK = clamp01((f - t16 - 2) / Math.max(10, t17 - t16 - 8));
   const nTick = tickK * HERD_ORDER.length;
   const order = HERD_ORDER.slice().reverse();
@@ -664,7 +674,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           <HeldProp f={f} px={PHW / 2} py={PHH} w={PHW} h={PHH} seed={9} kind="rest" sheen={0}>
             <SurveyPhoto x={0} y={0} w={PHW} h={PHH} seed={7}>
               {HERD.map((c) => <AerialCaribou key={c.k} x={c.x} y={c.y} s={1.25} rot={c.rot} f={f} seed={c.k} dot="lemon" />)}
-              {order.map((c, i) => <Tick key={c.k} x={c.x + 16} y={c.y - 10} p={clamp01((nTick - i) * 1.5)} />)}
+              {order.map((c, i) => <Tick key={c.k} x={c.x + 26} y={c.y - 22} s={0.7} p={clamp01((nTick - i) * 1.5)} />)}
               <FalseRock f={f} x={ROCK.x} y={ROCK.y} scale={0.42} shape="oval" mood={lift > 0.6 ? 'relieved' : 'wary'} dot={1} dotLift={lift} sigh={clamp01((f - t17 - 14) / 20)}
                 look={toRock > 0 ? 0.5 : 0} lookUp={toRock > 0.5 && lift < 0.6 ? 1 : 0} cues={[t16, t17]} seed={4} />
             </SurveyPhoto>
