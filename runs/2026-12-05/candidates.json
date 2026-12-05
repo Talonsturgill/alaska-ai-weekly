@@ -1,0 +1,23 @@
+{
+  "locked_story": {
+    "headline": "A deep-learning counter trained on ADF&G aerial photo mosaics of five Alaska caribou herds (Central Arctic, Fortymile, Porcupine, Teshekpuk, Western Arctic) counted caribou with an F1 of about 95 percent, its errors mostly animal-like background clutter (Serati, Foucher, Theau, Frontiers in Ecology and Evolution, February 26th, 2026), pegged to the December 3rd, 2026 ADF&G and Yukon agreement to share information on and coordinate management of the Fortymile herd",
+    "found_at_rung": "in_window_sweep",
+    "note": "The peg (the Fortymile agreement, ADF&G release 2026_12_03) was found by the science researcher in the in-window sweep; the AI paper is February 2026 background the audience has not seen (no caribou film in dispatch history). The two in-window primary-source AI leads (Troopers Closure license, DEED Minecraft AI Ready) are listed as covered in coverage.json by the 12-03 and 12-01 carousels, so they are not news. dedupe FRESH."
+  },
+  "rungs": [
+    {"rung": "in_window_sweep", "attempted": true, "candidates_found": 13, "note": "4 researchers (science/gov, energy/policy, defense/rural/health, wildcard outlet sweep), about 77 WebSearch calls, all near their 20 cap, plus about 140 uncapped index and page fetches. All four called it a slow week. agency-ai.json unreviewed empty; coverage.json fresh and updates empty, its two newest AI records covered by 12-01 and 12-03 carousels; bills.json no major moves (last_success 2026-12-05T02:28Z); views.json mode exploit, updated 2026-12-04."},
+    {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 4, "note": "The wildcard researcher read the headline lists of 24 Alaska outlets (ADN, Alaska Public, Alaska Beacon 403, KTOO, Juneau Empire, News-Miner, Alaska's News Source, Must Read Alaska, KYUK, KNOM, KDLL, Clarion, Mat-Su Sentinel, KDLG, KRBD, akbizmag, Alaska Native News, KBBI, KUCB, Landmine, Anchorage Press, UAF). No squarely AI story; the Unalaska phone alert mismatch (automation, not AI) and the Anchorage rainbow video called AI were the best."}
+  ],
+  "candidates": [
+    {"headline": "Deep learning counts Alaska caribou from ADF&G survey photos, pegged to the Fortymile agreement of December 3rd", "date": "2026-12-03", "verdict": "LOCKED", "why": "real computer vision on Alaska survey imagery from a peer-reviewed primary paper, an in-window primary peg (ADF&G release), a known name (Fortymile, Fish and Game) and a hard number, a strong picture (a Beaver over the tundra, a photo of thousands of dots, rocks that fool the machine), subject fresh in the 30-day window"},
+    {"headline": "Alaska State Troopers paid Closure Intelligence $61,000 for an AI investigations license (Checkbook Alaska, October 28th)", "date": "2026-10-28", "verdict": "rejected", "why": "covered by the 12-03 carousel per coverage.json"},
+    {"headline": "DEED paid $498,946.90 for AI Ready Minecraft licenses", "date": "2026-11-18", "verdict": "rejected", "why": "covered by the 12-01 carousel per coverage.json"},
+    {"headline": "Kreiss-Tomkins replaces the AIDEA board, owner of Alaska Data Corp", "date": "2026-12-04", "verdict": "rejected", "why": "the in-window pieces never mention data centers or AI; AIDEA handoff covered 11-25"},
+    {"headline": "Unalaska phones got a tsunami alert meant for other islands (KUCB, December 4th)", "date": "2026-12-04", "verdict": "runner-up", "why": "strong drama and two outlets, but automation by census map, not AI; an AI framing would be invented"},
+    {"headline": "Anchorage rainbow jellyfish video, viewers accuse the couple of AI", "date": "2026-12-02", "verdict": "rejected", "why": "one source, one AI sentence"},
+    {"headline": "Rolling Adz phone-detecting ad trucks in Anchorage", "date": "2026-11-30", "verdict": "rejected", "why": "single source, never says AI"},
+    {"headline": "FAU semi-supervised beluga detection", "date": "2026-11-19", "verdict": "rejected", "why": "no Alaska study area"},
+    {"headline": "Hummingbird tracked to Alaska by phone relays", "date": "2026-11-24", "verdict": "rejected", "why": "not AI, single source"},
+    {"headline": "Chugach Electric Hilcorp gas and LNG deal", "date": "2026-12-04", "verdict": "rejected", "why": "no AI angle"}
+  ]
+}

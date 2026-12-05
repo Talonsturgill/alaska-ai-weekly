@@ -1,0 +1,98 @@
+{
+ "j1": {
+  "weighted": 7.26,
+  "axis_scores": {
+   "Hook & retention": 7.1,
+   "Illustration craft & detail": 7.2,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.3,
+   "Color & grade": 7.4,
+   "Typography & captions": 7.3,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.1,
+   "Accuracy & sourcing": 8.0,
+   "Alaska authenticity & cultural respect": 7.2,
+   "Writing & post quality": 7.5
+  },
+  "concrete_defects": [
+   "12.0s S1 odometer 5 and 2 render lighter",
+   "21.3-27.3s cue split after 'came' dangles",
+   "18.7-27.0s S3 hard-edged light shaft rectangle",
+   "31.2s S4 top 30 percent bare wall, bottom 18 percent empty",
+   "35-39s S4 Central Arctic thumbnails read as blobs",
+   "40-45s S5 mitten hand finish lags",
+   "14.6s S2 plane plainest drawing",
+   "repeated bottom band props"
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "weighted": 7.15,
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 6.8,
+   "Color & grade": 7.3,
+   "Typography & captions": 7.3,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.0,
+   "Accuracy & sourcing": 8.3,
+   "Alaska authenticity & cultural respect": 7.0,
+   "Writing & post quality": 7.5
+  },
+  "concrete_defects": [
+   "12.0s S1 Fortymile highlight off the grid, row overlap",
+   "12.0s tag over the outline, YUKON crowds pin",
+   "12.7-13.7s S2 pod floats below the belly; plane barely crosses",
+   "14.6s plane unshaded",
+   "22.9s S3 ghost rectangle on the wall",
+   "22.9s NEVER TRAINED ON label duplicates plate",
+   "21.3-24.1s dangling cue",
+   "31.2s S4 empty lower third, nib off the rock",
+   "43-45s S5 empty bottom band, abrupt end",
+   "Fortymile peg only a 1 s tag"
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "weighted": 7.42,
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.4,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.2,
+   "Color & grade": 7.6,
+   "Typography & captions": 7.4,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.4,
+   "Alaska authenticity & cultural respect": 7.6,
+   "Writing & post quality": 7.6
+  },
+  "concrete_defects": [
+   "12.0s S1 Fortymile highlight misaligned",
+   "12.0s Alaska outline scratchy",
+   "Rocky's flat pale patch unshaded",
+   "31.2s S4 empty bench band and wall",
+   "15.9-17.5s held Dottie lacks idle",
+   "dangling cue 5",
+   "14.6s 450 M plate crowds the wing",
+   "14.6s tally readout 0189 unlabelled",
+   "Fortymile peg never spoken",
+   "15.3s gap bed drops to -39 dBFS",
+   "0-0.3s opening strip 8.1 percent"
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "S3 hard-edged light shaft",
+  "S4 empty wall and bench band during the dab",
+  "Fortymile highlight alignment",
+  "dangling caption cue 5",
+  "plane finish and pod mount",
+  "Rocky's flat lichen patch",
+  "Central Arctic thumbnails",
+  "Fortymile peg unspoken"
+ ]
+}

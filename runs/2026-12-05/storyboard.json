@@ -1,0 +1,962 @@
+{
+  "run_date": "2026-12-05",
+  "slug": "dottie-and-the-rock",
+  "title": "Dottie and the Rock",
+  "concept": "Fish and Game marked 107,527 caribou in 25 hand-picked survey photos of five herds, each one a dot, and Universite de Sherbrooke researchers in Quebec trained a machine on those marks. On held-back photos its total came within a tenth of a percent of Fish and Game's count; its false alarms are often rocks, logs, snow patches and waves, its only other-year test was five photos of one herd, and the authors say a person still has to confirm the count. The film opens inside a survey photo at caribou scale: caribou take orange dots (Fish and Game's colour) and a dot hovers over ROCKY, a caribou-shaped lichen boulder, and skips him; the camera rises out onto a graphite light table lit from below and the photo becomes one of 25 tiles beside an Alaska outline whose Fortymile pin straddles the Yukon border; a cream bush plane's belly pod unspools a photo that never ends while a steel tally counter sweats; the photo lands on a cool white Sherbrooke lab bench where DOTTIE, a lemon bingo dauber with a face, drinks pale copies of the orange dots (the originals stay) and dabs lemon dots across a NEVER TRAINED ON photo until two towers land a hair apart; it dabs Rocky as confidently as any caribou, the rock, a log, a snow patch and a wave pop out as die-cut cutouts before a lineup wall, and a framed card of five photos of one herd takes a plain OFF BY 3.1% tag; the close returns frame 1's photo to the lab bench, lemon-dotted, where a person's graphite pencil ticks each dot and lifts Rocky's off as the camera pushes in tight on him.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 43.89,
+  "fingerprint": {
+    "pov": "top-down-map",
+    "motion_vector": "radial-emanate",
+    "hero_treatment": "multiplicity-swarm",
+    "layout": "grid-modular",
+    "register": "tactile-collage",
+    "palette": "Bright under-lit light table: graphite housing #1B2228 around warm glowing glass #FFF4DC; July tundra photos in moss green #7BA05B, sedge #C8B35A and pond blue #5D8496; a clear white lab bench #EEF2F3; Fish and Game orange #FF7A1A dots, machine lemon #F7D23E dots, a graphite pencil #3A4047, granite #8E9497",
+    "camera_strategy": "dolly-through",
+    "light_story": "noon-hard",
+    "metaphor": "a dot dauber that learned to put dots where Fish and Game put them, and the caribou-shaped rock it can't tell from a caribou"
+  },
+  "signature_shot": 4,
+  "palette": "Bright under-lit light table: graphite housing #1B2228 around warm glowing glass #FFF4DC; July tundra photos in moss green #7BA05B, sedge #C8B35A and pond blue #5D8496; a clear white lab bench #EEF2F3; Fish and Game orange #FF7A1A dots, machine lemon #F7D23E dots, a graphite pencil #3A4047, granite #8E9497",
+  "divergence_note": "Against the last four films: 12-04 a warm diazo whiteprint drafting world with violet ruling, an isometric sandstone block and one magenta line; 12-03 open sea in breaking-cloud daylight with an orange boat; 12-02 a lamplit honey-oak desk with an amber lamp and a faced desk tool giving mustard marks to a human hand; 12-01 peach-rose alpenglow over Turnagain snow with a faced snow core. This film is a graphite light table lit from below (no lamp, no wood, no brass) and a cool white lab bench, saturated July tundra photos, a lemon dot dauber hero and a caribou-shaped faced boulder, and a two-colour dot grammar (Fish and Game orange, machine lemon). It opens INSIDE a photo at caribou scale and rises out, and closes pushed in tight on the rock, where 12-04 opened and closed on the same overhead plan. Honest overlaps: 12-02 also had a faced tool making yellow marks and a human hand in the button (here the marks are dots on aerial photos, the hand only checks them with a graphite pencil, and there is no office or lamp); 11-05's StampBot was a faced stamper, so the hero is a felt-nib dauber, not a stamp; 11-29 had green Interior forest from above (here tundra photos on a light table); 11-14 had an aerial SurveyPod (here a bush plane and an unspooling photo, no seals).",
+  "treatment": {
+    "title": "Dottie and the Rock",
+    "summary": "# Dottie and the Rock (treatment, 2026-12-05)\nWinner, THE COMEDIAN (\"Dottie and the Rock\"), judged by the showrunner against the Dramatist (\"Every Dot Is Theirs\"), the Explainer (\"Every Dot Was Fish and Game's\") and the Enthusiast (\"Who Checks the Dots\").\nJudge reasoning. All four found the same one point (Fish and Game's own dots taught a machine to count caribou almost exactly, and a person still checks its dots), the same proof (0.1 percent on photos it never saw) and the same fair case (false alarms on rocks, logs, snow patches and waves, one other-year test of five photos of one herd, the authors' human-review line), and three of four cast a faced dot-stamper as the AI, which is what this tool does. The Comedian wins on the RETENTION PLAN: ROCKY, the one thing in frame 1 without a dot, glares at the camera from the hook, gets stamped by mistake at the 25 s rehook and has his dot peeled off by a person in the button, so the promise (why is that rock glaring?) is planted at 0 s and paid at the last image, and the fair case is a laugh the muted viewer can't miss rather than a lecture. One-point round: the Dramatist's and Comedian's VO put the Alaska and Yukon agreement inside the causal chain (a sidebar, and a causal misread risk the Dramatist flagged himself), so the peg moves on screen only, as a static tag on the Fortymile row (the Explainer's call). The Explainer's \"a thousand on the tally, off by one\" is cut: a restated number is a second place for c9 to be wrong.\nGrafts. From the Dramatist, the 25-tile contact sheet with five herd nameplates, which kills the herd-size misread of 107,527. From the Enthusiast, the colour grammar: Fish and Game orange for every human mark (the dots in frame 1 and the pencil ticks in the button), lemon for every machine dot, so the muted viewer reads who made which mark. From the Explainer, the NEVER SEEN photo that makes the 0.1 percent a fair test on screen, and the survey plane (a bush plane on wheels) with the photo unspooling to show 25,000 pixels a side.\nShots. S1 light table, frame 1 survey photo, orange dots ripple onto calm caribou seen from above, the odometer rolls to 107,527, Rocky undotted and glaring, pull back to the 25 tile sheet. S2 the bush plane over summer tundra, a photo unspools from its belly pod past the frame edge, a tiny tally counter sweats. S3 Dottie bounces in under a Sherbrooke pennant, slurps the orange dots, stamps lemon dots across a NEVER SEEN photo, two totals land a hair apart, TOTAL OFF BY 0.1%. S4 mid-bow Dottie stamps Rocky, cut to a lineup wall of dotted rock, log, snow patch and wave, a framed card ANOTHER YEAR \u00b7 5 PHOTOS \u00b7 1 HERD. S5 frame 1's photo again, every caribou lemon-dotted, a person's orange pencil ticks each dot and peels Rocky's off, HUMAN REVIEW STILL NECESSARY.\nCaribou are never the joke: calm, dignified, a single glance up at a dot. The comic objects are Dottie, Rocky, the log, the snow patch, the wave and the tally counter. No Native subjects appear.",
+    "judge_reasoning": "Judge reasoning. All four found the same one point (Fish and Game's own dots taught a machine to count caribou almost exactly, and a person still checks its dots), the same proof (0.1 percent on photos it never saw) and the same fair case (false alarms on rocks, logs, snow patches and waves, one other-year test of five photos of one herd, the authors' human-review line), and three of four cast a faced dot-stamper as the AI, which is what this tool does. The Comedian wins on the RETENTION PLAN: ROCKY, the one thing in frame 1 without a dot, glares at the camera from the hook, gets stamped by mistake at the 25 s rehook and has his dot peeled off by a person in the button, so the promise (why is that rock glaring?) is planted at 0 s and paid at the last image, and the fair case is a laugh the muted viewer can't miss rather than a lecture. One-point round: the Dramatist's and Comedian's VO put the Alaska and Yukon agreement inside the causal chain (a sidebar, and a causal misread risk the Dramatist flagged himself), so the peg moves on screen only, as a static tag on the Fortymile row (the Explainer's call). The Explainer's \"a thousand on the tally, off by one\" is cut: a restated number is a second place for c9 to be wrong."
+  },
+  "angle": {
+    "thesis": "Alaska Fish and Game marked 107,527 caribou in 25 survey photos, and a model trained on those marks matched the human total within a tenth of a percent on photos it had never seen, so the work can shift from marking every caribou to checking the machine's dots, which is exactly where the authors keep a person: its false alarms are rocks, and its only test on another year was five photos of one herd.",
+    "falsifiability": "False if the model's total on held-out photos were far from the human total (Table 5 says 0.1 percent off, c9), if the marks it learned from were not Fish and Game's (the paper says ADF&G did the annotation, c6), or if the paper claimed the count needs no person (it says human review is still necessary for final confirmation, c14). All three analysts read the full paper; analyst 2 searched Tables 1 to 5 and sections 2.1 to 5 for any per-herd or second-year Fortymile test and found none (c13).",
+    "one_point": "Fish and Game's own marks taught a machine to count caribou almost exactly. A person still checks its dots.",
+    "proof_fact": "c6 + c9: 107,527 caribou marked by Fish and Game in 25 photos of five Alaska herds; on held-out photos the model's total was off by 0.1 percent.",
+    "supporting_facts": [
+      "Fish and Game's summer surveys photographed the herds from a Beaver plane about 450 meters up (c3), in photos up to 25,000 pixels on a side (c4), slow to count by hand (c5).",
+      "Fish and Game marked 107,527 caribou in 25 photos of five herds (c6), 13,651 of them in the five Fortymile photos (c7); Universite de Sherbrooke researchers trained a deep learning model on the marks (c8).",
+      "Held-out photos: total off by 0.1 percent (c9). Another year: off by 3.1 percent (c10). The authors pitch it as a way to skip the empty ground (c12)."
+    ],
+    "fair_counterpoint": "Its false alarms are rocks, logs, snow patches and waves that look like caribou from the air (c11), its only other-year test was five photos of one herd (c13), and the authors say a person still has to confirm the count (c14), so nothing here is a count Fish and Game has adopted.",
+    "valence": "celebratory",
+    "valence_defense": "A machine built from the agency's own work matched its total within a tenth of a percent on unseen photos, a real capability built from Alaska data. The limits are drawn as the workflow (a person checks the dots), not as a deflating last word.",
+    "peg": "On December 3rd Alaska Fish and Game and Yukon announced an agreement to share information and cooperate on managing the Fortymile herd, which regularly moves between Alaska and Yukon (c1, c2). Same-week setting only: the agreement names no technology.",
+    "runner_up_angles": [
+      {
+        "angle": "ANALYST 3: the asset is the labels, Alaska's survey labor, and Fish and Game holds the data rights",
+        "why_lost": "a data-governance explainer is a second story in 43 seconds; the labels-as-labor idea survives as the hook's image (the dots are Fish and Game's)"
+      },
+      {
+        "angle": "ANALYST 2 (mixed): before a new-year Fortymile count is trusted it must be graded against that year's marks",
+        "why_lost": "assumes someone runs the counter on the Fortymile herd, which no source says; its limit survives as the fair case (c13)"
+      },
+      {
+        "angle": "ANALYST 1: a tested way to speed counting a herd Alaska just agreed to manage alongside Yukon",
+        "why_lost": "overstated the agreement and 'slowest step'; its result survives as the proof"
+      }
+    ],
+    "rejected_framings": [
+      "Fish and Game uses the model (no source)",
+      "the agreement is about AI or counting (it names no technology)",
+      "107,527 is a herd size (it is marks in 25 photos)"
+    ]
+  },
+  "claim_map": {
+    "1": [
+      "c6"
+    ],
+    "19": [
+      "c6"
+    ],
+    "2": [
+      "c6"
+    ],
+    "3": [
+      "c6"
+    ],
+    "4": [
+      "c7",
+      "c2",
+      "c1"
+    ],
+    "5": [
+      "c3"
+    ],
+    "6": [
+      "c4",
+      "c5"
+    ],
+    "8": [
+      "c8"
+    ],
+    "9": [
+      "c8",
+      "c6"
+    ],
+    "10": [
+      "c9"
+    ],
+    "11": [
+      "c9"
+    ],
+    "12": [
+      "c11"
+    ],
+    "13": [
+      "c11"
+    ],
+    "14": [
+      "c13"
+    ],
+    "15": [
+      "c10"
+    ],
+    "16": [
+      "c14"
+    ],
+    "17": [
+      "c14"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "frame1": "Inside a lit summer tundra survey photo at caribou scale, orange dots already landing on calm caribou by 0.3 s and one dot wavering over Rocky, a caribou-shaped lichen boulder, then skipping him, the headline burned in",
+    "headline": "FISH AND GAME \u00b7 107,527 DOTS",
+    "name": "FISH AND GAME",
+    "motion_by_s": 0.3,
+    "loopback": "Frame 1 is Rocky skipped by a dot among dotted caribou, close; the last shot pushes in tight on Rocky in the same photo as a person's pencil lifts the machine's dot off him, undotted again."
+  },
+  "open_loop": {
+    "plant_t": 0.0,
+    "pay_t": 42.45,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "pop",
+    "what": "Why did the dot skip that caribou? Planted when an orange dot wavers over Rocky and passes him by; paid when the machine dots him like a caribou and a person's pencil lifts that dot off as the VO says a person still has to confirm the count."
+  },
+  "throughline": {
+    "object": "ROCKY, the caribou-shaped rock",
+    "lands_in_button": "ROCKY undotted again, close",
+    "states": [
+      {
+        "at_s": 0.0,
+        "state": "T0 skipped by Fish and Game's dot in frame 1's photo"
+      },
+      {
+        "at_s": 27.3,
+        "state": "T1 dotted by the machine like a caribou"
+      },
+      {
+        "at_s": 42.45,
+        "state": "T2 his dot lifted off by a person's pencil, undotted again"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 7.48,
+      "type": "scale-pullback",
+      "what": "the one survey photo shrinks into a tile of a 25 photo sheet beside an Alaska outline with five herd pins",
+      "hold_s": 0.6
+    },
+    {
+      "t": 25.45,
+      "type": "build-on",
+      "what": "two count towers build up side by side and land a hair apart under TOTAL OFF BY 0.1%",
+      "hold_s": 0.7
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "line": 3,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "line": 5,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 0.85
+      },
+      {
+        "at_s": 39.52,
+        "level": 0.35
+      },
+      {
+        "at_s": 40.62,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.4,
+        "level": 0.0
+      }
+    ],
+    "ambience": "room",
+    "build_steps": 3,
+    "dip_at": 39.62,
+    "riser_at": 21.32,
+    "silence_at": 39.62,
+    "payoff_at": 40.12,
+    "button_pattern": "callback",
+    "interrupt_at": 27.3,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "107,527 dots",
+      "vo_line": 0,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "overhead",
+      "stage": "light-table-photo",
+      "pov": "top-down-map",
+      "layout": "grid-modular",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "riseWith",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "Rocky and the caribou at x540 y900",
+      "means": "Open inside a survey photo at caribou scale: caribou take orange dots and a dot hovers over Rocky, a caribou-shaped lichen boulder, and skips him; the camera pulls up out of the photo onto a graphite light table lit from below, the odometer locks on 107,527, and the photo becomes one of 25 tiles beside an Alaska outline whose Fortymile pin straddles the Yukon border",
+      "ambient": "a quiet room, a light table's hum",
+      "hero": {
+        "name": "caribou + orange dots + Rocky + survey photo + steel odometer + 25 tile sheet + Alaska outline with the Yukon border",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary Rocky and the dot that skips him 45%, secondary the dotted caribou 30%, tertiary the odometer 25%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-12.460"
+    },
+    {
+      "title": "The survey",
+      "vo_line": 2,
+      "framing": "alt-vantage",
+      "scale": "extreme-wide",
+      "height": "eye",
+      "stage": "tundra-sky",
+      "pov": "orbital-aerial",
+      "layout": "stacked-layers",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "structure-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "whip-pan",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the plane at x540 y760",
+      "means": "A cream bush plane on wheels crosses July tundra under a big sky with a survey pod on its belly, a photo unspools from the pod past the frame edge and a small steel tally counter sweats against it",
+      "ambient": "wind over tundra, a plane engine",
+      "hero": {
+        "name": "cream bush plane + survey pod + unspooling photo + steel tally counter + tundra",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the plane 45%, secondary the photo 35%, tertiary the tally counter 20%"
+      },
+      "id": 2,
+      "start_s": 12.46,
+      "t": "12.460-15.800"
+    },
+    {
+      "title": "Dottie",
+      "vo_line": 3,
+      "framing": "subject-portrait",
+      "scale": "medium",
+      "height": "high",
+      "stage": "sherbrooke-lab-bench",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "Dottie at x540 y980",
+      "means": "The unspooled photo lands on a cool white Sherbrooke lab bench still wearing its orange dots; Dottie, a lemon dot dauber, drinks pale copies of the dots, dabs lemon dots across a NEVER TRAINED ON photo, and two count towers land a hair apart under TOTAL OFF BY 0.1%",
+      "ambient": "a quiet lab, a bench fan",
+      "hero": {
+        "name": "Dottie the dauber + Sherbrooke pennant + dotted photo + NEVER TRAINED ON photo + two count towers",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary Dottie 50%, secondary the towers 30%, tertiary the photos 20%"
+      },
+      "id": 3,
+      "start_s": 15.8,
+      "t": "15.800-27.300"
+    },
+    {
+      "title": "False alarms",
+      "vo_line": 5,
+      "framing": "two-up",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "lineup-wall",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "truckAcross",
+      "transition_in": "hard-cut",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "Rocky at x540 y1000",
+      "means": "Dottie dabs Rocky as confidently as any caribou, then Rocky, a log, a snow patch and a wave pop out of the photo as die-cut cutouts in front of a lineup wall, each wearing a lemon dot, and a framed card of five photos of one herd takes a plain OFF BY 3.1% tag",
+      "ambient": "a quiet room",
+      "hero": {
+        "name": "Rocky + log + snow patch + wave cutouts + lineup wall + framed card",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Rocky 45%, secondary the lineup 35%, tertiary the card 20%"
+      },
+      "id": 4,
+      "start_s": 27.3,
+      "t": "27.300-40.120"
+    },
+    {
+      "title": "A person checks",
+      "vo_line": 7,
+      "framing": "push-detail",
+      "scale": "insert",
+      "height": "eye",
+      "stage": "sherbrooke-lab-bench",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "Rocky at x540 y900",
+      "means": "Frame 1's photo returns on the lab bench covered in lemon dots, a person's graphite pencil ticks each one and lifts Rocky's dot off as the camera pushes in tight on Rocky's settle",
+      "ambient": "a quiet lab, a pencil on paper",
+      "hero": {
+        "name": "Rocky + survey photo + lemon dots + graphite pencil and hand",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Rocky 50%, secondary the pencil 30%, tertiary the dots 20%"
+      },
+      "id": 5,
+      "start_s": 40.12,
+      "t": "40.120-43.890"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Fish and Game marked one hundred seven thousand five hundred twenty-seven caribou in survey photos.",
+      "phrase": "Fish and Game marked",
+      "shows": "caribou inside a lit summer tundra survey photo, caribou seen from above as soft brown ovals with pale rumps, seen up close at caribou scale take orange dots one by one as a dot hovers over ROCKY, an oval lichen boulder the size and shape of a caribou from the air, a pale lichen patch where a caribou's pale rump would be, dot eyes and a heavy brow beside them, wavers, and skips him, a plate reads FISH AND GAME \u00b7 107,527 DOTS",
+      "sfx": "pop",
+      "means": "fish and game \u00b7 107,527 dots",
+      "rehook": "",
+      "draw": {
+        "subject": "caribou inside a lit summer tundra survey photo, caribou seen from above as soft brown ovals with pale rumps, seen up close at caribou scale",
+        "action": "take orange dots one by one as a dot hovers over ROCKY, an oval lichen boulder the size and shape of a caribou from the air, a pale lichen patch where a caribou's pale rump would be, dot eyes and a heavy brow beside them, wavers, and skips him",
+        "emotion": "smug",
+        "annotation": "FISH AND GAME \u00b7 107,527 DOTS"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "caribou inside a lit summer tundra survey photo, caribou seen from above as soft brown ovals with pale rumps, seen up close at caribou scale take orange dots one by one as a dot hovers over ROCKY, an oval lichen boulder the size and shape of a caribou from the air, a pale lichen patch where a caribou's pale rump would be, dot eyes and a heavy brow beside them, wavers, and skips him, a plate reads FISH AND GAME \u00b7 107,527 DOTS",
+        "reaction": "Rocky watches the dot pass him by",
+        "ambient": "a quiet room, a light table's hum"
+      },
+      "t": "0.000-2.610",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 2.61,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 2.61
+      },
+      "offset": 2.61,
+      "vo": "Fish and Game marked one hundred seven thousand five hundred twenty-seven caribou in survey photos.",
+      "phrase": "thousand five hundred twenty-seven",
+      "shows": "the camera pulls up out of the photo as the orange ripple races across its whole herd and a steel odometer with orange trim spins its digits, a plate reads 107,527",
+      "sfx": "whirr",
+      "means": "107,527",
+      "rehook": "",
+      "draw": {
+        "subject": "the camera",
+        "action": "pulls up out of the photo as the orange ripple races across its whole herd and a steel odometer with orange trim spins its digits",
+        "emotion": "steady",
+        "annotation": "107,527"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the camera pulls up out of the photo as the orange ripple races across its whole herd and a steel odometer with orange trim spins its digits, a plate reads 107,527",
+        "reaction": "the caribou keep grazing under their dots",
+        "ambient": "a quiet room, a light table's hum"
+      },
+      "t": "2.610-5.470",
+      "key": 19
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 5.47,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 5.47
+      },
+      "offset": 5.47,
+      "vo": "Fish and Game marked one hundred seven thousand five hundred twenty-seven caribou in survey photos.",
+      "phrase": "survey photos.",
+      "shows": "the steel odometer locks on 107,527 with a hard stop beside the whole photo on a graphite light table lit from below, a plate reads IN SURVEY PHOTOS",
+      "sfx": "ratchet",
+      "means": "in survey photos",
+      "rehook": "",
+      "draw": {
+        "subject": "the steel odometer",
+        "action": "locks on 107,527 with a hard stop beside the whole photo on a graphite light table lit from below",
+        "emotion": "steady",
+        "annotation": "IN SURVEY PHOTOS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the steel odometer locks on 107,527 with a hard stop beside the whole photo on a graphite light table lit from below, a plate reads IN SURVEY PHOTOS",
+        "reaction": "one caribou glances up at its dot and goes back to grazing",
+        "ambient": "a quiet room, a light table's hum"
+      },
+      "kick": true,
+      "t": "5.470-7.480",
+      "key": 2
+    },
+    {
+      "id": 4,
+      "shot": 1,
+      "at_s": 7.48,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Each one a dot in twenty-five hand-picked photos.",
+      "phrase": "Each one a dot",
+      "shows": "the survey photo shrinks into one tile of a 5 by 5 contact sheet of 25 lit photos while an Alaska outline with five herd pins inks on beside it, a plate reads 25 PHOTOS \u00b7 5 HERDS",
+      "sfx": "whoosh",
+      "means": "25 photos \u00b7 5 herds",
+      "rehook": "",
+      "draw": {
+        "subject": "the survey photo",
+        "action": "shrinks into one tile of a 5 by 5 contact sheet of 25 lit photos while an Alaska outline with five herd pins inks on beside it",
+        "emotion": "curious",
+        "annotation": "25 PHOTOS \u00b7 5 HERDS"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the survey photo shrinks into one tile of a 5 by 5 contact sheet of 25 lit photos while an Alaska outline with five herd pins inks on beside it, a plate reads 25 PHOTOS \u00b7 5 HERDS",
+        "reaction": "Rocky's oval stays in his tile's corner, still undotted",
+        "ambient": "a quiet room, a light table's hum"
+      },
+      "t": "7.480-10.910",
+      "key": 3
+    },
+    {
+      "id": 5,
+      "shot": 1,
+      "at_s": 10.91,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 3.43
+      },
+      "offset": 3.43,
+      "vo": "Each one a dot in twenty-five hand-picked photos.",
+      "phrase": "photos.",
+      "shows": "the Fortymile pin on the Alaska outline pulses orange as the Yukon border inks in beside it and the Fortymile row of five tiles lights in place, a plate reads FORTYMILE \u00b7 13,651 MARKED",
+      "sfx": "click",
+      "means": "fortymile \u00b7 13,651 marked",
+      "rehook": "",
+      "draw": {
+        "subject": "the Fortymile pin on the Alaska outline",
+        "action": "pulses orange as the Yukon border inks in beside it and the Fortymile row of five tiles lights in place",
+        "emotion": "steady",
+        "annotation": "FORTYMILE \u00b7 13,651 MARKED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7",
+        "c2",
+        "c1"
+      ],
+      "choreo": {
+        "primary": "the Fortymile pin on the Alaska outline pulses orange as the Yukon border inks in beside it and the Fortymile row of five tiles lights in place, a plate reads FORTYMILE \u00b7 13,651 MARKED",
+        "reaction": "a small tag on the pin reads ONE HERD \u00b7 TWO COUNTRIES",
+        "ambient": "a quiet room, a light table's hum"
+      },
+      "t": "10.910-12.460",
+      "key": 4
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 12.46,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Photos that big are slow to count by hand.",
+      "phrase": "Photos that big are",
+      "shows": "a cream bush plane on wheels with teal trim and a survey pod under its belly crosses summer tundra and a far Alaska range at survey height, its shadow sliding over the ground, a plate reads ABOUT 450 M UP",
+      "sfx": "drone",
+      "means": "about 450 m up",
+      "rehook": "",
+      "draw": {
+        "subject": "a cream bush plane on wheels with teal trim and a survey pod under its belly",
+        "action": "crosses summer tundra and a far Alaska range at survey height, its shadow sliding over the ground",
+        "emotion": "steady",
+        "annotation": "ABOUT 450 M UP"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "a cream bush plane on wheels with teal trim and a survey pod under its belly crosses summer tundra and a far Alaska range at survey height, its shadow sliding over the ground, a plate reads ABOUT 450 M UP",
+        "reaction": "the pod's lens blinks",
+        "ambient": "wind over tundra, a plane engine"
+      },
+      "t": "12.460-13.850",
+      "key": 5
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 13.85,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 1.39
+      },
+      "offset": 1.39,
+      "vo": "Photos that big are slow to count by hand.",
+      "phrase": "slow to count by",
+      "shows": "a survey photo unspools from the pod like a receipt past the bottom of the frame while a small faced steel tally counter on the tundra clicks frantically and sweats, a plate reads UP TO 25,000 x 25,000 PIXELS",
+      "sfx": "rustle",
+      "means": "up to 25,000 x 25,000 pixels",
+      "rehook": "",
+      "draw": {
+        "subject": "a survey photo",
+        "action": "unspools from the pod like a receipt past the bottom of the frame while a small faced steel tally counter on the tundra clicks frantically and sweats",
+        "emotion": "strained",
+        "annotation": "UP TO 25,000 x 25,000 PIXELS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4",
+        "c5"
+      ],
+      "choreo": {
+        "primary": "a survey photo unspools from the pod like a receipt past the bottom of the frame while a small faced steel tally counter on the tundra clicks frantically and sweats, a plate reads UP TO 25,000 x 25,000 PIXELS",
+        "reaction": "the tally counter dabs its brow",
+        "ambient": "wind over tundra, a plane engine"
+      },
+      "t": "13.850-15.800",
+      "key": 6
+    },
+    {
+      "id": 8,
+      "shot": 3,
+      "at_s": 15.8,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "So researchers in Quebec trained a machine on Fish and Game's dots.",
+      "phrase": "So researchers in Quebec",
+      "shows": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot drops onto a cool white lab bench beside a Sherbrooke pennant as the unspooled photo, still wearing its orange dots, lands on the bench, a plate reads UNIVERSITE DE SHERBROOKE \u00b7 QUEBEC",
+      "sfx": "boing",
+      "means": "universite de sherbrooke \u00b7 quebec",
+      "rehook": "",
+      "draw": {
+        "subject": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot",
+        "action": "drops onto a cool white lab bench beside a Sherbrooke pennant as the unspooled photo, still wearing its orange dots, lands on the bench",
+        "emotion": "eager",
+        "annotation": "UNIVERSITE DE SHERBROOKE \u00b7 QUEBEC"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot drops onto a cool white lab bench beside a Sherbrooke pennant as the unspooled photo, still wearing its orange dots, lands on the bench, a plate reads UNIVERSITE DE SHERBROOKE \u00b7 QUEBEC",
+        "reaction": "the pennant flutters",
+        "ambient": "a quiet lab, a bench fan"
+      },
+      "t": "15.800-17.650",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 17.65,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 1.85
+      },
+      "offset": 1.85,
+      "vo": "So researchers in Quebec trained a machine on Fish and Game's dots.",
+      "phrase": "trained a machine on",
+      "shows": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot dips its nib to the photo and pale orange copies of every dot peel up and stream into its window, which fills lemon, while Fish and Game's orange dots stay on the photo, a plate reads TRAINED ON THOSE MARKS",
+      "sfx": "bubble",
+      "means": "trained on those marks",
+      "rehook": "",
+      "draw": {
+        "subject": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot",
+        "action": "dips its nib to the photo and pale orange copies of every dot peel up and stream into its window, which fills lemon, while Fish and Game's orange dots stay on the photo",
+        "emotion": "proud",
+        "annotation": "TRAINED ON THOSE MARKS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8",
+        "c6"
+      ],
+      "choreo": {
+        "primary": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot dips its nib to the photo and pale orange copies of every dot peel up and stream into its window, which fills lemon, while Fish and Game's orange dots stay on the photo, a plate reads TRAINED ON THOSE MARKS",
+        "reaction": "the window glows as it fills",
+        "ambient": "a quiet lab, a bench fan"
+      },
+      "t": "17.650-21.320",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 3,
+      "at_s": 21.32,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "On held-back photos its total came within a tenth of a percent of Fish and Game's count.",
+      "phrase": "On held-back photos its",
+      "shows": "a fresh survey photo with a cream NEVER TRAINED ON label slides under DOTTIE, who dabs lemon dots across its caribou in a quick strike-and-rebound rhythm, a plate reads PHOTOS IT NEVER TRAINED ON",
+      "sfx": "slide",
+      "means": "photos it never trained on",
+      "rehook": "",
+      "draw": {
+        "subject": "a fresh survey photo with a cream NEVER TRAINED ON label",
+        "action": "slides under DOTTIE, who dabs lemon dots across its caribou in a quick strike-and-rebound rhythm",
+        "emotion": "eager",
+        "annotation": "PHOTOS IT NEVER TRAINED ON"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "a fresh survey photo with a cream NEVER TRAINED ON label slides under DOTTIE, who dabs lemon dots across its caribou in a quick strike-and-rebound rhythm, a plate reads PHOTOS IT NEVER TRAINED ON",
+        "reaction": "lemon dots ripple across the photo",
+        "ambient": "a quiet lab, a bench fan"
+      },
+      "t": "21.320-25.450",
+      "key": 10
+    },
+    {
+      "id": 11,
+      "shot": 3,
+      "at_s": 25.45,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 4.13
+      },
+      "offset": 4.13,
+      "vo": "On held-back photos its total came within a tenth of a percent of Fish and Game's count.",
+      "phrase": "percent of Fish and",
+      "shows": "two count towers, Fish and Game's orange and DOTTIE's lemon build up side by side and land a hair apart as a starburst bursts between them, a plate reads TOTAL OFF BY 0.1%",
+      "sfx": "thud",
+      "means": "total off by 0.1%",
+      "rehook": "",
+      "draw": {
+        "subject": "two count towers, Fish and Game's orange and DOTTIE's lemon",
+        "action": "build up side by side and land a hair apart as a starburst bursts between them",
+        "emotion": "proud",
+        "annotation": "TOTAL OFF BY 0.1%"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "two count towers, Fish and Game's orange and DOTTIE's lemon build up side by side and land a hair apart as a starburst bursts between them, a plate reads TOTAL OFF BY 0.1%",
+        "reaction": "DOTTIE puffs up",
+        "ambient": "a quiet lab, a bench fan"
+      },
+      "t": "25.450-27.300",
+      "key": 11
+    },
+    {
+      "id": 12,
+      "shot": 4,
+      "at_s": 27.3,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Its false alarms are often rocks, logs, snow patches and waves.",
+      "phrase": "Its false alarms are",
+      "shows": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot dabs a lemon dot on ROCKY's oval back with the same confident strike it gave every caribou, a plate reads FALSE ALARM",
+      "sfx": "press",
+      "means": "false alarm",
+      "rehook": "rehook: the confident machine dots the look-alike rock planted in frame 1",
+      "draw": {
+        "subject": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot",
+        "action": "dabs a lemon dot on ROCKY's oval back with the same confident strike it gave every caribou",
+        "emotion": "proud",
+        "annotation": "FALSE ALARM"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "DOTTIE, a lemon bingo dauber with a face: a squat rounded bottle with round lens eyes and a round felt nib that prints one dot dabs a lemon dot on ROCKY's oval back with the same confident strike it gave every caribou, a plate reads FALSE ALARM",
+        "reaction": "ROCKY looks up at the dot, then slowly at the camera",
+        "ambient": "a quiet room"
+      },
+      "kick": true,
+      "t": "27.300-31.370",
+      "key": 12
+    },
+    {
+      "id": 13,
+      "shot": 4,
+      "at_s": 31.37,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 4.07
+      },
+      "offset": 4.07,
+      "vo": "Its false alarms are often rocks, logs, snow patches and waves.",
+      "phrase": "logs, snow patches and",
+      "shows": "ROCKY, a log, a snow patch and a wave crest pop up out of the photo as die-cut cutouts and stand in a row in front of a lineup wall with height lines, each wearing a lemon dot, the wave catching its dot with a splash last, a plate reads ROCKS \u00b7 LOGS \u00b7 SNOW PATCHES \u00b7 WAVES",
+      "sfx": "clack",
+      "means": "rocks \u00b7 logs \u00b7 snow patches \u00b7 waves",
+      "rehook": "",
+      "draw": {
+        "subject": "ROCKY, a log, a snow patch and a wave crest",
+        "action": "pop up out of the photo as die-cut cutouts and stand in a row in front of a lineup wall with height lines, each wearing a lemon dot, the wave catching its dot with a splash last",
+        "emotion": "wary",
+        "annotation": "ROCKS \u00b7 LOGS \u00b7 SNOW PATCHES \u00b7 WAVES"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "ROCKY, a log, a snow patch and a wave crest pop up out of the photo as die-cut cutouts and stand in a row in front of a lineup wall with height lines, each wearing a lemon dot, the wave catching its dot with a splash last, a plate reads ROCKS \u00b7 LOGS \u00b7 SNOW PATCHES \u00b7 WAVES",
+        "reaction": "the log shuffles a step away from the snow patch",
+        "ambient": "a quiet room"
+      },
+      "t": "31.370-35.020",
+      "key": 13
+    },
+    {
+      "id": 14,
+      "shot": 4,
+      "at_s": 35.02,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Its only other-year test was five photos of one herd.",
+      "phrase": "Its only other-year test",
+      "shows": "a framed card drops onto the lineup wall on a nail and swings, showing five photos of one herd under a small CENTRAL ARCTIC nameplate, a plate reads ANOTHER YEAR \u00b7 5 PHOTOS \u00b7 1 HERD",
+      "sfx": "creak",
+      "means": "another year \u00b7 5 photos \u00b7 1 herd",
+      "rehook": "",
+      "draw": {
+        "subject": "a framed card",
+        "action": "drops onto the lineup wall on a nail and swings, showing five photos of one herd under a small CENTRAL ARCTIC nameplate",
+        "emotion": "steady",
+        "annotation": "ANOTHER YEAR \u00b7 5 PHOTOS \u00b7 1 HERD"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "a framed card drops onto the lineup wall on a nail and swings, showing five photos of one herd under a small CENTRAL ARCTIC nameplate, a plate reads ANOTHER YEAR \u00b7 5 PHOTOS \u00b7 1 HERD",
+        "reaction": "Rocky eyes the card",
+        "ambient": "a quiet room"
+      },
+      "t": "35.020-38.710",
+      "key": 14
+    },
+    {
+      "id": 15,
+      "shot": 4,
+      "at_s": 38.71,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 3.69
+      },
+      "offset": 3.69,
+      "vo": "Its only other-year test was five photos of one herd.",
+      "phrase": "herd.",
+      "shows": "the log edges back into line and bumps the card's frame, and a plain ink-ruled tag drops loose on its string and swings, a plate reads OFF BY 3.1%",
+      "sfx": "flip",
+      "means": "off by 3.1%",
+      "rehook": "",
+      "draw": {
+        "subject": "the log",
+        "action": "edges back into line and bumps the card's frame, and a plain ink-ruled tag drops loose on its string and swings",
+        "emotion": "steady",
+        "annotation": "OFF BY 3.1%"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "the log edges back into line and bumps the card's frame, and a plain ink-ruled tag drops loose on its string and swings, a plate reads OFF BY 3.1%",
+        "reaction": "the card rocks on its nail",
+        "ambient": "a quiet room"
+      },
+      "t": "38.710-40.120",
+      "key": 15
+    },
+    {
+      "id": 16,
+      "shot": 5,
+      "at_s": 40.12,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The authors say a person still has to confirm what it marks.",
+      "phrase": "The authors say a",
+      "shows": "frame 1's survey photo, every caribou wearing a lemon dot, on the cool lab bench returns as a person's hand with a graphite pencil enters and ticks the dots one by one, a plate reads THE AUTHORS SAY \u00b7 HUMAN REVIEW STILL NECESSARY",
+      "sfx": "pencil",
+      "means": "the authors say \u00b7 human review still necessary",
+      "rehook": "",
+      "draw": {
+        "subject": "frame 1's survey photo, every caribou wearing a lemon dot, on the cool lab bench",
+        "action": "returns as a person's hand with a graphite pencil enters and ticks the dots one by one",
+        "emotion": "calm",
+        "annotation": "THE AUTHORS SAY \u00b7 HUMAN REVIEW STILL NECESSARY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c14"
+      ],
+      "choreo": {
+        "primary": "frame 1's survey photo, every caribou wearing a lemon dot, on the cool lab bench returns as a person's hand with a graphite pencil enters and ticks the dots one by one, a plate reads THE AUTHORS SAY \u00b7 HUMAN REVIEW STILL NECESSARY",
+        "reaction": "each graphite tick lands beside a lemon dot",
+        "ambient": "a quiet lab, a pencil on paper"
+      },
+      "t": "40.120-42.450",
+      "key": 16
+    },
+    {
+      "id": 17,
+      "shot": 5,
+      "at_s": 42.45,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 2.33
+      },
+      "offset": 2.33,
+      "vo": "The authors say a person still has to confirm what it marks.",
+      "phrase": "confirm what it marks.",
+      "shows": "the graphite pencil reaches ROCKY and lifts his lemon dot off like a sticker as the camera pushes in tight on him and he sighs, a plate reads HUMAN REVIEW STILL NECESSARY",
+      "sfx": "tear",
+      "means": "human review still necessary",
+      "rehook": "",
+      "draw": {
+        "subject": "the graphite pencil",
+        "action": "reaches ROCKY and lifts his lemon dot off like a sticker as the camera pushes in tight on him and he sighs",
+        "emotion": "relieved",
+        "annotation": "HUMAN REVIEW STILL NECESSARY"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c14"
+      ],
+      "choreo": {
+        "primary": "the graphite pencil reaches ROCKY and lifts his lemon dot off like a sticker as the camera pushes in tight on him and he sighs, a plate reads HUMAN REVIEW STILL NECESSARY",
+        "reaction": "ROCKY settles back, undotted again",
+        "ambient": "a quiet lab, a pencil on paper"
+      },
+      "t": "42.450-43.890",
+      "key": 17
+    }
+  ]
+}

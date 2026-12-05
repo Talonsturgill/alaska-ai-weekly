@@ -1,0 +1,48 @@
+{
+ "run_date": "2026-12-05",
+ "title": "Dottie and the Rock",
+ "treatment": "out/dispatch/treatment.md (the Comedian, revised after Gate 0B/0C/0D round 1)",
+ "palette": {
+  "roles": {
+   "table": "S1 only: Fish and Game's photo light table, a graphite housing #1B2228 with a steel rim #2E3740 around warm glowing glass #FFF4DC that is the ONLY key, lit from below; no lamp, no wood, no brass",
+   "bench": "S3 and S5: a clear white Sherbrooke lab bench #EEF2F3 with a pale steel backsplash #D5DDE1 and cool daylight from a window at left, so the machine and the human review never sit on Fish and Game's table",
+   "ground": "the survey photos are July tundra seen from above: moss green #7BA05B dominant, sedge #C8B35A only as small patches never under dot clusters, ponds #5D8496 with pale rims, snow patches #F4F7F5",
+   "hero": "DOTTIE, a lemon #F7D23E bingo dauber with a deep lemon #C9A21E body shade; every machine dot is lemon",
+   "accent": "Fish and Game orange #FF7A1A for Fish and Game's dots only (frame 1, the 25 tiles, the training photo, the orange tower, the Fortymile pin); every dot, orange or lemon, carries a 3.5 px ink outline and a thin cream inner ring so the two read apart on a phone",
+   "human_counters": "steel #9AA4AB bodies with cream digits and Fish and Game orange trim (the odometer, the sweating tally); nothing brass, gold or yellow touches a human count",
+   "review": "the reviewer's pencil and ticks are graphite #3A4047, neutral, never Fish and Game orange, because the review is the authors' statement",
+   "fair_case": "granite #8E9497 Rocky with a pale lichen patch #D9DFC8 where a caribou's pale rump would be; the lineup wall a plaster #D8D2C4 with ink height lines; the 3.1 percent tag plain cream with ink type, no burst",
+   "plane": "a cream #F4EEDC bush plane with teal #2F7F86 trim, never red or orange",
+   "shadow": "ink #13232A outlines; shadows thrown outward from the glass centre on the table, down and right on the bench"
+  },
+  "mood": "bright and curious: a glowing light table and a clean lab, with saturated summer photos as the colour",
+  "divergence": "no lamp, wood or brass (12-02's desk); no paper drafting world or magenta (12-04); no open sea or orange hull (12-03); no alpenglow (12-01). Orange is only Fish and Game's dots, a small area in every frame. Honest overlaps with 12-02: a faced handheld tool as the AI (there a low aubergine lacquer tape dispenser that handed flags to a lawyer, here a squat lemon felt-nib dauber that prints dots on aerial photos); yellow machine marks (there small mustard flags, here lemon dots, always ink-outlined with a cream ring and paired with Fish and Game orange); a human hand at the close (there taking a flag in an office, here a graphite pencil checking dots on a white bench). Answered by light from below and a white bench instead of a lamplit desk, an aerial photo world instead of an office, no brass, wood, lamp or paper flags, and a round squat silhouette with no snout."
+ },
+ "light": {
+  "overall": "S1: the glowing glass is the key, coming up through the photo, so photo edges glow and the odometer and tiles cast shadows outward from the glass centre; S2: July midday sky, sun upper right; S3 and S5: cool clear daylight from a lab window at left, a soft key on Dottie and Rocky with a cool rim from the bench's white top; S4: even plaster-wall light with a soft key from upper left",
+  "key_fill_rim": "S1 key from below, no fill, cool rim off the glass; bench sets key from window left, fill bounce off the white bench, rim from the backsplash",
+  "depth": "planes: the housing or backsplash (far), the glass or bench top with photos (mid), standing objects with contact shadows (near), a near prop on the rim under the caption band (a loupe, a pencil cup, photo corners)"
+ },
+ "shape_language": "a deliberate contrast between the ROUND and the RAGGED: every dot is a perfect circle, Dottie is a squat rounded bottle with a round felt nib, the caribou from above are soft ovals; the things that fool it are ragged and lumpy (Rocky's chipped facets, a broken log, a torn snow patch, a jagged wave crest), so a round dot on a ragged thing reads wrong at a glance",
+ "casting": {
+  "hero": "DOTTIE (net-new reusable asset `Dauber`, lib/dotcount.tsx): a lemon bingo dauber with a face, a squat rounded bottle with round lens eyes, a fill window that shows what it has learned, and a round felt nib that prints one dot; the AI drawn as what a counting model does, it proposes dots. Not a stamp: 11-05's StampBot was a faced stamper and a stamp reads as approve or reject",
+  "supporting": [
+   "ROCKY (net-new `FalseRock`, shape='oval'): a caribou-shaped oval lichen boulder with a pale patch like a rump, dot eyes and a heavy brow, so a muted viewer sees why the machine dots him",
+   "FalseAlarm log, snow patch and wave crest as die-cut cutouts in the lineup",
+   "AerialCaribou and SurveyPhoto (net-new) for every photo",
+   "BushPlane (vehicles.tsx, mode fly, cream body, on wheels)",
+   "a steel odometer and a steel faced tally counter, episode-local",
+   "a neutral person's hand with a graphite pencil"
+  ],
+  "net_new_reason": "the shelf has a side-view Caribou but nothing seen from the air, no dot marker and no faced rock; StampBot exists but is a stamp, which argues a verdict this tool doesn't give"
+ },
+ "motion_language": "the DAB RHYTHM: every machine dot is anticipation (Dottie lifts and squashes up), strike (squash down onto the nib, an ink splat), rebound overshoot; Fish and Game's dots arrive in ripples; the camera RISES out of the photo in S1 and PUSHES IN on Rocky in S5; the odometer rolls with easing and locks; the photo unspools with a paper bounce; the cutouts pop up from flat with a squash and a wobble; Rocky's reactions are slow deadpan takes",
+ "composition": {
+  "focal_hierarchy": "the dot being made first (Dottie or a pencil), the faces second (Dottie, Rocky), the plates third",
+  "negative_space": "S1 the graphite housing around the glowing photo; S3 and S5 the bare white bench around the photo; S4 the plaster wall above the lineup",
+  "safe_area": "every plate, the hero and Rocky inside y 420 to 1300 for the 1:1 square; the rim, the loupe and pencil cup below the caption band on the 9:16",
+  "signature_shot": "S4 b12: Dottie dabs a lemon dot on Rocky's caribou-shaped back with the same confident strike it gave every caribou; Rocky's slow look up at the dot, then at the camera (held at least 1.2 s)"
+ },
+ "craft_advance": "none; the film needs one reusable net-new family (lib/dotcount.tsx)",
+ "gate0d": "round 1 ship:false (two palettes in two files; 12-02 lamplit-desk echo; faced stamper after 11-05 StampBot; brass human counters in the machine's yellow family; training drained the human marks; lemon on sedge legibility). Round 2: one under-lit graphite table plus a white Sherbrooke bench, a felt-nib dauber hero, steel counters with orange trim, ghost copies in training with the originals kept, outlined dots, a cream plane, a neutral graphite reviewer. Round 2 ship:false on one text blocker (name the 12-02 overlaps); fixed as worded, critic said no re-render needed. SHIP."
+}

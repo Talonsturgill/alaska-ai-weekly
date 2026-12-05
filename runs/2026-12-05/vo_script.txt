@@ -1,0 +1,8 @@
+Fish and Game marked one hundred seven thousand five hundred twenty-seven caribou in survey photos.
+Each one a dot in twenty-five hand-picked photos.
+Photos that big are slow to count by hand.
+So researchers in Quebec trained a machine on Fish and Game's dots.
+On held-back photos its total came within a tenth of a percent of Fish and Game's count.
+Its false alarms are often rocks, logs, snow patches and waves.
+Its only other-year test was five photos of one herd.
+The authors say a person still has to confirm what it marks.

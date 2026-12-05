@@ -1,0 +1,16 @@
+Fish and Game's 107,527 caribou dots taught a machine to count test photos within 0.1 percent.
+The real test is a herd two governments now share, and the paper never ran it.
+
+Alaska Fish and Game photographed five caribou herds from a Beaver plane about 450 meters up. In 25 hand-picked photos from 2017, five per herd, Fish and Game marked 107,527 caribou. 13,651 of those dots sit in the five Fortymile photos.
+
+Researchers at the Université de Sherbrooke in Quebec trained a deep learning model on those marks. On held-back photos its total came within 0.1 percent of Fish and Game's. On five photos of the Central Arctic herd from another year it was off by 3.1 percent.
+
+Its false alarms are often rocks, logs, snow patches and waves. The authors write that "human review is still necessary for final confirmation." Nothing in the paper says Fish and Game has adopted the model.
+
+That's the right job for this tool. A survey photo can run up to 25,000 pixels on a side. The authors pitch the model as a way to skip the empty ground and look where the caribou are. A slow count becomes a review, and a person keeps the last word.
+
+On December 3rd Alaska Fish and Game and the Yukon government announced an agreement to share information and cooperate on managing the Fortymile herd. It regularly moves between Alaska and Yukon. A shared herd needs a count both sides trust. The model has been checked on one other year and never on new Fortymile photos. That's the test worth running before anyone leans on it.
+
+If a machine count of the Fortymile herd landed within a few percent of Fish and Game's own marks, what would it take for you to trust it?
+
+#Alaska #ArtificialIntelligence #ComputerVision #Caribou #WildlifeConservation

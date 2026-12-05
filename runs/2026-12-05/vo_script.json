@@ -1,0 +1,77 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Fish and Game marked one hundred seven thousand five hundred twenty-seven caribou in survey photos.",
+   "claims": [
+    "c6"
+   ],
+   "t": "Fish and Game marked one hundred seven thousand five hundred twenty-seven caribou in survey photos."
+  },
+  {
+   "idx": 1,
+   "text": "Each one a dot in twenty-five hand-picked photos.",
+   "claims": [
+    "c6"
+   ],
+   "t": "Each one a dot in twenty-five hand-picked photos."
+  },
+  {
+   "idx": 2,
+   "text": "Photos that big are slow to count by hand.",
+   "claims": [
+    "c4",
+    "c5"
+   ],
+   "t": "Photos that big are slow to count by hand."
+  },
+  {
+   "idx": 3,
+   "text": "So researchers in Quebec trained a machine on Fish and Game's dots.",
+   "claims": [
+    "c8"
+   ],
+   "t": "So researchers in Quebec trained a machine on Fish and Game's dots."
+  },
+  {
+   "idx": 4,
+   "text": "On held-back photos its total came within a tenth of a percent of Fish and Game's count.",
+   "claims": [
+    "c9"
+   ],
+   "t": "On held-back photos its total came within a tenth of a percent of Fish and Game's count."
+  },
+  {
+   "idx": 5,
+   "text": "Its false alarms are often rocks, logs, snow patches and waves.",
+   "claims": [
+    "c11"
+   ],
+   "t": "Its false alarms are often rocks, logs, snow patches and waves."
+  },
+  {
+   "idx": 6,
+   "text": "Its only other-year test was five photos of one herd.",
+   "claims": [
+    "c13"
+   ],
+   "t": "Its only other-year test was five photos of one herd."
+  },
+  {
+   "idx": 7,
+   "text": "The authors say a person still has to confirm what it marks.",
+   "claims": [
+    "c14"
+   ],
+   "t": "The authors say a person still has to confirm what it marks."
+  }
+ ],
+ "caption_fixups": {
+  "one hundred seven thousand five hundred twenty-seven": "107,527",
+  "twenty-five": "25"
+ },
+ "caption_quotes": [],
+ "caption_split_after": [
+  "its total came"
+ ]
+}

@@ -4,11 +4,6 @@ default_byline: BY TALON
 default_kicker: WEEKLY BRIEF
 default_motto: what's moving in alaska ai, this week
 default_coords: 61°13′N  ·  149°54′W
-# THE DELIVERED FILM STAYS UNDER SIXTY (2026-12-04). The seconds band is the VOICE: last word.
-# build_scenes.py then adds the story tail (1.0 to 2.5 s) and the end credits (12.3 s, the owner's
-# 10 s readable floor plus the sign-off, which may not go down). The 2026-12-03 film read 55.4 s and
-# delivered 69.7 s. So the voice band is 40 to 45 and the whole film, credits included, lands about
-# 56 to 58 s, never over dispatch_delivered_max_seconds (build_scenes.py and ship_gate.py enforce it).
 dispatch_target_seconds: 43
 dispatch_seconds_band:
 - 40
@@ -4571,3 +4566,52 @@ dispatch_history:
     metaphor: a drafted arrow on a 2007 drill plan that swivels east, tilts into a
       rock block, rides its own magenta line to the edge of the drawing and stops
       where the paper goes blank
+- date: '2026-12-05'
+  topic: 'Universite de Sherbrooke deep learning caribou counter trained on Alaska
+    Fish and Game''s 107,527 hand-marked dots in 25 survey photos of five herds (Frontiers
+    in Ecology and Evolution, February 26th): total within 0.1 percent on held-back
+    photos, 3.1 percent on one other-year test of five Central Arctic photos, false
+    alarms often rocks, logs, snow patches and waves, the authors say human review
+    is still necessary; pegged on screen to the December 3rd Alaska-Yukon Fortymile
+    agreement'
+  slug: dottie-and-the-rock
+  key_entities:
+  - caribou
+  - Fortymile caribou herd
+  - Alaska Department of Fish and Game
+  - Universite de Sherbrooke
+  - HerdNet
+  - Yukon
+  - Western Arctic herd
+  - Central Arctic herd
+  archetype: ''
+  palette: graphite under-lit light table, white lab bench, July tundra greens, Fish
+    and Game orange, machine lemon
+  voice: Gemini Sulafat
+  stance: celebratory
+  angle: 'Alaska Fish and Game''s own marks taught a machine to count caribou almost
+    exactly on photos it never saw, so the work can shift from marking to checking
+    the machine''s dots, which is where the authors keep a person: its false alarms
+    are rocks and its only other-year test was five photos of one herd.'
+  hero: Dauber
+  cast:
+  - Dauber
+  - FalseRock
+  - FalseAlarm
+  - AerialCaribou
+  - SurveyPhoto
+  - BushPlane
+  composition:
+    pov: top-down-map
+    motion_vector: radial-emanate
+    hero_treatment: multiplicity-swarm
+    layout: grid-modular
+    register: tactile-collage
+    palette: 'Bright under-lit light table: graphite housing #1B2228 around warm glowing
+      glass #FFF4DC; July tundra photos in moss green #7BA05B, sedge #C8B35A and pond
+      blue #5D8496; a clear white lab bench #EEF2F3; Fish and Game orange #FF7A1A
+      dots, machine lemon #F7D23E dots, a graphite pencil #3A4047, granite #8E9497'
+    camera_strategy: dolly-through
+    light_story: noon-hard
+    metaphor: a dot dauber that learned to put dots where Fish and Game put them,
+      and the caribou-shaped rock it can't tell from a caribou
