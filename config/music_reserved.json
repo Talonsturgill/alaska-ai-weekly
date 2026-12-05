@@ -1,0 +1,23 @@
+{
+  "note": "Titles the Alaska AI Reels use (Talonsturgill/alaskaaicarousels assets/reel/music/tracks.json). Owner, December 5th, 2026: no two posts ever use the same track back to back. The Reels keep their own play log; the film stays out of their library entirely, so a film and a Reel can never share a track. scripts/get_music.py refuses these titles in the pool and on --url. Keep this list in step with tracks.json.",
+  "titles": [
+    "Cool Hard Facts",
+    "Covert Affair",
+    "Comfortable Mystery",
+    "Airport Lounge",
+    "Clear Air",
+    "Bathed in the Light",
+    "Autumn Day",
+    "As I Figure",
+    "Blue Feather",
+    "Cipher2",
+    "Backed Vibes Clean",
+    "At Launch",
+    "Calmant",
+    "Cattails",
+    "Deep Haze",
+    "Sincerely",
+    "Echoes of Time v2",
+    "Thinking Music"
+  ]
+}

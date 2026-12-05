@@ -213,6 +213,9 @@ PHASE 4: PRODUCE LIKE A MOVIE PRODUCER (illustrate first; vary everything)
   etc.). Search reputable FREE-TO-USE sources, Pixabay Music (no attribution required), Free Music
   Archive, ccMixter, Incompetech / Kevin MacLeod (CC BY), and pick something with real craft, NOT
   generic stock filler. Confirm it is genuinely free for commercial use and has a NAMED composer.
+  Never a title played in the last 30 days or listed in config/music_reserved.json (the Reels'
+  library; owner 2026-12-05, no two posts back to back with the same track). get_music.py swaps
+  either for a fresh pool pick.
   Then fetch + prepare it (downloads, validates it is real audio, writes the credit):
       python scripts/get_music.py --url "<direct audio url>" --title "<T>" --composer "<C>" \
           --license "<e.g. CC BY 4.0>" --source "<site>" --out out/dispatch/music_bed.wav
