@@ -232,7 +232,7 @@ const Odo: React.FC<{x: number; y: number; value: number; f: number; s?: number;
         </g>
       ))}
       {lock > 0 && lock < 1 && [0, 1, 2, 3].map((i) => (
-        <circle key={i} cx={-140 + i * 90} cy={62 + 10 * lock} r={10 + 14 * lock} fill="#FFF4DC" opacity={0.6 * (1 - lock)} />
+        <circle key={i} cx={-140 + i * 90 + (i - 1.5) * 60 * lock} cy={62 + 30 * lock} r={14 + 34 * lock} fill="#FFF4DC" opacity={0.75 * (1 - lock)} stroke={INK} strokeWidth={2} />
       ))}
     </g>
   );
@@ -316,7 +316,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const tx = lerp(PHX, 92, shrink), ty = lerp(PHY, 640, shrink);
   const dotAt = (k: number) => rankOf(k) * (rankOf(k) < 6 ? 2 : 1.4);
   const count = 107527 * easeIO(f, t19 - 30, Math.max(10, t2 - t19 + 30));
-  const lock = clamp01((f - t2) / 10);
+  const lock = clamp01((f - t2 + 4) / 12);
   const glanceK = HERD_ORDER[2].k;
   // the hovering orange dot: comes in over Rocky, wavers, and skips him to the next caribou
   const hov = clamp01((f - 8) / 34);
@@ -355,7 +355,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
         {grid > 0 && Array.from({length: 25}).map((_, i) => {
           if (i === 0) return null;
           const r = Math.floor(i / 5), c = i % 5;
-          const x = 92 + c * 118, y = 640 + r * 104 - (r === FORTY ? 34 * clamp01((f - t4 + 3) / 10) : 0);
+          const x = 92 + c * 118, y = 640 + r * 104 - (r === FORTY ? 110 * clamp01((f - t4 + 3) / 10) : 0);
           const k = clamp01((grid * 25 - i * 0.6) / 3);
           return (
             <g key={i} opacity={k} transform={`translate(${x} ${y + 20 * (1 - k)})`}>
@@ -365,10 +365,10 @@ const S1: React.FC<SceneProps> = ({p}) => {
             </g>
           );
         })}
-        {rowOn > 0 && <rect x={78} y={640 + FORTY * 104 - 12 - 34 * clamp01((f - t4 + 3) / 10)} width={5 * 118 + 4} height={128} rx={8} fill="none" stroke={C.orange} strokeWidth={8 * rowOn} opacity={rowOn} />}
+        {rowOn > 0 && <rect x={78} y={640 + FORTY * 104 - 12 - 110 * clamp01((f - t4 + 3) / 10)} width={5 * 118 + 4} height={128} rx={8} fill="none" stroke={C.orange} strokeWidth={8 * rowOn} opacity={rowOn} />}
         {grid > 0 && (
           <g opacity={grid}>
-            <AlaskaOutline x={AKX} y={AKY} w={AKW} fill="#E9E1C8" stroke={INK} strokeWidth={4} shadow={6} shadowColor="#0E1317" />
+            <HeldTravel f={f} x={AKX - 10} y={AKY - 10} w={AKW + 20} h={AKW * 0.9} mode="sweep" seed={6}><AlaskaOutline x={AKX} y={AKY} w={AKW} fill="#E9E1C8" stroke={INK} strokeWidth={4} shadow={6} shadowColor="#0E1317" /></HeldTravel>
             {rowOn > 0 && <path d={`M ${b1x} ${b1y} L ${lerp(b1x, b2x, rowOn)} ${lerp(b1y, b2y, rowOn)}`} stroke={C.cream} strokeWidth={5} strokeDasharray="10 8" />}
             {rowOn > 0 && <Lab text="YUKON" x={Math.min(1030, b1x + 34)} y={b1y + 30} size={16} fill={C.cream} op={rowOn} />}
             {pins.map(([n, lo, la], i) => {
@@ -386,7 +386,9 @@ const S1: React.FC<SceneProps> = ({p}) => {
             <Lab text="ONE HERD · TWO COUNTRIES" x={0} y={0} size={18} fill={C.cream} />
           </g>
         )}
-        <Odo x={lerp(760, 820, shrink)} y={lerp(400, 540, shrink)} value={count} f={f} s={lerp(0.8, 0.62, shrink)} lock={lock} />
+<HeldTravel f={f} x={lerp(760, 820, shrink) - 200} y={lerp(420, 540, shrink) - 380} w={400} h={480} mode="sweep" seed={8}>
+        <Odo x={lerp(760, 820, shrink)} y={lerp(420, 540, shrink) - 300 * (1 - easeIO(f, t2 - 8, 12))} value={count} f={f} s={lerp(1.3, 0.62, shrink)} lock={lock} />
+        </HeldTravel>
         <Near f={f} v={0} />
       </SVG>
     </Frame>
@@ -457,7 +459,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <circle cx={0} cy={22} r={12} fill="#2C3E50" stroke={INK} strokeWidth={4} />
           <circle cx={-4} cy={18} r={4} fill={Math.sin(f / 5) > 0 ? '#9FE3E8' : '#FFFFFF'} />
         </g>
-        <Lab text="ABOUT 450 M UP · 2017 SURVEY" x={Math.min(700, Math.max(260, px))} y={py - 210} size={22} op={ease(f, 2, 6)} />
+        <Lab text="ABOUT 450 M UP · 2017 SURVEY" x={Math.min(780, Math.max(490, px))} y={py - 210} size={22} op={ease(f, 2, 6)} />
         <Ticker x={830} y={1080} f={f} s={0.95} strain={ease(f, t6 - 6, 10)} cues={[t6]} />
         <Lab text="COUNTED BY HAND" x={830} y={1120} size={22} op={ease(f, t6, 6)} />
       </SVG>
@@ -596,7 +598,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
           {Array.from({length: 8}).map((_, i) => (
             <g key={i}>
               <line x1={40} y1={1100 - i * 84} x2={1040} y2={1100 - i * 84} stroke="#B9B09C" strokeWidth={3} />
-              {i > 0 && i < 7 && <text x={1000} y={1092 - i * 84} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={22} fill="#8F8672">{i}</text>}
+              {i > 2 && i < 7 && <text x={1000} y={1092 - i * 84} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={22} fill="#8F8672">{i}</text>}
             </g>
           ))}
           <path d="M 120 1060 q 20 -6 40 0 q 10 4 26 -2" stroke={DC.lemon} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8} />
@@ -617,7 +619,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
               {tagDrop > 0 && (
                 <g transform={`translate(110 ${250 + 40 * tagDrop}) rotate(${10 * Math.sin((f - t15) / 3) * Math.exp(-(f - t15) / 20)})`}>
                   <line x1={0} y1={-40 * tagDrop} x2={0} y2={0} stroke={INK} strokeWidth={2.5} />
-                  <rect x={-96} y={0} width={192} height={50} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
+                  <rect x={-108} y={0} width={216} height={50} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
                   <text x={0} y={34} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>OFF BY 3.1%</text>
                 </g>
               )}
