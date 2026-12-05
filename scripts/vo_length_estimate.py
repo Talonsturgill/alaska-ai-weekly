@@ -108,13 +108,130 @@ def solve(points):
     return (swy * sss - ssy * sws) / det, (sww * ssy - sws * swy) / det
 
 
-def model(runs=RUNS):
-    """(per_word, per_sentence, points, source)."""
+# THE PACE LINE MOVES THE RATE (machine pass 2026-12-05; queue words-band-misfit-short-pace and
+# short-format-first-reads). The archive fit is 48 two-minute films and 3 short ones, so its shape is
+# a two-minute read. Under the 43 s Pace line ("SHORT PIECE, UNDER ONE MINUTE, about forty-three
+# seconds") Sulafat read slower per word than that shape: the fit said 44.2 s for 104 words and the
+# takes ran 46.6 to 51.8 s, 98 words ran 45.2 to 50.3 s, and only 94 words landed in band. Five synth
+# rounds went on a words band (94 to 104) derived from the two-minute shape. So the shape is kept and
+# SCALED by one factor, least squares over every take read with the CURRENT Pace line: shipped films
+# whose vo_direction.json names the same "about N seconds" as the line vo_synth_gemini builds from
+# config/state.yaml today, plus the measured takes below that a run rejected and only recorded in the
+# queue. One factor, not a refit, because a handful of takes can't hold two coefficients. A Pace line
+# change empties the matched set and the plain archive fit returns until MIN_PACE_TAKES are read.
+# (words, sentences, seconds, pace seconds, note). Rejected takes of a shipped film, measured by its run.
+PACE_TAKES = [
+    (104, 8, 46.6, 43, "2026-12-05 round 1 low take (queue words-band-misfit-short-pace)"),
+    (104, 8, 51.8, 43, "2026-12-05 round 1 high take"),
+    (98, 8, 45.2, 43, "2026-12-05 trimmed script, low take"),
+    (98, 8, 50.3, 43, "2026-12-05 trimmed script, high take"),
+    (94, 8, 40.6, 43, "2026-12-05 delivered round, other in-band take"),
+    (94, 8, 45.8, 43, "2026-12-05 delivered round, rejected take (WER)"),
+]
+# Sentences are 8 for every 12-05 take: the script kept its eight lines through each trim
+# (vo_patch_lines replaces a line in its slot). A sentence costs about half a second, so a miscount
+# of one moves a take's prediction far less than the 5 s spread between takes of one script.
+MIN_PACE_TAKES = 4
+
+_UNITS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen".split())}
+_TENS = {w: 10 * i for i, w in enumerate(
+    "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "_"}
+
+
+def words_to_int(phrase):
+    """'one hundred and fifteen' -> 115, 'forty-three' -> 43, '43' -> 43; None when not a number."""
+    phrase = phrase.strip().lower()
+    if phrase.isdigit():
+        return int(phrase)
+    total, cur, seen = 0, 0, False
+    for tok in re.split(r"[\s-]+", phrase):
+        if tok in ("", "and"):
+            continue
+        if tok in _UNITS:
+            cur += _UNITS[tok]
+        elif tok in _TENS:
+            cur += _TENS[tok]
+        elif tok == "hundred":
+            cur = max(cur, 1) * 100
+        else:
+            return None
+        seen = True
+    return total + cur if seen else None
+
+
+_PACE_RE = re.compile(r"THIS IS A [A-Z ]+?PIECE(?:, UNDER ONE MINUTE)?, about ([a-z0-9 -]+?) seconds")
+
+
+def pace_seconds_of(text):
+    """The seconds a Pace line names ('... PIECE, about forty-three seconds'), or None."""
+    m = _PACE_RE.search(re.sub(r"\s+", " ", text.replace("\\n", " ")))
+    return words_to_int(m.group(1)) if m else None
+
+
+def current_pace_seconds():
+    """The seconds named by the Pace line the synth would send today, built from state.yaml."""
+    try:
+        import yaml
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import vo_synth_gemini as _g
+        d = yaml.safe_load(open(STATE)) or {}
+        band_ = d.get("dispatch_seconds_band") or [None]
+        return pace_seconds_of(_g._pace_line(float(d["dispatch_target_seconds"]),
+                                             float(band_[0]) if band_[0] is not None else None))
+    except Exception:
+        return None
+
+
+def pace_points(runs=RUNS, pace=None):
+    """[(words, sentences, seconds, label)] for every take read with the Pace line naming `pace`."""
+    pace = current_pace_seconds() if pace is None else pace
+    if pace is None:
+        return []
+    out = []
+    for w, n, sec, d in archive_points(runs):
+        try:
+            text = open(os.path.join(runs, d, "vo_direction.json")).read()
+        except OSError:
+            continue
+        if pace_seconds_of(text) == pace:
+            out.append((w, n, sec, d))
+    out += [(w, n, sec, note) for w, n, sec, ps, note in PACE_TAKES if ps == pace]
+    return out
+
+
+def pace_scale(a, b, pts):
+    """Least squares factor k for seconds = k * (a * words + b * sentences)."""
+    pp = sum((a * w + b * n) ** 2 for w, n, *_ in pts)
+    return sum((a * w + b * n) * y for w, n, y, *_ in pts) / pp if pp else 1.0
+
+
+def pace_backtest(a, b, pts):
+    """Leave-one-out (MAE, mean signed error) of the scaled model over the matched takes."""
+    errs = []
+    for i, p in enumerate(pts):
+        k = pace_scale(a, b, pts[:i] + pts[i + 1:])
+        errs.append(k * (a * p[0] + b * p[1]) - p[2])
+    return sum(abs(e) for e in errs) / len(errs), sum(errs) / len(errs)
+
+
+def model(runs=RUNS, pace=None):
+    """(per_word, per_sentence, points, source). `points` is the archive behind the SHAPE; the scale
+    for the current Pace line, when there are enough takes read with it, is folded into the two
+    coefficients and named in `source`."""
     pts = archive_points(runs)
-    if len(pts) >= MIN_ARCHIVE:
-        return (*solve(pts), pts, f"{len(pts)} shipped films in runs/")
-    a, b = solve(POINTS)
-    return a, b, list(POINTS), f"{len(POINTS)} fallback synths (2026-08-09)"
+    if len(pts) < MIN_ARCHIVE:
+        a, b = solve(POINTS)
+        return a, b, list(POINTS), f"{len(POINTS)} fallback synths (2026-08-09)"
+    a, b = solve(pts)
+    source = f"{len(pts)} shipped films in runs/"
+    pp = pace_points(runs, pace)
+    if len(pp) >= MIN_PACE_TAKES:
+        k = pace_scale(a, b, pp)
+        a, b = a * k, b * k
+        source += f", scaled x{k:.3f} on {len(pp)} takes read with the current Pace line"
+    return a, b, pts, source
 
 
 def backtest(points):
@@ -290,6 +407,18 @@ def self_test() -> int:
         print(f"  leave-one-out: MAE {mae:.1f} s, bias {bias:+.1f} s")
         if abs(bias) > MAX_BIAS_S or mae > MAX_MAE_S:
             bad.append(f"backtest bias {bias:+.1f} s / MAE {mae:.1f} s outside {MAX_BIAS_S:g} / {MAX_MAE_S:g}")
+        sa, sb = solve(pts)
+        pp = pace_points()
+        if len(pp) >= MIN_PACE_TAKES:
+            pmae, pbias = pace_backtest(sa, sb, pp)
+            raw = sum(sa * p[0] + sb * p[1] - p[2] for p in pp) / len(pp)
+            print(f"  current Pace line ({current_pace_seconds()} s): {len(pp)} takes, unscaled bias {raw:+.1f} s, "
+                  f"scaled leave-one-out MAE {pmae:.1f} s, bias {pbias:+.1f} s")
+            if abs(pbias) > MAX_BIAS_S or pmae > MAX_MAE_S:
+                bad.append(f"pace-scaled backtest bias {pbias:+.1f} s / MAE {pmae:.1f} s outside "
+                           f"{MAX_BIAS_S:g} / {MAX_MAE_S:g}")
+        else:
+            print(f"  current Pace line: {len(pp)} matched takes, under {MIN_PACE_TAKES}; archive shape unscaled")
         lo, hi, wlo, whi = band()
         dens = sorted(p[1] / p[0] for p in pts)[len(pts) // 2]
         at_lo, at_hi = (per_word + per_sentence * dens) * wlo, (per_word + per_sentence * dens) * whi
@@ -310,6 +439,19 @@ def self_test() -> int:
             bad.append("gap forecast does not rise with breaks per word")
         if fd and not fd[2] > 0:
             bad.append("a break-dense script over the aim names no breaks to merge")
+    for phrase, want in (("forty-three", 43), ("one hundred and fifteen", 115), ("fifty-five", 55), ("43", 43),
+                         ("purple", None)):
+        if words_to_int(phrase) != want:
+            bad.append(f"words_to_int({phrase!r}) is not {want}")
+    try:
+        import vo_synth_gemini as _g
+        if pace_seconds_of(_g._pace_line(43.0, 40.0)) != 43 or pace_seconds_of(_g._pace_line(120.0, 112.0)) != 115:
+            bad.append("pace_seconds_of does not read back the seconds _pace_line names")
+    except ImportError:
+        pass
+    k = pace_scale(0.4, 0.5, [(100, 10, 49.5, ""), (90, 9, 44.55, "")])
+    if abs(k - 1.1) > 1e-9:
+        bad.append("pace_scale does not reproduce an exact factor")
     a0, b0 = fit_line([(1, 0.1, ""), (3, 0.3, "")])
     if abs(a0) > 1e-9 or abs(b0 - 0.1) > 1e-9:
         bad.append("fit_line does not reproduce an exact line")

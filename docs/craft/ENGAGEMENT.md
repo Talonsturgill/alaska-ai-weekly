@@ -175,7 +175,7 @@ piece long enough to reach them; their gates are length-derived, so a short boar
 long enough to trip them. Plan of record: `docs/craft/SHORT_FORMAT.md`.
 
 **A. SHORT BY THE SCRIPT, NEVER BY THE PICTURE OR THE READ.** The length comes out of the words
-(94 to 104, `config/state.yaml`). The beat cadence (median 2.5 to 4s, never over 5s), the shot
+(86 to 94, `config/state.yaml`). The beat cadence (median 2.5 to 4s, never over 5s), the shot
 length (about 8 to 11s each, 4 to 6 shots), the sfx density (one event per 7.5s), the render
 settings, the voice, the captions and the hook rule are exactly what they were at two minutes.
 A short film that got short by holding frames, thinning the sound or reading faster has lost

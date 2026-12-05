@@ -53,6 +53,14 @@ class ShortFormatTest(unittest.TestCase):
         self.assertGreaterEqual(rate * wlo, lo)
         self.assertLessEqual(rate * whi, hi)
 
+    def test_estimate_reads_the_pace_line_the_synth_sends(self):
+        """The rate is scaled to takes read with the CURRENT Pace line (2026-12-05: the two-minute
+        shape under-read the 43 s line by 4.4 s and cost five synth rounds)."""
+        st = _state()
+        self.assertEqual(vo_length_estimate.current_pace_seconds(), round(float(st["dispatch_target_seconds"])))
+        line = vs._pace_line(120.0, 112.0)
+        self.assertEqual(vo_length_estimate.pace_seconds_of(line), 115)
+
     def test_pace_line_names_the_short_format(self):
         st = _state()
         line = vs._pace_line(float(st["dispatch_target_seconds"]), float(st["dispatch_seconds_band"][0]))
