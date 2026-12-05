@@ -333,7 +333,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const [b2x, b2y] = akProject(-141, 60.4, {x: AKX, y: AKY, w: AKW});
   return (
     <Frame p={p} cam={cam} bg={C.housing} overlay={<>
-        <Plate x={540} text="FISH AND GAME MARKED 107,527 CARIBOU" y={1250} size={34} tone="dark" p={1 - ease(f, t2 - 4, 6)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
+        <Plate x={540} text="FISH AND GAME · 107,527 DOTS" y={1250} size={38} tone="dark" p={1 - ease(f, t2 - 4, 6)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="IN SURVEY PHOTOS" y={1250} size={34} tone="plate" p={ease(f, t2 - 2, 8) * (1 - ease(f, t3 - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="25 PHOTOS · 5 HERDS" y={1250} size={34} tone="plate" p={ease(f, t3 + 4, 8) * (1 - ease(f, t4 - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="FORTYMILE · 13,651 MARKED" y={1250} size={34} tone="hot" p={ease(f, t4, 8)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
@@ -355,7 +355,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
         {grid > 0 && Array.from({length: 25}).map((_, i) => {
           if (i === 0) return null;
           const r = Math.floor(i / 5), c = i % 5;
-          const x = 92 + c * 118, y = 640 + r * 104 - (r === FORTY ? 110 * clamp01((f - t4 + 3) / 10) : 0);
+          const x = 92 + c * 118, y = 640 + r * 104 - (0);
           const k = clamp01((grid * 25 - i * 0.6) / 3);
           return (
             <g key={i} opacity={k} transform={`translate(${x} ${y + 20 * (1 - k)})`}>
@@ -365,7 +365,8 @@ const S1: React.FC<SceneProps> = ({p}) => {
             </g>
           );
         })}
-        {rowOn > 0 && <rect x={78} y={640 + FORTY * 104 - 12 - 110 * clamp01((f - t4 + 3) / 10)} width={5 * 118 + 4} height={128} rx={8} fill="none" stroke={C.orange} strokeWidth={8 * rowOn} opacity={rowOn} />}
+        {rowOn > 0 && <HeldTravel f={f} x={80} y={640 + FORTY * 104 - 8} w={600} h={120} mode="sweep" seed={9} />}
+        {rowOn > 0 && <rect x={78} y={640 + FORTY * 104 - 12} width={5 * 118 + 4} height={128} rx={8} fill="none" stroke={C.orange} strokeWidth={8 * rowOn} opacity={rowOn} />}
         {grid > 0 && (
           <g opacity={grid}>
             <HeldTravel f={f} x={AKX - 10} y={AKY - 10} w={AKW + 20} h={AKW * 0.9} mode="sweep" seed={6}><AlaskaOutline x={AKX} y={AKY} w={AKW} fill="#E9E1C8" stroke={INK} strokeWidth={4} shadow={6} shadowColor="#0E1317" /></HeldTravel>
@@ -381,8 +382,8 @@ const S1: React.FC<SceneProps> = ({p}) => {
           </g>
         )}
         {rowOn > 0 && (
-          <g opacity={rowOn} transform={`translate(${fpx - 150 - 120 * (1 - rowOn)} ${fpy + 120 - 140 * (1 - rowOn)}) rotate(${3 * Math.sin(f / 12) + 12 * (1 - rowOn)})`}>
-            <line x1={150} y1={-120} x2={150} y2={-14} stroke={C.cream} strokeWidth={3} />
+          <g opacity={rowOn} transform={`translate(${Math.min(900, fpx - 20) - 120 * (1 - rowOn)} ${fpy + 120 - 140 * (1 - rowOn)}) rotate(${3 * Math.sin(f / 12) + 12 * (1 - rowOn)})`}>
+            <line x1={20} y1={-120} x2={20} y2={-14} stroke={C.cream} strokeWidth={3} />
             <Lab text="ONE HERD · TWO COUNTRIES" x={0} y={0} size={18} fill={C.cream} />
           </g>
         )}
@@ -484,7 +485,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const stampP = f > t10 && f < t11 - 4 ? Math.sin(Math.PI * cyc) : 0;
   const towers = easeIO(f, t11 - 10, 18);
   const off = clamp01((f - t11 + 4) / 16);
-  const dx = f < t10 ? 540 : lerp(170 + NEW[nIdx].x, 540, clamp01((f - t11 + 10) / 10));
+  const dx = f < t10 ? 540 : lerp(Math.min(760, Math.max(560, 170 + NEW[nIdx].x)), 540, clamp01((f - t11 + 10) / 10));
   const dy = 1150 - drop;
   const OLDX = 160, OLDY = 900;
   return (
@@ -522,7 +523,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
             <SurveyPhoto x={170} y={900} w={760} h={330} seed={33}>
               {NEW.map((c, i) => <AerialCaribou key={i} x={c.x} y={c.y} s={1.1} rot={c.rot} seed={i} dot="lemon" dotP={workK * NEW.length > i ? clamp01((workK * NEW.length - i) * 2) : 0} />)}
             </SurveyPhoto>
-            <g transform="translate(300 932) rotate(-4)">
+            <g transform="translate(300 872) rotate(-4)" opacity={1 - towers}>
               <rect x={-118} y={-22} width={236} height={44} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
               <text x={0} y={8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>NEVER TRAINED ON</text>
             </g>
@@ -531,7 +532,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <HeldTravel f={f} x={160} y={640} w={760} h={560} mode="sweep" seed={3}>
         {towers > 0 && [0, 1].map((i) => {
           const x = i ? 820 : 260;
-          const h = 480 * towers - (i ? 4 * off : 0);
+          const h = 480 * towers - (i ? 12 * off : 0);
           return (
             <g key={i}>
               <ContactShadow cx={x} cy={1180} rx={100} ry={16} opacity={0.4} blur={6} />
@@ -570,7 +571,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const wall = easeIO(f, t13 - 10, 18);
   const pop = (d: number) => {
     const k = clamp01((f - t13 - d) / 10);
-    return k <= 0 ? 0.3 : 0.3 + 0.7 * (k < 0.7 ? (k / 0.7) * 1.15 : 1.15 - 0.15 * ((k - 0.7) / 0.3));
+    return k <= 0 ? 0.001 : (k < 0.7 ? (k / 0.7) * 1.15 : 1.15 - 0.15 * ((k - 0.7) / 0.3));
   };
   const card = clamp01((f - t14) / 12);
   const swing = card > 0 ? 14 * Math.exp(-(f - t14) / 18) * Math.sin((f - t14) / 3) + (f > t15 ? 8 * Math.exp(-(f - t15) / 14) * Math.sin((f - t15) / 2.6) : 0) : 0;
@@ -580,7 +581,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const rockX0 = 560;
   const rockX = lerp(rockX0, 190, wall);
   return (
-    <Frame p={p} bg={C.plaster} cam={() => ({z: lerp(1.75, 1.0, wall), fx: lerp(rockX0, 540, wall), fy: lerp(1030, 900, wall)})} overlay={<>
+    <Frame p={p} bg={C.plaster} cam={() => ({z: lerp(2.0, 1.0, wall), fx: lerp(rockX0, 540, wall), fy: lerp(1000, 900, wall)})} overlay={<>
         <Plate x={540} text="FALSE ALARM" y={1250} size={36} tone="hot" p={ease(f, t12 + 8, 8) * (1 - ease(f, t13 - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="ROCKS · LOGS · SNOW PATCHES · WAVES" y={1250} size={32} tone="plate" p={ease(f, t13, 8) * (1 - ease(f, t14 - 4, 6))} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
         <Plate x={540} text="ANOTHER YEAR · 5 PHOTOS · 1 HERD" y={1250} size={32} tone="plate" p={ease(f, t14 + 4, 8)} /> {/* plate-overlap-ok: sequenced, each retires before the next lands */}
@@ -593,7 +594,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
             {herdLayout(55, 8, 960, 170, {x: 500, y: 90, r: 160}).map((cc) => <AerialCaribou key={cc.k} x={cc.x} y={cc.y} s={1.1} rot={cc.rot} seed={cc.k} dot="lemon" />)}
           </SurveyPhoto>
         </g>
-        <g transform={`translate(0 ${-760 * (1 - wall)})`}>
+        <g>
           <rect x={40} y={430} width={1000} height={690} fill={C.plaster} stroke={INK} strokeWidth={5} />
           {Array.from({length: 8}).map((_, i) => (
             <g key={i}>
@@ -602,9 +603,9 @@ const S4: React.FC<SceneProps> = ({p}) => {
             </g>
           ))}
           <path d="M 120 1060 q 20 -6 40 0 q 10 4 26 -2" stroke={DC.lemon} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8} />
-          <circle cx={790} cy={560} r={7} fill="#5A5A5A" stroke={INK} strokeWidth={3} />
+          <circle cx={540} cy={500} r={7} fill="#5A5A5A" stroke={INK} strokeWidth={3} />
           {card > 0 && (
-            <g transform={`translate(790 ${560 - 200 * (1 - card) * (1 - card)}) rotate(${swing}) scale(1.2)`}>
+            <g transform={`translate(540 ${500 - 200 * (1 - card) * (1 - card)}) rotate(${swing}) scale(1.6)`}>
               <path d="M 0 0 L -90 40 M 0 0 L 90 40" stroke={INK} strokeWidth={3} />
               <rect x={-140} y={40} width={280} height={210} fill="#5E676E" stroke={INK} strokeWidth={6} />
               <rect x={-122} y={58} width={244} height={174} fill="#FBFAF4" stroke={INK} strokeWidth={3} />
@@ -615,9 +616,9 @@ const S4: React.FC<SceneProps> = ({p}) => {
                   </SurveyPhoto>
                 </g>
               ))}
-              <Lab text="CENTRAL ARCTIC" x={0} y={30} size={20} />
+              <Lab text="CENTRAL ARCTIC" x={0} y={246} size={18} />
               {tagDrop > 0 && (
-                <g transform={`translate(110 ${250 + 40 * tagDrop}) rotate(${10 * Math.sin((f - t15) / 3) * Math.exp(-(f - t15) / 20)})`}>
+                <g transform={`translate(0 ${-30 + 34 * tagDrop}) rotate(${10 * Math.sin((f - t15) / 3) * Math.exp(-(f - t15) / 20)}) scale(0.7)`}>
                   <line x1={0} y1={-40 * tagDrop} x2={0} y2={0} stroke={INK} strokeWidth={2.5} />
                   <rect x={-108} y={0} width={216} height={50} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
                   <text x={0} y={34} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>OFF BY 3.1%</text>
@@ -639,8 +640,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </g>
         {wall < 0.3 && (
           <g opacity={1 - clamp01(wall * 3.4)}>
-            <Dauber f={f} x={rockX - 20} y={lineY - 70 - 60 * (1 - dabSq) + 60} scale={0.8} press={dabSq * 0.9} mood={dab > 0.5 ? 'proud' : 'focused'}
-              look={0.2} lookY={1} lift={0} cues={[t12, t13]} seed={5} />
+            <Dauber f={f} x={rockX - 20} y={lineY - 70 - 60 * (1 - dabSq) + 60} scale={0.8} press={dabSq * 0.9} mood={f > t12 + 26 ? 'sheepish' : dab > 0.5 ? 'proud' : 'focused'}
+              look={f > t12 + 26 ? -0.8 : f > t12 + 14 ? 0.7 : 0.2} lookY={f > t12 + 14 ? 0 : 1} lift={0} bow={0.4 * clamp01((f - t12 - 16) / 8)} cues={[t12, t12 + 14, t12 + 26, t13]} seed={5} />
           </g>
         )}
         <Near f={f} v={1} bench />

@@ -22,11 +22,11 @@ ROCKY = "ROCKY, an oval lichen boulder the size and shape of a caribou from the 
 PHOTO = "a lit summer tundra survey photo, caribou seen from above as soft brown ovals with pale rumps"
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
- (1, 0, 0.0, "pop", "caribou inside " + PHOTO + ", seen up close at caribou scale", "take orange dots one by one as a dot hovers over " + ROCKY + " beside them, wavers, and skips him", "smug", "FISH AND GAME MARKED 107,527 CARIBOU", "Rocky watches the dot pass him by", ""),
+ (1, 0, 0.0, "pop", "caribou inside " + PHOTO + ", seen up close at caribou scale", "take orange dots one by one as a dot hovers over " + ROCKY + " beside them, wavers, and skips him", "smug", "FISH AND GAME · 107,527 DOTS", "Rocky watches the dot pass him by", ""),
  (19, 0, W("thousand"), "whirr", "the camera", "pulls up out of the photo as the orange ripple races across its whole herd and a steel odometer with orange trim spins its digits", "steady", "107,527", "the caribou keep grazing under their dots", ""),
  (2, 0, W("survey"), "ratchet", "the steel odometer", "locks on 107,527 with a hard stop beside the whole photo on a graphite light table lit from below", "steady", "IN SURVEY PHOTOS", "one caribou glances up at its dot and goes back to grazing", ""),
  (3, 1, 0.0, "whoosh", "the survey photo", "shrinks into one tile of a 5 by 5 contact sheet of 25 lit photos while an Alaska outline with five herd pins inks on beside it", "curious", "25 PHOTOS · 5 HERDS", "Rocky's oval stays in his tile's corner, still undotted", ""),
- (4, 1, W("photos."), "click", "the Fortymile pin on the Alaska outline", "pulses orange as the Yukon border inks in beside it and the Fortymile row of five tiles lights", "steady", "FORTYMILE · 13,651 MARKED", "a small tag on the pin reads ONE HERD · TWO COUNTRIES", ""),
+ (4, 1, W("photos."), "click", "the Fortymile pin on the Alaska outline", "pulses orange as the Yukon border inks in beside it and the Fortymile row of five tiles lights in place", "steady", "FORTYMILE · 13,651 MARKED", "a small tag on the pin reads ONE HERD · TWO COUNTRIES", ""),
  (5, 2, 0.0, "drone", "a cream bush plane on wheels with teal trim and a survey pod under its belly", "crosses summer tundra and a far Alaska range at survey height, its shadow sliding over the ground", "steady", "ABOUT 450 M UP", "the pod's lens blinks", ""),
  (6, 2, W("slow"), "rustle", "a survey photo", "unspools from the pod like a receipt past the bottom of the frame while a small faced steel tally counter on the tundra clicks frantically and sweats", "strained", "UP TO 25,000 x 25,000 PIXELS", "the tally counter dabs its brow", ""),
  (8, 3, 0.0, "boing", DOT, "drops onto a cool white lab bench beside a Sherbrooke pennant as the unspooled photo, still wearing its orange dots, lands on the bench", "eager", "UNIVERSITE DE SHERBROOKE · QUEBEC", "the pennant flutters", ""),
@@ -103,7 +103,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "angle": json.loads((OUT / "angle.json").read_text()),
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
         "hook": {"pattern": "in-medias-res", "frame1": "Inside a lit summer tundra survey photo at caribou scale, orange dots already landing on calm caribou by 0.3 s and one dot wavering over Rocky, a caribou-shaped lichen boulder, then skipping him, the headline burned in",
-                 "headline": "FISH AND GAME MARKED 107,527 CARIBOU", "name": "FISH AND GAME", "motion_by_s": 0.3,
+                 "headline": "FISH AND GAME · 107,527 DOTS", "name": "FISH AND GAME", "motion_by_s": 0.3,
                  "loopback": "Frame 1 is Rocky skipped by a dot among dotted caribou, close; the last shot pushes in tight on Rocky in the same photo as a person's pencil lifts the machine's dot off him, undotted again."},
         "open_loop": {"plant_t": round(b_at(1), 3), "pay_t": b_at(17), "plant_glow_s": 0.5, "plant_sfx": "pop",
                       "what": "Why did the dot skip that caribou? Planted when an orange dot wavers over Rocky and passes him by; paid when the machine dots him like a caribou and a person's pencil lifts that dot off as the VO says a person still has to confirm the count."},
