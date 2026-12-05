@@ -1176,8 +1176,8 @@ because build_scenes.py adds the tail and the 12.3 s end credits (the owner's 10
 which never goes down). So the voice targets 43 seconds in an accepted band of 40 to 45 seconds,
 and the delivered film, credits included, lands about 56 to 58 s and never over
 `dispatch_delivered_max_seconds` (59.9). build_scenes.py refuses a longer film and ship_gate.py
-measures the master. Read the words band out of config/state.yaml, never from prose (94 to 104
-words on 2026-12-04, derived from the archive fit in scripts/vo_length_estimate.py). Exceeding the band costs a trim and
+measures the master. Read the words band out of config/state.yaml, never from prose (86 to 94
+words on 2026-12-05, derived from the archive fit in scripts/vo_length_estimate.py, scaled to the takes read with the current Pace line). Exceeding the band costs a trim and
 a re-synth. Do NOT plan from a words-per-minute figure, and NEVER make it short by speeding up the
 read, cutting the render or thinning the picture: the length comes out of the SCRIPT. Run
 `python3 scripts/vo_length_estimate.py` on the script before any synth.
@@ -1413,7 +1413,11 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   The editor also reads the first two and last two lines TOGETHER (12-02): the hook's verb and the
   outro's verb must describe the same act ("approved AI tools" against "approved the contract, not
   those rules" was a cut-1 editor flag after 0F passed), and `--stamp` refuses a count phrased two ways
-  at the ends ("Eight yes, none no" against "Eight yeas, zero nays").
+  at the ends ("Eight yes, none no" against "Eight yeas, zero nays"). It also refuses a line that breaks
+  its cited claim's `requires` (12-05: "counted" where c6 said "say Fish and Game marked them"): a quoted
+  `never 'X'` phrase on a citing line, or a short `say W` phrase no citing line carries. A required phrase
+  the editor reads as said another way goes in `editor_vo.json` `wording_waivers` {claim id: reason};
+  a banned phrase is never waived.
 
 ## PHASE 5: BUILD (Remotion + voice + aligned captions)  (`run_cost.py phase voice`, then `build`)
 

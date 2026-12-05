@@ -1,15 +1,15 @@
 {
   "last_pass": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "shipped": [
-      "music-pool-ignores-recency: get_music pool_pick draws only tracks unplayed in 30 days (from runs/*/music_credit.json, 53 beds) while any remain, else the longest ago; recent_bed_moods now reads the real record",
-      "heldtravel-cast-smudge (repeat 1): held_beat_check flags cast as well as sweep and shadow on paper and pale-paper props, and the remedy is HeldProp kind rest sheen 0; the 12-01 advice marked superseded",
-      "held-beat-symmetric-motion: the BOOKEND remedy says the action must be monotonic across the frame 1 to frame 8 window",
-      "vo-pause-share-over-aim (partly): vo_length_estimate forecasts gap share from breaks per 100 words and says how many breaks to merge"
+      "words-band-misfit-short-pace: vo_length_estimate scales the archive shape to takes read with the current Pace line (x1.106 on 7 takes, leave-one-out MAE 2.7 s, bias 0.0 s); words band 86-94 in config/state.yaml and the craft docs",
+      "pyav-19-breaks-faster-whisper: vo_synth_gemini decodes a wav through faster_whisper before any key or paid take and stops with the setup_env remedy (tests/test_vo_decode_preflight.py)",
+      "panel-verb-vs-0f-verb: editor_vo_check --stamp refuses a line that breaks its cited claim's never 'X' or short 'say W' requirement, with wording_waivers for a phrase said another way"
     ],
-    "escalated": [
-      "gate0-critic-rounds cap (owner decision, still open, repeat 16)",
-      "caption-scorer-hair-under-bar (owner decision, still open)"
+    "left_queued": [
+      "static-credits-dead-tail",
+      "gate0-critic-rounds (owner decision)",
+      "test-argv-and-clock-failures"
     ]
   },
   "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py."

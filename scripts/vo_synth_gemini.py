@@ -602,6 +602,45 @@ def _require_checked_transcript(lines, prompt):
             "No Gemini call was made.")
 
 
+def _decode_preflight():
+    """DECODE A WAV THROUGH FASTER-WHISPER BEFORE A TAKE IS PAID FOR (machine pass 2026-12-05; queue
+    pyav-19-breaks-faster-whisper). 12-05 paid for three takes and then died in the soundcheck with
+    "TypeError: open() got an unexpected keyword argument 'metadata_errors'": PyAV 19 dropped the
+    argument faster-whisper 1.2.1's decode_audio passes to av.open. setup_env.sh pins av below 19, but
+    an environment that skipped it or upgraded after it still reaches the paid step. This decodes a
+    quarter second of silence the same way the soundcheck and the aligner do, and stops with the
+    remedy when that path is broken, before any key is read."""
+    import tempfile
+    import wave
+    fd, path = tempfile.mkstemp(suffix=".wav", prefix="vo_preflight_")
+    os.close(fd)
+    try:
+        with wave.open(path, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(16000)
+            w.writeframes(b"\x00\x00" * 4000)
+        try:
+            from faster_whisper.audio import decode_audio
+            got = decode_audio(path, sampling_rate=16000)
+        except Exception as e:  # noqa: BLE001 -- any failure here is a broken soundcheck path
+            try:
+                import av
+                avv = av.__version__
+            except Exception:
+                avv = "missing"
+            raise SystemExit(
+                f"vo_synth_gemini: faster-whisper can't decode a wav ({type(e).__name__}: {e}; PyAV {avv}). "
+                "The soundcheck and the aligner would crash AFTER the takes are paid for. Run "
+                "`bash scripts/setup_env.sh` (it pins av>=13,<19 and installs faster_whisper), then rerun. "
+                "No Gemini call was made.")
+        if len(got) < 3000:
+            raise SystemExit(f"vo_synth_gemini: faster-whisper decoded {len(got)} samples of a 4000-sample wav; "
+                             "run `bash scripts/setup_env.sh` and rerun. No Gemini call was made.")
+    finally:
+        os.unlink(path)
+
+
 def main():
     # --help and --dry-run (machine pass 2026-11-12, queue item vo-synth-has-no-help): on 11-04
     # `vo_synth_gemini.py --help` ran a real synth and had to be killed. Any unknown flag now stops
@@ -672,6 +711,7 @@ def main():
     for _f in _fixes:
         print(f"  !! PROMPT REPAIRED: {_f}")
     _require_checked_transcript(lines, prompt)
+    _decode_preflight()
     if dry:
         print(prompt)
         print(f"vo_synth_gemini --dry-run: {len(lines)} lines pass the precheck; no Gemini call was made.")

@@ -28,6 +28,11 @@ on "Eight yeas, zero nays", the editor flagged it at the panel after Gate 0F had
 and a listener hears two different tallies. A tally is a quantity (a number word, a digit, none,
 zero, all) directly before a vote word (yes, yea, aye, no, nay and their plurals). When the first two
 and the last two lines both carry tallies, their quantity words and vote words must match.
+
+--stamp also refuses a line that breaks the `requires` of a claim it cites (machine pass 2026-12-05,
+queue panel-verb-vs-0f-verb): a quoted never 'X' phrase on a citing line, or a short "say W" phrase
+that no citing line carries. An editor who reads a required phrase as said another way records why in
+editor_vo.json "wording_waivers": {"c6": "..."}; a banned phrase is never waived.
 """
 import hashlib
 import json
@@ -66,6 +71,93 @@ def bookend_tallies(script):
     return (f"the opening says the count as '{say(a)}' and the close as '{say(b)}': a listener hears two tallies. "
             f"Phrase it the same way at both ends (one quantity word and one vote word each), then re-read and stamp")
 
+
+# THE CLAIM'S OWN WORDING RULES, CHECKED AT THE STAMP (machine pass 2026-12-05; queue
+# panel-verb-vs-0f-verb). On 12-05 Gate 0F chose "counted" to pair the hook with the outro, and the
+# film editor then hard-blocked it at the panel because claim c6 says "say Fish and Game marked them";
+# a VO patch and a re-read fixed what the stamp could have refused. A claim's `requires` already
+# carries the wording the fact-check settled, in two shapes this reads mechanically:
+#   never 'X' (or 'Y')   a quoted phrase no line citing that claim may say
+#   say W (or V)         a short phrase (up to four words) at least one line citing it must say
+# Anything longer or conditional ("say only what was tested", "say 'X' if voiced") stays the
+# editor's read. Lines map to claims through vo_script.json's per-line `claims`, by index.
+_QUOTED = re.compile(r"(?<![A-Za-z])['\"]([^'\"]+?)['\"](?![A-Za-z])")
+_SAY = re.compile(r"(?:^|[;,.]\s*)say\s+([^,;.]+)", re.I)
+_SAY_SKIP = re.compile(r"^(only|so|what|which|whether|how|that|it\b|nothing)|\bif\b|\bon screen\b|['\"]", re.I)
+_SAY_TRIM = re.compile(r"\s+(as the paper does|as the source does|them|it|so)$", re.I)
+_STOP = {"a", "an", "the", "to", "of", "and", "has", "have", "been", "is", "was", "it", "them", "in", "on"}
+
+
+def _words(t):
+    return re.findall(r"[a-z0-9]+(?:['-][a-z0-9]+)*", t.lower())
+
+
+def _has(line, phrase):
+    """The exact phrase, as whole words."""
+    return re.search(r"(?<![a-z0-9'-])" + re.escape(" ".join(_words(phrase))) + r"(?![a-z0-9'-])",
+                     " ".join(_words(line))) is not None
+
+
+def _says(line, phrase):
+    """Every content word of the phrase is in the line ("set ... to start" says "set to start")."""
+    need = [w for w in _words(phrase) if w not in _STOP] or _words(phrase)
+    have = set(_words(line))
+    return bool(need) and all(w in have for w in need)
+
+
+def wording_rules(requires):
+    """(banned phrases, [required alternatives]) parsed from one claim's requires list."""
+    banned, required = [], []
+    for r in requires or []:
+        if not isinstance(r, str):
+            continue
+        for seg in re.split(r";|\.\s", r):
+            masked = _QUOTED.sub(lambda m: "'" + "x" * len(m.group(1)) + "'", seg)   # a never inside a quote is not a rule
+            m = re.search(r"\bnever\b", masked, re.I)
+            if m:
+                banned += [q.group(1).strip() for q in _QUOTED.finditer(seg) if q.start() > m.start() and q.group(1).strip()]
+        for m in _SAY.finditer(r):
+            phrase = re.split(r"\s+never\b", m.group(1).strip(), flags=re.I)[0].strip(" .")
+            if not phrase or _SAY_SKIP.search(phrase) or phrase.isupper():   # caps name an on-screen card
+                continue
+            phrase = _SAY_TRIM.sub("", phrase)
+            alts = [a.strip() for a in re.split(r"\s+or\s+", phrase) if a.strip()]
+            if alts and all(len(a.split()) <= 4 for a in alts):
+                required.append(alts)
+    return banned, required
+
+
+def wording_findings(script, vo_script, claims, waivers=None):
+    """Messages for lines that break a cited claim's settled wording; [] when clean or unmappable.
+    `waivers` ({claim id: reason}, from editor_vo.json `wording_waivers`) excuses a REQUIRED phrase the
+    editor read as said another way; a banned phrase is never waived."""
+    lines = [ln.strip() for ln in script.splitlines() if ln.strip()]
+    rows = (vo_script or {}).get("lines") if isinstance(vo_script, dict) else None
+    if not rows or len(rows) != len(lines):
+        return []
+    waivers = {k: v for k, v in (waivers or {}).items() if isinstance(v, str) and v.strip()}
+    by_id = {c.get("id"): c for c in ((claims or {}).get("claims") or []) if isinstance(c, dict)}
+    cited = {}
+    for i, row in enumerate(rows):
+        for cid in (row.get("claims") or []) if isinstance(row, dict) else []:
+            cited.setdefault(cid, []).append(i)
+    out = []
+    for cid, idx in cited.items():
+        banned, required = wording_rules((by_id.get(cid) or {}).get("requires"))
+        for b in banned:
+            for i in idx:
+                if _has(lines[i], b):
+                    out.append(f"line {i} cites {cid}, whose requires says never '{b}', and the line says it")
+        if cid in waivers:
+            continue
+        for alts in required:
+            if not any(_says(lines[i], a) for i in idx for a in alts):
+                out.append(f"{cid} requires 'say {' or '.join(alts)}', and no line citing it (line(s) "
+                           f"{', '.join(map(str, idx))}) does; use those words, or if the editor reads it as "
+                           f"said another way, record why in editor_vo.json wording_waivers {{\"{cid}\": \"...\"}}")
+    return out
+
+
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(REPO, "out", "dispatch")
 REMEDY = ("give the editor agent vo_script.txt and claims.json (wording against each cited claim: "
@@ -94,6 +186,16 @@ def stamp(out=OUT):
         why = None
     if why:
         return 1, f"editor_vo_check: not stamped, {why}"
+    try:
+        found = wording_findings(open(os.path.join(out, "vo_script.txt")).read(),
+                                 json.load(open(os.path.join(out, "vo_script.json"))),
+                                 json.load(open(os.path.join(out, "claims.json"))),
+                                 rec.get("wording_waivers"))
+    except (OSError, ValueError):
+        found = []
+    if found:
+        return 1, ("editor_vo_check: not stamped, the script breaks a cited claim's settled wording: "
+                   + " | ".join(found))
     rec["script_sha256"] = _sha(os.path.join(out, "vo_script.txt"))
     rec["claims_sha256"] = _sha(os.path.join(out, "claims.json"))
     with open(rp, "w") as fh:
@@ -156,7 +258,37 @@ def _self_test():
             bad.append("a vote word is not the next tally's quantity")
         if tallies("No member questions, no source ties it") != []:
             bad.append("'no member' is not a tally")
-    print("editor_vo_check self-test:", "FAIL " + "; ".join(bad) if bad else "PASS (10 cases)")
+        # 12-05: Gate 0F chose "counted"; claim c6 says "say Fish and Game marked them"
+        claims = {"claims": [
+            {"id": "c6", "requires": ["never 'staff' or 'by hand' as a stated fact; say Fish and Game marked them"]},
+            {"id": "c2", "requires": ["Verbatim phrase 'a desk that never sleeps', attribute on screen"]},
+            {"id": "c9", "requires": ["say PROPOSED", "say per NOAA on screen", "say only what was tested"]}]}
+        json.dump(claims, open(os.path.join(d, "claims.json"), "w"))
+        rows = {"lines": [{"idx": 0, "claims": ["c6"]}, {"idx": 1, "claims": ["c2"]}, {"idx": 2, "claims": ["c9"]}]}
+        json.dump(rows, open(os.path.join(d, "vo_script.json"), "w"))
+        body = "\nHe calls it a desk that never sleeps.\nThe model was tested.\n"
+        open(os.path.join(d, "vo_script.txt"), "w").write("Fish and Game counted every caribou." + body)
+        json.dump({"ship": True, "findings": []}, open(os.path.join(d, "editor_vo.json"), "w"))
+        if stamp(d)[0] != 1:
+            bad.append("'counted' where the claim says 'say Fish and Game marked them' must not stamp")
+        open(os.path.join(d, "vo_script.txt"), "w").write("Fish and Game marked every caribou." + body)
+        if stamp(d)[0] != 0:
+            bad.append("the claim's own verb should stamp (caps, on-screen and 'say only' rules are not phrases)")
+        open(os.path.join(d, "vo_script.txt"), "w").write("Fish and Game staff marked every caribou." + body)
+        if stamp(d)[0] != 1:
+            bad.append("a quoted never phrase ('staff') on a citing line must not stamp")
+        open(os.path.join(d, "vo_script.txt"), "w").write("Fish and Game counted every caribou." + body)
+        json.dump({"ship": True, "findings": [], "wording_waivers": {"c6": "counted is the same act here"}},
+                  open(os.path.join(d, "editor_vo.json"), "w"))
+        if stamp(d)[0] != 0:
+            bad.append("an editor waiver with a reason should excuse a required phrase")
+        open(os.path.join(d, "vo_script.txt"), "w").write("Fish and Game staff counted every caribou." + body)
+        if stamp(d)[0] != 1:
+            bad.append("a waiver must never excuse a banned phrase")
+        open(os.path.join(d, "vo_script.json"), "w").write('{"lines": [{"idx": 0, "claims": ["c6"]}]}')
+        if stamp(d)[0] != 0:
+            bad.append("a vo_script.json that does not map line for line is skipped, not guessed")
+    print("editor_vo_check self-test:", "FAIL " + "; ".join(bad) if bad else "PASS (16 cases)")
     return 1 if bad else 0
 
 
