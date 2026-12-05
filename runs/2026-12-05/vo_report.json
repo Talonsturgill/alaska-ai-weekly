@@ -1,0 +1,70 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 0,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.995,
+    "heard": "Fish and Game counted 107,527 caribou in survey photos, each one a dot in 25 hand-picked photos. Photos that big are slow to count by hand. So researchers in Quebec trained a machine on Fish and Game's dots. On held back photos, its total came within a tenth of a percent of Fish and Game's count. Its false alarms are often rocks, logs, snow patches, and waves. Its only other year test was five photos of one herd. The authors say a person still has to confirm the count.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.01,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 4.79,
+        "voiced_frac": 0.51,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 43.72,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 43.72,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 10,
+    "seconds": 7.34,
+    "runtime_s": 43.24,
+    "share": 0.1698,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.14
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.964,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": false,
+      "score": 0.959,
+      "diagnosis": "WORDS: WER 0.082 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are directed names, run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

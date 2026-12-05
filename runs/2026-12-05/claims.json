@@ -1,0 +1,216 @@
+{
+ "run_date": "2026-12-05",
+ "fact_check_verdict": "PASS WITH FIXES. One adversarial validator read the Frontiers paper in full and the ADF&G December 3rd release live (second source Must Read Alaska, December 4th, which echoes the release). Fixes: c1 'signed on December 3rd' to 'announced' (no signing date given); c2 matched to 'regularly moves between'; c3 'floatplane' cut, past tense; c6 scoped to 25 hand-picked photos and 'staff' and 'by hand' dropped; c7 'five Fortymile photos'; c9 never 'best model'; c11 'false alarms' not 'mistakes'. Added c13 (the other-year test was five Central Arctic photos) and c14 (human review still necessary). Nothing in the paper says Fish and Game uses the model; nothing in the release mentions AI.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "On December 3rd, Alaska Fish and Game and the Yukon government announced an agreement to share information and cooperate on managing the Fortymile caribou herd.",
+   "on_screen": "FORTYMILE HERD \u00b7 ALASKA + YUKON \u00b7 DECEMBER 3RD",
+   "source": "https://www.adfg.alaska.gov/index.cfm?adfg=pressreleases.pr&release=2026_12_03",
+   "second_source": "https://mustreadalaska.com/alaska-fish-game-and-government-of-yukon-formalize-international-management-of-fortymile-caribou-herd/",
+   "verbatim_source": "\"have signed an agreement to formalize international cooperation and management of the Fortymile caribou herd\" and \"establishes a framework for information sharing, coordination and collaboration amongst the two governments\"",
+   "requires": [
+    "announced December 3rd (release date); never 'signed on December 3rd'",
+    "it does not alter existing rights, authorities or decision-making processes; never a treaty or a hunt rule",
+    "never say the agreement mentions AI, counting or imagery"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "The Fortymile herd regularly moves between Alaska and Yukon.",
+   "on_screen": "ONE HERD \u00b7 TWO COUNTRIES",
+   "source": "https://www.adfg.alaska.gov/index.cfm?adfg=pressreleases.pr&release=2026_12_03",
+   "second_source": "https://mustreadalaska.com/alaska-fish-game-and-government-of-yukon-formalize-international-management-of-fortymile-caribou-herd/",
+   "verbatim_source": "\"The Fortymile caribou herd is a shared transboundary caribou herd that regularly moves between Alaska and Yukon\"",
+   "requires": []
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "Fish and Game's summer surveys photographed caribou herds from a Beaver plane, about 450 meters up.",
+   "on_screen": "ABOUT 450 M UP",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "\"Aerial imagery was acquired by three Phase One iXM-100 cameras (Phase One A/S, Copenhagen, Denmark) mounted on a DeHavilland Beaver aircraft, and the flight altitude was approximately 450 meters for both 2017 and 2019 surveys.\" and \"extensive caribou surveys conducted by the Alaska Department of Fish and Game (ADF&G) over summer habitats\"",
+   "requires": [
+    "DeHavilland Beaver aircraft; never 'floatplane'; draw it on wheels",
+    "past tense, the 2017 and 2019 surveys, never an ongoing practice"
+   ]
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "A single photo can run twenty-five thousand pixels on a side.",
+   "on_screen": "UP TO 25,000 x 25,000 PIXELS",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "\"Image sizes ranged from approximately 15,000 \u00d7 17,000 pixels to 25,000 \u00d7 25,000 pixels.\"",
+   "requires": [
+    "'up to' or 'as big as', never 'every photo'"
+   ]
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "Counting caribou in those photos by hand is slow work.",
+   "on_screen": "COUNTED BY HAND",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "\"Manual interpretation from this imagery is labor-intensive and error-prone\"",
+   "requires": []
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "Fish and Game marked 107,527 caribou in twenty-five of its 2017 photos of five Alaska herds.",
+   "on_screen": "107,527 CARIBOU MARKED",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "Labelled sum of Table 1, not a quotation: 2017 total caribou counts CAH 11,057, FCH 13,651, PCH 31,448, TCH 13,032, WAH 38,339 sum to 107,527; \"Total caribou count represents the total annotation points for each herd\"; \"five images per herd were manually selected from the 2017 dataset\"; \"Data provision and the annotation work was conducted by ADF&G.\"",
+   "requires": [
+    "25 hand-picked photos, five per herd, never 'every photo' or the whole survey",
+    "never 'staff' or 'by hand' as a stated fact; say Fish and Game marked them",
+    "107,527 is marks in the study's photos, never the size of any herd",
+    "the five herds are Central Arctic, Fortymile, Porcupine, Teshekpuk and Western Arctic"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "The five Fortymile photos alone held 13,651.",
+   "on_screen": "FORTYMILE \u00b7 13,651 MARKED",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "Table 1 field: \"FCH 2017 ... Total caribou count 13,651\"",
+   "requires": [
+    "caribou marked in the five Fortymile study photos, never the herd's population"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "Researchers at the Universit\u00e9 de Sherbrooke in Quebec trained a deep learning model on those marks.",
+   "on_screen": "UNIVERSITE DE SHERBROOKE",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "\"Ghazaleh Serati, Samuel Foucher, J\u00e9r\u00f4me Th\u00e9au. Department of Applied Geomatics, Universit\u00e9 de Sherbrooke, Sherbrooke, QC, Canada\"",
+   "requires": [
+    "published February 26th, 2026 in Frontiers in Ecology and Evolution"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "On test photos it never trained on, its total count came within a tenth of a percent.",
+   "on_screen": "TOTAL OFF BY 0.1%",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "Table 5 field, HerdNet-PPN-ImageNet, Test set 2017: \"TCE (%) 0.1\" (TCE, Total Counting Error)",
+   "requires": [
+    "the held-out 2017 test images, about a fifth of the 25 photos; never herd counts, surveys or field use",
+    "total count, not every single caribou",
+    "never 'the study's best model'"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "On photos from a different year, it was off by about three percent.",
+   "on_screen": "ANOTHER YEAR \u00b7 OFF BY 3.1%",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "Table 5 field, HerdNet-PPN-ImageNet, Test set 2019: \"TCE (%) 3.1\"; the 2019 set is five Central Arctic Herd images",
+   "requires": [
+    "the 2019 test was five Central Arctic Herd images"
+   ]
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "Its false alarms come from things that look like caribou from the air, rocks, logs, snow patches, waves.",
+   "on_screen": "ROCKS \u00b7 LOGS \u00b7 SNOW PATCHES \u00b7 WAVES",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "\"FPs in both test sets often include patches with background features such as rocks, logs, irregular ground textures, snow patches, water waves or other elements that share visual characteristics with lower-scale or partially occluded caribou individuals.\" and \"Remaining limitations are dominated by false positives from animal-like background clutter\"",
+   "requires": [
+    "false alarms (false positives), never 'all its mistakes'",
+    "the paper says 'often'"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "The authors pitch it as a way for survey teams to skip the empty ground and look where the caribou are.",
+   "on_screen": "SKIP THE EMPTY GROUND",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "\"Integrating the proposed PPN would enable survey teams to quickly discard empty regions and focus on candidate areas within large aerial mosaics.\"",
+   "requires": [
+    "the authors' proposal; never say Fish and Game has adopted it"
+   ]
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "Its only test on a different year was five photos of one herd, the Central Arctic.",
+   "on_screen": "ANOTHER YEAR \u00b7 5 PHOTOS \u00b7 1 HERD",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "Table 1 field: only \"CAH 2019 ... 8,976\" has a 2019 row; and \"Five images from the dataset were also selected based on the same criteria to further evaluate the model's ability to generalize across a dataset acquired in a different year from distinct locations of the CAH's annual range.\"",
+   "requires": [
+    "never say the authors overstated; state what Table 1 shows",
+    "no Fortymile photos from another year were tested; say only what was tested"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "The authors say a person still has to confirm the count.",
+   "on_screen": "HUMAN REVIEW STILL NECESSARY",
+   "source": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "second_source": "",
+   "verbatim_source": "\"Nevertheless, human review is still necessary for final confirmation.\"",
+   "requires": [
+    "the authors' statement"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "what": "F1 95.5% on the 2017 test and 93.3% on 2019",
+   "reason": "a second metric the film has no room to teach; post copy"
+  },
+  {
+   "id": "r2",
+   "what": "2017 imagery flown July 1st to 14th; photos split 70/10/20 by image",
+   "reason": "post copy"
+  },
+  {
+   "id": "r3",
+   "what": "the herd declined in the 1970s and nearly stopped entering Yukon, then recovered through cooperative management (ADF&G release)",
+   "reason": "post copy, a second story for the film"
+  },
+  {
+   "id": "r4",
+   "what": "ADF&G holds all sharing and distribution rights to the dataset",
+   "reason": "post copy; a second point for the film"
+  }
+ ],
+ "cut": [
+  {
+   "what": "Fish and Game uses or plans to use the model",
+   "reason": "no source says so"
+  },
+  {
+   "what": "the herd's population",
+   "reason": "no source in hand gives it"
+  },
+  {
+   "what": "any tie between the agreement and the AI",
+   "reason": "the release names no technology; same-week setting only"
+  }
+ ]
+}

@@ -36,6 +36,12 @@ python3 "$(dirname "${BASH_SOURCE[0]}")/pillow_check.py" --repair \
 python3 -c "import librosa, faster_whisper" >/dev/null 2>&1 \
   || python3 -m pip install --break-system-packages -q librosa faster_whisper \
   || echo "setup_env: WARN librosa/faster_whisper install failed (Gemini VO soundcheck/align will break)"
+# 2026-12-05: PyAV 19 removed the `metadata_errors` argument that faster-whisper 1.2.1's decode_audio
+# passes to av.open, so the soundcheck crashed with a TypeError after paying for the takes. Pin av
+# below 19 whenever the installed one can't decode for faster-whisper. Idempotent.
+python3 -c "import av,sys; sys.exit(0 if int(av.__version__.split('.')[0]) < 19 else 1)" >/dev/null 2>&1 \
+  || python3 -m pip install --break-system-packages -q "av>=13,<19" \
+  || echo "setup_env: WARN could not pin av<19 (faster-whisper decode_audio will raise TypeError)"
 # Machine pass 2026-11-28 (hf-whisper-rate-limit): 11-26 paid for three Gemini takes, then died on a
 # Hugging Face 429 fetching faster-whisper-small mid-synth. Fill the cache here, with backoff, before
 # anything is paid for. Best effort: a WARN, never a setup failure.

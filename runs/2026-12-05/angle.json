@@ -1,0 +1,21 @@
+{
+ "thesis": "Alaska Fish and Game marked 107,527 caribou in 25 survey photos, and a model trained on those marks matched the human total within a tenth of a percent on photos it had never seen, so the work can shift from marking every caribou to checking the machine's dots, which is exactly where the authors keep a person: its false alarms are rocks, and its only test on another year was five photos of one herd.",
+ "falsifiability": "False if the model's total on held-out photos were far from the human total (Table 5 says 0.1 percent off, c9), if the marks it learned from were not Fish and Game's (the paper says ADF&G did the annotation, c6), or if the paper claimed the count needs no person (it says human review is still necessary for final confirmation, c14). All three analysts read the full paper; analyst 2 searched Tables 1 to 5 and sections 2.1 to 5 for any per-herd or second-year Fortymile test and found none (c13).",
+ "one_point": "Fish and Game's own marks taught a machine to count caribou almost exactly. A person still checks its dots.",
+ "proof_fact": "c6 + c9: 107,527 caribou marked by Fish and Game in 25 photos of five Alaska herds; on held-out photos the model's total was off by 0.1 percent.",
+ "supporting_facts": [
+  "Fish and Game's summer surveys photographed the herds from a Beaver plane about 450 meters up (c3), in photos up to 25,000 pixels on a side (c4), slow to count by hand (c5).",
+  "Fish and Game marked 107,527 caribou in 25 photos of five herds (c6), 13,651 of them in the five Fortymile photos (c7); Universite de Sherbrooke researchers trained a deep learning model on the marks (c8).",
+  "Held-out photos: total off by 0.1 percent (c9). Another year: off by 3.1 percent (c10). The authors pitch it as a way to skip the empty ground (c12)."
+ ],
+ "fair_counterpoint": "Its false alarms are rocks, logs, snow patches and waves that look like caribou from the air (c11), its only other-year test was five photos of one herd (c13), and the authors say a person still has to confirm the count (c14), so nothing here is a count Fish and Game has adopted.",
+ "valence": "celebratory",
+ "valence_defense": "A machine built from the agency's own work matched its total within a tenth of a percent on unseen photos, a real capability built from Alaska data. The limits are drawn as the workflow (a person checks the dots), not as a deflating last word.",
+ "peg": "On December 3rd Alaska Fish and Game and Yukon announced an agreement to share information and cooperate on managing the Fortymile herd, which regularly moves between Alaska and Yukon (c1, c2). Same-week setting only: the agreement names no technology.",
+ "runner_up_angles": [
+  {"angle": "ANALYST 3: the asset is the labels, Alaska's survey labor, and Fish and Game holds the data rights", "why_lost": "a data-governance explainer is a second story in 43 seconds; the labels-as-labor idea survives as the hook's image (the dots are Fish and Game's)"},
+  {"angle": "ANALYST 2 (mixed): before a new-year Fortymile count is trusted it must be graded against that year's marks", "why_lost": "assumes someone runs the counter on the Fortymile herd, which no source says; its limit survives as the fair case (c13)"},
+  {"angle": "ANALYST 1: a tested way to speed counting a herd Alaska just agreed to manage alongside Yukon", "why_lost": "overstated the agreement and 'slowest step'; its result survives as the proof"}
+ ],
+ "rejected_framings": ["Fish and Game uses the model (no source)", "the agreement is about AI or counting (it names no technology)", "107,527 is a herd size (it is marks in 25 photos)"]
+}

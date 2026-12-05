@@ -1,0 +1,90 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: warm, natural and conversational, bright and quietly proud of Alaska's own work, with a half-smile on the rocks line and an easy, level confidence on the tenth of a percent. Open with a lift on the big number, settle into the setup, brighten again when the machine learns from Fish and Game's dots, land the result steady and sure, play the rocks line light, then go plain and honest on the one-herd test and close kind and simple on the person who confirms the count. Never sour, never hype. Pace: measured, filling about forty-three seconds; let the numbers land.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host sharing good news from home. Celebratory but grounded: quietly proud that Fish and Game's own work taught a machine to count caribou almost exactly. Open with a forward lift on the big number. Settle into the plain setup on the dots and the huge photos. Brighten when the researchers train the machine on Fish and Game's dots. Say the tenth of a percent level, steady and confident, no hype. Play the false alarms line light and a little amused, a half-smile on rocks, logs, snow patches and waves. Go plain and honest on the single test from another year. Close simple and kind on the person who still confirms the count, a gentle landing, not a warning.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Fish and Game marked one hundred seven thousand five hundred twenty-seven caribou in survey photos.",
+   "intent": "hook",
+   "emphasis": "caribou",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Hook and stat at once: a bright forward lift that lets the long number roll out unhurried and lands on caribou, setting the celebratory register."
+  },
+  {
+   "idx": 1,
+   "text": "Each one a dot in twenty-five hand-picked photos.",
+   "intent": "setup",
+   "emphasis": "dot",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Drop to an even, close setup so the image of every caribou as a single hand-placed dot registers; the comma gives the beat, no tag needed."
+  },
+  {
+   "idx": 2,
+   "text": "Photos that big are slow to count by hand.",
+   "intent": "setup",
+   "emphasis": "slow",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "A notch up with a touch of sympathy for the labor; leaning on slow sets up the problem the next line solves."
+  },
+  {
+   "idx": 3,
+   "text": "So researchers in Quebec trained a machine on Fish and Game's dots.",
+   "intent": "reveal",
+   "emphasis": "dots",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The turn: brighter, landing on dots as a callback so the listener hears the machine learned from Alaska's own work; name pronunciation comes from the map, not the transcript."
+  },
+  {
+   "idx": 4,
+   "text": "On held-back photos its total came within a tenth of a percent of Fish and Game's count.",
+   "intent": "stat",
+   "emphasis": "tenth",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The proof: a mid-line beat after the qualifier, then a level, confident, slightly slower read that lets tenth of a percent land without hype."
+  },
+  {
+   "idx": 5,
+   "text": "Its false alarms are often [wry] rocks, logs, snow patches and waves.",
+   "intent": "wry",
+   "emphasis": "rocks",
+   "energy": 4,
+   "tags": [
+    "[wry]"
+   ],
+   "pause_before": false,
+   "why": "The playful aside: a half-smile lift on rocks keeps the fair case warm and human, the list tossed off light and a little quicker."
+  },
+  {
+   "idx": 6,
+   "text": "Its only other-year test was five photos of one herd.",
+   "intent": "stakes",
+   "emphasis": "one",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Settle to plain and honest: the limit stated straight, no frown, so the drop in energy after the joke reads as candor."
+  },
+  {
+   "idx": 7,
+   "text": "The authors say a person still has to confirm what it marks.",
+   "intent": "button",
+   "emphasis": "person",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Close warm and simple, lifting slightly onto person: the workflow, not a warning, a kind clean landing."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host sharing good news from home. Celebratory but grounded: quietly proud that Fish and Game's own work taught a machine to count caribou almost exactly. Open with a forward lift on the big number. Settle into the plain setup on the dots and the huge photos. Brighten when the researchers train the machine on Fish and Game's dots. Say the tenth of a percent level, steady and confident, no hype. Play the false alarms line light and a little amused, a half-smile on rocks, logs, snow patches and waves. Go plain and honest on the single test from another year. Close simple and kind on the person who still confirms the count, a gentle landing, not a warning.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nFish and Game marked one hundred seven thousand five hundred twenty-seven caribou in survey photos.\nEach one a dot in twenty-five hand-picked photos.\nPhotos that big are slow to count by hand.\nSo researchers in Quebec trained a machine on Fish and Game's dots.\nOn held-back photos its total came within a tenth of a percent of Fish and Game's count.\nIts false alarms are often [wry] rocks, logs, snow patches and waves.\nIts only other-year test was five photos of one herd.\nThe authors say a person still has to confirm what it marks."
+}

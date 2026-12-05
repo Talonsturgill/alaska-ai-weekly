@@ -1,0 +1,49 @@
+{
+ "run_date": "2026-12-05",
+ "title": "TBD",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"Weakly supervised framework for wildlife detection and counting in challenging Arctic environments: a case study on caribou (Rangifer tarandus)\" (Serati, Foucher, Theau, Frontiers in Ecology and Evolution, February 26th, 2026)",
+   "outlet": "Frontiers in Ecology and Evolution",
+   "credit": "FRONTIERS IN ECOLOGY AND EVOLUTION, FEBRUARY 26TH",
+   "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.1727514/full",
+   "claims": [
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "\"Government of Yukon and Alaska Department of Fish and Game sign an agreement on the conservation of the Fortymile caribou herd\" (ADF&G press release, December 3rd, 2026)",
+   "outlet": "Alaska Department of Fish and Game",
+   "credit": "ALASKA DEPARTMENT OF FISH AND GAME, DECEMBER 3RD",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=pressreleases.pr&release=2026_12_03",
+   "claims": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "\"Alaska Fish and Game and Government of Yukon formalize international management of Fortymile caribou herd\" (Must Read Alaska, December 4th, 2026)",
+   "outlet": "Must Read Alaska",
+   "credit": "MUST READ ALASKA",
+   "url": "https://mustreadalaska.com/alaska-fish-game-and-government-of-yukon-formalize-international-management-of-fortymile-caribou-herd/",
+   "claims": [
+    "c1",
+    "c2"
+   ]
+  }
+ ]
+}

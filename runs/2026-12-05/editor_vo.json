@@ -1,0 +1,62 @@
+{
+ "ship": true,
+ "findings": [
+  {
+   "line": 0,
+   "risk": "round 1: hook verb and herd-size read",
+   "fix": "applied: 'counted ... in survey photos'"
+  },
+  {
+   "line": 4,
+   "risk": "rounds 1 and 2: referent, by-hand implication",
+   "fix": "applied: 'of Fish and Game's count'"
+  },
+  {
+   "line": 5,
+   "risk": "round 1: absolute",
+   "fix": "applied: 'often'"
+  },
+  {
+   "line": 7,
+   "risk": "round 1: attribution",
+   "fix": "applied: 'The authors say'"
+  },
+  {
+   "line": 3,
+   "risk": "round 4 (runtime trim): 'researchers in Quebec' backed by c8's affiliation; name and publication on screen",
+   "fix": "none"
+  },
+  {
+   "line": 1,
+   "risk": "round 4 style: five herds now carried on screen",
+   "fix": "none"
+  },
+  {
+   "line": 2,
+   "risk": "round 5 (second runtime trim): 'that big' is supplied by the on-screen UP TO 25,000 x 25,000 PIXELS plate as the line plays",
+   "fix": "none"
+  },
+  {
+   "line": 0,
+   "risk": "round 5: 'Alaska' dropped from the VO, carried on screen",
+   "fix": "none"
+  },
+  {
+   "line": 0,
+   "risk": "round 6 (panel cut 1): c6 requires 'marked'; hook changed to 'marked'",
+   "fix": "applied"
+  },
+  {
+   "line": 7,
+   "risk": "round 6: hook and outro must describe the same act",
+   "fix": "applied: 'The authors say a person still has to confirm what it marks.'"
+  },
+  {
+   "line": 4,
+   "risk": "round 6 style note (non-blocking): one term for the marks",
+   "fix": "not applied: the patch tool refused it, 17 words can't fit the line's slot; the synthesized 'Fish and Game's count' stays"
+  }
+ ],
+ "script_sha256": "ce39a1c72f0c31317cd04f02423f2fbedf9e2e7b9a1f71c86f7dfec48408fb90",
+ "claims_sha256": "b68ae4f80cfb445bbb79dd79aaf33203268bb423573128799693082c52610148"
+}
