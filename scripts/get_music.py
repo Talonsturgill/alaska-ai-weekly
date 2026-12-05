@@ -90,6 +90,34 @@ def committed_valence():
 # runs/<date>/music_credit.json, one per shipped film; both now read it.
 RECENCY_DAYS = 30
 
+# OWNER, 2026-12-05 (voice): "I do want you to start rotating fresh tracks and ... no two posts ever
+# should use like the same track back to back." The Reels (alaskaaicarousels deck_reel.py) keep their
+# own play log; the film stays out of their library entirely, so a film and a Reel can never share a
+# track. And a researched --url track that already played inside RECENCY_DAYS (Life of Riley played
+# 11-26 and again 11-29, because only the pool checked recency) is swapped for a fresh pool pick.
+_RESERVED = os.path.join(_REPO, "config", "music_reserved.json")
+
+
+def reserved_titles(path=None):
+    """Lowercased titles the Reels own, which the film never plays."""
+    try:
+        return {str(t).strip().lower() for t in json.load(open(path or _RESERVED)).get("titles", [])}
+    except (OSError, ValueError):
+        return set()
+
+
+def url_track_refusal(title, recent=None, reserved=None):
+    """Why a researched track may not play this run, or "" when it may."""
+    key = str(title or "").strip().lower()
+    if not key:
+        return ""
+    if key in (reserved_titles() if reserved is None else reserved):
+        return f"{title!r} belongs to the Reel library (config/music_reserved.json)"
+    recent = recent_titles() if recent is None else recent
+    if key in recent:
+        return f"{title!r} already played on {recent[key]}, inside {RECENCY_DAYS} days"
+    return ""
+
 
 def played_beds(runs_dir=None):
     """[(date, title)] of every shipped bed, oldest first, from runs/<date>/music_credit.json."""
@@ -175,7 +203,9 @@ def tone_advice():
 def pool_pick(mood):
     import yaml
     cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "music_sources.yaml")
-    pool = (yaml.safe_load(open(cfg)) or {}).get("pool", [])
+    reserved = reserved_titles()
+    pool = [t for t in (yaml.safe_load(open(cfg)) or {}).get("pool", [])
+            if str(t.get("title", "")).strip().lower() not in reserved]
     wants_up, down_share = tone_advice()
     # A hopeful story may not be scored from the DOWN branch. This is the actual defect: the
     # mood word is chosen by whoever types the command and nothing checked it against the film.
@@ -247,6 +277,12 @@ def _self_test():
     for _ in range(20):
         assert _choose(cur, rec, quiet=True)["title"] == "Gymnopedie No 1"
     assert played_beds(rd)[-1] == ("2026-12-03", "Feelin Good")
+    # fresh tracks only (12-05): Reel titles are never the film's, a recent --url title is swapped out
+    res = reserved_titles()
+    assert "deep haze" in res and "cool hard facts" in res, "config/music_reserved.json missing the Reel titles"
+    assert url_track_refusal("Deep Haze", recent={}, reserved=res)
+    assert url_track_refusal("Feelin Good", recent=rec, reserved=set())
+    assert not url_track_refusal("Gymnopedie No 1", recent=rec, reserved=set())
     real = played_beds()
     assert real and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", x) for x, _ in real), "runs/*/music_credit.json unreadable"
     print(f"get_music self-test: PASS (dead url falls through to the mirror, a wrong-size file is refused, "
@@ -275,6 +311,12 @@ def main():
         print(f"(pool fallback: {track['title']})", file=sys.stderr)
     else:
         track = dict(url=a.url, title=a.title, composer=a.composer, license=a.license, source=a.source, credit=a.credit)
+        why = url_track_refusal(a.title)
+        if why:
+            t = pool_pick(a.mood)
+            if not t: print(f"{why}, and no fresh pool track is left", file=sys.stderr); sys.exit(2)
+            track = {k: t.get(k, "") for k in ("url", "mirror", "size_bytes", "title", "composer", "license", "source", "credit")}
+            print(f"(not fresh: {why}; pool pick instead: {track['title']})", file=sys.stderr)
     tmp = tempfile.mktemp(suffix=os.path.splitext(track["url"])[1] or ".mp3")
     got = fetch_track(track, tmp)
     if not got:

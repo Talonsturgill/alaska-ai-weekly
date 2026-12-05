@@ -1440,7 +1440,9 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
    scenes in parallel while takes cook. Disclose the SynthID watermark in the draft.
 2. **MUSIC + SFX.** Map the Phase 3.5 stance through `angle_to_mood` in config/music_sources.yaml
    and source ONE fresh track with that mood and a NAMED composer (get_music.py; never a recent
-   track; credit in the draft). SFX from the VARIANT FOLEY BANK (assets/sfx via scripts/sfx_bank.py,
+   track and never a title in config/music_reserved.json, which the Reels own, owner 2026-12-05:
+   no two posts ever share a track back to back; get_music.py swaps either for a fresh pool pick
+   and says so; credit in the draft). SFX from the VARIANT FOLEY BANK (assets/sfx via scripts/sfx_bank.py,
    `resolve(kind, episode_seed=DATE)`, 6 sibling takes per kind; curated CC0 at
    assets/sfx/real/<kind>*.wav win). Motivated SFX on every beat (>=8 events, >=1 per shot),
    PERFORMED per event (owner, 2026-07-21): class gain tiers (hero ~-11 dBFS / standard ~-15 /
