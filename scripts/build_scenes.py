@@ -724,6 +724,8 @@ CREDITS_MUSIC_MAX = 34        # licence-line ceiling, px (historical default 32)
 # most; a host not listed here still falls back to its bare hostname. Keys are lowercase
 # hosts with any leading www. removed.
 _HOST_NAMES = {
+    "frontiersin.org": "FRONTIERS IN ECOLOGY AND EVOLUTION",
+    "adfg.alaska.gov": "ALASKA DEPARTMENT OF FISH AND GAME",
     "geomorphic.ai": "GEOMORPHIC AI",
     "miningnewsnorth.com": "NORTH OF 60 MINING NEWS",
     "saildrone.com": "SAILDRONE",
