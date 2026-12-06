@@ -89,7 +89,7 @@ export const RoboMule: React.FC<{
   const steel = tones('#8A939B');
   const rubber = tones('#2A2F34');
   const st = clamp01(strain);
-  const shud = st * 3 * Math.sin(f * 2.3 + seed);
+  const shud = st * 6 * Math.sin(f * 2.3 + seed);
   const tilt = st * -5 + 2 * Math.sin(f / 13 + seed) * (1 - st);
   const bob = Math.sin(f / 8 + seed) * 2.2 - clamp01(hop) * 60;
   const lugOff = ((trackRoll % 34) + 34) % 34;
@@ -110,9 +110,9 @@ export const RoboMule: React.FC<{
         <FormGradient id={`${id}r`} t={rubber} softness={0.55} />
       </defs>
       <ContactShadow cx={0} cy={4} rx={160 - clamp01(hop) * 40} ry={18} opacity={0.42 - clamp01(hop) * 0.2} blur={9} />
-      {sp > 0.01 && Array.from({length: 9}).map((_, i) => {
+      {sp > 0.01 && Array.from({length: 16}).map((_, i) => {
         const a = ((f * 3 + i * 41) % 60) / 60;
-        return <circle key={i} cx={-150 - a * 120 - i * 6} cy={-20 - a * 90 * (0.5 + (i % 3) * 0.3)} r={10 + i % 4 * 4} fill="#F4F6FB" stroke="#9DB0D6" strokeWidth={2} opacity={sp * (1 - a)} />;
+        return <circle key={i} cx={-150 - a * 120 - i * 6} cy={-20 - a * 90 * (0.5 + (i % 3) * 0.3)} r={12 + i % 4 * 6} fill="#F4F6FB" stroke="#9DB0D6" strokeWidth={2} opacity={sp * (1 - a)} />;
       })}
       <g transform={`translate(${shud} ${bob - cb.lift}) rotate(${tilt + cb.tilt})`}>
         {/* track */}

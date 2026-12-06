@@ -40,7 +40,7 @@ B = [
  (16, 6, W("relevant"), "bubble", "the first lane's track marks", "spell RELEVANT EVIDENCE in the snow as the robots pass, while the second lane stays untouched and an Alaska drift bubble, a miniature of the spruce valley in a blizzard, rises over it and hangs whole beyond a dotted line", "steady", "RELEVANT EVIDENCE · NOT A SUBSTITUTE FOR ARCTIC TESTING", "both robots look up at the bubble", ""),
  (17, 6, W("substitute,"), "swoosh", "the Alaska drift bubble", "swells until the view passes through its skin into a huge spruce valley, snow landing on the spruce, and keeps rising until the two soldiers and their pulk are specks on an empty trail", "wonder", "ALASKA", "snow streams across the valley", ""),
  (18, 7, 0.0, "flap", "the four candidates, Lug, Gizmo, the steel sled and the snowmobile with its trailer, in their CANDIDATE bibs", "roll up into a row at the trail edge and stop, a plain kraft tag fluttering on a trail stake beside them", "steady", "NOT A COMMITMENT TO PROCURE", "snow streams past the stake", ""),
- (19, 7, W("So"), "chime", "a soldier in full figure", "unstraps a crate from the soldiers' own pulk, carries it two steps and sets it on an empty trail cache with no robot attached, and the '?' on Lug's tally tag rewrites itself to the words WHAT REACHES THE SOLDIER while every candidate waits", "relieved", "WHAT REACHES THE SOLDIER", "the candidates' lamps blink together", ""),
+ (19, 7, W("So"), "chime", "a soldier in full figure", "unstraps a crate from the soldiers' own pulk, carries it two steps and sets it on an empty trail cache with no robot attached, while the '?' on Lug's tally tag pulses, unanswered, and every candidate waits", "relieved", "WHAT REACHES THE SOLDIER", "the candidates' lamps blink together", ""),
 ]
 
 PLATE_AT = {i: "on-object" for i in range(1, 40)}
@@ -61,7 +61,7 @@ S = [
  (5, 6, "wide-establish", "extreme-wide", "eye", "minnesota-test-course", "eye-level-immersive", "centered-hero-lowerthird", "vertical-rise", "landscape-as-subject", "match-action", "carry", "Minnesota",
   "Locked off and wide on a flat two-lane plowed course in Minnesota: Lug and Gizmo cross small on a long diagonal and their tracks spell RELEVANT EVIDENCE in lane one while lane two stays untouched under a hanging Alaska drift bubble, which swells and takes the camera up into a huge spruce valley"),
  (6, 7, "two-up", "wide", "low", "alaska-trail-edge", "eye-level-immersive", "fullbleed-split", "horizontal-traverse", "multiplicity-swarm", "double-exposure", "match", "What reaches the soldier",
-  "At the trail edge the four candidates wait in their bibs by a NOT A COMMITMENT TO PROCURE stake tag while a soldier carries a crate from the soldiers' own pulk to an empty trail cache, and the '?' on Lug's tag rewrites itself to WHAT REACHES THE SOLDIER"),
+  "At the trail edge the four candidates wait in their bibs by a NOT A COMMITMENT TO PROCURE stake tag while a soldier carries a crate from the soldiers' own pulk to an empty trail cache, and the '?' on Lug's tag pulses, still unanswered, under WHAT REACHES THE SOLDIER"),
 ]
 
 AMBIENT = {1: "wind over snow, spruce creak", 2: "wind over snow", 3: "wind over snow", 4: "a low panel hum", 5: "light wind, a quiet lot", 6: "wind over snow"}
@@ -93,12 +93,12 @@ def BOARD_HEAD(b_at, end, ad, tr):
                     "a printed notice slaps onto Lug and its map fills the frame (the hub in Minnesota, a dotted line across Canada to the 11th Airborne, December 1st); the map pin becomes a trail marker where four candidates line up in bibs: Lug, chrome GIZMO, a steel powered sled, a crewed snowmobile whose robotic trailer follows; "
                     "on a charcoal instrument panel mode tags click on (SUPERVISED on Lug, AUTONOMY on Gizmo), AUTONOMY climbs to the top slot and the stack reshuffles so MISSION PERFORMANCE seats over it while autonomy stays lit, both robots weigh a crate and each takes one nudge on its own STEP-INS counter; "
                     "on a flat two-lane Minnesota course both robots' tracks spell RELEVANT EVIDENCE in one lane while the other stays untouched under an Alaska drift bubble that swells into a huge spruce valley; "
-                    "at the trail edge all four candidates wait while a soldier sets a crate from their own pulk on an empty cache and the '?' rewrites itself to WHAT REACHES THE SOLDIER. No machine is graded, none delivers, nobody wins."),
+                    "at the trail edge all four candidates wait while a soldier sets a crate from their own pulk on an empty cache and the '?' stays open under WHAT REACHES THE SOLDIER. No machine is graded, none delivers, nobody wins."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end, 2),
         "fingerprint": {"pov": "eye-level-immersive", "motion_vector": "horizontal-traverse", "hero_treatment": "single-organic-hero", "layout": "centered-hero-lowerthird",
                         "register": "naturalistic-scene", "palette": PALETTE, "camera_strategy": "track-follow",
                         "light_story": "overcast-diffuse",
-                        "metaphor": "a candidate robot's blank tally tag that answers with the criterion, not a grade, while every candidate waits"},
+                        "metaphor": "a candidate robot's blank tally tag that stays open under the criterion, never a grade, while every candidate waits"},
         "signature_shot": 3,
         "palette": PALETTE,
         "divergence_note": ("Against the last four films: 12-05 a graphite light table lit from below and a white lab bench with orange and lemon dots and an overhead photo grid, closing on a push-in where a pencil marks the hook object; 12-04 a violet diazo whiteprint and a sandstone cutaway with a map pin; "
@@ -113,12 +113,12 @@ def BOARD_HEAD(b_at, end, ad, tr):
                  "headline": "ARMY'S 11TH AIRBORNE · ALASKA", "name": "11TH AIRBORNE", "motion_by_s": 0.2,
                  "loopback": "Frame 1 is Lug fighting the drift beside the soldiers with an empty '?' tag; the last shot is the same drift, wide, a soldier's mitten lifting the crate and the '?' rewritten as the criterion."},
         "open_loop": {"plant_t": round(b_at(1), 3), "pay_t": b_at(19), "plant_glow_s": 0.5, "plant_sfx": "scrape",
-                      "what": "What does the Army actually score? Planted by the empty '?' tally tag flapping on Lug's antenna in frame 1; paid when a soldier sets a crate from their own pulk on the trail cache and the '?' rewrites itself to WHAT REACHES THE SOLDIER while every candidate waits."},
-        "throughline": {"object": "the '?' tally tag on Lug's antenna", "lands_in_button": "the '?' rewritten as the criterion WHAT REACHES THE SOLDIER, no grade",
+                      "what": "What does the Army actually score? Planted by the empty '?' tally tag flapping on Lug's antenna in frame 1; paid when a soldier sets a crate from their own pulk on the trail cache and the '?' stays open under WHAT REACHES THE SOLDIER while every candidate waits."},
+        "throughline": {"object": "the '?' tally tag on Lug's antenna", "lands_in_button": "the '?' still open under the criterion WHAT REACHES THE SOLDIER, no grade",
                         "states": [
                             {"at_s": round(b_at(1), 3), "state": "T0 empty '?' flapping in the drift"},
                             {"at_s": b_at(13), "state": "T1 the '?' pulses once as both robots' crates land on PAYLOAD DELIVERED"},
-                            {"at_s": b_at(19), "state": "T2 the '?' rewritten as WHAT REACHES THE SOLDIER as the crate reaches a soldier's hands"}]},
+                            {"at_s": b_at(19), "state": "T2 the '?' left open under WHAT REACHES THE SOLDIER as the crate reaches a soldier's hands"}]},
         "reveals": [
             {"t": b_at(12), "type": "build-on", "what": "the gauge stack reshuffles and MISSION PERFORMANCE seats over AUTONOMY, which stays lit one slot lower", "hold_s": 0.7},
             {"t": b_at(17), "type": "scale-pullback", "what": "the Alaska drift bubble swells and the camera rises until the candidates are specks in a huge spruce valley, the untested Arctic against the plowed lot", "hold_s": 0.7}],
