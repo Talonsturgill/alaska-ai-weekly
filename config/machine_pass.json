@@ -1,15 +1,16 @@
 {
   "last_pass": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "shipped": [
-      "words-band-misfit-short-pace: vo_length_estimate scales the archive shape to takes read with the current Pace line (x1.106 on 7 takes, leave-one-out MAE 2.7 s, bias 0.0 s); words band 86-94 in config/state.yaml and the craft docs",
-      "pyav-19-breaks-faster-whisper: vo_synth_gemini decodes a wav through faster_whisper before any key or paid take and stops with the setup_env remedy (tests/test_vo_decode_preflight.py)",
-      "panel-verb-vs-0f-verb: editor_vo_check --stamp refuses a line that breaks its cited claim's never 'X' or short 'say W' requirement, with wording_waivers for a phrase said another way"
+      "static-credits-dead-tail (engine advance): EndCredits takes an optional backdrop, the last shot still running under a scrim with every row on a 0.97 band, so the credits move without losing row contrast; CreditsLook look-dev comp and tests/test_credits_backdrop.py",
+      "test-argv-and-clock-failures: build_evidence.conformed_moves reads an explicit at_s again; the before-synth tests patch sys.argv; the stale coverage test uses a 120 s target; test_mix_dip_floor measures the dip window the mixer prints",
+      "verdict-imagery-vs-no-award: board_claims_check NOTEs a check, DELIVERED, a hand-off, a hero going on alone or a measure with a reading when a cited claim rules out a purchase or selection"
     ],
     "left_queued": [
-      "static-credits-dead-tail",
+      "plateseq-entrance-around",
+      "faced-asset-lint-at-registration",
       "gate0-critic-rounds (owner decision)",
-      "test-argv-and-clock-failures"
+      "caption-scorer-hair-under-bar (owner decision)"
     ]
   },
   "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py."

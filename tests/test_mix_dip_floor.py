@@ -56,11 +56,18 @@ class DipFloorTest(unittest.TestCase):
             w = w.astype(np.float64) / k
             w = w.mean(1) if w.ndim > 1 else w
             c = json.load(open(t / "out" / "dispatch" / "audio" / "sfx_events.json"))["silence_dip_at"]
+            from audio_report import EDGE_S
 
             def rms(a, b):
                 s = w[int(a * sr):int(b * sr)]
                 return 20 * np.log10(np.sqrt((s * s).mean()) + 1e-12)
-            din = rms(c - 0.35, c + 0.35)
+            # Measure the dip the mixer actually performed (machine pass 2026-12-06). The dip is
+            # fitted to the real VO gap and runs 0.35 to 0.90 s; a fixed +/-0.35 s window around
+            # its centre read 0.06 s of the next line's onset on 12-06's 0.58 s dip and called a
+            # 20 dB breath a 4.6 dB one. Same window and edge trim as the DIP FLOOR line above.
+            d0, d1 = float(m.group(1)), float(m.group(2))
+            self.assertTrue(d0 <= c <= d1, f"silence_dip_at {c} outside the printed window {d0}-{d1}")
+            din = rms(d0 + EDGE_S, d1 - EDGE_S)
             dnb = max(rms(c - 3.0, c - 0.6), rms(c + 0.6, c + 3.0))
             self.assertGreaterEqual(dnb - din, 6.0, f"dip only {dnb - din:.1f} dB under its neighbourhood")
 

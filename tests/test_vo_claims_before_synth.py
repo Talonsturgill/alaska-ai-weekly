@@ -15,6 +15,11 @@ from scripts import vo_synth_gemini as synth
 
 class BeforeSynthTests(unittest.TestCase):
     def setUp(self):
+        # vo_synth_gemini.main() reads sys.argv and refuses unknown flags; the test runner's own
+        # argv (pytest -q, file paths) must not reach it (machine pass 2026-12-06)
+        argv = patch.object(sys, "argv", ["vo_synth_gemini.py"])
+        argv.start()
+        self.addCleanup(argv.stop)
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
@@ -144,7 +149,9 @@ class BeforeSynthTests(unittest.TestCase):
                 self.assertEqual(self.run_check(before=False)[0], 1)
 
     def test_coverage_rule_is_not_bypassed_before_synth(self):
-        self.fixture(claims=21, words=120, target=60)
+        # 120 s: the per-minute cap (18) sits above the 70 percent floor (15), so 14 of 21 must fail.
+        # At 60 s the cap is 9 and 14 legitimately passes (COVERAGE_CAP_PER_MIN, short format).
+        self.fixture(claims=21, words=120, target=120)
         self.script["lines"][0]["claims"] = self.script["lines"][0]["claims"][:14]
         self.write("vo_script.json", self.script)
         result, output = self.run_check()

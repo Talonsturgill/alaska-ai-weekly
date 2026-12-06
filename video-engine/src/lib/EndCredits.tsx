@@ -64,10 +64,26 @@ const fitSize = (s: string, maxW: number, ideal: number, floor = 13, track = 0) 
   Math.max(floor, Math.min(ideal,
     (maxW - track * Math.max(0, s.length - 1)) / (s.length * 0.602 + 0.001)));
 
+/** Opacity of the text band laid over a live backdrop. credits_check.row_contrast fails a row whose
+ *  background median reaches 30/255; 0.97 of #100D0B over pure white is 23, so no backdrop can lift it. */
+export const BACKDROP_BAND = 0.97;
+
 // srcMax / musicMax: optional ceilings for the source and licence lines. Defaults are the historical 22 / 32, so every
 // episode that does not pass them renders exactly as before. Both stay fitted to MAXW, so a larger ceiling can never overflow.
-export const EndCredits: React.FC<{data: CreditsData; durationInFrames: number; paperDesk?: boolean; srcMax?: number; musicMax?: number}> = ({
+// backdrop (machine pass 2026-12-06, queue static-credits-dead-tail): the 12-03 and 12-05 panels named
+// the end card a static dead tail, identical stills one second apart for 10 to 12 s, a fifth of an
+// under-a-minute film, because the one moving thing (the bloom) moves about six grey levels. An
+// episode may now pass its LAST SHOT, still running, as `backdrop`. It plays under a dark scrim, and
+// every credit row sits on a near-opaque band (BACKDROP_BAND), so the rows credits_check reads keep
+// their near-black ground while the frame above and below them stays alive. Keep the shot's own
+// clock running by offsetting it into the credits:
+//   <EndCredits data={credits} durationInFrames={credits.frames}
+//     backdrop={<Sequence from={-last.dur}><Shot n={..} from={last.from} dur={last.dur} .. /></Sequence>} />
+// Omitted, the card renders exactly as before, so no shipped episode changes.
+export const EndCredits: React.FC<{data: CreditsData; durationInFrames: number; paperDesk?: boolean; srcMax?: number; musicMax?: number;
+  backdrop?: React.ReactNode; backdropDim?: number}> = ({
   data, durationInFrames, paperDesk = false, srcMax: srcMaxProp, musicMax: musicMaxProp,
+  backdrop, backdropDim = 0.55,
 }) => {
   // CREDITS TYPE TOO SMALL AT PHONE SIZE (2026-11-13, all three judges; also 10-31 and 11-12).
   // Sources were capped at 22px, about 5px tall in a 270px-wide feed thumbnail. A prop wins, then
@@ -125,11 +141,22 @@ export const EndCredits: React.FC<{data: CreditsData; durationInFrames: number; 
   // above never drags the sign-off off-centre with it
   const markY = top + rise * (940 - top);
 
+  // the band a live backdrop never shows through: from above the sign-off plate (it starts at
+  // `top`, 46 px above its centre) to below the last licence line, full width, because
+  // credits_check measures each row from x 36 to 1044
+  const musicLastY = srcTop + srcGap + 52 + data.sources.length * lineH + (musicLines.length - 1) * (musicSize * 1.5);
+  const bandTop = Math.min(top - 46 - 34, top + 120 - siteSize * 1.15 - 36);
+  const bandBottom = musicLastY + musicSize * 0.4 + 36;
+
   return (
     <AbsoluteFill>
-      <svg width={W} height={1920} viewBox={`0 0 ${W} 1920`}>
-        {/* the ground, so the credits never inherit whatever the last shot left on screen */}
-        <rect x={0} y={0} width={W} height={1920} fill="#100D0B" />
+      {backdrop ? <AbsoluteFill>{backdrop}</AbsoluteFill> : null}
+      <svg width={W} height={1920} viewBox={`0 0 ${W} 1920`} style={{position: 'absolute', left: 0, top: 0}}>
+        {/* the ground, so the credits never inherit whatever the last shot left on screen; over a
+            live backdrop it is a scrim, and the rows get their own near-opaque band */}
+        <rect x={0} y={0} width={W} height={1920} fill="#100D0B" opacity={backdrop ? backdropDim : 1} />
+        {backdrop ? <rect x={0} y={bandTop} width={W} height={bandBottom - bandTop} fill="#100D0B"
+                          opacity={BACKDROP_BAND * body} /> : null}
 
         {/* ELEVEN SECONDS OF ABSOLUTE STILLNESS (2026-08-13, round 7). content_sag_check fails
             123.50s..134.50s continuous at a 0.0 percent floor: once the block finishes easing

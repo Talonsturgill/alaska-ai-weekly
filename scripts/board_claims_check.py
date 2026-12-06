@@ -38,6 +38,14 @@ mechanical, so they run before a critic is spent:
         where the story stopped: on 12-03 Gate 0B blocked the boat on the horizon at its berth ("still
         out there") and the editor hard-blocked the empty berth with tally marks ("never came back").
 
+  NOTE  (machine pass 2026-12-06, queue verdict-imagery-vs-no-award) a claim's `requires` rules out a
+        verdict (never a contract, a purchase, selected, will decide, will be tested) and a beat's
+        drawn subject or action hands one out anyway: a check mark or tick, DELIVERED, APPROVED, a
+        trophy, a hand-off to someone, the hero going on alone, or a measure showing a result (a
+        counter clicking 0 to 1, a filled bar, a green lamp). On 12-06 Gate 0B and 0D spent three
+        rounds on exactly this class and the editor hard-blocked the counters at cut 1 and cut 2.
+        A printed label is skipped when the beat's own plate hedges it (MAY, PLANNED, NOT, '?').
+
     python3 scripts/board_claims_check.py [storyboard.json] [claims.json]
     python3 scripts/board_claims_check.py --self-test
 
@@ -199,7 +207,44 @@ def analyze(sb, claims):
                              f"{', '.join(x for x in cited if x in by_id)}")
     problems += denominator_problems(sb, by_id)
     notes += ending_notes(sb, by_id)
+    notes += verdict_notes(sb, by_id)
     return {"problems": problems, "notes": notes, "checked": checked, "skipped": ""}
+
+
+NO_VERDICT_RE = re.compile(r"\bnever\b[^;.]*?\b(contracts?|purchases?|orders?|procure\w*|procurement|select\w*|"
+                           r"award\w*|winners?|wins?|chosen|approv\w*|will be tested|will decide|"
+                           r"pass(?:ed|es)?)\b|\bnot a commitment\b|\bno \w+ is promised\b", re.I)
+VERDICT_RE = re.compile(
+    r"\b(?:check ?marks?|tick ?marks?|green ticks?|ticks? (?:off|beside|next to)|stamped approved|"
+    r"delivered|approved|selected|awarded|accepted|winners?|won|champions?|trophy|trophies|medals?|"
+    r"podium|blue ribbon|first place|gold star|thumbs? up|finish line|crowned|"
+    r"hand(?:s|ed)? (?:\w+ ){0,4}?(?:to|over to)\b|hand-?off|gives (?:\w+ ){0,4}?to\b|"
+    r"(?:goes|rolls|continues|carries|drives) on alone|alone (?:continues|goes on|rolls on|reaches|makes it)|"
+    r"(?:counters?|tally|tallies|score|readouts?) (?:\w+ ){0,2}?(?:clicks?|ticks?|rolls?|counts?|reads?) \d+ to \d+|"
+    r"filled (?:\w+ )?bar|bar fills|green (?:lamps?|lights?))", re.I)
+HEDGE_RE = re.compile(r"\b(?:MAY|PLANNED|NOT|NEVER|ELIGIBLE|PROPOSED|IF|COULD)\b|\?")
+CAPS_SPAN_RE = re.compile(r"\b[A-Z][A-Z0-9'.-]+(?:[\s·,]+[A-Z][A-Z0-9'.-]+)+\b|\b[A-Z]{3,}\b")
+
+
+def verdict_notes(sb, by_id):
+    """NOTE a beat that draws a verdict a claim's requires rules out (machine pass 2026-12-06)."""
+    rules = sorted({cid for cid, c in by_id.items()
+                    if any(NO_VERDICT_RE.search(str(r)) for r in (c.get("requires") or []))})
+    if not rules:
+        return []
+    out = []
+    for b in sb.get("beats") or []:
+        draw = b.get("draw") or {}
+        text = " ".join(str(draw.get(k) or "") for k in ("subject", "action"))
+        if HEDGE_RE.search(str(draw.get("annotation") or "")):
+            text = CAPS_SPAN_RE.sub(" ", text)   # a hedged printed label is the plate's business
+        hits = sorted({m.group(0).lower() for m in VERDICT_RE.finditer(text)})
+        if hits:
+            out.append(f"beat {b.get('id')} draws {', '.join(repr(h) for h in hits)} while "
+                       f"{', '.join(rules)} rule out a verdict (no contract, no selection, no result yet). "
+                       "A check, a hand-off, the hero alone or a measure with a reading says it was picked "
+                       "or passed: show candidates, measure names and an open question instead")
+    return out
 
 
 DEPART_RE = re.compile(r"\b(?:from|out of|left|departed|departing|leaving)\s+((?:[A-Z][\w'.-]*\s?){1,3})")
@@ -336,6 +381,27 @@ def _self_test():
             ("a claim says it came back", eboard("dutch-harbor-home-berth"),
              {"claims": dep["claims"] + [{"id": "c2", "spoken": "It returned to Dutch Harbor in October."}]}, 0)]:
         got = [n for n in analyze(sb, cl)["notes"] if "(the ending)" in n]
+        cases.append((name, sb, want))
+        if len(got) != want:
+            bad.append(f"{name}: got {len(got)} {got}")
+    # verdict imagery against a no-award rule (machine pass 2026-12-06, the 12-06 Gate 0B/0D rounds)
+    proc = {"claims": [{"id": "c2", "spoken": "The hub posted a call for technology.",
+                        "requires": ["a call for technology (sources sought), never a contract, a purchase or an order"]}]}
+    def vboard(action, ann="CALL FOR TECHNOLOGY"):
+        return {"run_date": "2026-12-06", "shots": [{"id": 1, "stage": "trail"}],
+                "beats": [{"id": 1, "shot": 1, "claims": ["c2"],
+                           "draw": {"subject": "Lug", "action": action, "annotation": ann}}]}
+    for name, sb, cl, want in [
+            ("12-06 0B: check mark on the hero's card", vboard("rolls up as a green check mark stamps onto its card"), proc, 1),
+            ("12-06 0B: crate handed from the hero to a soldier", vboard("hands the strapped crate to the soldier"), proc, 1),
+            ("12-06 0D: the hero goes on alone", vboard("climbs the drift and rolls on alone into the valley"), proc, 1),
+            ("12-06 editor: counters tick 0 to 1", vboard("each STEP-INS counter clicks 0 to 1"), proc, 1),
+            ("12-06 shipped ending: every candidate waits", vboard("the soldier sets a crate on an empty cache while every candidate waits"), proc, 0),
+            ("a hedged printed label is the plate's", vboard("its dashed MAY INCLUDE · PAYLOAD DELIVERED outline lights",
+                                                              "MAY INCLUDE · PAYLOAD DELIVERED"), proc, 0),
+            ("no no-award rule, no note", vboard("hands the strapped crate to the soldier"),
+             {"claims": [{"id": "c2", "spoken": "The hub posted a call.", "requires": []}]}, 0)]:
+        got = [n for n in analyze(sb, cl)["notes"] if "rule out a verdict" in n]
         cases.append((name, sb, want))
         if len(got) != want:
             bad.append(f"{name}: got {len(got)} {got}")
