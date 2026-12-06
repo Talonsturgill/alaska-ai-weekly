@@ -143,6 +143,32 @@ def comment_once(send, post_id, lines, act):
     return ok
 
 
+def media(send, platform):
+    """The profile's recent live posts on one network, newest first ([] when unreadable)."""
+    status, data = send('/uploadposts/media?user=%s&platform=%s&limit=100' % (USER, platform))
+    return data.get('media') or [] if status == 200 and isinstance(data, dict) else []
+
+
+def facebook_post(send, caption, media_id):
+    """The Page post id (PAGEID_POSTID) behind a Facebook upload, matched by its caption."""
+    want = (caption or '').strip()
+    for item in media(send, 'facebook'):
+        pid = str(item.get('id') or '')
+        if pid.endswith('_' + media_id) or (want and (item.get('caption') or '').strip() == want):
+            return pid
+    return None
+
+
+def live_caption(send, platform, post_id):
+    """Read the post back after an edit. None when the network can't be read back here."""
+    if platform not in ('linkedin', 'facebook'):
+        return None
+    for item in media(send, platform):
+        if str(item.get('id')) == post_id:
+            return item.get('caption') or ''
+    return None
+
+
 def audit_live(send, ledger, since, apply, skip, report):
     for item in history(send, since):
         when = parse_time(item.get('upload_timestamp'))
@@ -180,7 +206,15 @@ def audit_live(send, ledger, since, apply, skip, report):
         if platform not in EDIT_FIELD:
             act('not-editable', note=platform + ' posts cannot be edited after they publish')
             continue
-        body = {'platform': platform, 'user': USER, 'post_id': post_id, EDIT_FIELD[platform]: result.text}
+        target = post_id
+        if platform == 'facebook':
+            # History gives a Reel or photo its media id. Editing that id answers success and
+            # leaves the Page post's text as it was (found Dec 6th, 2026), so edit the Page post.
+            target = facebook_post(send, caption, post_id)
+            if not target:
+                act('edit-failed', note='no Page post on Facebook carries this caption, so nothing was edited')
+                continue
+        body = {'platform': platform, 'user': USER, 'post_id': target, EDIT_FIELD[platform]: result.text}
         if platform == 'telegram':
             body['telegram_parse_mode'] = 'HTML'
             if kind != 'text':
@@ -191,6 +225,10 @@ def audit_live(send, ledger, since, apply, skip, report):
         status, data = send('/uploadposts/posts/edit', 'POST', body)
         if status != 200 or data.get('success') is False:
             act('edit-failed', note='HTTP %d %s' % (status, json.dumps(data)[:300]))
+            continue
+        live = live_caption(send, platform, target)
+        if live is not None and (check(platform, live, kind).fixes or check(platform, live, kind).blocks):
+            act('edit-failed', note='the edit answered success but the live post still breaks a rule')
             continue
         act('edited', note=result.text)
         if platform == 'linkedin' and result.sources:
@@ -279,7 +317,15 @@ def self_test():
          'media_type': 'photo', 'upload_timestamp': '2026-12-06T20:00:00Z', 'post_caption': 'Texas; not ours'},
         {'platform': 'facebook', 'platform_post_id': '6', 'profile_username': USER, 'success': True,
          'media_type': 'photo', 'upload_timestamp': '2026-12-06T20:00:00Z', 'post_caption': full},
+        {'platform': 'facebook', 'platform_post_id': '5', 'profile_username': USER, 'success': True,
+         'media_type': 'video', 'upload_timestamp': '2026-12-06T20:00:00Z',
+         'post_caption': full + '\n\nFollow for a new Alaska AI story every day.'},
     ]}
+    # What the networks show. A Reel's Page post has its own id, not the media id in history.
+    live_media = [
+        {'platform': 'linkedin', 'id': 'urn:li:share:1', 'caption': hist['history'][0]['post_caption']},
+        {'platform': 'facebook', 'id': '200_55', 'caption': hist['history'][5]['post_caption']},
+    ]
     sched = {'scheduled_posts': [
         {'job_id': 'j1', 'profile_username': USER, 'post_type': 'photo', 'platforms': ['linkedin'],
          'title': full + '\n\nhttps://alaskaaihq.com', 'platform_content': {
@@ -293,6 +339,12 @@ def self_test():
             return 200, hist if 'page=1&' in path else {'history': []}
         if path == '/uploadposts/schedule':
             return 200, sched
+        if path == '/uploadposts/posts/edit':
+            for m in live_media:
+                if m['id'] == body['post_id']:
+                    m['caption'] = body.get('commentary') or body.get('message')
+        if path.startswith('/uploadposts/media?'):
+            return 200, {'media': [dict(m) for m in live_media if m['platform'] in path]}
         if path.startswith('/uploadposts/comments?'):
             return 200, {'comments': [{'text': 'Get a free email https://alaskaaihq.com/subscribe/?c=li'}]}
         return 200, {'success': True}
@@ -304,13 +356,16 @@ def self_test():
     calls.clear()
     report = run(apply=True, send=send, now=now)
     writes = [c for c in calls if c[0] != 'GET']
-    edit = [c for c in writes if c[1] == '/uploadposts/posts/edit'][0][2]
+    edit = [c for c in writes if c[1] == '/uploadposts/posts/edit' and c[2]['platform'] == 'linkedin'][0][2]
     assert edit['commentary'] == full and edit['post_id'] == 'urn:li:share:1', edit
     comment = [c for c in writes if c[1] == '/uploadposts/comments/create'][0][2]
     assert comment['message'] == 'Source. Alston & Bird, December 1, 2026', comment
     patch = [c for c in writes if c[0] == 'PATCH'][0]
     assert patch[1] == '/uploadposts/schedule/j1' and patch[2]['title'] == full, patch
-    assert len(writes) == 3, writes  # the Texas post and the clean Facebook post are untouched
+    reel = [c for c in writes if c[1] == '/uploadposts/posts/edit' and c[2]['platform'] == 'facebook'][0][2]
+    assert reel['post_id'] == '200_55' and reel['message'] == full, reel  # the Page post, not the Reel id
+    assert {r['action'] for r in report} >= {'edited'} and 'edit-failed' not in {r['action'] for r in report}, report
+    assert len(writes) == 4, writes  # the Texas post and the clean Facebook post are untouched
     ledger = json.loads(LEDGER.read_text())
     # The bare link moved off the scheduled post is not commented: the first comment has the site.
     assert ledger['pending_comments'] == {'j1': ['https://alaskaaihq.com']}, ledger
