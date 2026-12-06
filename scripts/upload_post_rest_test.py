@@ -20,13 +20,20 @@ SHA = rest.file_hash(MEDIA)
 SECOND_SHA = rest.file_hash(SECOND)
 
 
+FULL_POST = ('The Mat-Su Borough Assembly heard from residents on December 1 about data center limits, '
+             'and no vote was taken. The state conveyed about 6,800 acres north of Houston to AIDEA '
+             'in November at no cost, and the city pause on new permits cannot reach that land. '
+             'The new governor takes office Monday and has said he backs a moratorium until the '
+             'Legislature writes rules. The next Assembly meeting is the place to watch for a vote.')
+
+
 def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAIDispatch'):
     alaska = repo.startswith('alaska')
     return {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-11-10',
             'user': 'alaska_ai' if alaska else 'default', 'platform': platform,
             'placement': placement, 'segment_index': 0, 'media_type': kind,
             'media': [{'path': str(MEDIA), 'sha256': SHA}],
-            'title': 'Released daily edition',
+            'title': FULL_POST if alaska and platform in ('facebook', 'linkedin') else 'Released daily edition',
             'options': {'facebook_page_id': '2003130316607965' if alaska else '113073681274871'} if platform == 'facebook' else {}}
 
 
@@ -417,7 +424,7 @@ class XTests(unittest.TestCase):
             self.assertNotIn('first_comment', fields)
 
     def test_alaska_linkedin_org_tags_only_verified_and_only_on_linkedin(self):
-        tagged = 'The @[Alaska Railroad](urn:li:organization:97969) board voted.\n\n#AlaskaAI'
+        tagged = FULL_POST + '\n\nThe @[Alaska Railroad](urn:li:organization:97969) board voted.\n\n#AlaskaAI'
         calls = []
         def send(*args):
             calls.append(args)
@@ -438,7 +445,7 @@ class XTests(unittest.TestCase):
         for label, text in refused.items():
             with self.subTest(label=label), tempfile.TemporaryDirectory() as d:
                 m = manifest('linkedin', repo='alaska-ai-weekly')
-                m['title'] = text
+                m['title'] = FULL_POST + '\n\n' + text
                 with self.assertRaisesRegex(ValueError, 'organization tag refused'):
                     rest.upload(m, d, send=send, state_store=MemoryState())
         for platform, placement in (('facebook', 'feed'), ('instagram', 'story'), ('tiktok', 'feed'), ('youtube', 'feed')):
@@ -1328,6 +1335,45 @@ class FollowLineTests(unittest.TestCase):
         fields = rest.build(m)[1]
         self.assertEqual(fields['title'], 'An avalanche model built to wait.')
         self.assertEqual(fields['youtube_description'], 'Body.')
+
+
+class CaptionGateTests(unittest.TestCase):
+    """Caption gate (owner, December 6th, 2026): every caption rule is enforced in code before
+    the film reaches Upload-Post. A source moves to the LinkedIn first comment, after the
+    subscribe ask, and broken copy is refused before anything is sent."""
+
+    def test_film_source_moves_to_the_linkedin_first_comment_after_the_ask(self):
+        m = manifest('linkedin', repo='alaska-ai-weekly')
+        m['title'] = FULL_POST + '\n\nSource. Alaska Department of Labor, Trends, December 2026'
+        fields = rest.build(m)[1]
+        self.assertNotIn('Source', fields['title'])
+        self.assertTrue(fields['first_comment'].startswith(rest.SUBSCRIBE_CTA % 'li'))
+        self.assertIn('Source. Alaska Department of Labor', fields['first_comment'])
+        self.assertEqual(rest.build(dict(m, options=dict(m['options'], first_comment=fields['first_comment'])))[1]
+                         ['first_comment'], fields['first_comment'])
+
+    def test_film_source_moves_to_the_facebook_first_comment_after_the_ask(self):
+        m = manifest('facebook', repo='alaska-ai-weekly')
+        m['title'] = FULL_POST + '\n\nSource. Alston & Bird, December 1, 2026'
+        fields = rest.build(m)[1]
+        self.assertNotIn('Alston', fields['title'])
+        self.assertTrue(fields['first_comment'].startswith(rest.SUBSCRIBE_CTA % 'fb'))
+        self.assertTrue(fields['first_comment'].endswith('Source. Alston & Bird, December 1, 2026'))
+
+    def test_thin_or_broken_film_copy_is_refused(self):
+        for title, reason in (('A one-line headline', 'full post needs 400'),
+                              (FULL_POST + ' It costs more; much more.', 'semicolon'),
+                              (FULL_POST + ' It costs more \u2014 much more.', 'dash'),
+                              ('Would you trust it? ' + FULL_POST, 'question hook')):
+            m = manifest('linkedin', repo='alaska-ai-weekly')
+            m['title'] = title
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                rest.build(m)
+
+    def test_gate_and_audit_self_tests(self):
+        import caption_gate, caption_audit
+        caption_gate.self_test()
+        caption_audit.self_test()
 
 
 if __name__ == '__main__':

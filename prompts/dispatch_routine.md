@@ -534,6 +534,20 @@ alter the archive or create another merge. Provider history plus the updated, re
 Gmail draft and the separate remote social state are the post-merge delivery record. No social outage may remove or prevent the
 original Gmail draft.
 
+CAPTION GATE AND READ-BACK (owner, December 6th, 2026): "if I have rules and I give them to you
+and you put them in your notes and in your instructions, then why would you not put them in the
+code?" `scripts/upload_post_rest.py` runs `scripts/caption_gate.py` on every Alaska upload. It moves
+a source line or bare link to the LinkedIn first comment (after the subscribe ask), removes
+follow-for lines, joins the LinkedIn opening into one paragraph past the fold, and refuses a thin or
+headline-only post, a dash, semicolon or colon, a link inside a sentence, a question hook, the word
+pattern and any disclosure. When it refuses, rewrite the copy; never strip or bypass the gate. After
+the last upload of the run, including an ALREADY_SHIPPED re-fire that uploaded anything, run
+`python3 scripts/caption_audit.py run --hours 30`. It reads every Alaska post from the last 30 hours
+and every scheduled one back, edits live LinkedIn, Facebook, X and Telegram posts in place, patches
+scheduled posts, and comments a moved LinkedIn source once. Commit `ledger/caption_audit.json` with
+the run's delivery commit. Every `needs-writer` or `not-editable` line is a writer bug: name the post
+and the cause in the draft's note and queue the fix for Phase 9.
+
 
 This file IS the routine. The prompt in the routine UI only tells the run to read this file from
 main and execute it, so behavior changes ship by PR. Where this file and older docs disagree, THIS
