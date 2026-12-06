@@ -31,16 +31,12 @@ communications retain their existing restrictions.
 
 Source repo for the `Alaska.Ai — Weekly FB Post` Claude Code Routine.
 
-## Facebook copies carry no library track (owner, December 6th, 2026)
+## Facebook keeps the music (owner, December 6th, 2026)
 
-"I got blasted with people claiming monetary claims on the music." Facebook Rights Manager matches
-the MacLeod bed even with the CC BY credit. Facebook alone gets `out/dispatch/dispatch_master_facebook.mp4`
-and its Story segments from `scripts/facebook_cut.py` (released picture, `audio/master_no_music.wav`,
-plus an original Google Lyria bed from `scripts/fb_music.py` only once `config/facebook_music.json`
-has `"lyria": true`; off until the owner hears a sample and says yes). The upload helper refuses
-Alaska Facebook video without the copy's name and a `.music.json` record whose source is `lyria`
-or `none`. Every other platform keeps the MacLeod track and credit; Pinterest stays silent.
-Both scripts are identical in `Talonsturgill/alaskaaicarousels`.
+Facebook flags a MacLeod bed only now and then, so Facebook gets the released master and its Story
+segments with music, the same as every other platform. Never cut a music-free Facebook copy.
+Pinterest stays silent. Google Lyria beats play in the Reel rotation in
+`Talonsturgill/alaskaaicarousels`, about one Reel in four. The film keeps its MacLeod pick.
 
 ## Work in progress
 

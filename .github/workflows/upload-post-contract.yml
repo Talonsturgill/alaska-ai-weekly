@@ -6,9 +6,6 @@ on:
       - 'scripts/post_windows.py'
       - 'scripts/x_series.py'
       - 'scripts/pinterest_cut.py'
-      - 'scripts/facebook_cut.py'
-      - 'scripts/fb_music.py'
-      - 'config/facebook_music.json'
       - 'scripts/dispatch_mix.py'
       - 'scripts/get_music.py'
       - 'config/music_reserved.json'
@@ -23,9 +20,6 @@ on:
       - 'scripts/post_windows.py'
       - 'scripts/x_series.py'
       - 'scripts/pinterest_cut.py'
-      - 'scripts/facebook_cut.py'
-      - 'scripts/fb_music.py'
-      - 'config/facebook_music.json'
       - 'scripts/dispatch_mix.py'
       - 'scripts/get_music.py'
       - 'config/music_reserved.json'
@@ -51,8 +45,6 @@ jobs:
         run: python3 scripts/upload_post_state_test.py
       - name: Pinterest music-free cut (local only)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && python3 scripts/pinterest_cut.py --self-test
-      - name: Facebook copy carries no library track, sound lanes rotate (local only, Lyria stays off)
-        run: sudo apt-get install -y -qq ffmpeg && python3 scripts/fb_music.py --self-test && python3 scripts/facebook_cut.py --self-test
       - name: Music bed is fresh, never a Reel's track, never a recent one (local only)
         run: pip install --quiet pyyaml && python3 scripts/get_music.py --self-test
       - name: Mixer still parses
