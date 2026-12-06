@@ -17,6 +17,11 @@ MEDIA.write_bytes(b'released')
 SECOND = Path(FIXTURES.name) / 'second.jpg'
 SECOND.write_bytes(b'second')
 SHA = rest.file_hash(MEDIA)
+FB_MEDIA = Path(FIXTURES.name) / 'released_facebook.mp4'
+FB_MEDIA.write_bytes(b'released for facebook')
+FB_SHA = rest.file_hash(FB_MEDIA)
+(Path(FIXTURES.name) / 'released_facebook.mp4.music.json').write_text(
+    json.dumps({'source': 'none', 'lane': 'pop_dance', 'sha256': FB_SHA}))
 SECOND_SHA = rest.file_hash(SECOND)
 
 
@@ -25,7 +30,8 @@ def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAID
     return {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-11-10',
             'user': 'alaska_ai' if alaska else 'default', 'platform': platform,
             'placement': placement, 'segment_index': 0, 'media_type': kind,
-            'media': [{'path': str(MEDIA), 'sha256': SHA}],
+            'media': [{'path': str(FB_MEDIA), 'sha256': FB_SHA} if alaska and platform == 'facebook' and kind == 'video'
+                      else {'path': str(MEDIA), 'sha256': SHA}],
             'title': 'Released daily edition',
             'options': {'facebook_page_id': '2003130316607965' if alaska else '113073681274871'} if platform == 'facebook' else {}}
 
@@ -48,6 +54,32 @@ class MemoryState:
 
 
 class RestTests(unittest.TestCase):
+    def test_alaska_facebook_video_refuses_a_library_track(self):
+        # Owner, December 6th, 2026: Facebook claims on the MacLeod beds. Alaska Facebook video is
+        # only the Facebook copy with its music record; Texas and other platforms are untouched.
+        for repo in ('alaska-ai-weekly',):
+            m = manifest('facebook', 'video', repo=repo)
+            m['media'] = [{'path': str(MEDIA), 'sha256': SHA}]
+            with self.assertRaisesRegex(ValueError, 'Facebook copy'):
+                rest.build(m)
+        with tempfile.TemporaryDirectory() as td:
+            bare = Path(td) / 'x_facebook.mp4'
+            bare.write_bytes(b'no record')
+            m = manifest('facebook', 'video', repo='alaska-ai-weekly')
+            m['media'] = [{'path': str(bare), 'sha256': rest.file_hash(bare)}]
+            with self.assertRaisesRegex(ValueError, 'music record'):
+                rest.build(m)
+            side = Path(td) / 'x_facebook.mp4.music.json'
+            side.write_text(json.dumps({'source': 'library', 'sha256': rest.file_hash(bare)}))
+            with self.assertRaisesRegex(ValueError, 'original Lyria bed or no music'):
+                rest.build(m)
+            side.write_text(json.dumps({'source': 'lyria', 'sha256': SHA}))
+            with self.assertRaisesRegex(ValueError, 'does not match'):
+                rest.build(m)
+            side.write_text(json.dumps({'source': 'lyria', 'sha256': rest.file_hash(bare)}))
+            self.assertEqual(rest.build(m)[1]['facebook_media_type'], 'VIDEO')
+        rest.build(manifest('facebook', 'video'))
+
     def setUp(self):
         self.remote = MemoryState()
         mock = patch.object(rest, 'GitState', return_value=self.remote)
