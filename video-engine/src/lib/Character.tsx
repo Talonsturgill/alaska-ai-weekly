@@ -103,7 +103,7 @@ export type Emotion = 'neutral' | 'angry' | 'worried' | 'shock' | 'smug';
 // Everyday Alaskan gear (deliberately NOT the fur-ruff parka, which reads as
 // Inupiat/Inuit-coded; the crowd must read as generic residents). 'parka' is kept
 // for legacy scenes but new crowds use puffer/flannel/vest + varied headgear.
-export type Outfit = 'parka' | 'suit' | 'worker' | 'puffer' | 'flannel' | 'vest' | 'referee' | 'nomex';
+export type Outfit = 'parka' | 'suit' | 'worker' | 'puffer' | 'flannel' | 'vest' | 'referee' | 'nomex' | 'overwhite';
 export type Headgear = 'bare' | 'beanie' | 'cap' | 'trapper' | 'hood' | 'hardhat';
 
 export interface CharacterProps {
@@ -182,6 +182,9 @@ const OUTFITS: Record<Outfit, {main: string; shade: string; trim: string; pants:
   // wildland fire Nomex: the yellow shirt over green trousers that every fire crew in
   // Alaska wears. Distinct from `worker` amber, which is a hi-viz construction tone.
   nomex: {main: '#e3c247', shade: '#b99a27', trim: '#3f4a33', pants: '#3f4a33'},
+  // winter overwhites (2026-12-06, "What Reaches the Soldier"): a generic snow-camouflage shell over
+  // olive webbing, for soldiers in Arctic snow. No insignia, no weapon; pair with headgear 'hood'.
+  overwhite: {main: '#eef0f2', shade: '#c4ccd6', trim: '#5b6340', pants: '#dde2e8'},
 };
 
 export const Character: React.FC<CharacterProps> = ({
