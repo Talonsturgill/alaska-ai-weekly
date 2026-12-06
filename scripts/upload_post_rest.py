@@ -629,6 +629,46 @@ def linkedin_mentions(platform, title, options):
             require(not re.search(r'@\[|\]\(urn:', value), 'organization tags belong only in LinkedIn text: ' + field)
 
 
+# The caption gate (owner, December 6th, 2026): "If I have rules and I give them to you ... why
+# would you not put them in the code?" Every Alaska upload passes scripts/caption_gate.py here,
+# right after the LinkedIn tag check and before anything reaches Upload-Post. It rewrites what it can
+# (a source line or bare link moves to the LinkedIn first comment, dashes, semicolons and colons,
+# the LinkedIn opening joined into one paragraph past the fold) and refuses what only a writer
+# can fix (a thin or headline-only post, a link inside a sentence, a disclosure). Every rewrite
+# is printed and kept in CAPTION_GATE_LOG so the run report and the receipt carry it.
+CAPTION_GATE_LOG = []
+
+
+def gate_captions(manifest, options, platform, kind, placement, repo):
+    import caption_gate
+    comment_key = None
+    if platform == 'linkedin':
+        comment_key = 'linkedin_first_comment' if 'linkedin_first_comment' in options else 'first_comment'
+        if repo == 'Talonsturgill/alaska-ai-weekly' and kind == 'video':
+            # The film's LinkedIn first comment is the subscribe ask; a moved source follows it.
+            options = dict(options)
+            options.setdefault('first_comment', SUBSCRIBE_CTA % 'li')
+    elif platform == 'facebook' and placement == 'feed':
+        # A Facebook feed post's sources move to its first comment, after the subscribe ask.
+        comment_key = 'first_comment'
+        options = dict(options)
+        options.setdefault('first_comment', SUBSCRIBE_CTA % 'fb')
+    copy = {'title': manifest['title'],
+            **{k: v for k, v in options.items() if k in caption_gate.BODY_FIELDS}}
+    if comment_key and comment_key in options:
+        copy[comment_key] = options[comment_key]
+    gated, fixes, blocks = caption_gate.review_fields(platform, kind, placement, copy, comment_key)
+    require(not blocks, 'caption gate refused ' + platform + ': ' + '; '.join(blocks))
+    for line in fixes:
+        CAPTION_GATE_LOG.append('%s %s: %s' % (manifest.get('edition_id'), platform, line))
+        print('caption gate fixed %s %s: %s' % (manifest.get('edition_id'), platform, line), file=sys.stderr)
+    options = dict(options)
+    for key, value in gated.items():
+        if key != 'title' and (key in options or key == comment_key):
+            options[key] = value
+    return dict(manifest, title=gated['title']), options
+
+
 def build(manifest):
     """Validate a single bound destination and return path, fields, media, identity."""
     require(isinstance(manifest, dict), 'manifest must be an object')
@@ -693,11 +733,12 @@ def build(manifest):
         for k in list(options):
             if k in PUBLIC_COPY_FIELDS or k.endswith(('_description', '_title')):
                 options[k] = strip_follow_line(options[k])
+        linkedin_mentions(platform, manifest['title'], options)
+        manifest, options = gate_captions(manifest, options, platform, kind, placement, repo)
         for field, value in [('title', manifest['title']),
                              *((k, options[k]) for k in PUBLIC_COPY_FIELDS if k in options)]:
             require(isinstance(value, str) and not PUBLIC_URL.search(value),
                     'Alaska social post body must be link-free: ' + field)
-        linkedin_mentions(platform, manifest['title'], options)
         if placement == 'story' or platform == 'tiktok':
             # Other placements are intentionally optional; no comment-capability
             # proof is carried in this manifest, so publish without a link.
@@ -722,7 +763,11 @@ def build(manifest):
         options['target_linkedin_page_id'] = urn
         fixed('visibility', 'PUBLIC')
         if repo == 'Talonsturgill/alaska-ai-weekly' and kind == 'video':
-            fixed('first_comment', SUBSCRIBE_CTA % 'li')
+            cta = SUBSCRIBE_CTA % 'li'
+            comment = options.get('first_comment', cta)
+            require(comment == cta or comment.startswith(cta + '\n\n'),
+                    'conflicting placement/account option: first_comment')
+            options['first_comment'] = comment
 
     else:
         require('target_linkedin_page_id' not in options and 'visibility' not in options,

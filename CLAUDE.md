@@ -25,7 +25,13 @@ the email gates posting, including older phase documents. Preserve all existing 
 quality, merge, archive and Gmail draft checks. Never send email. No credentials or permissions
 are created by this update; missing authorized secure REST access is a reported social blocker.
 Only the daily media-upload endpoints are writable (plus `upload_text`, for the X series text posts only). Do not use comment, DM, account
-management, feedback, edit or deletion endpoints. Other routines and unrelated external
+management, feedback, edit or deletion endpoints, except the caption read-back
+(`scripts/caption_audit.py`, owner December 6th, 2026, "if they find something broken, then I want
+it fixed"): it may call `POST /uploadposts/posts/edit` on a live Alaska post, `PATCH
+/uploadposts/schedule/<job_id>` on a scheduled Alaska post, and `POST /uploadposts/comments/create`
+only to put a source moved off a LinkedIn post into a comment on that post. Every Alaska upload
+passes `scripts/caption_gate.py` first (identical in alaskaaicarousels and
+/mnt/project-files/tools); never weaken it to get a post out. Other routines and unrelated external
 communications retain their existing restrictions.
 
 
