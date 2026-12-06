@@ -23,6 +23,13 @@ so two posts never land on the same platform at once:
             posts in Friday's windows, so its weekday times are the ones that count. Each sits
             clear of the film, deck and agency slots on its platform. X is 6:45 PM, the first
             time at least 75 minutes after every other daily Alaska X slot (scripts/x_series.py).
+  velocity_1, velocity_2, velocity_3
+            the three daily velocity posts (alaskaaicarousels, manifest "slot": "velocity_<n>" on
+            edition <date>-velocity-<n>, owner, December 6th, 2026: "may as well have an automation
+            that puts 3 posts per day on each brand"). Spread morning, midday and late afternoon,
+            each at least 45 minutes from every other Alaska slot on its platform, inside the same
+            evidence windows below. X adds 5:15 AM (9:15 AM Eastern, Buffer's top hour for the
+            Lower 48 readers), 2:15 PM and 7:30 PM (the first free time after the roundup), and posts only while the live X count leaves room.
 Stories follow their platform's feed slot, one minute apart per segment, in order.
 
 Evidence, read December 2nd, 2026 (Upload-Post get_best_times for profile alaska_ai in
@@ -57,31 +64,42 @@ import json
 import sys
 
 ZONE = 'America/Anchorage'
-ROUTINES = ('video', 'carousel', 'news', 'news_2', 'roundup')
+ROUTINES = ('video', 'carousel', 'news', 'news_2', 'roundup', 'velocity_1', 'velocity_2', 'velocity_3')
 # platform -> routine -> (weekday HH:MM, weekend HH:MM) or (weekday, Saturday, Sunday), Alaska local time.
 WINDOWS = {
     'linkedin':  {'carousel': ('11:30', '09:00'), 'video': ('14:00', '10:30'), 'news': ('16:00', '12:00'),
-                  'roundup': ('08:30', '13:30')},
+                  'roundup': ('08:30', '13:30'),
+                  'velocity_1': ('09:45', '07:45'), 'velocity_2': ('12:45', '15:15'), 'velocity_3': ('17:15', '16:30')},
     'facebook':  {'video': ('09:00', '09:00'), 'carousel': ('19:00', '19:00'), 'news': ('13:00', '13:00'),
-                  'roundup': ('16:00', '16:00')},
+                  'roundup': ('16:00', '16:00'),
+                  'velocity_1': ('10:30', '10:30'), 'velocity_2': ('14:30', '14:30'), 'velocity_3': ('17:30', '17:30')},
     'instagram': {'video': ('12:00', '12:00'), 'carousel': ('17:00', '17:00'), 'news': ('10:00', '10:00'),
-                  'roundup': ('14:30', '14:30')},
+                  'roundup': ('14:30', '14:30'),
+                  'velocity_1': ('08:45', '08:45'), 'velocity_2': ('13:30', '13:30'), 'velocity_3': ('15:45', '15:45')},
     'tiktok':    {'video': ('15:00', '15:00'), 'carousel': ('19:00', '19:00'), 'news': ('10:00', '10:00'),
-                  'roundup': ('13:30', '13:30')},
+                  'roundup': ('13:30', '13:30'),
+                  'velocity_1': ('11:30', '11:30'), 'velocity_2': ('16:15', '16:15'), 'velocity_3': ('17:45', '17:45')},
     'youtube':   {'video': ('07:00', '08:00'), 'carousel': ('13:00', '13:00'), 'news': ('16:00', '16:00'),
-                  'roundup': ('10:30', '10:30')},
+                  'roundup': ('10:30', '10:30'),
+                  'velocity_1': ('05:30', '05:30'), 'velocity_2': ('11:45', '11:45'), 'velocity_3': ('14:30', '14:30')},
     'x':         {'video': ('09:00', '09:00'), 'carousel': ('12:00', '12:00'), 'news': ('15:00', '15:00'),
-                  'roundup': ('18:45', '18:45')},
+                  'roundup': ('18:45', '18:45'),
+                  'velocity_1': ('05:15', '05:15'), 'velocity_2': ('14:15', '14:15'), 'velocity_3': ('19:30', '19:30')},
     'threads':   {'carousel': ('08:00', '09:00'), 'video': ('10:00', '10:30'), 'news': ('11:30', '12:00'),
-                  'roundup': ('13:00', '13:00')},
+                  'roundup': ('13:00', '13:00'),
+                  'velocity_1': ('07:00', '07:45'), 'velocity_2': ('15:15', '15:15'), 'velocity_3': ('17:00', '17:00')},
     'bluesky':   {'carousel': ('20:00', '17:00', '09:00'), 'video': ('21:00', '18:00', '16:00'),
-                  'news': ('19:00', '09:00', '18:00'), 'roundup': ('18:00', '15:30', '10:30')},
+                  'news': ('19:00', '09:00', '18:00'), 'roundup': ('18:00', '15:30', '10:30'),
+                  'velocity_1': ('08:30', '12:15', '12:00'), 'velocity_2': ('13:00', '13:30', '14:00'), 'velocity_3': ('16:45', '19:30', '19:30')},
     'pinterest': {'carousel': ('18:00', '18:00'), 'video': ('19:00', '19:00'), 'news': ('17:00', '17:00'),
-                  'roundup': ('20:00', '20:00')},
+                  'roundup': ('20:00', '20:00'),
+                  'velocity_1': ('11:00', '11:00'), 'velocity_2': ('14:00', '14:00'), 'velocity_3': ('16:00', '16:00')},
     'telegram':  {'video': ('13:00', '13:00'), 'carousel': ('09:00', '09:00'), 'news': ('15:00', '15:00'),
-                  'roundup': ('11:00', '11:00')},
+                  'roundup': ('11:00', '11:00'),
+                  'velocity_1': ('07:30', '07:30'), 'velocity_2': ('12:00', '12:00'), 'velocity_3': ('18:15', '18:15')},
     'discord':   {'video': ('14:00', '14:00'), 'carousel': ('10:00', '10:00'), 'news': ('16:00', '16:00'),
-                  'roundup': ('11:00', '11:00')},
+                  'roundup': ('11:00', '11:00'),
+                  'velocity_1': ('08:00', '08:00'), 'velocity_2': ('12:30', '12:30'), 'velocity_3': ('17:30', '17:30')},
 }
 CONFIDENCE = {'instagram': 'high', 'tiktok': 'high', 'facebook': 'moderate', 'youtube': 'moderate',
               'x': 'high', 'linkedin': 'moderate weekdays, low weekends', 'threads': 'moderate',
