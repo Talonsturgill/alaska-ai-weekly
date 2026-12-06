@@ -1,0 +1,91 @@
+{
+ "j1": {
+  "weighted": 7.01,
+  "axis_scores": {
+   "Hook & retention": 6.5,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 6.4,
+   "Composition & staging": 6.4,
+   "Color & grade": 7.0,
+   "Typography & captions": 7.2,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 6.8,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 7.3,
+   "Writing & post quality": 7.8
+  },
+  "concrete_defects": [
+   "25.9-28.2s S4 Lug and Gizmo near frozen at frame edges",
+   "f029.4 mitten arm flat, covers Gizmo's head",
+   "f030.3 Lug pops left to right under the arm",
+   "f021.5 Lug bib clipped at left edge, mode tags shown twice",
+   "f013.7 map border line over the header plate",
+   "33.7-34.6s plate overlaps the bubble edge",
+   "S1 soldiers barely walk, gust not visible, Lug over lead soldier's legs",
+   "f020.4 snowmobile reads as pushing the sled",
+   "top 22-25% empty in scene frames, Camp Ripley robots tiny"
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "weighted": 7.47,
+  "axis_scores": {
+   "Hook & retention": 7.4,
+   "Illustration craft & detail": 7.5,
+   "Motion & animation craft": 6.7,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.8,
+   "Typography & captions": 7.8,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.3,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 7.6,
+   "Writing & post quality": 8.1
+  },
+  "concrete_defects": [
+   "21-31s S4 near-static UI, robots tiny, mitten barely shows",
+   "30.8-35.8s Camp Ripley lanes unshaded, robots about 5% of frame",
+   "f015.2 border line through the stamp, lower 48 unlabelled",
+   "issuer name shortened from Defense Innovation OnRamp Hub: Minnesota",
+   "7.7s SOLDIERS ON FOOT overlaps THE NOTICE plate in the crossfade",
+   "held soldiers rigid",
+   "bottom 22-25% empty under the caption",
+   "line 2 is the stiffest VO line"
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "weighted": 7.23,
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.1,
+   "Motion & animation craft": 6.6,
+   "Composition & staging": 7.3,
+   "Color & grade": 7.0,
+   "Typography & captions": 7.6,
+   "Sound design & mix": 6.9,
+   "VO\u2013illustration sync & entertainment": 7.0,
+   "Accuracy & sourcing": 8.6,
+   "Alaska authenticity & cultural respect": 7.2,
+   "Writing & post quality": 8.0
+  },
+  "concrete_defects": [
+   "~36s bubble soldiers hollow outlines, least finished figures",
+   "28.8-30.3s mitten a flat slab, nudge barely reads",
+   "S4 needles all at 12 o'clock, no visual comparison",
+   "soldiers stiff, walk reads as a translate",
+   "S2 notice reads as a blank card",
+   "S5 lower 40% empty lane geometry",
+   "gap beds at 14.8s and 30.1s nearly drop out, ambience thin"
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "S4 performance: robots small and near static, mitten arm flat",
+  "S5 Camp Ripley course under-modelled, robots tiny",
+  "S1 soldier walk and the gust",
+  "map border lines over type, lower 48 unlabelled",
+  "bubble soldiers unfilled",
+  "thin ambience in gaps"
+ ]
+}

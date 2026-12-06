@@ -1,0 +1,25 @@
+{
+ "thesis": "The Army's Alaska division isn't shopping for the smartest robot: its December 1st call scores machines on the load that reaches soldiers on foot over snow and how often a person has to step in, not on autonomy level alone, and it says itself that a Minnesota winter is a first screen, not the Arctic.",
+ "falsifiability": "False if the notice ranked entries by autonomy level, required full autonomy, or presented Camp Ripley results as Arctic proof. It does none of these: c5 makes remote-controlled, supervised and autonomous machines all eligible, c3 lets a snowmobile follower count without a fully autonomous platform, c6 says mission performance rather than autonomy level alone, c9 says Camp Ripley won't be represented as a substitute for Arctic testing. Analysts searched Purpose, Background, Problem Statement, Focus Areas 1 to 3, Common Areas of Interest, both Anchor Scenarios, the Assessment Event, Considerations and Follow-On Activity.",
+ "one_point": "The Army's Arctic robot test scores what gets delivered, not how autonomous the robot is.",
+ "proof_fact": "c6: \"Solutions will be evaluated on mission performance rather than autonomy level alone.\"",
+ "supporting_facts": [
+  "c4: today's hauling over snow can put substantial physical demands on soldiers; c3: robot mules, small UGVs, powered sleds and snowmobile followers are what it asks for.",
+  "c5 + c6: remote, supervised and autonomous all eligible, judged on mission performance not autonomy level alone.",
+  "c7: measures may include payload delivered, route completion and how often an operator steps in."
+ ],
+ "fair_counterpoint": "The test is planned for Camp Ripley, Minnesota, and the notice itself says that winter won't stand in for Arctic testing (c9); it's an early assessment, not a commitment to buy (c10); and 'alone' means autonomy still counts, so a machine that needs fewer human saves still scores better (c6, c7).",
+ "valence": "mixed",
+ "valence_defense": "The scoring design is a genuine win for honest robot buying (analysts 2 and 3), and the notice writes its own skeptic's fine print about Minnesota and no purchase (analyst 1). Recent films ran celebratory and curious; this one lands both halves.",
+ "who_it_serves": "11th Airborne soldiers who haul on foot over snow; builders deciding by December 14th; Alaskans watching whether autonomy is measured or marketed.",
+ "peg": "Posted December 1st (SAM.gov IVV121), reported December 2nd (Military Times); responses due December 14th.",
+ "cross_challenge": [
+  "Analyst 1 to 2: 'celebratory' oversells an early screen with no purchase; 2 conceded c9 and c10 must be in the film, valence moved to mixed.",
+  "Analyst 3 to 1: leading on 'it's only Minnesota' reads as reflexive sourness when the notice already credits Ripley's evidence; 1 agreed the Minnesota point is the fair case, not the thesis.",
+  "Analyst 1 to 3: 'not the smartest robot' risks dropping 'alone'; 3 agreed: interventions still reward autonomy, so autonomy earns credit through results, and 'alone' and 'may include' stay verbatim."
+ ],
+ "runner_up_angles": [
+  {"angle": "Analyst 1: the Army wrote its own skeptic's fine print, Minnesota is a screen and the Arctic verdict is unwritten", "why_lost": "leads on a limit the notice already states; the one point is the scoring rule, the limit is the fair case"},
+  {"angle": "Analyst 2: the right test for a real Arctic capability (celebratory)", "why_lost": "overstates an early assessment with no purchase; folded in as the upside"}
+ ]
+}

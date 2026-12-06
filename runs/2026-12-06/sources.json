@@ -1,0 +1,56 @@
+{
+ "run_date": "2026-12-06",
+ "title": "What Reaches the Soldier",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"NORTH Arctic Mobility Call for Technology\" (Sources Sought, IV&V 27-1, Defense Innovation OnRamp Hub: Minnesota, with the U.S. Army 11th Airborne Division, SAM.gov IVV121, posted December 1st, 2026)",
+   "outlet": "SAM.gov",
+   "credit": "SAM.GOV NOTICE IVV121, DECEMBER 1ST",
+   "url": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "claims": [
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "\"U.S. Army to test robots for hauling supplies in the Arctic\" (Michael Peck, Military Times, December 2nd, 2026)",
+   "outlet": "Military Times",
+   "credit": "MILITARY TIMES, DECEMBER 2ND",
+   "url": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c8",
+    "c9",
+    "c11",
+    "c14"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "\"11th Airborne Division\" (Wikipedia, for the division's Alaska base)",
+   "outlet": "Wikipedia",
+   "credit": "WIKIPEDIA",
+   "url": "https://en.wikipedia.org/wiki/11th_Airborne_Division",
+   "claims": [
+    "c1"
+   ]
+  }
+ ]
+}

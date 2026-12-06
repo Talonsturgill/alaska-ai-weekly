@@ -1,0 +1,79 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "The Army's eleventh Airborne wants machines hauling supplies over Alaska snow.",
+   "claims": [
+    "c1",
+    "c3",
+    "c4"
+   ],
+   "t": "The Army's eleventh Airborne wants machines hauling supplies over Alaska snow."
+  },
+  {
+   "idx": 1,
+   "text": "Current foot hauling can impose substantial demands on soldiers.",
+   "claims": [
+    "c4"
+   ],
+   "t": "Current foot hauling can impose substantial demands on soldiers."
+  },
+  {
+   "idx": 2,
+   "text": "On December first a Defense hub working with the division called for technology.",
+   "claims": [
+    "c2"
+   ],
+   "t": "On December first a Defense hub working with the division called for technology."
+  },
+  {
+   "idx": 3,
+   "text": "Robot mules, powered sleds, trailers that follow a snowmobile.",
+   "claims": [
+    "c3"
+   ],
+   "t": "Robot mules, powered sleds, trailers that follow a snowmobile."
+  },
+  {
+   "idx": 4,
+   "text": "Remote or autonomous, they'll be judged on mission performance, not autonomy alone.",
+   "claims": [
+    "c5",
+    "c6"
+   ],
+   "t": "Remote or autonomous, they'll be judged on mission performance, not autonomy alone."
+  },
+  {
+   "idx": 5,
+   "text": "Measures may include payload and how often people step in.",
+   "claims": [
+    "c7"
+   ],
+   "t": "Measures may include payload and how often people step in."
+  },
+  {
+   "idx": 6,
+   "text": "Testing's planned in Minnesota, which the notice calls relevant evidence but no Arctic substitute.",
+   "claims": [
+    "c8",
+    "c9"
+   ],
+   "t": "Testing's planned in Minnesota, which the notice calls relevant evidence but no Arctic substitute."
+  },
+  {
+   "idx": 7,
+   "text": "No purchase promised. So what reaches the soldier?",
+   "claims": [
+    "c10",
+    "narration"
+   ],
+   "t": "No purchase promised. So what reaches the soldier?"
+  }
+ ],
+ "caption_fixups": {
+  "eleventh Airborne": "11th Airborne",
+  "December first": "December 1st"
+ },
+ "caption_quotes": [],
+ "caption_split_after": []
+}

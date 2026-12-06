@@ -1,0 +1,48 @@
+{
+ "ship": true,
+ "findings": [
+  {
+   "line": 0,
+   "risk": "round 1: scope, 'robots' narrower than the call's class",
+   "fix": "applied: 'wants machines'; c4 added"
+  },
+  {
+   "line": 1,
+   "risk": "round 1: current approaches",
+   "fix": "applied: 'Current foot hauling can impose'"
+  },
+  {
+   "line": 2,
+   "risk": "round 1: c2 coordination unvoiced",
+   "fix": "applied: 'a Defense hub working with the division called for technology'"
+  },
+  {
+   "line": 4,
+   "risk": "round 1: tense on an untested event",
+   "fix": "applied: 'they'll be judged'"
+  },
+  {
+   "line": 7,
+   "risk": "round 1: 'yet' implied a purchase; 'what counts' stated c6 as an absolute",
+   "fix": "applied: 'No purchase promised. The question is what reaches the soldier.'"
+  },
+  {
+   "line": 3,
+   "risk": "round 1: snowmobile is a subset of c3",
+   "fix": "none"
+  },
+  {
+   "line": 0,
+   "risk": "runtime trim: 'hauling supplies' and line 2 'So' dropped, same claims",
+   "fix": "none"
+  },
+  {
+   "line": 7,
+   "risk": "round 2 re-read after runtime trim (lines 0,1,4,5,7): no claim broken",
+   "fix": "none"
+  }
+ ],
+ "wording_waivers": {},
+ "script_sha256": "e9a157e0b7ad048c4f7f199e8af1e637eb49700d7f3dff0af1e2f22ad225d4e6",
+ "claims_sha256": "455981de0e71106cb45fc11e81580e035c0681c15ba8873eebf84e5d6cd7dc58"
+}

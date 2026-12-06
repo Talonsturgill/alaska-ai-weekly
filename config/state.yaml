@@ -4615,3 +4615,51 @@ dispatch_history:
     light_story: noon-hard
     metaphor: a dot dauber that learned to put dots where Fish and Game put them,
       and the caribou-shaped rock it can't tell from a caribou
+- date: '2026-12-06'
+  topic: 'Army 11th Airborne Arctic cargo robot call (SAM.gov IVV121, December 1st,
+    Military Times December 2nd): robot mules, small ground robots, powered sleds
+    and snowmobile-following trailers for soldiers on foot over snow, judged on mission
+    performance rather than autonomy level alone, field test planned at Camp Ripley,
+    Minnesota, which the notice calls relevant evidence but no substitute for Arctic
+    testing, no commitment to buy, responses due December 14th'
+  slug: ''
+  key_entities:
+  - 11th Airborne Division
+  - Defense Innovation OnRamp Hub
+  - robotic mule
+  - powered cargo sled
+  - Camp Ripley
+  - NORTH 27-1
+  - SAM.gov IVV121
+  - Arctic resupply
+  archetype: ''
+  palette: ''
+  voice: ''
+  stance: mixed
+  angle: 'The Army''s Alaska division isn''t shopping for the smartest robot: its
+    December 1st call scores machines on mission performance rather than autonomy
+    level alone, and it says a Minnesota winter is a first screen, not the Arctic.'
+  hero: RoboMule
+  cast:
+  - RoboMule
+  - ShowBot
+  - Snowmachine
+  - Pulk
+  - Character overwhite
+  - AlaskaOutline
+  - Spruce
+  composition:
+    pov: eye-level-immersive
+    motion_vector: horizontal-traverse
+    hero_treatment: single-organic-hero
+    layout: centered-hero-lowerthird
+    register: naturalistic-scene
+    palette: 'Cold December snow valley: cyan-steel overcast #8FB4C4, lavender snow
+      #F1F2F7, cobalt shade #9DB0D6, spruce #1F3A33; chartreuse robot mule #B9D531
+      on black treads, chrome rival #C7CED6 with cobalt lamps #3D63E0, olive tally
+      tag #6E7A3E, steel sled #8A939B, charcoal panel #2B2A27 with bone dials #E9E4D6,
+      pale Minnesota noon #DAD7CF, vermilion criterion ink #F0552B'
+    camera_strategy: track-follow
+    light_story: overcast-diffuse
+    metaphor: a candidate robot's blank tally tag that stays open under the criterion,
+      never a grade, while every candidate waits

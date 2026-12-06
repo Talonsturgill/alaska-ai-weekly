@@ -1,0 +1,88 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: a clear-eyed reporter with a little warmth for the soldiers, mixed valence, never hype and never snark. Open with a forward lean on machines over snow, soften with real sympathy on what hauling costs soldiers, go plain and informative on the call, brighten with a half-smile on the list of robot mules and sleds, then take a short beat and land the scoring rule firm and deliberate on performance. Lift a touch, matter-of-fact, on the measures, settle candid and fair on Minnesota, and close warm and simple on what reaches the soldier. Pace: measured, filling about forty-three seconds; keep the two short pauses short.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host who reads the fine print for her listeners. Clear-eyed and fair, with a little warmth for the soldiers, never hype and never snark. Open with a forward, curious lean on machines hauling supplies over snow. Soften into real sympathy on the physical demands hauling puts on soldiers. Go plain and informative on the December first call. Brighten with a light half-smile on the list: robot mules, powered sleds, trailers that follow a snowmobile. After the short pause, land the scoring rule firm and deliberate, leaning on mission performance, with autonomy level alone said evenly, not dismissively. Lift a touch, matter-of-fact, on payload delivered and how often people step in. Settle candid and even on Minnesota, crediting the evidence and stating the limit without a frown. Close warm and simple: no purchase promised, then a short beat, and the question of what reaches the soldier, a quiet clean landing.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "lines": [
+  {
+   "idx": 0,
+   "text": "The Army's eleventh Airborne wants machines hauling supplies over Alaska snow.",
+   "intent": "hook",
+   "emphasis": "machines",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Hook: a bright forward lean on machines sets the picture fast; no tag, because a line-initial cue risks being spoken and the image carries the pull."
+  },
+  {
+   "idx": 1,
+   "text": "Current foot hauling can impose substantial demands on soldiers.",
+   "intent": "stakes",
+   "emphasis": "soldiers",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Drop to a quieter, warmer register so the human cost lands with sympathy; this is the warmth for the soldiers the angle asks for."
+  },
+  {
+   "idx": 2,
+   "text": "On December first a Defense hub working with the division called for technology.",
+   "intent": "setup",
+   "emphasis": "technology",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Even, informative setup a notch up from the sympathy line; the date said plainly, moving toward what was asked for."
+  },
+  {
+   "idx": 3,
+   "text": "Robot mules, powered sleds, trailers that follow a snowmobile.",
+   "intent": "wry",
+   "emphasis": "mules",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "A lively, half-smiling list that lets the vivid images play; the commas give the rhythm, and the smile lives in the notes so it stays warm, not snarky."
+  },
+  {
+   "idx": 4,
+   "text": "Remote or autonomous, they'll be judged on mission performance, not autonomy alone.",
+   "intent": "reveal",
+   "emphasis": "performance",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The one point and the line I most want to land: a short mid-line beat after the qualifier, then a firm, deliberate shift down from the bright list onto performance, with alone kept audible."
+  },
+  {
+   "idx": 5,
+   "text": "Measures may include payload and how often people step in.",
+   "intent": "stat",
+   "emphasis": "payload",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "A matter-of-fact lift that makes the scoring concrete, payload first; may include stays light and honest, not promised."
+  },
+  {
+   "idx": 6,
+   "text": "Testing's planned in Minnesota, which the notice calls relevant evidence but no Arctic substitute.",
+   "intent": "stakes",
+   "emphasis": "Arctic",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Settle candid and even for the fair counterpoint: credit the evidence, then state the limit on Arctic without sourness."
+  },
+  {
+   "idx": 7,
+   "text": "No purchase promised. So what reaches the soldier?",
+   "intent": "button",
+   "emphasis": "reaches",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Plain caveat, a short beat after the period, then a warm, clean close that lifts onto reaches and calls back the soldiers from line two."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host who reads the fine print for her listeners. Clear-eyed and fair, with a little warmth for the soldiers, never hype and never snark. Open with a forward, curious lean on machines hauling supplies over snow. Soften into real sympathy on the physical demands hauling puts on soldiers. Go plain and informative on the December first call. Brighten with a light half-smile on the list: robot mules, powered sleds, trailers that follow a snowmobile. After the short pause, land the scoring rule firm and deliberate, leaning on mission performance, with autonomy level alone said evenly, not dismissively. Lift a touch, matter-of-fact, on payload delivered and how often people step in. Settle candid and even on Minnesota, crediting the evidence and stating the limit without a frown. Close warm and simple: no purchase promised, then a short beat, and the question of what reaches the soldier, a quiet clean landing.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nThe Army's eleventh Airborne wants machines hauling supplies over Alaska snow.\nCurrent foot hauling can impose substantial demands on soldiers.\nOn December first a Defense hub working with the division called for technology.\nRobot mules, powered sleds, trailers that follow a snowmobile.\nRemote or autonomous, they'll be judged on mission performance, not autonomy alone.\nMeasures may include payload and how often people step in.\nTesting's planned in Minnesota, which the notice calls relevant evidence but no Arctic substitute.\nNo purchase promised. So what reaches the soldier?"
+}
