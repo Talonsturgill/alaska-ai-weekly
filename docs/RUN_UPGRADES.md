@@ -4209,3 +4209,9 @@ Digest: 14 films, 42 cards, Motion the lowest axis on 33 of 42. Shipped and veri
 - Gate 0: three rounds of 0B and 0D, all on one class (a picture handing a verdict to one candidate or casting autonomy as the loser); 0E two rounds; 0F a round plus a re-read after the runtime trim.
 - In-run: net-new lib family `lib/arcticcargo.tsx` (RoboMule, ShowBot, TallyTag, Pulk, TestCard, cueBump beat rig), Character outfit `overwhite`; DISPATCH_STANDARD section for 12-06. Caption cleared 8.50 at round 4.
 - Queued for the machine pass: 3 (PlateSeq and centred entrances, a new-asset lint for cues and mirrored text, a board_claims NOTE for verdict imagery on a no-purchase claim).
+
+## 2026-12-06 weekly machine pass
+- Engine advance: EndCredits `backdrop` (the last shot keeps running under a scrim, rows on 0.97 bands), queue static-credits-dead-tail (repeat 1). Verified with tsc, tests/test_credits_backdrop.py, credits_check --self-test, asset_index --check, runbook_check.
+- Fixed the failing tests on main (build_evidence at_s regression, argv leak into vo_synth's flag guard, a stale coverage target, the dip-floor measuring window). Full suite 319 passed.
+- board_claims_check now NOTEs verdict imagery on a claim that rules out a purchase or selection (fires once across 11-11 to 12-06, on 12-06's STEP-INS counters).
+- Left queued: plateseq-entrance-around, faced-asset-lint-at-registration, and the two owner decisions.

@@ -134,8 +134,9 @@ def conformed_moves(board, start, film_end):
             if line not in start:
                 raise ValueError(f"beat {beat_id} references a missing aligned VO line")
             at = start[line] + off
-            declared_at = beat_span[beat_id][0]
             range_start = beat_span[beat_id][0]
+            # an explicit `at_s` is the declared clock; the range start must agree with it too
+            declared_at = float(beat["at_s"]) if "at_s" in beat else range_start
             if (abs(at - declared_at) > 1 / 30.0
                     or abs(at - range_start) > 1 / 30.0):
                 raise ValueError(f"beat {beat_id} is not conformed to the current VO line clock")
@@ -143,7 +144,7 @@ def conformed_moves(board, start, film_end):
             # Newer boards may persist either an explicit conformed `at_s` or the
             # documented `t` range alone. Use the range start as the action onset
             # when `at_s` is absent, matching build_scenes.py's board adapter.
-            at = beat_span[beat_id][0]
+            at = float(beat["at_s"]) if "at_s" in beat else beat_span[beat_id][0]
             prior = [idx for idx, line_start in start.items() if line_start <= at + 1 / 30.0]
             if not prior:
                 raise ValueError(f"beat {beat_id} precedes the first aligned VO line")

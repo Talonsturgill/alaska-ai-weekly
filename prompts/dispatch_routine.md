@@ -1492,6 +1492,10 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
    ALASKAAIHQ.COM, grouped source ids, the CC BY licence line). The episode mounts `<EndCredits>` in
    a `<Sequence name="CREDITS">`, copied verbatim from the last episode. `scripts/credits_check.py`
    is BLOCKING; never hand-edit credits into episode_props.json, fix the record they derive from.
+   THE CARD KEEPS THE LAST SHOT ALIVE (machine pass 2026-12-06, after the 12-03 and 12-05 panels
+   called a 12 s card of identical stills a dead tail): pass the last shot, still running, as
+   `backdrop={<Sequence from={-last.dur}><Shot .. /></Sequence>}`. EndCredits dims it and lays every
+   credit row on its own near-opaque band, so the readable floor and credits_check are unchanged.
 3a. **THE ROUGH CUT, BEFORE ANY POLISH** (THE ONE OUTCOME LAW). Every shot gets a scene component
    that renders SOMETHING at the right time for the right duration (shelf assets, blocked shapes, a
    labeled placeholder), wired into the episode, rendered at draft resolution with the real VO:

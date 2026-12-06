@@ -120,6 +120,7 @@ import {SeabirdLook} from './SeabirdLook';
 import {FigureLook} from './FigureLook';
 import {ForestLook} from './ForestLook';
 import {TimerLook} from './TimerLook';
+import {CreditsLook} from './CreditsLook';
 import {MooseLook} from './MooseLook';
 import {SuitLook} from './SuitLook';
 import {AkGeoLook} from './AkGeoLook';
@@ -155,6 +156,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HeldTravelLook" component={HeldTravelLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'sweep' as const}}/>
       <Composition id="FigureLook" component={FigureLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'rig' as const}}/>
       <Composition id="TimerLook" component={TimerLook} durationInFrames={60} fps={30} width={1080} height={1920}/>
+      <Composition id="CreditsLook" component={CreditsLook} durationInFrames={369} fps={30} width={1080} height={1920} defaultProps={{mode: 'live' as const}}/>
       <Composition id="ForestLook" component={ForestLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'rig' as const}}/>
       <Composition id="MooseLook" component={MooseLook} durationInFrames={120} fps={30} width={1080} height={1920} defaultProps={{mode: 'walk' as const}}/>
       <Composition id="SuitLook" component={SuitLook} durationInFrames={90} fps={30} width={1080} height={1920}/>
