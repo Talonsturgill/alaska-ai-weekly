@@ -18,6 +18,17 @@ import {tones, FormGradient, RimLight, ContactShadow} from './lighting';
 const uid = (s: string) => 'ac' + Math.abs([...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const MONO = "'JetBrains Mono', monospace";
+/** the beat rig: on each cue a small anticipation dip, a pop and a settle (px of lift, deg of tilt) */
+export const cueBump = (f: number, cues: number[] = []) => {
+  let lift = 0, tilt = 0;
+  for (const c of cues) {
+    const d = f - c;
+    if (d < -4 || d > 22) continue;
+    if (d < 0) { lift -= 5 * (1 + d / 4); tilt -= 1.5; }
+    else { const k = d / 22; lift += 16 * Math.sin(Math.PI * Math.min(1, d / 8)) * (1 - k); tilt += 3 * Math.sin(d / 3) * (1 - k); }
+  }
+  return {lift, tilt};
+};
 
 export type CargoEmotion = 'determined' | 'strained' | 'eager' | 'curious' | 'pleased' | 'thoughtful' | 'relieved' | 'neutral';
 
@@ -69,9 +80,10 @@ export const TallyTag: React.FC<{x: number; y: number; scale?: number; rot?: num
 export const RoboMule: React.FC<{
   x: number; y: number; scale?: number; f: number; facing?: 1 | -1;
   trackRoll?: number; strain?: number; hop?: number; whip?: number; emotion?: CargoEmotion; look?: number;
-  bib?: string; tagText?: string; tagReveal?: number; tagPulse?: number; crate?: number; seed?: number; spray?: number;
+  bib?: string; tagText?: string; tagReveal?: number; tagPulse?: number; crate?: number; seed?: number; spray?: number; cues?: number[]; tag?: boolean;
 }> = ({x, y, scale = 1, f, facing = 1, trackRoll = 0, strain = 0, hop = 0, whip = 0, emotion = 'determined', look = 0,
-  bib = '07', tagText = '', tagReveal = 0, tagPulse = 0, crate = 1, seed = 3, spray = 0}) => {
+  bib = '07', tagText = '', tagReveal = 0, tagPulse = 0, crate = 1, seed = 3, spray = 0, cues = [], tag = true}) => {
+  const cb = cueBump(f, cues);
   const id = uid(`mule${x}${y}${seed}`);
   const body = tones('#B9D531');
   const steel = tones('#8A939B');
@@ -102,7 +114,7 @@ export const RoboMule: React.FC<{
         const a = ((f * 3 + i * 41) % 60) / 60;
         return <circle key={i} cx={-150 - a * 120 - i * 6} cy={-20 - a * 90 * (0.5 + (i % 3) * 0.3)} r={10 + i % 4 * 4} fill="#F4F6FB" stroke="#9DB0D6" strokeWidth={2} opacity={sp * (1 - a)} />;
       })}
-      <g transform={`translate(${shud} ${bob}) rotate(${tilt})`}>
+      <g transform={`translate(${shud} ${bob - cb.lift}) rotate(${tilt + cb.tilt})`}>
         {/* track */}
         <rect x={-150} y={-64} width={300} height={60} rx={30} fill={`url(#${id}r)`} stroke={INK} strokeWidth={6} />
         <clipPath id={`${id}c`}><rect x={-150} y={-64} width={300} height={60} rx={30} /></clipPath>
@@ -125,9 +137,9 @@ export const RoboMule: React.FC<{
         <rect x={-182} y={-92} width={40} height={16} rx={5} fill={`url(#${id}s)`} stroke={INK} strokeWidth={4} />
         {bib && (
           <g transform={`translate(-170 -84) rotate(${-4 + 3 * Math.sin(f / 9)})`}>
-            <rect x={-30} y={0} width={60} height={50} rx={5} fill="#F2F0E8" stroke={INK} strokeWidth={4} />
-            <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={10} fill={INK}>CANDIDATE</text>
-            <text x={0} y={42} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>{bib}</text>
+            <rect x={-40} y={0} width={80} height={50} rx={5} fill="#F2F0E8" stroke={INK} strokeWidth={4} />
+            <text x={0} y={16} transform={`scale(${facing} 1)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={10} fill={INK}>CANDIDATE</text>
+            <text x={0} y={42} transform={`scale(${facing} 1)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>{bib}</text>
           </g>
         )}
         {/* body */}
@@ -161,10 +173,10 @@ export const RoboMule: React.FC<{
         {/* antenna + tag */}
         <path d={`M 96 -188 Q ${96 + wsway * 0.4} -228 ${tipX} ${tipY}`} stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
         <circle cx={tipX} cy={tipY} r={7} fill="#F0F2F4" stroke={INK} strokeWidth={3} />
-        <g transform={`scale(${facing} 1)`}>
+        {tag && <g transform={`scale(${facing} 1)`}>
           <TallyTag x={(96 + wsway * 0.55) * facing} y={-226} scale={0.62} rot={(wsway * 0.8 + 6 * Math.sin(f / 5 + seed)) * facing} f={f}
             text={tagText} reveal={tagReveal} pulse={tagPulse} />
-        </g>
+        </g>}
         <RimLight d="M -128 -176 Q -126 -188 -108 -188 L 60 -188" w={4} color="#FFE2A8" opacity={0.65} />
       </g>
     </g>
@@ -180,8 +192,9 @@ export const RoboMule: React.FC<{
  */
 export const ShowBot: React.FC<{
   x: number; y: number; scale?: number; f: number; facing?: 1 | -1; roll?: number; dishTilt?: number; spin?: number;
-  dial?: number; emotion?: CargoEmotion; look?: number; seed?: number; stall?: number;
-}> = ({x, y, scale = 1, f, facing = 1, roll = 0, dishTilt = 0, spin = 1, dial = 0.5, emotion = 'neutral', look = 0, seed = 5, stall = 0}) => {
+  dial?: number; emotion?: CargoEmotion; look?: number; seed?: number; stall?: number; cues?: number[];
+}> = ({x, y, scale = 1, f, facing = 1, roll = 0, dishTilt = 0, spin = 1, dial = 0.5, emotion = 'neutral', look = 0, seed = 5, stall = 0, cues = []}) => {
+  const cb = cueBump(f, cues);
   const id = uid(`giz${x}${y}${seed}`);
   const chrome = tones('#C7CED6');
   const dark = tones('#3A4048');
@@ -207,7 +220,7 @@ export const ShowBot: React.FC<{
           {[0, 90].map((a) => <line key={a} x1={-24 * Math.cos((a * Math.PI) / 180)} y1={-24 * Math.sin((a * Math.PI) / 180)} x2={24 * Math.cos((a * Math.PI) / 180)} y2={24 * Math.sin((a * Math.PI) / 180)} stroke={INK} strokeWidth={3} />)}
         </g>
       ))}
-      <g transform={`translate(0 ${bob}) rotate(${sway})`}>
+      <g transform={`translate(0 ${bob - cb.lift}) rotate(${sway + cb.tilt})`}>
         <rect x={-20} y={-110} width={40} height={60} fill={`url(#${id}d)`} stroke={INK} strokeWidth={4} />
         <rect x={-74} y={-60} width={148} height={22} rx={8} fill={`url(#${id}d)`} stroke={INK} strokeWidth={4} />
         {/* torso */}
@@ -221,7 +234,7 @@ export const ShowBot: React.FC<{
         })}
         <line x1={0} y1={-160} x2={26 * Math.cos(((needle - 90) * Math.PI) / 180)} y2={-160 + 26 * Math.sin(((needle - 90) * Math.PI) / 180)} stroke="#3D63E0" strokeWidth={4} strokeLinecap="round" />
         <circle cx={0} cy={-160} r={4} fill={INK} />
-        <text x={0} y={-112} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={13} fill={INK}>AUTONOMY</text>
+        <text x={0} y={-112} transform={`scale(${facing} 1)`} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={13} fill={INK}>AUTONOMY</text>
         {/* head: lamps as eyes, dish as brow */}
         <rect x={-50} y={-318} width={100} height={64} rx={24} fill={`url(#${id}c)`} stroke={INK} strokeWidth={5} />
         {[-22, 22].map((ex) => (

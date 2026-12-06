@@ -14,6 +14,7 @@ import {Character} from './lib/Character';
 import {Spruce} from './lib/rail';
 import {tones, FormGradient} from './lib/lighting';
 import {RoboMule, ShowBot, Pulk} from './lib/arcticcargo';
+import {HeldTravel} from './lib/heldidle';
 import {IDS} from './Ep1206Ids';
 
 // What Reaches the Soldier, 2026-12-06. art_direction.json (Gate 0D round 2): cyan-steel overcast outdoors only, a charcoal
@@ -219,7 +220,7 @@ const PowerSled: React.FC<{f: number; x: number; y: number; s?: number; roll?: n
       <circle cx={88} cy={-90} r={3.5} fill={INK} /><circle cx={100} cy={-94} r={3.5} fill={INK} />
       <path d="M 86 -66 Q 96 -60 106 -66" stroke={INK} strokeWidth={3.5} fill="none" strokeLinecap="round" />
       <g transform={`translate(-150 -60) rotate(${-3 + 2 * Math.sin(f / 9)})`}>
-        <rect x={-30} y={0} width={56} height={44} rx={5} fill="#F2F0E8" stroke={INK} strokeWidth={4} />
+        <rect x={-46} y={0} width={88} height={44} rx={5} fill="#F2F0E8" stroke={INK} strokeWidth={4} />
         <text x={-2} y={15} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={9} fill={INK}>CANDIDATE</text>
         <text x={-2} y={37} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={19} fill={INK}>12</text>
       </g>
@@ -241,9 +242,9 @@ const Trailer: React.FC<{f: number; x: number; y: number; s?: number; roll?: num
       <circle cx={-74} cy={-70} r={7} fill={(Math.floor(f / 12) % 2) ? '#F0552B' : '#7A2C1C'} stroke={INK} strokeWidth={2} />
       <path d="M -70 -78 H 60" stroke="#D3D9DE" strokeWidth={4} strokeLinecap="round" opacity={0.8} />
       <g transform="translate(-40 -84)">
-        <rect x={-24} y={-36} width={48} height={34} rx={4} fill="#F2F0E8" stroke={INK} strokeWidth={3} />
+        <rect x={-36} y={-36} width={72} height={34} rx={4} fill="#F2F0E8" stroke={INK} strokeWidth={3} />
         <text x={0} y={-24} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={7} fill={INK}>CANDIDATE</text>
-        <text x={0} y={-8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={INK}>21</text>
+        <text x={0} y={-8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>21</text>
       </g>
     </g>
   );
@@ -280,31 +281,31 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const hop = Math.sin(Math.PI * hopK);
   const strain = f < t2 ? 1 : clamp01(1 - (f - t2) / 20);
   const lugX = lerp(300, 470, easeIO(f, t2 - 4, 22)) + Math.max(0, f - t2 - 20) * 1.2;
-  const lugY = lerp(1290, 1250, easeIO(f, t2 - 2, 18));
+  const lugY = lerp(1220, 1180, easeIO(f, t2 - 2, 18));
   const gust = win(f, t3 - 4, t3 + 40) * (0.5 + 0.5 * Math.sin((f - t3) / 6));
   const walk = f * 2.2;
   const solX = 700 + f * 1.2;
   const push = easeIO(f, t4 - 10, 40);
-  const cam = (fr: number): Cam => ({z: lerp(1.0, 1.0, 0) + 0.04 * clamp01(fr / Math.max(1, dur)) + 0.55 * push,
-    fx: lerp(560 + fr * 0.9, solX - 0.3 * fr + 40, push), fy: lerp(960, 900, push)});
+  const cam = (fr: number): Cam => ({z: lerp(1.0, 1.0, 0) + 0.04 * clamp01(fr / Math.max(1, dur)) + 0.28 * push,
+    fx: lerp(560 + fr * 0.9, (solX + lugX) / 2 - 0.3 * fr, push), fy: lerp(960, 900, push)});
   return (
     <Frame p={p} cam={cam} bg={SKY.top} overlay={<>
         <Plate x={540} text="ARMY'S 11TH AIRBORNE · ALASKA" y={1250} size={34} tone="dark" p={ease(f, t1, 6) * (1 - clamp01((f - t3) / 6))} />
-        {f > t2 && f < t3 + 6 && <Plate x={540} text="MACHINES · OVER SNOW" y={520} size={30} p={ease(f, t2, 8) * (1 - clamp01((f - t3) / 6))} />}
-        {f > t3 && f < t4 + 4 && <Plate x={540} text="SOLDIERS ON FOOT" y={520} size={30} p={ease(f, t3, 8) * (1 - clamp01((f - t4) / 6))} />}
-        <Plate x={540} displayLines={['THE NOTICE · CAN IMPOSE', 'SUBSTANTIAL PHYSICAL DEMANDS']} y={1240} size={28} tone="dark" p={ease(f, t4, 8)} />
+        {f > t2 && f < t3 + 6 && <Plate x={540} text="MACHINES · OVER SNOW" y={540} size={30} p={ease(f, t2, 8) * (1 - clamp01((f - t3) / 6))} />}
+        {f > t3 && f < t4 + 4 && <Plate x={540} text="SOLDIERS ON FOOT" y={540} size={30} p={ease(f, t3, 8) * (1 - clamp01((f - t4) / 6))} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands */}
+        {f > t4 && <Plate x={540} text="THE NOTICE · CAN IMPOSE SUBSTANTIAL PHYSICAL DEMANDS" displayLines={['THE NOTICE · CAN IMPOSE', 'SUBSTANTIAL PHYSICAL DEMANDS']} y={640} size={28} tone="dark" p={ease(f, t4, 8)} />}
       </>}>
       <SVG>
         <Valley f={f} px={-f * 0.9} horizon={720} />
         <g transform={`translate(${-f * 0.3} 0)`}>
-          <Drift x={280} y={1300} w={640} h={160} />
+          <Drift x={280} y={1230} w={640} h={150} />
           <Pulk x={solX - 150} y={1180} scale={1.1} f={f} poleX={110} poleY={-120} />
           <Soldier f={f} x={solX} y={1180} s={1.15} walk={walk} lean={0.6} strap={push} seed={1} />
           <Breath f={f} x={solX + 50} y={1180 - 370} seed={1} />
           <Pulk x={solX + 200} y={1140} scale={0.95} f={f} poleX={100} poleY={-110} />
           <Soldier f={f} x={solX + 350} y={1140} s={1.0} walk={walk + 9} lean={0.5} seed={2} />
           <Breath f={f} x={solX + 390} y={1140 - 330} seed={2} />
-          <RoboMule f={f} x={lugX} y={lugY - hop * 60} scale={1.1} strain={strain} hop={0} trackRoll={f < t2 ? f * 9 : f * 4} spray={strain}
+          <RoboMule cues={[p.b(1), p.b(2), p.b(4)]} f={f} x={lugX} y={lugY - hop * 60} scale={1.1} strain={strain} hop={0} trackRoll={f < t2 ? f * 9 : f * 4} spray={strain}
             whip={Math.sin(f / 3) * strain + (hop > 0.3 ? -0.8 : 0)} emotion={f < t2 ? 'strained' : f > t4 ? 'relieved' : 'determined'} look={f > t4 ? 0.8 : 0.2} bib="07" crate={0} seed={3} />
         </g>
         <Snowfall f={f} gust={gust} />
@@ -335,16 +336,16 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const tumbleX = lerp(1300, 560, slap), tumbleR = lerp(220, -3, slap);
   return (
     <Frame p={p} cam={cam} bg="#D9DCDA" overlay={<>
-        <Plate x={540} text="DEFENSE INNOVATION HUB · MINNESOTA" y={1250} size={30} tone="dark" p={ease(f, t5 + 6, 8) * (1 - mapIn * 0.0)} />
+        {f < t7 + 2 && <Plate x={540} text="DEFENSE INNOVATION HUB · MINNESOTA" y={1250} size={30} tone="dark" p={ease(f, t5 + 6, 8) * (1 - clamp01((f - t7 + 6) / 6))} />}
         {f > t6 && <Plate x={540} text="WITH THE 11TH AIRBORNE" y={1170} size={28} p={ease(f, t6 + 4, 8)} />}
-        {f > t7 && <Plate x={540} text="CALL FOR TECHNOLOGY · DECEMBER 1ST" y={1250} size={30} tone="dark" p={ease(f, t7, 6)} />}
+        {f > t7 && <Plate x={540} text="CALL FOR TECHNOLOGY · DECEMBER 1ST" y={1250} size={30} tone="dark" p={ease(f, t7, 6)} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands*/}
       </>}>
       <SVG>
         {/* the insert: Lug's grille, very close, snow behind */}
         <g opacity={1 - mapIn}>
           <rect data-band="ok" x={-100} y={-100} width={1280} height={2120} fill={SKY.mid} />
           <Snowfall f={f} gust={0.6} n={40} seed={4} />
-          <RoboMule f={f} x={360} y={2050} scale={3.6} strain={0.15} emotion={slap > 0.5 ? 'curious' : 'determined'} look={slap > 0.5 ? -0.6 : 0} crate={0} bib="" seed={3} />
+          <RoboMule cues={[p.b(5)]} tag={false} f={f} x={360} y={2050} scale={3.6} strain={0.15} emotion={slap > 0.5 ? 'curious' : 'determined'} look={slap > 0.5 ? -0.6 : 0} crate={0} bib="" seed={3} />
           <g transform={`translate(${tumbleX} ${lerp(500, 1000, slap)}) rotate(${tumbleR}) scale(${lerp(0.6, 1, slap)})`}>
             <rect x={-260} y={-180} width={520} height={360} rx={6} fill="#D9DCDA" stroke={INK} strokeWidth={5} />
             {[0, 1, 2, 3, 4].map((k) => <line key={k} x1={-220} y1={-120 + k * 50} x2={220} y2={-120 + k * 50} stroke="#8D9496" strokeWidth={6} />)}
@@ -353,9 +354,10 @@ const S2: React.FC<SceneProps> = ({p}) => {
         {/* the printed map fills the frame as its own world */}
         {mapIn > 0 && (
           <g opacity={mapIn}>
+            <HeldTravel f={f} x={60} y={470} w={960} h={110} mode="sweep" period={1.3} seed={5} strength={0.3} />
             <rect data-band="ok" x={-100} y={-100} width={1280} height={2120} fill="#D9DCDA" />
             {Array.from({length: 26}).map((_, k) => <line key={k} data-band="ok" x1={-100} y1={k * 80} x2={1280} y2={k * 80 + 6} stroke="#CDD1CF" strokeWidth={2} />)}
-            <rect x={60} y={470} width={960} height={110} rx={4} fill="#2B2A27" stroke={INK} strokeWidth={4} />
+            <rect x={60} y={470} width={960} height={110} rx={4} fill={f > t7 - 4 && f < t7 + 6 ? "#E9E4D6" : "#2B2A27"} stroke={INK} strokeWidth={4} />
             <text x={540} y={515} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill="#E9E4D6">SOURCES SOUGHT · NORTH 27-1</text>
             <text x={540} y={556} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={20} fill="#B9BDB9">ARCTIC TACTICAL RESUPPLY · WINTER TERRAIN</text>
             <g opacity={canada}>
@@ -379,7 +381,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
               <Lab text="11TH AIRBORNE" x={10} y={-50} size={20} />
             </g>
             {stamp > 0.01 && (
-              <g transform={`translate(540 680) scale(${1.4 - 0.4 * stamp}) rotate(-2)`} opacity={clamp01(stamp * 1.4)}>
+              <g transform={`translate(540 ${680 - 260 * (1 - stamp)}) scale(${2.4 - 1.4 * stamp}) rotate(${-2 - 14 * (1 - stamp)})`} opacity={clamp01(stamp * 1.4)}>
                 <rect x={-300} y={-42} width={600} height={84} rx={6} fill="none" stroke="#2B2A27" strokeWidth={6} />
                 <text x={0} y={14} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={34} fill="#2B2A27">CALL FOR TECHNOLOGY</text>
               </g>
@@ -395,13 +397,13 @@ const S2: React.FC<SceneProps> = ({p}) => {
 const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t8 = b(8), t9 = b(9);
-  const roll = (a: number, from: number, to: number) => lerp(from, to, ease(f, a, 30));
+  const roll = (a: number, from: number, to: number) => lerp(from, to, ease(f, a - 10, 22));
   const cam = (fr: number): Cam => ({z: lerp(1.04, 1.0, easeIO(fr, 0, Math.max(1, dur))), fx: 540, fy: lerp(900, 980, easeIO(fr, 0, Math.max(1, dur)))});
   const pin = snapO(f, 0, 12);
   return (
     <Frame p={p} cam={cam} bg={SNOW} overlay={<>
-        <Plate x={540} displayLines={['ROBOT MULES · SMALL GROUND', 'ROBOTS · POWERED SLEDS']} y={520} size={28} p={ease(f, t8 + 4, 8)} />
-        {f > t9 && <Plate x={540} text="TRAILERS THAT FOLLOW" y={1250} size={30} tone="dark" p={ease(f, t9 + 6, 8)} />}
+        <Plate x={540} text="ROBOT MULES · SMALL GROUND ROBOTS · POWERED SLEDS" displayLines={['ROBOT MULES · SMALL GROUND', 'ROBOTS · POWERED SLEDS']} y={545} size={28} p={ease(f, t8 + 4, 8) * (1 - clamp01((f - t9 + 4) / 5))} />
+        {f > t9 && <Plate x={540} text="TRAILERS THAT FOLLOW" y={545} size={30} p={ease(f, t9 + 4, 8)} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands */}
       </>}>
       <SVG>
         <rect data-band="ok" x={-100} y={-100} width={1280} height={2120} fill="#E4E9F3" />
@@ -415,8 +417,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
           <rect x={-5} y={-90} width={10} height={90} fill="#6A5640" stroke={INK} strokeWidth={3} />
           <path d="M 0 -84 L -22 -120 A 26 26 0 1 1 22 -120 Z" fill="#B9D531" stroke={INK} strokeWidth={4} />
         </g>
-        <RoboMule f={f} x={roll(t8, -300, 190)} y={1200} scale={0.8} trackRoll={roll(t8, -300, 220)} emotion="eager" look={0.4} crate={0} bib="07" seed={3} />
-        <ShowBot f={f} x={roll(t8 + 6, -300, 450)} y={1215} scale={0.8} roll={roll(t8 + 6, -300, 430)} emotion="curious" dial={0.6} dishTilt={0.2} />
+        <RoboMule cues={[p.b(8), p.b(9)]} f={f} x={roll(t8, -300, 190)} y={1200} scale={0.8} trackRoll={roll(t8, -300, 220)} emotion="eager" look={0.4} crate={0} bib="07" seed={3} />
+        <ShowBot cues={[p.b(8), p.b(9)]} f={f} x={roll(t8 + 6, -300, 450)} y={1215} scale={0.8} roll={roll(t8 + 6, -300, 430)} emotion="curious" dial={0.6} dishTilt={0.2} />
         <PowerSled f={f} x={roll(t8 + 12, -400, 760)} y={1230} s={0.85} roll={roll(t8 + 12, -400, 760)} />
         {f > t9 - 30 && (
           <g>
@@ -453,38 +455,38 @@ const Gauge: React.FC<{f: number; label: string; x: number; y: number; w?: numbe
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t10 = b(10), t11 = b(11), t12 = b(12), t13 = b(13), t14 = b(14);
-  const climb = easeIO(f, t11, 20);
-  const casc = ease(f, t12, 26);
+  const climb = easeIO(f, t11 - 5, 14);
+  const casc = ease(f, t12 - 4, 16);
   // slot y for each gauge: autonomy climbs from slot 2 to slot 0, then MISSION seats at 0 and autonomy drops to 1
-  const slotY = (i: number) => 600 + i * 128;
+  const slotY = (i: number) => 592 + i * 142;
   const autoSlot = f < t12 ? lerp(2, 0, climb) : lerp(0, 1, casc);
   const missSlot = f < t12 ? lerp(-1.4, -1.4, 0) : lerp(-1.4, 0, casc);
   const routeSlot = f < t11 ? 1 : lerp(1, 2, climb);
-  const cam = (fr: number): Cam => ({z: lerp(1.0, 1.05, clamp01(fr / Math.max(1, dur))), fx: 540, fy: 960});
-  const scaleIn = ease(f, t13, 14);
+  const cam = (fr: number): Cam => ({z: lerp(1.0, 1.015, clamp01(fr / Math.max(1, dur))), fx: 540, fy: 960});
+  const scaleIn = ease(f, t13 - 6, 10);
   const nudge1 = win(f, t14 + 2, t14 + 14), nudge2 = win(f, t14 + 18, t14 + 30);
   const step1 = f > t14 + 8 ? 1 : 0, step2 = f > t14 + 24 ? 1 : 0;
   const exit = easeIO(f, t14 + 36, 24);
-  const tagIn = (k: number) => snapO(f, t10 + k * 8, 10);
+  const tagIn = (k: number) => snapO(f, t10 - 5 + k * 4, 9);
   return (
     <Frame p={p} cam={cam} bg="#2B2A27" grade={{warmth: 0.06}} overlay={<>
-        <Plate x={540} text="REMOTE · SUPERVISED · AUTONOMOUS" y={470} size={30} p={ease(f, t10, 8) * (1 - clamp01((f - t11) / 8))} />
-        {f > t11 && f < t12 + 4 && <Plate x={540} text="AUTONOMY LEVEL" y={470} size={30} p={ease(f, t11, 8) * (1 - clamp01((f - t12) / 6))} />}
-        {f > t12 && <Plate x={540} displayLines={['MISSION PERFORMANCE', 'NOT AUTONOMY LEVEL ALONE']} y={1250} size={30} tone="dark" p={ease(f, t12 + 8, 8) * (1 - clamp01((f - t13) / 8))} />}
-        {f > t13 && <Plate x={540} displayLines={['MEASURES MAY INCLUDE', 'PAYLOAD DELIVERED']} y={1250} size={28} tone="dark" p={ease(f, t13, 8) * (1 - clamp01((f - t14) / 8))} />}
-        {f > t14 && <Plate x={540} text="OPERATOR INTERVENTION" y={1250} size={30} tone="dark" p={ease(f, t14, 8)} />}
+        {f < t12 + 2 && <Plate x={540} text="REMOTE · SUPERVISED · AUTONOMOUS" y={1250} size={30} tone="dark" p={ease(f, t10, 8) * (1 - clamp01((f - t12 + 6) / 6))} />}
+        {f > t12 && f < t13 + 2 && <Plate x={540} text="MISSION PERFORMANCE · NOT AUTONOMY LEVEL ALONE" displayLines={['MISSION PERFORMANCE', 'NOT AUTONOMY LEVEL ALONE']} y={1225} size={30} tone="dark" p={ease(f, t12 + 4, 8) * (1 - clamp01((f - t13 + 6) / 6))} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands*/}
+        {f > t13 && f < t14 + 2 && <Plate x={540} text="MEASURES MAY INCLUDE · PAYLOAD DELIVERED" displayLines={['MEASURES MAY INCLUDE', 'PAYLOAD DELIVERED']} y={1225} size={28} tone="dark" p={ease(f, t13, 8) * (1 - clamp01((f - t14 + 6) / 6))} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands*/}
+        {f > t14 && <Plate x={540} text="OPERATOR INTERVENTION" y={1250} size={30} tone="dark" p={ease(f, t14, 8)} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands*/}
       </>}>
       <SVG>
         <rect data-band="ok" x={-100} y={-100} width={1280} height={2120} fill="#2B2A27" />
         {Array.from({length: 12}).map((_, k) => <circle key={k} data-band="ok" cx={70 + (k % 2) * 940} cy={520 + Math.floor(k / 2) * 150} r={7} fill="#4A473F" stroke={INK} strokeWidth={2} />)}
-        <rect x={170} y={490} width={740} height={570} rx={18} fill="#24231F" stroke={INK} strokeWidth={6} />
+        <rect x={170} y={490} width={740} height={600} rx={18} fill="#24231F" stroke={INK} strokeWidth={6} />
         {/* mode tags on the rail */}
         {['REMOTE', 'SUPERVISED', 'AUTONOMY'].map((m, k) => (
-          <g key={m} transform={`translate(${300 + k * 240} ${520 - 30 * (1 - tagIn(k))})`} opacity={clamp01(tagIn(k) * 2)}>
-            <rect x={-95} y={-26} width={190} height={44} rx={6} fill="#E9E4D6" stroke={INK} strokeWidth={4} />
+          <g key={m} transform={`translate(${385 + k * 212} ${498 - 180 * (1 - tagIn(k))}) rotate(${12 * (1 - tagIn(k)) * (k - 1)})`} opacity={clamp01(tagIn(k) * 2)}>
+            <rect x={-92} y={-22} width={184} height={38} rx={6} fill="#E9E4D6" stroke={INK} strokeWidth={4} />
             <text x={0} y={6} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>{m}</text>
           </g>
         ))}
+        <HeldTravel f={f} x={170} y={490} w={740} h={600} mode="sweep" period={1.2} seed={2} strength={0.3} />
         <Gauge f={f} label={GAUGES[3]} x={540} y={slotY(3)} lit={0.6} needle={0.4} />
         <Gauge f={f} label={GAUGES[2]} x={540} y={slotY(routeSlot)} lit={0.7} needle={0.55} />
         <Gauge f={f} label={GAUGES[1]} x={540} y={slotY(autoSlot)} lit={1} needle={0.3 + 0.5 * climb} />
@@ -492,6 +494,14 @@ const S4: React.FC<SceneProps> = ({p}) => {
         {/* the floor: steel kick plate, scale, counters */}
         <rect data-band="ok" x={-100} y={1290} width={1280} height={660} fill="#1D1C19" />
         <rect data-band="ok" x={-100} y={1290} width={1280} height={18} fill="#6B6A63" stroke={INK} strokeWidth={4} />
+        <g data-band="ok">
+          {Array.from({length: 60}).map((_, k) => {
+            const cx = -60 + (k % 12) * 110 + (Math.floor(k / 12) % 2) * 55, cy = 1360 + Math.floor(k / 12) * 110;
+            return <path key={k} d={`M ${cx - 26} ${cy + 8} L ${cx + 18} ${cy - 10}`} stroke="#3A3833" strokeWidth={9} strokeLinecap="round" />;
+          })}
+          {[1500, 1740].map((yy) => <rect key={yy} x={-100} y={yy} width={1280} height={10} fill="#2E2C27" />)}
+          {Array.from({length: 9}).map((_, k) => <circle key={`r${k}`} cx={40 + k * 125} cy={1322} r={6} fill="#8E8A80" stroke={INK} strokeWidth={2} />)}
+        </g>
         <g transform={`translate(540 ${1180})`} opacity={scaleIn}>
           <rect x={-300} y={-14} width={600} height={28} rx={6} fill="#8A939B" stroke={INK} strokeWidth={4} />
           <rect x={-300} y={-70} width={600} height={40} rx={6} fill={f > t13 + 10 ? '#C8D69A' : '#3A3833'} stroke={INK} strokeWidth={4} />
@@ -505,9 +515,9 @@ const S4: React.FC<SceneProps> = ({p}) => {
           </g>
         ))}
         <g transform={`translate(${900 * exit} 0)`}>
-          <RoboMule f={f} x={150 + nudge1 * 10} y={1290} scale={0.5} trackRoll={f * (exit > 0 ? 8 : 1)} emotion={f > t13 ? 'pleased' : 'curious'} look={f < t13 ? 0.3 : 0} crate={f < t13 + 6 ? 1 : 0} bib="07"
+          <RoboMule cues={[p.b(10), p.b(12), p.b(13), p.b(14)]} f={f} x={150 + nudge1 * 10} y={1290} scale={0.5} trackRoll={f * (exit > 0 ? 8 : 1)} emotion={f > t13 ? 'pleased' : 'curious'} look={f < t13 ? 0.3 : 0} crate={f < t13 + 6 ? 1 : 0} bib="07"
             tagPulse={win(f, t13, t13 + 20)} seed={3} />
-          <ShowBot f={f} x={940 + nudge2 * 10} y={1290} scale={0.45} roll={f * (exit > 0 ? 8 : 1)} emotion={f > t13 ? 'pleased' : 'curious'} dial={0.6} dishTilt={f > t12 ? 0.3 : 0} />
+          <ShowBot cues={[p.b(10), p.b(12), p.b(13), p.b(14)]} f={f} x={940 + nudge2 * 10} y={1290} scale={0.45} roll={f * (exit > 0 ? 8 : 1)} emotion={f > t13 ? 'pleased' : 'curious'} dial={0.6} dishTilt={f > t12 ? 0.3 : 0} />
           {f > t13 - 4 && f < t13 + 14 && <g transform={`translate(${lerp(240, 470, clamp01((f - t13 + 4) / 10))} ${lerp(1100, 1166, clamp01((f - t13 + 4) / 10))})`}><rect x={-50} y={-50} width={100} height={50} rx={4} fill="#B98A55" stroke={INK} strokeWidth={4} /></g>}
         </g>
         {f > t14 - 6 && <Mitten x={nudge2 > 0 ? 1010 : lerp(1300, 230, clamp01((f - t14 + 6) / 8))} y={1230} rot={-10} s={0.55} grip={nudge1 + nudge2} />}
@@ -520,20 +530,21 @@ const S4: React.FC<SceneProps> = ({p}) => {
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t15 = b(15), t16 = b(16), t17 = b(17);
-  const cross = clamp01(f / Math.max(1, t17 - 6));
-  const rx = lerp(298, 640, cross), ry = lerp(1280, 912, cross);
+  const cross = clamp01((f - t15 + 6) / Math.max(1, t17 - t15));
+  const enter = ease(f, t15 - 6, 10);
+  const rx = lerp(298, 640, cross) - 760 * (1 - enter), ry = lerp(1280, 912, cross);
   const letters = 'RELEVANT EVIDENCE';
-  const shown = Math.round(letters.length * clamp01((f - t16 + 12) / 30));
-  const bub = ease(f, t16, 18);
-  const swell = easeIO(f, t17, 26);
+  const shown = Math.round(letters.length * clamp01((f - t16 + 6) / 16));
+  const bub = ease(f, t16 - 5, 9);
+  const swell = easeIO(f, t17 - 6, 18);
   const bx = 760, by = 700 - 30 * bub;
-  const br = lerp(10, 150, bub) + swell * 1500;
+  const br = lerp(10, 230, bub) + swell * 1500;
   const rise = easeIO(f, t17 + 18, Math.max(30, dur - t17 - 18));
   const cam = (fr: number): Cam => ({z: 1.0, fx: 540, fy: 960});
   return (
     <Frame p={p} cam={cam} bg="#DAD7CF" grade={{warmth: 0.02}} overlay={<>
-        <Plate x={540} text="PLANNED · CAMP RIPLEY, MINNESOTA" y={470} size={30} p={ease(f, t15, 8) * (1 - swell)} />
-        {f > t16 && <Plate x={540} displayLines={['RELEVANT EVIDENCE · NOT A', 'SUBSTITUTE FOR ARCTIC TESTING']} y={1250} size={28} tone="dark" p={ease(f, t16 + 4, 8) * (1 - clamp01((f - t17) / 8))} />}
+        {f < t16 + 2 && <Plate x={540} text="PLANNED · CAMP RIPLEY, MINNESOTA" y={540} size={30} p={ease(f, t15, 8) * (1 - clamp01((f - t16 + 6) / 6))} />}
+        {f > t16 && f < t17 + 2 && <Plate x={540} text="RELEVANT EVIDENCE · NOT A SUBSTITUTE FOR ARCTIC TESTING" displayLines={['RELEVANT EVIDENCE · NOT A', 'SUBSTITUTE FOR ARCTIC TESTING']} y={560} size={28} tone="dark" p={ease(f, t16, 8) * (1 - clamp01((f - t17 + 6) / 6))} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands*/}
         {f > t17 + 10 && <Plate x={540} text="ALASKA" y={1250} size={34} tone="dark" p={ease(f, t17 + 12, 8)} />}
       </>}>
       <SVG>
@@ -545,25 +556,24 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <path data-band="ok" d="M 40 1420 L 600 900 L 690 900 L 300 1420 Z" fill="#F7F7F5" stroke={INK} strokeWidth={4} />
         <path data-band="ok" d="M 360 1420 L 720 900 L 810 900 L 640 1420 Z" fill="#FBFBFA" stroke={INK} strokeWidth={4} />
         {[0, 1, 2].map((k) => <path key={k} data-band="ok" d={`M ${-40 + k * 360} 1440 Q ${200 + k * 300} 1400 ${380 + k * 330} 1450`} fill="none" stroke="#CFD2D6" strokeWidth={30} />)}
-        <g data-band="ok">
-          {letters.slice(0, shown).split('').map((c, i) => {
-            const k = i / letters.length;
-            return <text key={i} x={lerp(230, 640, k)} y={lerp(1360, 920, k)} fontFamily={MONO} fontWeight={800} fontSize={lerp(46, 16, k)} fill="#8E949C" textAnchor="middle" transform={`rotate(-42 ${lerp(230, 640, k)} ${lerp(1360, 920, k)})`}>{c}</text>;
-          })}
+        <g data-band="ok" data-hidden="ok">
+          {shown > 0 && <text x={330} y={1200} fontFamily={MONO} fontWeight={800} fontSize={40} fill="#7E848C" transform="rotate(-42 330 1200)">{letters.slice(0, shown)}</text>}
         </g>
         {/* the Camp Ripley sign */}
-        <g transform="translate(150 1010)">
+        <g transform="translate(150 1010)" data-hidden="ok">
           <ContactShadow cx={0} cy={6} rx={60} ry={10} opacity={0.4} blur={5} />
           <rect x={-8} y={-210} width={16} height={210} fill="#6A5640" stroke={INK} strokeWidth={4} />
-          <g transform={`rotate(${2 * Math.sin(f / 14)} 0 -200)`}>
+          <g transform={`rotate(${2 * Math.sin(f / 14) + 26 * Math.exp(-Math.max(0, f - t15 + 4) / 14) * Math.sin(Math.max(0, f - t15 + 4) / 2.5) * (f > t15 - 4 ? 1 : 0)} 0 -200)`}>
             <rect x={-150} y={-280} width={300} height={90} rx={8} fill="#2F4A3A" stroke={INK} strokeWidth={5} />
             <path d="M -150 -276 Q 0 -300 150 -276 L 150 -270 L -150 -270 Z" fill="#FFFFFF" stroke={INK} strokeWidth={3} />
             <text x={0} y={-238} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill="#EDEBE3">CAMP RIPLEY</text>
             <text x={0} y={-208} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={18} fill="#C9CDC2">MINNESOTA</text>
           </g>
         </g>
-        <RoboMule f={f} x={rx} y={ry} scale={lerp(0.42, 0.2, cross)} trackRoll={f * 5} emotion="determined" look={f > t16 ? 0.6 : 0.2} crate={1} bib="07" seed={3} />
-        <ShowBot f={f} x={rx + lerp(150, 70, cross)} y={ry + lerp(40, 18, cross)} scale={lerp(0.4, 0.19, cross)} roll={f * 5} emotion="curious" dial={0.6} dishTilt={f > t16 ? -0.3 : 0} />
+        <RoboMule cues={[p.b(15), p.b(16)]} f={f} x={rx} y={ry} scale={lerp(0.6, 0.2, cross)} trackRoll={f * 5} emotion="determined" look={f > t16 ? 0.6 : 0.2} crate={1} bib="07" seed={3} />
+        <ShowBot cues={[p.b(15), p.b(16)]} f={f} x={rx + lerp(150, 70, cross)} y={ry + lerp(40, 18, cross)} scale={lerp(0.58, 0.19, cross)} roll={f * 5} emotion="curious" dial={0.6} dishTilt={f > t16 ? -0.3 : 0} />
+        <Snowfall f={f} gust={win(f, t15 - 8, t15 + 30) * 1.6} n={130} seed={12} />
+        <HeldTravel f={f} x={40} y={900} w={770} h={520} mode="shadow" period={2.4} seed={7} strength={0.3} clipD="M 40 1420 L 600 900 L 810 900 L 640 1420 Z" />
         {/* the Alaska drift bubble: a miniature spruce valley in a blizzard */}
         {bub > 0.01 && (
           <g>
@@ -602,8 +612,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const crateX = lerp(780, 560, lift), crateY = lerp(960, 966, lift) - 70 * Math.sin(Math.PI * lift);
   return (
     <Frame p={p} cam={cam} bg={SKY.top} overlay={<>
-        <Plate x={540} text="NOT A COMMITMENT TO PROCURE" y={470} size={30} p={ease(f, t18 + 6, 8) * (1 - clamp01((f - t19) / 8))} />
-        {f > t19 + 6 && <Plate x={540} text="WHAT REACHES THE SOLDIER" y={480} size={36} tone="dark" p={ease(f, t19 + 8, 8)} />}
+        {f < t19 + 2 && <Plate x={540} text="NOT A COMMITMENT TO PROCURE" y={540} size={30} p={ease(f, t18 + 6, 8) * (1 - clamp01((f - t19 + 6) / 6))} />}
+        {f > t19 + 6 && <Plate x={540} text="WHAT REACHES THE SOLDIER" y={545} size={36} tone="dark" p={ease(f, t19 + 8, 8)} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands*/}
       </>}>
       <SVG>
         <Valley f={f} px={-f * 0.2} horizon={700} seed={3} />
@@ -638,8 +648,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <Trailer f={f} x={lerp(-300, 160, arrive(18))} y={1240} s={0.5} roll={f} />
         <Snowmachine f={f} x={lerp(-300, 330, arrive(14))} y={1240} scale={0.7} speed={1 - arrive(14)} body="#6B7048" />
         <PowerSled f={f} x={lerp(-300, 520, arrive(10))} y={1225} s={0.55} roll={f * (1 - arrive(10))} />
-        <ShowBot f={f} x={lerp(-300, 700, arrive(5))} y={1215} scale={0.5} roll={lerp(-300, 700, arrive(5))} emotion="neutral" dial={0.6} look={-0.4} />
-        <RoboMule f={f} x={lerp(-300, 880, arrive(0))} y={1205} scale={0.6} trackRoll={lerp(-300, 880, arrive(0))} emotion={tagR > 0.5 ? 'relieved' : 'curious'} look={-0.6}
+        <ShowBot cues={[p.b(18), p.b(19)]} f={f} x={lerp(-300, 700, arrive(5))} y={1215} scale={0.5} roll={lerp(-300, 700, arrive(5))} emotion="neutral" dial={0.6} look={-0.4} />
+        <RoboMule cues={[p.b(18), p.b(19)]} f={f} x={lerp(-300, 880, arrive(0))} y={1205} scale={0.6} trackRoll={lerp(-300, 880, arrive(0))} emotion={tagR > 0.5 ? 'relieved' : 'curious'} look={-0.6}
           crate={0} bib="07" tagText="WHAT REACHES THE SOLDIER" tagReveal={tagR} facing={-1} seed={3} />
         <Snowfall f={f} gust={0.3} n={50} seed={8} />
         <NearDriftLip f={f} v={2} />
