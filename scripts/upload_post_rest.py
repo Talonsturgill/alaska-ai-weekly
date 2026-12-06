@@ -276,6 +276,29 @@ NEW_PLATFORM_LIMITS = {
 }
 PINTEREST_DESCRIPTION_MAX = 500
 PINTEREST_FILM = 'dispatch_master_pinterest.mp4'
+# Facebook Rights Manager kept matching the CC BY Kevin MacLeod beds and filing money claims on
+# Alaska's Facebook videos (owner, December 6th, 2026). Alaska Facebook video is only ever the
+# Facebook copy that scripts/facebook_cut.py writes (deck_reel.py makes one beside every Reel):
+# the same picture with the voice alone, plus an original Lyria bed once the owner switches it on.
+# Its <file>.music.json record names the bed and the copy's SHA-256. Every other platform keeps
+# its released file, music and credit exactly as before.
+FACEBOOK_MUSIC_SOURCES = {'lyria', 'none'}
+
+
+def facebook_music_contract(media):
+    for item in media:
+        path = Path(item['path'])
+        require('facebook' in path.name, 'Alaska Facebook video must be the Facebook copy (a name with '
+                '"facebook", from scripts/facebook_cut.py or deck_reel.py), never the released file with its library track')
+        record_path = path.with_name(path.name + '.music.json')
+        require(record_path.is_file(), 'Alaska Facebook video needs its music record ' + record_path.name)
+        try:
+            record = json.loads(record_path.read_text())
+        except (OSError, ValueError):
+            raise ValueError('Alaska Facebook music record is not readable JSON') from None
+        require(isinstance(record, dict) and record.get('source') in FACEBOOK_MUSIC_SOURCES,
+                'Alaska Facebook video may carry only an original Lyria bed or no music')
+        require(record.get('sha256') == item['sha256'], 'Alaska Facebook music record does not match the video')
 PINTEREST_IMAGE_BOX = ((600, 900), (2000, 3000))
 NEW_PLATFORM_OPTIONS = {
     'threads': {'photos': {'threads_topic_tag', 'threads_is_made_with_ai'},
@@ -733,6 +756,8 @@ def build(manifest):
         fixed('facebook_media_type', 'STORIES' if placement == 'story' else ('VIDEO' if kind == 'video' else 'POSTS'))
         if kind == 'video':
             fixed('video_state', 'PUBLISHED')
+        if kind == 'video' and user == 'alaska_ai':
+            facebook_music_contract(media)
     else:
         require(not any(k.startswith('facebook_') or k == 'video_state' for k in options), 'Facebook options on another platform')
     if platform == 'instagram':

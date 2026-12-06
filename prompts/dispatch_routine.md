@@ -71,8 +71,9 @@ Do not revive older backlog editions as part of a daily run. Re-firing an alread
 edition means reconcile its social status, not render or publish another copy.
 
 Use REST `POST /api/upload`: the released square feed cut for LinkedIn, and the released vertical
-master for Instagram Reels, TikTok and YouTube. Facebook receives the complete released video
-with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`, never the truncating REELS placement.
+master for Instagram Reels, TikTok and YouTube. Facebook receives the complete Facebook copy
+(`out/dispatch/dispatch_master_facebook.mp4`, see Media below) with `facebook_media_type=VIDEO` and
+`video_state=PUBLISHED`, never the truncating REELS placement.
 Keep YouTube title and description separate and respect current platform limits. An unavailable
 square cut is a format blocker, not permission to invent unreviewed media.
 
@@ -372,6 +373,18 @@ size and the real duration with ffprobe, and refuses the post if the probe fails
   `dispatch_mix.py`). The helper refuses any other Alaska video on Pinterest. If the script exits 3
   (no music-free audio this run), Pinterest is SKIPPED with its message, and that never fails the
   edition. Never strip, swap or remove the music on any other platform.
+- **Facebook gets its own copy, and only Facebook (owner, December 6th, 2026).** Facebook Rights
+  Manager kept filing money claims on the MacLeod bed, CC BY credit or not. After the masters are
+  encoded, run `python3 scripts/facebook_cut.py --picture out/dispatch/dispatch_master.mp4 --clean out/dispatch/audio/master_no_music.wav --out out/dispatch/dispatch_master_facebook.mp4 --key <edition>:film --story-seconds 59`. It writes `dispatch_master_facebook.mp4` (the released picture
+  copied as is, the film's own voice, effects and ambience mix, and no library music) plus its
+  Story segments `dispatch_master_facebook_story<n>.mp4`, each with a `<file>.music.json` record.
+  Its bed is an original Google Lyria instrumental only once `config/facebook_music.json` says
+  `"lyria": true` (off until the owner hears a sample and says yes). Upload that copy for the
+  Facebook feed and its segments for Facebook Stories, never the released master or segments cut
+  from it. The helper refuses any other Alaska video on Facebook. If the script exits 3 (no
+  music-free audio this run), Facebook is SKIPPED with its message, and that never fails the
+  edition. Record the printed `source` and `lane` in the run report. Every other platform keeps the
+  released master with its track and credit exactly as before.
 - Telegram's bot upload limit is 50 MB. If the master is over it, send the released 720p rendition
   (`dispatch_master_720.mp4`, the same cut at lower resolution). If neither fits, Telegram is BLOCKED
   with the helper's size message.
@@ -390,7 +403,9 @@ discord.com). Telegram and Discord may return no public permalink; record the po
 ### Stories
 
 Publish Instagram and Facebook Stories as separate placements when supported for the connected
-account. For video, derive ordered contiguous 9:16 segments of at most 60 seconds from the released
+account. Facebook Stories use the `dispatch_master_facebook_story<n>.mp4` segments that
+facebook_cut.py writes (Media above), never segments of the released master. For Instagram video,
+derive ordered contiguous 9:16 segments of at most 60 seconds from the released
 master, covering the entire film once, preserving audio and captions with no stretched crop.
 Probe each encoded segment's actual duration, keep it below the platform's current limit and
 inspect its boundary frames. If the current API limit is lower, use that lower limit. Submit
