@@ -1,0 +1,16 @@
+{
+ "scores": {
+  "Hook / scroll-stop": 8.5,
+  "Point of view / take": 8.5,
+  "Substance & specificity": 8.5,
+  "Readability & restraint": 8.5,
+  "Engagement design (CTA + comment-bait)": 8.5,
+  "Brand voice & accuracy": 8.5,
+  "Hashtag craft": 8.5
+ },
+ "weighted_total": 8.5,
+ "hard_fails": [],
+ "ship": true,
+ "weakest_criterion": "Readability & restraint",
+ "one_sentence_fix": "Line 8 still echoes line 2."
+}

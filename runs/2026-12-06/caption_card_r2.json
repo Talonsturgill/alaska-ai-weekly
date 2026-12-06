@@ -1,0 +1,16 @@
+{
+ "scores": {
+  "Hook / scroll-stop": 8.0,
+  "Point of view / take": 8.0,
+  "Substance & specificity": 8.5,
+  "Readability & restraint": 8.5,
+  "Engagement design (CTA + comment-bait)": 8.5,
+  "Brand voice & accuracy": 8.0,
+  "Hashtag craft": 8.5
+ },
+ "weighted_total": 8.25,
+ "hard_fails": [],
+ "ship": false,
+ "weakest_criterion": "Hook / scroll-stop",
+ "one_sentence_fix": "Open line 2 with the take and keep the 'may' hedge inside the fold."
+}

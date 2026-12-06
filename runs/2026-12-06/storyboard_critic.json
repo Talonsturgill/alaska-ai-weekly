@@ -1,0 +1,10 @@
+{
+ "rounds": 3,
+ "ship": true,
+ "final_conditions_applied": [
+  "no candidates inside the Arctic pullback (b17)",
+  "tag rewrite starts on 'So' (b19) and S6 holds through the tail",
+  "b11 plate dropped, the gauge label carries AUTONOMY LEVEL",
+  "soldier in full figure carries the crate, no hand insert"
+ ]
+}

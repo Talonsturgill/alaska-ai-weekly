@@ -1,0 +1,70 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 1,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.994,
+    "heard": "The Army's 11th Airborne once machines hauling supplies over Alaska snow. Current foot hauling can impose substantial demands on soldiers. On December 1st, a defense hub working with the division called for technology. Robot mules, powered sleds, trailers that follow a snowmobile. Remote or autonomous, they'll be judged on mission performance, not autonomy alone. Measures may include payload and how often people step in. Testings planned in Minnesota, which the notice calls relevant evidence but no Arctic substitute. No purchase promised. So what reaches the soldier?",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.012,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 7.69,
+        "voiced_frac": 0.59,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 41.84,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 41.84,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 1 in-band take(s)"
+  },
+  "prompt_repairs": [],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 12,
+    "seconds": 8.26,
+    "runtime_s": 40.54,
+    "share": 0.2037,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.0
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 1.0,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.994,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.95,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

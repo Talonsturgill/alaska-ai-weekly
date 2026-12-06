@@ -1,0 +1,1058 @@
+{
+  "run_date": "2026-12-06",
+  "slug": "what-reaches-the-soldier",
+  "title": "What Reaches the Soldier",
+  "concept": "On December 1st a Defense Department innovation hub in Minnesota, working with the Army's 11th Airborne in Alaska, posted a call for robot mules, small ground robots, powered sleds and trailers that follow a snowmobile or utility vehicle, to haul supplies to soldiers on foot over snow. Remote, supervised and autonomous machines are all eligible, and they'll be judged on mission performance rather than autonomy level alone; the field test is planned at Camp Ripley, Minnesota, which the notice calls relevant evidence but no substitute for Arctic testing, and nothing is being bought. The film opens on LUG, a stubby chartreuse robot mule wearing a CANDIDATE bib, spinning its tracks in an Alaska drift beside two soldiers hand-hauling a pulk, an empty '?' tally tag flapping on its antenna; a printed notice slaps onto Lug and its map fills the frame (the hub in Minnesota, a dotted line across Canada to the 11th Airborne, December 1st); the map pin becomes a trail marker where four candidates line up in bibs: Lug, chrome GIZMO, a steel powered sled, a crewed snowmobile whose robotic trailer follows; on a charcoal instrument panel mode tags click on (SUPERVISED on Lug, AUTONOMY on Gizmo), AUTONOMY climbs to the top slot and the stack reshuffles so MISSION PERFORMANCE seats over it while autonomy stays lit, both robots roll up to a dashed MAY INCLUDE \u00b7 PAYLOAD DELIVERED scale and each takes one nudge on its own STEP-INS counter; on a flat two-lane Minnesota course both robots' tracks spell RELEVANT EVIDENCE in one lane while the other stays untouched under an Alaska drift bubble that swells into a huge spruce valley; at the trail edge all four candidates wait while a soldier sets a crate from their own pulk on an empty cache and the '?' stays open under WHAT REACHES THE SOLDIER. No machine is graded, none delivers, nobody wins.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 40.54,
+  "fingerprint": {
+    "pov": "eye-level-immersive",
+    "motion_vector": "horizontal-traverse",
+    "hero_treatment": "single-organic-hero",
+    "layout": "centered-hero-lowerthird",
+    "register": "naturalistic-scene",
+    "palette": "Cold December snow valley: cyan-steel overcast #8FB4C4, lavender snow #F1F2F7, cobalt shade #9DB0D6, spruce #1F3A33; chartreuse robot mule #B9D531 on black treads, chrome rival #C7CED6 with cobalt lamps #3D63E0, olive tally tag #6E7A3E, steel sled #8A939B, charcoal panel #2B2A27 with bone dials #E9E4D6, pale Minnesota noon #DAD7CF, vermilion criterion ink #F0552B",
+    "camera_strategy": "track-follow",
+    "light_story": "overcast-diffuse",
+    "metaphor": "a candidate robot's blank tally tag that stays open under the criterion, never a grade, while every candidate waits"
+  },
+  "signature_shot": 3,
+  "palette": "Cold December snow valley: cyan-steel overcast #8FB4C4, lavender snow #F1F2F7, cobalt shade #9DB0D6, spruce #1F3A33; chartreuse robot mule #B9D531 on black treads, chrome rival #C7CED6 with cobalt lamps #3D63E0, olive tally tag #6E7A3E, steel sled #8A939B, charcoal panel #2B2A27 with bone dials #E9E4D6, pale Minnesota noon #DAD7CF, vermilion criterion ink #F0552B",
+  "divergence_note": "Against the last four films: 12-05 a graphite light table lit from below and a white lab bench with orange and lemon dots and an overhead photo grid, closing on a push-in where a pencil marks the hook object; 12-04 a violet diazo whiteprint and a sandstone cutaway with a map pin; 12-03 open sea under breaking cloud with an orange boat; 12-02 a lamplit oak desk with a faced desk tool. This film is outdoors at eye level in a cold cyan-steel spruce valley with a chartreuse tracked robot mule, a chrome rival with cobalt lamps, soldiers in white overwhites, a charcoal gauge-panel cutaway and one pale Minnesota lot, and it closes on an extreme-wide rise-and-hold with no mark made on anything. Honest overlaps: 12-01 was also a snow world (Turnagain alpenglow, pink and peach; here overcast steel blue, no pink); 11-15's Tote was a small wheeled courier robot with a screen face (Lug is tracked, boxy, headlamp-eyed, and Tote does not appear); 10-29 had a snowy depot yard (the Minnesota course is plowed flat and pale, no sheds); 12-04's one hot colour was magenta (Gizmo's lamps are cobalt, the only hot colour here is the vermilion criterion ink); 12-05 and 12-02 closed on a human hand marking or taking something (here the mitten receives a load from the soldiers' own pulk, the human is the destination, never the judge); 12-02 and 12-05 cast a faced object as the AI (here the robots are the literal subject of the call, not a metaphor).",
+  "treatment": {
+    "title": "What Reaches the Soldier",
+    "summary": "# What Reaches the Soldier (treatment, 2026-12-06)\nWinner, THE DRAMATIST (\"What Reaches the Soldier\"), judged by the showrunner against the Comedian (\"The Robot Bake-Off on Snow\"), the Explainer (\"Score the Crate\") and the Enthusiast (\"Haul Gets Graded\").\nJudge reasoning. All four found the same one point (the test scores what gets delivered, not how autonomous the robot is), the same proof (c6) and the same fair case (Minnesota is a first screen, not the Arctic, nothing bought, and \"alone\" keeps autonomy in), and all four cast a faced cargo machine against a flashier autonomy rival. The Dramatist wins on the RETENTION PLAN: LUG, a stubby tracked robot mule, is already fighting a drift at frame 1 with a blank \"?\" scorecard flapping on its antenna, so the promise (what does the Army actually score?) is planted in the first second and paid in the last image when a soldier's mitten lifts the crate and the \"?\" box fills with a check. It also carries the most honest emotion: the burden on soldiers on foot is the reason the call exists, drawn with dignity, never a joke. One-point round: the Comedian's ending (a crate tips and skids away) argues the trailer failed, and the Enthusiast's DELIVERED flip reads as a verdict on a test not yet run; both cut. The Explainer's VO opened on the hub, so the name and number moved to line 1 (the Army's 11th Airborne).\nGrafts. From the Comedian, GIZMO the rival UGV with an AUTONOMY dial, and the STEP-INS counter that ticks when a mitten nudges a stuck machine (c7), with Gizmo's dial left ON the board after the flip (c6 \"alone\"). From the Explainer, the scoring rule as a moving cutaway: a stack of gauges where AUTONOMY is shoved to the top, the stack reshuffles and MISSION PERFORMANCE rises over it while the autonomy gauge stays. From the Enthusiast, the turn as a tidy snowy lot under a CAMP RIPLEY, MINNESOTA sign with a thought bubble of raw Alaska tundra drifting past, and NOT A COMMITMENT TO PROCURE as a plain tag on a hitch.\nShots. S1 a drift in an Alaska spruce valley at dusk, LUG's tracks spinning, the \"?\" scorecard flapping, soldiers on foot leaning under loads behind it. S2 an AlaskaOutline map, the 11TH AIRBORNE pin, a line to a Minnesota hub pin, CALL FOR TECHNOLOGY \u00b7 DECEMBER 1ST, then the lineup slides in: Lug, a powered sled, a trailer on a tow behind the Snowmachine, Gizmo. S3 the scoring cutaway: Gizmo cranks its AUTONOMY dial, the gauge stack reshuffles to MISSION PERFORMANCE, rows light PAYLOAD DELIVERED and STEP-INS, a mitten nudges a stuck machine and the counter ticks. S4 the turn: a tidy Minnesota lot under the Camp Ripley sign, the tundra thought bubble, NOT A SUBSTITUTE FOR ARCTIC TESTING, the NOT A COMMITMENT TO PROCURE tag. S5 back in the Alaska drift, Lug noses through, a soldier's mitten lifts the crate, the \"?\" fills with a check.\nSoldiers are generic rig figures in white winter gear, never caricatured, never armed in frame. The comic objects are Lug, Gizmo, the Snowmachine and the scorecard.",
+    "judge_reasoning": "Judge reasoning. All four found the same one point (the test scores what gets delivered, not how autonomous the robot is), the same proof (c6) and the same fair case (Minnesota is a first screen, not the Arctic, nothing bought, and \"alone\" keeps autonomy in), and all four cast a faced cargo machine against a flashier autonomy rival. The Dramatist wins on the RETENTION PLAN: LUG, a stubby tracked robot mule, is already fighting a drift at frame 1 with a blank \"?\" scorecard flapping on its antenna, so the promise (what does the Army actually score?) is planted in the first second and paid in the last image when a soldier's mitten lifts the crate and the \"?\" box fills with a check. It also carries the most honest emotion: the burden on soldiers on foot is the reason the call exists, drawn with dignity, never a joke. One-point round: the Comedian's ending (a crate tips and skids away) argues the trailer failed, and the Enthusiast's DELIVERED flip reads as a verdict on a test not yet run; both cut. The Explainer's VO opened on the hub, so the name and number moved to line 1 (the Army's 11th Airborne)."
+  },
+  "angle": {
+    "thesis": "The Army's Alaska division isn't shopping for the smartest robot: its December 1st call scores machines on the load that reaches soldiers on foot over snow and how often a person has to step in, not on autonomy level alone, and it says itself that a Minnesota winter is a first screen, not the Arctic.",
+    "falsifiability": "False if the notice ranked entries by autonomy level, required full autonomy, or presented Camp Ripley results as Arctic proof. It does none of these: c5 makes remote-controlled, supervised and autonomous machines all eligible, c3 lets a snowmobile follower count without a fully autonomous platform, c6 says mission performance rather than autonomy level alone, c9 says Camp Ripley won't be represented as a substitute for Arctic testing. Analysts searched Purpose, Background, Problem Statement, Focus Areas 1 to 3, Common Areas of Interest, both Anchor Scenarios, the Assessment Event, Considerations and Follow-On Activity.",
+    "one_point": "The Army's Arctic robot test scores what gets delivered, not how autonomous the robot is.",
+    "proof_fact": "c6: \"Solutions will be evaluated on mission performance rather than autonomy level alone.\"",
+    "supporting_facts": [
+      "c4: today's hauling over snow can put substantial physical demands on soldiers; c3: robot mules, small UGVs, powered sleds and snowmobile followers are what it asks for.",
+      "c5 + c6: remote, supervised and autonomous all eligible, judged on mission performance not autonomy level alone.",
+      "c7: measures may include payload delivered, route completion and how often an operator steps in."
+    ],
+    "fair_counterpoint": "The test is planned for Camp Ripley, Minnesota, and the notice itself says that winter won't stand in for Arctic testing (c9); it's an early assessment, not a commitment to buy (c10); and 'alone' means autonomy still counts, so a machine that needs fewer human saves still scores better (c6, c7).",
+    "valence": "mixed",
+    "valence_defense": "The scoring design is a genuine win for honest robot buying (analysts 2 and 3), and the notice writes its own skeptic's fine print about Minnesota and no purchase (analyst 1). Recent films ran celebratory and curious; this one lands both halves.",
+    "who_it_serves": "11th Airborne soldiers who haul on foot over snow; builders deciding by December 14th; Alaskans watching whether autonomy is measured or marketed.",
+    "peg": "Posted December 1st (SAM.gov IVV121), reported December 2nd (Military Times); responses due December 14th.",
+    "cross_challenge": [
+      "Analyst 1 to 2: 'celebratory' oversells an early screen with no purchase; 2 conceded c9 and c10 must be in the film, valence moved to mixed.",
+      "Analyst 3 to 1: leading on 'it's only Minnesota' reads as reflexive sourness when the notice already credits Ripley's evidence; 1 agreed the Minnesota point is the fair case, not the thesis.",
+      "Analyst 1 to 3: 'not the smartest robot' risks dropping 'alone'; 3 agreed: interventions still reward autonomy, so autonomy earns credit through results, and 'alone' and 'may include' stay verbatim."
+    ],
+    "runner_up_angles": [
+      {
+        "angle": "Analyst 1: the Army wrote its own skeptic's fine print, Minnesota is a screen and the Arctic verdict is unwritten",
+        "why_lost": "leads on a limit the notice already states; the one point is the scoring rule, the limit is the fair case"
+      },
+      {
+        "angle": "Analyst 2: the right test for a real Arctic capability (celebratory)",
+        "why_lost": "overstates an early assessment with no purchase; folded in as the upside"
+      }
+    ]
+  },
+  "claim_map": {
+    "1": [
+      "c1"
+    ],
+    "2": [
+      "c1",
+      "c3"
+    ],
+    "3": [
+      "c4"
+    ],
+    "4": [
+      "c4"
+    ],
+    "5": [
+      "c2"
+    ],
+    "6": [
+      "c2",
+      "c1"
+    ],
+    "7": [
+      "c2"
+    ],
+    "8": [
+      "c3"
+    ],
+    "9": [
+      "c3"
+    ],
+    "10": [
+      "c5"
+    ],
+    "11": [
+      "c6"
+    ],
+    "12": [
+      "c6"
+    ],
+    "13": [
+      "c7"
+    ],
+    "14": [
+      "c7"
+    ],
+    "15": [
+      "c8"
+    ],
+    "16": [
+      "c9"
+    ],
+    "17": [
+      "c1"
+    ],
+    "18": [
+      "c10"
+    ],
+    "19": [
+      "narration"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "frame1": "Lug, a chartreuse robot mule with a CANDIDATE bib, already spinning its tracks in a waist-high Alaska drift with spray flying at the lens and an empty '?' tally tag flapping on its antenna, two soldiers hand-hauling a pulk behind it, the headline burned in",
+    "headline": "ARMY'S 11TH AIRBORNE \u00b7 ALASKA",
+    "name": "11TH AIRBORNE",
+    "motion_by_s": 0.2,
+    "loopback": "Frame 1 is Lug fighting the drift beside the soldiers with an empty '?' tag; the last shot is the same drift, wide, a soldier's mitten lifting the crate and the '?' rewritten as the criterion."
+  },
+  "open_loop": {
+    "plant_t": 0.0,
+    "pay_t": 39.09,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "scrape",
+    "what": "What does the Army actually score? Planted by the empty '?' tally tag flapping on Lug's antenna in frame 1; paid when a soldier sets a crate from their own pulk on the trail cache and the '?' stays open under WHAT REACHES THE SOLDIER while every candidate waits."
+  },
+  "throughline": {
+    "object": "the '?' tally tag on Lug's antenna",
+    "lands_in_button": "the '?' still open under the criterion WHAT REACHES THE SOLDIER, no grade",
+    "states": [
+      {
+        "at_s": 0.0,
+        "state": "T0 empty '?' flapping in the drift"
+      },
+      {
+        "at_s": 25.84,
+        "state": "T1 the '?' pulses once as both robots' crates land on PAYLOAD DELIVERED"
+      },
+      {
+        "at_s": 39.09,
+        "state": "T2 the '?' left open under WHAT REACHES THE SOLDIER as the crate reaches a soldier's hands"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 23.33,
+      "type": "build-on",
+      "what": "the gauge stack reshuffles and MISSION PERFORMANCE seats over AUTONOMY, which stays lit one slot lower",
+      "hold_s": 0.7
+    },
+    {
+      "t": 35.75,
+      "type": "scale-pullback",
+      "what": "the Alaska drift bubble swells and the camera rises until the candidates are specks in a huge spruce valley, the untested Arctic against the plowed lot",
+      "hold_s": 0.7
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "line": 4,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "line": 6,
+        "offset": 0.0,
+        "level": 0.85
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "at_s": 38.49,
+        "level": 0.35
+      },
+      {
+        "at_s": 39.59,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.4,
+        "level": 0.0
+      }
+    ],
+    "ambience": "wind",
+    "build_steps": 3,
+    "dip_at": 38.59,
+    "riser_at": 21.53,
+    "silence_at": 38.59,
+    "payoff_at": 39.09,
+    "button_pattern": "callback",
+    "interrupt_at": 28.57,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "The drift",
+      "vo_line": 0,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "low",
+      "stage": "alaska-spruce-drift",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "single-organic-hero",
+      "camera": "truckAcross",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "Lug at x540 y1020",
+      "means": "Open in a spruce valley drift: Lug, a chartreuse robot mule with a CANDIDATE bib, spins its tracks with an empty '?' tag on its antenna beside two soldiers hand-hauling a pulk, hops onto the trail, and the camera trucks with the soldiers under heavy packs",
+      "ambient": "wind over snow, spruce creak",
+      "hero": {
+        "name": "Lug + tally tag + two soldiers + pulk + spruce drift",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary Lug 50%, secondary the soldiers 30%, tertiary the spruce drift 20%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-10.520"
+    },
+    {
+      "title": "The call",
+      "vo_line": 2,
+      "framing": "push-detail",
+      "scale": "insert",
+      "height": "eye",
+      "stage": "printed-notice",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "structure-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "mask-wipe",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the notice at x540 y900",
+      "means": "A printed notice slaps onto Lug's grille in a tight insert, then its printed map fills the frame as its own world: a dotted line from the Minnesota hub pin across Canada to the 11th Airborne pin, the header stamping the call and its date",
+      "ambient": "wind over snow",
+      "hero": {
+        "name": "printed notice + its map with Canada + pins + header",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the map 50%, secondary the dotted line and pins 30%, tertiary the header 20%"
+      },
+      "id": 2,
+      "start_s": 10.52,
+      "t": "10.520-15.700"
+    },
+    {
+      "title": "The candidates",
+      "vo_line": 3,
+      "framing": "alt-vantage",
+      "scale": "medium",
+      "height": "high",
+      "stage": "high-spruce-trail",
+      "pov": "orbital-aerial",
+      "layout": "stacked-layers",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "craneDown",
+      "transition_in": "graphic-match",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the lineup at x540 y900",
+      "means": "The map pin becomes a trail-marker pin seen from above where the candidates line up in CANDIDATE bibs: Lug, Gizmo, a steel powered sled, and a crewed snowmobile whose rider nods as a robotic trailer follows",
+      "ambient": "wind over snow",
+      "hero": {
+        "name": "lineup of Lug, Gizmo, steel sled and snowmobile with rider and trailer + trail marker",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the lineup 60%, secondary the rider and trailer 25%, tertiary the trail marker 15%"
+      },
+      "id": 3,
+      "start_s": 15.7,
+      "t": "15.700-20.900"
+    },
+    {
+      "title": "The score",
+      "vo_line": 4,
+      "framing": "data-panel",
+      "scale": "close",
+      "height": "eye",
+      "stage": "charcoal-gauge-panel",
+      "pov": "instrument-screen",
+      "layout": "grid-modular",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "data-as-subject",
+      "camera": "orbitReveal",
+      "transition_in": "assemble",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the gauge stack at x540 y860",
+      "means": "The signature cutaway: mode tags click on (SUPERVISED on Lug, AUTONOMY on Gizmo, REMOTE on the rail), the AUTONOMY gauge climbs to the top slot, then the stack reshuffles and MISSION PERFORMANCE seats over it while autonomy stays lit; both robots roll up to a dashed MAY INCLUDE \u00b7 PAYLOAD DELIVERED scale and each takes one nudge on its own STEP-INS counter",
+      "ambient": "a low panel hum",
+      "hero": {
+        "name": "gauge stack + mode tags + Gizmo + Lug + scale + mitten + two STEP-INS counters",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the gauge stack 55%, secondary the two robots 25%, tertiary the counters 20%"
+      },
+      "id": 4,
+      "start_s": 20.9,
+      "t": "20.900-30.760"
+    },
+    {
+      "title": "Minnesota",
+      "vo_line": 6,
+      "framing": "wide-establish",
+      "scale": "extreme-wide",
+      "height": "eye",
+      "stage": "minnesota-test-course",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "landscape-as-subject",
+      "camera": "riseWith",
+      "transition_in": "match-action",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the track marks at x540 y980",
+      "means": "Locked off and wide on a flat two-lane plowed course in Minnesota: Lug and Gizmo cross small on a long diagonal and their tracks spell RELEVANT EVIDENCE in lane one while lane two stays untouched under a hanging Alaska drift bubble, which swells and takes the camera up into a huge spruce valley",
+      "ambient": "light wind, a quiet lot",
+      "hero": {
+        "name": "two-lane test course + track marks + Camp Ripley sign + Alaska drift bubble",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the two lanes 45%, secondary the bubble 35%, tertiary the sign 20%"
+      },
+      "id": 5,
+      "start_s": 30.76,
+      "t": "30.760-37.120"
+    },
+    {
+      "title": "What reaches the soldier",
+      "vo_line": 7,
+      "framing": "two-up",
+      "scale": "wide",
+      "height": "low",
+      "stage": "alaska-trail-edge",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "truckAcross",
+      "transition_in": "double-exposure",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the trail cache at x540 y1000",
+      "means": "At the trail edge the four candidates wait in their bibs by a NOT A COMMITMENT TO PROCURE stake tag while a soldier carries a crate from the soldiers' own pulk to an empty trail cache, and the '?' on Lug's tag pulses, still unanswered, under WHAT REACHES THE SOLDIER",
+      "ambient": "wind over snow",
+      "hero": {
+        "name": "four candidates + soldier + crate + pulk + trail cache + stake tag",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the crate and cache 45%, secondary the waiting candidates 35%, tertiary the stake tag 20%"
+      },
+      "id": 6,
+      "start_s": 37.12,
+      "t": "37.120-40.540"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The Army's eleventh Airborne wants machines hauling supplies over Alaska snow.",
+      "phrase": "The Army's eleventh Airborne",
+      "shows": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box spins its tracks in a waist-high drift in a spruce valley, spray flying at the lens, the empty '?' tag flapping on its antenna, while two soldiers in white overwhites with olive packs, generic and dignified, hand-hauling a loaded pulk sled haul up the trail behind it, a plate reads ARMY'S 11TH AIRBORNE \u00b7 ALASKA",
+      "sfx": "scrape",
+      "means": "army's 11th airborne \u00b7 alaska",
+      "rehook": "",
+      "draw": {
+        "subject": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box",
+        "action": "spins its tracks in a waist-high drift in a spruce valley, spray flying at the lens, the empty '?' tag flapping on its antenna, while two soldiers in white overwhites with olive packs, generic and dignified, hand-hauling a loaded pulk sled haul up the trail behind it",
+        "emotion": "strained",
+        "annotation": "ARMY'S 11TH AIRBORNE \u00b7 ALASKA"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box spins its tracks in a waist-high drift in a spruce valley, spray flying at the lens, the empty '?' tag flapping on its antenna, while two soldiers in white overwhites with olive packs, generic and dignified, hand-hauling a loaded pulk sled haul up the trail behind it, a plate reads ARMY'S 11TH AIRBORNE \u00b7 ALASKA",
+        "reaction": "Lug's antenna whips back and forth",
+        "ambient": "wind over snow, spruce creak"
+      },
+      "t": "0.000-2.490",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 2.49,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 2.49
+      },
+      "offset": 2.49,
+      "vo": "The Army's eleventh Airborne wants machines hauling supplies over Alaska snow.",
+      "phrase": "machines hauling supplies over",
+      "shows": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box lurches up over the drift lip with a hop and lands on the packed trail beside the soldiers, a plate reads MACHINES \u00b7 OVER SNOW",
+      "sfx": "clunk",
+      "means": "machines \u00b7 over snow",
+      "rehook": "",
+      "draw": {
+        "subject": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box",
+        "action": "lurches up over the drift lip with a hop and lands on the packed trail beside the soldiers",
+        "emotion": "determined",
+        "annotation": "MACHINES \u00b7 OVER SNOW"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1",
+        "c3"
+      ],
+      "choreo": {
+        "primary": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box lurches up over the drift lip with a hop and lands on the packed trail beside the soldiers, a plate reads MACHINES \u00b7 OVER SNOW",
+        "reaction": "snow puffs off the nearest spruce",
+        "ambient": "wind over snow, spruce creak"
+      },
+      "t": "2.490-6.040",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 6.04,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Current foot hauling can impose substantial demands on soldiers.",
+      "phrase": "Current foot hauling can",
+      "shows": "a gust of wind sweeps snow across the trail as the camera trucks with the soldiers, whose boots sink shin-deep, pull free and carry on in one motion, a plate reads SOLDIERS ON FOOT",
+      "sfx": "rush",
+      "means": "soldiers on foot",
+      "rehook": "",
+      "draw": {
+        "subject": "a gust of wind",
+        "action": "sweeps snow across the trail as the camera trucks with the soldiers, whose boots sink shin-deep, pull free and carry on in one motion",
+        "emotion": "steady",
+        "annotation": "SOLDIERS ON FOOT"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "a gust of wind sweeps snow across the trail as the camera trucks with the soldiers, whose boots sink shin-deep, pull free and carry on in one motion, a plate reads SOLDIERS ON FOOT",
+        "reaction": "Lug rolls alongside, matching their pace",
+        "ambient": "wind over snow, spruce creak"
+      },
+      "t": "6.040-7.630",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 1,
+      "at_s": 7.63,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 1.59
+      },
+      "offset": 1.59,
+      "vo": "Current foot hauling can impose substantial demands on soldiers.",
+      "phrase": "substantial demands on soldiers.",
+      "shows": "the nearer soldier's pack straps draw tight across the shoulders as the soldier leans into the pulk's harness, breath fogging, and keeps walking, a plate reads THE NOTICE \u00b7 CAN IMPOSE SUBSTANTIAL PHYSICAL DEMANDS",
+      "sfx": "creak",
+      "means": "the notice \u00b7 can impose substantial physical demands",
+      "rehook": "",
+      "draw": {
+        "subject": "the nearer soldier's pack straps",
+        "action": "draw tight across the shoulders as the soldier leans into the pulk's harness, breath fogging, and keeps walking",
+        "emotion": "strained",
+        "annotation": "THE NOTICE \u00b7 CAN IMPOSE SUBSTANTIAL PHYSICAL DEMANDS"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "the nearer soldier's pack straps draw tight across the shoulders as the soldier leans into the pulk's harness, breath fogging, and keeps walking, a plate reads THE NOTICE \u00b7 CAN IMPOSE SUBSTANTIAL PHYSICAL DEMANDS",
+        "reaction": "Lug's headlamp eyes soften as it waits",
+        "ambient": "wind over snow, spruce creak"
+      },
+      "t": "7.630-10.520",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 10.52,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "On December first a Defense hub working with the division called for technology.",
+      "phrase": "On December first a",
+      "shows": "a printed notice sheet in pale steel-grey newsprint blows down the trail, tumbles and slaps flat against Lug's front grille in a tight insert, a plate reads DEFENSE INNOVATION HUB \u00b7 MINNESOTA",
+      "sfx": "flutter",
+      "means": "defense innovation hub \u00b7 minnesota",
+      "rehook": "",
+      "draw": {
+        "subject": "a printed notice sheet in pale steel-grey newsprint",
+        "action": "blows down the trail, tumbles and slaps flat against Lug's front grille in a tight insert",
+        "emotion": "surprised",
+        "annotation": "DEFENSE INNOVATION HUB \u00b7 MINNESOTA"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c2"
+      ],
+      "choreo": {
+        "primary": "a printed notice sheet in pale steel-grey newsprint blows down the trail, tumbles and slaps flat against Lug's front grille in a tight insert, a plate reads DEFENSE INNOVATION HUB \u00b7 MINNESOTA",
+        "reaction": "Lug's eyes cross to read it",
+        "ambient": "wind over snow"
+      },
+      "t": "10.520-13.150",
+      "key": 5
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 13.15,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 2.63
+      },
+      "offset": 2.63,
+      "vo": "On December first a Defense hub working with the division called for technology.",
+      "phrase": "division called for technology.",
+      "shows": "the printed map on the notice fills the frame as its own world: Alaska, Canada and the lower 48 in ink, a dotted line drawing from a Minnesota pin across Canada to an 11TH AIRBORNE pin in Alaska, a plate reads WITH THE 11TH AIRBORNE",
+      "sfx": "page",
+      "means": "with the 11th airborne",
+      "rehook": "",
+      "draw": {
+        "subject": "the printed map on the notice",
+        "action": "fills the frame as its own world: Alaska, Canada and the lower 48 in ink, a dotted line drawing from a Minnesota pin across Canada to an 11TH AIRBORNE pin in Alaska",
+        "emotion": "curious",
+        "annotation": "WITH THE 11TH AIRBORNE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c2",
+        "c1"
+      ],
+      "choreo": {
+        "primary": "the printed map on the notice fills the frame as its own world: Alaska, Canada and the lower 48 in ink, a dotted line drawing from a Minnesota pin across Canada to an 11TH AIRBORNE pin in Alaska, a plate reads WITH THE 11TH AIRBORNE",
+        "reaction": "the Canada outline inks in as the line crosses it",
+        "ambient": "wind over snow"
+      },
+      "t": "13.150-14.230",
+      "key": 6
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 14.23,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 3.71
+      },
+      "offset": 3.71,
+      "vo": "On December first a Defense hub working with the division called for technology.",
+      "phrase": "technology.",
+      "shows": "the 11TH AIRBORNE pin on the printed map pops and stamps the header CALL FOR TECHNOLOGY \u00b7 DECEMBER 1ST across the sheet's top, a plate reads CALL FOR TECHNOLOGY \u00b7 DECEMBER 1ST",
+      "sfx": "pin",
+      "means": "call for technology \u00b7 december 1st",
+      "rehook": "",
+      "draw": {
+        "subject": "the 11TH AIRBORNE pin on the printed map",
+        "action": "pops and stamps the header CALL FOR TECHNOLOGY \u00b7 DECEMBER 1ST across the sheet's top",
+        "emotion": "steady",
+        "annotation": "CALL FOR TECHNOLOGY \u00b7 DECEMBER 1ST"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c2"
+      ],
+      "choreo": {
+        "primary": "the 11TH AIRBORNE pin on the printed map pops and stamps the header CALL FOR TECHNOLOGY \u00b7 DECEMBER 1ST across the sheet's top, a plate reads CALL FOR TECHNOLOGY \u00b7 DECEMBER 1ST",
+        "reaction": "the sheet's corner lifts in the wind",
+        "ambient": "wind over snow"
+      },
+      "t": "14.230-15.700",
+      "key": 7
+    },
+    {
+      "id": 8,
+      "shot": 3,
+      "at_s": 15.7,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Robot mules, powered sleds, trailers that follow a snowmobile.",
+      "phrase": "Robot mules, powered sleds,",
+      "shows": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box, GIZMO, a tall polished-chrome wheeled robot whose dish is its brow and whose two cobalt lamps are its eyes, its own CANDIDATE bib on its rear rail and a squat steel powered cargo sled with a face of rivets and one headlamp roll into a lineup seen from above on a high snowy trail and stop beside a trail-marker pin that matches the map pin, each wearing a CANDIDATE bib, a plate reads ROBOT MULES \u00b7 SMALL GROUND ROBOTS \u00b7 POWERED SLEDS",
+      "sfx": "roll",
+      "means": "robot mules \u00b7 small ground robots \u00b7 powered sleds",
+      "rehook": "",
+      "draw": {
+        "subject": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box, GIZMO, a tall polished-chrome wheeled robot whose dish is its brow and whose two cobalt lamps are its eyes, its own CANDIDATE bib on its rear rail and a squat steel powered cargo sled with a face of rivets and one headlamp",
+        "action": "roll into a lineup seen from above on a high snowy trail and stop beside a trail-marker pin that matches the map pin, each wearing a CANDIDATE bib",
+        "emotion": "eager",
+        "annotation": "ROBOT MULES \u00b7 SMALL GROUND ROBOTS \u00b7 POWERED SLEDS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "LUG, a boxy chartreuse robot mule on two short black tracks with headlamp eyes under a frosted brow, a numbered CANDIDATE bib on its hitch, an olive laminated tally tag on a zip-tie at its antenna showing one big empty '?' box, GIZMO, a tall polished-chrome wheeled robot whose dish is its brow and whose two cobalt lamps are its eyes, its own CANDIDATE bib on its rear rail and a squat steel powered cargo sled with a face of rivets and one headlamp roll into a lineup seen from above on a high snowy trail and stop beside a trail-marker pin that matches the map pin, each wearing a CANDIDATE bib, a plate reads ROBOT MULES \u00b7 SMALL GROUND ROBOTS \u00b7 POWERED SLEDS",
+        "reaction": "the steel sled's headlamp blinks",
+        "ambient": "wind over snow"
+      },
+      "t": "15.700-18.270",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 18.27,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 2.57
+      },
+      "offset": 2.57,
+      "vo": "Robot mules, powered sleds, trailers that follow a snowmobile.",
+      "phrase": "trailers that follow a",
+      "shows": "a snowmobile ridden by a soldier in white gear, towing a small robotic trailer pulls into the end of the lineup and the rider looks back over a shoulder and nods as the trailer follows its track exactly, a plate reads TRAILERS THAT FOLLOW",
+      "sfx": "rumble",
+      "means": "trailers that follow",
+      "rehook": "",
+      "draw": {
+        "subject": "a snowmobile ridden by a soldier in white gear, towing a small robotic trailer",
+        "action": "pulls into the end of the lineup and the rider looks back over a shoulder and nods as the trailer follows its track exactly",
+        "emotion": "steady",
+        "annotation": "TRAILERS THAT FOLLOW"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "a snowmobile ridden by a soldier in white gear, towing a small robotic trailer pulls into the end of the lineup and the rider looks back over a shoulder and nods as the trailer follows its track exactly, a plate reads TRAILERS THAT FOLLOW",
+        "reaction": "the trailer's hitch light blinks",
+        "ambient": "wind over snow"
+      },
+      "t": "18.270-20.900",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 4,
+      "at_s": 20.9,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Remote or autonomous, they'll be judged on mission performance, not autonomy alone.",
+      "phrase": "Remote or autonomous, they'll",
+      "shows": "two small mode tags click on side by side, SUPERVISED on Lug's rail and AUTONOMY on Gizmo's, as both roll up to the base of a charcoal instrument panel, a third REMOTE tag clicking onto the panel's rail above them, a plate reads REMOTE \u00b7 SUPERVISED \u00b7 AUTONOMOUS",
+      "sfx": "click",
+      "means": "remote \u00b7 supervised \u00b7 autonomous",
+      "rehook": "",
+      "draw": {
+        "subject": "two small mode tags",
+        "action": "click on side by side, SUPERVISED on Lug's rail and AUTONOMY on Gizmo's, as both roll up to the base of a charcoal instrument panel, a third REMOTE tag clicking onto the panel's rail above them",
+        "emotion": "steady",
+        "annotation": "REMOTE \u00b7 SUPERVISED \u00b7 AUTONOMOUS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c5"
+      ],
+      "choreo": {
+        "primary": "two small mode tags click on side by side, SUPERVISED on Lug's rail and AUTONOMY on Gizmo's, as both roll up to the base of a charcoal instrument panel, a third REMOTE tag clicking onto the panel's rail above them, a plate reads REMOTE \u00b7 SUPERVISED \u00b7 AUTONOMOUS",
+        "reaction": "Gizmo's lamps blink at Lug, Lug nods back",
+        "ambient": "a low panel hum"
+      },
+      "t": "20.900-21.530",
+      "key": 10
+    },
+    {
+      "id": 11,
+      "shot": 4,
+      "at_s": 21.53,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.63
+      },
+      "offset": 0.63,
+      "vo": "Remote or autonomous, they'll be judged on mission performance, not autonomy alone.",
+      "phrase": "autonomous, they'll be judged",
+      "shows": "the AUTONOMY LEVEL gauge in the panel's stack rises to the top slot with a ratcheting climb, its bone dial needle swinging, a plate reads AUTONOMY LEVEL",
+      "sfx": "ratchet",
+      "means": "autonomy level",
+      "rehook": "",
+      "draw": {
+        "subject": "the AUTONOMY LEVEL gauge in the panel's stack",
+        "action": "rises to the top slot with a ratcheting climb, its bone dial needle swinging",
+        "emotion": "steady",
+        "annotation": "AUTONOMY LEVEL"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the AUTONOMY LEVEL gauge in the panel's stack rises to the top slot with a ratcheting climb, its bone dial needle swinging, a plate reads AUTONOMY LEVEL",
+        "reaction": "both robots look up at it",
+        "ambient": "a low panel hum"
+      },
+      "t": "21.530-23.330",
+      "key": 11
+    },
+    {
+      "id": 12,
+      "shot": 4,
+      "at_s": 23.33,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 2.43
+      },
+      "offset": 2.43,
+      "vo": "Remote or autonomous, they'll be judged on mission performance, not autonomy alone.",
+      "phrase": "mission performance, not autonomy",
+      "shows": "the stack of gauges reshuffles slot by slot in a clacking cascade and a big MISSION PERFORMANCE gauge seats on top with a heavy clunk while the AUTONOMY gauge settles one slot lower, still lit, a plate reads MISSION PERFORMANCE \u00b7 NOT AUTONOMY LEVEL ALONE",
+      "sfx": "cascade",
+      "means": "mission performance \u00b7 not autonomy level alone",
+      "rehook": "",
+      "draw": {
+        "subject": "the stack of gauges",
+        "action": "reshuffles slot by slot in a clacking cascade and a big MISSION PERFORMANCE gauge seats on top with a heavy clunk while the AUTONOMY gauge settles one slot lower, still lit",
+        "emotion": "steady",
+        "annotation": "MISSION PERFORMANCE \u00b7 NOT AUTONOMY LEVEL ALONE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the stack of gauges reshuffles slot by slot in a clacking cascade and a big MISSION PERFORMANCE gauge seats on top with a heavy clunk while the AUTONOMY gauge settles one slot lower, still lit, a plate reads MISSION PERFORMANCE \u00b7 NOT AUTONOMY LEVEL ALONE",
+        "reaction": "both robots look up at it together",
+        "ambient": "a low panel hum"
+      },
+      "kick": true,
+      "t": "23.330-25.840",
+      "key": 12
+    },
+    {
+      "id": 13,
+      "shot": 4,
+      "at_s": 25.84,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Measures may include payload and how often people step in.",
+      "phrase": "Measures may include payload",
+      "shows": "Lug and Gizmo roll up beside a broad scale under the panel, crates still strapped on, as its dashed MAY INCLUDE \u00b7 PAYLOAD DELIVERED outline lights and Lug's '?' tag pulses once, a plate reads MAY INCLUDE \u00b7 PAYLOAD DELIVERED",
+      "sfx": "thunk",
+      "means": "may include \u00b7 payload delivered",
+      "rehook": "",
+      "draw": {
+        "subject": "Lug and Gizmo",
+        "action": "roll up beside a broad scale under the panel, crates still strapped on, as its dashed MAY INCLUDE \u00b7 PAYLOAD DELIVERED outline lights and Lug's '?' tag pulses once",
+        "emotion": "curious",
+        "annotation": "MAY INCLUDE \u00b7 PAYLOAD DELIVERED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "Lug and Gizmo roll up beside a broad scale under the panel, crates still strapped on, as its dashed MAY INCLUDE \u00b7 PAYLOAD DELIVERED outline lights and Lug's '?' tag pulses once, a plate reads MAY INCLUDE \u00b7 PAYLOAD DELIVERED",
+        "reaction": "the scale needle bounces and settles",
+        "ambient": "a low panel hum"
+      },
+      "t": "25.840-28.570",
+      "key": 13
+    },
+    {
+      "id": 14,
+      "shot": 4,
+      "at_s": 28.57,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 2.73
+      },
+      "offset": 2.73,
+      "vo": "Measures may include payload and how often people step in.",
+      "phrase": "how often people step",
+      "shows": "a big mitten reaches into the panel's practice trough and nudges Lug's slipping track once and Gizmo's wheel once, and each robot's own STEP-INS counter clicks 0 to 1, a thin line linking both counters to the AUTONOMY gauge, a plate reads OPERATOR INTERVENTION",
+      "sfx": "tap",
+      "means": "operator intervention",
+      "rehook": "rehook: a mitten reaches into the panel and both robots' STEP-INS counters tick, the fair measure landing on each",
+      "draw": {
+        "subject": "a big mitten",
+        "action": "reaches into the panel's practice trough and nudges Lug's slipping track once and Gizmo's wheel once, and each robot's own STEP-INS counter clicks 0 to 1, a thin line linking both counters to the AUTONOMY gauge",
+        "emotion": "steady",
+        "annotation": "OPERATOR INTERVENTION"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "a big mitten reaches into the panel's practice trough and nudges Lug's slipping track once and Gizmo's wheel once, and each robot's own STEP-INS counter clicks 0 to 1, a thin line linking both counters to the AUTONOMY gauge, a plate reads OPERATOR INTERVENTION",
+        "reaction": "both robots roll off frame right together",
+        "ambient": "a low panel hum"
+      },
+      "t": "28.570-30.760",
+      "key": 14
+    },
+    {
+      "id": 15,
+      "shot": 5,
+      "at_s": 30.76,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Testing's planned in Minnesota, which the notice calls relevant evidence but no Arctic substitute.",
+      "phrase": "Testing's planned in Minnesota,",
+      "shows": "a flat two-lane plowed test course in a pale snowy lot, seen locked-off and wide under a snow-capped CAMP RIPLEY, MINNESOTA sign takes Lug and Gizmo entering frame left together, small, crossing on a long diagonal into depth, their tracks filling the first lane, a plate reads PLANNED \u00b7 CAMP RIPLEY, MINNESOTA",
+      "sfx": "creak",
+      "means": "planned \u00b7 camp ripley, minnesota",
+      "rehook": "",
+      "draw": {
+        "subject": "a flat two-lane plowed test course in a pale snowy lot, seen locked-off and wide under a snow-capped CAMP RIPLEY, MINNESOTA sign",
+        "action": "takes Lug and Gizmo entering frame left together, small, crossing on a long diagonal into depth, their tracks filling the first lane",
+        "emotion": "curious",
+        "annotation": "PLANNED \u00b7 CAMP RIPLEY, MINNESOTA"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "a flat two-lane plowed test course in a pale snowy lot, seen locked-off and wide under a snow-capped CAMP RIPLEY, MINNESOTA sign takes Lug and Gizmo entering frame left together, small, crossing on a long diagonal into depth, their tracks filling the first lane, a plate reads PLANNED \u00b7 CAMP RIPLEY, MINNESOTA",
+        "reaction": "the sign swings on its chains",
+        "ambient": "light wind, a quiet lot"
+      },
+      "t": "30.760-33.610",
+      "key": 15
+    },
+    {
+      "id": 16,
+      "shot": 5,
+      "at_s": 33.61,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 2.85
+      },
+      "offset": 2.85,
+      "vo": "Testing's planned in Minnesota, which the notice calls relevant evidence but no Arctic substitute.",
+      "phrase": "relevant evidence but no",
+      "shows": "the first lane's track marks spell RELEVANT EVIDENCE in the snow as the robots pass, while the second lane stays untouched and an Alaska drift bubble, a miniature of the spruce valley in a blizzard, rises over it and hangs whole beyond a dotted line, a plate reads RELEVANT EVIDENCE \u00b7 NOT A SUBSTITUTE FOR ARCTIC TESTING",
+      "sfx": "bubble",
+      "means": "relevant evidence \u00b7 not a substitute for arctic testing",
+      "rehook": "",
+      "draw": {
+        "subject": "the first lane's track marks",
+        "action": "spell RELEVANT EVIDENCE in the snow as the robots pass, while the second lane stays untouched and an Alaska drift bubble, a miniature of the spruce valley in a blizzard, rises over it and hangs whole beyond a dotted line",
+        "emotion": "steady",
+        "annotation": "RELEVANT EVIDENCE \u00b7 NOT A SUBSTITUTE FOR ARCTIC TESTING"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "the first lane's track marks spell RELEVANT EVIDENCE in the snow as the robots pass, while the second lane stays untouched and an Alaska drift bubble, a miniature of the spruce valley in a blizzard, rises over it and hangs whole beyond a dotted line, a plate reads RELEVANT EVIDENCE \u00b7 NOT A SUBSTITUTE FOR ARCTIC TESTING",
+        "reaction": "both robots look up at the bubble",
+        "ambient": "light wind, a quiet lot"
+      },
+      "t": "33.610-35.750",
+      "key": 16
+    },
+    {
+      "id": 17,
+      "shot": 5,
+      "at_s": 35.75,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 4.99
+      },
+      "offset": 4.99,
+      "vo": "Testing's planned in Minnesota, which the notice calls relevant evidence but no Arctic substitute.",
+      "phrase": "substitute.",
+      "shows": "the Alaska drift bubble swells until the view passes through its skin into a huge spruce valley, snow landing on the spruce, and keeps rising until the two soldiers and their pulk are specks on an empty trail, a plate reads ALASKA",
+      "sfx": "swoosh",
+      "means": "alaska",
+      "rehook": "",
+      "draw": {
+        "subject": "the Alaska drift bubble",
+        "action": "swells until the view passes through its skin into a huge spruce valley, snow landing on the spruce, and keeps rising until the two soldiers and their pulk are specks on an empty trail",
+        "emotion": "wonder",
+        "annotation": "ALASKA"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "the Alaska drift bubble swells until the view passes through its skin into a huge spruce valley, snow landing on the spruce, and keeps rising until the two soldiers and their pulk are specks on an empty trail, a plate reads ALASKA",
+        "reaction": "snow streams across the valley",
+        "ambient": "light wind, a quiet lot"
+      },
+      "t": "35.750-37.120",
+      "key": 17
+    },
+    {
+      "id": 18,
+      "shot": 6,
+      "at_s": 37.12,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "No purchase promised. So what reaches the soldier?",
+      "phrase": "No purchase promised. So",
+      "shows": "the four candidates, Lug, Gizmo, the steel sled and the snowmobile with its trailer, in their CANDIDATE bibs roll up into a row at the trail edge and stop, a plain kraft tag fluttering on a trail stake beside them, a plate reads NOT A COMMITMENT TO PROCURE",
+      "sfx": "flap",
+      "means": "not a commitment to procure",
+      "rehook": "",
+      "draw": {
+        "subject": "the four candidates, Lug, Gizmo, the steel sled and the snowmobile with its trailer, in their CANDIDATE bibs",
+        "action": "roll up into a row at the trail edge and stop, a plain kraft tag fluttering on a trail stake beside them",
+        "emotion": "steady",
+        "annotation": "NOT A COMMITMENT TO PROCURE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "the four candidates, Lug, Gizmo, the steel sled and the snowmobile with its trailer, in their CANDIDATE bibs roll up into a row at the trail edge and stop, a plain kraft tag fluttering on a trail stake beside them, a plate reads NOT A COMMITMENT TO PROCURE",
+        "reaction": "snow streams past the stake",
+        "ambient": "wind over snow"
+      },
+      "t": "37.120-39.090",
+      "key": 18
+    },
+    {
+      "id": 19,
+      "shot": 6,
+      "at_s": 39.09,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 1.97
+      },
+      "offset": 1.97,
+      "vo": "No purchase promised. So what reaches the soldier?",
+      "phrase": "So what reaches the",
+      "shows": "a soldier in full figure unstraps a crate from the soldiers' own pulk, carries it two steps and sets it on an empty trail cache with no robot attached, while the '?' on Lug's tally tag pulses, unanswered, and every candidate waits, a plate reads WHAT REACHES THE SOLDIER",
+      "sfx": "chime",
+      "means": "what reaches the soldier",
+      "rehook": "",
+      "draw": {
+        "subject": "a soldier in full figure",
+        "action": "unstraps a crate from the soldiers' own pulk, carries it two steps and sets it on an empty trail cache with no robot attached, while the '?' on Lug's tally tag pulses, unanswered, and every candidate waits",
+        "emotion": "relieved",
+        "annotation": "WHAT REACHES THE SOLDIER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "a soldier in full figure unstraps a crate from the soldiers' own pulk, carries it two steps and sets it on an empty trail cache with no robot attached, while the '?' on Lug's tally tag pulses, unanswered, and every candidate waits, a plate reads WHAT REACHES THE SOLDIER",
+        "reaction": "the candidates' lamps blink together",
+        "ambient": "wind over snow"
+      },
+      "t": "39.090-40.540",
+      "key": 19
+    }
+  ]
+}

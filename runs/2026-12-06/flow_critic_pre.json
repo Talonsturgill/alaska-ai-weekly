@@ -1,0 +1,11 @@
+{
+ "mode": "PRE",
+ "rounds": 2,
+ "ship": true,
+ "applied": [
+  "robots parked at panel base so tags read in VO order",
+  "crates land on 'payload'",
+  "trail-marker pin carried into the panel's top slot peg",
+  "tail hold confirmed"
+ ]
+}

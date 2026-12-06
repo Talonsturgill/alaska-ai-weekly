@@ -1,0 +1,214 @@
+{
+ "run_date": "2026-12-06",
+ "fact_check_verdict": "PASS WITH FIXES. One adversarial validator read the SAM.gov notice IVV121 in full (API text) and the live Military Times article (Dec 2) and Wikipedia for c1. Fixes: c2 the OnRamp Hub issued the call in coordination with the 11th Airborne; c3 followers of a snowmobile or utility vehicle; c4 attributed and 'can impose' on screen; c6 'rather than on their level of autonomy alone'; c9 keeps 'relevant evidence'; c12 scoped to resupply ground robots, degraded or unavailable; c13 'meant to inform', no JPMRC slot promised; c14 'a payload'; c11 date only (two hours given in the sources). Nothing cut. No line names AI or machine learning; the notice says autonomy.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "The 11th Airborne is the Army's division in Alaska, tasked and configured for Arctic operations.",
+   "on_screen": "11TH AIRBORNE \u00b7 ALASKA",
+   "source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "second_source": "https://en.wikipedia.org/wiki/11th_Airborne_Division",
+   "verbatim_source": "\"The NORTH 27-1 event is aimed at meeting the needs of the 11th Airborne Division, which is tasked and configured for Arctic operations\"; photo caption \"A soldier from the 11th Airborne Division operates a drone during medical training near Fort Wainwright, Alaska\"; Wikipedia: \"based in Alaska\", HQ Joint Base Elmendorf-Richardson",
+   "requires": [
+    "never name a base as the division's only home",
+    "Arctic operations, never 'Arctic warfare against' any country"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "On December 1st a Defense Department innovation hub in Minnesota, working with the Army's 11th Airborne, put out a call for technology to move supplies across winter terrain.",
+   "on_screen": "CALL FOR TECHNOLOGY \u00b7 DECEMBER 1ST",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "verbatim_source": "SAM.gov sources sought IVV121 (attachment NORTH_Arctic_Mobility_Call_for_Technology.pdf), posted 2026-12-01T19:44Z: \"The Defense Innovation OnRamp Hub: Minnesota, in coordination with the U.S. Army 11th Airborne Division and relevant mission partners, is seeking technologies that improve tactical resupply and all-terrain mobility in winter terrain.\"",
+   "requires": [
+    "a call for technology (sources sought), never a contract, a purchase or an order",
+    "posted December 1st",
+    "the OnRamp Hub issued it in coordination with the 11th Airborne; never say the 11th Airborne issued it alone"
+   ]
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "It's seeking robotic mules, small unmanned ground vehicles, powered cargo sleds, and robotic trailers that follow a snowmobile or utility vehicle.",
+   "on_screen": "ROBOT MULES \u00b7 UGVs \u00b7 POWERED SLEDS",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "verbatim_source": "\"Compact tracked or wheeled UGVs, robotic mules, and autonomous or teleoperated cargo carriers\"; \"Powered cargo sleds, robotic trailers, and systems that follow or operate alongside a crewed vehicle. These solutions may extend existing snowmobile or utility-vehicle mobility without requiring a fully autonomous platform.\"",
+   "requires": [
+    "followers go with a snowmobile or utility vehicle; never say every system follows a snowmobile"
+   ]
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "The notice says current ways of hauling supplies to soldiers on foot over snow can impose substantial physical demands on them.",
+   "on_screen": "CAN IMPOSE SUBSTANTIAL PHYSICAL DEMANDS ON SOLDIERS",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "verbatim_source": "\"The 11th Airborne Division requires practical ways to move tactical supplies to dismounted elements across snow-covered, uneven, and otherwise restrictive terrain. Current approaches can impose substantial physical demands on Soldiers, consume personnel for movement tasks, and constrain the timely delivery of supplies.\"",
+   "requires": [
+    "'can impose', never 'injures' or a measured burden",
+    "never a pack weight, no number is given"
+   ]
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "Remote-controlled, supervised and fully autonomous machines are all eligible.",
+   "on_screen": "REMOTE \u00b7 SUPERVISED \u00b7 AUTONOMOUS",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "verbatim_source": "\"Teleoperated, supervised-autonomy, and autonomous systems are eligible.\"",
+   "requires": [
+    "eligible means may respond, never 'will be tested' or 'selected'",
+    "'fully autonomous' only as one of the eligible modes; never imply autonomy is required"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "The notice says the machines will be judged on mission performance, rather than on their level of autonomy alone.",
+   "on_screen": "MISSION PERFORMANCE \u00b7 NOT AUTONOMY LEVEL ALONE",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "",
+   "verbatim_source": "\"Solutions will be evaluated on mission performance rather than autonomy level alone.\"",
+   "requires": [
+    "keep 'alone': never say autonomy doesn't count",
+    "the notice, never 'the Army said' in a quote"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "Measures may include payload delivered, route completion, and how often an operator has to step in.",
+   "on_screen": "PAYLOAD DELIVERED \u00b7 ROUTE COMPLETED \u00b7 OPERATOR INTERVENTION",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "",
+   "verbatim_source": "\"Measures may include delivered payload, route completion, transit time, energy consumption, operator requirements, setup and loading time, intervention events, and recovery needs.\" and \"route completion, traction, obstacle and slope performance, speed, energy consumption, immobilization, operator intervention, and recovery requirements\"",
+   "requires": [
+    "'may include', never a fixed scorecard"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "The field test is planned for March 2027 at Camp Ripley, Minnesota.",
+   "on_screen": "CAMP RIPLEY, MINNESOTA \u00b7 MARCH 2027",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "verbatim_source": "\"field assessment at Camp Ripley, Minnesota, projected for 15 - 19 March 2027. Participation is subject to final planning, installation approval, safety requirements, weather, and availability of test resources.\"",
+   "requires": [
+    "planned or projected, never 'will happen' as certain"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "The notice itself says Camp Ripley's winter will provide relevant evidence, but won't be represented as a substitute for Arctic testing.",
+   "on_screen": "NOT A SUBSTITUTE FOR ARCTIC TESTING",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "verbatim_source": "\"Camp Ripley winter conditions will provide relevant assessment evidence but will not be represented as a substitute for Arctic testing.\"",
+   "requires": [
+    "keep that Camp Ripley still gives 'relevant assessment evidence'; never 'useless' or 'the wrong place'",
+    "a quoted phrase stays verbatim"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "It's an early assessment, not a commitment to buy anything.",
+   "on_screen": "NOT A COMMITMENT TO PROCURE",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "",
+   "verbatim_source": "\"The event is designed as an early operational assessment, not a certification of operational suitability or a commitment to procure.\"",
+   "requires": []
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "Responses are due December 14th.",
+   "on_screen": "RESPONSES DUE DECEMBER 14TH",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "verbatim_source": "SAM.gov response deadline 2026-12-14T17:00:00-05:00; Military Times: \"lists a response deadline of Dec. 14\"",
+   "requires": [
+    "date only, never an hour: SAM.gov field says 5 PM ET, notice text says 8 AM CST"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "Makers of resupply ground robots must say how the machine behaves when control or navigation is degraded or unavailable.",
+   "on_screen": "WHEN CONTROL OR NAVIGATION IS DEGRADED OR LOST",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "",
+   "verbatim_source": "\"Respondents must state the actual operating mode, operator-to-vehicle requirements, and behavior when control or navigation services are degraded or unavailable, where applicable.\"",
+   "requires": [
+    "applies to the UGV focus area 'where applicable'; never 'every vendor'",
+    "degraded or unavailable, never 'jammed'"
+   ]
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "The findings are meant to inform the 11th Airborne's technology choices ahead of a 2028 training rotation.",
+   "on_screen": "FINDINGS TO INFORM 2028 ROTATION",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "",
+   "verbatim_source": "\"Findings are intended to inform subsequent technology evaluation and selection decisions in preparation for the 11th Airborne's engagement in the Joint Pacific Multinational Readiness Center (JPMRC) 2028 Rotation and other exercises.\"",
+   "requires": [
+    "never say where the 2028 rotation happens; the notice doesn't",
+    "'intended to inform', never 'will decide'; no system is promised a JPMRC 2028 slot"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "Two scenarios: carry a load from a resupply point to soldiers on foot, and haul a payload over representative winter terrain.",
+   "on_screen": "RESUPPLY \u00b7 WINTER TERRAIN",
+   "source": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+   "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/",
+   "verbatim_source": "\"Anchor Scenario 1: Tactical Resupply. Assess the system's ability to move a defined tactical payload from a resupply point to a dismounted element\"; \"Anchor Scenario 2: Terrain Mobility and Employment. Assess the system's ability to transport its intended payload over representative winter terrain.\"",
+   "requires": []
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "what": "two-part submission: 10-page whitepaper and one-page quad chart",
+   "reason": "post copy only"
+  },
+  {
+   "id": "r2",
+   "what": "vendors pay their own way; no reimbursement; Letter of Observation for participants",
+   "reason": "post copy"
+  },
+  {
+   "id": "r3",
+   "what": "Military Times notes Russia already fields specialized Arctic vehicles",
+   "reason": "outside the one point; geopolitics not in the notice"
+  }
+ ],
+ "cut": [
+  {
+   "what": "any vendor or product name",
+   "reason": "none named in the notice"
+  },
+  {
+   "what": "where JPMRC 2028 takes place",
+   "reason": "the notice doesn't say"
+  },
+  {
+   "what": "any claim the robots use AI models or machine learning by name",
+   "reason": "the notice says autonomy and autonomous navigation, never AI; the film says autonomous"
+  },
+  {
+   "what": "a pack weight or injury rate",
+   "reason": "no number in either source"
+  }
+ ]
+}

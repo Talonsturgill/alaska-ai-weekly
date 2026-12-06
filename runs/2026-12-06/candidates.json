@@ -1,0 +1,83 @@
+{
+ "locked_story": {
+  "headline": "The Army's Alaska division, the 11th Airborne, and the Defense Innovation OnRamp Hub: Minnesota posted a call (SAM.gov IVV121, December 1st) for robot mules, small UGVs, powered cargo sleds and snowmobile-following trailers to haul supplies to soldiers on foot over snow; field test planned March 15 to 19, 2027 at Camp Ripley, Minnesota; judged on mission performance rather than autonomy level alone; Camp Ripley not represented as a substitute for Arctic testing; responses due December 14th",
+  "found_at_rung": "in_window_sweep",
+  "primary_url": "https://sam.gov/opp/9a6c5541fe6e4981a3d126c8b0b98aae/view",
+  "second_source": "https://www.militarytimes.com/industry/techwatch/2026/12/02/us-army-to-test-robots-for-hauling-supplies-in-the-arctic/"
+ },
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 13,
+   "note": "4 researchers (policy/energy, science, fisheries/health/rural, defense/wildcard), about 79 WebSearch calls (all at or near the 20 cap) plus about 100 uncapped index and page fetches. All four called it a slow week. agency-ai.json unreviewed empty, its leads 2025 records; coverage.json updates empty; bills.json no moves of weight major (last_success 2026-12-06T03:01Z); views.json mode exploit, updated 2026-12-05. The science scout surfaced the Military Times item; the showrunner found the primary SAM.gov notice IVV121 through the SAM search API and read it in full."
+  }
+ ],
+ "candidates": [
+  {
+   "headline": "Army 11th Airborne Arctic cargo robot call (SAM IVV121, Dec 1)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "LOCKED: in window, primary document in hand, genuine autonomy angle, new subject (dedupe FRESH), a real open question (Minnesota is not the Arctic, by the notice's own words)"
+  },
+  {
+   "headline": "Governor-elect Kreiss-Tomkins replaces the whole AIDEA board (owner of Alaska Data Corp) after pledging a data center moratorium (ADN, MRAK Dec 4)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "runner-up: dedupe DUP against 11-13 and close to 11-25's AIDEA handoff; the data center tie is background, not in the Dec 4 reporting"
+  },
+  {
+   "headline": "Outgoing AIDEA board raised the Port MacKenzie rail match to $38.3M in executive session (News-Miner column Nov 30)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "opinion column, single source for the figure, data center link inferred"
+  },
+  {
+   "headline": "BAAJA federal permitting law and data center grid costs (ADN editorial Dec 5)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "editorial citing a senator's office; bill text unread"
+  },
+  {
+   "headline": "Chugach Electric Hilcorp gas extension and LNG imports (Dec 3 to 4)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "no AI angle in any reporting"
+  },
+  {
+   "headline": "Alaska leads the nation in satellite internet use (DOLWD Trends, December)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "no AI angle"
+  },
+  {
+   "headline": "STAK North Slope lease reconsideration decision around Dec 10",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "covered 11-12; no confirmed filing"
+  },
+  {
+   "headline": "Interior Alaska bases growth (KTUU Dec 2)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "no AI angle"
+  },
+  {
+   "headline": "UAF IARC at AGU (explainable AI poster on Mongolia)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "not Alaska data"
+  },
+  {
+   "headline": "Rat Islands M7.4 and clustered quakes",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "no AI angle"
+  },
+  {
+   "headline": "Ketchikan backup internet route",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "no AI angle"
+  },
+  {
+   "headline": "UAA RAISE Alakanuk planning chatbot",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "undated, background only"
+  },
+  {
+   "headline": "ANTHC/SCF AI symposium paper (May)",
+   "found_at_rung": "in_window_sweep",
+   "verdict": "out of window"
+  }
+ ]
+}

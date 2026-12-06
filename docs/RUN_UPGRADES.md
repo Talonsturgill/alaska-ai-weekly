@@ -4202,3 +4202,10 @@ Shipped: a 57.5 s film on the Universite de Sherbrooke deep-learning caribou cou
 
 ## 2026-12-05 weekly machine pass (after "Dottie and the Rock")
 Digest: 14 films, 42 cards, Motion the lowest axis on 33 of 42. Shipped and verified by the orchestrator (vo_length_estimate --self-test, test_short_format, test_vo_decode_preflight, editor_vo_check --self-test, runbook_check and format_gate_selftest all passing): the length estimate scales to takes read with the current Pace line (x1.106, leave-one-out MAE 2.7 s) and the words band is 86-94; vo_synth_gemini checks the audio decoder before any paid take; editor_vo_check --stamp enforces a cited claim's required wording. No engine advance. Escalated: static-credits-dead-tail (needs an opt-in EndCredits prop), the Gate 0 round cap (owner decision). Queued: test-argv-and-clock-failures (two tests already failing on main).
+
+## 2026-12-06 dispatch, "What Reaches the Soldier"
+- Shipped: the Army 11th Airborne Arctic cargo robot call (SAM.gov IVV121, December 1st), scored on mission performance rather than autonomy level alone, first field test planned in Minnesota. 54.8 s delivered, voice 41.8 s (Sulafat, take 1 of the second synth; the first synth ran 46.3 s and the script was trimmed).
+- Panel: cut 3 median 7.23 (7.01, 7.47, 7.23), bar 7.0, no hard blockers. Cut 1 seat 1 at 7.04 with an editor hard blocker (STEP-INS counts and a filled PAYLOAD bar read as test results); cut 2 median 7.25 with an editor hard blocker (a crate sliding onto the PAYLOAD DELIVERED ribbon); both fixed by showing measure names only.
+- Gate 0: three rounds of 0B and 0D, all on one class (a picture handing a verdict to one candidate or casting autonomy as the loser); 0E two rounds; 0F a round plus a re-read after the runtime trim.
+- In-run: net-new lib family `lib/arcticcargo.tsx` (RoboMule, ShowBot, TallyTag, Pulk, TestCard, cueBump beat rig), Character outfit `overwhite`; DISPATCH_STANDARD section for 12-06. Caption cleared 8.50 at round 4.
+- Queued for the machine pass: 3 (PlateSeq and centred entrances, a new-asset lint for cues and mirrored text, a board_claims NOTE for verdict imagery on a no-purchase claim).

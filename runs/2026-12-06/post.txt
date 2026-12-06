@@ -1,0 +1,18 @@
+A December 1st call for the Army's Alaska division seeks robots that haul supplies over snow.
+The right test is in the fine print. Robots will be judged on the mission, not on autonomy alone.
+
+A Defense Department innovation hub in Minnesota posted the notice in coordination with the 11th Airborne, the Army's division in Alaska. It asks for robotic mules, small ground robots, powered cargo sleds and trailers that follow a snowmobile or utility vehicle.
+
+The notice says current ways of moving supplies to soldiers on foot across snow can impose substantial physical demands on them.
+
+Remote-controlled, supervised and fully autonomous machines are all eligible. The notice's words are mission performance rather than autonomy level alone. Measures may include payload delivered, route completion and how often an operator has to step in.
+
+A robot that needs a person to free it again and again hasn't lightened anyone's load. Autonomy can still earn credit, through fewer interventions and more cargo delivered.
+
+The field assessment is planned for March 2027 at Camp Ripley in Minnesota. The notice itself says Camp Ripley's winter gives relevant evidence but won't be represented as a substitute for Arctic testing. It's an early assessment and not a commitment to buy anything. Responses are due December 14th.
+
+A robot that only passes in Minnesota hasn't earned Alaska yet. The notice doesn't say where an Arctic test could happen, if one happens at all.
+
+If you've hauled a load across Alaska snow, what would you want a robot judged on first?
+
+#Alaska #Robotics #AutonomousVehicles #Arctic #DefenseInnovation

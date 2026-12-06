@@ -1,0 +1,61 @@
+{
+ "run_date": "2026-12-06",
+ "title": "What Reaches the Soldier",
+ "treatment": "out/dispatch/treatment.md",
+ "palette": {
+  "roles": {
+   "sky": "Alaska S1, S2 (the outdoor insert), S3 and S6: cold cyan-steel overcast #8FB4C4 fading to a pale band #DCE8EC; the cold is the opponent, so the blue is earned outdoors and nowhere else. S5 Minnesota: pale even overcast #DAD7CF, still winter (snow on the sign, plowed lanes), just milder",
+   "ground": "snow lavender #F1F2F7 with cobalt shade #9DB0D6 and drift edges #C6D2EA; spruce #1F3A33 with snow-loaded tips",
+   "hero": "LUG, safety chartreuse #B9D531 with an olive-lime shade #7E9A1E and black rubber tracks #22262A: the only warm saturated mass in a cold frame",
+   "rival": "GIZMO, polished chrome #C7CED6 with two cobalt lamps #3D63E0 as eyes; a different approach, not a villain",
+   "candidates": "the powered sled is steel #8A939B with an ink keyline and rivet face; the snowmobile is olive drab #6B7048 with a rider in white overwhites; the robotic trailer is steel #8A939B",
+   "people": "soldiers in white overwhites #EEF0F2 with olive packs #5B6340, faces generic and dignified, effort never injury",
+   "panel": "S3 is a charcoal instrument panel #2B2A27 with bone dials #E9E4D6 and steel bezels, NOT a blue field",
+   "accent": "LUG's tally tag is olive laminate #6E7A3E on a zip-tie with bone print; the one hot colour is vermilion #F0552B, used ONLY for the criterion words when the '?' on the tally tag rewrites itself in S6 b19. No check mark, no grade, anywhere",
+   "shadow": "ink #15202A outlines; outdoor shadows cobalt-ink #2C3A5C, panel shadows warm black #161513",
+   "paper": "notice: pale steel-grey newsprint #D9DCDA with ink print; stake tag: kraft #C9B48A on twine; both clear of Lug's chartreuse and the vermilion criterion ink"
+  },
+  "mood": "cold, effortful, a little funny: candidates against real snow, then a clear-eyed look at how every machine will be scored and where",
+  "divergence": "12-05 graphite light table with orange and lemon dots; 12-04 violet diazo whiteprint with magenta; 12-03 open sea with an orange boat; 12-01 peach-rose alpenglow over Turnagain snow. This film: cyan-steel overcast outdoors, chartreuse hero, chrome and cobalt rival, a charcoal and bone panel, a pale Minnesota course, vermilion only for the criterion. Honest overlaps: 12-01 was also snow (here no pink light, overcast and steel); a human hand (12-05 pencil, 12-02 a hand taking a flag): here the soldier is in full figure and RECEIVES a load from the soldiers' own pulk, the human is the destination, never the judge; a faced object as the AI hero (12-02 tape dispenser, 12-05 dauber): here the faced robots and sled are the literal subject of the call, not a metaphor. The S5 bubble is a miniature of the S1 spruce valley, not a generic globe."
+ },
+ "light": {
+  "per_set": {
+   "S1 drift": "key: hidden low sun behind overcast at upper left, soft; fill: cool sky from above; rim: thin warm #FFE2A8 on Lug's left edge; darkest value: spruce trunks #0F1E1A; floor: drift snow in cobalt shade",
+   "S2 notice and map": "outdoor insert lit as S1; then the printed map is flat paper light, ink only, no outdoor rim; darkest: the header bar #2B2A27; floor: the sheet",
+   "S3 candidates": "key: overcast from upper left; fill: snow bounce from below; rim: thin warm on the robots' left edges; darkest: spruce tops; floor: boot-packed trail",
+   "S4 panel": "key: a hard practical from upper left raking the panel face so every gauge bezel casts a short shadow down-right; fill: low warm bounce; rim: steel highlight on bezels; darkest: panel recesses #161513; floor: a steel kick plate where the robots stand; no inner glow on gauges",
+   "S5 Minnesota": "key: flat even overcast from straight above; fill: snow bounce; short soft shadows; darkest: the sign post; floor: plowed lanes",
+   "S6 trail edge": "key: as S1 but lower and later, the ridge band slightly warmer; fill: sky; rim: warm edge on the soldiers' shoulders; darkest: the far spruce line; floor: trail crust"
+  },
+  "depth": "three planes wherever there is a world: far ridge and spruce (parallax 0.3), mid with the cast (1.0), near plane (1.35) seeded per shot: S1 drift lip with spray, S2 none (paper), S3 near spruce tops, S4 the panel's steel kick plate, S5 plowed lane edges, S6 drift lip with trail crust; falling snow in two layers outdoors, none on the panel or the map",
+  "why": "the Alaska light is the opponent; the panel is lit like a real instrument so it reads as a rule, not an AI glow; Minnesota's flat light argues milder, not worse"
+ },
+ "shape_language": {
+  "contrast": "LUG is low, boxy and square-cornered on two short tracks; GIZMO is tall and round on thin wheels with a dish brow. Different approaches, one scorecard: neither shape is the loser. Soldiers are tall verticals leaning into diagonal wind; drifts are soft rounded mounds; the panel is a hard rectilinear grid.",
+  "why": "the film's one point is a scoring rule that applies to every shape of machine"
+ },
+ "casting": {
+  "hero": "LUG (net-new lib asset `RoboMule` in lib/arcticcargo.tsx): boxy chartreuse tracked robot mule, headlamp eyes under a frost brow, a numbered CANDIDATE bib on its hitch, an olive tally tag on a zip-tie at its whip antenna whose '?' can rewrite to words; params trackRoll, strain, emotion, antennaWhip, tagText, tagPulse, tag pulse",
+  "rival": "GIZMO (net-new, same family, `ShowBot`): chrome wheeled robot whose dish is its brow and two cobalt lamps its eyes, an AUTONOMY dial on its chest; params roll, dishTilt, emotion (neutral range: curious, pleased, thoughtful), dial",
+  "shelf": "Snowmachine (vehicles.tsx) with a rider and a towed steel trailer; Character rig soldiers in winter outfit with packs hand-hauling a pulk; Spruce, SnowBank (lib/rail.tsx); Crate",
+  "gap": "the shelf has no tracked robot and no faced wheeled robot; both are built as reusable params so a defense, agency or logistics story can recast them"
+ },
+ "motion_language": {
+  "world": "wind-driven snow in two layers, spruce tips shedding puffs, track spray, breath fog, the notice tumbling on the wind",
+  "hero_moves": "Lug's track slip and lurch with antenna followThrough and the tag flap; the gauge stack reshuffle as a spring cascade that seats with a clunk; the soldier carrying a crate from the pulk to the cache as the close's slow beat (S6 b19); the tag's '?' rewriting word by word",
+  "blur": "180-degree motion blur only on the track spray, the notice tumble and the gauge reshuffle"
+ },
+ "composition": {
+  "focal": "Lug at the lower-middle third in S1; the notice then the map in S2; the four-candidate lineup in S3; the gauge stack centred in S4 with the robots small at its base; S5 Lug and Gizmo small on the diagonal, RELEVANT EVIDENCE track marks in lane one, the bubble high right over lane two; S6 the trail cache centre with the candidates waiting low and the soldier in full figure",
+  "negative_space": "the overcast sky above the ridge in S1 holds the headline; S4 leaves the flat lot open to the right where the bubble hangs; S5 is mostly sky and trail",
+  "safe_area": "every plate and hero action inside y 420 to 1500 so the 1:1 square keeps them; the caption band below 1336 holds only near planes",
+  "map_honesty": "the only map is printed on the notice in S2: true AlaskaOutline with Canada and the lower 48 between the pins; the dotted line is a sourcing link drawn FROM the Minnesota hub pin TO the 11th Airborne pin, not a route",
+  "signature_shot": "S4: the gauge stack alone carries it, AUTONOMY LEVEL climbing to the top slot, then the cascade seating MISSION PERFORMANCE over it while AUTONOMY stays lit one slot lower under NOT AUTONOMY LEVEL ALONE; the two robots small and neutral at the base, both weighing crates and both nudged once"
+ },
+ "craft_advance": "none required beyond the two net-new library robots this film casts",
+ "gate0d": {
+  "rounds": 3,
+  "ship": true,
+  "note": "round 3 asked only for art_direction text sync (mood, paper role, divergence overlaps, S1 to S6 re-keying, stale button references), applied here"
+ }
+}
