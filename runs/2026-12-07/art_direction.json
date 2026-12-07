@@ -1,0 +1,54 @@
+{
+ "run_date": "2026-12-07",
+ "title": "Rules First",
+ "treatment": "out/dispatch/treatment.md",
+ "revision": "round 2, after Gate 0B and 0D round 1: the binder is the pod's FOUNDATION, never its lid; the money moves between budget trays and ends at the memo, never at the hardware; the pilot and a mint tether are in frame before any lift; no face on the money; the dashboard is the policy's blank paper form, never a screen; S1 is a fluorescent clerk's counter, not a lamplit desk; round 3 after 0B, 0C and 0D round 2: the bundle never leaves the counter (the torn memo is clipped to the ledger at the end), a shut PUBLIC DASHBOARD tab is planted in S1 and paid shut in S5, the trail draws behind the drone, the form pulls back to the street grid, records under fluorescent in a steel drawer, camera faces north",
+ "palette": {
+  "roles": {
+   "sky": "S2 and S5 rooftop at December dusk, camera FACING NORTH from a generic downtown roof: Sleeping Lady (Mt Susitna) low at frame LEFT in the apricot afterglow #F2B27A over Cook Inlet, the sky rising to mauve #7A5A7E and plum #3B2A4A overhead, the Chugach at frame RIGHT (east) catching the last plum-violet light #5A4A6E with snow caps #D9D3E6. No default blue. A faint paper-grain page-edge vignette frames both rooftop shots so the pod reads as the policy's picture, not a sited deployment",
+   "ground": "a generic flat membrane roof in warm slate grey #6E6A72, a darker parapet #4A4650, gravel speckle, a vent and a conduit run on the near plane under the caption; the city below is a band of sodium-amber window dots #F6B54A; no named building",
+   "hero": "the slate drone pod PetrelDock #8B98A6 standing on the oxblood POLICY 7.10 binder #7A2E36 as its plinth: the program literally stands on its rules",
+   "drone": "PETREL (shelf), cream shell #EBD9B0, gold trim #D9B87A, one teal camera eye #2FB5A8; emotion range NEUTRAL or ATTENTIVE only, never narrowing, wincing, peering from a gap or looking to camera; its READY ring is a teal light, not a look",
+   "binder": "a PowerDMS printout binder in deep oxblood #7A2E36, a cream header block reading POLICY 7.10 and a tab reading 02/20/2026 \u00b7 FEBRUARY 20TH, gold corner caps; no face",
+   "money": "a plain paper-banded cash bundle, bill green #6F9A63 with a cream band printed $50,000; NO face; it stays on the S1 counter and never appears on the roof or near the pod; in S5 only the torn MEMO, its UP TO $50,000 line circled, is clipped to the ledger's spine",
+   "counter": "S1 a municipal clerk's counter under flat fluorescent light: pale laminate #D8D4C8, two chrome-wire trays #A9ADB2 lettered OPERATING BUDGET and CAPITAL FUND, a cream agenda memo #F3EEDF, a closed glossy SKYDIO brochure in white and slate; a window strip behind showing the dusk Chugach",
+   "crime_center": "inside the S2 split, a graphite console room #2A2D33; the pilot's face keyed at EYE LEVEL, soft from the front, by the monitor, with a cool window rim; mint #8FE3C2 lives on the tether and the screens and means the licensed human (c13, c14); the drone moves first with the stick and its trail draws BEHIND it",
+   "street": "S3 top-down: asphalt #3A3A40 with sodium streetlight pools #F6B54A as the key, white crosswalk bars, light poles casting long shadows, parked cars, a patrol car pulling up; NO people anywhere on the street",
+   "records": "S3 records counter under the same flat municipal fluorescent as S1: pale grey steel #B8BCC0, two IDENTICAL reels, a grey steel drawer labelled KEPT AS EVIDENCE (no lid, no tag, no crime styling), a slate purge bin, a tear-off day counter numbered as DAYS, never dated",
+   "form": "S4 the policy's blank dashboard form unfolding from the shut PUBLIC DASHBOARD tab planted in S1: cream paper #F1EAD6 hand-ruled in oxblood ink, a printed header ALL DFR MISSIONS WILL BE REPORTED, columns lettered a to e (DATE, TIME, TYPE OF CRIME, DURATION, FLIGHT PATH), rows ruled and unprinted, no route drawn in, no numbers, no cursor, no screen glow; the camera pulls up until the FLIGHT PATH column lines up with the street grid",
+   "accent": "911 tangerine #FF6A2B ONLY on the 911 CALL bubble",
+   "shadow": "ink #1A1820 outlines; exterior shadows plum-ink #2A2036, interior shadows warm black #15161A"
+  },
+  "mood": "civic and plain-spoken: money is asked for, and the rules it lands on were already there; every rule plays out as a thing you can watch, ending on a program that stands on its rulebook",
+  "divergence": "12-06 cyan-steel overcast snow with a chartreuse robot and a charcoal gauge panel; 12-05 graphite light table, orange and lemon dots; 12-04 violet whiteprint with magenta; 12-03 open sea; 12-02 a lamplit oak desk with a box and an OFFICE POLICY binder; 12-01 peach-rose alpenglow over Turnagain. This film: a fluorescent clerk's counter with chrome trays, then a plum-to-apricot dusk rooftop over Anchorage, a slate pod on an oxblood binder, a mint-lit console, a top-down sodium street, a fluorescent steel records counter and a cream hand-ruled form. Honest overlaps: 12-02 also had a POLICY binder (here a dated PowerDMS printout that becomes the pod's plinth, under fluorescent light, with no box opening); 12-01 also had a warm low sky band (here apricot over Cook Inlet and Sleeping Lady, the Chugach plum); Petrel and PetrelDock starred on 2026-07-24, far outside the window."
+ },
+ "light": {
+  "per_set": {
+   "S1 clerk counter": "key: flat overhead fluorescent, cool white #EEF0EA, soft top-down shadows under the trays and bundle; fill: the window's dusk plum from behind; darkest value the counter's front edge; floor plane: the laminate counter top; near plane: a blurred stapler and a pen cup at frame bottom; the crane-down cross-section is lit from the same tube, the binder's oxblood the darkest mass",
+   "S2 rooftop and split": "key: low apricot sky glow from frame LEFT over Cook Inlet, warm rim on the pod's left edge and the binder's spine; fill: plum skylight from above; rim on Petrel's shell from the right from the Chugach's reflected violet; the 911 bubble is the hottest light; the split's console half is keyed by the monitor at eye level, soft and frontal, on the pilot's face and hands with a cool window strip as rim",
+   "S3 street and records": "street key: sodium streetlight pools from above, hard pole shadows, Petrel's own small shadow arriving in a pool; records counter key: the flat municipal fluorescent of S1, each reel, the drawer and the bin with a contact shadow",
+   "S4 form": "even soft light over cream paper from upper left, the unfolding panels each casting a thin fold shadow; the oxblood binder at the bottom edge the darkest value",
+   "S5 rooftop button": "S2's rooftop one step darker, the apricot band thinner, the rooftop work light (sodium) clicking on at the end and casting the pod's and binder's shadows across the gravel; the same faint page-edge vignette as S2 frames it, so the close reads as the policy's picture, not a sited deployment"
+  },
+  "depth": "Stage3D planes: rooftop shots use Sleeping Lady and the Chugach far, the city window band mid, the parapet and roof near, a conduit and gravel lip on the foreground plane under the caption band; the counter uses the window, the trays, and a blurred near desk object; the street is flat top-down with the patrol car and poles as raised planes; the form is a paper plane with its panels unfolding toward camera"
+ },
+ "shape_language": "rounded warm Petrel against the square slate pod, the square binder and the ruled grid of the form and trays: the rules are drawn as squares and the thing that moves as curves; the thesis image is the curved drone's square pod standing on the square book, the rules as the ground the program stands on",
+ "casting": {
+  "hero": "PetrelDock (lib/kit.tsx, shelf) standing on the POLICY 7.10 binder; Petrel (lib/kit.tsx, shelf) as its occupant; not RoboMule or Dauber (dedupe --hero PetrelDock FRESH)",
+  "supporting": "a generic pilot on the shelf Character rig, seated at a console with a headset and an FAA PART 107 badge, with a visible idle (glance from monitor to window) and a stick that drives the tether; the shelf PatrolCar (lib/polecam.tsx) pulling up below the drone; episode-local wire trays, cash bundle, memo, brochure, binder, reels, grey steel drawer KEPT AS EVIDENCE, day counter, purge bin and form, each to the shelf bar (ink outline, multi-tone, contact shadow)",
+  "net_new": "none as a library asset",
+  "people": "one generic pilot, never a real person; the mayor and the chief only as typed names on the memo; the street holds no people"
+ },
+ "motion_language": "the bundle slides with anticipation and lands in its tray with a squash; the memo slaps down and its corner settles; the camera cranes down through the counter as layers; the pod's READY ring fills in ticking segments; the pilot's thumb presses LAUNCH, the mint tether draws on, THEN the lid swings open and Petrel rises with a crouch, stretch and hover bob, banking one to one with the stick; the lens cap pops; reels drop with a bounce; the day counter flips to a big 14; the form unfolds panel by panel with overshoot; the memo boxes stamp in rhythm and tear loose; Petrel descends on the tether and the lid closes with a soft settle",
+ "composition": {
+  "focal_hierarchy": "S1 the trays and bundle at y 800 to 1100; S2 the pod on its binder centered at y 900 to 1150 with Petrel the brightest small thing; S4 the form fills y 520 to 1280",
+  "negative_space": "the plum sky above Sleeping Lady is the breather in S2 and S5; the form's blank cells are the deliberate empty space of the turn",
+  "safe_areas": "every plate and the hero action inside y 420 to 1300; ground lines at or above 1280; below the caption band a near plane (counter edge, roof gravel and conduit, street curb, binder edge), never empty",
+  "signature_shot": "S2: a 911 CALL bubble pops, the frame splits, the pilot presses LAUNCH and the mint tether draws to the pod standing on its binder, and only then does the lid swing open and Petrel rise along the tether against the plum sky (the pilot presses first, the trail draws behind)"
+ },
+ "craft_advance": "none required by this film",
+ "gate0d": {
+  "ship": true,
+  "round": 3
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "locked_story": {
+  "headline": "Anchorage Assembly takes up up to $50,000 (AM 795-2026, AR 2026-357, meeting December 1st) for APD Skydio project engineering, the first step toward Drone as First Responder rooftop pods under APD Policy 7.10",
+  "found_at_rung": "in_window_sweep",
+  "primary_url": "https://meetings.muni.org/AgendaOnline/Meetings/ViewMeeting?id=6593&doctype=1",
+  "second_source": "https://public.powerdms.com/ANCHOR/documents/4078914"
+ },
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 9,
+   "note": "4 researchers (science, transport/defense/safety, energy/policy, outlet index sweep), about 73 WebSearch calls plus about 135 uncapped fetches. All four called the week thin. agency-ai.json unreviewed empty, its fresh leads are 2025 records; coverage.json updates empty; bills.json no major moves (last_success 2026-12-07T01:55Z); views.json mode exploit, updated 2026-12-06."
+  }
+ ],
+ "candidates": [
+  {"headline": "APD Skydio drone-as-first-responder engineering money (AM 795-2026)", "found_at_rung": "in_window_sweep", "verdict": "LOCKED pending fact-check: primary memo and policy, genuine robotics and onboard autonomy angle, public safety beat, dedupe FRESH"},
+  {"headline": "BAAJA federal permitting law signed December 3rd, Section 2107 data center ratepayer floor, open question for the Railbelt", "found_at_rung": "in_window_sweep", "verdict": "runner-up: AI infrastructure not AI, enrolled text unread (403), data center subject run five times in 30 days, energy beat a view loser"},
+  {"headline": "Fairbanks borough asks Legislature for statewide data center pause (Dec 3 work session)", "found_at_rung": "in_window_sweep", "verdict": "detail only from an AI-written outlet; overlaps 11-18"},
+  {"headline": "New governor replaces AIDEA board, meeting December 9th", "found_at_rung": "in_window_sweep", "verdict": "AI link not in window reporting; overlaps 11-13 and 11-25"},
+  {"headline": "Character.AI auction result $24.7M, sale hearing December 7th", "found_at_rung": "in_window_sweep", "verdict": "follow-up to 11-21, hearing outcome not yet known"},
+  {"headline": "Petersburg data center moratorium broadened, reading December 14th", "found_at_rung": "in_window_sweep", "verdict": "follow-up to 11-07, no AI"},
+  {"headline": "Unalaska wrong tsunami phone alert (WEA census polygons)", "found_at_rung": "in_window_sweep", "verdict": "not AI"},
+  {"headline": "Quigley and West, seismic arrays for early warning (The Seismic Record, Dec 1)", "found_at_rung": "in_window_sweep", "verdict": "not ML, abstract only"},
+  {"headline": "UNIFY.C2 FAA drone detection tests with the Alaska UAS Test Site", "found_at_rung": "in_window_sweep", "verdict": "press release only, no AI"}
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "run_date": "2026-12-07",
+ "title": "Rules First",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"Assembly Memorandum AM No. 795-2026, APD capital projects appropriation\" (Municipality of Anchorage, for the December 1st, 2026 Assembly meeting, AR 2026-357)",
+   "outlet": "Municipality of Anchorage",
+   "credit": "MUNICIPALITY OF ANCHORAGE, AM 795-2026",
+   "url": "https://meetings.muni.org/AgendaOnline/Meetings/ViewMeeting?id=6593&doctype=1",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c22"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "\"Policy 7.10, Drone as First Responder (DFR)\" (Anchorage Police Department policy manual, effective February 20th, 2026)",
+   "outlet": "Anchorage Police Department",
+   "credit": "ANCHORAGE POLICE DEPARTMENT, POLICY 7.10",
+   "url": "https://public.powerdms.com/ANCHOR/documents/4078914",
+   "claims": [
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c22"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "\"Skydio X10\" and \"Drone as First Responder\" (Skydio product pages, the company's own claims)",
+   "outlet": "Skydio",
+   "credit": "SKYDIO",
+   "url": "https://www.skydio.com/x10",
+   "claims": [
+    "c6",
+    "c20",
+    "c21"
+   ]
+  }
+ ]
+}

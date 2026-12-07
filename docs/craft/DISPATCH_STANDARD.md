@@ -1008,3 +1008,10 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **A uniform pullback is solved out by held_plan.** Scaling the whole scene counts as camera; give a scale reveal non-rigid motion (a layer fading in, a band drawing on, a pan under a fixed subject).
 - **FigureFinish's h must cover the head.** A box sized to the drawn body sliced the pilot's head flat; size h from the foot line to above the hair, and put headset bands above the brow.
 - **A Character behind a desk needs an arm drawn to the control the beat names**, travelling from button to stick as the beat changes, never a detached hand parked near a button.
+
+### 2026-12-07 panel findings, knowable in advance
+- A credits backdrop under a 0.55 scrim reads as a still. Give the last shot a visible event after its own duration and keep the dim near 0.4.
+- A plate that retires on the same frame the next lands at the same y shows type on type for the fade. Retire it before the incoming beat.
+- Scaling or sliding the biggest prop on a bookend beat is solved out as camera. Time a draw-on inside the beat's 8-frame window.
+- A seated prop stays seated: no lift on a jolt or tear, and keep its tab 60 px inside the frame edge at the scale it reaches.
+- Never set a definition from the policy beside a vendor's AI claim in the caption; say which is which.
