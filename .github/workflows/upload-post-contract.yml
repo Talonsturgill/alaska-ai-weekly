@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/upload_post*.py'
+      - 'scripts/story_guard.py'
+      - 'tests/fixtures/story_guard_history.json'
       - 'scripts/post_windows.py'
       - 'scripts/x_series.py'
       - 'scripts/pinterest_cut.py'
@@ -21,6 +23,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/upload_post*.py'
+      - 'scripts/story_guard.py'
+      - 'tests/fixtures/story_guard_history.json'
       - 'scripts/post_windows.py'
       - 'scripts/x_series.py'
       - 'scripts/pinterest_cut.py'
@@ -69,3 +73,5 @@ jobs:
         run: pip install --quiet pyyaml && python3 scripts/get_music.py --self-test
       - name: Mixer still parses
         run: python3 -c "import ast; ast.parse(open('scripts/dispatch_mix.py').read())"
+      - name: Seven day story rule, no repeat within a week on any platform (no provider calls)
+        run: python3 scripts/story_guard.py --self-test

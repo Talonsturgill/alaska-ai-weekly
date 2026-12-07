@@ -890,8 +890,11 @@ bug in that document, not the judge's.
 
 All work in talonsturgill/alaska-ai-weekly on a `claude/dispatch-<date>` branch off main that you
 push AND merge (CLAUDE.md: this routine ships autonomously; the Gmail draft is the only human
-touchpoint and is NOT a merge gate). Dedupe is mandatory: `scripts/dedupe.py list` at research
-start, `check` before locking a story, `add` (with the composition fingerprint) at the end of every
+touchpoint and is NOT a merge gate). Dedupe is mandatory: `scripts/dedupe.py list` and
+`scripts/story_guard.py recent` at research start, `dedupe.py check` and `story_guard.py check` before
+locking a story (SEVEN DAY STORY RULE, owner, December 7th, 2026: no story or topic any Alaska lane
+posted on any platform in the last 7 days, unless a major new development recorded with
+`story_guard.py override`; `upload_post_rest.py upload` refuses a repeat), `add` (with the composition fingerprint) at the end of every
 run. THE DEDUPE WINDOW IS 30 DAYS (owner, 2026-07-30): inside 30 days never repeat a subject,
 outside it a repeat is explicitly allowed, including an exact one. It is enforced by
 DEDUPE_WINDOW_DAYS in scripts/dedupe.py.
@@ -1036,7 +1039,8 @@ budget for round two. Sweep by OUTLET with WebFetch; spend WebSearch on genuine 
 reports the budget exhausted, say so in the run report and the draft note; it is never a slow news
 week.
 
-FIRST `python3 scripts/dedupe.py list` (30-day window). Then fan out across current Alaska +
+FIRST `python3 scripts/dedupe.py list` (30-day window) and `python3 scripts/story_guard.py recent`
+(every Alaska post, every platform, last 7 days). Then fan out across current Alaska +
 AI/robotics/ML news: gov/.edu science (UAF institutes, USGS, NOAA, NASA, FAA), fisheries and
 wildlife, energy/grid/data centers, defense/aviation/UAS, Alaska-Native-led and rural tech, and a
 "what's breaking this week" wildcard. Each agent returns PRIMARY-source URLs, exact

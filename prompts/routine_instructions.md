@@ -141,7 +141,9 @@ on a stale branch. So, first:
 PHASE 1: RESEARCH (go wide; non-recursive)
 FIRST, DEDUPE: run `python scripts/dedupe.py list --days 14` to load the EXCLUSION list of
 recently-covered topics + key entities. Every story you pursue must avoid these, no repeat within
-the week, no exact repeat ever. Then fan out an extensive research team (rules above) across current Alaska + AI/robotics/ML news:
+the week, no exact repeat ever. Also run `python3 scripts/story_guard.py recent`: every Alaska post on
+every platform in the last 7 days, from every lane (SEVEN DAY STORY RULE, owner, December 7th, 2026).
+None of those stories or topics may be this week's film. Then fan out an extensive research team (rules above) across current Alaska + AI/robotics/ML news:
 gov/.edu science (UAF, ACEP/ACUASI, USGS, NOAA, NASA, FAA, Geophysical Institute), fisheries &
 wildlife, energy/grid/data-centers, defense/aviation/UAS, Alaska-Native-led & rural tech, and a
 "what's breaking this week" wildcard. Run multiple rounds if needed. Each agent returns findings
@@ -156,7 +158,9 @@ cut or labeled. A story may not proceed to production unless it clears this gate
 
 PHASE 3: PICK THE STORY
 Before you lock it, DEDUPE-CHECK: `python scripts/dedupe.py check --entities "<comma-sep key
-entities>"`. If it prints DUP, the story is too close to a recent Dispatch, choose a different
+entities>"` and `python3 scripts/story_guard.py check --headline "<headline>" --text "<two lines with the lead fact>" --entities "<names>" --keywords "<terms>" --sources "<primary urls>"`. A REPEAT from story_guard means pick another story, unless a major
+new development since it last ran, recorded with `python3 scripts/story_guard.py override --edition <edition id> --date <YYYY-MM-DD> --url <primary https source> --what "<the development>" --why "<why it is major>"`. The upload step checks
+again and refuses a repeat. If it prints DUP, the story is too close to a recent Dispatch, choose a different
 one (note: the checker is a coarse token matcher; a DUP on generic single tokens like 'drone'
 against a substantively different story may be re-tested with an honest distinctive entity set,
 but never game it). Choose ONE story: recent (live hook within ~weeks), fully fact-checked, with
