@@ -185,6 +185,23 @@ def lint(text):
                  if n_sent > 1 else "")
         fails.append(f"HOOK: first line {len(hook)} chars > {FOLD} mobile fold — the hook gets cut before 'see more'.{split}")
     if hook and hook[-1] not in ".!?\"" and len(hook)<40: warns.append("HOOK: very short opener — make sure it actually stops the scroll")
+    # NUMBER FIRST (owner, December 6th and 7th, 2026, from the view scorecard: number openers
+    # score 1.40 against the account average, statements 0.34, questions 0.30). The same rule
+    # scripts/caption_gate.py enforces on every LinkedIn, Facebook and TikTok upload of this
+    # caption, run here so the caption is written number first at GATE A, not refused at upload.
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import caption_gate
+    except ImportError:                                    # pragma: no cover
+        caption_gate = None
+    if hook and caption_gate is not None:
+        if caption_gate.question_opener(hook):
+            fails.append("HOOK: opens with a question. Open with a hard number from the story")
+        elif not caption_gate.number_first(hook):
+            fails.append("HOOK: no hard number in the first %d words (it opens \"%s\"). Open with "
+                         "a dollar amount, count, percent, date or measurement from the story, "
+                         "digits or spelled out" % (caption_gate.HOOK_WORDS,
+                                                    " ".join(caption_gate.opening_words(hook))))
     # FOLD (machine pass 2026-10-28). Line 2 counts toward the fold, see TAKE_MIN_VISIBLE.
     above, line2, s2, vis = fold_view(t)
     m["above_fold"] = above; m["line2_start"] = s2; m["line2_visible"] = vis
@@ -385,6 +402,16 @@ def self_test():
     hf = [f for f in lint(two + "\n\nTake.\n\nWhy?")[0] if f.startswith("HOOK:")]
     if not hf or "line break after the first sentence" not in hf[0]:
         bad.append(f"an overlong two-sentence hook did not get the split hint: {hf}")
+    # NUMBER FIRST (2026-12-07). A hook with no hard number, or a question, fails GATE A.
+    nf = lambda text: [f for f in lint(text)[0] if f.startswith("HOOK:") and "number" in f]
+    if not nf("The Mat-Su Assembly heard from residents.\n\nTake.\n\nWhy?"):
+        bad.append("NUMBER FIRST passed a hook with no hard number")
+    if not any("question" in f for f in nf("Would you trust AI on the Slope?\n\nTake.\n\nWhy?")):
+        bad.append("NUMBER FIRST passed a question hook")
+    for ok in ("Up to $50,000 for Anchorage police Skydio engineering.", "Nine governors back a pause.",
+               "About 6,800 acres went to AIDEA in November."):
+        if nf(ok + "\n\nTake.\n\nWhy?"):
+            bad.append(f"NUMBER FIRST failed a number-first hook {ok!r}")
     for b in bad:
         print("  ✗ " + b)
     print(f"caption_check self-test: {'FAIL' if bad else 'PASS'} ({len(flagged)} flagged, "
