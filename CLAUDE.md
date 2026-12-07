@@ -1,5 +1,27 @@
 # Alaska.Ai — Weekly Facebook Post
 
+## Seven day story rule (owner, December 7th, 2026)
+
+Owner, verbatim: "We should not be covering the same story two days in a row ever... we shouldn't even
+talk about the same thing in a week" and "unless something is massive... that's just lazy publication."
+
+- `scripts/story_guard.py` is the one check for every Alaska lane: deck, film, velocity, agency
+  stories and one-off posts. It reads the last 7 days of Alaska posts on every platform from
+  Upload-Post history and the queue, plus the lane ledgers, and matches on the story (figures, bill
+  numbers, names, quotes, sources), not the title. No model call.
+- Pick time: `story_guard.py candidates` (deck), `story_guard.py check` (velocity, agency, film),
+  `story_guard.py recent` in every research brief.
+- Publish time: `upload_post_rest.upload()` calls it before the claim on every real post and raises
+  on a REPEAT, so nothing is sent. An edition's own platform copies pass, inside 30 hours of its
+  first post, and so does anything on the same Alaska day (the X series).
+- Only a major new development dated within 5 days, newer than the story's last day, with its
+  https primary source, passes: `story_guard.py override --edition ...`. Every block and every
+  override is logged in `ledger/story_guard.json`.
+- The weekly roundup (`<date>-weekly`) and deadline alerts (`<date>-alert`) recap by design and are
+  exempt.
+- `scripts/story_guard.py` is shared and kept byte-identical in alaskaaicarousels, alaska-ai-weekly
+  and the one-off posting tools. Change all copies together.
+
 ## Posting windows (owner, December 2nd, 2026)
 
 Every Alaska upload is scheduled into its platform's best window of the day, every day, in Alaska

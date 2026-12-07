@@ -7,9 +7,13 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 import upload_post_rest as rest
+import story_guard
+# The seven day story rule reads live history; StoryGuardHookTests covers it with a fake. Every
+# other test here runs with the hook off so no test reads the network.
+rest.STORY_GUARD = None
 
 FIXTURES = tempfile.TemporaryDirectory()
 MEDIA = Path(FIXTURES.name) / 'released.mp4'
@@ -1626,6 +1630,82 @@ class NumberFirstTests(unittest.TestCase):
         self.assertTrue(result.ok, result.blocks)
         result = caption_gate.review('instagram', FULL_POST, rewrite=True)
         self.assertTrue(result.ok, result.blocks)
+
+
+class StoryGuardHookTests(unittest.TestCase):
+    """SEVEN DAY STORY RULE (owner, December 7th, 2026): the check runs before the claim, a repeat
+    sends nothing, and a dry run never reads history."""
+
+    def alaska(self):
+        return manifest('linkedin', repo='alaska-ai-weekly')
+
+    def setUp(self):
+        self.calls = []
+        self.state = MemoryState()
+
+    def send(self, *args):
+        self.calls.append(args)
+        return 200, {'success': True, 'request_id': 'guard-test'}
+
+    def test_repeat_raises_before_claim_and_sends_nothing(self):
+        def repeat(*args):
+            raise RuntimeError('story guard: REPEAT')
+        with patch.object(rest, 'STORY_GUARD', repeat), tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(RuntimeError, 'REPEAT'):
+                rest.upload(self.alaska(), d, send=self.send, state_store=self.state)
+            self.assertEqual(self.calls, [])
+            self.assertEqual(self.state.entries, {})
+            self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_clear_posts_and_records_the_verdict(self):
+        seen = []
+        def clear(manifest, fields, receipt_dir, send):
+            seen.append((manifest['user'], receipt_dir))
+            return {'verdict': 'clear', 'matches': [], 'reason': 'new'}
+        with patch.object(rest, 'STORY_GUARD', clear), tempfile.TemporaryDirectory() as d:
+            result = rest.upload(self.alaska(), d, send=self.send, state_store=self.state)
+            self.assertEqual(seen, [('alaska_ai', d)])
+            self.assertEqual(result['story_guard'], 'clear')
+            self.assertEqual(len(self.calls), 1)
+
+    def test_dry_run_never_reads_history(self):
+        def boom(*args):
+            raise AssertionError('dry run must not call the story guard')
+        with patch.object(rest, 'STORY_GUARD', boom), tempfile.TemporaryDirectory() as d:
+            self.assertEqual(rest.upload(self.alaska(), d, dry_run=True)['state'], 'DRY_RUN')
+
+    def test_real_check_blocks_yesterdays_story_and_logs_it(self):
+        m = self.alaska()
+        text = m['title'] if m['title'] != 'Released daily edition' else m['options']['description']
+        now = datetime.now(timezone.utc)
+        yesterday = (now - timedelta(hours=26)).strftime('%Y-%m-%dT%H:%M:%S')
+        history = {'history': [{'profile_username': 'alaska_ai', 'platform': 'facebook', 'success': True,
+                                'upload_timestamp': yesterday, 'post_title': text, 'request_id': 'older'}]}
+        def send(path, fields=None, *rest_args):
+            if fields is None and path.startswith('/uploadposts/history'):
+                return 200, history if 'page=1&' in path else {'history': []}
+            if fields is None and path == '/uploadposts/schedule':
+                return 200, {'scheduled_posts': []}
+            self.calls.append(path)
+            return 200, {'request_id': 'should-not-happen'}
+        with tempfile.TemporaryDirectory() as repo, tempfile.TemporaryDirectory() as d, \
+                patch.object(story_guard, 'CACHE', Path(repo) / 'cache.json'), \
+                patch.object(rest, 'STORY_GUARD', lambda *a: story_guard.publish_check(*a, repo=Path(repo))):
+            with self.assertRaisesRegex(RuntimeError, 'REPEAT'):
+                rest.upload(m, d, send=send, state_store=self.state)
+            self.assertEqual(self.calls, [])
+            logged = json.loads((Path(repo) / 'ledger' / 'story_guard.json').read_text())['log']
+            self.assertEqual(logged[-1]['verdict'], 'repeat')
+            history['history'][0]['upload_timestamp'] = (now - timedelta(days=8)).strftime('%Y-%m-%dT%H:%M:%S')
+            (Path(repo) / 'cache.json').unlink()
+            rest.upload(m, d, send=send, state_store=self.state)
+            self.assertEqual(len(self.calls), 1)
+
+    def test_texas_and_exempt_editions_are_not_checked(self):
+        texas = manifest('linkedin')
+        self.assertIsNone(story_guard.publish_check(texas, {}, None, lambda *a: self.fail('read')))
+        weekly = dict(self.alaska(), edition_id='2026-12-13-weekly')
+        self.assertIsNone(story_guard.publish_check(weekly, {}, None, lambda *a: self.fail('read')))
 
 
 if __name__ == '__main__':
