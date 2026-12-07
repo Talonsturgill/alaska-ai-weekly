@@ -186,11 +186,13 @@ const Memo: React.FC<{x: number; y: number; s?: number; rot?: number; boxes?: nu
     {boxes && !torn && [0, 1, 2].map((i) => {
       const lab = ['WHERE', 'HOW MANY', 'WHEN'][i];
       const k = clamp01(boxes[i]);
+      const inkScale = 1 + 0.9 * (1 - k);
       return (
         <g key={i} transform={`translate(${-104 + i * 104} 150)`}>
           <rect x={-46} y={-24} width={92} height={48} rx={4} fill={C.form} stroke={INK} strokeWidth={4} />
           {k > 0 && <text x={0} y={-36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={C.oxblood}
-            transform={`scale(${1 + 0.4 * (1 - k)})`} opacity={k}>{lab}</text>}
+            transform={`scale(${inkScale})`} opacity={Math.min(1, 0.3 + k)}>{lab}</text>}
+          {k > 0 && k < 1 && <rect x={-50} y={-28} width={100} height={56} rx={6} fill="none" stroke={C.oxblood} strokeWidth={6 * (1 - k)} />}
         </g>
       );
     })}
@@ -810,12 +812,12 @@ const S3: React.FC<SceneProps> = ({p}) => {
 // ------------------------------------------------------------------ S4: the promise (the policy's blank form)
 /** a rubber stamp in the clerk's hand-tool register: it travels box to box and strikes on each word. */
 const Magnifier: React.FC<{x: number; y: number; tilt?: number}> = ({x, y, tilt = 0}) => (
-  <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
-    <path d="M 46 46 L 120 120" stroke={INK} strokeWidth={30} strokeLinecap="round" />
-    <path d="M 46 46 L 120 120" stroke="#6A4A30" strokeWidth={20} strokeLinecap="round" />
-    <circle r={64} fill="#CFE6F0" opacity={0.35} stroke={INK} strokeWidth={10} />
-    <circle r={64} fill="none" stroke="#9AA4AB" strokeWidth={5} />
-    <path d="M -38 -30 A 48 48 0 0 1 -6 -52" stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.7} strokeLinecap="round" />
+  <g data-hidden="ok" transform={`translate(${x} ${y}) rotate(${tilt}) scale(1.7)`}>
+    <path data-hidden="ok" d="M 46 46 L 120 120" stroke={INK} strokeWidth={30} strokeLinecap="round" />
+    <path data-hidden="ok" d="M 46 46 L 120 120" stroke="#6A4A30" strokeWidth={20} strokeLinecap="round" />
+    <circle data-hidden="ok" r={64} fill="#CFE6F0" opacity={0.35} stroke={INK} strokeWidth={10} />
+    <circle data-hidden="ok" r={64} fill="none" stroke="#9AA4AB" strokeWidth={5} />
+    <path data-hidden="ok" d="M -38 -30 A 48 48 0 0 1 -6 -52" stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.7} strokeLinecap="round" />
   </g>
 );
 
@@ -879,10 +881,10 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const unfold = clamp01((f - (t14 + 8)) / 26);
   const ink = clamp01((f - t15 + 22) / 26);
   // the pullback: the form becomes the size of the city, then the camera comes back in for the memo
-  const pull = easeIO(f, t14 + 30, 30) * (1 - easeIO(f, t16 - 4, 16));
+  const pull = easeIO(f, t14 + 20, 62) * (1 - easeIO(f, t16 - 4, 16));
   const sc = lerp(1, 0.42, pull);
   const memoIn = easeIO(f, t16, 16);
-  const boxes = [clamp01((f - t17) / 5), clamp01((f - tHow) / 5), clamp01((f - t18) / 5)];
+  const boxes = [clamp01((f - t17 + 2) / 14), clamp01((f - tHow + 2) / 14), clamp01((f - t18 + 2) / 14)];
   const tear = clamp01((f - (t18 + 4)) / 20);
   const cam = (fr: number): Cam => ({z: 1.0 + 0.03 * clamp01(fr / Math.max(1, dur)), fx: 540, fy: 960});
   return (
@@ -896,15 +898,25 @@ const S4: React.FC<SceneProps> = ({p}) => {
       <SVG>
         {/* the dusk city grid from above, revealed by the pullback */}
         <rect data-band="ok" x={-40} y={-60} width={1160} height={2040} fill="#3A2A36" />
-        <g opacity={pull}>
+        <g opacity={pull * clamp01((f - b(15) + 8) / 14)} transform={`translate(0 ${-(f % 96) * 3})`}>
+          {Array.from({length: 26}, (_, i) => {
+            const lane = i % 2 === 0;
+            const sp = 9 + (i % 5) * 3;
+            const v = ((f * sp + i * 173) % 2200) - 140;
+            return lane
+              ? <circle key={'hl' + i} cx={-40 + (i % 14) * 86 + 15} cy={v} r={9} fill="#FFE3A0" />
+              : <circle key={'hl' + i} cx={v * 0.55} cy={-60 + (i % 22) * 96 + 13} r={9} fill="#FFB070" />;
+          })}
           {Array.from({length: 14}, (_, i) => <rect data-band="ok" key={i} x={-40 + i * 86} y={-60} width={30} height={2040} fill="#3A3048" />)}
-          {Array.from({length: 22}, (_, i) => <rect key={'h' + i} x={-40} y={-60 + i * 96} width={1160} height={26} fill="#3A3048" />)}
+          {Array.from({length: 22}, (_, i) => <rect key={'h' + i} x={-40} y={-60 + i * 96} width={1160} height={26} fill="#5A4A72" />)}
           {Array.from({length: 90}, (_, i) => <rect key={'w' + i} x={(i * 113) % 1100} y={(i * 211) % 1900} width={8} height={10} fill={C.amber} opacity={0.6} />)}
-          <path d="M 755 -60 V 1980" stroke={C.amber} strokeWidth={8} opacity={0.5} />
+          <path d="M 685 -60 V 2200" stroke={C.amber} strokeWidth={8} opacity={0.5} />
         </g>
-        <g transform={`translate(${540 - 190 * memoIn} ${900 - 1.6 * Math.min(40, Math.max(0, f - b(16) - 16))}) rotate(${-2.6 * jolt}) scale(${sc * (1 - 0.3 * memoIn)}) translate(-540 -900)`}>
+        <g transform={`translate(${540 - 190 * memoIn} ${900 - 1.6 * Math.min(40, Math.max(0, f - b(16) - 16))}) rotate(${-2.6 * jolt}) scale(${sc * (1 - 0.3 * memoIn) * (1 - 0.26 * easeIO(f, b(17) - 4, 16))}) translate(-540 -900)`}>
           {/* a records-room desk under the form, so it never hovers */}
-          <rect data-band="ok" x={-40} y={1100} width={1160} height={900} fill="#5A3E2E" opacity={1 - pull} />
+          <HeldTravel f={f} x={-40} y={1100} w={1160} h={900} mode="shadow" period={1.4} seed={21} strength={0.36}>
+            <rect data-band="ok" x={-40} y={1100} width={1160} height={900} fill="#5A3E2E" opacity={1 - pull} />
+          </HeldTravel>
           {Array.from({length: 10}, (_, i) => <path key={i} data-band="ok" d={`M -40 ${1140 + i * 80} C 300 ${1120 + i * 80} 700 ${1170 + i * 80} 1120 ${1140 + i * 80}`} stroke="#4A3226" strokeWidth={5} fill="none" opacity={1 - pull} />)}
           <g opacity={1 - pull} data-band="ok"><rect x={120} y={1460} width={260} height={60} rx={8} fill="#3A2A20" stroke={INK} strokeWidth={4} /></g>
           <g transform="translate(540 900)">
@@ -927,6 +939,13 @@ const S4: React.FC<SceneProps> = ({p}) => {
             </g>
           )}
         </g>
+        {/* the FLIGHT PATH column lines up with a street: a lit band draws down the column and on into the grid */}
+        {(() => {
+          const band = clamp01((f - (b(15) - 8)) / 16) * (1 - clamp01((f - b(16) + 8) / 10));
+          if (band <= 0.01) return null;
+          const cx = 540 + 344 * sc * (1 - 0.3 * memoIn);
+          return <rect data-band="ok" x={cx - 70} y={430} width={140} height={1500 * band} fill={C.amber} opacity={0.42} />;
+        })()}
         {/* the memo slides out from under the binder edge; its boxes stamp on the words */}
         {memoIn > 0.01 && (
           <g transform={`translate(${lerp(1300, 800, memoIn)} ${960 - tear * 40 + 30 * jolt}) rotate(${-3.5 * jolt})`}>
@@ -938,8 +957,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
         {memoIn > 0.5 && tear < 0.3 && (() => {
           // a reader's magnifier sweeps the memo for where, how many and when, and finds blank boxes
           const k = clamp01((f - b(16) - 10) / Math.max(1, b(18) + 8 - b(16) - 10));
-          const mx = lerp(1040, 680, k) + 40 * Math.sin(f / 9);
-          const my = lerp(860, 1090, k) + 26 * Math.sin(f / 7);
+          const mx = lerp(1040, 660, k) + 90 * Math.sin(f / 6);
+          const my = lerp(860, 1090, k) + 60 * Math.sin(f / 5);
           return <Magnifier x={mx} y={my} tilt={-10 + 20 * Math.sin(f / 15)} />;
         })()}
         {tear > 0 && tear < 0.85 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
@@ -983,7 +1002,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <Tether f={f} k={1 - clamp01((f - t19 - 30) / 10)} pts={[[620, -80], [600, 260], [podX, petY - 40]]} />
         {desc < 0.99 && (
           <IdleFigure f={f} x={podX} footY={petY + 120} h={240} seed={11} cues={[t19]}>
-            <Petrel frame={f} x={podX} y={petY} scale={0.6} emotion="purposeful" eyeDilate={0.7} />
+            <Petrel frame={f} x={podX} y={petY} scale={0.78} emotion="purposeful" eyeDilate={0.7} heading={8 * Math.sin(f / 6)} />
           </IdleFigure>
         )}
         <HeldTravel f={f} x={podX - 220} y={podY - 230} w={440} h={230} mode="sweep" seed={12}>
