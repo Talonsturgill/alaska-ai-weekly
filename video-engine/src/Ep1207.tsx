@@ -145,8 +145,8 @@ const Bundle: React.FC<{x: number; y: number; s?: number; sq?: number; rot?: num
       <ellipse cx={-62} cy={0} rx={30} ry={38} fill={t.key} stroke={t.shade} strokeWidth={3} />
       <ellipse cx={62} cy={0} rx={30} ry={38} fill={t.key} stroke={t.shade} strokeWidth={3} />
       <path d="M -112 -50 L 100 -54" stroke={t.key} strokeWidth={5} opacity={0.55} strokeLinecap="round" />
-      <rect x={-46} y={-66} width={92} height={132} rx={4} fill={C.band} stroke={INK} strokeWidth={4} />
-      <text x={0} y={7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>$50,000</text>
+      <rect x={-58} y={-66} width={116} height={132} rx={4} fill={C.band} stroke={INK} strokeWidth={4} />
+      <text data-hidden="ok" data-overlap="ok" x={0} y={7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={INK}>$50,000</text>
       <path d="M -44 -40 H 44 M -44 40 H 44" stroke="#C9BFA2" strokeWidth={3} />
     </g>
   );
@@ -154,7 +154,7 @@ const Bundle: React.FC<{x: number; y: number; s?: number; sq?: number; rot?: num
 
 /** a wire tray seen from above, its label on the near rim. */
 const TrayTop: React.FC<{x: number; y: number; w?: number; h?: number; label: string; shake?: number}> = ({x, y, w = 380, h = 280, label, shake = 0}) => (
-  <g transform={`translate(${x + shake * Math.sin(shake * 40)} ${y})`}>
+  <g transform={`translate(${x} ${y + 26 * Math.sin(Math.PI * shake) * (1 - shake)}) scale(${1 + 0.06 * Math.sin(Math.PI * shake)} ${1 - 0.08 * Math.sin(Math.PI * shake)})`}>
     <ContactShadow cx={8} cy={h / 2 + 8} rx={w * 0.55} ry={20} opacity={0.3} />
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill="#BFC2C4" stroke={INK} strokeWidth={sw} />
     {Array.from({length: 13}, (_, i) => <path key={i} d={`M ${-w / 2 + 14 + i * ((w - 28) / 12)} ${-h / 2 + 10} V ${h / 2 - 10}`} stroke={C.wire} strokeWidth={3} />)}
@@ -170,19 +170,19 @@ const Memo: React.FC<{x: number; y: number; s?: number; rot?: number; boxes?: nu
 ({x, y, s = 1, rot = 0, boxes, torn = 0, circle = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <ContactShadow cx={8} cy={196} rx={170} ry={16} opacity={0.3} />
-    <rect x={92} y={-206} width={76} height={34} rx={5} fill="#E3D6B4" stroke={INK} strokeWidth={4} />
-    <text x={130} y={-183} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={INK}>DEC 1ST</text>
     <path d={`M -160 -190 H 160 V ${torn ? 120 : 190} ${torn ? 'L 130 132 L 100 118 L 70 134 L 40 120 L 10 133 L -20 119 L -50 134 L -80 120 L -110 132 L -140 121 L -160 128' : 'H -160'} Z`}
       fill={C.cream} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
     <path d="M -150 -180 H 150" stroke="#FFFFFF" strokeWidth={6} opacity={0.6} />
-    <text x={-138} y={-148} fontFamily={MONO} fontWeight={800} fontSize={15} fill={INK}>AM 795-2026 · DEC 1</text>
-    <text x={-138} y={-112} fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>APD SKYDIO PROJECT</text>
-    <text x={-138} y={-88} fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>ENGINEERING</text>
-    <text x={-138} y={-50} fontFamily={MONO} fontWeight={700} fontSize={15} fill={INK}>NOT TO EXCEED $50,000</text>
-    {circle > 0 && <ellipse cx={-36} cy={-55} rx={124 + 6 * circle} ry={22 + 2 * circle} fill="none" stroke={C.oxblood} strokeWidth={4} />}
-    {[-14, 4, 22].map((ly, i) => <path key={i} d={`M -138 ${ly} H ${110 - i * 30}`} stroke="#B9B2A0" strokeWidth={4} strokeLinecap="round" />)}
+    <text x={-138} y={-150} fontFamily={MONO} fontWeight={800} fontSize={15} fill={INK}>AM 795-2026 · DEC 1</text>
+    <text x={-138} y={-110} fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>APD SKYDIO PROJECT</text>
+    <text x={-138} y={-74} fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>ENGINEERING</text>
+    <text x={-138} y={-34} fontFamily={MONO} fontWeight={700} fontSize={15} fill={INK}>NOT TO EXCEED $50,000</text>
+    {circle > 0 && <ellipse cx={-36} cy={-39} rx={124 + 6 * circle} ry={22 + 2 * circle} fill="none" stroke={C.oxblood} strokeWidth={4} />}
+    {[0, 16].map((ly, i) => <path key={i} d={`M -138 ${ly} H ${110 - i * 30}`} stroke="#B9B2A0" strokeWidth={4} strokeLinecap="round" />)}
     <text x={-138} y={58} fontFamily={MONO} fontWeight={700} fontSize={14} fill={INK}>MAYOR LAFRANCE</text>
-    <text x={-138} y={82} fontFamily={MONO} fontWeight={700} fontSize={14} fill={INK}>CHIEF CASE</text>
+    <text x={-138} y={90} fontFamily={MONO} fontWeight={700} fontSize={14} fill={INK}>CHIEF CASE</text>
+    <rect x={78} y={-208} width={104} height={34} rx={5} fill="#E3D6B4" stroke={INK} strokeWidth={4} />
+    <text x={130} y={-185} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={INK}>DEC 1ST</text>
     {boxes && !torn && [0, 1, 2].map((i) => {
       const lab = ['WHERE', 'HOW MANY', 'WHEN'][i];
       const k = clamp01(boxes[i]);
@@ -232,13 +232,6 @@ const Ledger: React.FC<{x: number; y: number; w?: number; h?: number; tab?: numb
     <g transform={`translate(${x} ${y})`}>
       <ContactShadow cx={0} cy={4} rx={w * 0.56} ry={22} opacity={0.4} />
       <defs><FormGradient id={gid} t={t} /></defs>
-      {/* the folded PUBLIC DASHBOARD tab, pulled out by `tab` */}
-      <g transform={`translate(${w / 2 - 40 + tab * 120} ${-h * 0.55}) rotate(${-4 + 3 * Math.sin(riffle)})`}>
-        <path d="M -40 -26 H 150 L 170 -6 V 26 H -40 Z" fill={C.form} stroke={INK} strokeWidth={4} />
-        <path d="M 150 -26 L 150 -6 L 170 -6" fill="#D9CFB4" stroke={INK} strokeWidth={3} />
-        <path d="M -30 12 H 140" stroke={C.oxblood} strokeWidth={2} strokeDasharray="6 5" />
-        <text x={56} y={4} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={INK}>PUBLIC DASHBOARD</text>
-      </g>
       {[3, 2, 1].map((i) => <rect key={i} x={-w / 2 + 10} y={-h + 8 + i * 6} width={w - 20} height={h - 16} rx={6} fill="#EFE6CF" stroke={INK} strokeWidth={3} />)}
       <rect x={-w / 2} y={-h} width={w} height={22} rx={8} fill={`url(#${gid})`} stroke={INK} strokeWidth={sw} />
       <rect x={-w / 2} y={-24} width={w} height={24} rx={8} fill={`url(#${gid})`} stroke={INK} strokeWidth={sw} />
@@ -251,6 +244,13 @@ const Ledger: React.FC<{x: number; y: number; w?: number; h?: number; tab?: numb
       </g>
       {[-w / 2 + 8, w / 2 - 30].map((cx, i) => <rect key={i} x={cx} y={-h - 2} width={22} height={22} rx={3} fill="#C9A44A" stroke={INK} strokeWidth={3} />)}
       <path d={`M ${-w / 2 + 50} ${-h + 6} H ${w / 2 - 14}`} stroke={t.key} strokeWidth={4} opacity={0.5} />
+      {/* the folded PUBLIC DASHBOARD tab, pulled out by `tab` */}
+      <g transform={`translate(${w / 2 - 150 + tab * 80} ${-h * 0.55}) rotate(${-4 + 3 * Math.sin(riffle)})`}>
+        <path d="M -40 -26 H 150 L 170 -6 V 26 H -40 Z" fill={C.form} stroke={INK} strokeWidth={4} />
+        <path d="M 150 -26 L 150 -6 L 170 -6" fill="#D9CFB4" stroke={INK} strokeWidth={3} />
+        <path d="M -30 12 H 140" stroke={C.oxblood} strokeWidth={2} strokeDasharray="6 5" />
+        <text x={56} y={4} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={INK}>PUBLIC DASHBOARD</text>
+      </g>
     </g>
   );
 };
@@ -335,12 +335,14 @@ const S1: React.FC<SceneProps> = ({p}) => {
   // the bundle travels the dashed arc from OPERATING BUDGET to CAPITAL FUND, landing on 'fifty'
   const travel = easeIO(f, t1 - 6, t2 - t1 + 6);
   const ax = 270, ay = 960, bx = 810, by = 960;
-  const bxN = lerp(ax, bx, travel), byN = lerp(ay, by, travel) - Math.sin(Math.PI * travel) * 230;
+  const skid = easeIO(f, t2, 14);
+  const bxN = f < t2 ? lerp(ax, bx - 110, travel) : bx - 110 + 110 * skid, byN = lerp(ay, by, travel) - Math.sin(Math.PI * travel) * 230;
   const land = clamp01((f - t2) / 10);
   const sq = f >= t2 ? Math.sin(Math.PI * land) * (1 - land * 0.4) : 0;
   const arrowK = clamp01((f - t1 + 4) / 14);
   // the memo drops onto the bundle on 'police'
-  const memoK = easeIO(f, t3 - 8, 10);
+  const memoK = easeIO(f, t3 - 10, 12);
+  const memoSkid = easeIO(f, t3, 14) * 70;
   const memoBounce = f > t3 ? Math.sin(clamp01((f - t3) / 12) * Math.PI) * 10 : 0;
   // the brochure lands outside the trays
   const broK = easeIO(f, t4 - 8, 10);
@@ -352,9 +354,9 @@ const S1: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={cam} bg={C.wall} grade={{warmth: 0.0, vignette: 0.14}} overlay={<>
       <Plate x={540} text="ANCHORAGE MAYOR · AM 795-2026" y={1250} size={32} tone="dark" p={ease(f, t1, 6) * (1 - clamp01((f - t3) / 6))} />
-      {f > t2 - 2 && <Plate x={540} text="UP TO $50,000" y={720} size={44} tone="hot" p={ease(f, t2, 6) * (1 - clamp01((f - t4) / 6))} />}
+      {f > t2 - 2 && <Plate x={540} text="UP TO $50,000" y={610} size={44} tone="hot" p={ease(f, t2, 6) * (1 - clamp01((f - t4) / 6))} />}
       {f > t3 && <Plate x={540} text="APD SKYDIO PROJECT ENGINEERING" y={1250} size={30} p={ease(f, t3, 6) * (1 - clamp01((f - t5) / 6))} />}{/* plate-overlap-ok: sequenced, the earlier plate retires before this one lands */}
-      {f > t4 && <Plate x={540} text="SKYDIO · DRONE MAKER" y={720} size={30} tone="dark" p={ease(f, t4, 6) * (1 - clamp01((f - t5) / 6))} />}{/* plate-overlap-ok: sequenced */}
+      {f > t4 && <Plate x={540} text="SKYDIO · DRONE MAKER" y={610} size={30} tone="dark" p={ease(f, t4, 6) * (1 - clamp01((f - t5) / 6))} />}{/* plate-overlap-ok: sequenced */}
       {f > t5 && <Plate x={540} text="POLICY 7.10 · FEBRUARY 20TH" y={1250} size={34} tone="red" p={ease(f, t5, 6)} />}{/* plate-overlap-ok: sequenced */}
     </>}>
       <SVG>
@@ -378,7 +380,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
             {Array.from({length: 8}, (_, i) => <path key={i} d={`M ${-40} ${760 + i * 70} H 1120`} stroke="#CFCABC" strokeWidth={2} />)}
             <rect x={-40} y={700} width={1160} height={40} fill="#FFFFFF" opacity={0.18} />
             <TrayTop x={ax} y={ay} w={440} h={330} label="OPERATING BUDGET" />
-            <TrayTop x={bx} y={by} w={440} h={330} label="CAPITAL FUND" shake={f > t2 && f < t2 + 10 ? (f - t2) / 10 : 0} />
+            <TrayTop x={bx} y={by} w={440} h={330} label="CAPITAL FUND" shake={f > t2 - 2 && f < t2 + 16 ? (f - t2 + 2) / 18 : 0} />
             {/* the dashed arrow from tray to tray */}
             <path d={`M ${ax} ${ay - 150} Q 520 ${ay - 440} ${bx} ${by - 150}`} fill="none" stroke={INK} strokeWidth={14} strokeDasharray={`${900 * arrowK} 900`} opacity={0.7} />
             <path d={`M ${ax} ${ay - 150} Q 520 ${ay - 440} ${bx} ${by - 150}`} fill="none" stroke={C.cream} strokeWidth={6} strokeDasharray="22 16" opacity={arrowK} />
@@ -388,12 +390,12 @@ const S1: React.FC<SceneProps> = ({p}) => {
             </HeldProp>
             {memoK > 0 && (
               <HeldProp f={f} px={bx} py={by + 190} w={320} h={380} kind="rest" sheen={0} seed={2}>
-                <Memo x={bx + 10} y={by - 20 - (1 - memoK) * 500 - memoBounce} s={1.02} rot={4 - 6 * (1 - memoK)} />
+                <Memo x={bx + 80 - memoSkid} y={by - 20 - (1 - memoK) * 500 - memoBounce} s={1.02} rot={4 - 6 * (1 - memoK)} />
               </HeldProp>
             )}
             {broK > 0 && (
-              <HeldTravel f={f} x={170} y={1010} w={260} h={300} mode="sweep" seed={3}>
-                <Brochure x={270 - (1 - broK) * 400} y={1120} rot={-8 + 4 * broK} curl={0.5 + 0.5 * Math.sin((f - t4) / 14)} />
+              <HeldTravel f={f} x={410} y={1020} w={260} h={300} mode="sweep" seed={3}>
+                <Brochure x={540 - (1 - broK) * 700} y={1170} rot={-8 + 4 * broK} curl={0.5 + 0.5 * Math.sin((f - t4) / 14)} />
               </HeldTravel>
             )}
           </g>
@@ -408,7 +410,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
             <Ledger x={540} y={1178} w={760} h={120} tab={0.15 + 0.05 * Math.sin(f / 13)} riffle={f / 9} />
             <g transform="translate(540 1044)">
               <rect x={-300} y={-60} width={600} height={60} rx={6} fill={C.green} stroke={INK} strokeWidth={sw} />
-              <rect x={-40} y={-64} width={80} height={68} rx={3} fill={C.band} stroke={INK} strokeWidth={4} />
+              <rect x={-60} y={-64} width={120} height={68} rx={3} fill={C.band} stroke={INK} strokeWidth={4} />
               <text x={0} y={-24} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>$50,000</text>
             </g>
             <g transform="translate(540 978)">
@@ -417,16 +419,16 @@ const S1: React.FC<SceneProps> = ({p}) => {
               <text x={305} y={-25} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>DEC 1ST</text>
             </g>
             {/* the tray's front panel drops away to show the stack */}
-            <g transform={`translate(0 ${front * 420})`} opacity={1 - front}>
+            {front < 1 && <g transform={`translate(0 ${front * 420})`} opacity={1 - front}>
               <rect x={150} y={760} width={780} height={420} fill="#C7CACC" stroke={INK} strokeWidth={sw} opacity={0.92} />
               <text x={540} y={990} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>CAPITAL FUND</text>
-            </g>
+            </g>}
           </g>
         )}
         {/* near plane under the caption: the counter's front edge and a blurred pen cup */}
-        <rect x={-40} y={1320} width={1160} height={640} fill="#8E8A80" />
-        <rect x={-40} y={1320} width={1160} height={34} fill="#B5B0A4" stroke={INK} strokeWidth={5} />
-        <g opacity={0.8}><rect x={880} y={1420} width={120} height={180} rx={14} fill="#3E5560" stroke={INK} strokeWidth={5} />
+        <rect data-band="ok" x={-40} y={1320} width={1160} height={640} fill="#8E8A80" />
+        <rect data-band="ok" x={-40} y={1320} width={1160} height={34} fill="#B5B0A4" stroke={INK} strokeWidth={5} />
+        <g data-band="ok" opacity={0.8}><rect data-band="ok" x={880} y={1420} width={120} height={180} rx={14} fill="#3E5560" stroke={INK} strokeWidth={5} />
           <path d="M 900 1420 L 880 1340 M 940 1420 L 950 1330 M 975 1420 L 1000 1350" stroke={INK} strokeWidth={8} strokeLinecap="round" /></g>
         <rect x={60} y={1470} width={300} height={70} rx={10} fill="#6E7378" stroke={INK} strokeWidth={5} opacity={0.8} />
       </SVG>
@@ -435,9 +437,27 @@ const S1: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ the rooftop (S2 and S5)
+const DriftClouds: React.FC<{f: number}> = ({f}) => (
+  <g>
+    {[0, 1, 2, 3, 4].map((i) => {
+      const x = ((i * 380 + f * (3.2 + i * 0.7)) % 1800) - 420;
+      const y = 470 + i * 62;
+      return (
+        <g key={i} transform={`translate(${x} ${y})`} opacity={0.75}>
+          <ellipse rx={260} ry={30} fill="#B98AA6" stroke={INK} strokeWidth={2} />
+          <ellipse cx={-120} cy={-18} rx={140} ry={28} fill="#D7AFC2" />
+          <ellipse cx={130} cy={-12} rx={160} ry={26} fill="#C99AB4" />
+          <path d="M -240 6 H 240" stroke="#F2C9A8" strokeWidth={4} opacity={0.6} />
+        </g>
+      );
+    })}
+  </g>
+);
+
 const Rooftop: React.FC<{f: number; dark?: number}> = ({f, dark = 0}) => (
   <g>
     <DuskBand y0={-60} y1={820} f={f} />
+    <DriftClouds f={f} />
     <rect x={-40} y={-60} width={1160} height={880} fill="#120D1C" opacity={dark * 0.35} />
     {/* the city band below the parapet, amber windows that blink */}
     <rect x={-40} y={800} width={1160} height={120} fill="#2C2338" />
@@ -451,13 +471,36 @@ const Rooftop: React.FC<{f: number; dark?: number}> = ({f, dark = 0}) => (
     ))}
     {/* parapet and roof */}
     <rect x={-40} y={900} width={1160} height={60} fill={C.parapet} stroke={INK} strokeWidth={5} />
-    <rect x={-40} y={958} width={1160} height={1000} fill={C.roof} />
+    <rect data-band="ok" x={-40} y={958} width={1160} height={1000} fill={C.roof} />
     {Array.from({length: 120}, (_, i) => <circle key={i} cx={(i * 137) % 1100} cy={980 + ((i * 59) % 900)} r={2 + (i % 3)} fill={i % 2 ? '#5C5860' : '#827E86'} />)}
     <rect x={820} y={1010} width={110} height={70} rx={8} fill="#5E5A62" stroke={INK} strokeWidth={4} />
     <path d="M 830 1010 Q 875 970 920 1010" fill="#6E6A72" stroke={INK} strokeWidth={4} />
-    {/* near conduit and gravel lip under the caption band */}
-    <rect x={-40} y={1440} width={1160} height={26} rx={10} fill="#8A8690" stroke={INK} strokeWidth={5} />
-    {[120, 480, 860].map((cx, i) => <rect key={i} x={cx} y={1430} width={30} height={46} rx={4} fill="#6E6A72" stroke={INK} strokeWidth={4} />)}
+    {/* near plane under the caption band: a conduit, a roof hatch, a cable tray, a vent stack */}
+    <g data-band="ok">
+      <rect x={-40} y={1440} width={1160} height={26} rx={10} fill="#8A8690" stroke={INK} strokeWidth={5} />
+      {[120, 480, 860].map((cx, i) => <rect key={i} x={cx} y={1430} width={30} height={46} rx={4} fill="#6E6A72" stroke={INK} strokeWidth={4} />)}
+      <rect x={60} y={1540} width={420} height={200} rx={10} fill="#5A5660" stroke={INK} strokeWidth={6} />
+      <rect x={80} y={1560} width={380} height={160} rx={6} fill="#6E6A74" stroke={INK} strokeWidth={4} />
+      <path d="M 100 1600 H 440 M 100 1640 H 440 M 100 1680 H 440" stroke="#4E4A54" strokeWidth={4} />
+      <circle cx={270} cy={1640} r={18} fill="#3E3A44" stroke={INK} strokeWidth={4} />
+      <rect x={560} y={1600} width={540} height={60} rx={6} fill="#7A7680" stroke={INK} strokeWidth={5} />
+      {Array.from({length: 9}, (_, i) => <path key={i} d={`M ${580 + i * 58} 1600 V 1660`} stroke={INK} strokeWidth={4} />)}
+      <rect x={760} y={1700} width={90} height={220} rx={8} fill="#8E8A94" stroke={INK} strokeWidth={6} />
+      <ellipse cx={805} cy={1700} rx={60} ry={18} fill="#6E6A74" stroke={INK} strokeWidth={5} />
+      <path d="M 760 1760 H 850 M 760 1820 H 850" stroke="#5E5A64" strokeWidth={5} />
+    </g>
+  </g>
+);
+
+/** wind-blown flurries across the roof: area motion that is the world's, not the camera's */
+const Flurries: React.FC<{f: number; n?: number; seed?: number}> = ({f, n = 60, seed = 1}) => (
+  <g>
+    {Array.from({length: n}, (_, i) => {
+      const sp = 3 + h01(i, seed) * 5;
+      const x = ((h01(i, seed + 1) * 1300 + f * sp) % 1300) - 110;
+      const y = 420 + h01(i, seed + 2) * 1000 + Math.sin(f / 14 + i) * 18 + f * 0.8 * h01(i, 9);
+      return <circle key={i} cx={x} cy={y % 1480} r={2 + h01(i, seed + 3) * 3.5} fill="#F4EEF6" opacity={0.55} />;
+    })}
   </g>
 );
 
@@ -475,7 +518,7 @@ const Console: React.FC<{f: number; p: SP; press: number; bank: number; trailK: 
     <rect x={-40} y={0} width={1160} height={1100} fill={C.graphite} />
     <rect x={40} y={20} width={300} height={90} rx={6} fill="#3B4A58" stroke={INK} strokeWidth={4} />
     <rect x={40} y={20} width={300} height={90} rx={6} fill="#8FB4D0" opacity={0.22} />
-    <Lab text="RTCC" x={190} y={150} size={24} fill="#3A4048" ink={C.cream} />
+    <Lab text="RTCC" x={500} y={60} size={24} fill="#3A4048" ink={C.cream} />
     {/* the monitor: a street grid; the drone's trail draws BEHIND it */}
     <g transform="translate(640 30)">
       <rect x={-10} y={-10} width={360} height={230} rx={10} fill="#1C2026" stroke={INK} strokeWidth={sw} />
@@ -503,24 +546,27 @@ const Console: React.FC<{f: number; p: SP; press: number; bank: number; trailK: 
     {Array.from({length: 10}, (_, i) => <rect key={i} x={152 + i * 31} y={482} width={24} height={16} rx={3} fill="#4A5058" />)}
     <g transform="translate(860 500)"><rect x={-34} y={-50} width={68} height={80} rx={10} fill="#C9D6D8" stroke={INK} strokeWidth={4} /><path d="M 34 -30 q 26 10 0 34" fill="none" stroke={INK} strokeWidth={6} /><ellipse cx={0} cy={-50} rx={34} ry={8} fill="#5A3A2A" stroke={INK} strokeWidth={3} /></g>
     <rect x={560} y={560} width={200} height={140} rx={4} fill={C.cream} stroke={INK} strokeWidth={4} transform="rotate(-6 660 630)" />
-    <Lab text="PART 107" x={300} y={378} size={18} fill={C.mint} />
+    <Lab text="PART 107" x={330} y={300} size={16} fill={C.mint} />
     <g transform={`translate(560 410) rotate(${bank * 18})`}>
       <rect x={-8} y={-90} width={16} height={92} rx={6} fill="#4A5058" stroke={INK} strokeWidth={4} />
       <circle cx={0} cy={-96} r={18} fill="#2A2E34" stroke={INK} strokeWidth={4} />
       <circle cx={-6} cy={-102} r={5} fill="#FFFFFF" opacity={0.4} />
     </g>
-    <g transform="translate(760 400)">
+    <rect x={680} y={330} width={160} height={72} rx={8} fill="#30353C" stroke={INK} strokeWidth={4} />
+    <g transform="translate(760 300)">
       <rect x={-70} y={-28} width={140} height={52} rx={8} fill="#2A2E34" stroke={INK} strokeWidth={4} />
       <rect x={-58} y={-20 + press * 6} width={116} height={36} rx={6} fill={press > 0.5 ? C.mint : '#5FAF95'} stroke={INK} strokeWidth={3} />
       <text x={0} y={5 + press * 6} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>LAUNCH</text>
     </g>
-    <g transform={`translate(${lerp(860, 770, clamp01(press * 1.4))} ${lerp(340, 382, press)})`}>
+    <g transform={`translate(${lerp(860, 770, clamp01(press * 1.4))} ${lerp(240, 282, press)})`}>
       <path d="M 0 0 Q 30 -14 70 -6 L 90 20 Q 40 30 4 20 Z" fill={C.skin} stroke={INK} strokeWidth={4} />
     </g>
   </g>
 );
 
 // ------------------------------------------------------------------ S2: the call
+const easeOutC = (f: number, a: number, d = 24) => interpolate(f, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+
 const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t6 = b(6), t7 = b(7), t8 = b(8), t9 = b(9), t10 = b(10);
@@ -536,7 +582,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const rise = easeIO(f, t8 + 34, 30);
   const bank = clamp01((f - t9) / 14) * (f < t10 ? 1 : 1 - clamp01((f - t10) / 30) * 0.5) * Math.sin((f - t9) / 18 + 0.6);
   const roofY = -lerp(0, 400, split);
-  const podX = 540, podY = 1180;
+  const podX = 540, podY = 1180 + 160 * (1 - easeOutC(f, 20, 44));
   const petX = podX + 120 * clamp01((f - t9) / 60) + 40 * bank;
   const petY = lerp(podY - 140, 520, rise) + 6 * Math.sin(f / 10);
   const trailK = clamp01((f - t9) / 60);
@@ -547,14 +593,15 @@ const S2: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={cam} bg={C.plum} grade={{warmth: 0.06, vignette: 0.18, bloom: 0.05}} overlay={<>
       {f > t6 - 2 && <Plate x={540} text="POLICY 7.10 · SINCE FEBRUARY 20TH" y={1250} size={32} tone="red" p={ease(f, t6, 6) * (1 - clamp01((f - t8) / 6))} />}
       {f > t7 && <Plate x={540} text="A POD ON A ROOF · READY STATUS" y={560} size={30} p={ease(f, t7, 6) * (1 - clamp01((f - t8) / 6))} />}
-      {f > t8 && <Plate x={300} text="911 CALL" y={600} size={34} tone="dark" p={ease(f, t8, 5) * (1 - clamp01((f - t9) / 6))} />}{/* plate-overlap-ok: sequenced */}
+      {f > t8 && <Plate x={540} text="911 CALL" y={1250} size={34} tone="dark" p={ease(f, t8, 5) * (1 - clamp01((f - t9) / 6))} />}{/* plate-overlap-ok: sequenced */}
       {f > t9 && <Plate x={540} text="LICENSED PILOT · FAA PART 107" y={1250} size={30} p={ease(f, t9, 6) * (1 - clamp01((f - t10) / 6))} />}{/* plate-overlap-ok: sequenced */}
       {f > t10 && <Plate x={540} text="REAL TIME CRIME CENTER" y={1250} size={32} tone="dark" p={ease(f, t10, 6)} />}{/* plate-overlap-ok: sequenced */}
     </>}>
       <SVG>
         <g transform={`translate(0 ${roofY})`}>
           <Rooftop f={f} />
-          <HeldTravel f={f} x={podX - 220} y={podY - 230} w={440} h={230} mode="sweep" seed={4}>
+          <Flurries f={f} seed={2} />
+          <HeldTravel f={f} x={podX - 260} y={podY - 230} w={440} h={230} mode="sweep" seed={4}>
             <Pod f={f} x={podX} y={podY - 96} w={520} lid={lid} ring={ring} />
           </HeldTravel>
           <Ledger x={podX} y={podY} w={780} h={100} tab={0.15} riffle={f / 11} />
@@ -570,7 +617,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* the 911 call bubble, over the city */}
         {bubble > 0.01 && (
-          <g transform={`translate(780 ${620 + roofY * 0.3}) scale(${bubble})`}>
+          <g transform={`translate(250 ${640 + roofY * 0.2}) scale(${bubble})`}>
             <path d="M -110 -60 H 110 Q 130 -60 130 -40 V 30 Q 130 50 110 50 H -30 L -60 90 L -50 50 H -110 Q -130 50 -130 30 V -40 Q -130 -60 -110 -60 Z" fill={C.tangerine} stroke={INK} strokeWidth={6} />
             <text x={0} y={18} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={56} fill={INK}>911</text>
           </g>
@@ -620,9 +667,9 @@ const Reel: React.FC<{x: number; y: number; s?: number; spin?: number}> = ({x, y
 const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t11 = b(11), t12 = b(12), t13 = b(13);
-  const arrive = easeIO(f, t11 - 6, 14);
-  const capOff = clamp01((f - (t11 + 4)) / 14);
-  const car = easeIO(f, t11 - 4, 22);
+  const arrive = easeOutC(f, t11 - 2, 18);
+  const capOff = clamp01((f - (t11 + 10)) / 14);
+  const car = easeOutC(f, t11 - 4, 22);
   const drop = easeIO(f, t12 - 2, 16);
   const scrollY = -lerp(0, 1100, drop);
   const reelFall = easeIO(f, t12, 12);
@@ -635,16 +682,16 @@ const S3: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={cam} bg={C.asphalt} grade={{warmth: 0.05, vignette: 0.2}} overlay={<>
       <Plate x={540} text="FOOTAGE · RECORDED ON SCENE ONLY" y={1250} size={26} p={ease(f, t11, 5) * (1 - clamp01((f - t12) / 5))} />
-      {f > t12 && <Plate x={540} text="KEPT AS EVIDENCE" y={560} size={32} tone="dark" p={ease(f, t12 + 4, 6)} />}
+      {f > t12 && <Plate x={540} text="KEPT AS EVIDENCE" y={1250} size={32} tone="dark" p={ease(f, t12 + 4, 6) * (1 - clamp01((f - t13 + 2) / 4))} />}{/* plate-overlap-ok: sequenced */}
       {f > t13 - 1 && <Plate x={540} text="PURGED AFTER 14 DAYS" y={1250} size={34} tone="red" p={ease(f, t13, 5)} />}{/* plate-overlap-ok: sequenced */}
     </>}>
       <SVG>
         <g transform={`translate(0 ${scrollY})`}>
           {/* the empty lit street, straight down */}
-          <rect x={-40} y={-60} width={1160} height={1500} fill={C.asphalt} />
-          <rect x={-40} y={-60} width={330} height={1500} fill="#59565C" />
-          <rect x={790} y={-60} width={330} height={1500} fill="#59565C" />
-          <rect x={290} y={-60} width={500} height={1500} fill="#34343A" />
+          <rect data-band="ok" x={-40} y={-60} width={1160} height={1500} fill={C.asphalt} />
+          <rect data-band="ok" x={-40} y={-60} width={330} height={1500} fill="#59565C" />
+          <rect data-band="ok" x={790} y={-60} width={330} height={1500} fill="#59565C" />
+          <rect data-band="ok" x={290} y={-60} width={500} height={1500} fill="#34343A" />
           <path d="M 540 -60 V 1440" stroke="#E8D37A" strokeWidth={6} strokeDasharray="40 30" />
           {Array.from({length: 7}, (_, i) => <rect key={i} x={300 + i * 70} y={1120} width={40} height={90} fill="#E9E9E4" opacity={0.85} />)}
           {[[290, 420], [790, 900], [290, 1240]].map(([lx, ly], i) => (
@@ -655,7 +702,9 @@ const S3: React.FC<SceneProps> = ({p}) => {
               <circle cx={lx} cy={ly} r={16} fill="#2A2A30" stroke={INK} strokeWidth={4} />
             </g>
           ))}
-          <TopCar x={200} y={720} color="#7E5A5A" />
+          <HeldTravel f={f} x={0} y={300} w={1080} h={1000} mode="shadow" seed={13} period={2.4}>
+            <TopCar x={200} y={720} color="#7E5A5A" />
+          </HeldTravel>
           <TopCar x={880} y={500} color="#5A6E7E" rot={180} />
           <TopCar x={420} y={lerp(1700, 1020, car)} patrol f={f} />
           {/* Petrel arriving on its link from the top edge; the cap pops only on scene */}
@@ -673,9 +722,9 @@ const S3: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* the records counter, under the same flat fluorescent as the clerk's counter */}
         <g transform={`translate(0 ${1100 + scrollY})`}>
-          <rect x={-40} y={-100} width={1160} height={2100} fill="#B3B6B0" />
+          <rect data-band="ok" x={-40} y={-100} width={1160} height={2100} fill="#B3B6B0" />
           <rect x={180} y={430} width={720} height={24} rx={8} fill="#F4F7F2" stroke={INK} strokeWidth={4} />
-          <rect x={-40} y={900} width={1160} height={1100} fill={C.steel} stroke={INK} strokeWidth={6} />
+          <rect data-band="ok" x={-40} y={900} width={1160} height={1100} fill={C.steel} stroke={INK} strokeWidth={6} />
           <path d="M -40 930 H 1120" stroke="#DADDDF" strokeWidth={8} opacity={0.6} />
           {/* the day counter on the wall above the purge bin */}
           <g transform="translate(760 650)">
@@ -683,21 +732,23 @@ const S3: React.FC<SceneProps> = ({p}) => {
             <rect x={-100} y={-120} width={200} height={44} rx={8} fill={C.oxblood} stroke={INK} strokeWidth={sw} />
             <text x={0} y={-90} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={C.cream}>DAY</text>
             <text x={0} y={50} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={flips === 14 ? 104 : 86} fill={INK}>{flips}</text>
-            {f > t12 + 16 && f < t13 + 6 && <path d={`M -96 -72 H 96 L 80 ${-20 + ((f * 7) % 40)} H -80 Z`} fill={C.cream} stroke={INK} strokeWidth={3} opacity={0.9} />}
+            {f > t13 - 4 && f < t13 + 16 && <g transform={`translate(${(f - t13 + 4) * 16} ${(f - t13 + 4) * -10}) rotate(${(f - t13 + 4) * 9})`}><rect x={-96} y={-72} width={192} height={150} fill={C.cream} stroke={INK} strokeWidth={4} /><text x={0} y={30} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={60} fill={INK}>13</text></g>}
           </g>
           {/* the KEPT AS EVIDENCE drawer: grey steel, no lid, no tag */}
+          <HeldProp f={f} px={290} py={1200} w={360} h={210} kind="rest" sheen={0.3} seed={14}>
           <g transform="translate(290 1080)">
             <rect x={-180} y={-90} width={360} height={210} rx={8} fill="#8C9298" stroke={INK} strokeWidth={sw} />
             <g transform={`translate(0 ${lerp(-150, 0, drawer)})`}>
               <rect x={-160} y={-70} width={320} height={140} rx={6} fill="#A9AFB5" stroke={INK} strokeWidth={sw} />
-              <rect x={-40} y={-30} width={80} height={18} rx={8} fill="#5A6068" stroke={INK} strokeWidth={3} />
               <text x={0} y={44} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>EVIDENCE</text>
+              <rect x={-40} y={-30} width={80} height={18} rx={8} fill="#5A6068" stroke={INK} strokeWidth={3} />
             </g>
           </g>
+          </HeldProp>
           {/* the purge bin with its chewing teeth */}
-          <g transform={`translate(${760 + chew} 1080)`}>
+          <g transform={`translate(${760 + chew * 3} 1080) rotate(${chew * 1.5})`}>
             <path d="M -130 -90 H 130 L 110 120 H -110 Z" fill="#5E6873" stroke={INK} strokeWidth={sw} />
-            <rect x={-140} y={-110} width={280} height={30} rx={6} fill="#4A535C" stroke={INK} strokeWidth={4} />
+            <g transform={`rotate(${-38 * clamp01((f - t13 + 4) / 6) * (1 - clamp01((f - t13 - 10) / 8))} -140 -110)`}><rect x={-140} y={-110} width={280} height={30} rx={6} fill="#4A535C" stroke={INK} strokeWidth={4} /></g>
             {Array.from({length: 9}, (_, i) => <path key={i} d={`M ${-120 + i * 30} -80 l 14 ${18 + (bin > 0 ? 8 * Math.sin(f / 2 + i) : 0)} l 14 -18`} fill="#C9CED4" stroke={INK} strokeWidth={3} />)}
             <text x={0} y={60} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={C.cream}>PURGE</text>
           </g>
@@ -710,6 +761,18 @@ const S3: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ S4: the promise (the policy's blank form)
+/** a rubber stamp in the clerk's hand-tool register: it travels box to box and strikes on each word. */
+const Stamp: React.FC<{x: number; y: number; lift: number}> = ({x, y, lift}) => (
+  <g transform={`translate(${x} ${y - lift})`}>
+    <ContactShadow cx={0} cy={lift + 26} rx={46 * (1 - lift / 400)} ry={8} opacity={0.35 * (1 - lift / 300)} />
+    <rect x={-48} y={-14} width={96} height={30} rx={4} fill={C.oxblood} stroke={INK} strokeWidth={5} />
+    <rect x={-40} y={-34} width={80} height={22} rx={4} fill="#5A4A3A" stroke={INK} strokeWidth={4} />
+    <path d="M -12 -34 Q -16 -80 0 -100 Q 16 -80 12 -34 Z" fill="#8A5A3A" stroke={INK} strokeWidth={4} />
+    <circle cx={0} cy={-112} r={24} fill="#8A5A3A" stroke={INK} strokeWidth={5} />
+    <circle cx={-8} cy={-120} r={7} fill="#B07A54" />
+  </g>
+);
+
 const COLS = ['a. DATE', 'b. TIME', 'c. TYPE OF CRIME', 'd. DURATION', 'e. FLIGHT PATH'];
 const HEADER = 'ALL DFR MISSIONS WILL BE REPORTED';
 
@@ -753,16 +816,17 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t14 = b(14), t15 = b(15), t16 = b(16), t17 = b(17), t18 = b(18);
   const tHow = Math.round((34.66 - 27.48) * 30);
+  const jolt = [b(17), tHow, b(18)].reduce((a, c) => a + Math.max(0, 1 - Math.abs(f - c) / 9), 0);
   const sheet = easeIO(f, t14 - 4, 14);
-  const open = easeIO(f, t14 + 6, 12);
-  const unfold = clamp01((f - (t14 + 14)) / 30);
+  const open = easeIO(f, t14 - 2, 12);
+  const unfold = clamp01((f - (t14 + 8)) / 26);
   const ink = clamp01((f - t15 + 22) / 26);
   // the pullback: the form becomes the size of the city, then the camera comes back in for the memo
-  const pull = easeIO(f, t15 + 6, 30) * (1 - easeIO(f, t16 - 6, 18));
+  const pull = easeIO(f, t15 - 6, 34) * (1 - easeIO(f, t16 - 6, 18));
   const sc = lerp(1, 0.42, pull);
   const memoIn = easeIO(f, t16, 16);
   const boxes = [clamp01((f - t17) / 5), clamp01((f - tHow) / 5), clamp01((f - t18) / 5)];
-  const tear = clamp01((f - (t18 + 11)) / 30);
+  const tear = clamp01((f - (t18 + 4)) / 20);
   const cam = (fr: number): Cam => ({z: 1.0 + 0.03 * clamp01(fr / Math.max(1, dur)), fx: 540, fy: 960});
   return (
     <Frame p={p} cam={cam} bg="#2C2338" grade={{warmth: 0.04, vignette: 0.16}} overlay={<>
@@ -774,17 +838,17 @@ const S4: React.FC<SceneProps> = ({p}) => {
     </>}>
       <SVG>
         {/* the dusk city grid from above, revealed by the pullback */}
-        <rect x={-40} y={-60} width={1160} height={2040} fill="#2C2338" />
+        <rect data-band="ok" x={-40} y={-60} width={1160} height={2040} fill="#2C2338" />
         <g opacity={pull}>
-          {Array.from({length: 14}, (_, i) => <rect key={i} x={-40 + i * 86} y={-60} width={30} height={2040} fill="#3A3048" />)}
+          {Array.from({length: 14}, (_, i) => <rect data-band="ok" key={i} x={-40 + i * 86} y={-60} width={30} height={2040} fill="#3A3048" />)}
           {Array.from({length: 22}, (_, i) => <rect key={'h' + i} x={-40} y={-60 + i * 96} width={1160} height={26} fill="#3A3048" />)}
           {Array.from({length: 90}, (_, i) => <rect key={'w' + i} x={(i * 113) % 1100} y={(i * 211) % 1900} width={8} height={10} fill={C.amber} opacity={0.6} />)}
           <path d="M 755 -60 V 1980" stroke={C.amber} strokeWidth={8} opacity={0.5} />
         </g>
-        <g transform={`translate(${540 - 190 * memoIn} 900) scale(${sc * (1 - 0.3 * memoIn)}) translate(-540 -900)`}>
+        <g transform={`translate(${540 - 190 * memoIn - 3.2 * Math.max(0, f - b(16) - 16)} ${900 - 1.2 * Math.max(0, f - b(16) - 16)}) rotate(${-2.6 * jolt}) scale(${sc * (1 - 0.3 * memoIn)}) translate(-540 -900)`}>
           {/* a records-room desk under the form, so it never hovers */}
-          <rect x={-40} y={1100} width={1160} height={900} fill="#7E7A72" opacity={1 - pull} />
-          <g opacity={1 - pull}><rect x={120} y={1460} width={260} height={60} rx={8} fill="#5E5A52" stroke={INK} strokeWidth={4} /><rect x={700} y={1430} width={180} height={140} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} transform="rotate(8 790 1500)" /></g>
+          <rect data-band="ok" x={-40} y={1100} width={1160} height={900} fill="#7E7A72" opacity={1 - pull} />
+          <g data-band="ok" opacity={1 - pull}><rect data-band="ok" x={120} y={1460} width={260} height={60} rx={8} fill="#5E5A52" stroke={INK} strokeWidth={4} /><rect x={700} y={1430} width={180} height={140} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} transform="rotate(8 790 1500)" /></g>
           <g transform="translate(540 900)">
             <HeldProp f={f} px={0} py={330} w={880} h={660} kind="rest" sheen={0} seed={8}>
               {unfold <= 0.02 && (
@@ -807,14 +871,24 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* the memo slides out from under the binder edge; its boxes stamp on the words */}
         {memoIn > 0.01 && (
-          <g transform={`translate(${lerp(1300, 800, memoIn)} ${960 - tear * 40})`}>
+          <g transform={`translate(${lerp(1300, 800, memoIn)} ${960 - tear * 40 + 30 * jolt}) rotate(${-3.5 * jolt})`}>
             <HeldProp f={f} px={0} py={200} w={340} h={400} kind="rest" sheen={0} seed={9}>
               <Memo x={0} y={0} s={0.9} rot={-3} boxes={tear > 0 ? undefined : boxes} torn={tear > 0 ? 1 : 0} />
             </HeldProp>
           </g>
         )}
+        {memoIn > 0.5 && (() => {
+          const cues = [t17, tHow, t18];
+          const k = cues.reduce((acc, c) => (f >= c - 10 ? acc + 1 : acc), 0) - 1;
+          const ci = Math.max(0, Math.min(2, k));
+          const c = cues[ci];
+          const lift = f < c - 10 ? 200 : f < c ? lerp(200, 0, clamp01((f - c + 10) / 10) ** 2) : lerp(0, 260, clamp01((f - c - 1) / 9));
+          const nx = Math.min(2, ci + 1);
+          const sx = lerp(800 - 94 + ci * 94, 800 - 94 + nx * 94, f > c ? clamp01((f - c - 1) / 14) : 0);
+          return tear < 0.3 ? <g transform={`translate(${sx} 1070) scale(1.9) translate(${-sx} -1070)`}><Stamp x={sx} y={1070} lift={lift} /></g> : null;
+        })()}
         {tear > 0 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
-          <LooseBox key={i} label={lab} x={800 - 94 + i * 94 + tear * (i - 1) * 60} y={1150 - tear * 900 - i * 30 * tear} rot={(i - 1) * 14 * tear + 8 * Math.sin(f / 6 + i)} s={0.9} />
+          <LooseBox key={i} label={lab} x={800 - 94 + i * 94 + tear * (i - 1) * 160} y={1150 - tear * 900 - i * 30 * tear} rot={(i - 1) * 24 * tear + 8 * Math.sin(f / 6 + i)} s={0.9 + 0.5 * tear} />
         ))}
       </SVG>
     </Frame>
@@ -826,9 +900,9 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t19 = b(19), t20 = b(20);
   const tMoney = Math.round((37.64 - 37.46) * 30);
-  const desc = easeIO(f, t19 - 4, 26);
+  const desc = easeIO(f, t19 - 8, 24);
   const lid = 1 - easeIO(f, t19 + 18, 16);
-  const boxes = easeIO(f, t19, 22);
+  const boxes = easeIO(f, t19 - 6, 22);
   const tab = lerp(0.9, 0.08, easeIO(f, t20, 16));
   const light = clamp01((f - (t20 + 4)) / 4);
   const circle = f > tMoney ? 1 + 0.4 * Math.sin(Math.PI * clamp01((f - tMoney) / 14)) : 1;
@@ -842,6 +916,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
     </>}>
       <SVG>
         <Rooftop f={f} dark={0.6} />
+        <Flurries f={f} n={70} seed={5} />
         {/* the rooftop work light: clicks on at the end */}
         <g transform="translate(960 900)">
           <rect x={-10} y={-120} width={20} height={120} fill="#3A3640" stroke={INK} strokeWidth={4} />
@@ -867,7 +942,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* the three blank boxes settle on the ledger, not on the pod */}
         {['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
-          <LooseBox key={i} label={lab} x={podX + 110 + i * 70} y={lerp(300, podY - 56 - i * 6, boxes) + 4 * Math.sin(f / 9 + i)} rot={(i - 1) * 9} s={0.62} />
+          <LooseBox key={i} label={lab} x={podX + 110 + i * 70 + (1 - boxes) * (i - 1) * 200} y={lerp(200, podY - 56 - i * 6, boxes) + 4 * Math.sin(f / 9 + i)} rot={(i - 1) * 9 + 30 * (1 - boxes)} s={0.62 + 0.5 * (1 - boxes)} />
         ))}
         <PageEdge op={0.45} />
       </SVG>
