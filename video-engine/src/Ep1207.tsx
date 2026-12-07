@@ -425,7 +425,10 @@ const S1: React.FC<SceneProps> = ({p}) => {
             </g>
             {/* the tray's front panel drops away to show the stack */}
             {front < 1 && <g transform={`translate(0 ${front * 520})`}>
-              <rect x={150} y={760} width={780} height={420} fill="#C7CACC" stroke={INK} strokeWidth={sw} />
+              <rect x={150} y={760} width={780} height={420} fill="#C7CACC" opacity={0.18} />
+              {Array.from({length: 16}, (_, i) => <path key={i} d={`M ${170 + i * 49} 770 V 1170`} stroke={C.wire} strokeWidth={5} />)}
+              {Array.from({length: 8}, (_, i) => <path key={'h' + i} d={`M 160 ${790 + i * 52} H 920`} stroke="#9EA2A6" strokeWidth={3} />)}
+              <rect x={150} y={760} width={780} height={420} fill="none" stroke={INK} strokeWidth={sw} />
               <text x={540} y={990} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>CAPITAL FUND</text>
             </g>}
           </g>
@@ -550,18 +553,26 @@ const Console: React.FC<{f: number; p: SP; press: number; bank: number; trailK: 
       <rect x={4} y={4} width={332} height={202} fill={C.mint} opacity={0.06 + 0.03 * Math.sin(f / 7)} />
     </g>
     {/* the pilot, lit at eye level by the monitor; the desk hides the legs */}
-    <g transform={`rotate(${bank * 5 + 4 * Math.sin(f / 13)} 300 720) translate(${12 * Math.sin(f / 9)} ${7 * Math.sin(f / 7)})`}>
+    <g transform={`rotate(${bank * 5 + 4 * Math.sin(f / 13)} 300 720) translate(${12 * Math.sin(f / 9)} ${7 * Math.sin(f / 7)}) translate(300 720) scale(${1 + 0.012 * Math.sin(f / 18)} ${1 + 0.025 * Math.sin(f / 18)}) translate(-300 -720)`}>
     <IdleFigure f={f} x={300} footY={720} h={720} seed={7} cues={cues}>
       <FigureFinish x={300} footY={720} w={260} h={720} keySide="right" outline={5} rimColor="#BFF3E2">
         <Character frame={f} x={300} y={720} scale={1.6} facing={1} outfit="puffer" headgear="bare" pose="stand" emotion="neutral" skin={C.skin} hair="#2E2420" />
       </FigureFinish>
     </IdleFigure>
-    <path d="M 250 150 Q 320 -112 392 150" fill="none" stroke={INK} strokeWidth={11} />
-    <path d="M 250 150 Q 320 -112 392 150" fill="none" stroke="#5A6068" strokeWidth={5} />
-    <rect x={378} y={128} width={26} height={46} rx={8} fill="#30353C" stroke={INK} strokeWidth={4} />
-    <path d={`M 390 300 Q ${lerp(470 + 30 * bank, 640, press)} ${250} ${lerp(552 + bank * 28, 770, press)} ${lerp(318, 316, press)}`} fill="none" stroke={INK} strokeWidth={34} strokeLinecap="round" />
-    <path d={`M 390 300 Q ${lerp(470 + 30 * bank, 640, press)} ${250} ${lerp(552 + bank * 28, 770, press)} ${lerp(318, 316, press)}`} fill="none" stroke="#3F8F74" strokeWidth={24} strokeLinecap="round" />
-    <path d={`M ${lerp(540 + bank * 28, 758, press)} ${304} q 16 -10 30 4 q 4 14 -10 22 q -16 4 -22 -10 z`} fill={C.skin} stroke={INK} strokeWidth={4} />
+    <path d="M 212 128 Q 320 -112 428 128" fill="none" stroke={INK} strokeWidth={12} />
+    <path d="M 212 128 Q 320 -112 428 128" fill="none" stroke="#5A6068" strokeWidth={6} />
+    <rect x={196} y={104} width={26} height={50} rx={9} fill="#30353C" stroke={INK} strokeWidth={4} />
+    <rect x={418} y={104} width={26} height={50} rx={9} fill="#30353C" stroke={INK} strokeWidth={4} />
+    <path d="M 430 150 Q 420 196 360 200" fill="none" stroke={INK} strokeWidth={5} />
+    {(() => {
+      const hx = lerp(556 + bank * 28, 762, press), hy = lerp(312, 300, press);
+      const ex = lerp(440, 560, press), ey = 372;
+      return <g>
+        <path d={`M 380 286 L ${ex} ${ey} L ${hx - 10} ${hy + 10}`} fill="none" stroke={INK} strokeWidth={38} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`M 380 286 L ${ex} ${ey} L ${hx - 10} ${hy + 10}`} fill="none" stroke="#3F8F74" strokeWidth={27} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`M 386 290 L ${ex} ${ey - 4}`} fill="none" stroke="#5FB394" strokeWidth={6} strokeLinecap="round" opacity={0.7} />
+      </g>;
+    })()}
     </g>
     {/* desk */}
     <rect x={-40} y={400} width={1160} height={800} fill="#1E2126" stroke={INK} strokeWidth={6} />
@@ -576,6 +587,14 @@ const Console: React.FC<{f: number; p: SP; press: number; bank: number; trailK: 
       <circle cx={0} cy={-96} r={18} fill="#2A2E34" stroke={INK} strokeWidth={4} />
       <circle cx={-6} cy={-102} r={5} fill="#FFFFFF" opacity={0.4} />
     </g>
+    {(() => {
+      const hx = lerp(556 + bank * 28, 762, press), hy = lerp(312, 300, press);
+      return <g transform={`translate(${hx} ${hy})`}>
+        <ellipse cx={0} cy={0} rx={26} ry={22} fill={C.skin} stroke={INK} strokeWidth={4} />
+        <path d="M -16 -8 Q -4 -14 8 -8 M -18 4 Q -4 -2 10 4" stroke="#9C6A45" strokeWidth={3} fill="none" />
+        <path d="M 14 -14 Q 30 -6 22 8" stroke={INK} strokeWidth={4} fill={C.skin} />
+      </g>;
+    })()}
     <rect x={690} y={350} width={160} height={52} rx={8} fill="#30353C" stroke={INK} strokeWidth={4} />
     <g transform="translate(770 330)">
       <rect x={-70} y={-28} width={140} height={52} rx={8} fill="#2A2E34" stroke={INK} strokeWidth={4} />
@@ -778,6 +797,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
           </g>
           {/* the day counter on the wall above the purge bin */}
           <g transform="translate(760 650)">
+            <path d="M -60 -120 L 0 -170 L 60 -120" fill="none" stroke={INK} strokeWidth={5} /><circle cx={0} cy={-172} r={8} fill="#5A6068" stroke={INK} strokeWidth={3} />
+            <rect x={-92} y={-108} width={200} height={220} rx={8} fill="#000000" opacity={0.18} />
             <rect x={-100} y={-120} width={200} height={220} rx={8} fill={C.cream} stroke={INK} strokeWidth={sw} />
             <rect x={-100} y={-120} width={200} height={44} rx={8} fill={C.oxblood} stroke={INK} strokeWidth={sw} />
             <text x={0} y={-90} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={C.cream}>DAY</text>
@@ -900,7 +921,11 @@ const S4: React.FC<SceneProps> = ({p}) => {
         {/* the dusk city grid from above, revealed by the pullback */}
         <rect data-band="ok" x={-40} y={-60} width={1160} height={2040} fill="#5E412F" />
         <g data-band="ok" opacity={1 - pull}>
-          {Array.from({length: 26}, (_, i) => <path key={i} d={`M -40 ${-40 + i * 78} C 300 ${-60 + i * 78} 700 ${-10 + i * 78} 1120 ${-40 + i * 78}`} stroke="#4E3526" strokeWidth={4} fill="none" />)}
+          <rect x={-40} y={-60} width={1160} height={1160} fill="#3E3040" />
+          {Array.from({length: 12}, (_, i) => <path key={i} d={`M -40 ${1130 + i * 72} C 300 ${1110 + i * 72} 700 ${1160 + i * 72} 1120 ${1130 + i * 72}`} stroke="#4E3526" strokeWidth={4} fill="none" />)}
+          <rect x={120} y={1520} width={300} height={44} rx={22} fill="#2E4A5A" stroke={INK} strokeWidth={5} transform="rotate(-8 270 1542)" />
+          <ellipse cx={820} cy={1640} rx={90} ry={60} fill="#C9D6D8" stroke={INK} strokeWidth={5} />
+          <ellipse cx={820} cy={1630} rx={70} ry={44} fill="#5A3A2A" />
           <defs><radialGradient id="s4lamp" cx="0.45" cy="0.42" r="0.55"><stop offset="0" stopColor="#FFE2B0" stopOpacity={0.34} /><stop offset="1" stopColor="#1A1014" stopOpacity={0.35} /></radialGradient></defs>
           <rect x={-40} y={-60} width={1160} height={2040} fill="url(#s4lamp)" />
         </g>
@@ -1018,7 +1043,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </HeldTravel>
         <Ledger x={podX} y={podY} w={660} h={96} tab={tab} riffle={f / 5} />
         {/* the torn memo clipped to the ledger's spine, its $50,000 line circled */}
-        <g transform={`translate(${podX - 410} ${podY + 60}) rotate(-4) scale(0.5)`}>
+        <g transform={`translate(${podX - 340} ${podY + 150}) rotate(-4) scale(0.72)`}>
           <Memo x={0} y={0} torn={1} circle={circle} />
           <rect x={-40} y={-214} width={80} height={36} rx={6} fill="#8E949A" stroke={INK} strokeWidth={4} />
         </g>
