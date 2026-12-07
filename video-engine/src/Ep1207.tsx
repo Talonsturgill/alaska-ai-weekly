@@ -450,6 +450,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
             </g>
             <path d="M 150 760 H 930" stroke={INK} strokeWidth={10} strokeLinecap="round" />
             <path d="M 150 760 H 930" stroke={C.wire} strokeWidth={5} strokeLinecap="round" />
+            <rect x={420} y={714} width={240} height={44} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
             <text x={540} y={745} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>CAPITAL FUND</text>
           </g>
         )}
@@ -999,14 +1000,14 @@ const S4: React.FC<SceneProps> = ({p}) => {
         })()}
         {/* the memo slides out from under the binder edge; its boxes stamp on the words */}
         {memoIn > 0.01 && (
-          <g transform={`translate(${lerp(1300, 800, memoIn)} ${928 - tear * 40 + 30 * jolt}) rotate(${-3.5 * jolt})`}>
+          <g transform={`translate(${lerp(1300, 800, memoIn) + 40 * easeIO(f, b(17) - 8, 22)} ${928 - tear * 40 + 30 * jolt - 170 * easeIO(f, b(17) - 8, 22)}) scale(${1 + 0.22 * easeIO(f, b(17) - 8, 22)})`}>
             <HeldProp f={f} px={0} py={200} w={340} h={400} kind="rest" sheen={0} seed={9}>
               <Memo x={0} y={0} s={0.9} rot={-3} boxes={tear > 0 ? undefined : boxes} torn={tear > 0 ? 1 : 0} />
             </HeldProp>
           </g>
         )}
         {tear > 0 && tear < 0.97 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
-          <LooseBox key={i} label={lab} x={800 - 94 + i * 94 + tear * (i - 1) * 80 - tear * 60} y={1150 - tear * 900 - i * 30 * tear} rot={(i - 1) * 24 * tear + 8 * Math.sin(f / 6 + i)} s={0.9 + 0.5 * tear} />
+          <LooseBox key={i} label={lab} x={650 - 94 + i * 94 + tear * (i - 1) * 80 - tear * 60} y={1040 - tear * 800 - i * 30 * tear} rot={(i - 1) * 24 * tear + 8 * Math.sin(f / 6 + i)} s={0.9 + 0.5 * tear} />
         ))}
       </SVG>
     </Frame>
