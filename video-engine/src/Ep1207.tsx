@@ -13,6 +13,7 @@ import {Petrel} from './lib/kit';
 import {HeldTravel, HeldProp} from './lib/heldidle';
 import {IdleFigure, FigureFinish} from './lib/figureidle';
 import {IDS} from './Ep1207Ids';
+import {ImpactStar} from './lib/FX';
 
 // Rules First, 2026-12-07. art_direction.json (Gate 0D round 3): a fluorescent clerk's counter, a plum-to-apricot dusk
 // rooftop facing north (Sleeping Lady low at left, the Chugach at right), a mint-lit console, a sodium street from above,
@@ -26,8 +27,8 @@ const C = {
   ink: '#1A1820', cream: '#F3EEDF', paper: '#2A2036', hi: '#F2B27A', red: '#7A2E36',
   plum: '#3B2A4A', mauve: '#7A5A7E', apricot: '#F2B27A', chugach: '#5A4A6E', snowcap: '#D9D3E6', lady: '#3A3048',
   roof: '#6E6A72', parapet: '#4A4650', amber: '#F6B54A', slate: '#8B98A6', oxblood: '#7A2E36', green: '#6F9A63',
-  band: '#EFE7CF', mint: '#8FE3C2', graphite: '#2A2D33', tangerine: '#FF6A2B', laminate: '#D8D4C8', wire: '#A9ADB2',
-  wall: '#C9CCC2', asphalt: '#3A3A40', steel: '#B8BCC0', form: '#F1EAD6', skin: '#C98E64',
+  band: '#EFE7CF', mint: '#8FE3C2', graphite: '#2A2D33', tangerine: '#FF6A2B', laminate: '#E6D9BE', wire: '#A9ADB2',
+  wall: '#9FB3AA', asphalt: '#3A3A40', steel: '#B8BCC0', form: '#F1EAD6', skin: '#C98E64',
 };
 const INK = C.ink;
 
@@ -186,7 +187,7 @@ const Memo: React.FC<{x: number; y: number; s?: number; rot?: number; boxes?: nu
     {boxes && !torn && [0, 1, 2].map((i) => {
       const lab = ['WHERE', 'HOW MANY', 'WHEN'][i];
       const k = clamp01(boxes[i]);
-      const inkScale = 1 + 0.9 * (1 - k);
+      const inkScale = 1 + 0.35 * (1 - k);
       return (
         <g key={i} transform={`translate(${-104 + i * 104} 150)`}>
           <rect x={-46} y={-24} width={92} height={48} rx={4} fill={C.form} stroke={INK} strokeWidth={4} />
@@ -350,7 +351,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const broK = easeIO(f, t4 - 8, 10);
   // the cross-section: the top view folds away, the side view rises
   const xs = f >= t5 - 1 ? 1 : 0;
-  const front = clamp01((f - t5 - 6) / 14);
+  const front = clamp01((f - t5 + 1) / 8);
   const open0 = 1 - easeIO(f, 0, 30);
   const cam = (fr: number): Cam => ({z: 1.0 + 0.05 * clamp01(fr / Math.max(1, dur)) + 0.45 * open0, fx: lerp(540, 380, open0), fy: lerp(lerp(960, 990, clamp01(fr / dur)), 900, open0)});
   const flick = (f % 53) < 3 ? 0.08 : 0;
@@ -364,7 +365,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
     </>}>
       <SVG>
         {/* window onto the dusk Chugach above the counter's far edge */}
-        <rect x={-40} y={300} width={1160} height={420} fill="#9A9C94" />
+        <rect x={-40} y={300} width={1160} height={420} fill="#7F978E" />
         <g>
           <clipPath id="s1win"><rect x={60} y={330} width={960} height={330} rx={6} /></clipPath>
           <g clipPath="url(#s1win)"><DuskBand y0={330} y1={660} f={f} /></g>
@@ -373,7 +374,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
           <rect x={60} y={330} width={960} height={330} rx={6} fill="#FFFFFF" opacity={0.06 + flick} />
         </g>
         {/* fluorescent fixture glow on the wall */}
-        <rect x={-40} y={0} width={1160} height={300} fill="#B9BCB4" />
+        <rect x={-40} y={0} width={1160} height={300} fill="#8FA69D" />
         <rect x={180} y={250} width={720} height={26} rx={8} fill="#F4F7F2" stroke={INK} strokeWidth={4} opacity={0.95 - flick * 3} />
         {/* the counter top */}
         <g transform={`translate(0 ${-xs * 40})`} opacity={1 - xs}>
@@ -388,6 +389,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
             <path d={`M ${ax} ${ay - 150} Q 520 ${ay - 440} ${bx} ${by - 150}`} fill="none" stroke={INK} strokeWidth={14} strokeDasharray={`${900 * arrowK} 900`} opacity={0.7} />
             <path d={`M ${ax} ${ay - 150} Q 520 ${ay - 440} ${bx} ${by - 150}`} fill="none" stroke={C.cream} strokeWidth={6} strokeDasharray="22 16" opacity={arrowK} />
             {arrowK > 0.95 && <path d={`M ${bx - 34} ${by - 190} L ${bx + 8} ${by - 146} L ${bx + 20} ${by - 204} Z`} fill={C.cream} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
+            {f >= t2 && f < t2 + 12 && <g opacity={1 - (f - t2) / 12} transform={`translate(${bxN} ${byN}) scale(${0.6 + (f - t2) / 10}) translate(${-bxN} ${-byN})`}><ImpactStar cx={bxN} cy={byN - 10} r={150} color={C.hi} rot={f * 3} /></g>}
             <HeldProp f={f} px={bxN} py={byN + 60} w={240} h={130} kind="rest" sheen={0} seed={1} gain={f > t2 + 12 ? 1 : 0}>
               <Bundle x={bxN} y={byN} s={1.25} sq={sq} rot={-6 + 6 * travel} />
             </HeldProp>
@@ -422,8 +424,8 @@ const S1: React.FC<SceneProps> = ({p}) => {
               <text x={305} y={-25} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>DEC 1ST</text>
             </g>
             {/* the tray's front panel drops away to show the stack */}
-            {front < 1 && <g transform={`translate(0 ${front * 420})`} opacity={1 - front}>
-              <rect x={150} y={760} width={780} height={420} fill="#C7CACC" stroke={INK} strokeWidth={sw} opacity={0.92} />
+            {front < 1 && <g transform={`translate(0 ${front * 520})`}>
+              <rect x={150} y={760} width={780} height={420} fill="#C7CACC" stroke={INK} strokeWidth={sw} />
               <text x={540} y={990} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>CAPITAL FUND</text>
             </g>}
           </g>
@@ -548,15 +550,15 @@ const Console: React.FC<{f: number; p: SP; press: number; bank: number; trailK: 
       <rect x={4} y={4} width={332} height={202} fill={C.mint} opacity={0.06 + 0.03 * Math.sin(f / 7)} />
     </g>
     {/* the pilot, lit at eye level by the monitor; the desk hides the legs */}
-    <g transform={`rotate(${bank * 5 + 2.2 * Math.sin(f / 23)} 300 720) translate(${6 * Math.sin(f / 17)} ${5 * Math.sin(f / 11)})`}>
+    <g transform={`rotate(${bank * 5 + 4 * Math.sin(f / 13)} 300 720) translate(${12 * Math.sin(f / 9)} ${7 * Math.sin(f / 7)})`}>
     <IdleFigure f={f} x={300} footY={720} h={720} seed={7} cues={cues}>
       <FigureFinish x={300} footY={720} w={260} h={720} keySide="right" outline={5} rimColor="#BFF3E2">
         <Character frame={f} x={300} y={720} scale={1.6} facing={1} outfit="puffer" headgear="bare" pose="stand" emotion="neutral" skin={C.skin} hair="#2E2420" />
       </FigureFinish>
     </IdleFigure>
-    <path d="M 258 120 Q 320 -6 386 120" fill="none" stroke={INK} strokeWidth={11} />
-    <path d="M 258 120 Q 320 -6 386 120" fill="none" stroke="#5A6068" strokeWidth={5} />
-    <rect x={372} y={118} width={26} height={46} rx={8} fill="#30353C" stroke={INK} strokeWidth={4} />
+    <path d="M 250 150 Q 320 -112 392 150" fill="none" stroke={INK} strokeWidth={11} />
+    <path d="M 250 150 Q 320 -112 392 150" fill="none" stroke="#5A6068" strokeWidth={5} />
+    <rect x={378} y={128} width={26} height={46} rx={8} fill="#30353C" stroke={INK} strokeWidth={4} />
     <path d={`M 390 300 Q ${lerp(470 + 30 * bank, 640, press)} ${250} ${lerp(552 + bank * 28, 770, press)} ${lerp(318, 316, press)}`} fill="none" stroke={INK} strokeWidth={34} strokeLinecap="round" />
     <path d={`M 390 300 Q ${lerp(470 + 30 * bank, 640, press)} ${250} ${lerp(552 + bank * 28, 770, press)} ${lerp(318, 316, press)}`} fill="none" stroke="#3F8F74" strokeWidth={24} strokeLinecap="round" />
     <path d={`M ${lerp(540 + bank * 28, 758, press)} ${304} q 16 -10 30 4 q 4 14 -10 22 q -16 4 -22 -10 z`} fill={C.skin} stroke={INK} strokeWidth={4} />
@@ -595,7 +597,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   // the call: bubble, split, LAUNCH, tether, THEN the lid, THEN the rise ('send one' about 18.3 s)
   const bubble = snapO(f, t8, 12);
   const split = easeIO(f, t8 + 4, 14);
-  const press = clamp01((f - (t8 + 14)) / 6) * (1 - clamp01((f - (t8 + 30)) / 10) * 0.6);
+  const press = clamp01((f - (t8 + 14)) / 6) * (1 - clamp01((f - (t8 + 28)) / 10));
   const tetherK = clamp01((f - (t8 + 20)) / 10);
   const lid = easeIO(f, t8 + 26, 12);
   const rise = easeIO(f, t8 + 34, 30);
@@ -811,7 +813,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
 // ------------------------------------------------------------------ S4: the promise (the policy's blank form)
 /** a rubber stamp in the clerk's hand-tool register: it travels box to box and strikes on each word. */
 const Magnifier: React.FC<{x: number; y: number; tilt?: number}> = ({x, y, tilt = 0}) => (
-  <g data-hidden="ok" transform={`translate(${x} ${y}) rotate(${tilt}) scale(1.7)`}>
+  <g data-hidden="ok" transform={`translate(${x} ${y}) rotate(${tilt}) scale(1.25)`}>
     <path data-hidden="ok" d="M 46 46 L 120 120" stroke={INK} strokeWidth={30} strokeLinecap="round" />
     <path data-hidden="ok" d="M 46 46 L 120 120" stroke="#6A4A30" strokeWidth={20} strokeLinecap="round" />
     <circle data-hidden="ok" r={64} fill="#CFE6F0" opacity={0.35} stroke={INK} strokeWidth={10} />
@@ -918,9 +920,10 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </g>
         <g transform={`translate(${540 - 190 * memoIn} ${900 - 1.6 * Math.min(40, Math.max(0, f - b(16) - 16))}) rotate(${-2.6 * jolt}) scale(${sc * (1 - 0.3 * memoIn) * (1 - 0.26 * easeIO(f, b(17) - 4, 16))}) translate(-540 -900)`}>
           {/* a records-room desk under the form, so it never hovers */}
-          <HeldTravel f={f} x={-40} y={1100} w={1160} h={900} mode="shadow" period={1.4} seed={21} strength={0.36}>
+          <HeldTravel f={f} x={-40} y={1100} w={1160} h={900} mode="cast" period={1.4} seed={21} strength={0.36}>
             <rect data-band="ok" x={-40} y={1100} width={1160} height={900} fill="#5A3E2E" opacity={1 - pull} />
           </HeldTravel>
+          <rect data-band="ok" x={-40} y={1096} width={1160} height={12} fill="#8A6448" opacity={1 - pull} />
           {Array.from({length: 10}, (_, i) => <path key={i} data-band="ok" d={`M -40 ${1140 + i * 80} C 300 ${1120 + i * 80} 700 ${1170 + i * 80} 1120 ${1140 + i * 80}`} stroke="#4A3226" strokeWidth={5} fill="none" opacity={1 - pull} />)}
           <g opacity={1 - pull} data-band="ok"><rect x={120} y={1460} width={260} height={60} rx={8} fill="#3A2A20" stroke={INK} strokeWidth={4} /></g>
           <g transform="translate(540 900)">
@@ -961,8 +964,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
         {memoIn > 0.5 && tear < 0.3 && (() => {
           // a reader's magnifier sweeps the memo for where, how many and when, and finds blank boxes
           const k = clamp01((f - b(16) - 10) / Math.max(1, b(18) + 8 - b(16) - 10));
-          const mx = lerp(1040, 660, k) + 90 * Math.sin(f / 6);
-          const my = lerp(860, 1090, k) + 60 * Math.sin(f / 5);
+          const mx = lerp(1000, 640, k) + 120 * Math.sin(f / 5);
+          const my = 1185 + 14 * Math.sin(f / 5);
           return <Magnifier x={mx} y={my} tilt={-10 + 20 * Math.sin(f / 15)} />;
         })()}
         {tear > 0 && tear < 0.85 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
