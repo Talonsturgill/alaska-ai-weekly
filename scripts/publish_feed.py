@@ -30,6 +30,43 @@ from urllib.parse import urlparse
 
 REPO = "https://github.com/Talonsturgill/alaskaaicarousels.git"
 MANIFEST = "docs/videos/videos.json"
+# What this run pushed, for the Pinterest pin (owner, December 6th, 2026: every pin links to its
+# own page). scripts/upload_post_rest.py links today's film pin to its watch page from this record.
+FEED_RECORD = Path(__file__).resolve().parent.parent / "out" / "dispatch" / "feed_entry.json"
+
+
+def build_watch_page(td, vid):
+    """Write the film's watch page in the site clone with the site's own generator, so the page
+    is live the same run. Returns its route ({'watch_page', 'subject', 'topic', ...}) or {} when
+    the site has no builder or it refuses. A refusal never blocks the feed update."""
+    builder = Path(td) / "scripts" / "pinterest_route.py"
+    if not builder.is_file():
+        print("publish_feed: the site has no scripts/pinterest_route.py yet, feed only", file=sys.stderr)
+        return {}
+    r = subprocess.run([sys.executable, "-I", str(builder), "film", vid], cwd=td,
+                       capture_output=True, text=True, timeout=300)
+    page = Path(td) / "docs" / "watch" / vid / "index.html"
+    try:
+        route = json.loads(r.stdout) if r.returncode == 0 else {}
+    except ValueError:
+        route = {}
+    if route.get("watch_page") != f"watch/{vid}/" or not page.is_file():
+        print(f"publish_feed: watch page not built, feed only: {(r.stderr or r.stdout).strip()[-400:]}",
+              file=sys.stderr)
+        return {}
+    run(["git", "-C", td, "add", str(page.relative_to(td))])
+    return route
+
+
+def write_record(a, route):
+    record = {"id": a.id, "date": a.date, "pushed": True, "watch_page": route.get("watch_page"),
+              "topic": route.get("topic"), "subject": route.get("subject"),
+              "board_name": route.get("board_name")}
+    try:
+        FEED_RECORD.parent.mkdir(parents=True, exist_ok=True)
+        FEED_RECORD.write_text(json.dumps(record, indent=1) + "\n")
+    except OSError as e:  # the feed is live; only the pin falls back to the films page
+        print(f"publish_feed: could not write {FEED_RECORD}: {e}", file=sys.stderr)
 
 
 def clean_text(field, s):
@@ -194,6 +231,7 @@ def main():
         mpath.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
 
         run(["git", "-C", td, "add", MANIFEST])
+        route = build_watch_page(td, a.id)
         run(["git", "-C", td, "commit", "-m", f"feed: add {a.id} ({a.title})"])
         # network retries with backoff, per repo git policy
         for i, wait in enumerate([0, 2, 4, 8, 16]):
@@ -201,7 +239,9 @@ def main():
                 time.sleep(wait)
             r = run(["git", "-C", td, "push", "origin", a.branch], ok_fail=True)
             if r.returncode == 0:
-                print(f"publish_feed: OK -- {a.id} is live in {MANIFEST} on {a.branch}")
+                print(f"publish_feed: OK -- {a.id} is live in {MANIFEST} on {a.branch}"
+                      + (f" with its page /{route['watch_page']}" if route.get("watch_page") else ""))
+                write_record(a, route)
                 return
             if "403" in (r.stderr or "") or "denied" in (r.stderr or "").lower():
                 sys.exit("publish_feed: PUSH DENIED (403) -- the routine environment lacks write "

@@ -271,8 +271,9 @@ It reads `GET /api/uploadposts/users` and, when Pinterest is connected, the read
 `GET /api/uploadposts/pinterest/boards?profile=alaska_ai`. It writes nothing. Each platform comes
 back `CONNECTED` (the profile's `social_accounts` key is present, not empty and not flagged
 `reauth_required`), `NOT_CONNECTED` with the reason, or, for Pinterest, `NO_BOARD` when no single
-board is named like the brand (for example "Alaska AI" or "Alaska.Ai"). Pinterest posts only to the
-`board_id` this check returns. Record every result in run state and the delivery record. A platform
+board is named like the brand (for example "Alaska AI" or "Alaska.Ai"). The check also lists the
+subject boards it found by name (`subject_boards`). Pass the brand `board_id` it returns, and the
+helper moves the pin to its subject board (see Pinterest below). Record every result in run state and the delivery record. A platform
 that is not `CONNECTED` is skipped without a manifest, a dry run or a claim, and the Gmail draft
 and final report list it on its own line as NOT_CONNECTED (or NO_BOARD) with the reason. That is
 not a failure and never makes the edition's social delivery incomplete. If the check itself fails,
@@ -342,13 +343,33 @@ confidence of each finding:
   card, and sets the language to English. You may send your own `first_comment` instead, one line
   under 300 characters with exactly one alaskaaihq.com link and no hashtag. Send no `bluesky_langs`,
   `bluesky_link_url` or `bluesky_first_comment`, because the helper refuses them.
-- **Pinterest**: `title` is the pin title, at most 100 characters, a plain searchable line that
-  starts with the words a person types into Pinterest search ("Alaska AI policy", the agency or the
-  town, the subject), never a teaser and never the literary title. `pinterest_description` is at
-  most 500 characters, two or three sentences on what the film shows, with the same search words
-  used naturally once each, and no hashtags. `pinterest_alt_text` is at most 500 characters. Pass
-  `pinterest_board_id` from the connected check. The helper sets `pinterest_link` to the films page
-  https://alaskaaihq.com/videos/ and refuses any other link.
+- **Pinterest** (made Pinterest-native, owner, December 6th, 2026). Pinterest is a search engine,
+  so the film pin is written to be found.
+  - `title` is the pin title, at most 100 characters and at least 20. It opens with the words a
+    person types into Pinterest search, Alaska in the first three words ("Alaska earthquake AI
+    finds the quakes people missed", "Alaska Army robot mules for Arctic cargo"), then the agency,
+    town or subject. Never the literary title, a teaser, a question, an exclamation or an
+    ellipsis, and no hashtag.
+  - `pinterest_description` is required, at most 500 characters, two or three natural sentences
+    on what the film shows, with the search words used once each (Alaska once or twice at most)
+    and no hashtags. `pinterest_alt_text` is at most 500 characters.
+  - Set `pinterest_cover_image_key_frame_time` to the whole second where the film's own art and
+    its hard number fill the frame, so the pin's cover reads as a designed vertical pin in the
+    feed, never a black or caption-only frame. Pinterest's own guide asks for 9:16 vertical video
+    with text overlay instead of title cards (create.pinterest.com/product-features/how-to-create-pins,
+    read December 6th, 2026), which the film already is.
+  - Pass the brand `pinterest_board_id` from the connected check. The helper reads the live board
+    list and saves the pin to one board by subject, by name, never by a written-down ID. Data
+    centers and land and permitting go to Alaska Data Centers. Power and the grid goes to Alaska
+    Power and Energy. Research and science, with maritime, ocean, fisheries and Arctic science, go
+    to Alaska Science and Ocean Tech. State policy, bills and the governor go to AI Policy in
+    Alaska. Agency spending, police and the Legislature's own purchases go to AI in Alaska
+    Government. Anything unclear stays on the brand board Alaska AI. It refuses any other board.
+  - The helper links the pin to this film's own page, https://alaskaaihq.com/watch/<run-slug>/,
+    which step 2b of Phase 7 publishes with the feed entry and records in
+    `out/dispatch/feed_entry.json` (with the subject the board comes from). Run step 2b before
+    Pinterest. When the watch page could not be built the pin links to the film's topic page, and
+    only with no record at all to the films page. Send no other link.
 - **Telegram**: the caption, at most 1,024 characters (UTF-16 units), aim for 300 to 700. The first
   line is the headline, the news in one plain sentence. The helper sets it in bold (HTML parse mode),
   so write plain text with no `<`, `>` or `&` (write "and"), and no markup of your own. Then a blank
@@ -1684,7 +1705,10 @@ breaks a house rule.
    lead keys this film tells, e.g. record:deed-ai-ready-minecraft-licenses,bill:34-sb-2>"]`. Topic,
    entities and covers are how alaskaaihq.com/coverage.json knows what this film covered, so the
    trackers stop listing it as new. It prepends the entry to
-   docs/videos/videos.json in Talonsturgill/alaskaaicarousels and pushes it (idempotent by --id).
+   docs/videos/videos.json in Talonsturgill/alaskaaicarousels, writes the film's own page
+   docs/watch/<run-slug>/ with the site's generator in the same push, and pushes it (idempotent by
+   --id). It records what went out in `out/dispatch/feed_entry.json`, which the Pinterest pin reads
+   for its link and board.
    If it exits non-zero, do NOT block or roll back delivery, but surface the failure in the draft's
    note so the owner knows the site feed is stale and why.
 3. **THE COST REPORT, THEN THE EMAIL.** `python3 scripts/run_cost.py report --run-id <date>`, then
