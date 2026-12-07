@@ -168,8 +168,8 @@ const TrayTop: React.FC<{x: number; y: number; w?: number; h?: number; label: st
 );
 
 /** the agenda memo, seen from above: title, the not-to-exceed line, two typed names, a DECEMBER 1ST tab. */
-const Memo: React.FC<{x: number; y: number; s?: number; rot?: number; boxes?: number[]; torn?: number; circle?: number}> =
-({x, y, s = 1, rot = 0, boxes, torn = 0, circle = 0}) => (
+const Memo: React.FC<{x: number; y: number; s?: number; rot?: number; boxes?: number[]; torn?: number; circle?: number; under?: number}> =
+({x, y, s = 1, rot = 0, boxes, torn = 0, circle = 0, under = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <ContactShadow cx={8} cy={196} rx={170} ry={16} opacity={0.3} />
     <path d={`M -160 -190 H 160 V ${torn ? 120 : 190} ${torn ? 'L 130 132 L 100 118 L 70 134 L 40 120 L 10 133 L -20 119 L -50 134 L -80 120 L -110 132 L -140 121 L -160 128' : 'H -160'} Z`}
@@ -198,6 +198,7 @@ const Memo: React.FC<{x: number; y: number; s?: number; rot?: number; boxes?: nu
         </g>
       );
     })}
+    {boxes && !torn && under > 0.01 && <path d="M -150 182 C -60 176, 40 188, 150 179" fill="none" stroke={C.oxblood} strokeWidth={6} strokeLinecap="round" strokeDasharray={310} strokeDashoffset={310 * (1 - under)} />}
   </g>
 );
 
@@ -434,8 +435,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
         {/* the cross-section of the CAPITAL FUND tray, read like strata: the ledger is its floor */}
         {xs > 0.02 && (
           <g opacity={xs} transform={`translate(540 1080) scale(1 ${0.2 + 0.8 * xs}) translate(-540 -1080)`}>
-            <rect x={-40} y={420} width={1160} height={900} fill="#8FA69D" />
-            <g><clipPath id="xswin"><rect x={60} y={440} width={960} height={250} rx={6} /></clipPath><g clipPath="url(#xswin)"><DuskBand y0={440} y1={690} f={f} /></g><rect x={60} y={440} width={960} height={250} rx={6} fill="none" stroke={INK} strokeWidth={8} /></g>
+            <rect x={-40} y={700} width={1160} height={620} fill="#A8A9A2" />
             <rect x={-40} y={1180} width={1160} height={140} fill={C.laminate} stroke={INK} strokeWidth={6} />
             <path d="M 150 1180 V 760 M 930 1180 V 760" stroke={INK} strokeWidth={10} strokeLinecap="round" />
             <path d="M 150 1180 V 760 M 930 1180 V 760" stroke={C.wire} strokeWidth={5} strokeLinecap="round" />
@@ -937,9 +937,9 @@ const S4: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={cam} bg="#5E412F" grade={{warmth: 0.04, vignette: 0.16}} overlay={<>
       <Plate x={540} text="EVERY FLIGHT · WILL BE REPORTED" y={1250} size={30} tone="dark" p={ease(f, t14, 6) * (1 - clamp01((f - t15) / 6))} />
-      {f > t15 && <Plate x={540} text="PUBLIC DASHBOARD · PROMISED" y={1250} size={32} p={ease(f, t15, 6) * (1 - clamp01((f - t16) / 6))} />}{/* plate-overlap-ok: sequenced */}
-      {f > t16 && <Plate x={540} text="THE MEMO · DECEMBER 1ST" y={1250} size={32} tone="dark" p={ease(f, t16, 6) * (1 - clamp01((f - t17) / 6))} />}{/* plate-overlap-ok: sequenced */}
-      {f > t17 && <Plate x={540} text="WHERE · HOW MANY" y={1250} size={34} tone="red" p={ease(f, t17, 5) * (1 - clamp01((f - t18) / 5))} />}{/* plate-overlap-ok: sequenced */}
+      {f > t15 && <Plate x={540} text="PUBLIC DASHBOARD · PROMISED" y={1250} size={32} p={ease(f, t15, 6) * (1 - clamp01((f - t16 + 6) / 6))} />}{/* plate-overlap-ok: sequenced */}
+      {f > t16 && <Plate x={540} text="THE MEMO · DECEMBER 1ST" y={1250} size={32} tone="dark" p={ease(f, t16, 6) * (1 - clamp01((f - t17 + 6) / 6))} />}{/* plate-overlap-ok: sequenced */}
+      {f > t17 && <Plate x={540} text="WHERE · HOW MANY" y={1250} size={34} tone="red" p={ease(f, t17, 5) * (1 - clamp01((f - t18 + 5) / 5))} />}{/* plate-overlap-ok: sequenced */}
       {f > t18 && <Plate x={540} text="WHEN · NOT IN THE MEMO" y={1250} size={32} tone="red" p={ease(f, t18, 5)} />}{/* plate-overlap-ok: sequenced */}
     </>}>
       <SVG>
@@ -1004,19 +1004,12 @@ const S4: React.FC<SceneProps> = ({p}) => {
         })()}
         {/* the memo slides out from under the binder edge; its boxes stamp on the words */}
         {memoIn > 0.01 && (
-          <g transform={`translate(${lerp(1300, 800, memoIn) + 70 * easeIO(f, b(17) - 8, 22)} ${928 - tear * 40 + 30 * jolt - 52 * easeIO(f, b(17) - 8, 22)}) scale(${1 + 0.22 * easeIO(f, b(17) - 8, 22)})`}>
+          <g transform={`translate(${lerp(1300, 800, memoIn) - 40 * easeIO(f, b(17) - 8, 22)} ${928 + 30 * jolt - 52 * easeIO(f, b(17) - 8, 22)}) scale(${1 + 0.22 * easeIO(f, b(17) - 8, 22)})`}>
             <HeldProp f={f} px={0} py={200} w={340} h={400} kind="rest" sheen={0} seed={9}>
-              <Memo x={0} y={0} s={0.9} rot={-3} boxes={tear > 0 ? undefined : boxes} torn={tear > 0 ? 1 : 0} />
+              <Memo x={0} y={0} s={0.9} rot={-3} boxes={tear > 0 ? undefined : boxes} torn={tear > 0 ? 1 : 0} under={clamp01((f - (b(17) + 2)) / 16)} />
             </HeldProp>
           </g>
         )}
-        {/* beat 17: an oxblood pencil loop draws on around the empty lines of the memo, left to right, and stays */}
-        {memoIn > 0.5 && tear < 0.05 && (() => {
-          const d = clamp01((f - (b(17) + 3)) / 18);
-          if (d <= 0.01) return null;
-          const len = 1400;
-          return <path d="M 600 1010 C 640 940, 1010 930, 1040 1000 C 1066 1070, 700 1100, 620 1060 C 580 1040, 590 1000, 640 985" fill="none" stroke={C.oxblood} strokeWidth={9} strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - d)} opacity={0.9} />;
-        })()}
         {tear > 0 && tear < 0.97 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
           <LooseBox key={i} label={lab} x={650 - 94 + i * 94 + tear * (i - 1) * 80 - tear * 60} y={1040 - tear * 800 - i * 30 * tear} rot={(i - 1) * 24 * tear + 8 * Math.sin(f / 6 + i)} s={0.9 + 0.5 * tear} />
         ))}
@@ -1038,7 +1031,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const circle = f > tMoney ? 1 + 0.4 * Math.sin(Math.PI * clamp01((f - tMoney) / 14)) : 1;
   const podX = 540, podY = 1180;
   const petY = lerp(380, podY - 160, desc);
-  const cam = (fr: number): Cam => ({z: 1.06 - 0.04 * clamp01(fr / Math.max(1, dur)), fx: 540, fy: 1000});
+  const cam = (fr: number): Cam => ({z: 1.06 - 0.04 * clamp01(fr / Math.max(1, dur)) + 0.16 * easeIO(fr, dur, 380), fx: 540, fy: 1060});
   return (
     <Frame p={p} cam={cam} bg={C.plum} grade={{warmth: 0.08, vignette: 0.2, bloom: 0.05}} overlay={<>
       <Plate x={540} text="UP TO $50,000 · ASKED FOR" y={1250} size={32} tone="dark" p={ease(f, t19, 6)} />
@@ -1137,7 +1130,7 @@ export const Ep1207: React.FC<Props> = ({captions: cues = [], scenes, beats, kic
         {credits && (
           <Sequence name="CREDITS" from={end} durationInFrames={credits.frames}>
             <EndCredits data={credits} durationInFrames={credits.frames}
-              backdrop={<Sequence from={-slots[slots.length - 1].dur}><Shot n={SHOT_ORDER[slots.length - 1]} from={slots[slots.length - 1].from} dur={slots[slots.length - 1].dur} beats={bs} kicks={kicks} /></Sequence>} />
+              backdropDim={0.42} backdrop={<Sequence from={-slots[slots.length - 1].dur}><Shot n={SHOT_ORDER[slots.length - 1]} from={slots[slots.length - 1].from} dur={slots[slots.length - 1].dur} beats={bs} kicks={kicks} /></Sequence>} />
           </Sequence>
         )}
       </AbsoluteFill>
