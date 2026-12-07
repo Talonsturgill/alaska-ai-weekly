@@ -1,0 +1,79 @@
+{
+ "_spec": "Caption fixes made after publishing. Written only by scripts/caption_audit.py.",
+ "actions": [
+  {
+   "at": "2026-12-07T08:44:58+00:00",
+   "platform": "threads",
+   "post": "18111729230378003",
+   "posted": "2026-12-06T23:45:49.871Z",
+   "fixes": [
+    "moved the source line out of the post text"
+   ],
+   "blocks": [],
+   "action": "not-editable",
+   "note": "threads posts cannot be edited after they publish"
+  },
+  {
+   "at": "2026-12-07T08:44:58+00:00",
+   "platform": "facebook",
+   "post": "2003130316607965_1183015564692240",
+   "posted": "2026-12-06T23:45:13.374Z",
+   "fixes": [
+    "moved the source line out of the post text"
+   ],
+   "blocks": [],
+   "action": "edit-failed",
+   "note": "no Page post on Facebook carries this caption, so nothing was edited"
+  },
+  {
+   "at": "2026-12-07T08:45:02+00:00",
+   "platform": "linkedin",
+   "post": "urn:li:ugcPost:7535436676572164096",
+   "posted": "2026-12-06T20:15:11.337Z",
+   "fixes": [
+    "moved the source line out of the post text",
+    "moved a bare link out of the post text"
+   ],
+   "blocks": [],
+   "action": "edited",
+   "note": "Nine incoming governors support pausing new data center development, and Alaska's governor-elect is one of them. A December 1 Alston & Bird advisory names Texas, Georgia, Ohio, Michigan, New Mexico, Alaska, Kansas, Maine and Wisconsin. Analysts it cites estimate those pledges could affect as much as 45 percent of the planned US data center pipeline. Twelve states lean toward conditions rather than a pause.\n\nIn Alaska, Governor-elect Jonathan Kreiss-Tomkins takes office December 7. He campaigned on a moratorium on new data centers until the Legislature passes comprehensive regulation, with local approval required.\n\nFor developers, utilities and communities weighing projects here, the 2027 session is where the terms get set."
+  },
+  {
+   "at": "2026-12-07T08:45:06+00:00",
+   "platform": "linkedin",
+   "post": "urn:li:ugcPost:7535425405718134784",
+   "posted": "2026-12-06T19:30:40.026Z",
+   "fixes": [
+    "joined the opening lines so the first 250 characters read as one paragraph"
+   ],
+   "blocks": [],
+   "action": "edited",
+   "note": "A December 1st call for the Army's Alaska division seeks robots that haul supplies over snow. The right test is in the fine print. Robots will be judged on the mission, not on autonomy alone. A Defense Department innovation hub in Minnesota posted the notice in coordination with the 11th Airborne, the Army's division in Alaska. It asks for robotic mules, small ground robots, powered cargo sleds and trailers that follow a snowmobile or utility vehicle.\n\nThe notice says current ways of moving supplies to soldiers on foot across snow can impose substantial physical demands on them.\n\nRemote-controlled, supervised and fully autonomous machines are all eligible. The notice's words are mission performance rather than autonomy level alone. Measures may include payload delivered, route completion and how often an operator has to step in.\n\nA robot that needs a person to free it again and again hasn't lightened anyone's load. Autonomy can still earn credit, through fewer interventions and more cargo delivered.\n\nThe field assessment is planned for March 2027 at Camp Ripley in Minnesota. The notice itself says Camp Ripley's winter gives relevant evidence but won't be represented as a substitute for Arctic testing. It's an early assessment and not a commitment to buy anything. Responses are due December 14th.\n\nA robot that only passes in Minnesota hasn't earned Alaska yet. The notice doesn't say where an Arctic test could happen, if one happens at all.\n\nIf you've hauled a load across Alaska snow, what would you want a robot judged on first?\n\n#Alaska #Robotics #AutonomousVehicles #Arctic #DefenseInnovation"
+  },
+  {
+   "at": "2026-12-07T08:45:09+00:00",
+   "platform": "linkedin",
+   "post": "urn:li:ugcPost:7535402717830328320",
+   "posted": "2026-12-06T18:00:30.370Z",
+   "fixes": [
+    "joined the opening lines so the first 250 characters read as one paragraph"
+   ],
+   "blocks": [],
+   "action": "edited",
+   "note": "Alaska's Medicaid approval RFP prints the vendor's automation incentive as (Manual Rate-Automated Rate)*0.25. The state chose Telligen on September 4th. An automated decision can cost at most 50% of a manual one. The incentive only covers requests automated during operations. An automatic denial that needs a person's follow-up counts as manual only.\n\nThe record runs from Telligen's selection through FY2025's counts by type and both rules to five bids and what's unpublished.\n\nThe state plans to automate travel first. In FY2025 that lane held 77,540 authorizations, each one somebody's trip to care. 1,862 were denied.\n\nIf your trip were in that queue, what would you want the state to count and publish before the first automatic decision?\n\n#AlaskaMedicaid #MedicaidTravel #AlaskaGovTech"
+  },
+  {
+   "at": "2026-12-07T08:45:11+00:00",
+   "platform": "linkedin",
+   "post": "urn:li:ugcPost:7535391377661161472",
+   "posted": "2026-12-06T17:15:11.124Z",
+   "fixes": [
+    "moved a bare link out of the post text"
+   ],
+   "blocks": [],
+   "action": "edited",
+   "note": "Alaska's next governor takes office Monday with an AI agenda already on paper and agencies, vendors and AI companies doing business in the state should read it closely. Governor-elect Jonathan Kreiss-Tomkins is sworn in December 7 in Sitka. His campaign platform, released July 23, calls for\n\n• Holding AI companies liable in Alaska courts for harms their products cause\n• A ban on deepfakes\n• Disclosure of AI in political ads\n• A crackdown on AI fraud and voice cloning aimed at kids and seniors\n• Protections for children against harmful AI content\n• A human behind every state decision\n\nOn data centers he backs a moratorium on new projects until the Legislature passes comprehensive regulation, with local approval required and no rate increases or subsidies carried by Alaskans.\n\nFor agencies and vendors that put AI into public services, \"a human behind every state decision\" is the line to watch this session."
+  }
+ ],
+ "pending_comments": {}
+}
