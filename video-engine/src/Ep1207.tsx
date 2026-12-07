@@ -539,7 +539,7 @@ const Console: React.FC<{f: number; p: SP; press: number; bank: number; trailK: 
     <rect x={-40} y={0} width={1160} height={1100} fill={C.graphite} />
     <rect x={40} y={20} width={300} height={90} rx={6} fill="#3B4A58" stroke={INK} strokeWidth={4} />
     <rect x={40} y={20} width={300} height={90} rx={6} fill="#8FB4D0" opacity={0.22} />
-    <Lab text="RTCC" x={500} y={60} size={24} fill="#3A4048" ink={C.cream} />
+    <Lab text="RTCC" x={110} y={150} size={24} fill="#3A4048" ink={C.cream} />
     {/* the monitor: a street grid; the drone's trail draws BEHIND it */}
     <g transform="translate(640 30)">
       <rect x={-10} y={-10} width={360} height={230} rx={10} fill="#1C2026" stroke={INK} strokeWidth={sw} />
