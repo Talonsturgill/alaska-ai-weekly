@@ -169,7 +169,39 @@ def live_caption(send, platform, post_id):
     return None
 
 
+LI_HASHTAG = re.compile(r'\{hashtag\|\\?#\|([^}]*)\}')
+LI_ESCAPE = re.compile(r'\\([\\()*_#\[\]{}|<>~@])')
+
+
+def plain_linkedin(text):
+    """LinkedIn's read-back as the text we send: {hashtag|\\#|X} is #X, and \\( is (."""
+    return LI_ESCAPE.sub(r'\1', LI_HASHTAG.sub(r'#\1', text or ''))
+
+
+def live_lookup(send, cache, platform, post_id, caption):
+    """The post as it reads on the network now: (id, caption), or (None, None) when not seen.
+
+    History keeps the caption as first sent, so a post that was fixed later still reads broken
+    there (found Dec 7th, 2026: two LinkedIn posts fixed on Dec 6th were flagged again). Judge
+    LinkedIn and Facebook by what is live."""
+    if platform not in ('linkedin', 'facebook'):
+        return None, None
+    if platform not in cache:
+        cache[platform] = media(send, platform)
+    want = (caption or '').strip()
+    for item in cache[platform]:
+        pid = str(item.get('id') or '')
+        if pid == post_id or (platform == 'facebook' and (
+                pid.endswith('_' + post_id) or (want and (item.get('caption') or '').strip() == want))):
+            text = item.get('caption') or ''
+            return pid, plain_linkedin(text) if platform == 'linkedin' else text
+    return None, None
+
+
 def audit_live(send, ledger, since, apply, skip, report):
+    cache = {}
+    # A network we can't read back keeps its history caption, so don't edit the same post twice.
+    edited = {a.get('post') for a in ledger['actions'] if a.get('action') == 'edited'}
     for item in history(send, since):
         when = parse_time(item.get('upload_timestamp'))
         platform = item.get('platform')
@@ -186,6 +218,11 @@ def audit_live(send, ledger, since, apply, skip, report):
                 if apply:
                     ledger['pending_comments'].pop(item['job_id'], None)
         if is_story(platform, item.get('media_type'), caption):
+            continue
+        live_id, live_text = live_lookup(send, cache, platform, post_id, caption)
+        if live_id is not None:
+            caption = live_text
+        elif platform in ('x', 'telegram') and post_id in edited:
             continue
         kind = KINDS.get(str(item.get('media_type', '')).lower(), 'photos')
         result = check(platform, caption, kind)
@@ -206,8 +243,8 @@ def audit_live(send, ledger, since, apply, skip, report):
         if platform not in EDIT_FIELD:
             act('not-editable', note=platform + ' posts cannot be edited after they publish')
             continue
-        target = post_id
-        if platform == 'facebook':
+        target = live_id or post_id
+        if platform == 'facebook' and not live_id:
             # History gives a Reel or photo its media id. Editing that id answers success and
             # leaves the Page post's text as it was (found Dec 6th, 2026), so edit the Page post.
             target = facebook_post(send, caption, post_id)
@@ -227,6 +264,8 @@ def audit_live(send, ledger, since, apply, skip, report):
             act('edit-failed', note='HTTP %d %s' % (status, json.dumps(data)[:300]))
             continue
         live = live_caption(send, platform, target)
+        if live is not None and platform == 'linkedin':
+            live = plain_linkedin(live)
         if live is not None and (check(platform, live, kind).fixes or check(platform, live, kind).blocks):
             act('edit-failed', note='the edit answered success but the live post still breaks a rule')
             continue
@@ -379,6 +418,26 @@ def self_test():
     run(apply=True, send=send, now=now)
     assert not [c for c in calls if c[1] == '/uploadposts/comments/create'], calls
     assert json.loads(LEDGER.read_text())['pending_comments'] == {}
+
+    # History keeps the first caption. A post already fixed live is not edited again (Dec 7th, 2026).
+    hist['history'] = [
+        {'platform': 'linkedin', 'platform_post_id': 'urn:li:share:3', 'profile_username': USER,
+         'success': True, 'media_type': 'photo', 'upload_timestamp': '2026-12-06T21:30:00Z',
+         'post_caption': full + '\n\nhttps://alaskaaihq.com'},
+        {'platform': 'telegram', 'platform_post_id': '13', 'profile_username': USER, 'success': True,
+         'media_type': 'text', 'upload_timestamp': '2026-12-06T21:30:00Z',
+         'post_caption': full + '\n\nFollow for an AI story every day.'},
+    ]
+    live_media.append({'platform': 'linkedin', 'id': 'urn:li:share:3',
+                       'caption': full + ' {hashtag|\\#|Alaska} \\(and more\\)'})
+    ledger = json.loads(LEDGER.read_text())
+    ledger['actions'].append({'post': '13', 'platform': 'telegram', 'action': 'edited'})
+    LEDGER.write_text(json.dumps(ledger))
+    calls.clear()
+    report = run(apply=True, send=send, now=now)
+    assert not [c for c in calls if c[0] != 'GET'], calls
+    assert report == [], report
+    assert plain_linkedin('A {hashtag|\\#|Alaska} \\(x\\)\\*2') == 'A #Alaska (x)*2'
     print('caption_audit self-test OK')
 
 
