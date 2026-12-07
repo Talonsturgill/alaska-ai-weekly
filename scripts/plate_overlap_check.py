@@ -124,8 +124,20 @@ def plates(body, base_line):
         h = size + 24 + (n - 1) * (size + 10)
         yy = min(y, CAP_GUARD - h / 2)
         line = base_line + body[:m.start()].count("\n")
-        out.append((line, (x - wide / 2, yy - h / 2, x + wide / 2, yy + h / 2), texts[0][:34]))
+        sq = SEQ.search(blk)
+        out.append((line, (x - wide / 2, yy - h / 2, x + wide / 2, yy + h / 2), texts[0][:34],
+                    (sq.group(1), int(sq.group(2))) if sq else None))
     return out
+
+
+# SEQUENCED BY CONSTRUCTION (machine pass 2026-12-07; queue plateseq-entrance-around). Two plates whose
+# opacity is lib/plateseq's plateSeq(f, SAME, i) and plateSeq(f, SAME, j), i != j, never share a frame:
+# each retires a gap before the next lands. They need no plate-overlap-ok comment.
+SEQ = re.compile(r"\bp=\{\s*plateSeq\(\s*\w+\s*,\s*([A-Za-z_$][\w$]*)\s*,\s*(\d+)\b")
+
+
+def sequenced(a, b):
+    return a is not None and b is not None and a[0] == b[0] and a[1] != b[1]
 
 
 def intersect(a, b, pad=2.0):
@@ -143,8 +155,8 @@ def check(path):
         ps = plates(body, base)
         for i in range(len(ps)):
             for j in range(i + 1, len(ps)):
-                (li, bi, ti), (lj, bj, tj) = ps[i], ps[j]
-                if not intersect(bi, bj):
+                (li, bi, ti, si), (lj, bj, tj, sj) = ps[i], ps[j]
+                if not intersect(bi, bj) or sequenced(si, sj):
                     continue
                 if OK in lines[li] or OK in lines[lj]:
                     continue
@@ -292,7 +304,21 @@ def _self_test():
           "const S2 = () => <Frame p={p} cam={(f) => ({z: f > 3 ? 1.2 : 1, fx: 540, fy: 960})}><Lab text=\"C\" /></Frame>;\n")
     got = plates_in_camera(ep)
     ok = got == [2]
-    print(f"plate_overlap_check self-test: {'PASS' if ok else 'FAIL'} (plates in the camera layer at {got}, expected [2])")
+    import tempfile
+    seq = ("const S1: React.FC<SceneProps> = ({p}) => {\n  const T = [10, 20];\n  return <g>\n"
+           "  <Plate y={1250} text=\"FIRST PLATE\" p={plateSeq(f, T, 0)} />\n"
+           "  <Plate y={1250} text=\"SECOND PLATE\" p={plateSeq(f, T, 1)} />\n"
+           "  <Plate y={1250} text=\"HAND PLATE\" p={ease(f, 30, 6)} />\n  </g>;\n};\n")
+    with tempfile.NamedTemporaryFile("w", suffix=".tsx", delete=False) as fh:
+        fh.write(seq)
+    try:
+        hits = [(a, b) for _p, a, b, *_r in check(fh.name)]
+    finally:
+        os.remove(fh.name)
+    ok_seq = hits == [(4, 6), (5, 6)]
+    ok = ok and ok_seq
+    print(f"plate_overlap_check self-test: {'PASS' if ok else 'FAIL'} (plates in the camera layer at {got}, expected [2]; "
+          f"overlaps {hits}, expected the hand plate against both sequenced ones and not the plateSeq pair)")
     return 0 if ok else 1
 
 

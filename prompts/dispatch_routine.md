@@ -1658,6 +1658,12 @@ semicolon, an em/en dash, a sentence starting with "But", first person outside a
 hashtag count outside 3 to 5, commas over 4.9 per 100 words, "cannot", a non-ordinal date, any URL,
 and any sources or credit line in the body). GATE B: editor then scorer vs
 config/linkedin_caption_rubric.yaml (ship 8.5, zero hard_fails). Loop until both pass.
+THE EDITOR READS EVERY ROUND BEFORE ITS SCORER (12-07: the caption cleared round 5, then the film
+editor hard-blocked a definition beside a vendor claim and a close that contradicted c17). Give the
+editor post.txt and claims.json; it writes `out/dispatch/editor_caption.json` {"ship", "findings"}
+checking every sentence against the claim it rests on (verbs, scope, who acts, adjacency); apply its
+fixes, then `python3 scripts/caption_rounds.py editor-stamp`. `record` refuses a round the editor
+has not read, and `verify` refuses a final post.txt edited after its last read.
 BEFORE the first draft, run `python3 scripts/caption_rounds.py brief` and write its Hook pattern
 and its three lowest shipped criteria into that draft (10-31, 11-01 and 11-02 each cleared 8.5 by
 hundredths, on a hashtag or readability round a first draft could have done). Archive the final

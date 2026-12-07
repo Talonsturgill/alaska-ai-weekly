@@ -4220,3 +4220,10 @@ Digest: 14 films, 42 cards, Motion the lowest axis on 33 of 42. Shipped and veri
 - Panel: cut 13 median 7.23 (7.01, 7.23, 7.44), bar 7.0, no hard blockers. Seat 1 alone ran 6.68 to 7.01 over eight rounds. Flow critic said revise (shot 4 staging, dashboard plant), editor hard-blocked caption lines only.
 - In-run: Ep1207 scenes; panel fixes across cuts (hard cut for a ghosted crossfade, the pilot rig and fist, a sliding pod lid, the records room light, the radio-signal tether, the seated memo, sequenced plates, a live credits push). Caption round 5 (8.48) shipped with the editor's accuracy edits after the cap.
 - Queued for the machine pass: 5 (gate0-critic-rounds repeat 18, static-credits-dead-tail repeat 2, held-solve-absorbs-scale, plateseq-entrance-around repeat 1, caption-editor-before-gate-b).
+
+## 2026-12-07 weekly machine pass
+- Engine advance: lib/plateseq.ts (plateSeq retires each plate before the next lands, entranceAround centres entrances on the beat), plate_overlap_check reads plateSeq pairs as sequenced, PlateSeqLook look-dev. Queue plateseq-entrance-around (repeat 1).
+- held_beat_check remedies now say a scale or slide of the largest object is solved out as camera and name a draw-on inside the beat window (held-solve-absorbs-scale).
+- caption_rounds.py editor-stamp: Gate B rounds need the editor's ship verdict bound to post.txt and claims.json, and verify refuses a post edited after its last read (caption-editor-before-gate-b).
+- Verified by the orchestrator: tsc, tests/test_plateseq.py with the label and geometry tests (25 passed), plate_overlap_check self-test and Ep1207, asset_index --check, held_beat_check --self-test, caption_rounds --self-test, runbook_check.
+- Escalated to the owner: static-credits-dead-tail (the 10 s credits floor on under-a-minute films), gate0-critic-rounds. Queued: faced-asset-lint-at-registration, test-build-evidence-clock-needs-scratch.

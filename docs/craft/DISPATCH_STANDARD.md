@@ -1015,3 +1015,8 @@ Whole-mix loudness is not a voice-to-background measurement.
 - Scaling or sliding the biggest prop on a bookend beat is solved out as camera. Time a draw-on inside the beat's 8-frame window.
 - A seated prop stays seated: no lift on a jolt or tear, and keep its tab 60 px inside the frame edge at the scale it reaches.
 - Never set a definition from the policy beside a vendor's AI claim in the caption; say which is which.
+
+### 2026-12-07 weekly machine pass
+- **Plates that share one spot are a `plateSeq`** (lib/plateseq.ts): `const T = [b(15), b(16), b(17)]` and `p={plateSeq(f, T, i)}` on each, the same starts and opts on every plate. Each is gone a frame before the next lands, so the hand retire arithmetic and its plate-overlap-ok comment go; `{around: true}` centres every entrance on its beat for the strip window.
+- **held_beat_check's remedies now say the largest object's scale or slide is camera to the solve** (a 3 percent scale of a prop over half the frame reads under 1 percent solved). Draw something on, or travel a second object, inside [beat, beat + 7].
+- **Gate B's editor reads every round before its scorer**: `caption_rounds.py editor-stamp` after the editor's claims read, and `record` refuses a round without one.

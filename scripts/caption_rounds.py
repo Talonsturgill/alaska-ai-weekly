@@ -18,9 +18,20 @@ offender). Gate B scored 8.16, 8.34, 8.06 (10-09), 8.12 to 8.57 over five rounds
    shortfall. At the cap, with zero hard fails, it says STOP and names the best round to ship, and
    the email discloses that card. Hard fails are never capped: they are fixed or nothing ships.
 
+THE EDITOR READS BEFORE THE SCORER (machine pass 2026-12-07; queue caption-editor-before-gate-b). On
+12-07 the caption cleared round 5 at 8.48, and only then did the film editor read it against the claims
+and hard-block it: a definition (c12) set beside a vendor AI claim (c20), "still requires" reading as
+APD drones flying themselves, a closing line contradicting c17. Gate B always said "editor then
+scorer", and nothing checked the order, so accuracy was first read after the cap. Now `record`
+refuses a round whose post.txt (and claims.json) the editor has not read: the editor writes
+out/dispatch/editor_caption.json {"ship": true|false, "findings": [...]} after reading post.txt
+against claims.json, `editor-stamp` binds a ship verdict to the sha256 of both, and every recorded
+round must carry one. `verify` asks the same of the final post.txt, so an edit after the cap is read too.
+
 It changes no threshold. `rubric.ship_threshold` and `max_revision_cycles` are read from
 config/linkedin_caption_rubric.yaml and never written.
 
+    python3 scripts/caption_rounds.py editor-stamp   # after the editor's claims read, BEFORE each scorer
     python3 scripts/caption_rounds.py record --card out/dispatch/caption_card.json   # after each scorer card
     python3 scripts/caption_rounds.py status       # the target, the diff for the next scorer, STOP or GO
     python3 scripts/caption_rounds.py brief        # BEFORE the first draft: Hook pattern + lowest criteria
@@ -43,6 +54,8 @@ import tempfile
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 RUBRIC = os.path.join(REPO, "config", "linkedin_caption_rubric.yaml")
 POST = os.path.join(REPO, "out", "dispatch", "post.txt")
+EDITOR = os.path.join(REPO, "out", "dispatch", "editor_caption.json")
+CLAIMS = os.path.join(REPO, "out", "dispatch", "claims.json")
 LEDGER = os.path.join(REPO, "out", "dispatch", "caption_rounds.json")
 
 
@@ -135,11 +148,51 @@ def decide(data, thr, cap, weights):
                f"(scored {last['scores'][t]:.2f}, weight {weights[t]}). Leave the other lines alone.")
 
 
-def record(card_path, post=POST, ledger=LEDGER, rubric=RUBRIC):
+def _sha_file(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest() if os.path.exists(path) else None
+
+
+EDITOR_REMEDY = ("give the editor agent post.txt and claims.json, have it write out/dispatch/editor_caption.json "
+                 "{\"ship\": true|false, \"findings\": [{\"line\": \"...\", \"claim\": \"c..\", \"risk\": \"...\", "
+                 "\"fix\": \"...\"}]}, apply its fixes, then run `caption_rounds.py editor-stamp`")
+
+
+def editor_stamp(post=POST, ledger=LEDGER, editor=EDITOR, claims=CLAIMS):
+    """Bind the editor's ship verdict to the current post.txt and claims.json. (0, msg) or (1, msg)."""
+    try:
+        rec = json.load(open(editor))
+    except (OSError, ValueError):
+        return 1, f"editor-stamp: no editor verdict at {editor}. {EDITOR_REMEDY}"
+    if rec.get("ship") is not True:
+        return 1, f"editor-stamp: the editor's verdict is ship {rec.get('ship')!r}; fix its findings and read again"
+    if not os.path.exists(post):
+        return 1, f"editor-stamp: {post} is missing"
+    if os.path.getmtime(editor) < os.path.getmtime(post):
+        return 1, ("editor-stamp: post.txt changed after the editor's verdict was written; a rewrite the editor "
+                   f"has not read is not stamped. {EDITOR_REMEDY}")
+    data = load(ledger)
+    read = {"post": _sha_file(post), "claims": _sha_file(claims)}
+    reads = data.setdefault("editor_reads", [])
+    if read not in reads:
+        reads.append(read)
+    save(data, ledger)
+    return 0, f"editor-stamp: the editor's ship verdict is bound to post.txt {read['post'][:12]}"
+
+
+def editor_read(data, text, claims=CLAIMS):
+    """True when this exact caption text was stamped by the editor against the current claims."""
+    want = {"post": hashlib.sha256(text.encode()).hexdigest(), "claims": _sha_file(claims)}
+    return want in data.get("editor_reads", [])
+
+
+def record(card_path, post=POST, ledger=LEDGER, rubric=RUBRIC, claims=CLAIMS):
     thr, cap, weights = rubric_numbers(rubric)
     card = json.load(open(card_path))
     text = open(post).read()
     data = load(ledger)
+    if not editor_read(data, text, claims):
+        raise ValueError(f"refused: the editor has not read this post.txt against claims.json, and Gate B is "
+                         f"editor THEN scorer (12-07 cleared the bar before the editor's first read). {EDITOR_REMEDY}")
     scores = card_scores(card, weights)
     r = {"sha": hashlib.sha256(text.encode()).hexdigest(), "text": text, "scores": scores,
          "total": total(scores, weights), "hard_fails": list(card.get("hard_fails") or [])}
@@ -179,7 +232,7 @@ def status(ledger=LEDGER, rubric=RUBRIC, post=POST):
 CARD = os.path.join(REPO, "out", "dispatch", "caption_score.json")
 
 
-def verify(card_path=CARD, ledger=LEDGER, rubric=RUBRIC):
+def verify(card_path=CARD, ledger=LEDGER, rubric=RUBRIC, post=POST, claims=CLAIMS):
     """THE FINAL CARD MUST BE A ROUND THE LEDGER SAW (machine pass 2026-11-13; queue:
     caption-scorer-hair-under-bar, repeat 5). 11-11 and 11-13 each shipped a card reading "round 5
     of 5, below the bar" while caption_rounds.json held none and one round respectively, so the
@@ -192,7 +245,8 @@ def verify(card_path=CARD, ledger=LEDGER, rubric=RUBRIC):
     card = json.load(open(card_path))
     scores = card_scores(card, weights)
     tot = total(scores, weights)
-    rounds = load(ledger)["rounds"]
+    data = load(ledger)
+    rounds = data["rounds"]
     seen = [i + 1 for i, r in enumerate(rounds)
             if all(abs(r["scores"][n] - scores[n]) < 1e-6 for n in weights)]
     problems = []
@@ -202,6 +256,9 @@ def verify(card_path=CARD, ledger=LEDGER, rubric=RUBRIC):
     if tot < thr and not card.get("hard_fails") and len(rounds) < cap:
         problems.append(f"the card ships below the {thr} bar but the ledger recorded {len(rounds)} of the "
                         f"{cap} rounds the STOP rule needs; record each round, then follow status's target")
+    if os.path.exists(post) and not editor_read(data, open(post).read(), claims):
+        problems.append("the editor has not read the final post.txt against claims.json (an edit after the last "
+                        f"stamped round counts); {EDITOR_REMEDY}")
     if problems:
         return 1, "caption_rounds verify: FAIL\n  " + "\n  ".join(problems)
     return 0, (f"caption_rounds verify: ok, the final card is round {seen[-1]} of {len(rounds)} recorded "
@@ -274,7 +331,15 @@ def _self_test():
     assert "HOOK PATTERN" in lines[1] and nm[-1] in lines[3], lines
     tmp = tempfile.mkdtemp()
     try:
-        post, ledger, card = (os.path.join(tmp, n) for n in ("post.txt", "rounds.json", "card.json"))
+        post, ledger, card, editor, claims = (os.path.join(tmp, n) for n in
+                                              ("post.txt", "rounds.json", "card.json", "editor.json", "claims.json"))
+        open(claims, "w").write('{"claims": [{"id": "c17"}]}')
+        import functools
+        rec_ = functools.partial(globals()["record"], claims=claims)
+
+        def stamp(ship=True):
+            json.dump({"ship": ship, "findings": []}, open(editor, "w"))
+            return editor_stamp(post, ledger, editor, claims)
         thr, cap, weights = rubric_numbers()
         assert thr == 8.5 and cap >= 1 and len(weights) == 7, (thr, cap, weights)
         names = list(weights)
@@ -288,15 +353,39 @@ def _self_test():
 
         def rnd(over, text, hard=()):
             open(post, "w").write(text)
+            assert stamp()[0] == 0
             score(over, hard)
-            return record(card, post, ledger)
+            return rec_(card, post, ledger)
+
+        # 12-07 (caption-editor-before-gate-b): no round is recorded on text the editor has not read
+        open(post, "w").write("unread")
+        score({})
+        try:
+            rec_(card, post, ledger)
+            raise AssertionError("a round the editor never read was recorded")
+        except ValueError as exc:
+            assert "editor has not read" in str(exc), exc
+        assert stamp(ship=False)[0] == 1, "a revise verdict must not stamp"
+        json.dump({"ship": True}, open(editor, "w"))
+        os.utime(post, (os.path.getmtime(editor) + 5,) * 2)
+        assert editor_stamp(post, ledger, editor, claims)[0] == 1, "a post rewritten after the verdict must not stamp"
+        os.utime(post, (os.path.getmtime(editor) - 5,) * 2)
+        assert stamp()[0] == 0
+        open(claims, "w").write('{"claims": [{"id": "c17", "requires": ["new"]}]}')
+        try:
+            rec_(card, post, ledger)
+            raise AssertionError("a claims edit after the editor's read was accepted")
+        except ValueError:
+            pass
+        open(claims, "w").write('{"claims": [{"id": "c17"}]}')
+        os.remove(ledger)
 
         # the 10-11 shape: Hook is the weighted shortfall; hashtags a little low too
         d = rnd({hook: 7.5, tags: 8.0, pov: 8.0}, "v1")
         assert d["rounds"][-1]["target"] == hook, d["rounds"][-1]["target"]
         # the 12-03 double record: the same card on the same text is refused and the ledger is unchanged
         try:
-            record(card, post, ledger)
+            rec_(card, post, ledger)
             raise AssertionError("a duplicate round was recorded")
         except ValueError as exc:
             assert "identical to round 1" in str(exc), exc
@@ -327,18 +416,21 @@ def _self_test():
         d = rnd({}, "ok")
         assert decide(d, thr, cap, weights)[0] == 0
         # verify: the final card must be a recorded round, and a below-bar card needs the full cap
-        assert verify(card, ledger)[0] == 0, verify(card, ledger)
+        assert verify(card, ledger, post=post, claims=claims)[0] == 0, verify(card, ledger, post=post, claims=claims)
+        open(post, "a").write(" edited after the cap")
+        code, msg = verify(card, ledger, post=post, claims=claims)
+        assert code == 1 and "final post.txt" in msg, msg
         os.remove(ledger)
         rnd({hook: 8.0}, "low")
-        code, msg = verify(card, ledger)
+        code, msg = verify(card, ledger, post=post, claims=claims)
         assert code == 1 and "below the" in msg, msg
         score({hook: 8.1})
-        code, msg = verify(card, ledger)
+        code, msg = verify(card, ledger, post=post, claims=claims)
         assert code == 1 and "not any round" in msg, msg
-        assert verify(os.path.join(tmp, "absent.json"), ledger)[0] == 0
+        assert verify(os.path.join(tmp, "absent.json"), ledger, post=post, claims=claims)[0] == 0
         print("caption_rounds self-test: PASS (target = largest weighted shortfall, held until it stalls twice; "
               f"STOP at the rubric's {cap} cycles with the best clean round; hard fails never capped; "
-              "a duplicate card on unchanged text refused; brief names the Hook pattern and the shipped cards' lowest criteria; verify refuses an unrecorded final card)")
+              "a duplicate card on unchanged text refused; no round on text the editor has not read; brief names the Hook pattern and the shipped cards' lowest criteria; verify refuses an unrecorded final card)")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -348,12 +440,16 @@ def main():
     if "--self-test" in sys.argv:
         return _self_test()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("action", choices=["record", "status", "brief", "verify"])
+    ap.add_argument("action", choices=["record", "status", "brief", "verify", "editor-stamp"])
     ap.add_argument("--card")
     a = ap.parse_args()
     try:
         if a.action == "brief":
             return brief()
+        if a.action == "editor-stamp":
+            code, msg = editor_stamp()
+            print(msg)
+            return code
         if a.action == "verify":
             code, msg = verify(a.card or CARD)
             print(msg)
