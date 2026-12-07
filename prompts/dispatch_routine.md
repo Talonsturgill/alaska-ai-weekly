@@ -76,8 +76,8 @@ with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`, never the truncati
 Keep YouTube title and description separate and respect current platform limits. An unavailable
 square cut is a format blocker, not permission to invent unreviewed media.
 
-Searchable YouTube titles and a follow line (owner, November 30th, 2026, asked for the brand to
-grow on every platform). Thirty days of analytics read that day: recent Alaska videos, most titled
+Searchable YouTube titles (owner, November 30th, 2026, asked for the brand to grow on every
+platform; the follow line that heading once named was retired December 3rd). Thirty days of analytics read that day: recent Alaska videos, most titled
 with the edition's literary title first, drew 8 to 46 YouTube views each. The Texas videos that drew
 most, about 700 to 1,200 each, named the subject plainly ("Who tightens the drill pipe now", "Arlington
 hunts water leaks from orbit"). Titles are one likely cause among several, so this is a test, read again
@@ -88,8 +88,10 @@ still fits. Example shape: "AI drone maps a Mat-Su swamp for flood crews · Past
 Never a teaser or a pun in place of the subject. The facts in it come from the verified
 claims only. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
 an end card with a line like "Follow for a new Alaska AI story every day" or any other follow
-for daily or weekly AI line. It makes the publication read like an automation. The upload
-helper strips any such line it finds.
+for daily or weekly AI line. It makes the publication read like an automation. Since December
+6th the caption gate refuses any such line at the dry run (follow us, follow for, follow along,
+subscribe for, hit follow, like and follow, "a new Alaska AI story every day"), so delete it from
+the copy where it was written and dry run again.
 
 LinkedIn organization tags (owner, November 30th, 2026). Before the LinkedIn dry run, tag the
 organizations the released LinkedIn post (`post.txt`) names so the post reaches their followers.

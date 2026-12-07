@@ -25,7 +25,11 @@ The rules, all the owner's own:
 2. No em dash, en dash, semicolon or colon in post text. A time is "8 a.m.", never "8:00".
 3. LinkedIn gets a full post, never a headline or the X copy. Its first 250 characters read
    as one paragraph, so the text above the fold has no line break.
-4. No "follow for an AI story every day" lines (December 3rd, 2026).
+4. No "follow for an AI story every day" lines (December 3rd, 2026). At publish time the gate
+   refuses one, so the writer that made it gets fixed (December 6th, 2026, after six Facebook
+   film posts at 0 views were traced to a follow line). Follow us, follow for, follow along,
+   subscribe for, hit follow, like and follow, and "a new Alaska AI story every day" all count.
+   The read-back audit still strips one from a post already live.
 5. The brand never says or hints how big the newsroom is or how the work gets done, never
    plays itself down and never uses slang (voice_mode.problems, December 5th and 6th, 2026).
 6. No link or domain in the post body. Links ride the first comment, a reply or a button.
@@ -76,9 +80,19 @@ SOURCE_LINE = re.compile(
     r'[^\n]{0,160}'
     r'|sources?[ \t]+(?-i:[A-Z])[^\n]{0,160}(?<![.!?]))$', re.I | re.M)
 SOURCE_TAIL = re.compile(r'[ \t]*\((?:' + SOURCE_WORDS + r')[ \t]*[.:\-–—][^)\n]*\)', re.I)
-_FOLLOW = r'follow\b(?:[ \t]+(?:us|@\S+|alaska[ .]?ai\S*))?[ \t]+(?:for|along)\b'
-FOLLOW_LINE = re.compile(r'^[ \t]*' + _FOLLOW + r'[^\n]*\n?', re.I | re.M)
-FOLLOW_SENTENCE = re.compile(r'(?<=[.!?])[ \t]+' + _FOLLOW + r'[^.!?\n]*[.!?]?', re.I)
+# A sentence that asks the reader to follow or subscribe, matched at the start of a sentence so a
+# news sentence like "Crews follow the river every day" or "Follow-up hearings are weekly" stays.
+FOLLOW_ASK = re.compile(
+    r'[ \t]*[(\[\'"\u201c\u2018]?[ \t]*(?:'
+    r'(?:hit|tap|smash|click|press)[ \t]+(?:the[ \t]+)?(?:follow|subscribe)\b'
+    r'|(?:(?:like|share|save|comment)[ \t]*(?:,|and|&)?[ \t]*){1,3}(?:and[ \t]+)?(?:follow|subscribe)\b'
+    r'|(?:follow|subscribe)[ \t]+(?:to[ \t]+)?(?:us|@\S+|alaska[ .]?ai)\b'
+    r'|(?:follow|subscribe)(?:[ \t]+(?:this|our|the)[ \t]+(?:page|account|channel|feed))?'
+    r'[ \t]+(?:for|along|to[ \t]+(?:get|see|catch|hear|stay|never|keep))\b'
+    r'|(?:follow|subscribe)[ \t]+[^.!?\n]{0,60}?\b(?:every[ \t]+(?:day|week|morning|night)|daily|weekly'
+    r'|each[ \t]+(?:day|week))\b'
+    r'|(?:a|one|your)[ \t]+new[ \t]+(?:alaska[ .]?ai[ \t]+|ai[ \t]+)*stor(?:y|ies)[ \t]+every[ \t]+(?:day|week)'
+    r')', re.I)
 BAIT = re.compile(r'(?:^|[.!?\n]\s*)(?:thoughts|agree|what do you think|who agrees)\s*\?', re.I)
 CLOCK = re.compile(r'\b(\d{1,2}):(\d{2})(?:[ \t]*([ap])\.?[ \t]?m\b\.?)?', re.I)
 NOT_THIS_THAT = re.compile(
@@ -193,9 +207,29 @@ def strip_sources(text):
     return text, [r.strip('()[] \t') for r in removed if r.strip('()[] \t')]
 
 
+def follow_lines(text):
+    """Every sentence in text that asks the reader to follow or subscribe, in order."""
+    found = []
+    for line in text.split('\n'):
+        for sentence in re.split(r'(?<=[.!?])[ \t]+', line):
+            if sentence.strip() and FOLLOW_ASK.match(sentence):
+                found.append(sentence.strip())
+    return found
+
+
 def strip_follow(text):
-    cleaned = FOLLOW_SENTENCE.sub('', FOLLOW_LINE.sub('', text))
-    return cleaned, cleaned != text
+    """Remove every follow-for sentence. Returns (text, removed anything)."""
+    if not follow_lines(text):
+        return text, False
+    lines = []
+    for line in text.split('\n'):
+        sentences = re.split(r'(?<=[.!?])[ \t]+', line)
+        kept = [x for x in sentences if not (x.strip() and FOLLOW_ASK.match(x))]
+        if len(kept) == len(sentences):
+            lines.append(line)
+        elif any(x.strip() for x in kept):
+            lines.append(' '.join(x.strip() for x in kept if x.strip()))
+    return _tidy('\n'.join(lines)), True
 
 
 def fold_first_paragraph(text):
@@ -232,10 +266,11 @@ def review(platform, text, *, kind=None, placement='feed', headline=None, x_text
            field='body', allow_short=False, rewrite=True):
     """Check one caption for one platform. Returns a Result with the rewritten text.
 
-    rewrite=False is the publish-time mode: a dash, semicolon or colon is refused, so the
-    writer rewrites the sentence (a dry run surfaces it before anything posts). Moving a source
-    line or a bare link, dropping a follow line and joining the LinkedIn opening still happen,
-    because those rewrites are exact. rewrite=True is the audit mode for a post already live.
+    rewrite=False is the publish-time mode: a dash, semicolon, colon or follow-for line is
+    refused, so the writer fixes the copy (a dry run surfaces it before anything posts). Moving a
+    source line or a bare link and joining the LinkedIn opening still happen, because those
+    rewrites are exact. rewrite=True is the audit mode for a post already live, where a follow-for
+    line is stripped.
     """
     fixes, blocks, sources = [], [], []
     if not isinstance(text, str):
@@ -246,9 +281,13 @@ def review(platform, text, *, kind=None, placement='feed', headline=None, x_text
     if removed:
         sources += removed
         fixes.append('moved the source line out of the post text')
-    out, followed = strip_follow(out)
-    if followed:
+    asks = follow_lines(out)
+    if asks and rewrite:
+        out, _ = strip_follow(out)
         fixes.append('removed a follow-for line')
+    elif asks:
+        blocks.append('%s on %s has a follow-for line ("%s"). Delete it where the copy is written; the '
+                      'owner never wants one (December 3rd, 2026)' % (field, platform, asks[0][:80]))
     urls = URL_ONLY_LINE.findall(out)
     if urls and platform not in LINK_OK:
         out = URL_ONLY_LINE.sub('', out)
@@ -390,6 +429,20 @@ def self_test():
     r = review('facebook', 'A full post about the Fairbanks pause. ' * 6
                + '\n\nFollow for a new Alaska AI story every day.')
     assert 'Follow' not in r.text and r.ok, r.text
+    body = 'A full post about the Fairbanks pause. ' * 6
+    for ask in ('Follow for a new Alaska AI story every day.', 'Follow along for the next one.',
+                'Follow us on Instagram.', 'Follow @alaskaai for more.', 'Hit follow so you never miss one.',
+                'Like and follow for more Alaska AI.', 'Subscribe for a weekly Alaska AI roundup.',
+                'A new Alaska AI story every day.', 'Follow Alaska.Ai for daily AI news.',
+                'Follow the page to get every decision.'):
+        r = review('facebook', body + '\n\n' + ask, rewrite=False)
+        assert any('follow-for line' in b for b in r.blocks), (ask, r.blocks)
+        r = review('facebook', body + ask, rewrite=True)
+        assert r.ok and r.text == body.strip() and r.fixes == ['removed a follow-for line'], (ask, r.text, r.fixes)
+    for news in ('Crews follow the river every day.', 'Follow-up hearings happen weekly.',
+                 'The board will follow the plan.', 'Follow the money and it leads to Nikiski.'):
+        r = review('facebook', body + news, rewrite=False)
+        assert r.ok and r.text.endswith(news), (news, r.blocks)
 
     r = review('instagram', 'Read it at alaskaaihq.com/archive today. ' * 5)
     assert not r.ok, r.blocks
