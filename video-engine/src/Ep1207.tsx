@@ -191,7 +191,7 @@ const Memo: React.FC<{x: number; y: number; s?: number; rot?: number; boxes?: nu
       return (
         <g key={i} transform={`translate(${-104 + i * 104} 150)`}>
           <rect x={-46} y={-24} width={92} height={48} rx={4} fill={C.form} stroke={INK} strokeWidth={4} />
-          {k > 0 && <text x={0} y={-36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={C.oxblood}
+          {k > 0 && <text x={0} y={6} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={13} fill={C.oxblood}
             transform={`scale(${inkScale})`} opacity={Math.min(1, 0.3 + k)}>{lab}</text>}
           {k > 0 && k < 1 && <rect x={-50} y={-28} width={100} height={56} rx={6} fill="none" stroke={C.oxblood} strokeWidth={6 * (1 - k)} />}
         </g>
@@ -300,14 +300,39 @@ const Pod: React.FC<{f: number; x: number; y: number; w?: number; lid?: number; 
 /** the dashed mint control link from the pilot's stick, drawn on by `k`, with radio dashes, so it reads as a link not a string. */
 const Tether: React.FC<{pts: [number, number][]; k: number; f: number}> = ({pts, k, f}) => {
   if (k <= 0.01) return null;
-  const d = 'M ' + pts.map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`).join(' L ');
   let len = 0;
   for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const pulses = [0, 1, 2, 3].map((i) => ((f * 0.03 + i / 4) % 1));
+  const at = (t: number): [number, number] => {
+    let rem = t * len;
+    for (let i = 1; i < pts.length; i++) {
+      const sl = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      if (rem <= sl) { const u = rem / sl; return [lerp(pts[i - 1][0], pts[i][0], u), lerp(pts[i - 1][1], pts[i][1], u)]; }
+      rem -= sl;
+    }
+    return pts[pts.length - 1];
+  };
+  const part: [number, number][] = [pts[0]];
+  {
+    let rem = k * len;
+    for (let i = 1; i < pts.length; i++) {
+      const sl = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      if (rem >= sl) { part.push(pts[i]); rem -= sl; continue; }
+      const u = rem / sl; part.push([lerp(pts[i - 1][0], pts[i][0], u), lerp(pts[i - 1][1], pts[i][1], u)]); break;
+    }
+  }
+  const dk = 'M ' + part.map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`).join(' L ');
   return (
     <g>
-      <path d={d} stroke={INK} strokeWidth={9} fill="none" strokeDasharray={`${len * k} ${len}`} opacity={0.5} strokeLinecap="round" />
-      <path d={d} stroke={C.mint} strokeWidth={5} fill="none" strokeDasharray={`${len * k} ${len}`} strokeLinecap="round" />
-      <path d={d} stroke="#E9FFF7" strokeWidth={5} fill="none" strokeDasharray="10 26" strokeDashoffset={-f * 4} opacity={k > 0.98 ? 0.9 : 0} />
+      <path d={dk} stroke={C.mint} strokeWidth={7} fill="none" strokeDasharray="2 20" strokeLinecap="round" opacity={0.85} strokeDashoffset={-f * 3} />
+      {pulses.map((u, i) => {
+        if (u > k) return null;
+        const [px, py] = at(u);
+        return <g key={i} transform={`translate(${px} ${py})`} opacity={0.9}>
+          <path d="M -14 -6 A 16 16 0 0 1 14 -6" stroke={C.mint} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d="M -22 -12 A 26 26 0 0 1 22 -12" stroke={C.mint} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.6} />
+        </g>;
+      })}
     </g>
   );
 };
@@ -423,14 +448,9 @@ const S1: React.FC<SceneProps> = ({p}) => {
               <rect x={250} y={-48} width={110} height={34} rx={4} fill="#E3D6B4" stroke={INK} strokeWidth={4} />
               <text x={305} y={-25} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>DEC 1ST</text>
             </g>
-            {/* the tray's front panel drops away to show the stack */}
-            {front < 1 && <g transform={`translate(0 ${front * 520})`}>
-              <rect x={150} y={760} width={780} height={420} fill="#C7CACC" opacity={0.18} />
-              {Array.from({length: 16}, (_, i) => <path key={i} d={`M ${170 + i * 49} 770 V 1170`} stroke={C.wire} strokeWidth={5} />)}
-              {Array.from({length: 8}, (_, i) => <path key={'h' + i} d={`M 160 ${790 + i * 52} H 920`} stroke="#9EA2A6" strokeWidth={3} />)}
-              <rect x={150} y={760} width={780} height={420} fill="none" stroke={INK} strokeWidth={sw} />
-              <text x={540} y={990} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>CAPITAL FUND</text>
-            </g>}
+            <path d="M 150 760 H 930" stroke={INK} strokeWidth={10} strokeLinecap="round" />
+            <path d="M 150 760 H 930" stroke={C.wire} strokeWidth={5} strokeLinecap="round" />
+            <text x={540} y={745} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>CAPITAL FUND</text>
           </g>
         )}
         {/* near plane under the caption: the counter's front edge and a blurred pen cup */}
@@ -907,7 +927,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const sc = lerp(1, 0.42, pull);
   const memoIn = easeIO(f, t16, 16);
   const boxes = [clamp01((f - t17 + 2) / 14), clamp01((f - tHow + 2) / 14), clamp01((f - t18 + 2) / 14)];
-  const tear = clamp01((f - (t18 + 4)) / 20);
+  const tear = clamp01((f - (t18 + 4)) / 44);
   const cam = (fr: number): Cam => ({z: 1.0 + 0.08 * clamp01(fr / Math.max(1, dur)), fx: 540, fy: 960});
   return (
     <Frame p={p} cam={cam} bg="#5E412F" grade={{warmth: 0.04, vignette: 0.16}} overlay={<>
@@ -923,9 +943,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <g data-band="ok" opacity={1 - pull}>
           <rect x={-40} y={-60} width={1160} height={1160} fill="#3E3040" />
           {Array.from({length: 12}, (_, i) => <path key={i} d={`M -40 ${1130 + i * 72} C 300 ${1110 + i * 72} 700 ${1160 + i * 72} 1120 ${1130 + i * 72}`} stroke="#4E3526" strokeWidth={4} fill="none" />)}
-          <rect x={120} y={1520} width={300} height={44} rx={22} fill="#2E4A5A" stroke={INK} strokeWidth={5} transform="rotate(-8 270 1542)" />
-          <ellipse cx={820} cy={1640} rx={90} ry={60} fill="#C9D6D8" stroke={INK} strokeWidth={5} />
-          <ellipse cx={820} cy={1630} rx={70} ry={44} fill="#5A3A2A" />
+          <rect x={-40} y={1480} width={1160} height={26} fill="#3E2A1E" />
+          {[0, 1, 2].map((i) => <g key={i}><rect x={30 + i * 350} y={1520} width={320} height={260} rx={8} fill="#5E412F" stroke={INK} strokeWidth={5} /><rect x={150 + i * 350} y={1560} width={80} height={18} rx={9} fill="#C9A44A" stroke={INK} strokeWidth={3} /></g>)}
           <defs><radialGradient id="s4lamp" cx="0.45" cy="0.42" r="0.55"><stop offset="0" stopColor="#FFE2B0" stopOpacity={0.34} /><stop offset="1" stopColor="#1A1014" stopOpacity={0.35} /></radialGradient></defs>
           <rect x={-40} y={-60} width={1160} height={2040} fill="url(#s4lamp)" />
         </g>
@@ -980,20 +999,13 @@ const S4: React.FC<SceneProps> = ({p}) => {
         })()}
         {/* the memo slides out from under the binder edge; its boxes stamp on the words */}
         {memoIn > 0.01 && (
-          <g transform={`translate(${lerp(1300, 800, memoIn)} ${960 - tear * 40 + 30 * jolt}) rotate(${-3.5 * jolt})`}>
+          <g transform={`translate(${lerp(1300, 800, memoIn)} ${928 - tear * 40 + 30 * jolt}) rotate(${-3.5 * jolt})`}>
             <HeldProp f={f} px={0} py={200} w={340} h={400} kind="rest" sheen={0} seed={9}>
               <Memo x={0} y={0} s={0.9} rot={-3} boxes={tear > 0 ? undefined : boxes} torn={tear > 0 ? 1 : 0} />
             </HeldProp>
           </g>
         )}
-        {memoIn > 0.5 && tear < 0.3 && (() => {
-          // a reader's magnifier sweeps the memo for where, how many and when, and finds blank boxes
-          const k = clamp01((f - b(16) - 10) / Math.max(1, b(18) + 8 - b(16) - 10));
-          const mx = lerp(1000, 640, k) + 120 * Math.sin(f / 5);
-          const my = 1185 + 14 * Math.sin(f / 5);
-          return <Magnifier x={mx} y={my} tilt={-10 + 20 * Math.sin(f / 15)} />;
-        })()}
-        {tear > 0 && tear < 0.85 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
+        {tear > 0 && tear < 0.97 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
           <LooseBox key={i} label={lab} x={800 - 94 + i * 94 + tear * (i - 1) * 80 - tear * 60} y={1150 - tear * 900 - i * 30 * tear} rot={(i - 1) * 24 * tear + 8 * Math.sin(f / 6 + i)} s={0.9 + 0.5 * tear} />
         ))}
       </SVG>
@@ -1049,7 +1061,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* the three blank boxes settle on the ledger, not on the pod */}
         {['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
-          <LooseBox key={i} label={lab} x={250 + i * 36 + (1 - boxes) * (i - 1) * 200} y={lerp(200, podY - 112 - i * 46, boxes) + 4 * Math.sin(f / 9 + i)} rot={(i - 1) * 9 + 30 * (1 - boxes)} s={0.62 + 0.5 * (1 - boxes)} />
+          <LooseBox key={i} label={lab} x={240 + i * 54 + (1 - boxes) * (i - 1) * 200} y={lerp(200, podY - 130 - i * 64, boxes) + 4 * Math.sin(f / 9 + i)} rot={(i - 1) * 9 + 30 * (1 - boxes)} s={0.95 + 0.4 * (1 - boxes)} />
         ))}
         <PageEdge op={0.45} />
       </SVG>
