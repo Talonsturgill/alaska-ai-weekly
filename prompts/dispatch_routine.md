@@ -63,6 +63,44 @@ path and mark social delivery BLOCKED with the required setup action. The owner 
 persistent access through the supported secure configuration flow. No secret belongs in prompts,
 commits, command arguments, receipts, screenshots or email.
 
+### Number first, short Instagram, no brand claims (owner, December 6th and 7th, 2026)
+
+The owner asked for number-first hooks on the films too, the same rules the deck runs under. The
+view scorecard read December 6th (lift against the account average): posts that open with a
+number score 1.40, statements 0.34 and questions 0.30, and on Instagram short captions score 6.68
+against 0.54 for long ones. All three rules live in `scripts/caption_gate.py` (rules 9 to 11), so a
+caption that ignores them is refused at upload, not warned.
+
+1. NUMBER FIRST. Every film post on Facebook, Instagram, TikTok, X (the anchor and each series
+   post), Threads, LinkedIn and Bluesky puts a hard number from the verified claims in the first
+   six words of its first line. A dollar amount, a count, a percent, a date or a measurement, in
+   digits or spelled out ("Nine governors", "$54 million a year", "6,800 acres", "On Nov. 10"). A
+   bill or section number is a label, not a number, and neither is a year standing alone as a
+   label ("the final 2027 plan"). Never open with a question or with who, what, why, how, where or
+   which. Any opening move still works if the number lands inside those six words.
+2. SHORT INSTAGRAM. The Instagram feed caption is at most 55 words, hashtags and the music credit
+   not counted. Instagram never takes the LinkedIn caption or the Facebook post. Write it its own
+   short caption, number first, the one fact a viewer would repeat and nothing else.
+3. NO BRAND CLAIMS. Never call Alaska AI the best, the only, number one, the most trusted, or
+   better than anyone. A superlative about the story's subject stays, and so does one a source
+   said and the post attributes ("Saildrone says its Voyager is the first to cross the Arctic
+   Circle").
+
+Pinterest pin titles stay keyword first and the pin stays silent. YouTube and Telegram keep their
+own shape, and Stories carry no caption rule from this list. Every other public copy rule still
+holds on every platform: no em dash or en dash, no colon, no semicolon, no follow line, no link.
+
+Where the copy is written. The LinkedIn post is `out/dispatch/post.txt` (PHASE 6B, where GATE A
+fails a hook with no number). Every other platform's post is written once into
+`runs/<date>/social_copy.json` (keys `facebook`, `instagram`, `tiktok`, `youtube_title`,
+`youtube_description`, `x_anchor`, `x_seg1`, `x_seg2`, `threads`, `bluesky`, `pinterest_title`,
+`pinterest_description`, `telegram`), and each manifest's `title` is copied from it, so a re-fire
+sends the same text. Before the first real upload, dry-run EVERY manifest of the edition
+(`--dry-run`, below). A dry run runs the caption gate exactly as the upload does. When it refuses
+a caption, rewrite that caption in `social_copy.json` (or `post.txt`, then GATE A again), copy it
+into the manifest and dry-run again until every manifest passes. Never strip, skip or bypass the
+gate to get a post out.
+
 ### Shipping media and copy
 
 Publish only this routine's final released edition, after all existing release gates and merge
@@ -101,8 +139,8 @@ post text). The script tags only Pages in `config/linkedin_org_mentions.json`, e
 Upload-Post with its exact name and URN, at most five a post, once each, never this brand's own Page
 and never a hashtag. A name not in the registry stays plain text; do not look Pages up or guess URNs
 during a run. People and officials are never tagged. Facebook, Instagram, TikTok, YouTube, X,
-Stories and every comment keep the plain released copy; the helper refuses tag syntax anywhere
-else. If the script exits nonzero, post the plain text and record why. Match LinkedIn history
+Stories and every comment keep their plain copy from `social_copy.json` (Instagram its own short
+caption, at most 55 words, number first); the helper refuses tag syntax anywhere else. If the script exits nonzero, post the plain text and record why. Match LinkedIn history
 against the tagged text or its visible form, where each tag reads as the Page name. To add an
 organization, resolve its vanity name with Upload-Post's LinkedIn organization lookup, copy the
 returned name and URN exactly, add plain-text aliases that cannot mean anything else, run
@@ -182,9 +220,9 @@ in this channel's own voice. The helper refuses anything that breaks these rules
 and re-run the dry run rather than forcing it:
 - At most 280 weighted characters (emoji and non-Latin characters count double). Aim for 180
   to 260.
-- The first line is the hook and must stand alone in the feed. Lead with the most concrete
-  fact of the edition (who, where, the number), in plain words. No question as a hook, no
-  "thread" or "1/" markers, no "breaking", no emoji strings.
+- The first line is the hook and must stand alone in the feed. A hard number from the edition
+  sits in its first six words (number first, refused in code), then who and where, in plain
+  words. No question as a hook, no "thread" or "1/" markers, no "breaking", no emoji strings.
 - One or two short lines after the hook carry the one detail a reader would repeat. A final
   short line may name the brand.
 - No link, URL, bare domain or "link in bio" style pointer. Upload-Post strips URLs from X posts
@@ -222,15 +260,15 @@ the evidence; `python3 scripts/x_series.py table` prints them.
 |---|---|---|---|
 | 0 | 9 a.m. | the film | the anchor post above |
 | 1 | 6:30 a.m. | text only | the hook. The single sharpest fact or number of the film, said so it stands alone without the film |
-| 2 | 4:15 p.m. | text only | the Alaska angle. What it changes for a place, a job or a bill in Alaska, ending on one real question readers can answer from their own experience |
+| 2 | 4:15 p.m. | text only | the Alaska angle. Opens on a hard number, then what it changes for a place, a job or a bill in Alaska, ending on one real question readers can answer from their own experience |
 
 Rules for the series:
 - **Each post is its own post.** A different first line, a different fact and a different
   angle from the anchor and from each other. Never a reworded copy, never "1/", never "more
   below", never a reply in a thread. Text posts get the highest median engagement on X (Buffer,
   March 2026), so write them to be read and answered, not as teasers for the film.
-- **Same copy rules as the anchor.** Everything in "Copy written for X" holds: 280 weighted
-  characters, no link or domain, at most one hashtag, no em dash, en dash, semicolon or colon,
+- **Same copy rules as the anchor.** Everything in "Copy written for X" holds: number first
+  in each post, with a different number or a different framing of it, 280 weighted characters, no link or domain, at most one hashtag, no em dash, en dash, semicolon or colon,
   never the word "pattern", never "it's not X, it's Y", every fact already in the released
   edition. The segment 2 question is a real one about the story, never "thoughts?" or "agree?",
   and never bait that invites mutes.
@@ -287,8 +325,9 @@ each on its own line as PUBLISHED, FAILED, BLOCKED or UNKNOWN with the exact hel
 message.
 
 **Copy written for each platform.** Write each post fresh from this edition's verified claims, in
-this channel's voice from `config/brand.yaml` and this file: plain, concrete, the most specific
-fact first, no question as a hook, no "thread" or "1/" markers, no "breaking", no emoji strings.
+this channel's voice from `config/brand.yaml` and this file: plain, concrete, a hard number from
+the story in the first six words on Threads and Bluesky (Pinterest titles stay keyword first, the
+Telegram post keeps its headline shape), no question as a hook, no "thread" or "1/" markers, no "breaking", no emoji strings.
 Pass the post as the manifest `title`. Do not send `threads_title`, `bluesky_title`,
 `pinterest_title`, `telegram_title`, `discord_title` or `description`: the helper refuses them, so
 the text it checked is the text that posts. Every post and alt text keeps the owner's rules, and
@@ -306,8 +345,8 @@ Per platform:
 - **Threads** (tuned for Threads, December 1st, 2026): at most 500 characters, aim for 150 to 350.
   Shorter posts draw the most engagement per view on Threads, and a post over 500 splits into a
   reply chain, so stay well under. Write it the way a sharp local reporter talks on Threads, plain
-  and conversational, never a press release. The first line is the news itself (who, where, the
-  number) and must make sense alone. Then one or two short lines with the detail a viewer would
+  and conversational, never a press release. The first line is the news itself, number first
+  (the number in its first six words, then who and where) and must make sense alone. Then one or two short lines with the detail a viewer would
   repeat to a friend. You may end on one short, specific question to Alaskans about the decision
   (for example which borough should go next), because replies are the strongest ranking signal on
   Threads, but never open with a question and never ask "thoughts?". No hashtag in the text: the
@@ -334,7 +373,7 @@ confidence of each finding:
   study of Telegram timing exists (low).
 
 - **Bluesky**: at most 300 characters, aim for 180 to 280. Lead with the news in plain words, the
-  place and the number in the first line, written the way a local reporter posts. No question as a
+  number in the first six words and the place in the first line, written the way a local reporter posts. No question as a
   hook and no "thoughts?". Use the words a person would search for (Alaska, the town or agency, AI)
   in the text itself. Send `bluesky_tags` with 3 to 6 hidden tags that people follow or search, no
   spaces, for example `Alaska,AlaskaNews,AI,AIPolicy,Anchorage`, and leave the visible hashtag out.
@@ -349,7 +388,7 @@ confidence of each finding:
     person types into Pinterest search, Alaska in the first three words ("Alaska earthquake AI
     finds the quakes people missed", "Alaska Army robot mules for Arctic cargo"), then the agency,
     town or subject. Never the literary title, a teaser, a question, an exclamation or an
-    ellipsis, and no hashtag.
+    ellipsis, and no hashtag. The number-first rule does not apply to pin titles.
   - `pinterest_description` is required, at most 500 characters, two or three natural sentences
     on what the film shows, with the search words used once each (Alaska once or twice at most)
     and no hashtags. `pinterest_alt_text` is at most 500 characters.
@@ -560,10 +599,15 @@ original Gmail draft.
 CAPTION GATE AND READ-BACK (owner, December 6th, 2026): "if I have rules and I give them to you
 and you put them in your notes and in your instructions, then why would you not put them in the
 code?" `scripts/upload_post_rest.py` runs `scripts/caption_gate.py` on every Alaska upload. It moves
-a source line or bare link to the LinkedIn first comment (after the subscribe ask), removes
-follow-for lines, joins the LinkedIn opening into one paragraph past the fold, and refuses a thin or
-headline-only post, a dash, semicolon or colon, a link inside a sentence, a question hook, the word
-pattern and any disclosure. When it refuses, rewrite the copy; never strip or bypass the gate. After
+a source line or bare link to the LinkedIn first comment (after the subscribe ask), joins the
+LinkedIn opening into one paragraph past the fold, and refuses a thin or headline-only post, a dash,
+semicolon or colon, a follow-for line, a link inside a sentence, a question hook, the word pattern
+and any disclosure. Since December 7th it also refuses, at upload, a post on Facebook, Instagram,
+TikTok, X, Threads, LinkedIn or Bluesky with no hard number in its first six words or a question
+opener, an Instagram feed caption over 55 words, and any unsourced superlative about Alaska AI
+itself (see "Number first, short Instagram, no brand claims" at the top of this file). The read-back
+audit never holds posts published before that to the number and length rules. When it refuses,
+rewrite the copy where it was written and dry-run again; never strip or bypass the gate. After
 the last upload of the run, including an ALREADY_SHIPPED re-fire that uploaded anything, run
 `python3 scripts/caption_audit.py run --hours 30`. It reads every Alaska post from the last 30 hours
 and every scheduled one back, edits live LinkedIn, Facebook, X and Telegram posts in place, patches
@@ -1023,9 +1067,10 @@ Upload-Post's per-post numbers for the alaska_ai profile: each platform's `winne
 beat, hook, length, format and time of day, with lift against that platform's own 30-day median at
 the same post age, and `today.mode`. Use it only as a TIE-BREAK in Phase 3 and in the hook, never
 over an editorial gate: among stories that pass every gate, prefer a winning beat on the platforms
-that carry the views (`platform_share_of_views`), and lead the hook in a winning hook style (a hard
-number or a named actor up front usually wins, a flat statement loses). On an `explore` day test ONE
-lever that has no proven result instead, so the loop keeps learning. Every rule still holds: the
+that carry the views (`platform_share_of_views`). The hook is number first on every run (owner,
+December 7th, refused in code on Facebook, Instagram, TikTok, X, Threads, LinkedIn and Bluesky), so
+hook style is no longer an explore lever. On an `explore` day test ONE other lever (beat, length
+band, format or time) that has no proven result instead, so the loop keeps learning. Every rule still holds: the
 film stays under a minute, sourcing and fact-check are unchanged, and a loser is never a reason to
 skip a story that matters to Alaska. Record the call in the retro as `views: <mode>, <lever>, <value>`.
 If the fetch fails or `updated` is older than 3 days, carry on without it and say so in the retro.
@@ -1624,8 +1669,9 @@ mid-delivery change.
 
 ## PHASE 6B: THE LINKEDIN CAPTION  (`run_cost.py phase caption`)
 
-A dwell-time-first caption that takes a POSITION: hook <= 140 chars inside the mobile fold (a
-concrete fact or sharp claim, no throat-clearing), and LINE 2 COUNTS TOWARD THE FOLD (2026-10-28,
+A dwell-time-first caption that takes a POSITION: hook <= 140 chars inside the mobile fold, NUMBER
+FIRST (a hard number from claims.json in its first six words, never a question, owner 2026-12-07,
+GATE A fails it and the upload gate refuses it), and LINE 2 COUNTS TOWARD THE FOLD (2026-10-28,
 caption_check FOLD row), at least 40 chars of line 2 inside the first 140, so draft line 1 as the
 number, then the stall, then the stake in about 95 chars and open line 2 with the take, 900 to 2200 chars total (sweet spot 1300 to
 1900), specifics from the fact-check-safe set only, an argument a smart reader could push back on,
@@ -1653,8 +1699,8 @@ copy-paste FIRST COMMENT block. post.txt ends at the hashtags.
 the email shipped post.txt with no hashtags, a colon, a semicolon and a sentence opening "But").
 ANY rewrite of the caption at ANY point re-runs GATE A.
 
-GATE A: `python3 scripts/caption_check.py out/dispatch/post.txt` exit 0 (it hard-fails a colon, a
-semicolon, an em/en dash, a sentence starting with "But", first person outside a verbatim quote, a
+GATE A: `python3 scripts/caption_check.py out/dispatch/post.txt` exit 0 (it hard-fails a hook with
+no hard number in its first six words or a question hook, a colon, a semicolon, an em/en dash, a sentence starting with "But", first person outside a verbatim quote, a
 hashtag count outside 3 to 5, commas over 4.9 per 100 words, "cannot", a non-ordinal date, any URL,
 and any sources or credit line in the body). GATE B: editor then scorer vs
 config/linkedin_caption_rubric.yaml (ship 8.5, zero hard_fails). Loop until both pass.

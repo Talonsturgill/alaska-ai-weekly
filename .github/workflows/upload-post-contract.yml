@@ -13,6 +13,7 @@ on:
       - 'scripts/linkedin_mentions*.py'
       - 'scripts/caption_gate.py'
       - 'scripts/caption_audit.py'
+      - 'scripts/caption_check.py'
       - 'scripts/voice_mode.py'
       - 'config/linkedin_org_mentions.json'
       - '.github/workflows/upload-post-contract.yml'
@@ -30,6 +31,7 @@ on:
       - 'scripts/linkedin_mentions*.py'
       - 'scripts/caption_gate.py'
       - 'scripts/caption_audit.py'
+      - 'scripts/caption_check.py'
       - 'scripts/voice_mode.py'
       - 'config/linkedin_org_mentions.json'
       - '.github/workflows/upload-post-contract.yml'
@@ -45,6 +47,16 @@ jobs:
           python-version: '3.12'
       - name: Caption gate and post-publish caption audit (no provider calls)
         run: python3 scripts/caption_gate.py --self-test && python3 scripts/caption_audit.py --self-test && python3 scripts/voice_mode.py --self-test
+      - name: caption_gate.py is identical to alaskaaicarousels main (public raw file, read only)
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/Talonsturgill/alaskaaicarousels/main/scripts/caption_gate.py -o "$RUNNER_TEMP/carousels_caption_gate.py"
+          if ! cmp -s scripts/caption_gate.py "$RUNNER_TEMP/carousels_caption_gate.py"; then
+            echo "::error file=scripts/caption_gate.py::differs from Talonsturgill/alaskaaicarousels main. Change it there first, then copy it here unchanged."
+            diff -u "$RUNNER_TEMP/carousels_caption_gate.py" scripts/caption_gate.py | head -80
+            exit 1
+          fi
+      - name: LinkedIn caption lint, number-first hook (local only)
+        run: python3 scripts/caption_check.py --self-test
       - name: Outbound media contract (no provider calls)
         run: python3 scripts/upload_post_rest_test.py
       - name: LinkedIn organization tags, verified registry only (no provider calls)

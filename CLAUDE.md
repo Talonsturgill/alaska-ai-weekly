@@ -30,12 +30,28 @@ management, feedback, edit or deletion endpoints, except the caption read-back
 it fixed"): it may call `POST /uploadposts/posts/edit` on a live Alaska post, `PATCH
 /uploadposts/schedule/<job_id>` on a scheduled Alaska post, and `POST /uploadposts/comments/create`
 only to put a source moved off a LinkedIn post into a comment on that post. Every Alaska upload
-passes `scripts/caption_gate.py` first (identical in alaskaaicarousels and
-/mnt/project-files/tools); never weaken it to get a post out. Other routines and unrelated external
+passes `scripts/caption_gate.py` first (byte for byte identical to `Talonsturgill/alaskaaicarousels`
+main and /mnt/project-files/tools, checked in CI by the Upload-Post contract workflow, so a change
+lands in alaskaaicarousels first and is copied here unchanged); never weaken it to get a post out. Other routines and unrelated external
 communications retain their existing restrictions.
 
 
 Source repo for the `Alaska.Ai — Weekly FB Post` Claude Code Routine.
+
+## Number first, short Instagram, no brand claims (owner, December 6th and 7th, 2026)
+
+The film runs under the same caption rules as the deck (caption_gate.py rules 9 to 11, from the
+view scorecard read December 6th: number openers 1.40, statements 0.34, questions 0.30, short
+Instagram 6.68 against 0.54 for long). At upload the gate refuses an Alaska post on Facebook,
+Instagram, TikTok, X, Threads, LinkedIn or Bluesky without a hard number from the story in the
+first six words of its first line, an opener that is a question, an Instagram feed caption over 55
+words (hashtags and the music credit not counted), and any unsourced superlative or comparative
+claim about Alaska AI itself. Pinterest titles stay keyword first, YouTube and Telegram keep their
+shape, Stories are exempt, and the read-back audit never holds older posts to the number and length
+rules. `scripts/caption_check.py` (GATE A) fails a LinkedIn `post.txt` hook without the number. The
+run writes every other platform's copy into `runs/<date>/social_copy.json` and dry-runs every
+manifest before the first upload. See the top of `prompts/dispatch_routine.md`. Tests:
+`python3 -m pytest -q scripts/upload_post_rest_test.py` (NumberFirstTests).
 
 ## Facebook keeps the music (owner, December 6th, 2026)
 
