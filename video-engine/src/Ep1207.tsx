@@ -845,7 +845,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
           {Array.from({length: 90}, (_, i) => <rect key={'w' + i} x={(i * 113) % 1100} y={(i * 211) % 1900} width={8} height={10} fill={C.amber} opacity={0.6} />)}
           <path d="M 755 -60 V 1980" stroke={C.amber} strokeWidth={8} opacity={0.5} />
         </g>
-        <g transform={`translate(${540 - 190 * memoIn - 3.2 * Math.max(0, f - b(16) - 16)} ${900 - 1.2 * Math.max(0, f - b(16) - 16)}) rotate(${-2.6 * jolt}) scale(${sc * (1 - 0.3 * memoIn)}) translate(-540 -900)`}>
+        <g transform={`translate(${540 - 190 * memoIn} ${900 - 1.6 * Math.min(40, Math.max(0, f - b(16) - 16))}) rotate(${-2.6 * jolt}) scale(${sc * (1 - 0.3 * memoIn)}) translate(-540 -900)`}>
           {/* a records-room desk under the form, so it never hovers */}
           <rect data-band="ok" x={-40} y={1100} width={1160} height={900} fill="#7E7A72" opacity={1 - pull} />
           <g data-band="ok" opacity={1 - pull}><rect data-band="ok" x={120} y={1460} width={260} height={60} rx={8} fill="#5E5A52" stroke={INK} strokeWidth={4} /><rect x={700} y={1430} width={180} height={140} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} transform="rotate(8 790 1500)" /></g>
@@ -887,8 +887,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
           const sx = lerp(800 - 94 + ci * 94, 800 - 94 + nx * 94, f > c ? clamp01((f - c - 1) / 14) : 0);
           return tear < 0.3 ? <g transform={`translate(${sx} 1070) scale(1.9) translate(${-sx} -1070)`}><Stamp x={sx} y={1070} lift={lift} /></g> : null;
         })()}
-        {tear > 0 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
-          <LooseBox key={i} label={lab} x={800 - 94 + i * 94 + tear * (i - 1) * 160} y={1150 - tear * 900 - i * 30 * tear} rot={(i - 1) * 24 * tear + 8 * Math.sin(f / 6 + i)} s={0.9 + 0.5 * tear} />
+        {tear > 0 && tear < 0.85 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
+          <LooseBox key={i} label={lab} x={800 - 94 + i * 94 + tear * (i - 1) * 80 - tear * 60} y={1150 - tear * 900 - i * 30 * tear} rot={(i - 1) * 24 * tear + 8 * Math.sin(f / 6 + i)} s={0.9 + 0.5 * tear} />
         ))}
       </SVG>
     </Frame>
@@ -942,7 +942,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* the three blank boxes settle on the ledger, not on the pod */}
         {['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
-          <LooseBox key={i} label={lab} x={podX + 110 + i * 70 + (1 - boxes) * (i - 1) * 200} y={lerp(200, podY - 56 - i * 6, boxes) + 4 * Math.sin(f / 9 + i)} rot={(i - 1) * 9 + 30 * (1 - boxes)} s={0.62 + 0.5 * (1 - boxes)} />
+          <LooseBox key={i} label={lab} x={250 + i * 36 + (1 - boxes) * (i - 1) * 200} y={lerp(200, podY - 112 - i * 46, boxes) + 4 * Math.sin(f / 9 + i)} rot={(i - 1) * 9 + 30 * (1 - boxes)} s={0.62 + 0.5 * (1 - boxes)} />
         ))}
         <PageEdge op={0.45} />
       </SVG>
