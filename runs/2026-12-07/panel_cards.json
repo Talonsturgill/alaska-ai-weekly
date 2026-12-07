@@ -1,0 +1,46 @@
+{
+ "cut": "cut13",
+ "median": 7.23,
+ "bar": 7.0,
+ "j1": {
+  "seat": 1,
+  "weighted": 7.01,
+  "axis_scores": {"Hook & retention": 6.5, "Illustration craft & detail": 6.9, "Motion & animation craft": 6.6, "Composition & staging": 6.6, "Color & grade": 7.2, "Typography & captions": 7.1, "Sound design & mix": 6.8, "VO–illustration sync & entertainment": 6.9, "Accuracy & sourcing": 8.3, "Alaska authenticity & cultural respect": 7.3, "Writing & post quality": 7.7},
+  "hard_blockers": [],
+  "concrete_defects": [
+   "9.9-12.25 s the CAPITAL FUND tray hold is nearly still and the tray's upper half is empty",
+   "41.2-55 s static credits tail over a dimmed rooftop",
+   "37.3 s the memo lifts off the desk during the tear; 21.6 s the pilot forearm is flat and the console band under the caption is dead"
+  ]
+ },
+ "j2": {
+  "seat": 2,
+  "weighted": 7.23,
+  "axis_scores": {"Hook & retention": 6.5, "Illustration craft & detail": 7.0, "Motion & animation craft": 7.0, "Composition & staging": 7.0, "Color & grade": 7.5, "Typography & captions": 7.5, "Sound design & mix": 7.0, "VO–illustration sync & entertainment": 7.0, "Accuracy & sourcing": 8.5, "Alaska authenticity & cultural respect": 7.5, "Writing & post quality": 8.0},
+  "hard_blockers": [],
+  "concrete_defects": [
+   "41.2-55 s about 14 s of held end card after the VO ends",
+   "20.4-23.3 s the pilot is a held sprite with flat face and skin finish",
+   "27.5-37.5 s the top 45 percent of the memo and form shots is empty wall and the hero sits small and low"
+  ]
+ },
+ "j3": {
+  "seat": 3,
+  "weighted": 7.44,
+  "axis_scores": {"Hook & retention": 6.8, "Illustration craft & detail": 7.3, "Motion & animation craft": 7.0, "Composition & staging": 7.4, "Color & grade": 7.6, "Typography & captions": 7.6, "Sound design & mix": 7.3, "VO–illustration sync & entertainment": 7.3, "Accuracy & sourcing": 8.6, "Alaska authenticity & cultural respect": 7.8, "Writing & post quality": 8.0},
+  "hard_blockers": [],
+  "concrete_defects": [
+   "41.2-55 s static credits card, near-identical stills f045.1 to f053.0",
+   "19.4-23.3 s and 37.8 s the pilot is finished below the props, no breath or weight shift, Petrel hover has no secondary motion",
+   "13.7-16.4 s and 27.5-37.5 s empty bottom third and empty upper wall in the memo beats, VO gaps at 30.3 s and 36.1 s"
+  ]
+ },
+ "named_open_defects": [
+  "static credits tail (all three seats and the flow critic)",
+  "pilot idle motion and shading (seats 2 and 3, seat 1 forearm)",
+  "shot 4 staging, empty wall and a small form (seats 2 and 3, flow critic)",
+  "PUBLIC DASHBOARD plant and payoff read only in text (flow critic)"
+ ],
+ "editor": {"verdict": "revise", "scope": "caption only, three accuracy lines in post.txt, all applied before the draft"},
+ "flow_critic_post": {"verdict": "revise", "top_fixes": ["restage shot 4 out of the binder tab at scale", "animate the dashboard plant at 9.85 s", "make the payoff visible and keep the tail short"]}
+}

@@ -1,0 +1,25 @@
+{
+ "thesis": "Anchorage wrote its drone rulebook before it asked for the first dollar: the up to $50,000 for Skydio project engineering arrives under a February policy that already promises a public record of every flight, recording only on scene, a 14-day purge and no weapons, with a licensed pilot flying while the autonomy stays in Skydio's pitch and a policy definition.",
+ "falsifiability": "False if Policy 7.10 set no limit on recording, retention or a public record (c15, c16, c17 are present), if the rules came after the money (c7 February 20th precedes c1 December 1st), or if the policy said APD's drones fly themselves or run on AI (c12 is a definition keeping 'or remotely', c13 requires a Part 107 pilot, r3 the body never says DFR uses AI). Analysts read every claim and the cut list; the validator read the memo and the policy in full.",
+ "one_point": "Before Anchorage pays for its first police drone engineering, its own policy already promises a public record of every flight.",
+ "proof_fact": "c17",
+ "supporting_facts": [
+  "c1 to c5: the mayor's memo asks the Assembly to move up to $50,000 for APD Skydio project engineering, December 1st.",
+  "c7, c9 to c11: Policy 7.10, in effect February 20th, puts drones in roof pods that fly to 911 calls before or with officers.",
+  "c15 to c18: recording only on scene, 14-day purge, a public dashboard with the flight path, no weapons; c13 a licensed pilot flies each one."
+ ],
+ "fair_counterpoint": "Policy text is not practice: the dashboard is promised, not live, the chief grades his own program, and the memo doesn't say where the pods go, how many or when (c17 requires, c19, c22).",
+ "valence": "mixed",
+ "valence_defense": "The rules-first order is a real civic win (analysts 1 and 2) and the honest frame on autonomy is the explainer's (analyst 3), while every guardrail is still a promise on paper. Recent films ran celebratory and curious; this lands both halves.",
+ "who_it_serves": "Anchorage residents who call 911 and want to know when a camera is overhead; Assembly watchers deciding what the money buys.",
+ "peg": "Memo AM 795-2026 for the Assembly's December 1st meeting.",
+ "cross_challenge": [
+  "A1 vs A3: 'guardrails anyone can check' overclaims, the dashboard is not live (c17 requires); kept as 'promises'.",
+  "A3 vs A2: 'drones that reach 911 calls' needs 'before or with' (c11) and the speed figure is Skydio's (c21); kept attributed.",
+  "A2 vs A3: an AI-is-only-a-definition thesis is a debunk with no picture of what Anchorage gets; lost as the one point, kept as the honest frame on the pilot beat."
+ ],
+ "runner_up_angles": [
+  {"angle": "A3: the autonomy is in Skydio's pitch and the policy's definitions, the person flying is a licensed pilot", "why_lost": "a correction rather than the news; it becomes one beat"},
+  {"angle": "A2: a first concrete step toward drones beating officers to 911 calls", "why_lost": "nothing is built or approved, and the only speed figure is a vendor claim"}
+ ]
+}

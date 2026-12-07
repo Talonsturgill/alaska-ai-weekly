@@ -1,0 +1,11 @@
+{
+ "ship": true,
+ "round": 2,
+ "findings": [],
+ "applied": [
+  "L0 'for police Skydio project engineering' (c3, c4), round 2 editor fix applied verbatim"
+ ],
+ "wording_waivers": {},
+ "script_sha256": "f0f7551523cd20cb66350162612b65de45e43b61d43e0e7dc4782d10f9bf8682",
+ "claims_sha256": "8f4293197dc202191b7d7d3cad0ee6cd53c92124228b2dee9cf83cd006e071be"
+}

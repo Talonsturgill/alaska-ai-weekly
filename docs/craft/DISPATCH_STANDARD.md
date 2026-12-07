@@ -995,3 +995,23 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **A label on a hand insert offscreen is a pointer stick.** A mitten drawn from its tip with its sleeve running off-frame, its tip parked at x -120, never appeared in two cuts (all three judges, cut 2). Check the insert's tip lands on the object at the beat in a probe frame.
 - **A map that joins Alaska and the lower 48 shows Canada between them, and its stamp sits at the issuer's end.** A CALL FOR TECHNOLOGY stamp beside the 11th Airborne pin read as the division issuing the call (editor, cut 2); one laid across the dotted link read as struck through.
 - **A seated rider is a rider.** Placing the shelf Character beside a Snowmachine reads as a person standing next to a parked sled; draw a seated rider on the seat (local x -45, y -52 of the Snowmachine, mirrored by facing).
+
+## Things the 2026-12-07 gates, critics and panel found that were knowable in advance ("Rules First")
+- **A rulebook lying on a lid is a lock.** Gate 0B and 0D read a policy binder on a drone pod's lid as rules jamming the police, and "wedged half open" as a broken program. When the angle is ORDER (the rules came first), draw the rules as the FOUNDATION the hardware stands on, never as a weight on it.
+- **Money that travels to hardware says it bought the hardware.** A money brick docking at the pod, and later a bundle on the roof beside it, were both read as the $50,000 buying the pod (c4 said project engineering only). The money stays in the paperwork world (budget trays, the memo line), and only the memo, circled, may meet the hardware.
+- **A drone that moves before its pilot flies itself.** Petrel pushing the lid, rising before the console appeared, and following a pre-plotted route were each read as autonomy (cut). The pilot presses first, the control link draws, then the lid opens; the trail draws BEHIND the drone.
+- **A stamp landing on a funding memo is an approval.** The editor hard-blocked a rubber stamp striking the mayor's memo while the VO listed what the memo leaves out. A reader's magnifier sweeping the memo shows "looked for it and it isn't there" with no verdict.
+- **A blank dashboard drawn as a screen with a cursor says it is live and empty.** Draw a promised record as the policy's own blank printed form, never a monitor.
+- **A full-frame dotted guide reads as a debug overlay.** The "policy's picture" page-edge vignette drawn as a dashed rectangle was named a leaked safe-area guide; a soft radial paper vignette carries the idea.
+- **A wide hinged lid swung open reads as a pole across the sky.** Slide a long lid back instead of rotating it past 45 degrees.
+- **A crossfade between two dense paper layouts reads as a compositing bug.** Hard-cut between a top view and a cross-section of the same stack, and make a dropping front panel fully opaque.
+- **A uniform pullback is solved out by held_plan.** Scaling the whole scene counts as camera; give a scale reveal non-rigid motion (a layer fading in, a band drawing on, a pan under a fixed subject).
+- **FigureFinish's h must cover the head.** A box sized to the drawn body sliced the pilot's head flat; size h from the foot line to above the hair, and put headset bands above the brow.
+- **A Character behind a desk needs an arm drawn to the control the beat names**, travelling from button to stick as the beat changes, never a detached hand parked near a button.
+
+### 2026-12-07 panel findings, knowable in advance
+- A credits backdrop under a 0.55 scrim reads as a still. Give the last shot a visible event after its own duration and keep the dim near 0.4.
+- A plate that retires on the same frame the next lands at the same y shows type on type for the fade. Retire it before the incoming beat.
+- Scaling or sliding the biggest prop on a bookend beat is solved out as camera. Time a draw-on inside the beat's 8-frame window.
+- A seated prop stays seated: no lift on a jolt or tear, and keep its tab 60 px inside the frame edge at the scale it reaches.
+- Never set a definition from the policy beside a vendor's AI claim in the caption; say which is which.

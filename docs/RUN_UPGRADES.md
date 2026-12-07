@@ -4215,3 +4215,8 @@ Digest: 14 films, 42 cards, Motion the lowest axis on 33 of 42. Shipped and veri
 - Fixed the failing tests on main (build_evidence at_s regression, argv leak into vo_synth's flag guard, a stale coverage target, the dip-floor measuring window). Full suite 319 passed.
 - board_claims_check now NOTEs verdict imagery on a claim that rules out a purchase or selection (fires once across 11-11 to 12-06, on 12-06's STEP-INS counters).
 - Left queued: plateseq-entrance-around, faced-asset-lint-at-registration, and the two owner decisions.
+## 2026-12-07 dispatch, "Rules First"
+- Shipped: a memo for the Anchorage Assembly's December 1st meeting asks to move up to $50,000 for APD Skydio project engineering; APD Policy 7.10 (effective February 20th) came first, with rooftop pods, a Part 107 pilot in the Real Time Crime Center, a 14 day purge and a promised public dashboard. Voice 40.66 s, delivered 54.97 s.
+- Panel: cut 13 median 7.23 (7.01, 7.23, 7.44), bar 7.0, no hard blockers. Seat 1 alone ran 6.68 to 7.01 over eight rounds. Flow critic said revise (shot 4 staging, dashboard plant), editor hard-blocked caption lines only.
+- In-run: Ep1207 scenes; panel fixes across cuts (hard cut for a ghosted crossfade, the pilot rig and fist, a sliding pod lid, the records room light, the radio-signal tether, the seated memo, sequenced plates, a live credits push). Caption round 5 (8.48) shipped with the editor's accuracy edits after the cap.
+- Queued for the machine pass: 5 (gate0-critic-rounds repeat 18, static-credits-dead-tail repeat 2, held-solve-absorbs-scale, plateseq-entrance-around repeat 1, caption-editor-before-gate-b).

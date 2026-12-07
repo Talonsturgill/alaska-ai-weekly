@@ -1,0 +1,86 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Anchorage's mayor asked to move up to fifty thousand dollars for police Skydio project engineering.",
+   "claims": [
+    "c1",
+    "c2",
+    "c4",
+    "c5"
+   ],
+   "t": "Anchorage's mayor asked to move up to fifty thousand dollars for police Skydio project engineering."
+  },
+  {
+   "idx": 1,
+   "text": "Skydio makes drones, but Anchorage's drone rules came first.",
+   "claims": [
+    "c6",
+    "c7"
+   ],
+   "t": "Skydio makes drones, but Anchorage's drone rules came first."
+  },
+  {
+   "idx": 2,
+   "text": "Police policy since February twentieth calls for rooftop pods.",
+   "claims": [
+    "c7",
+    "c8",
+    "c9"
+   ],
+   "t": "Police policy since February twentieth calls for rooftop pods."
+  },
+  {
+   "idx": 3,
+   "text": "A nine one one call would send one, flown by a licensed pilot in the Real Time Crime Center.",
+   "claims": [
+    "c11",
+    "c13",
+    "c14"
+   ],
+   "t": "A nine one one call would send one, flown by a licensed pilot in the Real Time Crime Center."
+  },
+  {
+   "idx": 4,
+   "text": "Footage not kept as evidence is purged after fourteen days.",
+   "claims": [
+    "c16"
+   ],
+   "t": "Footage not kept as evidence is purged after fourteen days."
+  },
+  {
+   "idx": 5,
+   "text": "Every flight is promised to a public dashboard.",
+   "claims": [
+    "c17"
+   ],
+   "t": "Every flight is promised to a public dashboard."
+  },
+  {
+   "idx": 6,
+   "text": "The mayor's memo doesn't say where drones go, how many or when.",
+   "claims": [
+    "c22"
+   ],
+   "t": "The mayor's memo doesn't say where drones go, how many or when."
+  },
+  {
+   "idx": 7,
+   "text": "The money was asked for, and the dashboard is a promise.",
+   "claims": [
+    "c1",
+    "c17"
+   ],
+   "t": "The money was asked for, and the dashboard is a promise."
+  }
+ ],
+ "caption_fixups": {
+  "fifty thousand dollars": "$50,000",
+  "nine one one": "911",
+  "fourteen days": "14 days",
+  "February twentieth": "February 20th"
+ },
+ "caption_split_after": [
+  "mayor asked to move"
+ ]
+}

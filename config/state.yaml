@@ -4663,3 +4663,44 @@ dispatch_history:
     light_story: overcast-diffuse
     metaphor: a candidate robot's blank tally tag that stays open under the criterion,
       never a grade, while every candidate waits
+- date: '2026-12-07'
+  topic: 'Anchorage police drones: a memo asks up to $50,000 for APD Skydio project
+    engineering, under Policy 7.10 written first'
+  slug: rules-first
+  key_entities:
+  - Anchorage
+  - Anchorage Police Department
+  - Skydio
+  - Anchorage Assembly
+  - Policy 7.10
+  - drone as first responder
+  archetype: ''
+  palette: 'Anchorage dusk rooftop: plum #3B2A4A, apricot #F2B27A, cream drone #EBD9B0,
+    teal eye #2FB5A8, oxblood binder #7A2E36, bill-green bundle #6F9A63, mint console
+    glow #8FE3C2, tangerine 911 bubble #FF6A2B'
+  voice: Sulafat
+  stance: mixed
+  angle: 'Anchorage wrote its drone rulebook before it asked for the first dollar:
+    the up to $50,000 for Skydio project engineering arrives under a February policy
+    that already promises a public record of every flight, recording only on scene,
+    a 14-day purge and no weapons, with a licensed pilot flying while the autonomy
+    stays in Skydio''s pitch and a policy definition.'
+  hero: PetrelDock
+  cast:
+  - Petrel
+  - PetrelDock
+  - Character
+  - PatrolCar
+  composition:
+    pov: three-quarter-counter
+    motion_vector: vertical-rise
+    hero_treatment: structure-as-subject
+    layout: stacked-layers
+    register: civic-paper-and-rooftop
+    palette: 'Anchorage dusk rooftop: plum #3B2A4A, apricot #F2B27A, cream drone #EBD9B0,
+      teal eye #2FB5A8, oxblood binder #7A2E36, bill-green bundle #6F9A63, mint console
+      glow #8FE3C2, tangerine 911 bubble #FF6A2B'
+    camera_strategy: crane-through-layers
+    light_story: fluorescent-to-dusk-to-worklight
+    metaphor: a drone pod standing on its rulebook as a plinth, the request laid on
+      top of rules already there

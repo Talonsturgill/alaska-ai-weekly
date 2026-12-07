@@ -1,0 +1,100 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: civic and a little wry, warm and plainspoken, mixed valence, never alarmist and never booster. Open with a forward lean on the fifty thousand dollars, take a short beat after drones and land the rules came first firm and settled. Go even and informative on the February policy, brighten with motion on the nine one one call and the licensed pilot, drop plain and steady on the fourteen day purge, lift warm on every flight and the public dashboard, turn dry with a half-smile on what the memo doesn't say, then one deliberate rest and close quiet and even on the promise. Pace: measured, filling about forty-three seconds; keep the first short pause short and save the one real rest for before the last line.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host walking her neighbors through a city memo. Civic and a little wry, plainspoken and fair, never alarmist and never booster. Open with a forward, curious lean, letting fifty thousand dollars land. After the short pause, settle firm and certain on the rules coming first. Go even and informative on the February policy and the rooftop pods. Brighten with a little motion on the nine one one call, keeping licensed pilot clear and steady. Drop plain and unhurried on the purge, letting fourteen days land. Lift warm on every flight and the public dashboard. Turn dry, with a half-smile, on the memo's missing details. Then take one deliberate rest and close the final sentence quiet, even and warm, never frowning.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {
+  "Skydio": "SKY-dee-oh"
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Anchorage's mayor asked to move up to fifty thousand dollars for police Skydio project engineering.",
+   "intent": "hook",
+   "emphasis": "fifty",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Hook and stat at once: a forward, curious lean that lets the dollar figure land; no tag, since a line-initial cue risks being spoken and the number carries the pull."
+  },
+  {
+   "idx": 1,
+   "text": "Skydio makes drones, [short pause] but Anchorage's drone rules came first.",
+   "intent": "reveal",
+   "emphasis": "first",
+   "energy": 2,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The one point: a short mid-line beat after drones, then a firm, settled drop in energy so rules came first lands as the turn of the piece."
+  },
+  {
+   "idx": 2,
+   "text": "Police policy since February twentieth calls for rooftop pods.",
+   "intent": "setup",
+   "emphasis": "rooftop",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Even, informative setup a notch up from the reveal, the date said plainly so it reads as evidence the rules came first."
+  },
+  {
+   "idx": 3,
+   "text": "A nine one one call would send one, flown by a licensed pilot in the Real Time Crime Center.",
+   "intent": "setup",
+   "emphasis": "pilot",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "A lift with a little motion for the dispatch picture, then clear weight on licensed pilot, the honest frame that a person flies it."
+  },
+  {
+   "idx": 4,
+   "text": "Footage not kept as evidence is purged after fourteen days.",
+   "intent": "stat",
+   "emphasis": "fourteen",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Drop plain and unhurried so the one sourced number lands on fourteen without drama."
+  },
+  {
+   "idx": 5,
+   "text": "Every flight is promised to a public dashboard.",
+   "intent": "stakes",
+   "emphasis": "Every",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The proof fact and the line I most want to land: a warm lift on every flight, the civic win the angle earns, with promised kept audible."
+  },
+  {
+   "idx": 6,
+   "text": "The mayor's memo doesn't say where drones go, how many or when. [short pause]",
+   "intent": "wry",
+   "emphasis": "when",
+   "energy": 3,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The fair counterpoint, dry with a half-smile from the notes and not a scold; the trailing short pause is the one deliberate rest before the button, placed after spoken words so it is never line-initial."
+  },
+  {
+   "idx": 7,
+   "text": "The money was asked for, and the dashboard is a promise.",
+   "intent": "button",
+   "emphasis": "promise",
+   "energy": 2,
+   "tags": [],
+   "pause_before": true,
+   "why": "Quiet, even, warm landing that holds both halves of the mixed angle; settling onto promise loops back to the dashboard without sourness or hype."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host walking her neighbors through a city memo. Civic and a little wry, plainspoken and fair, never alarmist and never booster. Open with a forward, curious lean, letting fifty thousand dollars land. After the short pause, settle firm and certain on the rules coming first. Go even and informative on the February policy and the rooftop pods. Brighten with a little motion on the nine one one call, keeping licensed pilot clear and steady. Drop plain and unhurried on the purge, letting fourteen days land. Lift warm on every flight and the public dashboard. Turn dry, with a half-smile, on the memo's missing details. Then take one deliberate rest and close the final sentence quiet, even and warm, never frowning.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nAnchorage's mayor asked to move up to fifty thousand dollars for police Skydio project engineering.\nSkydio makes drones, [short pause] but Anchorage's drone rules came first.\nPolice policy since February twentieth calls for rooftop pods.\nA nine one one call would send one, flown by a licensed pilot in the Real Time Crime Center.\nFootage not kept as evidence is purged after fourteen days.\nEvery flight is promised to a public dashboard.\nThe mayor's memo doesn't say where drones go, how many or when. [short pause]\nThe money was asked for, and the dashboard is a promise.",
+ "heard": {
+  "Skydio": [
+   "skydeo"
+  ]
+ }
+}
