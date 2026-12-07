@@ -157,7 +157,8 @@ const Bundle: React.FC<{x: number; y: number; s?: number; sq?: number; rot?: num
 const TrayTop: React.FC<{x: number; y: number; w?: number; h?: number; label: string; shake?: number}> = ({x, y, w = 380, h = 280, label, shake = 0}) => (
   <g transform={`translate(${x} ${y + 26 * Math.sin(Math.PI * shake) * (1 - shake)}) scale(${1 + 0.06 * Math.sin(Math.PI * shake)} ${1 - 0.08 * Math.sin(Math.PI * shake)})`}>
     <ContactShadow cx={8} cy={h / 2 + 8} rx={w * 0.55} ry={20} opacity={0.3} />
-    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill="#BFC2C4" stroke={INK} strokeWidth={sw} />
+    <defs><linearGradient id={`tray${label.length}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#DADDDF" /><stop offset="1" stopColor="#9EA3A8" /></linearGradient></defs>
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill={`url(#tray${label.length})`} stroke={INK} strokeWidth={sw} />
     {Array.from({length: 13}, (_, i) => <path key={i} d={`M ${-w / 2 + 14 + i * ((w - 28) / 12)} ${-h / 2 + 10} V ${h / 2 - 10}`} stroke={C.wire} strokeWidth={3} />)}
     {Array.from({length: 9}, (_, i) => <path key={'h' + i} d={`M ${-w / 2 + 10} ${-h / 2 + 14 + i * ((h - 28) / 8)} H ${w / 2 - 10}`} stroke="#9EA2A6" strokeWidth={2} />)}
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill="none" stroke="#E7EAEC" strokeWidth={8} opacity={0.6} />
@@ -174,7 +175,7 @@ const Memo: React.FC<{x: number; y: number; s?: number; rot?: number; boxes?: nu
     <path d={`M -160 -190 H 160 V ${torn ? 120 : 190} ${torn ? 'L 130 132 L 100 118 L 70 134 L 40 120 L 10 133 L -20 119 L -50 134 L -80 120 L -110 132 L -140 121 L -160 128' : 'H -160'} Z`}
       fill={C.cream} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
     <path d="M -150 -180 H 150" stroke="#FFFFFF" strokeWidth={6} opacity={0.6} />
-    <text x={-138} y={-150} fontFamily={MONO} fontWeight={800} fontSize={15} fill={INK}>AM 795-2026 · DEC 1</text>
+    <text x={-138} y={-150} fontFamily={MONO} fontWeight={800} fontSize={15} fill={INK}>AM 795-2026 · DEC 1ST</text>
     <text x={-138} y={-110} fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>APD SKYDIO PROJECT</text>
     <text x={-138} y={-74} fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>ENGINEERING</text>
     <text x={-138} y={-34} fontFamily={MONO} fontWeight={700} fontSize={15} fill={INK}>NOT TO EXCEED $50,000</text>
@@ -248,7 +249,7 @@ const Ledger: React.FC<{x: number; y: number; w?: number; h?: number; tab?: numb
       {[-w / 2 + 8, w / 2 - 30].map((cx, i) => <rect key={i} x={cx} y={-h - 2} width={22} height={22} rx={3} fill="#C9A44A" stroke={INK} strokeWidth={3} />)}
       <path d={`M ${-w / 2 + 50} ${-h + 6} H ${w / 2 - 14}`} stroke={t.key} strokeWidth={4} opacity={0.5} />
       {/* the folded PUBLIC DASHBOARD tab, pulled out by `tab` */}
-      <g transform={`translate(${w / 2 - 150 + tab * 80} ${-h * 0.55}) rotate(${-4 + 3 * Math.sin(riffle)})`}>
+      <g transform={`translate(${w / 2 - 230 + tab * 60} ${-h * 0.55}) rotate(${-4 + 3 * Math.sin(riffle)})`}>
         <path d="M -40 -26 H 150 L 170 -6 V 26 H -40 Z" fill={C.form} stroke={INK} strokeWidth={4} />
         <path d="M 150 -26 L 150 -6 L 170 -6" fill="#D9CFB4" stroke={INK} strokeWidth={3} />
         <path d="M -30 12 H 140" stroke={C.oxblood} strokeWidth={2} strokeDasharray="6 5" />
@@ -433,20 +434,21 @@ const S1: React.FC<SceneProps> = ({p}) => {
         {/* the cross-section of the CAPITAL FUND tray, read like strata: the ledger is its floor */}
         {xs > 0.02 && (
           <g opacity={xs} transform={`translate(540 1080) scale(1 ${0.2 + 0.8 * xs}) translate(-540 -1080)`}>
-            <rect x={-40} y={700} width={1160} height={620} fill="#A8A9A2" />
+            <rect x={-40} y={420} width={1160} height={900} fill="#8FA69D" />
+            <g><clipPath id="xswin"><rect x={60} y={440} width={960} height={250} rx={6} /></clipPath><g clipPath="url(#xswin)"><DuskBand y0={440} y1={690} f={f} /></g><rect x={60} y={440} width={960} height={250} rx={6} fill="none" stroke={INK} strokeWidth={8} /></g>
             <rect x={-40} y={1180} width={1160} height={140} fill={C.laminate} stroke={INK} strokeWidth={6} />
             <path d="M 150 1180 V 760 M 930 1180 V 760" stroke={INK} strokeWidth={10} strokeLinecap="round" />
             <path d="M 150 1180 V 760 M 930 1180 V 760" stroke={C.wire} strokeWidth={5} strokeLinecap="round" />
-            <Ledger x={540} y={1178} w={760} h={120} tab={0.15 + 0.05 * Math.sin(f / 13)} riffle={f / 9} />
-            <g transform="translate(540 1044)">
+            <Ledger x={540} y={1178} w={760} h={120} tab={0.1 + 0.5 * easeIO(f, t5 + 6, 30)} riffle={f / 4} />
+            <g transform={`translate(540 ${1044 - 14 * Math.max(0, Math.sin(Math.PI * clamp01((f - t5) / 16)))}) scale(1 ${1 - 0.08 * Math.max(0, Math.sin(Math.PI * clamp01((f - t5 - 14) / 10)))})`}>
               <rect x={-300} y={-60} width={600} height={60} rx={6} fill={C.green} stroke={INK} strokeWidth={sw} />
               <rect x={-60} y={-64} width={120} height={68} rx={3} fill={C.band} stroke={INK} strokeWidth={4} />
               <text x={0} y={-24} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>$50,000</text>
             </g>
-            <g transform="translate(540 978)">
+            <g transform={`translate(540 ${978 - 14 * Math.max(0, Math.sin(Math.PI * clamp01((f - t5) / 16)))})`}>
               <rect x={-340} y={-14} width={680} height={14} rx={3} fill={C.cream} stroke={INK} strokeWidth={4} />
-              <rect x={250} y={-48} width={110} height={34} rx={4} fill="#E3D6B4" stroke={INK} strokeWidth={4} />
-              <text x={305} y={-25} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>DEC 1ST</text>
+              <g transform={`rotate(${6 * Math.sin(f / 5)} 250 -14)`}><rect x={250} y={-48} width={110} height={34} rx={4} fill="#E3D6B4" stroke={INK} strokeWidth={4} />
+              <text x={305} y={-25} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>DEC 1ST</text></g>
             </g>
             <path d="M 150 760 H 930" stroke={INK} strokeWidth={10} strokeLinecap="round" />
             <path d="M 150 760 H 930" stroke={C.wire} strokeWidth={5} strokeLinecap="round" />
@@ -592,6 +594,8 @@ const Console: React.FC<{f: number; p: SP; press: number; bank: number; trailK: 
         <path d={`M 380 286 L ${ex} ${ey} L ${hx - 10} ${hy + 10}`} fill="none" stroke={INK} strokeWidth={38} strokeLinecap="round" strokeLinejoin="round" />
         <path d={`M 380 286 L ${ex} ${ey} L ${hx - 10} ${hy + 10}`} fill="none" stroke="#3F8F74" strokeWidth={27} strokeLinecap="round" strokeLinejoin="round" />
         <path d={`M 386 290 L ${ex} ${ey - 4}`} fill="none" stroke="#5FB394" strokeWidth={6} strokeLinecap="round" opacity={0.7} />
+        <path d={`M ${ex} ${ey - 6} L ${hx - 14} ${hy + 4}`} fill="none" stroke="#5FB394" strokeWidth={5} strokeLinecap="round" opacity={0.6} />
+        <circle cx={hx - 18} cy={hy + 12} r={15} fill="#2F6E58" stroke={INK} strokeWidth={4} />
       </g>;
     })()}
     </g>
@@ -1000,12 +1004,19 @@ const S4: React.FC<SceneProps> = ({p}) => {
         })()}
         {/* the memo slides out from under the binder edge; its boxes stamp on the words */}
         {memoIn > 0.01 && (
-          <g transform={`translate(${lerp(1300, 800, memoIn) + 40 * easeIO(f, b(17) - 8, 22)} ${928 - tear * 40 + 30 * jolt - 170 * easeIO(f, b(17) - 8, 22)}) scale(${1 + 0.22 * easeIO(f, b(17) - 8, 22)})`}>
+          <g transform={`translate(${lerp(1300, 800, memoIn) + 70 * easeIO(f, b(17) - 8, 22)} ${928 - tear * 40 + 30 * jolt - 52 * easeIO(f, b(17) - 8, 22)}) scale(${1 + 0.22 * easeIO(f, b(17) - 8, 22)})`}>
             <HeldProp f={f} px={0} py={200} w={340} h={400} kind="rest" sheen={0} seed={9}>
               <Memo x={0} y={0} s={0.9} rot={-3} boxes={tear > 0 ? undefined : boxes} torn={tear > 0 ? 1 : 0} />
             </HeldProp>
           </g>
         )}
+        {/* beat 17: an oxblood pencil loop draws on around the empty lines of the memo, left to right, and stays */}
+        {memoIn > 0.5 && tear < 0.05 && (() => {
+          const d = clamp01((f - (b(17) + 3)) / 18);
+          if (d <= 0.01) return null;
+          const len = 1400;
+          return <path d="M 600 1010 C 640 940, 1010 930, 1040 1000 C 1066 1070, 700 1100, 620 1060 C 580 1040, 590 1000, 640 985" fill="none" stroke={C.oxblood} strokeWidth={9} strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - d)} opacity={0.9} />;
+        })()}
         {tear > 0 && tear < 0.97 && ['WHERE', 'HOW MANY', 'WHEN'].map((lab, i) => (
           <LooseBox key={i} label={lab} x={650 - 94 + i * 94 + tear * (i - 1) * 80 - tear * 60} y={1040 - tear * 800 - i * 30 * tear} rot={(i - 1) * 24 * tear + 8 * Math.sin(f / 6 + i)} s={0.9 + 0.5 * tear} />
         ))}
@@ -1035,7 +1046,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
     </>}>
       <SVG>
         <Rooftop f={f} dark={0.6} />
-        <Flurries f={f} n={70} seed={5} />
+        <Flurries f={f} n={110} seed={5} />
         {/* the rooftop work light: clicks on at the end */}
         <g transform="translate(960 900)">
           <rect x={-10} y={-120} width={20} height={120} fill="#3A3640" stroke={INK} strokeWidth={4} />
