@@ -613,8 +613,8 @@ const S2: React.FC<SceneProps> = ({p}) => {
       {f > t6 - 2 && <Plate x={540} text="POLICY 7.10 · SINCE FEBRUARY 20TH" y={1250} size={32} tone="red" p={ease(f, t6, 6) * (1 - clamp01((f - t8 + 6) / 6))} />}
       {f > t7 && <Plate x={540} text="A POD ON A ROOF · READY STATUS" y={560} size={30} p={ease(f, t7, 6) * (1 - clamp01((f - t8) / 6))} />}
       {f > t8 && <Plate x={300} text="911 CALL" y={830} size={34} tone="dark" p={ease(f, t8, 5) * (1 - clamp01((f - t9) / 6))} />}{/* plate-overlap-ok: sequenced */}
-      {f > t9 && <Plate x={300} text="LICENSED PILOT · FAA PART 107" y={830} size={30} p={ease(f, t9, 6) * (1 - clamp01((f - t10) / 6))} />}{/* plate-overlap-ok: sequenced */}
-      {f > t10 && <Plate x={300} text="REAL TIME CRIME CENTER" y={830} size={32} tone="dark" p={ease(f, t10, 6)} />}{/* plate-overlap-ok: sequenced */}
+      {f > t9 && <Plate x={320} text="LICENSED PILOT · FAA PART 107" y={830} size={23} p={ease(f, t9, 6) * (1 - clamp01((f - t10) / 6))} />}{/* plate-overlap-ok: sequenced */}
+      {f > t10 && <Plate x={300} text="REAL TIME CRIME CENTER" y={830} size={27} tone="dark" p={ease(f, t10, 6)} />}{/* plate-overlap-ok: sequenced */}
     </>}>
       <SVG>
         <g transform={`translate(0 ${roofY})`}>
@@ -985,7 +985,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const light = clamp01((f - (t20 + 4)) / 4);
   const circle = f > tMoney ? 1 + 0.4 * Math.sin(Math.PI * clamp01((f - tMoney) / 14)) : 1;
   const podX = 540, podY = 1180;
-  const petY = lerp(560, podY - 160, desc);
+  const petY = lerp(380, podY - 160, desc);
   const cam = (fr: number): Cam => ({z: 1.06 - 0.04 * clamp01(fr / Math.max(1, dur)), fx: 540, fy: 1000});
   return (
     <Frame p={p} cam={cam} bg={C.plum} grade={{warmth: 0.08, vignette: 0.2, bloom: 0.05}} overlay={<>
@@ -1015,7 +1015,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </HeldTravel>
         <Ledger x={podX} y={podY} w={660} h={96} tab={tab} riffle={f / 5} />
         {/* the torn memo clipped to the ledger's spine, its $50,000 line circled */}
-        <g transform={`translate(${podX - 300} ${podY + 40}) rotate(-4) scale(0.5)`}>
+        <g transform={`translate(${podX - 410} ${podY + 60}) rotate(-4) scale(0.5)`}>
           <Memo x={0} y={0} torn={1} circle={circle} />
           <rect x={-40} y={-214} width={80} height={36} rx={6} fill="#8E949A" stroke={INK} strokeWidth={4} />
         </g>
