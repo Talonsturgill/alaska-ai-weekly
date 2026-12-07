@@ -525,3 +525,6 @@ of each asset you pick with grep -n -A6 on its name in ASSET_MANIFEST.md.
 
 ## THE LIVE END CARD — lib/EndCredits.tsx (engine advance, machine pass 2026-12-06)
 - EndCredits (lib/EndCredits.tsx) backdrop (EndCredits.tsx) ENGINE ADVANCE 2026-12-06 (queue static-credits-dead-tail; the 12-03 and 12-05 ...
+
+## PLATE SEQUENCES — lib/plateseq.ts (engine advance, machine pass 2026-12-07)
+- plateSeq (lib/plateseq.ts) , plateSeqWindows, entranceAround (plateseq.ts) ENGINE ADVANCE 2026-12-07 (queue plateseq-entrance-around, ...

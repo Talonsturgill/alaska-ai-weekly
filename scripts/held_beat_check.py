@@ -132,7 +132,8 @@ REMEDY = ("give each held thing a TRAVELLING element, <HeldTravel> from lib/held
           "strength and mode=\"shadow\" on snow or a white wall, where a light sweep moves nothing, "
           "with the prop as its children so the travel is masked to the prop; a card, page or chart on "
           "pale paper takes <HeldProp kind=\"rest\" sheen={0}> instead (a cast or shadow there reads as a "
-          "grey smudge, 12-02 and 12-04); not a camera move")
+          "grey smudge, 12-02 and 12-04); not a camera move, and not a scale or slide of the largest "
+          "object, which the solve removes as camera (12-07); a draw-on or a second object travelling")
 
 
 def plan_windows(out_dir=os.path.join(REPO, "out", "dispatch")):
@@ -405,9 +406,17 @@ BOOKEND_REMEDY = ("draw the board action itself on the hook and the closing beat
                   "prop travels, turns or strikes across the strip (strike(), a rotation, a path), "
                   "a light sweep or a plate fade is not the action. Make it MONOTONIC across the 8-frame "
                   "window (frame 1 against frame 8, centred on the beat): a travel, a turn or a draw-on "
-                  "that ends somewhere else, never a hop, bob or nod that returns to where it began")
+                  "that ends somewhere else, never a hop, bob or nod that returns to where it began. "
+                  + "A scale or slide of the LARGEST object reads as camera and is solved out with it: "
+                  "draw something on, or travel a SECOND object, inside [beat, beat + 7] frames")
 
 
+# THE SOLVE TAKES THE BIGGEST THING AS THE CAMERA (machine pass 2026-12-07; queue held-solve-absorbs-scale).
+# Ep1207 beat 17 stayed at 5.8 to 5.9 percent through three edits, a larger memo slide, a bigger scale and
+# a rotation, because solved_change fits ONE uniform scale plus translation to the whole picture, and when
+# a single prop dominates the frame its own scale or slide IS the best fit: the move is warped out with
+# the camera. Only moving a draw-on into the 8-frame window cleared it. Reproduced in --self-test: a prop
+# over half the frame scaled 3 percent reads under 1 percent solved, a draw-on beside it reads over the floor.
 def bookend_held(low, vo_end, open_s=OPEN_S, close_s=CLOSE_S):
     """The HELD strips [(name, beat, shot, t0, pct)] that start inside the opening or closing window."""
     return [x for x in low if x[3] < open_s or (vo_end is not None and x[3] >= vo_end - close_s)]
@@ -796,6 +805,24 @@ def _self_test():
     assert paper_travels(pg) == [(6, "cast", "pale ground (bare box)"), (13, "cast", "Plan")], \
         f"pale paper read {paper_travels(pg)}"
     assert "MONOTONIC" in BOOKEND_REMEDY and "never a hop" in BOOKEND_REMEDY, "bookend remedy lost the monotonic rule"
+    # 12-07 (held-solve-absorbs-scale): a dominant prop's own scale is solved out as camera, so the remedy
+    # must name a draw-on or a second object; prove the class so the wording stays true
+    ground = Image.new("RGB", (1080, 1920), (60, 50, 70))
+    slab = Image.fromarray((rng.random((40, 30, 3)) * 255).astype("uint8")).resize((760, 1000), Image.BILINEAR)
+
+    def slab_at(k, extra=None):
+        im = ground.copy()
+        sp = slab.resize((int(760 * k), int(1000 * k)), Image.BILINEAR)
+        im.paste(sp, (540 - sp.size[0] // 2, 700 - sp.size[1] // 2))
+        if extra:
+            ImageDraw.Draw(im).rectangle(extra, fill=(250, 200, 40))
+        return im
+    absorbed, _ = solved_change(slab_at(1.0), slab_at(1.03))
+    drawn, _ = solved_change(slab_at(1.0), slab_at(1.0, (150, 150, 930, 330)))
+    assert absorbed < 1.0, f"a dominant prop's 3 percent scale read {absorbed:.2f}% (expected absorbed as camera)"
+    assert drawn > HELD_FLOOR, f"a draw-on beside the dominant prop read {drawn:.2f}%"
+    assert "LARGEST object reads as camera" in BOOKEND_REMEDY and "second object" in REMEDY, \
+        "the remedies lost the largest-object rule"
     assert "HeldProp kind=\"rest\" sheen={0}" in REMEDY, "held remedy still sends pale paper to a darkening travel"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
