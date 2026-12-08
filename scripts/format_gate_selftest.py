@@ -46,7 +46,9 @@ IGNORE = ("differs on only", "spatial signature", "camera_strategy", "palette",
           # The archived fixture also predates the hook name and number rule
           # (December 2nd, 2026), which is about the cold open, not the runtime.
           "hook.name", "hook.headline has no number", "hook.headline does not contain",
-          "hook.headline opens on the method")
+          "hook.headline opens on the method",
+          # and the hook_headline arm declaration (December 8th, 2026, config/film_tests.json).
+          "hook.arm", "hook.headline asks a question", "hook.headline opens on the name")
 
 
 def _pad(sb, end, target=120.0):

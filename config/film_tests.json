@@ -1,0 +1,147 @@
+{
+ "schema": 1,
+ "about": "The Alaska film's one-change-at-a-time test loop (owner, December 8th, 2026: keep improving the films without messing them up). `levers` is what every run builds to now. scripts/storyboard_check.py enforces the hook_headline lever, and scripts/film_scorecard.py stamps each edition, records its Instagram and TikTok numbers near 48 hours from the free stored analytics, and keeps or reverts the active test by its rule. Only the scorecard and the weekly machine pass edit this file.",
+ "levers": {
+  "hook_headline": "tease"
+ },
+ "arms": {
+  "hook_headline": {
+   "name_number": "Frame 1 is a label with the known name and one digit (December 2nd to 8th, 2026), for example ANCHORAGE · UP TO $50,000.",
+   "tease": "Frame 1 says what happens or what is at stake, 3 to 8 words, the way the November films did (ONE LINE AT A TIME, AN AI BUILT TO SAY NO · FAST). A name or a number may be in it but neither is required, it never opens on the name, never asks a question and never names the method. The post caption still opens with the number."
+  }
+ },
+ "rule": {
+  "primary": "instagram.reels_skip_rate",
+  "target_age_h": 48,
+  "window_h": [
+   30,
+   96
+  ],
+  "films_needed": 4,
+  "baseline_needed": 3,
+  "min_skip_gain_points": 5.0,
+  "min_views_ratio": 0.9,
+  "on_tie": "keep",
+  "decision": "The arm stays unless it does clearly worse: revert when its median Instagram skip rate is min_skip_gain_points or more above the baseline median, or its median Instagram views fall below min_views_ratio of the baseline. A clear win or a tie keeps it (owner, December 8th, 2026: 'If we got better results with a better opening hook, then switch it back')."
+ },
+ "active": {
+  "lever": "hook_headline",
+  "control": "name_number",
+  "arm": "tease",
+  "started": null,
+  "why": "Instagram skip rate on the burned-in headline (stored analytics, read December 8th, 2026): headlines with a digit skipped at a median 40.8 percent, headlines without one at 26.5 percent across November 11th to December 6th. Every November film over 900 Instagram views opened on a tease with no digit. The name and number rule came in December 2nd, and the four films since skipped at 38.9, 43.6, 48.2 and 44.2. The films also got shorter on December 3rd, so this test changes the headline alone and keeps the length, music, voice, captions and posting windows as they are.",
+  "baseline": [
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07"
+  ],
+  "owner_call": "Owner, December 8th, 2026, on a call: 'If we got better results with a better opening hook, then switch it back.' The tease is the default from the first run after this change and the scorecard confirms it on the next films."
+ },
+ "editions": {
+  "2026-12-03": {
+   "levers": {
+    "hook_headline": "name_number"
+   },
+   "request_ids": {
+    "instagram": "131474f9809e4ef09706179049d0270b",
+    "tiktok": "26804417b5f64eeba507f6490d68a2e1"
+   },
+   "readings": {
+    "instagram": {
+     "age_h": 33.2,
+     "views": 139,
+     "reels_skip_rate": 38.9,
+     "avg_watch_seconds": 11.526,
+     "source": "alaskaaicarousels ledger/views/snapshots.jsonl"
+    },
+    "tiktok": {
+     "age_h": 30.2,
+     "views": 151,
+     "avg_watch_seconds": 15.66,
+     "source": "alaskaaicarousels ledger/views/snapshots.jsonl"
+    }
+   }
+  },
+  "2026-12-04": {
+   "levers": {
+    "hook_headline": "name_number"
+   },
+   "request_ids": {
+    "instagram": "0eb2e24364e74f2abbc8c37cb275beb8",
+    "tiktok": "4273f287ce4c453c8eebb4b97ca060bb"
+   },
+   "readings": {
+    "instagram": {
+     "age_h": 33.1,
+     "views": 141,
+     "reels_skip_rate": 43.6,
+     "avg_watch_seconds": 9.29,
+     "source": "alaskaaicarousels ledger/views/snapshots.jsonl"
+    },
+    "tiktok": {
+     "age_h": 60.2,
+     "views": 129,
+     "avg_watch_seconds": 9.44,
+     "follows": 0,
+     "source": "alaskaaicarousels ledger/views/snapshots.jsonl"
+    }
+   }
+  },
+  "2026-12-05": {
+   "levers": {
+    "hook_headline": "name_number"
+   },
+   "request_ids": {
+    "instagram": "1fa40e9aaa3a41b1b190020fd8f4fcd6",
+    "tiktok": "73d55b51ac734fc6a48cc53f2cccb4ce"
+   },
+   "readings": {
+    "instagram": {
+     "age_h": 39.1,
+     "views": 176,
+     "reels_skip_rate": 48.2,
+     "avg_watch_seconds": 8.457,
+     "source": "alaskaaicarousels ledger/views/snapshots.jsonl"
+    },
+    "tiktok": {
+     "age_h": 36.1,
+     "views": 161,
+     "avg_watch_seconds": 5.01,
+     "follows": 0,
+     "source": "alaskaaicarousels ledger/views/snapshots.jsonl"
+    }
+   }
+  },
+  "2026-12-06": {
+   "levers": {
+    "hook_headline": "name_number"
+   },
+   "request_ids": {
+    "instagram": "4a5b4591d11c46baa38b8748c58d3107",
+    "tiktok": "74aaf4a5f41c43a5b2d9e78101b0fab3"
+   },
+   "readings": {}
+  },
+  "2026-12-07": {
+   "levers": {
+    "hook_headline": "name_number"
+   },
+   "request_ids": {
+    "instagram": "f9f68ff9d05c41eb90a593e78671e333",
+    "tiktok": "62b03960f64c41448ef2d783c978c893"
+   },
+   "readings": {}
+  }
+ },
+ "history": [],
+ "queue": [
+  {
+   "lever": "vo_opener",
+   "arm": "short_first_line",
+   "why": "Idea, not yet measured: the first spoken sentence at 9 words or fewer. Across November 11th to December 6th it showed no clear link to skip rate (r -0.16), so it waits for a stronger signal.",
+   "needs_code": true
+  }
+ ]
+}
