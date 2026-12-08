@@ -631,7 +631,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <g>
           <Boom f={f} x0={600} y={760} L={290} s={0.8} ang={ang} open />
           {tagK > 0.01 && (
-            <g transform={`translate(765 ${760 + 92})`} opacity={tagK}>
+            <g transform={`translate(700 ${760 + 128})`} opacity={tagK}>
               <rect x={-215} y={-52} width={430} height={84} rx={6} fill={T.cream} stroke={INK} strokeWidth={4} />
               <text x={0} y={-12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>ALL DATA CENTERS</text>
               <text x={0} y={18} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>NEW BUILDS · EXPANSIONS · REMODELS</text>
