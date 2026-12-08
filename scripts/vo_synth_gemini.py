@@ -28,13 +28,14 @@ variable falls back to the login Keychain entry used by the local Codex
 automation without printing or persisting the secret.
 """
 import os, sys, json, base64, urllib.request, urllib.error, ssl, time, re, difflib
-import getpass, platform, subprocess, io
+import getpass, platform, subprocess, io, http.client
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import vo_soundcheck as sc
 import vo_plan_sync
+import paid_outputs  # no video model; every paid take is kept before the next paid call
 from dispatch_captions import word_document
 
 REPO = os.path.abspath(os.path.join(HERE, ".."))
@@ -193,22 +194,32 @@ def _synth_once(prompt, model, voice):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    # Owner, December 8th, 2026: no video model, and nothing paid may sit unkept when the next
+    # paid call goes out. Both raise before a request is sent.
+    paid_outputs.refuse_request(url, body)
+    paid_outputs.may_spend(model)
     headers = {"Content-Type": "application/json", "x-goog-api-key": _key()}
     if streaming:
         headers["Accept"] = "text/event-stream"
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)
     with urllib.request.urlopen(req, timeout=180, context=CTX) as r:
+        real = isinstance(r, http.client.HTTPResponse)   # a test's stubbed response never counts as paid
         if streaming:
             if r.status != 200 or r.headers.get("Content-Type", "").split(";", 1)[0].lower() != "text/event-stream":
                 raise RuntimeError("Invalid TTS streaming HTTP response")
-            return _stream_pcm(r)
-        resp = json.loads(r.read().decode())
-    b64 = resp["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
-    return np.frombuffer(base64.b64decode(b64), dtype="<i2")  # int16 @ 24k
+            pcm = _stream_pcm(r)
+        else:
+            resp = json.loads(r.read().decode())
+            b64 = resp["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
+            pcm = np.frombuffer(base64.b64decode(b64), dtype="<i2")  # int16 @ 24k
+    if real:
+        paid_outputs.paid(model)   # paid audio is in hand; the caller keeps it before anything else is spent
+    return pcm
 
 
 class CreditsExhausted(RuntimeError):
-    """HTTP 402 from Gemini TTS: the key's prepay credits are gone, on every model at once."""
+    """HTTP 402 (prepay credits gone) or 403 (key or billing refused) from Gemini TTS. Either is the
+    account, on every model at once, so no retry or failover is sent: each would be another paid try."""
 
 
 EDGE_FALLBACK_REASON = ("Gemini TTS unavailable: HTTP 402 (prepay credits depleted); "
@@ -240,27 +251,41 @@ def _edge_fallback(reason=EDGE_FALLBACK_REASON):
     return 0
 
 
+def _keep_short(pcm, model):
+    """A take too short to use was still paid for. Keep it before the retry spends again."""
+    if not paid_outputs.unkept():
+        return
+    os.makedirs(AUD, exist_ok=True)
+    path = os.path.join(AUD, f"vo_short_{int(time.time() * 1000)}.wav")
+    _save_24k(pcm, path)
+    paid_outputs.keep(path, "voice", model, note="too short to use")
+
+
 def _synth_retry(prompt):
-    """One good 24k int16 take, with retries across the supported TTS models."""
+    """One good 24k int16 take, with retries across the supported TTS models. Three tries per
+    model at most (owner, December 8th, 2026: retries are capped, never unbounded)."""
     models = list(dict.fromkeys((MODEL, FALLBACK, SECOND_FALLBACK)))
     for model in models:
         last_exception = None
-        for d in (0, 4, 10, 20):
+        for d in (0, 4, 10):
             if d:
                 time.sleep(d)
             try:
                 pcm = _synth_once(prompt, model, VOICE)
                 if len(pcm) > 24000 * 2:  # at least ~2s of audio
                     return pcm, model
+                _keep_short(pcm, model)
+            except (paid_outputs.Refused, paid_outputs.NotSaved):
+                raise   # a refused model or an unkept paid output stops the synth, never a retry
             except urllib.error.HTTPError as e:
                 # Never log exception text, URLs, response bodies or request headers.
                 last_exception = (f"HTTP {e.code}" if type(e.code) is int
                                   and 100 <= e.code <= 599 else "HTTPError")
                 if e.code in (429, 500, 503):
                     continue
-                if e.code == 402:
-                    # payment required is the account, so no other model or retry can answer it
-                    raise CreditsExhausted("HTTP 402") from None
+                if e.code in (402, 403):
+                    # payment required or key refused is the account, so no other model or retry can answer it
+                    raise CreditsExhausted(f"HTTP {e.code}") from None
                 raise
             except Exception as e:
                 last_exception = type(e).__name__
@@ -770,13 +795,19 @@ def main():
             continue
         try:
             pcm, used = _synth_retry(prompt)
-        except CreditsExhausted:
+        except CreditsExhausted as exc:
             if takes:
                 # takes already paid for stay usable; a 402 mid-run only ends the synth
-                print(f"  !! HTTP 402 after {len(takes)} take(s); picking among those")
+                print(f"  !! {exc} after {len(takes)} take(s); picking among those")
                 break
-            return _edge_fallback()
+            if "402" in str(exc):
+                return _edge_fallback()
+            return _edge_fallback(f"Gemini TTS unavailable: {exc} (key or billing refused); "
+                                  "voiced with the edge-tts fallback")
         _save_24k(pcm, p)
+        # Owner, December 8th, 2026: "Don't you ever burn money and receive no output." The paid take
+        # is on the paid-assets branch before the next take is paid for.
+        paid_outputs.keep(p, "voice", used)
         takes.append((p, used))
         print(f"take {n}: {len(pcm)/24000:.1f}s ({used})")
 
@@ -814,10 +845,11 @@ def main():
                     continue
                 try:
                     pcm, used = _synth_retry(prompt)
-                except CreditsExhausted:
-                    print("  !! HTTP 402 during the re-roll; keeping the takes already made")
+                except CreditsExhausted as exc:
+                    print(f"  !! {exc} during the re-roll; keeping the takes already made")
                     break
                 _save_24k(pcm, q)
+                paid_outputs.keep(q, "voice", used)
                 takes.append((q, used))
                 print(f"re-roll take {n}: {len(pcm)/24000:.1f}s ({used})")
             best_i, reports = sc.pick_best([p for p, _ in takes], spoken, tags, aliases=_aliases)

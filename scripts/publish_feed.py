@@ -242,6 +242,7 @@ def main():
                 print(f"publish_feed: OK -- {a.id} is live in {MANIFEST} on {a.branch}"
                       + (f" with its page /{route['watch_page']}" if route.get("watch_page") else ""))
                 write_record(a, route)
+                _mark_paid_published()
                 return
             if "403" in (r.stderr or "") or "denied" in (r.stderr or "").lower():
                 sys.exit("publish_feed: PUSH DENIED (403) -- the routine environment lacks write "
@@ -249,6 +250,17 @@ def main():
                          "repo scope at claude.ai/code (environment settings), then re-run. The video "
                          "itself already shipped; only the site feed update is pending.")
         sys.exit(f"publish_feed: push failed after retries:\n{r.stderr.strip()[:800]}")
+
+
+def _mark_paid_published():
+    """The film is live on the site: this run's paid Gemini outputs shipped (owner, December 8th,
+    2026: a run that paid must publish). Never blocks the feed."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import paid_outputs
+        paid_outputs.mark_published()
+    except Exception as exc:  # noqa: BLE001
+        print(f"publish_feed: could not mark paid outputs published ({type(exc).__name__})", file=sys.stderr)
 
 
 if __name__ == "__main__":

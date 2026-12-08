@@ -615,6 +615,12 @@ scheduled posts, and comments a moved LinkedIn source once. Commit `ledger/capti
 the run's delivery commit. Every `needs-writer` or `not-editable` line is a writer bug: name the post
 and the cause in the draft's note and queue the fix for Phase 9.
 
+PAID OUTPUTS (owner, December 8th, 2026: "Don't you ever burn money and receive no output"). The
+last command of every run, re-fires included, is `python3 scripts/paid_outputs.py verify`. Exit 3
+means this run paid Gemini and published nothing. Its outputs are kept on the `paid-assets` branch
+and the next run's `run_guard.py init` restores them into `out/dispatch/carried/` to be used first.
+No run ever calls a video model, and the code refuses one.
+
 
 This file IS the routine. The prompt in the routine UI only tells the run to read this file from
 main and execute it, so behavior changes ship by PR. Where this file and older docs disagree, THIS

@@ -203,7 +203,7 @@ class TTSStreamingTests(unittest.TestCase):
                 contextlib.redirect_stdout(output):
             with self.assertRaisesRegex(RuntimeError, "failed on every configured model"):
                 synth._synth_retry("private prompt")
-        self.assertEqual(self.http.call_count, 4)
+        self.assertEqual(self.http.call_count, 3)   # three tries per model at most (owner, Dec 8 2026)
         self.assertIn("last exception: RuntimeError", output.getvalue())
         for secret in ("private", "test-only-key", "https://"):
             self.assertNotIn(secret, output.getvalue())
