@@ -1143,6 +1143,16 @@ def connected_status(user, send=transport):
     return new_platform_status(users, user, boards)
 
 
+def mark_paid_published():
+    """A post went out, so this run's paid Gemini outputs shipped (owner, December 8th, 2026: a run
+    that paid must publish). Never blocks or fails the upload."""
+    try:
+        import paid_outputs
+        paid_outputs.mark_published()
+    except Exception as error:  # noqa: BLE001
+        print('paid_outputs: could not mark this run published (%s)' % type(error).__name__, file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -1179,6 +1189,8 @@ def main():
             return 0 if 200 <= status < 300 else 2
         result = upload(json.loads(Path(args.manifest).read_text()), args.receipt_dir, args.dry_run)
         print(canonical(result))
+        if result['state'] == 'ACCEPTED':
+            mark_paid_published()
         return 0 if result['state'] == 'DRY_RUN' else 3  # 3 = reconciliation required, not publication success
     except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired) as error:
         print('BLOCKED: ' + str(error), file=sys.stderr)

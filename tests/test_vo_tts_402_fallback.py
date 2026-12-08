@@ -36,6 +36,24 @@ class CreditsExhaustedTests(unittest.TestCase):
         self.assertEqual(once.call_count, 1, "a 402 must not be retried or failed over")
         sleep.assert_not_called()
 
+    def test_403_is_final_on_the_first_call(self):
+        with patch.object(synth, "_synth_once", side_effect=http_error(403)) as once, \
+                patch.object(synth.time, "sleep") as sleep:
+            with self.assertRaises(synth.CreditsExhausted):
+                synth._synth_retry("prompt")
+        self.assertEqual(once.call_count, 1, "a 403 must not be retried or failed over")
+        sleep.assert_not_called()
+
+    def test_a_video_model_is_refused_before_any_request(self):
+        # Owner, December 8th, 2026: no daily run may reach a video model. No retry either.
+        with patch.object(synth, "MODEL", "veo-3.1-generate-preview"), \
+                patch.object(synth, "FALLBACK", "veo-3.1-generate-preview"), \
+                patch.object(synth, "SECOND_FALLBACK", "veo-3.1-generate-preview"), \
+                patch.object(synth.urllib.request, "urlopen") as http, patch.object(synth.time, "sleep"):
+            with self.assertRaises(synth.paid_outputs.Refused):
+                synth._synth_retry("prompt")
+        http.assert_not_called()
+
     def test_500_still_retries_and_fails_over(self):
         with patch.object(synth, "_synth_once", side_effect=http_error(500)) as once, \
                 patch.object(synth.time, "sleep"):
