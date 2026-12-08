@@ -519,7 +519,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <SafeMark f={f} x={930} y={1010} s={0.42} lean={6} emotion="curious" look={-0.8} cues={[t5, t7]} />
         <Cannery f={f} />
         {/* the worker on the slip deck by the boom's pivot, getting ready */}
-        <Suit f={f} x={150} y={975} s={0.72} seed={4} cues={[t4, t5, t7]} coat="#5E3B2E" talk={1} facing={1} face={false} reach={0.6 * easeIO(f, t5 - 6, 14) * (1 - easeIO(f, t7 + 10, 14))} />
+        <g transform={`translate(0 ${2.5 * Math.sin(f / 7.6)}) rotate(${1.4 * Math.sin(f / 24)} 150 975)`}><Suit f={f} x={150} y={975} s={0.72} seed={4} cues={[t4, t5, t7]} coat="#5E3B2E" talk={1} facing={1} face={false} reach={0.6 * easeIO(f, t5 - 6, 14) * (1 - easeIO(f, t7 + 10, 14))} /></g>
         {/* the one short boom across the slip, its chain carrying three tags, far shackle resting open */}
         <HeldProp f={f} px={540} py={1060} w={760} h={60} seed={2} kind="float" sheen={0}>
           <Boom f={f} x0={150} y={1060} L={760} s={1} open />
@@ -594,8 +594,13 @@ const S3: React.FC<SceneProps> = ({p}) => {
           const y = (i * 53 + f * 0.8) % 2000 - 40;
           return <path key={i} d={`M ${(i * 137) % 1100 - 60} ${y} q 40 -4 80 0 t 80 0`} stroke={T.sheen} strokeWidth={3} fill="none" opacity={0.5} />;
         })}
+        {/* current streaks running down the channel */}
+        {Array.from({length: 9}).map((_, i) => {
+          const y = ((i * 211 + f * 2.2) % 1500) + 300, x = 380 + h01(i, 41) * 520;
+          return <path key={`cs${i}`} d={`M ${x} ${y} q 12 60 0 140`} stroke="#B9B4A6" strokeWidth={4} fill="none" opacity={0.35} strokeLinecap="round" />;
+        })}
         {/* the two banks seen from above, spruce crowns */}
-        {[{x: -80, w: 250}, {x: 930, w: 230}].map((bk, j) => (
+        {[{x: -80, w: 250}, {x: 990, w: 230}].map((bk, j) => (
           <g key={j}>
             <rect x={bk.x} y={-60} width={bk.w} height={2040} fill={T.flat} data-band="ok" />
             {Array.from({length: 18}).map((_, i) => {
@@ -616,8 +621,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {(() => {
           // the worker walks the top run to the pivot, then out along the extension, and rides it as it swings
           const kA = clamp01(walkK / 0.45), kB = clamp01((walkK - 0.45) / 0.55);
-          const r = 40 + 250 * kB;
-          const wx = walkK < 0.45 ? lerp(290, 600, kA) : 600 + r * Math.cos((ang * Math.PI) / 180);
+          const r = 40 + 170 * kB;
+          const wx = walkK < 0.45 ? lerp(290, 600, kA) : 600 + r * Math.cos((ang * Math.PI) / 180) + 40 * Math.sin((ang * Math.PI) / 180);
           const wy = walkK < 0.45 ? 770 : 760 + r * Math.sin((ang * Math.PI) / 180);
           const rot = walkK < 0.45 ? 0 : ang - 90 + 90 * (1 - Math.min(1, kB * 4));
           return <g transform={`translate(${wx} ${wy}) rotate(${rot}) scale(2.1)`}><TopWorker x={0} y={0} f={f} walk={walkK > 0 && walkK < 1 ? f * 0.55 : 0} /></g>;
@@ -748,7 +753,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
             {[-150, -90, -30, 30, 90, 150].map((hx) => <path key={hx} d={`M ${hx - 30} 10 L ${hx + 30} -56`} stroke={T.cream} strokeWidth={3} opacity={0.45} />)}
             <path d="M -190 18 L 210 18" stroke={T.cream} strokeWidth={4} opacity={0.6} />
             <path d="M -170 26 Q 0 60 170 26" stroke={T.cream} strokeWidth={3} fill="none" opacity={0.3} />
-            {[0, 1, 2].map((i) => <path key={`wk${i}`} d={`M 230 ${10 - i * 4} L ${270 + i * 35} ${-14 - i * 16} M 230 ${18 + i * 4} L ${270 + i * 35} ${42 + i * 16}`} stroke={T.cream} strokeWidth={4} strokeDasharray="12 9" opacity={(0.7 - i * 0.18) * tender} />)}
+            {[0, 1, 2].map((i) => <path key={`wk${i}`} d={`M 230 ${10 - i * 4} L ${262 + i * 26} ${-12 - i * 14} M 230 ${18 + i * 4} L ${262 + i * 26} ${40 + i * 14}`} stroke={T.cream} strokeWidth={4} strokeDasharray="12 9" opacity={(0.7 - i * 0.18) * tender} />)}
           </g>
         )}
         {ink > 0.01 && (
@@ -814,6 +819,14 @@ const S5: React.FC<SceneProps> = ({p}) => {
           </g>
         </g>
         </HeldProp>
+        {tender > 0.01 && (
+          <g transform={`translate(${lerp(1220, 700, tender)} ${1250 + 4 * Math.sin(f / 13)}) scale(1 -0.55)`} opacity={0.22 * tender}>
+            <path d="M -200 -60 Q -210 -10 -170 14 L 160 14 Q 210 -10 220 -70 L 120 -70 L 100 -130 L -20 -130 L -30 -64 Z" fill={T.cream} stroke={T.cream} strokeWidth={4} strokeDasharray="18 11" />
+          </g>
+        )}
+        {Array.from({length: 6}).map((_, i) => (
+          <path key={`cl${i}`} d={`M ${-40 + ((i * 190 + f * 1.4) % 1200)} ${1300 + i * 26} l 150 -6`} stroke="#B9B4A6" strokeWidth={4} opacity={0.4} strokeLinecap="round" />
+        ))}
         <Rings f={f} y0={1120} y1={1320} seed={18} />
         <Rain f={f} n={70} seed={19} sp={30} op={0.5} />
         <Rain f={f} n={40} seed={20} len={52} sp={44} op={0.6} />
