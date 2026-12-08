@@ -579,14 +579,14 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const walkK = Easing.inOut(Easing.sin)(clamp01((f - t8 + 4) / Math.max(10, t9 - t8 - 4)));
   const sw = easeIO(f, t9 - 8, 18) * 1 + 0.06 * Math.sin(Math.PI * clamp01((f - t9 + 2) / 12)) * (f > t9 ? 1 : 0);
   const ang = lerp(90, 0, Math.min(1.06, sw));
-  const tagK = ease(f, t9, 8);
+  const tagK = ease(f, t9 + 12, 8);
   const lamps = f < t10 ? 0 : Math.min(7, 1 + Math.floor((f - t10) / 4));
   const cam = (fr: number): Cam => ({z: lerp(1.48, 1.4, easeIO(fr, 0, Math.max(1, dur))), fx: 590, fy: lerp(940, 990, clamp01(fr / dur))});
   const T3 = [t8, t10];
   return (
     <Frame p={p} cam={cam} bg={T.waterD} grade={{warmth: 0.01, vignette: 0.16}} overlay={<>
-      <Plate x={540} text="NOVEMBER 16TH · WIDENED 5 TO 2" y={540} size={34} tone="dark" p={plateSeq(f, T3, 0)} />
-      <Plate x={540} text="SECOND READING · 7 TO 0" y={540} size={36} tone="hot" p={plateSeq(f, T3, 1)} />
+      <Plate x={540} text="NOVEMBER 16TH · WIDENED 5 TO 2" y={510} size={34} tone="dark" p={plateSeq(f, T3, 0)} />
+      <Plate x={540} text="SECOND READING · 7 TO 0" y={510} size={36} tone="hot" p={plateSeq(f, T3, 1)} />
     </>}>
       <SVG>
         <rect x={-80} y={-60} width={1240} height={2040} fill={T.water} data-band="ok" />
@@ -623,13 +623,13 @@ const S3: React.FC<SceneProps> = ({p}) => {
           const kA = clamp01(walkK / 0.45), kB = clamp01((walkK - 0.45) / 0.55);
           const r = 40 + 170 * kB;
           const wx = walkK < 0.45 ? lerp(290, 600, kA) : 600 + r * Math.cos((ang * Math.PI) / 180) + 40 * Math.sin((ang * Math.PI) / 180);
-          const wy = walkK < 0.45 ? 770 : 760 + r * Math.sin((ang * Math.PI) / 180);
+          const wy = walkK < 0.45 ? 770 : 760 + r * Math.sin((ang * Math.PI) / 180) + 22 * (1 - ang / 90);
           const rot = walkK < 0.45 ? 0 : ang - 90 + 90 * (1 - Math.min(1, kB * 4));
           return <g transform={`translate(${wx} ${wy}) rotate(${rot}) scale(2.1)`}><TopWorker x={0} y={0} f={f} walk={walkK > 0 && walkK < 1 ? f * 0.55 : 0} /></g>;
         })()}
         <Boom f={f} x0={340} y={760} L={260} s={0.8} open={false} />
         <g>
-          <Boom f={f} x0={600} y={760} L={330} s={0.8} ang={ang} open />
+          <Boom f={f} x0={600} y={760} L={290} s={0.8} ang={ang} open />
           {tagK > 0.01 && (
             <g transform={`translate(765 ${760 + 92})`} opacity={tagK}>
               <rect x={-215} y={-52} width={430} height={84} rx={6} fill={T.cream} stroke={INK} strokeWidth={4} />
@@ -638,7 +638,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
             </g>
           )}
         </g>
-        <rect x={922} y={736} width={30} height={48} fill={T.piling} stroke={INK} strokeWidth={4} />
+        <ContactShadow cx={892} cy={770} rx={26} ry={30} opacity={0.35} />
+        <rect x={882} y={736} width={30} height={48} fill={T.piling} stroke={INK} strokeWidth={4} />
         {/* the NOVEMBER 16TH pier from above, seven boats along one side */}
         <rect x={170} y={1060} width={420} height={60} fill={T.plank} stroke={INK} strokeWidth={5} />
         {Array.from({length: 10}).map((_, i) => <line key={i} x1={190 + i * 40} y1={1060} x2={190 + i * 40} y2={1120} stroke={T.plankD} strokeWidth={3} />)}
@@ -753,7 +754,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
             {[-150, -90, -30, 30, 90, 150].map((hx) => <path key={hx} d={`M ${hx - 30} 10 L ${hx + 30} -56`} stroke={T.cream} strokeWidth={3} opacity={0.45} />)}
             <path d="M -190 18 L 210 18" stroke={T.cream} strokeWidth={4} opacity={0.6} />
             <path d="M -170 26 Q 0 60 170 26" stroke={T.cream} strokeWidth={3} fill="none" opacity={0.3} />
-            {[0, 1, 2].map((i) => <path key={`wk${i}`} d={`M 230 ${10 - i * 4} L ${262 + i * 26} ${-12 - i * 14} M 230 ${18 + i * 4} L ${262 + i * 26} ${40 + i * 14}`} stroke={T.cream} strokeWidth={4} strokeDasharray="12 9" opacity={(0.7 - i * 0.18) * tender} />)}
+            {[0, 1, 2].map((i) => <path key={`wk${i}`} d={`M 230 ${10 - i * 4} L ${250 + i * 16} ${-10 - i * 10} M 230 ${18 + i * 4} L ${250 + i * 16} ${38 + i * 10}`} stroke={T.cream} strokeWidth={4} strokeDasharray="12 9" opacity={(0.7 - i * 0.18) * tender} />)}
           </g>
         )}
         {ink > 0.01 && (
@@ -824,8 +825,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
             <path d="M -200 -60 Q -210 -10 -170 14 L 160 14 Q 210 -10 220 -70 L 120 -70 L 100 -130 L -20 -130 L -30 -64 Z" fill={T.cream} stroke={T.cream} strokeWidth={4} strokeDasharray="18 11" />
           </g>
         )}
-        {Array.from({length: 6}).map((_, i) => (
-          <path key={`cl${i}`} d={`M ${-40 + ((i * 190 + f * 1.4) % 1200)} ${1300 + i * 26} l 150 -6`} stroke="#B9B4A6" strokeWidth={4} opacity={0.4} strokeLinecap="round" />
+        {Array.from({length: 12}).map((_, i) => (
+          <path key={`cl${i}`} d={`M ${-40 + ((i * 290 + f * 1.4) % 1200)} ${1290 + i * 14} l 150 -6`} stroke="#B9B4A6" strokeWidth={4} opacity={0.4} strokeLinecap="round" />
         ))}
         <Rings f={f} y0={1120} y1={1320} seed={18} />
         <Rain f={f} n={70} seed={19} sp={30} op={0.5} />
