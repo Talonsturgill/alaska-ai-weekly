@@ -1,0 +1,46 @@
+{
+ "run_date": "2026-12-08",
+ "title": "Two Piers",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"Assembly meeting agenda packet, November 30th, 2026\" (Petersburg Borough, with Ordinance 2026-24A and the November 2nd and November 16th minutes)",
+   "outlet": "Petersburg Borough",
+   "credit": "PETERSBURG BOROUGH, NOVEMBER 30TH PACKET",
+   "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1996,plainText=false)",
+   "claims": ["c1", "c2", "c3", "c4", "c5", "c9", "c10", "c12", "c13", "c14", "c15", "c16", "c22", "c24"]
+  },
+  {
+   "id": "s2",
+   "title": "\"Data center moratorium clears third reading; final vote set for Dec. 14\" (Petersburg Pilot, December 3rd, 2026)",
+   "outlet": "Petersburg Pilot",
+   "credit": "PETERSBURG PILOT",
+   "url": "https://www.petersburgpilot.com/story/2026/12/03/news/data-center-moratorium-clears-third-reading-final-vote-set-for-dec-14/16244.html",
+   "claims": ["c6", "c7", "c8", "c9", "c10", "c11"]
+  },
+  {
+   "id": "s3",
+   "title": "\"Petersburg Borough Assembly expected to take deciding vote on revised data center moratorium Monday\" (KFSK, November 30th, 2026)",
+   "outlet": "KFSK",
+   "credit": "KFSK",
+   "url": "https://www.kfsk.org/2026/11/30/petersburg-borough-assembly-expected-to-take-deciding-vote-on-revised-data-center-moratorium-monday/",
+   "claims": ["c3", "c11", "c12", "c23", "c24"]
+  },
+  {
+   "id": "s4",
+   "title": "\"Data center FAQ\" (Petersburg Municipal Power and Light, April 28th, 2026, as posted by KFSK)",
+   "outlet": "Petersburg Municipal Power and Light",
+   "credit": "PETERSBURG MUNICIPAL POWER AND LIGHT, DATA CENTER FAQ",
+   "url": "https://www.kfsk.org/wp-content/uploads/2026/04/Data-center-PMPL-FAQ.pdf",
+   "claims": ["c17", "c18", "c19", "c20", "c21", "c25", "c26", "c27"]
+  },
+  {
+   "id": "s5",
+   "title": "\"Petersburg Borough Assembly to discuss data center moratorium on Monday\" (KFSK, November 2nd, 2026)",
+   "outlet": "KFSK",
+   "credit": "KFSK",
+   "url": "https://www.kfsk.org/2026/11/02/petersburg-borough-assembly-to-discuss-data-center-moratorium-on-monday/",
+   "claims": ["c1"]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Silver%20Blue%20Light.mp3",
+  "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Silver%20Blue%20Light.mp3",
+  "size_bytes": 14004669,
+  "title": "Silver Blue Light",
+  "composer": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "incompetech.com",
+  "credit": "\"Silver Blue Light\" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
+  "fetched_from": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Silver%20Blue%20Light.mp3",
+  "wav": "out/dispatch/music_bed.wav",
+  "duration": 180.0
+}

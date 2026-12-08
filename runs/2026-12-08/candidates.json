@@ -1,0 +1,30 @@
+{
+ "locked_story": {
+  "headline": "Petersburg Borough Assembly advances Ordinance 2026-24A 4 to 3 on November 30th, a data center permit pause widened on November 16th from three load tests to every data center, final vote December 14th, freezing the 2 MW Ocean Beauty cannery project",
+  "found_at_rung": "follow_up",
+  "primary_url": "https://www.petersburgpilot.com/story/2026/12/03/news/data-center-moratorium-clears-third-reading-final-vote-set-for-dec-14/16244.html",
+  "second_source": "https://www.kfsk.org/2026/11/30/petersburg-borough-assembly-expected-to-take-deciding-vote-on-revised-data-center-moratorium-monday/",
+  "follow_up_of": "2026-11-07 whats-in-the-box (31 days earlier, outside the dedupe window); new development: the three load tests were dropped and the pause now covers every data center"
+ },
+ "rungs": [
+  {"rung": "in_window_sweep", "attempted": true, "candidates_found": 11,
+   "note": "4 researchers (science, energy/defense/business, government/agency/bills, outlet sweep), 80 WebSearch calls (all four budgets spent) plus about 230 uncapped fetches. All four called the week thin. bills.json last_success 2026-12-08T04:41:48Z, moved list empty. coverage.json updates empty. agency-ai.json unreviewed: DOT&PF RFI 226120 only. Beacon, af.mil, uscg, alaskajournal, northof60mining unreachable."},
+  {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 3,
+   "note": "ADN, Alaska Public, Alaska's News Source, KTOO, KYUK, KTUU, News-Miner, KDLL, KUCB, KDLG, KINY, Nome Nugget, Kodiak Mirror, Homer News, Clarion, Frontiersman, Alaska Business swept by headline."},
+  {"rung": "follow_up", "attempted": true, "candidates_found": 1,
+   "note": "Petersburg moratorium (film 2026-11-07) moved twice since: widened 5 to 2 on November 16th, advanced 4 to 3 on November 30th, final vote December 14th. story_guard check clear; dedupe FRESH on a distinctive entity set (generic tokens assembly/borough/moratorium overlapped the 2026-11-18 Fairbanks film, a different borough and ordinance)."}
+ ],
+ "candidates": [
+  {"headline": "Petersburg data center pause widened to all data centers, advanced 4 to 3, final vote December 14th", "found_at_rung": "follow_up", "verdict": "LOCKED pending fact-check: two local outlets (KFSK, Petersburg Pilot), dated and still open, a genuine new development on a covered story, AI infrastructure angle (never called an AI data center)"},
+  {"headline": "Anchorage couple's JBER 'jellyfish' video accused of being AI (Alaska's News Source, December 2nd)", "found_at_rung": "outlet_index_sweep", "verdict": "runner-up: a real liar's dividend angle but one source, no AI used, nothing verifiable about the object"},
+  {"headline": "DOT&PF RFI 226120 lists AI as training category 9 of 15, responses due December 18th", "found_at_rung": "in_window_sweep", "verdict": "rejected for the film: planning only, no figure, no definition; deck or velocity lead"},
+  {"headline": "Small seismometer arrays for offshore early warning (Alaska Earthquake Center, December 4th, Quigley and West)", "found_at_rung": "in_window_sweep", "verdict": "rejected: no machine learning, and the 7.4 quake ran December 5th to 6th"},
+  {"headline": "Arctic Report Card 2026 without NOAA, Thoman lead editor", "found_at_rung": "in_window_sweep", "verdict": "rejected: no AI angle verified, findings unpublished at sweep time"},
+  {"headline": "Kodiak Navy Spruce Cape building, Navy says not a data center", "found_at_rung": "in_window_sweep", "verdict": "rejected: single AI-written outlet, Navy denies premise"},
+  {"headline": "Mat-Su residents ask for a data center pause", "found_at_rung": "in_window_sweep", "verdict": "rejected: single AI-written outlet, no vote, overlaps AIDEA Houston film"},
+  {"headline": "Storis icebreaker drones (Military Times, November 24th)", "found_at_rung": "in_window_sweep", "verdict": "rejected: out of window, no AI, stacks drones on yesterday's film"},
+  {"headline": "Governor sworn in with data center pause pledge", "found_at_rung": "in_window_sweep", "verdict": "rejected: told December 6th, no day-one action"},
+  {"headline": "AIDEA annual report omits Alaska Data Corp", "found_at_rung": "in_window_sweep", "verdict": "rejected: told December 5th to 7th"},
+  {"headline": "Unalaska tsunami phone alert mismatch", "found_at_rung": "outlet_index_sweep", "verdict": "rejected: no AI, the 7.4 quake figures repeat December 5th to 6th posts"}
+ ]
+}

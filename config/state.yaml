@@ -4704,3 +4704,42 @@ dispatch_history:
     light_story: fluorescent-to-dusk-to-worklight
     metaphor: a drone pod standing on its rulebook as a plinth, the request laid on
       top of rules already there
+- date: '2026-12-08'
+  topic: Petersburg data center pause, Ordinance 2026-24A widened to every data center,
+    7 to 0 then 4 to 3, final vote December 14th
+  slug: two-piers
+  key_entities:
+  - Petersburg Borough Assembly
+  - Ordinance 2026-24A
+  - Petersburg Municipal Power and Light
+  - Ocean Beauty cannery
+  - data center moratorium
+  archetype: ''
+  palette: Wrangell Narrows steady rain, umber lid, rose seam, olive-pewter water,
+    safe-water red and white
+  voice: edge-tts en-US-AndrewMultilingualNeural
+  stance: curious
+  angle: Petersburg widened a test of the load into a pause on every data center,
+    unanimous on November 16th and split 4 to 3 two weeks later, and the pause isn't
+    law until December 14th
+  hero: SafeMark
+  cast:
+  - SafeMark
+  - FishingBoat
+  - Gull
+  - Suit
+  composition:
+    pov: eye-level-immersive
+    motion_vector: horizontal-traverse
+    hero_treatment: structure-as-subject
+    layout: stacked-layers
+    register: rain-channel-harbor-two-piers
+    palette: 'Wrangell Narrows steady rain: warm umber rain lid #4C463F, rose seam
+      #B9A3A8, weathered olive-pewter water #74716A, red-and-white safe-water stripes
+      #D8402E and #F2EEE6, tarred dark November 16th hulls with a cream sheer stripe
+      #2A2826, ochre November 30th hulls #8A6A3E, weathered white clapboard #D8D2C6,
+      white range light #E8F0F4, bare bulb #F3E9C8'
+    camera_strategy: travel-down-channel-between-piers
+    light_story: steady-rain-under-a-warm-umber-lid-with-a-rose-seam-white-range-lights-and-one-warm-amber-bulb
+    metaphor: a neutral safe-water mark in a channel between two dated piers of moored
+      boats, a boom left unshackled, a daymark for the final vote

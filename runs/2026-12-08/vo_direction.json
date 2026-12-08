@@ -1,0 +1,81 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: curious and civic, warm and plainspoken, a neighbor following a small town's vote that narrowed and is still open; never a verdict, never doom, never booster. Open with a forward, curious lean that lets seven to zero and four to three both land. Settle even and informative on the first draft's three limits. Lift with a little motion on November sixteenth and the widening, steady on seven to zero. Brighten again on November thirtieth, take one short beat, and land four to three clearly without drama. Drop warm and unhurried on the utility's two million dollar estimate, attributed and fair. Go light and thoughtful on none built yet and the study. Close quiet, even and open on December fourteenth, like a date on the calendar, not a cliffhanger. Pace: measured, filling about forty-three seconds; only one short pause, keep it short.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host walking her neighbors through a small town's Assembly votes. Curious and fair, quietly interested in how the vote moved, never a verdict, never doom and never booster. Open with a forward, curious lean, letting seven to zero and then four to three both land. Settle even and informative on the first draft's three limits. Lift with a little motion on November sixteenth and the widening to every data center, steady on seven to zero. Brighten again on November thirtieth, take the short pause, then land four to three clearly and plainly. Drop warm and unhurried on the utility's estimate, letting two million dollars land as an attributed estimate, not a promise. Go light and thoughtful on none built yet and the study of noise and water. Close quiet, even and open on December fourteenth, a date on the calendar, never a cliffhanger.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {},
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Seven to zero, then four to three on Petersburg's data center pause.",
+   "intent": "hook",
+   "emphasis": "three",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Number-first hook carrying the whole one point: a forward, curious lean so the narrowing from seven to zero to four to three pulls the viewer in; no tag, since a line-initial cue risks being spoken."
+  },
+  {
+   "idx": 1,
+   "text": "The first draft would block only ones over grid capacity, on generators, or with open cooling.",
+   "intent": "setup",
+   "emphasis": "only",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Even, informative setup a clear step down from the hook, weight on only so the narrow original scope is audible before it widens."
+  },
+  {
+   "idx": 2,
+   "text": "November sixteenth, the Assembly widened it to every data center and backed that version seven to zero.",
+   "intent": "reveal",
+   "emphasis": "every",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The first turn: a lift with a little motion on the widening to every data center, then steady and plain on seven to zero, reported on its own date."
+  },
+  {
+   "idx": 3,
+   "text": "November thirtieth, at the next reading, [short pause] it advanced four to three.",
+   "intent": "stat",
+   "emphasis": "four",
+   "energy": 4,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The proof fact and the line I most want to land: brighter, one short mid-line beat, then four to three said clearly with advanced kept neutral, no drama and no sense of defection."
+  },
+  {
+   "idx": 4,
+   "text": "Petersburg's utility estimated the proposed one would buy over two million dollars of power yearly, lessening planned rate increases.",
+   "intent": "stakes",
+   "emphasis": "million",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The ratepayer stakes: settle warm and unhurried so two million dollars lands as the utility's own estimate, fair and attributed, never a certain loss."
+  },
+  {
+   "idx": 5,
+   "text": "With none built yet, a study may weigh noise and water first.",
+   "intent": "wry",
+   "emphasis": "none",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The fair counterpoint with a light, thoughtful half-smile on none built yet, giving local caution its due so the piece stays curious rather than taking a side."
+  },
+  {
+   "idx": 6,
+   "text": "The final vote is December fourteenth.",
+   "intent": "button",
+   "emphasis": "fourteenth",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Quiet, even and open landing: a date on the calendar, not a cliffhanger, so the close leaves the decision with Petersburg and never predicts it."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host walking her neighbors through a small town's Assembly votes. Curious and fair, quietly interested in how the vote moved, never a verdict, never doom and never booster. Open with a forward, curious lean, letting seven to zero and then four to three both land. Settle even and informative on the first draft's three limits. Lift with a little motion on November sixteenth and the widening to every data center, steady on seven to zero. Brighten again on November thirtieth, take the short pause, then land four to three clearly and plainly. Drop warm and unhurried on the utility's estimate, letting two million dollars land as an attributed estimate, not a promise. Go light and thoughtful on none built yet and the study of noise and water. Close quiet, even and open on December fourteenth, a date on the calendar, never a cliffhanger.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nSeven to zero, then four to three on Petersburg's data center pause.\nThe first draft would block only ones over grid capacity, on generators, or with open cooling.\nNovember sixteenth, the Assembly widened it to every data center and backed that version seven to zero.\nNovember thirtieth, at the next reading, [short pause] it advanced four to three.\nPetersburg's utility estimated the proposed one would buy over two million dollars of power yearly, lessening planned rate increases.\nWith none built yet, a study may weigh noise and water first.\nThe final vote is December fourteenth."
+}

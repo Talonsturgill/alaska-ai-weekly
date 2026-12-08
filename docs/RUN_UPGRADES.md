@@ -4227,3 +4227,9 @@ Digest: 14 films, 42 cards, Motion the lowest axis on 33 of 42. Shipped and veri
 - caption_rounds.py editor-stamp: Gate B rounds need the editor's ship verdict bound to post.txt and claims.json, and verify refuses a post edited after its last read (caption-editor-before-gate-b).
 - Verified by the orchestrator: tsc, tests/test_plateseq.py with the label and geometry tests (25 passed), plate_overlap_check self-test and Ep1207, asset_index --check, held_beat_check --self-test, caption_rounds --self-test, runbook_check.
 - Escalated to the owner: static-credits-dead-tail (the 10 s credits floor on under-a-minute films), gate0-critic-rounds. Queued: faced-asset-lint-at-registration, test-build-evidence-clock-needs-scratch.
+
+## 2026-12-08 dispatch, "Two Piers"
+- Shipped: Petersburg's Assembly widened its data center permit pause from three tests to every data center and passed it 7 to 0 on November 16th, then advanced it 4 to 3 on November 30th per the Petersburg Pilot; final vote December 14th, not yet law. Hero SafeMark (new safe-water mark). Voice by edge-tts after Gemini TTS returned 402.
+- Panel: cut 8 median 7.24 (7.00, 7.49, 7.24), bar 7.0, no hard blockers. Seat 1 ran 6.77 to 7.00 over eight rounds. Flow critic said revise with polish findings only (shot 3 overhead flat, extra tallies, credits tail).
+- In-run: Ep1208 scenes and lib/safemark.tsx; scripts/vo_edge_finish.py; panel fixes across cuts (S3 worker walks and rides the boom, tender hull fill and wake, ruled tide board with arrow, NearKelp, gull path, manager reach to the tag, caption rebreak via a caption fixup). Caption round 4 shipped at 8.52.
+- Queued for the machine pass: 7 (gemini-tts-402-fallback, panel-card-not-on-disk, topdown-figure-unreadable, unspoken-tallies-on-plates, hero-performance-thin, static-credits-dead-tail repeat 3, gate0-critic-rounds repeat 19).

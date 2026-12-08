@@ -528,3 +528,6 @@ of each asset you pick with grep -n -A6 on its name in ASSET_MANIFEST.md.
 
 ## PLATE SEQUENCES — lib/plateseq.ts (engine advance, machine pass 2026-12-07)
 - plateSeq (lib/plateseq.ts) , plateSeqWindows, entranceAround (plateseq.ts) ENGINE ADVANCE 2026-12-07 (queue plateseq-entrance-around, ...
+
+## THE SAFE-WATER MARK — lib/safemark.tsx (NET-NEW 2026-12-08, "One Vote Left")
+- SafeMark (lib/safemark.tsx) (lib/safemark.tsx) NET-NEW 2026-12-08, HERO of "One Vote Left" (Gate 0D recast it from a red nun, which is a ...

@@ -173,6 +173,12 @@ def _norm_words(s, aliases=None):
     # value); stripped by the general regex below they'd split into "50" + "000"
     # and canonicalize as "fifty" + "zero" instead of "fifty thousand".
     s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)
+    # VOTE TALLIES. Whisper writes a spoken "seven to zero" as the score form "7-0", which the
+    # strip below split into "7 0", so every tally in a vote story cost a dropped "to" (2026-12-08:
+    # WER 0.085 on a take whose only real misses were "pass" and "plan", four tallies costing the
+    # rest). A small number, a hyphen, a small number, with no further hyphenated digits, is a
+    # tally: read it "N to M" on both sides.
+    s = re.sub(r"(?<![\d-])(\d{1,2})-(\d{1,2})(?![\d-])", r"\1 to \2", s)
     # GLUED NAME+DIGITS ("web907", "mp3"): Whisper writes a brand as one alphanumeric token while
     # the script speaks "web nine oh seven". Read the digits one at a time (0 as "oh"), the way a
     # brand's number is said, on BOTH sides, so a correct read of "Web nine oh seven" is not a WER
@@ -547,6 +553,8 @@ def _self_test():
     eq("split compound joined against the other side",
        _wer("its ear stones say", "its earstones say", {}), 0.0)
     eq("closed compound heard split", _wer("a remote airstrip", "a remote air strip", {}), 0.0)
+    eq("a tally heard in score form", _wer("Seven to zero, then four to three", "7-0, then 4-3", {}), 0.0)
+    eq("a dropped 'to' in a tally still counts", _wer("seven to zero", "seven zero", {}), 1 / 3)
     eq("a dropped word is not joined away", _wer("its ear stones say", "its ear say", {}), 0.25)
     eq("flapped t inside a long word", _wer("tiny otoliths", "tiny odoliths", {}), 0.0)
     eq("t/d at a word edge still counts", _wer("the bat", "the bad", {}), 0.5)
