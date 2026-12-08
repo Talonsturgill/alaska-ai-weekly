@@ -1,0 +1,19 @@
+{
+ "_about": "Written only by scripts/story_guard.py. overrides are the major new developments a run named, by edition; log is every block and every override pass, newest last.",
+ "overrides": {},
+ "log": [
+  {
+   "at": "2026-12-08T09:27:24.497938+00:00",
+   "stage": "publish",
+   "edition": "2026-12-08",
+   "platform": "x",
+   "verdict": "repeat",
+   "reason": "REPEAT: this story ran on 2026-12-07 ( AEA puts Cook Inlet power link converter design out to bid The full build is 200 MW from ). no major new development is recorded for this edition",
+   "matched": [
+    "2026-12-07  AEA puts Cook Inlet power link converter design out to bid The full build is 20",
+    "2026-12-07 200 MW is the full build planned for the Cook Inlet power link, a direct current",
+    "2026-12-07 200 MW is the full build planned for the Cook Inlet power link, and on November "
+   ]
+  }
+ ]
+}
