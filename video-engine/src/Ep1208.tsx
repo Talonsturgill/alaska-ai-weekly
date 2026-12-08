@@ -621,7 +621,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {(() => {
           // the worker walks the top run to the pivot, then out along the extension, and rides it as it swings
           const kA = clamp01(walkK / 0.45), kB = clamp01((walkK - 0.45) / 0.55);
-          const r = 40 + 170 * kB;
+          const r = 40 + 80 * kB;
           const wx = walkK < 0.45 ? lerp(290, 600, kA) : 600 + r * Math.cos((ang * Math.PI) / 180) + 40 * Math.sin((ang * Math.PI) / 180);
           const wy = walkK < 0.45 ? 770 : 760 + r * Math.sin((ang * Math.PI) / 180) + 22 * (1 - ang / 90);
           const rot = walkK < 0.45 ? 0 : ang - 90 + 90 * (1 - Math.min(1, kB * 4));
@@ -631,7 +631,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <g>
           <Boom f={f} x0={600} y={760} L={290} s={0.8} ang={ang} open />
           {tagK > 0.01 && (
-            <g transform={`translate(700 ${760 + 128})`} opacity={tagK}>
+            <g transform={`translate(700 ${760 + 168})`} opacity={tagK}>
               <rect x={-215} y={-52} width={430} height={84} rx={6} fill={T.cream} stroke={INK} strokeWidth={4} />
               <text x={0} y={-12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>ALL DATA CENTERS</text>
               <text x={0} y={18} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>NEW BUILDS · EXPANSIONS · REMODELS</text>
@@ -889,13 +889,13 @@ const S6: React.FC<SceneProps> = ({p}) => {
               {[0, 1, 2, 3].map((i) => <ellipse key={`o${i}`} cx={0} cy={-i * 10} rx={80 - i * 10} ry={24 - i * 3} fill="none" stroke={INK} strokeWidth={2} />)}
             </g>
           </HeldProp>
-          {[[540, 1000], [690, 950], [860, 1000], [660, 1090]].map(([tx, ty0], i) => (
+          {[[500, 1040], [690, 950], [860, 1000], [700, 1095]].map(([tx, ty0], i) => (
             <path key={i} d={`M 640 1120 Q ${(640 + tx) / 2} ${ty0 - 60 * flips[i] + 120} ${tx} ${ty0 - 60 * flips[i]}`} stroke="#C9B48A" strokeWidth={5} fill="none" />
           ))}
-          <ChainTag x={540} y={1000 - 60 * flips[0]} lines={['NOISE']} turn={flips[0]} f={f} size={34} />
+          <ChainTag x={500} y={1040 - 60 * flips[0]} lines={['NOISE']} turn={flips[0]} f={f} size={34} />
           <ChainTag x={690} y={950 - 60 * flips[1]} lines={['WATER']} turn={flips[1]} f={f} size={34} />
           <ChainTag x={860} y={1000 - 60 * flips[2]} lines={['EMERGENCY', 'SERVICES']} turn={flips[2]} f={f} size={28} />
-          <ChainTag x={660} y={1090 - 60 * flips[3]} lines={['ECONOMY']} turn={flips[3]} f={f} size={34} />
+          <ChainTag x={700} y={1095 - 60 * flips[3]} lines={['ECONOMY']} turn={flips[3]} f={f} size={34} />
         </g>
         {/* station B: the channel, the mark riding as in frame 1, two small piers, the daymark */}
         <g transform={`translate(${shift + 1100} 0)`}>
