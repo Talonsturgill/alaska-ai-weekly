@@ -558,8 +558,10 @@ const TopWorker: React.FC<{x: number; y: number; f: number; walk: number}> = ({x
   return (
     <g transform={`translate(${x} ${y})`}>
       <ContactShadow cx={4} cy={4} rx={30} ry={22} opacity={0.35} />
-      <ellipse cx={-14} cy={10 * st} rx={8} ry={12} fill="#2A2E36" stroke={INK} strokeWidth={3} />
-      <ellipse cx={14} cy={-10 * st} rx={8} ry={12} fill="#2A2E36" stroke={INK} strokeWidth={3} />
+      <ellipse cx={-14} cy={14 * st} rx={8} ry={12} fill="#2A2E36" stroke={INK} strokeWidth={3} />
+      <ellipse cx={14} cy={-14 * st} rx={8} ry={12} fill="#2A2E36" stroke={INK} strokeWidth={3} />
+      <ellipse cx={-34} cy={-12 * st} rx={7} ry={11} fill="#C9B070" stroke={INK} strokeWidth={3} />
+      <ellipse cx={34} cy={12 * st} rx={7} ry={11} fill="#C9B070" stroke={INK} strokeWidth={3} />
       <ellipse cx={0} cy={0} rx={30} ry={18} fill="#C9B070" stroke={INK} strokeWidth={4} />
       <path d="M -26 -4 Q 0 -14 26 -4" stroke="#8A7A44" strokeWidth={4} fill="none" />
       <circle cx={0} cy={0} r={15} fill="#A8924E" stroke={INK} strokeWidth={3.5} />
@@ -574,7 +576,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t8 = b(8), t9 = b(9), t10 = b(10);
   // the worker walks the extension out, then it swings across the channel to the far piling on 'every'
-  const walkK = Easing.out(Easing.cubic)(clamp01((f - t8 + 2) / Math.max(10, t9 - t8 - 12)));
+  const walkK = Easing.inOut(Easing.sin)(clamp01((f - t8 + 4) / Math.max(10, t9 - t8 - 4)));
   const sw = easeIO(f, t9 - 8, 18) * 1 + 0.06 * Math.sin(Math.PI * clamp01((f - t9 + 2) / 12)) * (f > t9 ? 1 : 0);
   const ang = lerp(90, 0, Math.min(1.06, sw));
   const tagK = ease(f, t9, 8);
@@ -611,7 +613,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {/* the slip and its dock, the worker, the short boom and its extension */}
         <rect x={170} y={660} width={170} height={190} fill={T.plank} stroke={INK} strokeWidth={5} />
         {Array.from({length: 6}).map((_, i) => <line key={i} x1={170} y1={680 + i * 30} x2={340} y2={680 + i * 30} stroke={T.plankD} strokeWidth={3} />)}
-        <g transform={`translate(${lerp(290, 520, walkK)} 735) scale(2.1)`}><TopWorker x={0} y={0} f={f} walk={f * 0.35 * (walkK < 1 ? 1 : 0)} /></g>
+        <g transform={`translate(${lerp(290, 600, walkK)} 735) scale(2.1)`}><TopWorker x={0} y={0} f={f} walk={walkK > 0 && walkK < 1 ? f * 0.55 : 0} /></g>
         <Boom f={f} x0={340} y={760} L={260} s={0.8} open={false} />
         <g>
           <Boom f={f} x0={600} y={760} L={330} s={0.8} ang={ang} open />
@@ -732,21 +734,21 @@ const S5: React.FC<SceneProps> = ({p}) => {
         {Array.from({length: 6}).map((_, i) => <rect key={i} x={700 + i * 70} y={860 - (i % 2) * 20} width={24} height={160 + (i % 2) * 20} fill={T.piling} stroke={INK} strokeWidth={4} />)}
         {/* the dashed ghost tender at anchor off the pilings, one clear hull silhouette, its figure on a plate of its own */}
         {tender > 0.01 && (
-          <g transform={`translate(${lerp(1220, 770, tender)} ${1150 + 4 * Math.sin(f / 13)})`} opacity={0.4 + 0.6 * tender}>
+          <g transform={`translate(${lerp(1220, 700, tender)} ${1210 + 4 * Math.sin(f / 13)})`} opacity={0.4 + 0.6 * tender}>
             <path d="M -200 -60 Q -210 -10 -170 14 L 160 14 Q 210 -10 220 -70 L 120 -70 L 100 -130 L -20 -130 L -30 -64 Z" fill={T.cream} fillOpacity={0.24} stroke={T.cream} strokeWidth={6} strokeDasharray="18 11" strokeLinejoin="round" />
             <path d="M -10 -118 L 90 -118 L 104 -76 L -18 -76 Z" fill="none" stroke={T.cream} strokeWidth={4} strokeDasharray="10 8" />
             {[-150, -90, -30, 30, 90, 150].map((hx) => <path key={hx} d={`M ${hx - 30} 10 L ${hx + 30} -56`} stroke={T.cream} strokeWidth={3} opacity={0.45} />)}
             <path d="M -190 18 L 210 18" stroke={T.cream} strokeWidth={4} opacity={0.6} />
             <path d="M -170 26 Q 0 60 170 26" stroke={T.cream} strokeWidth={3} fill="none" opacity={0.3} />
-            {[0, 1, 2].map((i) => <path key={`wk${i}`} d={`M 230 ${10 - i * 4} L ${300 + i * 70} ${-20 - i * 22} M 230 ${18 + i * 4} L ${300 + i * 70} ${48 + i * 22}`} stroke={T.cream} strokeWidth={4} strokeDasharray="12 9" opacity={(0.7 - i * 0.18) * tender} />)}
+            {[0, 1, 2].map((i) => <path key={`wk${i}`} d={`M 230 ${10 - i * 4} L ${270 + i * 35} ${-14 - i * 16} M 230 ${18 + i * 4} L ${270 + i * 35} ${42 + i * 16}`} stroke={T.cream} strokeWidth={4} strokeDasharray="12 9" opacity={(0.7 - i * 0.18) * tender} />)}
           </g>
         )}
         {ink > 0.01 && (
-          <g transform={`translate(${lerp(1220, 770, tender)} 960)`} opacity={ink}>
+          <g transform={`translate(${lerp(1220, 700, tender) + 80} 960)`} opacity={ink}>
             <rect x={-monoW('OVER $2 MILLION A YEAR', 26) / 2 - 18} y={-30} width={monoW('OVER $2 MILLION A YEAR', 26) + 36} height={84} rx={6} fill={T.cream} stroke={INK} strokeWidth={4} strokeDasharray="12 6" />
             <text x={0} y={0} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>UTILITY ESTIMATE</text>
             <text x={0} y={36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>OVER $2 MILLION A YEAR</text>
-            <path d="M 0 54 L 0 110" stroke={T.cream} strokeWidth={3} strokeDasharray="6 5" />
+            <path d="M -40 54 L -80 120" stroke={T.cream} strokeWidth={3} strokeDasharray="6 5" />
           </g>
         )}
         {/* the dashed wake from the tender to the utility's float */}
@@ -809,7 +811,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <Rain f={f} n={40} seed={20} len={52} sp={44} op={0.6} />
         <NearKelp f={f} />
         {f > t16 - 8 && f < t16 + 40 && (
-          <g transform={`translate(${lerp(1100, 120, clamp01((f - t16 + 8) / 40))} ${lerp(900, 860, clamp01((f - t16 + 8) / 40))})`}>
+          <g transform={`translate(${lerp(1150, 480, clamp01((f - t16 + 8) / 40))} ${lerp(520, 500, clamp01((f - t16 + 8) / 40))})`}>
             <Gull x={0} y={0} scale={1.8} f={f} mode="fly" facing={-1} />
           </g>
         )}
@@ -857,7 +859,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* station A: the skiff and the manager with the tagged coil, surging on two swells */}
         <g transform={`translate(${shift - 70 * easeIO(f, t17 - 6, 16) - 120 * easeIO(f, t18 - 6, 16)} ${-30 * Math.sin(Math.PI * clamp01((f - t17 + 6) / 16)) - 45 * Math.sin(Math.PI * clamp01((f - t18 + 6) / 16))})`}>
-          <Suit f={f} x={330} y={1215} s={1.0} seed={9} cues={[t17, t18, t18 + 30]} coat="#4A5A6A" seated talk={1} reach={0.4 + 0.6 * Math.max(...flips.map((v, i) => v * (1 - (flips[i + 1] ?? 0))))} facing={1} face={false} />
+          <Suit f={f} x={330} y={1215} s={1.0} seed={9} cues={[t17, t18, t18 + 30]} coat="#4A5A6A" seated talk={1} reach={0.3 + 0.7 * Math.max(0, ...[t18 - 2, t18 + 14, t18 + 30, t18 + 44].map((t) => Math.sin(Math.PI * clamp01((f - t + 8) / 18))))} facing={1} face={false} />
           <Skiff f={f} x={500} y={1220} />
           <HeldProp f={f} px={640} py={1150} w={200} h={80} seed={5} kind="rest" sheen={0}>
             <g transform="translate(640 1150)">
