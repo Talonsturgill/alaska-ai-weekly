@@ -560,12 +560,12 @@ const TopWorker: React.FC<{x: number; y: number; f: number; walk: number}> = ({x
       <ContactShadow cx={4} cy={4} rx={30} ry={22} opacity={0.35} />
       <ellipse cx={-14} cy={10 * st} rx={8} ry={12} fill="#2A2E36" stroke={INK} strokeWidth={3} />
       <ellipse cx={14} cy={-10 * st} rx={8} ry={12} fill="#2A2E36" stroke={INK} strokeWidth={3} />
-      <ellipse cx={0} cy={0} rx={30} ry={18} fill="#5E3B2E" stroke={INK} strokeWidth={4} />
-      <path d="M -26 -4 Q 0 -14 26 -4" stroke="#8A5A44" strokeWidth={4} fill="none" />
-      <circle cx={0} cy={0} r={15} fill="#3E2A22" stroke={INK} strokeWidth={3.5} />
+      <ellipse cx={0} cy={0} rx={30} ry={18} fill="#C9B070" stroke={INK} strokeWidth={4} />
+      <path d="M -26 -4 Q 0 -14 26 -4" stroke="#8A7A44" strokeWidth={4} fill="none" />
+      <circle cx={0} cy={0} r={15} fill="#A8924E" stroke={INK} strokeWidth={3.5} />
       <path d="M -10 -6 Q 0 -14 10 -6" stroke="#7A5A44" strokeWidth={3} fill="none" />
       <path d="M -24 -12 L 28 -6" stroke="#E9C27A" strokeWidth={4} opacity={0.8} />
-      <line x1={22} y1={2} x2={44} y2={8 + 4 * Math.sin(f / 9)} stroke="#5E3B2E" strokeWidth={8} strokeLinecap="round" />
+      <line x1={22} y1={2} x2={44} y2={8 + 4 * Math.sin(f / 9)} stroke="#C9B070" strokeWidth={8} strokeLinecap="round" />
     </g>
   );
 };
@@ -583,8 +583,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const T3 = [t8, t10];
   return (
     <Frame p={p} cam={cam} bg={T.waterD} grade={{warmth: 0.01, vignette: 0.16}} overlay={<>
-      <Plate x={540} text="NOVEMBER 16TH · WIDENED 5 TO 2" y={600} size={34} tone="dark" p={plateSeq(f, T3, 0)} />
-      <Plate x={540} text="SECOND READING · 7 TO 0" y={600} size={36} tone="hot" p={plateSeq(f, T3, 1)} />
+      <Plate x={540} text="NOVEMBER 16TH · WIDENED 5 TO 2" y={540} size={34} tone="dark" p={plateSeq(f, T3, 0)} />
+      <Plate x={540} text="SECOND READING · 7 TO 0" y={540} size={36} tone="hot" p={plateSeq(f, T3, 1)} />
     </>}>
       <SVG>
         <rect x={-80} y={-60} width={1240} height={2040} fill={T.water} data-band="ok" />
@@ -611,7 +611,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {/* the slip and its dock, the worker, the short boom and its extension */}
         <rect x={170} y={660} width={170} height={190} fill={T.plank} stroke={INK} strokeWidth={5} />
         {Array.from({length: 6}).map((_, i) => <line key={i} x1={170} y1={680 + i * 30} x2={340} y2={680 + i * 30} stroke={T.plankD} strokeWidth={3} />)}
-        <g transform={`translate(${lerp(300, 520, walkK)} 735) scale(1.5)`}><TopWorker x={0} y={0} f={f} walk={f * 0.35 * (walkK < 1 ? 1 : 0)} /></g>
+        <g transform={`translate(${lerp(290, 520, walkK)} 735) scale(2.1)`}><TopWorker x={0} y={0} f={f} walk={f * 0.35 * (walkK < 1 ? 1 : 0)} /></g>
         <Boom f={f} x0={340} y={760} L={260} s={0.8} open={false} />
         <g>
           <Boom f={f} x0={600} y={760} L={330} s={0.8} ang={ang} open />
@@ -678,7 +678,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={cam} bg={T.lid} grade={{warmth: 0.02, vignette: 0.16}} overlay={<>
       <Plate x={540} text="NOVEMBER 30TH · 4 TO 3 · PER THE PETERSBURG PILOT" y={600} size={28} tone="dark" p={plateSeq(f, T4, 0)} />
       <Plate x={265} text="YES 4 · MEUCCI · MARTIN · VALENTINE · NEWMAN" displayLines={['YES 4', 'MEUCCI · MARTIN', 'VALENTINE · NEWMAN']} y={830} size={26} tone="plate" p={plateSeq(f, T4, 1)} />
-      <Plate x={815} text="NO 3 · LYNN · STANTON GREGOR · MARSH" displayLines={['NO 3', 'LYNN · MARSH', 'STANTON GREGOR']} y={985} size={26} tone="plate" p={plateSeq(f, T4, 1)} />
+      <Plate x={815} text="NO 3 · LYNN · STANTON GREGOR · MARSH" displayLines={['NO 3', 'LYNN · MARSH ·', 'STANTON GREGOR']} y={985} size={26} tone="plate" p={plateSeq(f, T4, 1)} />
     </>}>
       <SVG>
         <Lid f={f} y1={600} />
@@ -718,7 +718,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const wake = clamp01((f - t15 - 6) / 26);
   const pencil = clamp01((f - t16 + 2) / 20);
   const bulb = 0.75 + 0.25 * Math.sin(f / 5);
-  const cam = (fr: number): Cam => ({z: 1.22, fx: lerp(450, 640, easeIO(fr, 0, Math.max(1, dur))), fy: 990});
+  const cam = (fr: number): Cam => ({z: 1.3, fx: lerp(460, 630, easeIO(fr, 0, Math.max(1, dur))), fy: 1010});
   return (
     <Frame p={p} cam={cam} bg={T.lid} grade={{warmth: 0.03, vignette: 0.24}} overlay={<>
       <Plate x={540} text="PETERSBURG UTILITY" y={1250} size={34} tone="dark" p={ease(f, t14, 6) * (1 - clamp01((f - t21 + 2) / 6))} />
@@ -733,9 +733,12 @@ const S5: React.FC<SceneProps> = ({p}) => {
         {/* the dashed ghost tender at anchor off the pilings, one clear hull silhouette, its figure on a plate of its own */}
         {tender > 0.01 && (
           <g transform={`translate(${lerp(1220, 770, tender)} ${1150 + 4 * Math.sin(f / 13)})`} opacity={0.4 + 0.6 * tender}>
-            <path d="M -200 -60 Q -210 -10 -170 14 L 160 14 Q 210 -10 220 -70 L 120 -70 L 100 -130 L -20 -130 L -30 -64 Z" fill="#5A5850" fillOpacity={0.35} stroke={T.cream} strokeWidth={6} strokeDasharray="18 11" strokeLinejoin="round" />
+            <path d="M -200 -60 Q -210 -10 -170 14 L 160 14 Q 210 -10 220 -70 L 120 -70 L 100 -130 L -20 -130 L -30 -64 Z" fill={T.cream} fillOpacity={0.24} stroke={T.cream} strokeWidth={6} strokeDasharray="18 11" strokeLinejoin="round" />
             <path d="M -10 -118 L 90 -118 L 104 -76 L -18 -76 Z" fill="none" stroke={T.cream} strokeWidth={4} strokeDasharray="10 8" />
-            <path d="M -170 14 L -190 150" stroke={T.cream} strokeWidth={3} strokeDasharray="8 8" />
+            {[-150, -90, -30, 30, 90, 150].map((hx) => <path key={hx} d={`M ${hx - 30} 10 L ${hx + 30} -56`} stroke={T.cream} strokeWidth={3} opacity={0.45} />)}
+            <path d="M -190 18 L 210 18" stroke={T.cream} strokeWidth={4} opacity={0.6} />
+            <path d="M -170 26 Q 0 60 170 26" stroke={T.cream} strokeWidth={3} fill="none" opacity={0.3} />
+            {[0, 1, 2].map((i) => <path key={`wk${i}`} d={`M 230 ${10 - i * 4} L ${300 + i * 70} ${-20 - i * 22} M 230 ${18 + i * 4} L ${300 + i * 70} ${48 + i * 22}`} stroke={T.cream} strokeWidth={4} strokeDasharray="12 9" opacity={(0.7 - i * 0.18) * tender} />)}
           </g>
         )}
         {ink > 0.01 && (
@@ -775,7 +778,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
             <text x={0} y={-124} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={13} fill={INK}>PER THE UTILITY</text>
             <text x={0} y={-100} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={11} fill={INK}>PLANNED RATE INCREASES</text>
             {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-88} y1={-88 + i * 24} x2={88} y2={-88 + i * 24} stroke="#9A9080" strokeWidth={2} />)}
-            <line x1={0} y1={-112} x2={0} y2={4} stroke="#9A9080" strokeWidth={2} />
+            <line x1={0} y1={-86} x2={0} y2={4} stroke="#9A9080" strokeWidth={2} />
             {[[-86, -146], [86, -146]].map(([px, py], i) => <circle key={i} cx={px} cy={py} r={5} fill={T.roofRed} stroke={INK} strokeWidth={2} />)}
             {[0, 1, 2].map((i) => <path key={`rs${i}`} d={`M ${-60 + i * 50} -84 q 3 ${30 + i * 10} -2 ${60 + i * 10}`} stroke="#B8AE9C" strokeWidth={2} fill="none" opacity={0.5} />)}
             {arrow > 0.01 && (
@@ -806,7 +809,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <Rain f={f} n={40} seed={20} len={52} sp={44} op={0.6} />
         <NearKelp f={f} />
         {f > t16 - 8 && f < t16 + 40 && (
-          <g transform={`translate(${lerp(1100, 120, clamp01((f - t16 + 8) / 40))} ${lerp(700, 640, clamp01((f - t16 + 8) / 40))})`}>
+          <g transform={`translate(${lerp(1100, 120, clamp01((f - t16 + 8) / 40))} ${lerp(900, 860, clamp01((f - t16 + 8) / 40))})`}>
             <Gull x={0} y={0} scale={1.8} f={f} mode="fly" facing={-1} />
           </g>
         )}
