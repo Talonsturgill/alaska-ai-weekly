@@ -8,7 +8,7 @@ import {EndCredits} from './lib/EndCredits';
 import {assertCropSafe} from './lib/cropsafe';
 import {CaptionBar} from './lib/captions';
 import {MONO, monoW} from './lib/prospect';
-import {HeldProp} from './lib/heldidle';
+import {HeldProp, HeldTravel} from './lib/heldidle';
 import {IDS} from './Ep1208Ids';
 import {SafeMark} from './lib/safemark';
 import {FishingBoat} from './lib/vehicles';
@@ -368,6 +368,23 @@ const Boom: React.FC<{f: number; x0: number; y: number; L: number; ang?: number;
   );
 };
 
+
+/** a rain squall: a dense band of slanted rain sweeping across the frame from right to left over [a, a + d]. */
+const Squall: React.FC<{f: number; a: number; d?: number; seed?: number}> = ({f, a, d = 26, seed = 7}) => {
+  const k = (f - a) / d;
+  if (k < 0 || k > 1) return null;
+  const cx = lerp(1500, -420, k);
+  return (
+    <g data-band="ok" opacity={0.9 * Math.sin(Math.PI * k)}>
+      <rect x={cx - 260} y={-60} width={520} height={2040} fill={T.rain} opacity={0.18} />
+      {Array.from({length: 120}).map((_, i) => {
+        const x = cx - 260 + h01(i, seed) * 520, y = h01(i + 3, seed) * 1960 - 40 + f * 30 % 60;
+        return <line key={i} x1={x} y1={y} x2={x - 16} y2={y + 70} stroke="#E4E0D8" strokeWidth={3.2} strokeLinecap="round" opacity={0.85} />;
+      })}
+    </g>
+  );
+};
+
 // ------------------------------------------------------------------ S1: two piers at water level
 const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
@@ -375,7 +392,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   // the camera travels down-channel from the first pier to the second on 'four'
   const tr = easeIO(f, t2 - 4, 22);
   const shift = -1180 * tr;
-  const gullUp = easeIO(f, t3, 30);
+  const gullUp = Easing.out(Easing.quad)(clamp01((f - t3 + 4) / 22));
   const cam = (fr: number): Cam => ({z: 1.02 + 0.04 * clamp01(fr / Math.max(1, dur)), fx: 540 + 8 * Math.sin(fr / 40), fy: 960});
   const T16 = [t1 - 1, t3];
   return (
@@ -402,20 +419,24 @@ const S1: React.FC<SceneProps> = ({p}) => {
           <Moored f={f} n={4} x0={330} y0={1190} x1={500} y1={790} s0={0.9} s1={0.2} hull={T.ochre} facing={1} seed={40} />
           <Moored f={f} n={3} x0={760} y0={1190} x1={610} y1={800} s0={0.9} s1={0.25} hull={T.ochre} facing={-1} seed={80} />
           <SignBoard x={540} y={1262} lines={['NOVEMBER 30TH', '4 TO 3', 'PER THE PETERSBURG PILOT']} size={30} />
-          <g transform={`translate(${560 + 300 * gullUp} ${760 - 72 - 420 * gullUp})`}>
-            <Gull x={0} y={0} scale={0.55} f={f} mode={gullUp > 0.02 ? 'fly' : 'perch'} facing={1} />
+          <g transform={`translate(${640 + 360 * gullUp} ${1118 - 520 * gullUp})`}>
+            <Gull x={0} y={0} scale={1.6} f={f} mode={gullUp > 0.02 ? 'fly' : 'perch'} facing={1} />
           </g>
         </g>
         {/* the safe-water mark in the near water at the harbor approach, its lean constant */}
         <g transform={`translate(${shift * 0.72} 0)`}>
           <HeldProp f={f} px={830} py={1290} w={200} h={420} seed={11} kind="float" sheen={0}>
-            <SafeMark f={f} x={830} y={1290} s={1.08} lean={6} emotion="curious" look={-0.5} cues={[t1 + 4, t2, t3]} />
+            <SafeMark f={f} x={lerp(1130, 830, Easing.out(Easing.cubic)(clamp01(f / 26)))} y={1290} s={1.08} lean={6} emotion="curious" look={-0.5} cues={[t1 + 4, t2, t3]} />
           </HeldProp>
-          <Lab text="ORDINANCE 2026-24A" x={830} y={1310} size={20} fill={T.cream} />
+          <Lab text="ORDINANCE 2026-24A" x={lerp(1130, 830, Easing.out(Easing.cubic)(clamp01(f / 26)))} y={1310} size={20} fill={T.cream} op={1 - clamp01(tr * 3)} />
         </g>
         <Rings f={f} y0={1180} y1={1320} />
+        {/* a swell from a passing boat rolls in toward the camera as the gull lifts */}
+        {f > t3 - 8 && f < t3 + 30 && (() => { const k = clamp01((f - t3 + 8) / 34); const yy = lerp(900, 1360, k); return (
+          <g opacity={1 - k * 0.6}><path d={`M -60 ${yy} Q 270 ${yy - 30} 540 ${yy} T 1140 ${yy}`} stroke={T.rain} strokeWidth={18 + 30 * k} fill="none" opacity={0.75} /><path d={`M -60 ${yy + 26} Q 270 ${yy} 540 ${yy + 26} T 1140 ${yy + 26}`} stroke={T.waterD} strokeWidth={30 + 30 * k} fill="none" opacity={0.6} /></g>); })()}
         <Rain f={f} n={60} seed={4} sp={30} op={0.45} />
         <Rain f={f} n={40} seed={9} len={52} sp={44} op={0.6} />
+        <Squall f={f} a={-4} d={30} seed={7} />
         <NearPlanks f={f} />
       </SVG>
     </Frame>
@@ -461,7 +482,7 @@ const Barge: React.FC<{x: number; y: number; f: number; s?: number}> = ({x, y, f
 const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t4 = b(4), t5 = b(5), t6 = b(6), t7 = b(7);
-  const bx = lerp(1340, 640, easeIO(f, 0, Math.max(1, t5 - 4))) + 10 * snapO(f, t5, 14) * (f > t5 ? -1 : 0);
+  const bx = lerp(1500, 960, clamp01(f / 30)) + 10 * snapO(f, t5, 14) * (f > t5 ? -1 : 0);
   const turns = [t5, t6, t7].map((t) => clamp01(snapO(f, t - 4, 14)));
   const cam = (fr: number): Cam => ({z: lerp(1.08, 1.0, easeIO(fr, 0, Math.max(1, dur))), fx: lerp(600, 520, clamp01(fr / dur)), fy: 980});
   return (
@@ -483,13 +504,15 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <Boom f={f} x0={150} y={1060} L={760} s={1} open />
         </HeldProp>
         <rect x={900} y={980} width={34} height={150} fill={T.piling} stroke={INK} strokeWidth={4} />
-        <ChainTag x={250} y={1070} lines={['GRID CAPACITY']} turn={turns[0]} f={f} size={30} />
+        <ChainTag x={225} y={1070} lines={['GRID CAPACITY']} turn={turns[0]} f={f} size={30} />
         <ChainTag x={540} y={1070} lines={['GENERATORS', 'OUTAGES EXEMPT']} turn={turns[1]} f={f} size={30} />
-        <ChainTag x={830} y={1070} lines={['OPEN COOLING']} turn={turns[2]} f={f} size={30} />
-        <Barge x={bx} y={1270} f={f} s={1.0} />
+        <ChainTag x={855} y={1070} lines={['OPEN COOLING']} turn={turns[2]} f={f} size={30} />
+        {f < 40 && <path d={`M ${bx + 150} 1305 L ${bx + 520} 1290 L ${bx + 520} 1330 Z`} fill={T.rain} opacity={0.6 * (1 - f / 40)} />}
+        <Barge x={bx} y={1300} f={f} s={1.1} />
         <Rings f={f} y0={1120} y1={1320} seed={6} />
         <Rain f={f} n={60} seed={7} sp={30} op={0.45} />
         <Rain f={f} n={30} seed={13} len={52} sp={44} op={0.6} />
+        <Squall f={f} a={-2} d={30} seed={8} />
         <NearPlanks f={f} y={1495} />
       </SVG>
     </Frame>
@@ -529,8 +552,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t8 = b(8), t9 = b(9), t10 = b(10);
   // the worker walks the extension out, then it swings across the channel to the far piling on 'every'
-  const walkK = easeIO(f, t8 + 4, Math.max(8, t9 - t8 - 10));
-  const sw = easeIO(f, t9 - 16, 18) * 1 + 0.06 * Math.sin(Math.PI * clamp01((f - t9 + 2) / 12)) * (f > t9 ? 1 : 0);
+  const walkK = Easing.out(Easing.cubic)(clamp01((f - t8 + 2) / Math.max(10, t9 - t8 - 12)));
+  const sw = easeIO(f, t9 - 8, 18) * 1 + 0.06 * Math.sin(Math.PI * clamp01((f - t9 + 2) / 12)) * (f > t9 ? 1 : 0);
   const ang = lerp(90, 0, Math.min(1.06, sw));
   const tagK = ease(f, t9, 8);
   const lamps = f < t10 ? 0 : Math.min(7, 1 + Math.floor((f - t10) / 4));
@@ -571,8 +594,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <g>
           <Boom f={f} x0={600} y={760} L={330} s={0.8} ang={ang} open />
           {tagK > 0.01 && (
-            <g transform={`translate(765 ${760 - 64})`} opacity={tagK}>
-              <rect x={-180} y={-52} width={360} height={84} rx={6} fill={T.cream} stroke={INK} strokeWidth={4} />
+            <g transform={`translate(765 ${760 + 92})`} opacity={tagK}>
+              <rect x={-215} y={-52} width={430} height={84} rx={6} fill={T.cream} stroke={INK} strokeWidth={4} />
               <text x={0} y={-12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>ALL DATA CENTERS</text>
               <text x={0} y={18} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>NEW BUILDS · EXPANSIONS · REMODELS</text>
             </g>
@@ -582,11 +605,13 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {/* the NOVEMBER 16TH pier from above, seven boats along one side */}
         <rect x={170} y={1060} width={420} height={60} fill={T.plank} stroke={INK} strokeWidth={5} />
         {Array.from({length: 10}).map((_, i) => <line key={i} x1={190 + i * 40} y1={1060} x2={190 + i * 40} y2={1120} stroke={T.plankD} strokeWidth={3} />)}
-        <rect x={420} y={1000} width={160} height={46} rx={5} fill={T.cream} stroke={INK} strokeWidth={4} />
+        <rect x={390} y={1000} width={220} height={46} rx={5} fill={T.cream} stroke={INK} strokeWidth={4} />
         <text x={500} y={1031} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>NOVEMBER 16TH</text>
-        {Array.from({length: 7}).map((_, i) => (
-          <TopBoat key={i} x={200 + i * 58} y={1206} f={f} i={i} lit={i < lamps ? clamp01((f - t10 - i * 4) / 4) : 0} />
-        ))}
+        <HeldTravel f={f} x={160} y={1120} w={440} h={180} mode="sweep" seed={3}>
+          <g>{Array.from({length: 7}).map((_, i) => (
+            <TopBoat key={i} x={200 + i * 58} y={1206} f={f} i={i} lit={i < lamps ? clamp01((f - t10 - i * 4) / 4) : 0} />
+          ))}</g>
+        </HeldTravel>
         <Rain f={f} n={50} seed={21} len={10} sp={6} op={0.35} />
         {Array.from({length: 16}).map((_, i) => {
           const ph = ((f + i * 11) % 36) / 36;
@@ -626,8 +651,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={cam} bg={T.lid} grade={{warmth: 0.02, vignette: 0.16}} overlay={<>
       <Plate x={540} text="NOVEMBER 30TH · 4 TO 3 · PER THE PETERSBURG PILOT" y={600} size={28} tone="dark" p={plateSeq(f, T4, 0)} />
-      <Plate x={265} text="YES 4 · MEUCCI · MARTIN · VALENTINE · NEWMAN" displayLines={['YES 4', 'MEUCCI · MARTIN', 'VALENTINE · NEWMAN']} y={880} size={26} tone="plate" p={plateSeq(f, T4, 1)} />
-      <Plate x={815} text="NO 3 · LYNN · STANTON GREGOR · MARSH" displayLines={['NO 3', 'LYNN · MARSH', 'STANTON GREGOR']} y={880} size={26} tone="plate" p={plateSeq(f, T4, 1)} />
+      <Plate x={265} text="YES 4 · MEUCCI · MARTIN · VALENTINE · NEWMAN" displayLines={['YES 4', 'MEUCCI · MARTIN', 'VALENTINE · NEWMAN']} y={830} size={26} tone="plate" p={plateSeq(f, T4, 1)} />
+      <Plate x={815} text="NO 3 · LYNN · STANTON GREGOR · MARSH" displayLines={['NO 3', 'LYNN · MARSH', 'STANTON GREGOR']} y={985} size={26} tone="plate" p={plateSeq(f, T4, 1)} />
     </>}>
       <SVG>
         <Lid f={f} y1={600} />
@@ -661,7 +686,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t14 = b(14), t21 = b(21), t15 = b(15), t16 = b(16);
   const door = Math.sin(f / 9) * 0.5 + 0.5 * snapO(f, t14, 16);
-  const tender = easeIO(f, t21 - 4, 26);
+  const tender = Easing.out(Easing.cubic)(clamp01((f - t21 + 6) / 30));
   const ink = clamp01((f - t15 + 2) / 18);
   const wake = clamp01((f - t15 - 6) / 26);
   const pencil = clamp01((f - t16 + 2) / 20);
@@ -669,8 +694,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const cam = (fr: number): Cam => ({z: 1.22, fx: lerp(450, 640, easeIO(fr, 0, Math.max(1, dur))), fy: 990});
   return (
     <Frame p={p} cam={cam} bg={T.lid} grade={{warmth: 0.03, vignette: 0.24}} overlay={<>
-      <Plate x={540} text="PETERSBURG UTILITY" y={600} size={34} tone="dark" p={ease(f, t14, 6) * (1 - clamp01((f - t21 + 2) / 6))} />
-      <Plate x={540} text="PROPOSED · FORMER OCEAN BEAUTY CANNERY" y={680} size={28} tone="plate" p={ease(f, t21, 6) * (1 - clamp01((f - t15 + 2) / 6))} />
+      <Plate x={540} text="PETERSBURG UTILITY" y={1250} size={34} tone="dark" p={ease(f, t14, 6) * (1 - clamp01((f - t21 + 2) / 6))} />
+      <Plate x={540} text="PROPOSED · FORMER OCEAN BEAUTY CANNERY" y={1180} size={28} tone="plate" p={ease(f, t21, 6) * (1 - clamp01((f - t15 + 2) / 6))} />
     </>}>
       <SVG>
         <Lid f={f} y1={760} />
@@ -680,25 +705,28 @@ const S5: React.FC<SceneProps> = ({p}) => {
         {Array.from({length: 6}).map((_, i) => <rect key={i} x={700 + i * 70} y={860 - (i % 2) * 20} width={24} height={160 + (i % 2) * 20} fill={T.piling} stroke={INK} strokeWidth={4} />)}
         {/* the dashed ghost tender at anchor off the pilings */}
         {tender > 0.01 && (
-          <g transform={`translate(${lerp(1160, 800, tender)} ${1040 + 4 * Math.sin(f / 13)})`} opacity={0.35 + 0.65 * tender}>
+          <g transform={`translate(${lerp(1200, 820, tender)} ${1040 + 4 * Math.sin(f / 13)}) scale(1.25)`} opacity={0.35 + 0.65 * tender}>
             <path d="M -170 -50 L 170 -50 L 150 10 L -150 10 Z" fill="none" stroke={T.cream} strokeWidth={6} strokeDasharray="16 10" />
             <path d="M 40 -50 L 40 -130 L 130 -130 L 130 -50" fill="none" stroke={T.cream} strokeWidth={5} strokeDasharray="12 8" />
             <path d="M -120 10 L -150 120" stroke={T.cream} strokeWidth={3} strokeDasharray="8 8" />
             {ink > 0.01 && (
               <g opacity={ink}>
-                <text x={-60} y={-24} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={T.cream}>UTILITY ESTIMATE</text>
-                <text x={-60} y={-2} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={T.cream}>OVER $2 MILLION A YEAR</text>
+                <rect x={-60 - monoW('UTILITY ESTIMATE', 22) / 2 - 10} y={-44} width={monoW('UTILITY ESTIMATE', 22) + 20} height={28} rx={4} fill="none" stroke={T.cream} strokeWidth={2} strokeDasharray="6 5" />
+                <text x={-60} y={-23} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={T.cream}>UTILITY ESTIMATE</text>
+                <rect x={-60 - monoW('OVER $2 MILLION A YEAR', 20) / 2 - 10} y={-14} width={monoW('OVER $2 MILLION A YEAR', 20) + 20} height={26} rx={4} fill="none" stroke={T.cream} strokeWidth={2} strokeDasharray="6 5" />
+                <text x={-60} y={5} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={T.cream}>OVER $2 MILLION A YEAR</text>
               </g>
             )}
           </g>
         )}
         {/* the dashed wake from the tender to the utility's float */}
         {wake > 0.01 && (
-          <path d={`M 640 1060 Q 500 ${1110 + 10 * Math.sin(f / 10)} 400 1080`} fill="none" stroke={T.cream} strokeWidth={5} strokeDasharray="14 10" strokeDashoffset={-f * 2}
+          <path d={`M 650 1060 Q 600 ${1110 + 10 * Math.sin(f / 10)} 560 1080`} fill="none" stroke={T.cream} strokeWidth={5} strokeDasharray="14 10" strokeDashoffset={-f * 2}
             pathLength={1} style={{strokeDasharray: `${0.04} ${0.03}`}} opacity={wake} />
         )}
         {/* the utility's float with its powerhouse shed, bare bulb and tide board */}
-        <g transform={`translate(240 ${1080 + 4 * Math.sin(f / 15)}) rotate(${1.2 * Math.sin(f / 19)})`}>
+        <HeldTravel f={f} x={140} y={760} w={520} h={360} mode="sweep" seed={5}>
+        <g transform={`translate(380 ${1080 + 4 * Math.sin(f / 15)}) rotate(${1.2 * Math.sin(f / 19)})`}>
           <ContactShadow cx={0} cy={16} rx={250} ry={16} opacity={0.35} />
           <rect x={-230} y={-10} width={460} height={34} fill={T.plank} stroke={INK} strokeWidth={5} />
           <rect x={-170} y={-230} width={240} height={220} fill="#4A4E4A" stroke={INK} strokeWidth={5} />
@@ -711,7 +739,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           <circle cx={-70} cy={-184} r={70} fill={T.bulb} opacity={0.2 * bulb} />
           <Lab text="PETERSBURG UTILITY" x={-50} y={-252} size={16} fill={T.cream} />
           {/* the posted tide board */}
-          <g transform="translate(150 -190)">
+          <g transform="translate(170 -170) scale(1.35)">
             <rect x={-4} y={0} width={8} height={180} fill={T.piling} stroke={INK} strokeWidth={3} />
             <rect x={-95} y={-150} width={190} height={170} rx={4} fill={T.cream} stroke={INK} strokeWidth={4} />
             <text x={0} y={-124} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={13} fill={INK}>PER THE UTILITY</text>
@@ -719,9 +747,13 @@ const S5: React.FC<SceneProps> = ({p}) => {
             {[0, 1, 2, 3].map((i) => <rect key={i} x={-80} y={-86 + i * 24} width={70} height={14} fill="#B8AE9C" />)}
             {pencil > 0.01 && (
               <g opacity={pencil}>
-                <text x={44} y={-40} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill="#5A5A5A" strokeDasharray="3 2">SMALLER</text>
-                <path d={`M 10 -30 L ${10 + 70 * pencil} -30`} stroke="#5A5A5A" strokeWidth={2} strokeDasharray="5 4" />
-                <g transform={`translate(${10 + 70 * pencil} -36) rotate(-30)`}>
+                <clipPath id="s5pen"><rect x={0} y={-70} width={10 + 80 * pencil} height={50} /></clipPath>
+                <g clipPath="url(#s5pen)">
+                  <rect x={4} y={-58} width={monoW('SMALLER', 16) + 12} height={24} rx={3} fill="none" stroke="#5A5A5A" strokeWidth={1.5} strokeDasharray="3 3" />
+                  <text x={10 + monoW('SMALLER', 16) / 2} y={-40} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill="#5A5A5A">SMALLER</text>
+                </g>
+                <path d={`M 10 -30 L ${10 + 80 * pencil} -30`} stroke="#5A5A5A" strokeWidth={2} strokeDasharray="5 4" />
+                <g transform={`translate(${10 + 80 * pencil} ${-36 - 30 * (1 - pencil)}) rotate(-30)`}>
                   <rect x={0} y={-4} width={44} height={8} fill="#D8A35A" stroke={INK} strokeWidth={2} />
                   <path d="M 0 -4 L -8 0 L 0 4 Z" fill="#3A3A3A" />
                 </g>
@@ -729,6 +761,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
             )}
           </g>
         </g>
+        </HeldTravel>
         <Rings f={f} y0={1120} y1={1320} seed={18} />
         <Rain f={f} n={70} seed={19} sp={30} op={0.5} />
         <Rain f={f} n={40} seed={20} len={52} sp={44} op={0.6} />
@@ -751,11 +784,11 @@ const Skiff: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => (
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t17 = b(17), t18 = b(18), t19 = b(19), t20 = b(20);
-  const lift = easeIO(f, t17, 18);
+  const lift = Easing.out(Easing.cubic)(clamp01((f - t17 + 3) / 18));
   const flips = [t18 - 2, t18 + 14, t18 + 30, t18 + 44].map((t) => clamp01(snapO(f, t, 12)));
   const rest = easeIO(f, t18 + 56, 14);
   // the camera trucks sideways at eye level from the skiff to the channel and the daymark
-  const tk = easeIO(f, t19 - 2, 40);
+  const tk = Easing.inOut(Easing.quad)(clamp01((f - t19 + 6) / 36));
   const shift = -1100 * tk;
   const dm = easeIO(f, t20 - 8, 22);
   const turn = clamp01((f - t20) / 60);
@@ -773,11 +806,11 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <g transform={`translate(${shift * 0.5} 0)`}>
           <Spruces x0={-120} y0={800} x1={2400} y1={800} s0={0.5} s1={0.5} n={40} f={f} seed={23} />
         </g>
-        {/* station A: the skiff and the manager with the tagged coil */}
-        <g transform={`translate(${shift} 0)`}>
+        {/* station A: the skiff and the manager with the tagged coil, surging on two swells */}
+        <g transform={`translate(${shift - 70 * easeIO(f, t17 - 6, 16) - 70 * easeIO(f, t18 - 6, 16)} ${-30 * Math.sin(Math.PI * clamp01((f - t17 + 6) / 16)) - 30 * Math.sin(Math.PI * clamp01((f - t18 + 6) / 16))})`}>
           <Skiff f={f} x={500} y={1220} />
           <Suit f={f} x={400} y={1160} s={1.0} seed={9} cues={[t17, t18, t18 + 30]} coat="#4A5A6A" seated talk={1} reach={lift * (1 - rest)} facing={1} />
-          <g transform={`translate(640 ${1150 - 40 * lift})`}>
+          <g transform={`translate(640 ${1150 - 170 * lift})`}>
             <HeldProp f={f} px={0} py={0} w={200} h={80} seed={5} kind="rest" sheen={0}>
               <g>
                 {[0, 1, 2, 3].map((i) => <ellipse key={i} cx={0} cy={-i * 10} rx={80 - i * 10} ry={24 - i * 3} fill="none" stroke="#C9B48A" strokeWidth={10} />)}
@@ -785,10 +818,10 @@ const S6: React.FC<SceneProps> = ({p}) => {
               </g>
             </HeldProp>
           </g>
-          <ChainTag x={560} y={960 - 40 * lift} lines={['NOISE']} turn={flips[0]} f={f} size={28} />
-          <ChainTag x={720} y={900 - 40 * lift} lines={['WATER']} turn={flips[1]} f={f} size={28} />
-          <ChainTag x={860} y={960 - 40 * lift} lines={['EMERGENCY', 'SERVICES']} turn={flips[2]} f={f} size={24} />
-          <ChainTag x={720} y={1040 - 40 * lift} lines={['ECONOMY']} turn={flips[3]} f={f} size={28} />
+          <ChainTag x={560} y={960 - 120 * lift - 170 * flips[0]} lines={['NOISE']} turn={flips[0]} f={f} size={28} />
+          <ChainTag x={720} y={900 - 120 * lift - 170 * flips[1]} lines={['WATER']} turn={flips[1]} f={f} size={28} />
+          <ChainTag x={860} y={960 - 120 * lift - 170 * flips[2]} lines={['EMERGENCY', 'SERVICES']} turn={flips[2]} f={f} size={24} />
+          <ChainTag x={720} y={1060 - 120 * lift - 170 * flips[3]} lines={['ECONOMY']} turn={flips[3]} f={f} size={28} />
         </g>
         {/* station B: the channel, the mark riding as in frame 1, two small piers, the daymark */}
         <g transform={`translate(${shift + 1100} 0)`}>
