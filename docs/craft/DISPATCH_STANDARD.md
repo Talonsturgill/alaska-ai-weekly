@@ -102,6 +102,13 @@ document, not of the judge.
   inside the outline on the key side, a core shade on the far side and a floor shadow, clipped to
   the drawing (`python3 scripts/figure_finish_check.py`: 41 percent of the figure lit or shaded,
   nothing outside it). Match `keySide` to the scene's key light.
+- **A faced OBJECT hero ACTS on its key beat, not only pulses: `objectAct`** (`lib/objectact.ts`,
+  machine pass 2026-12-08: judge 2 measured the 12-08 SafeMark at 5.5 percent, "a rigid tilting
+  sprite", and judge 3 asked for a reaction to the final vote). A `cues` pulse lifts and dips; it does not
+  anticipate, look at what happened, lean in and settle. Give the hero at least one acting beat on
+  the board (the turn of the story, usually the number it reacts to) and drive its lean, lift, scale,
+  eyes and lid from `objectAct(f, cues, {toward})`, `toward` being the side the cue is on. SafeMark
+  takes it as `act={{cues, toward}}`; a new faced hero wires the same fields. Stand: SafeMarkActLook.
 - **A held FIGURE performs on its beats: `<IdleFigure cues>` and `<StrikeProp>`** (`lib/figureidle.tsx`,
   machine pass 2026-11-09, held-figure motion repeat 4: Motion the lowest axis on 10 of 15 cards from
   10-28 to 11-09, "held figures show no weight shift"). A light sweep on a prop clears held_plan and

@@ -1541,6 +1541,9 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
       gemini-2.5-pro on the random 500), VO_TAKES takes, keeps the BEST by scripts/vo_soundcheck.py,
       and writes vo.wav, vo_lines.json, words.json, captions.json and vo_report.json. A failed take
       is fixed IN THE PLAN (re-invoke vo-director with the diagnosis), then re-synth; never ship one.
+      An HTTP 402 (Gemini credits depleted, 12-08) is final on the first call: the synth runs
+      `scripts/dispatch_vo_edge.py` and `scripts/vo_edge_finish.py` itself and writes vo_report.json
+      with `backend: "edge-tts"` and its soundcheck. Report the 402 in the draft; nothing to do by hand.
    Target 43s of voice (hard acceptance band 40 to 45s, so the film WITH its credits stays under a minute); if slow, TRIM THE SCRIPT (build_scenes.py retimes from vo_lines.json). Build
    scenes in parallel while takes cook. Disclose the SynthID watermark in the draft.
 2. **MUSIC + SFX.** Map the Phase 3.5 stance through `angle_to_mood` in config/music_sources.yaml
@@ -1658,6 +1661,13 @@ mid-delivery change.
   judge's own previous card. Every judge, editor and flow-critic prompt names
   `out/evidence/INDEX.txt` (build_evidence writes it: every still and filmstrip with its timecode,
   shot and beat) as the first file to read, because those agents can't list a directory.
+  - **EVERY CARD GOES ON DISK THE MOMENT IT RETURNS** (machine pass 2026-12-08: the 12-08 round 1
+    seat card lived only in context and was rebuilt by hand after a compaction). Write the judge's
+    JSON to `out/panel/round<n>/j<judge>.json`, then
+    `python3 scripts/panel_ledger.py record --round <n> --judge <j> --card out/panel/round<n>/j<j>.json`
+    before reading the next card or touching the film. A re-grade prompt carries the block printed
+    by `python3 scripts/panel_ledger.py previous --round <n> --judge <j>`, never a card from memory,
+    and `python3 scripts/panel_ledger.py median --round <n>` reads the round.
   - **Early rounds: ONE judge**, one standing seat that carries its own card across rounds, graded
     against the bar read from the rubric. Motion is graded from the filmstrips, never "unverifiable
     from stills". On the FIRST graded cut, and on any round where timing or the edit changed, also
@@ -1788,8 +1798,9 @@ breaks a house rule.
    note so the owner knows the site feed is stale and why.
 3. **THE COST REPORT, THEN THE EMAIL.** `python3 scripts/run_cost.py report --run-id <date>`, then
    dispatch_email.py (NO --temporary) with the post text, 1:1-square-primary buttons, poster, the
-   VOICE credit ("Gemini native TTS, voice Sulafat, model gemini-3.1-flash-tts-preview; preset voice
-   with a SynthID watermark, not a clone") plus the vo_report.json scorecard, the MUSIC credit with
+   VOICE credit ("Gemini native TTS, voice Sulafat, model gemini-3.1-flash-tts-preview, a preset voice
+   with a SynthID watermark, not a clone"; dispatch_email.py fills or corrects it from
+   vo_report.json's `backend`, so an edge-tts take is never credited to Gemini) plus the vo_report.json scorecard, the MUSIC credit with
    composer and license, SOURCES with per-figure attribution, the honest gate and panel scorecard,
    the illustrative-numbers note, `--upgrades` (what Phase 8 and, when it ran, Phase 9 actually
    changed, one per line, plus any repeat-offender escalation) and

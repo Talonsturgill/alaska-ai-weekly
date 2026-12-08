@@ -1,5 +1,6 @@
 import React from 'react';
 import {ContactShadow} from './lighting';
+import {objectAct} from './objectact';
 
 /**
  * SAFEMARK (net-new 2026-12-08, "Slack Water"; Gate 0D recast from a red nun).
@@ -19,6 +20,13 @@ import {ContactShadow} from './lighting';
  * performs on `cues` (anticipation lift, dip, overshoot, settle). Emotions calm, curious, uneasy,
  * steady only: it never smiles or frowns at a side. Origin is the waterline centre; at s 1 it stands
  * about 360 px above the water and is 170 px wide at the collar.
+ *
+ * ACTING (machine pass 2026-12-08, opt-in `act`): judge 2 measured the 12-08 SafeMark strip at 5.5
+ * percent ("a rigid tilting sprite") and judge 3 asked for a reaction to the 4 to 3. With
+ * `act={{cues, toward}}` it performs each cue through lib/objectact.ts: it sinks and squashes in
+ * anticipation, rises and leans into the cue as the hatches turn to it and open wide and the lugs
+ * lift, overshoots, settles at a held lean toward it with a double blink, then lets go. `toward`
+ * (-1..1 per cue) is the side the cue is on. Without `act` it draws exactly as before.
  */
 export const SM = {
   ink: '#15181F',
@@ -68,20 +76,25 @@ export interface SafeMarkProps {
   rain?: boolean;
   shadow?: boolean;
   gain?: number;
+  /** opt-in acting beats (lib/objectact.ts): frames to perform on, and the side each cue is on */
+  act?: {cues: number[]; toward?: number[]; seed?: number};
 }
 
 export const SafeMark: React.FC<SafeMarkProps> = ({
-  f, x, y, s = 1, lean = 0, turn = 0, emotion = 'calm', look = 0, cues = [], swell = 1, rain = true, shadow = true, gain = 1,
+  f, x, y, s = 1, lean = 0, turn = 0, emotion = 'calm', look: look0 = 0, cues = [], swell = 1, rain = true, shadow = true, gain = 1,
+  act,
 }) => {
+  const A = act ? objectAct(f, act.cues, {toward: act.toward, seed: act.seed ?? Math.round(x), gain}) : null;
+  const look = A ? Math.max(-1, Math.min(1, look0 + (A.lookDir - look0) * A.lookMix + A.saccade)) : look0;
   const pulse = safeMarkPulse(f, cues) * gain;
   const bob = gain * swell * (6 * Math.sin(f / 17 + x * 0.004) + 2.5 * Math.sin(f / 6.7 + 1.1));
   const rock = gain * swell * 2.4 * Math.sin(f / 21 + 0.4) - pulse * 7;
-  const tilt = lean + rock;
+  const tilt = lean + rock + (A ? A.lean : 0);
   const swing = -tilt * 0.6 + 5 * Math.sin(f / 13 + 0.8) * gain;
   const id = `sm${Math.round(x)}${Math.round(y)}${Math.round(s * 100)}`;
-  const blink = (f + Math.round(x * 0.7)) % 107 < 4;
-  const lid = (emotion === 'uneasy' ? 0.42 : emotion === 'steady' ? 0.24 : emotion === 'curious' ? 0.08 : 0.3) * (blink ? 0 : 1) + (blink ? 0.92 : 0);
-  const brow = emotion === 'uneasy' ? 8 : emotion === 'curious' ? -7 : emotion === 'steady' ? 2 : 0;
+  const blink = A ? A.blink : (f + Math.round(x * 0.7)) % 107 < 4;
+  const lid = (emotion === 'uneasy' ? 0.42 : emotion === 'steady' ? 0.24 : emotion === 'curious' ? 0.08 : 0.3) * (A ? 1 - A.wide : 1) * (blink ? 0 : 1) + (blink ? 0.92 : 0);
+  const brow = (emotion === 'uneasy' ? 8 : emotion === 'curious' ? -7 : emotion === 'steady' ? 2 : 0) + (A ? A.brow : 0);
   // pillar geometry (local, waterline 0): collar -34..0 half width 85, pillar -34..-250 tapering 58 -> 44
   const PB = -34, PT = -250, WB = 58, WT = 44;
   const pillar = `M ${-WB} ${PB} L ${-WT} ${PT} Q 0 ${PT - 14} ${WT} ${PT} L ${WB} ${PB} Z`;
@@ -100,7 +113,7 @@ export const SafeMark: React.FC<SafeMarkProps> = ({
       {shadow && <ContactShadow cx={tilt * 1.2} cy={10} rx={120} ry={13} opacity={0.3} />}
       {/* mooring chain under the waterline */}
       <path d={`M 0 8 Q ${10 * Math.sin(f / 30)} 120 -6 240`} stroke={SM.ink} strokeWidth={6} fill="none" strokeDasharray="10 7" opacity={0.35} />
-      <g transform={`translate(0 ${bob - pulse * 16}) rotate(${tilt} 0 0)`}>
+      <g transform={A ? `translate(0 ${bob - pulse * 16 + A.lift}) rotate(${tilt} 0 0) scale(${A.sx} ${A.sy})` : `translate(0 ${bob - pulse * 16}) rotate(${tilt} 0 0)`}>
         <defs>
           <clipPath id={`${id}p`}><path d={pillar} /></clipPath>
           <linearGradient id={`${id}sh`} x1="0" x2="1" y1="0" y2="0">
@@ -132,7 +145,7 @@ export const SafeMark: React.FC<SafeMarkProps> = ({
           <g key={i} transform={`translate(${cx} ${PB - 150})`}>
             <rect x={-19} y={-17} width={38} height={34} rx={9} fill={SM.whiteD} stroke={SM.ink} strokeWidth={4.5} />
             <rect x={-11} y={-6} width={22} height={13} rx={6} fill={SM.glass} />
-            <ellipse cx={-4 + look * 6} cy={0} rx={4.5} ry={4} fill="#EDE8DF" opacity={0.85} />
+            <ellipse cx={-4 + look * (A ? 9 : 6)} cy={0} rx={4.5} ry={4} fill="#EDE8DF" opacity={0.85} />
             {/* the cover plate lowers as a lid */}
             <rect x={-19} y={-17} width={38} height={4 + 30 * lid} rx={8} fill={SM.steel} stroke={SM.ink} strokeWidth={3} />
             {[[-14, -12], [14, -12], [-14, 12], [14, 12]].map(([bx, by], j) => <circle key={j} cx={bx} cy={by} r={2.2} fill={SM.ink} />)}

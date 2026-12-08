@@ -74,6 +74,10 @@ COMMANDS = [
     "git fetch origin main && git checkout -B main\n  origin/main",
     "npm config set cafile /root/.ccr/ca-bundle.crt",
     "pgrep -fa \"out/dispatch/dispatch\"",
+    # machine pass 2026-12-08 (panel-card-not-on-disk): a card that lives only in context is lost
+    # on compaction, and the re-grade then carries a card rebuilt from memory
+    "python3 scripts/panel_ledger.py record --round <n> --judge <j>",
+    "python3 scripts/panel_ledger.py previous --round <n> --judge <j>",
 ]
 
 

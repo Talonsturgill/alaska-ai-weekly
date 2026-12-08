@@ -87,6 +87,37 @@ def load_voice_scorecard(path, *, check=True):
                  f"report.\n  {exc}")
 
 
+GEMINI_WORDS = ("gemini", "sulafat", "synthid")
+
+
+def voice_credit(passed, report):
+    """The VOICE credit the draft prints, from the voice that actually spoke.
+
+    Machine pass 2026-12-08 (queue gemini-tts-402-fallback): the runbook's credit line is a fixed
+    Gemini sentence, and on 12-08 the film was voiced by edge-tts after every Gemini model returned
+    402, so a run following the runbook would have credited Sulafat and a SynthID watermark the
+    audio does not carry. vo_report.json's `backend` is written by whichever synth made the take.
+    For an edge-tts take, a passed credit that names Gemini, Sulafat or SynthID is replaced (and
+    the swap is printed); any other passed credit is kept. An empty one is filled for either
+    backend. Returns (credit, note) where note is "" when nothing was changed."""
+    backend = (report or {}).get("backend", "")
+    voice = (report or {}).get("voice", "")
+    if backend == "edge-tts":
+        derived = (f"Microsoft neural voice {voice or 'en-US-AndrewMultilingualNeural'} via edge-tts, "
+                   f"a preset voice, not a clone, no watermark (Gemini TTS was unavailable this run)")
+        if not passed:
+            return derived, "voice credit filled from vo_report.json (edge-tts)"
+        if any(w in passed.lower() for w in GEMINI_WORDS):
+            return derived, ("REPLACED a Gemini voice credit: vo_report.json says this take is edge-tts, "
+                             "so the draft credits the voice that spoke")
+        return passed, ""
+    if backend == "gemini-tts" and not passed:
+        model = (report or {}).get("model", "")
+        return (f"Gemini native TTS, voice {voice or 'Sulafat'}, model {model}, a preset voice with a "
+                f"SynthID watermark, not a clone"), "voice credit filled from vo_report.json (gemini-tts)"
+    return passed, ""
+
+
 def refuse_unless_links_are_live(urls, allow_temporary=False):
     """Refuse to build the draft unless every download link actually resolves to media.
 
@@ -528,6 +559,13 @@ def main():
     # is the whole point: on 2026-08-06 the run linted caption.txt and emailed post.txt.
     refuse_unless_copy_is_clean(post, a.post)
     voice_scorecard = load_voice_scorecard(a.vo_report, check=chk)
+    try:
+        _vo_report = json.loads(Path(a.vo_report).read_text())
+    except (OSError, ValueError):
+        _vo_report = {}
+    a.voice, _voice_note = voice_credit(a.voice, _vo_report)
+    if _voice_note:
+        print(f"dispatch_email: {_voice_note}", file=sys.stderr)
     # THE LINKS ARE THE DELIVERABLE. See refuse_unless_links_are_live for the 2026-08-12
     # incident this exists to make impossible. The square cut is optional as an argument
     # but is checked whenever it is passed, because a broken link is worse than none.
