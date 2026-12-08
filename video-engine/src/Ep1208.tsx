@@ -807,7 +807,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
           <Spruces x0={-120} y0={800} x1={2400} y1={800} s0={0.5} s1={0.5} n={40} f={f} seed={23} />
         </g>
         {/* station A: the skiff and the manager with the tagged coil, surging on two swells */}
-        <g transform={`translate(${shift - 70 * easeIO(f, t17 - 6, 16) - 70 * easeIO(f, t18 - 6, 16)} ${-30 * Math.sin(Math.PI * clamp01((f - t17 + 6) / 16)) - 30 * Math.sin(Math.PI * clamp01((f - t18 + 6) / 16))})`}>
+        <g transform={`translate(${shift - 70 * easeIO(f, t17 - 6, 16) - 120 * easeIO(f, t18 - 6, 16)} ${-30 * Math.sin(Math.PI * clamp01((f - t17 + 6) / 16)) - 45 * Math.sin(Math.PI * clamp01((f - t18 + 6) / 16))})`}>
           <Skiff f={f} x={500} y={1220} />
           <Suit f={f} x={400} y={1160} s={1.0} seed={9} cues={[t17, t18, t18 + 30]} coat="#4A5A6A" seated talk={1} reach={lift * (1 - rest)} facing={1} />
           <g transform={`translate(640 ${1150 - 170 * lift})`}>
@@ -819,9 +819,9 @@ const S6: React.FC<SceneProps> = ({p}) => {
             </HeldProp>
           </g>
           <ChainTag x={560} y={960 - 120 * lift - 170 * flips[0]} lines={['NOISE']} turn={flips[0]} f={f} size={28} />
-          <ChainTag x={720} y={900 - 120 * lift - 170 * flips[1]} lines={['WATER']} turn={flips[1]} f={f} size={28} />
-          <ChainTag x={860} y={960 - 120 * lift - 170 * flips[2]} lines={['EMERGENCY', 'SERVICES']} turn={flips[2]} f={f} size={24} />
-          <ChainTag x={720} y={1060 - 120 * lift - 170 * flips[3]} lines={['ECONOMY']} turn={flips[3]} f={f} size={28} />
+          <ChainTag x={720} y={980 - 120 * lift - 170 * flips[1]} lines={['WATER']} turn={flips[1]} f={f} size={28} />
+          <ChainTag x={885} y={960 - 120 * lift - 170 * flips[2]} lines={['EMERGENCY', 'SERVICES']} turn={flips[2]} f={f} size={24} />
+          <ChainTag x={720} y={1120 - 120 * lift - 170 * flips[3]} lines={['ECONOMY']} turn={flips[3]} f={f} size={28} />
         </g>
         {/* station B: the channel, the mark riding as in frame 1, two small piers, the daymark */}
         <g transform={`translate(${shift + 1100} 0)`}>
