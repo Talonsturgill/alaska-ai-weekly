@@ -30,6 +30,15 @@ ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "config" / "state.yaml"
 AXES = ROOT / "config" / "composition_axes.yaml"
 DEFAULT_SB = ROOT / "out" / "dispatch" / "storyboard.json"
+FILM_TESTS = ROOT / "config" / "film_tests.json"
+
+
+def hook_headline_arm(path=None):
+    """The hook_headline arm every run builds to now (config/film_tests.json `levers`)."""
+    try:
+        return str(json.loads(Path(path or FILM_TESTS).read_text())["levers"]["hook_headline"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return "name_number"
 
 CONTROLLED = ["pov", "motion_vector", "hero_treatment", "layout", "register",
               "camera_strategy", "light_story"]  # exact-tag axes (camera/light added with the 3D engine)
@@ -444,22 +453,43 @@ def main():
         # fortnight's headlines drifted that way ("A LINE ON SIZE", "ONE LINE AT A TIME",
         # "A MACHINE · DEEP LEARNING") and December 1st skipped at 68 percent.
         # So frame 1 must carry the name and the number, and never the method.
+        # December 8th, 2026: that read compared stories, not headlines. On the burned-in text
+        # itself, headlines with a digit skipped at a median 40.8 percent and headlines without
+        # one at 26.5 percent (November 11th to December 6th), and every November film over 900
+        # Instagram views opened on a tease. So the headline style is now a tested lever, set in
+        # config/film_tests.json and kept or reverted by scripts/film_scorecard.py from results.
         hl = str(hk.get("headline", ""))
         hname = str(hk.get("name", "")).strip()
-        if not hname:
-            problems.append("hook.name missing — name the person, company, agency or town the "
-                            "viewer already knows (Alaska Airlines, Fairbanks, the Legislature), "
-                            "and put it in the headline")
-        elif hname.lower() not in hl.lower():
-            problems.append(f"hook.headline does not contain hook.name '{hname}' — the known name "
-                            f"has to be on frame 1, not later in the film")
-        if not re.search(r"\d", hl):
-            problems.append("hook.headline has no number — frame 1 carries the one stark figure "
-                            "(a dollar amount, a vote, a percent, a count, days left)")
+        arm = hook_headline_arm()
+        if str(hk.get("arm", "")).strip() != arm:
+            problems.append(f"hook.arm is '{hk.get('arm', '')}' — this run builds the hook_headline "
+                            f"arm '{arm}' from config/film_tests.json; write the headline to that arm "
+                            f"and declare it as hook.arm")
+        if arm == "name_number":
+            if not hname:
+                problems.append("hook.name missing — name the person, company, agency or town the "
+                                "viewer already knows (Alaska Airlines, Fairbanks, the Legislature), "
+                                "and put it in the headline")
+            elif hname.lower() not in hl.lower():
+                problems.append(f"hook.headline does not contain hook.name '{hname}' — the known name "
+                                f"has to be on frame 1, not later in the film")
+            if not re.search(r"\d", hl):
+                problems.append("hook.headline has no number — frame 1 carries the one stark figure "
+                                "(a dollar amount, a vote, a percent, a count, days left)")
+        elif arm == "tease":
+            if "?" in hl:
+                problems.append("hook.headline asks a question — the tease states what happens or what "
+                                "is at stake (ONE LINE AT A TIME, AN AI BUILT TO SAY NO · FAST)")
+            if hname and re.sub(r"[^a-z0-9]+", " ", hl.lower()).strip().startswith(
+                    re.sub(r"[^a-z0-9]+", " ", hname.lower()).strip()):
+                problems.append(f"hook.headline opens on the name '{hname}' — that is the label style "
+                                f"under test; open on what happens, the name can follow or wait")
+        else:
+            problems.append(f"config/film_tests.json sets hook_headline to unknown arm '{arm}'")
         jargon = [w for w in HOOK_JARGON if re.search(rf"\b{w}\b", hl, re.I)]
         if jargon:
             problems.append(f"hook.headline opens on the method ({', '.join(jargon)}) — lead with "
-                            f"who and how much, the method belongs after second 10")
+                            f"who and what happens, the method belongs after second 10")
         try:
             if float(hk.get("motion_by_s", 99)) > 1.5:
                 problems.append("hook.motion_by_s > 1.5 — something must visibly change within the "

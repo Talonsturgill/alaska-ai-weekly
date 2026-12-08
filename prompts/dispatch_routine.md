@@ -1071,14 +1071,31 @@ Upload-Post's per-post numbers for the alaska_ai profile: each platform's `winne
 beat, hook, length, format and time of day, with lift against that platform's own 30-day median at
 the same post age, and `today.mode`. Use it only as a TIE-BREAK in Phase 3 and in the hook, never
 over an editorial gate: among stories that pass every gate, prefer a winning beat on the platforms
-that carry the views (`platform_share_of_views`). The hook is number first on every run (owner,
-December 7th, refused in code on Facebook, Instagram, TikTok, X, Threads, LinkedIn and Bluesky), so
-hook style is no longer an explore lever. On an `explore` day test ONE other lever (beat, length
-band, format or time) that has no proven result instead, so the loop keeps learning. Every rule still holds: the
+that carry the views (`platform_share_of_views`). The post captions are number first on every run
+(owner, December 7th, refused in code on Facebook, Instagram, TikTok, X, Threads, LinkedIn and
+Bluesky), and the frame-1 headline style belongs to THE FILM TEST below, so the hook is never an
+explore lever. While a film test is active (`active` in `config/film_tests.json`), an `explore` day
+adds no second lever: record `views: explore, held for film test`. With no film test active, an
+`explore` day tests ONE other lever (beat, length band, format or time) that has no proven result,
+so the loop keeps learning. Every rule still holds: the
 film stays under a minute, sourcing and fact-check are unchanged, and a loser is never a reason to
 skip a story that matters to Alaska. Record the call in the retro as `views: <mode>, <lever>, <value>`.
 If the fetch fails or `updated` is older than 3 days, carry on without it and say so in the retro.
 ALASKA ONLY.
+
+THE FILM TEST (owner, December 8th, 2026: keep improving the films without messing them up, and on
+the opening card, "If we got better results with a better opening hook, then switch it back").
+`config/film_tests.json` names the levers every run builds to and the ONE change under test. Build
+the film to `levers` exactly (storyboard_check refuses a hook on another arm). Never change a lever
+by hand mid-test, and never test two things at once. In Phase 8, run
+`python3 scripts/film_scorecard.py run --edition <date>`: it stamps today's film with its levers,
+reads the free stored Upload-Post analytics once (never X, never a live per-post read), keeps each
+film's Instagram and TikTok numbers nearest 48 hours, and once enough films are in, keeps or
+reverts the lever by the file's `rule` and moves the next ready test up. Commit
+`config/film_tests.json` with the run, put its one printed line in the retro and in the email's
+`--upgrades`, and when it says a queued test needs its check built, queue that in
+`docs/MACHINE_QUEUE.md` for the weekly machine pass. A failed read only delays the numbers; it
+never blocks the film. ALASKA ONLY.
 
 ## PHASE 2: SOVEREIGN FACT-CHECK (hard gate)  (`run_cost.py phase factcheck`)
 
@@ -1415,9 +1432,11 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   infographic-2.5d, derived_from: scratch, fingerprint (palette, metaphor, layout axes), beats[]
   with draw + t + vo + sfx + means (+ `kick: true` on at most 3, §4.6), shots[] (framing, transition_in, thread, camera: composed stage3d
   CameraMoves ('craneDown+dollyThrough' or 'static:<reason>'), stage3d: 'planes' | 'flat:<reason>'),
-  hook block (pattern, frame1, headline 3 to 8 words, name, motion_by_s <= 1.3, loopback; the headline
-  carries `name`, a person, company, agency or town the viewer already knows, and one number, and never the
-  method: no model, machine learning or preprint on frame 1, see HOOK_CRAFT.md "Name and number"), audio_arc
+  hook block (pattern, frame1, headline 3 to 8 words, name, arm, motion_by_s <= 1.3, loopback; `arm` is
+  `levers.hook_headline` from `config/film_tests.json` and the headline is written to it, see HOOK_CRAFT.md
+  "The film test": `tease` says what happens or what is at stake, never opens on the name, never asks a
+  question; `name_number` carries `name` and one number; neither ever names the method on frame 1. The
+  post captions stay number first either way), audio_arc
   (build_steps, dip_at, riser_at, silence_at, payoff_at, button_pattern, optional `bed` nodes
   `{line, offset, level}`; dispatch_mix derives the bed arc and the riser beat from this block;
   `ambience` from `"rain"`, `"room"` (an interior at rest), `"wind"` (dusk wind and wire hum) and
@@ -1839,9 +1858,12 @@ Machine upgrades are weekly now (owner, 2026-09-30). The daily run still closes 
 3. QUEUE EVERYTHING ELSE. Append each engine, gate, doctrine or asset upgrade the run found to
    `docs/MACHINE_QUEUE.md` in its format: date, the evidence, the proposed fix, and `repeat: N` when
    the signature has bitten before. A repeat offender is marked so and goes first in Phase 9.
-4. APPEND a short dated entry to `docs/RUN_UPGRADES.md` (append only, never re-read): what shipped,
+4. FILM TEST: `python3 scripts/film_scorecard.py run --edition <date>` (see THE FILM TEST in
+   Phase 1) and commit `config/film_tests.json` with the run. Its line goes in the retro and the
+   email's `--upgrades`.
+5. APPEND a short dated entry to `docs/RUN_UPGRADES.md` (append only, never re-read): what shipped,
    the panel and gate result, the in-run fixes with commit refs, and what was queued.
-5. REPORT in the email's `--upgrades`: the in-run fixes and standard updates, one per line, then
+6. REPORT in the email's `--upgrades`: the in-run fixes and standard updates, one per line, then
    "Queued for the machine pass: N" with any repeat offender named.
 
 ## PHASE 9: THE WEEKLY MACHINE PASS (only when due, after the film is delivered)  (`run_cost.py phase machine`)

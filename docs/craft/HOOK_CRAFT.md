@@ -49,6 +49,27 @@ So the frame-1 headline must:
 Good: "LEGISLATURE 8-0 · WESTLAW NOW HAS AI". Bad: "WESTLAW RENEWAL · INCLUDES AI TOOLS"
 (no number), "A MACHINE · DEEP LEARNING" (no name, all method).
 
+## The film test (December 8th, 2026)
+
+The read above compared stories, not headlines. Read on the burned-in text itself (Instagram skip
+rate, Upload-Post stored analytics, November 11th to December 6th): headlines with a digit skipped
+at a median 40.8 percent, headlines without one at 26.5 percent, and every November film over 900
+Instagram views opened on a tease ("ONE LINE AT A TIME", "AN AI BUILT TO SAY NO · FAST", "ASK OUT
+LOUD · IT COUNTS"). The four name-and-number films after December 2nd skipped at 38.9 to 48.2
+percent. The films also got shorter on December 3rd, so the two causes overlap; the owner's call
+was to switch back to the tease and keep measuring.
+
+So the headline style is a lever in `config/film_tests.json`, declared as `hook.arm`:
+- `tease` (now): 3 to 8 words that say what happens or what is at stake. A name or a number may
+  appear but neither is required. It never opens on the name, never asks a question, never names
+  the method. Good: "ONE LINE AT A TIME", "6 HOLES · 1 WENT EAST". Bad: "FISH AND GAME · 107,527
+  DOTS" (a label), "PREDICTS AVALANCHES? NOT QUITE" (a question).
+- `name_number`: the rules in "Name and number" above.
+
+The post captions are number first on either arm; that rule lives in caption_gate.py.
+`scripts/film_scorecard.py` keeps or reverts the arm from each film's Instagram numbers near 48
+hours (rule in the same file), and only it or the weekly machine pass changes the lever.
+
 ## Four cold-open patterns (credible science-doc register — declare ONE per Dispatch)
 
 - **anomaly-question**: the strange fact made visual + the question as the headline. ("Why is
@@ -76,11 +97,12 @@ tail against head; it should feel like one motion.
 
 1. **PLAN**: storyboard.json declares a top-level `hook` block:
    `{"pattern": <one of the four above>, "frame1": "<what frame 0 shows, fully exposed>",
-   "headline": "<the burned-in text, 5-8 words, with the name and a number>",
-   "name": "<the known name, verbatim in the headline>", "motion_by_s": <float <= 1.3>,
+   "headline": "<the burned-in text, 5-8 words, written to the arm>",
+   "name": "<the known name>", "arm": "<levers.hook_headline from config/film_tests.json>",
+   "motion_by_s": <float <= 1.3>,
    "loopback": "<how the tail rhymes with the head>"}`. storyboard_check fails without it,
-   validates the pattern vocab, the headline word count, and that the headline carries
-   `name`, a digit, and none of the method words.
+   validates the pattern vocab, the headline word count, that `arm` is the active lever, the
+   arm's own rules (see "The film test"), and none of the method words.
 2. **VERIFY (objective)**: quality_gate FIRST_FRAME check — frame 0 must carry poster-grade
    ink: edge energy (|laplace| mean) >= 4.0 AND luma std >= 30. (Calibration: the criticized
    2026-07-11 frame 0 scores 2.55 edge energy — no headline — and FAILS.) HOOK_WINDOW check —
