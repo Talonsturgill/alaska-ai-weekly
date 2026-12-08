@@ -4233,3 +4233,11 @@ Digest: 14 films, 42 cards, Motion the lowest axis on 33 of 42. Shipped and veri
 - Panel: cut 8 median 7.24 (7.00, 7.49, 7.24), bar 7.0, no hard blockers. Seat 1 ran 6.77 to 7.00 over eight rounds. Flow critic said revise with polish findings only (shot 3 overhead flat, extra tallies, credits tail).
 - In-run: Ep1208 scenes and lib/safemark.tsx; scripts/vo_edge_finish.py; panel fixes across cuts (S3 worker walks and rides the boom, tender hull fill and wake, ruled tide board with arrow, NearKelp, gull path, manager reach to the tag, caption rebreak via a caption fixup). Caption round 4 shipped at 8.52.
 - Queued for the machine pass: 7 (gemini-tts-402-fallback, panel-card-not-on-disk, topdown-figure-unreadable, unspoken-tallies-on-plates, hero-performance-thin, static-credits-dead-tail repeat 3, gate0-critic-rounds repeat 19).
+
+## 2026-12-08 weekly machine pass
+- Engine advance: lib/objectact.ts objectAct (anticipate, commit across the 8-frame strip, overshoot, settle, blink) with SafeMark's opt-in act and the SafeMarkActLook stand; strip change on its two cues 3.1 to 4.1 and 2.9 to 4.7 percent. Queue hero-performance-thin.
+- scripts/tally_spoken_check.py notes on-screen tallies the VO never says, as an advisory make_cut step (unspoken-tallies-on-plates).
+- The runbook requires panel_ledger.py record after every card and previous for every re-grade (panel-card-not-on-disk).
+- A Gemini 402 is final on the first call and vo_synth_gemini falls back to edge-tts itself; the email credits the voice from vo_report.backend (gemini-tts-402-fallback).
+- build_evidence is importable without a board, so the clock tests are hermetic.
+- Verified by the orchestrator, every listed command exit 0; full suite 340 passed, 2 failing on unchanged main and queued (red-tests-on-main). Escalated to the owner, unchanged: the credits floor and the Gate 0 round cap.

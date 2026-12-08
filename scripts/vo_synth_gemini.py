@@ -207,6 +207,39 @@ def _synth_once(prompt, model, voice):
     return np.frombuffer(base64.b64decode(b64), dtype="<i2")  # int16 @ 24k
 
 
+class CreditsExhausted(RuntimeError):
+    """HTTP 402 from Gemini TTS: the key's prepay credits are gone, on every model at once."""
+
+
+EDGE_FALLBACK_REASON = ("Gemini TTS unavailable: HTTP 402 (prepay credits depleted); "
+                        "voiced with the edge-tts fallback")
+
+
+def _edge_fallback(reason=EDGE_FALLBACK_REASON):
+    """Voice the film with the routine's edge-tts fallback and finish it into the Gemini path's files.
+
+    Machine pass 2026-12-08 (queue gemini-tts-402-fallback). On 12-08 every Gemini TTS model
+    returned 402, the synth died after three models times four retries, and the run worked out
+    the fallback by hand: scripts/dispatch_vo_edge.py for the take, then a new
+    scripts/vo_edge_finish.py to align it and write words.json, captions.json, vo_lines.json and a
+    vo_report.json with backend "edge-tts" and a soundcheck. A 402 is the account, not the model,
+    so it is final on the first one, and the synth now runs those two steps itself. The email's
+    voice credit reads vo_report.backend (dispatch_email.voice_credit), so the draft names the
+    voice that actually spoke. VO_EDGE_FALLBACK=0 keeps the old stop."""
+    if os.environ.get("VO_EDGE_FALLBACK", "1") == "0":
+        raise SystemExit(f"vo_synth_gemini: {reason}. VO_EDGE_FALLBACK=0, so no fallback was run.")
+    print(f"  !! {reason}. Running scripts/dispatch_vo_edge.py, then scripts/vo_edge_finish.py.")
+    env = dict(os.environ, VO_FALLBACK_REASON=reason)
+    subprocess.run([sys.executable, os.path.join(HERE, "dispatch_vo_edge.py")], check=True, env=env)
+    done = subprocess.run([sys.executable, os.path.join(HERE, "vo_edge_finish.py")], env=env)
+    if done.returncode not in (0, None):
+        print("  !! the edge take failed its sound check; fix the plan or the script and re-run")
+        return done.returncode
+    import vo_envelope
+    vo_envelope.main()
+    return 0
+
+
 def _synth_retry(prompt):
     """One good 24k int16 take, with retries across the supported TTS models."""
     models = list(dict.fromkeys((MODEL, FALLBACK, SECOND_FALLBACK)))
@@ -225,6 +258,9 @@ def _synth_retry(prompt):
                                   and 100 <= e.code <= 599 else "HTTPError")
                 if e.code in (429, 500, 503):
                     continue
+                if e.code == 402:
+                    # payment required is the account, so no other model or retry can answer it
+                    raise CreditsExhausted("HTTP 402") from None
                 raise
             except Exception as e:
                 last_exception = type(e).__name__
@@ -732,7 +768,14 @@ def main():
             takes.append((p, MODEL))
             print(f"take {n}: reused {os.path.getsize(p)} bytes (VO_REUSE_TAKES=1)")
             continue
-        pcm, used = _synth_retry(prompt)
+        try:
+            pcm, used = _synth_retry(prompt)
+        except CreditsExhausted:
+            if takes:
+                # takes already paid for stay usable; a 402 mid-run only ends the synth
+                print(f"  !! HTTP 402 after {len(takes)} take(s); picking among those")
+                break
+            return _edge_fallback()
         _save_24k(pcm, p)
         takes.append((p, used))
         print(f"take {n}: {len(pcm)/24000:.1f}s ({used})")
@@ -769,7 +812,11 @@ def main():
                     takes.append((q, MODEL))
                     print(f"re-roll take {n}: reused {os.path.getsize(q)} bytes (VO_REUSE_TAKES=1)")
                     continue
-                pcm, used = _synth_retry(prompt)
+                try:
+                    pcm, used = _synth_retry(prompt)
+                except CreditsExhausted:
+                    print("  !! HTTP 402 during the re-roll; keeping the takes already made")
+                    break
                 _save_24k(pcm, q)
                 takes.append((q, used))
                 print(f"re-roll take {n}: {len(pcm)/24000:.1f}s ({used})")
@@ -834,4 +881,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

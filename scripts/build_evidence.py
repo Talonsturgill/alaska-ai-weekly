@@ -60,7 +60,13 @@ def _slug(text, n=36):
 
 
 def _derive_moves():
-    _b = json.load(open(os.path.join(OUT, "storyboard.json")))
+    # Machine pass 2026-12-08 (queue test-build-evidence-clock-needs-scratch): importing this
+    # module in a fresh checkout, with no out/dispatch, errored the clock tests at collection.
+    # No board means no moves; main() still opens the board itself and stops there in a run.
+    path = os.path.join(OUT, "storyboard.json")
+    if not os.path.exists(path):
+        return []
+    _b = json.load(open(path))
     out = []
     for beat in _b["beats"]:
         peak = 0.35 if beat["sfx"] in ("boom", "stamp", "clank", "thud") else 0.45 if beat["sfx"] in ("whoosh", "riser", "chain") else 0.2

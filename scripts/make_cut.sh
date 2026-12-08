@@ -100,6 +100,10 @@ step say_it_show_it    2 python3 scripts/say_it_show_it_check.py
 # named by every seat). Advisory: a NOTE per scene where a plate repeats a drawn label, two plates match,
 # or one segment sits on three surfaces. Keep the words in one place before the render, not after a panel.
 step repeat_text       0 python3 scripts/repeat_text_check.py
+# Machine pass 2026-12-08 (queue unspoken-tallies-on-plates): Ep1208's VO said two votes and its
+# plates showed four (FIRST READING 5 TO 1, WIDENED 5 TO 2); both seats and the flow critic named
+# the extra counts across eight rounds. Advisory: a NOTE per on-screen tally no VO line says.
+step tally_spoken      0 python3 scripts/tally_spoken_check.py
 # Machine pass 2026-10-22, a repeat offender (10-21, 10-22 twice). These four read only the episode
 # source and episode_props.json, yet ran only inside preflight, after the render. The 10-22 re-cut
 # lost a 24 minute render to an 11 px plate overlap and a plate 6 px past the crop margin, both
@@ -234,4 +238,6 @@ if [ $code -ne 0 ]; then
 fi
 say "  OK    preflight ($(( $(date +%s) - t ))s) $(tail -1 "$LOGS/preflight.log" | cut -c1-160)"
 say "make_cut: $COMP is a panel candidate, $(( $(date +%s) - T0 ))s in all. Deliverables in $OUT/, evidence from build_evidence.py."
+# Machine pass 2026-12-08 (panel-card-not-on-disk): the 12-08 round 1 card lived only in context.
+say "make_cut: record each card as it returns: python3 scripts/panel_ledger.py record --round <n> --judge <j> --card out/panel/round<n>/j<j>.json; a re-grade prompt comes from panel_ledger.py previous."
 exit 0

@@ -40,14 +40,15 @@ def main():
     json.dump(cues, open(os.path.join(OUT, "captions.json"), "w"), indent=2)
     gaps = g.gap_share(words, total)
     json.dump({"backend": "edge-tts", "model": "edge-tts", "voice": edge["voice"], "rate": edge["rate"],
-               "reason": "Gemini TTS unavailable: HTTP 402 RESOURCE_EXHAUSTED, prepay credits depleted on every configured model",
+               "reason": os.environ.get("VO_FALLBACK_REASON") or
+               "Gemini TTS unavailable: HTTP 402 RESOURCE_EXHAUSTED, prepay credits depleted on every configured model",
                "gap_share": gaps, "aligned_words": len(words),
                "watermark": "none (Microsoft neural preset voice via edge-tts, not a clone)",
                "license": "Microsoft Edge read-aloud neural voice via edge-tts"},
               open(os.path.join(OUT, "vo_report.json"), "w"), indent=2)
     print(f"vo_edge_finish: {len(words)} words aligned over {total:.2f}s, {len(cues)} cues, "
           f"gap share {100 * gaps['share']:.1f} percent")
-    soundcheck()
+    return soundcheck()
 
 
 def soundcheck():
@@ -72,4 +73,4 @@ def soundcheck():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--soundcheck"]:
         sys.exit(soundcheck())
-    main()
+    sys.exit(main())
