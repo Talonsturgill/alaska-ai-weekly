@@ -613,7 +613,15 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {/* the slip and its dock, the worker, the short boom and its extension */}
         <rect x={170} y={660} width={170} height={190} fill={T.plank} stroke={INK} strokeWidth={5} />
         {Array.from({length: 6}).map((_, i) => <line key={i} x1={170} y1={680 + i * 30} x2={340} y2={680 + i * 30} stroke={T.plankD} strokeWidth={3} />)}
-        <g transform={`translate(${lerp(290, 600, walkK)} 735) scale(2.1)`}><TopWorker x={0} y={0} f={f} walk={walkK > 0 && walkK < 1 ? f * 0.55 : 0} /></g>
+        {(() => {
+          // the worker walks the top run to the pivot, then out along the extension, and rides it as it swings
+          const kA = clamp01(walkK / 0.45), kB = clamp01((walkK - 0.45) / 0.55);
+          const r = 40 + 250 * kB;
+          const wx = walkK < 0.45 ? lerp(290, 600, kA) : 600 + r * Math.cos((ang * Math.PI) / 180);
+          const wy = walkK < 0.45 ? 770 : 760 + r * Math.sin((ang * Math.PI) / 180);
+          const rot = walkK < 0.45 ? 0 : ang - 90 + 90 * (1 - Math.min(1, kB * 4));
+          return <g transform={`translate(${wx} ${wy}) rotate(${rot}) scale(2.1)`}><TopWorker x={0} y={0} f={f} walk={walkK > 0 && walkK < 1 ? f * 0.55 : 0} /></g>;
+        })()}
         <Boom f={f} x0={340} y={760} L={260} s={0.8} open={false} />
         <g>
           <Boom f={f} x0={600} y={760} L={330} s={0.8} ang={ang} open />
@@ -859,7 +867,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* station A: the skiff and the manager with the tagged coil, surging on two swells */}
         <g transform={`translate(${shift - 70 * easeIO(f, t17 - 6, 16) - 120 * easeIO(f, t18 - 6, 16)} ${-30 * Math.sin(Math.PI * clamp01((f - t17 + 6) / 16)) - 45 * Math.sin(Math.PI * clamp01((f - t18 + 6) / 16))})`}>
-          <Suit f={f} x={330} y={1215} s={1.0} seed={9} cues={[t17, t18, t18 + 30]} coat="#4A5A6A" seated talk={1} reach={0.3 + 0.7 * Math.max(0, ...[t18 - 2, t18 + 14, t18 + 30, t18 + 44].map((t) => Math.sin(Math.PI * clamp01((f - t + 8) / 18))))} facing={1} face={false} />
+          <Suit f={f} x={330} y={1215} s={1.0} seed={9} cues={[t17, t18, t18 + 30]} coat="#4A5A6A" seated talk={1} reach={Math.max(0, ...[t18 - 2, t18 + 14, t18 + 30, t18 + 44].map((t) => { const q = clamp01((f - t + 10) / 24); return q < 0.17 ? -0.0 : Math.sin(Math.PI * Math.min(1, (q - 0.17) / 0.7)) * (q < 0.87 ? 1 : 1); }))} facing={1} face={false} />
           <Skiff f={f} x={500} y={1220} />
           <HeldProp f={f} px={640} py={1150} w={200} h={80} seed={5} kind="rest" sheen={0}>
             <g transform="translate(640 1150)">
