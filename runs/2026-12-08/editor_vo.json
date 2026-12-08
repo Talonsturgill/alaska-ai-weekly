@@ -1,0 +1,20 @@
+{
+ "ship": true,
+ "round": 4,
+ "findings": [],
+ "applied": [
+  "L1 'would block only ones over grid capacity, on generators, or with open cooling' (c1)",
+  "L2 'backed that version seven to zero' (c5, c10)",
+  "L4 'the proposed one ... yearly, lessening planned rate increases' (c26, c27, c17)",
+  "L1-L6 Gate 0B rewrite: 'backed it seven to zero', 'The utility estimated', 'If adopted, a study may weigh noise and water.' (c12, c16), callback 'Seven to zero, then four to three. Final vote, December fourteenth.' (c5, c6, c10)"
+ ],
+ "wording_waivers": {
+  "c2": "Cited only for the first-draft framing; the 5 to 1 tally isn't spoken.",
+  "c6": "'advanced' used; the Pilot credit is on screen and in posts.",
+  "c27": "Line 4 opens 'Petersburg's utility estimated', which covers the clause.",
+  "c17": "'proposed so far' said as 'the proposed one', not claiming it is the only project.",
+  "c19": "Greensparc not named aloud; no banned framing."
+ },
+ "script_sha256": "59b6afabda44dfd7afb8031fa5f3a740edc75048763108319b23852e6fe6394d",
+ "claims_sha256": "9072788d5b2afaa581ef17424643e9f5e04ee452eb8d9365bdb898c8f9dc6e0b"
+}

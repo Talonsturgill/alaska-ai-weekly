@@ -1,0 +1,49 @@
+{
+  "backend": "edge-tts",
+  "model": "edge-tts",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "reason": "Gemini TTS unavailable: HTTP 402 RESOURCE_EXHAUSTED, prepay credits depleted on every configured model",
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 11,
+    "seconds": 7.38,
+    "runtime_s": 40.36,
+    "share": 0.1829,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.0
+  },
+  "aligned_words": 94,
+  "watermark": "none (Microsoft neural preset voice via edge-tts, not a clone)",
+  "license": "Microsoft Edge read-aloud neural voice via edge-tts",
+  "soundcheck": {
+    "pass": true,
+    "score": 0.977,
+    "heard": "7-0, then 4-3 on Petersburg's data center pass. The first draft would block only ones over grid capacity on generators or with open cooling. November 16th, the assembly widened it to every data center and backed it 7-0. November 30th, at the next reading, it advanced 4-3. The utility estimated the proposed one would buy over $2 million of power yearly, lessening plan rate increases. If adopted, a study may weigh noise and water. 7-0, then 4-3. Final vote, December 14th.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.021,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 3.87,
+        "voiced_frac": 0.63,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 40.46,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean"
+  }
+}

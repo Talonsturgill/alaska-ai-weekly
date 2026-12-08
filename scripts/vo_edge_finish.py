@@ -47,7 +47,29 @@ def main():
               open(os.path.join(OUT, "vo_report.json"), "w"), indent=2)
     print(f"vo_edge_finish: {len(words)} words aligned over {total:.2f}s, {len(cues)} cues, "
           f"gap share {100 * gaps['share']:.1f} percent")
+    soundcheck()
+
+
+def soundcheck():
+    """Run the same sound check the Gemini path runs on its kept take, on the edge take, and
+    record it in vo_report.json as `soundcheck`. dispatch_email.py refuses a draft without a
+    passing one (2026-12-08: the first edge fallback wrote no soundcheck, so the email gate
+    stopped the delivery). It records the check's own verdict, pass or fail, and touches no
+    timing file, so a run can add it after the cut without changing the graded render."""
+    import vo_soundcheck as sc
+    edge = json.load(open(os.path.join(OUT, "vo_lines.json")))
+    spoken = " ".join(l["text"] for l in edge["lines"])
+    res = sc.check(os.path.join(AUD, "vo.wav"), spoken)
+    path = os.path.join(OUT, "vo_report.json")
+    report = json.load(open(path))
+    report["soundcheck"] = res
+    json.dump(report, open(path, "w"), indent=2)
+    wa = res["checks"]["word_accuracy"]
+    print(f"vo_edge_finish: soundcheck {'PASS' if res['pass'] else 'FAIL'}, WER {wa['wer']}, score {res['score']}")
+    return 0 if res["pass"] else 1
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--soundcheck"]:
+        sys.exit(soundcheck())
     main()

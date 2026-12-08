@@ -28,7 +28,7 @@
   "lever": "hook_headline",
   "control": "name_number",
   "arm": "tease",
-  "started": null,
+  "started": "2026-12-08",
   "why": "Instagram skip rate on the burned-in headline (stored analytics, read December 8th, 2026): headlines with a digit skipped at a median 40.8 percent, headlines without one at 26.5 percent across November 11th to December 6th. Every November film over 900 Instagram views opened on a tease with no digit. The name and number rule came in December 2nd, and the four films since skipped at 38.9, 43.6, 48.2 and 44.2. The films also got shorter on December 3rd, so this test changes the headline alone and keeps the length, music, voice, captions and posting windows as they are.",
   "baseline": [
    "2026-12-03",
@@ -99,11 +99,12 @@
    },
    "readings": {
     "instagram": {
-     "age_h": 39.1,
+     "age_h": 51.6,
+     "source": "upload-post cached",
      "views": 176,
      "reels_skip_rate": 48.2,
      "avg_watch_seconds": 8.457,
-     "source": "alaskaaicarousels ledger/views/snapshots.jsonl"
+     "reach": 169
     },
     "tiktok": {
      "age_h": 36.1,
@@ -132,6 +133,13 @@
     "instagram": "f9f68ff9d05c41eb90a593e78671e333",
     "tiktok": "62b03960f64c41448ef2d783c978c893"
    },
+   "readings": {}
+  },
+  "2026-12-08": {
+   "levers": {
+    "hook_headline": "tease"
+   },
+   "request_ids": {},
    "readings": {}
   }
  },

@@ -1,0 +1,32 @@
+{
+ "thesis": "Petersburg set aside its first draft's three load tests for a pause on every data center, and the margin narrowed from 7 to 0 at second reading on November 16th to 4 to 3 on November 30th (per the Petersburg Pilot), so December 14th is a real decision between studying a first data center and the revenue the town's own utility estimated.",
+ "falsifiability": "False if support held or grew across readings (c5 7 to 0 then c6 4 to 3 say otherwise), if the no votes on November 30th wanted a stronger pause (c4, c8, c9: Lynn and Stanton Gregor opposed widening, Marsh backed it then voted no), or if December 14th were not a live final action (c10 says it is, not yet law). Falls with the Pilot's count, which is single-outlet and attributed on screen (c6).",
+ "one_point": "In two weeks Petersburg's pause on every data center went from 7 to 0 to 4 to 3, and its final vote on December 14th is still open.",
+ "proof_fact": "c6",
+ "supporting_facts": [
+  "c1, c2: the first draft only blocked data centers that exceed grid capacity, rely on generators or use open cooling; it passed first reading 5 to 1 on November 2nd.",
+  "c3, c5: on November 16th the Assembly widened it 5 to 2 to all data center development, then passed the widened ordinance 7 to 0.",
+  "c6, c8, c10: on November 30th it advanced 4 to 3 per the Pilot, Lynn, Stanton Gregor and Marsh voting no; final vote December 14th, not yet law."
+ ],
+ "stakes_graft": "c26, c27 (from analyst 2): the utility's April estimate of over $2 million a year in sales that it said would lessen planned rate increases, one attributed beat, never 'the price' or a certain loss; c12 the pause would run through September 30th, 2027 if adopted.",
+ "fair_counterpoint": "Petersburg has no data centers today, and a pause with an end date and a manager's report by June 21st, 2027 that may study noise, water, emergency services and the economy is a legitimate way to learn before the first permit (c13, c12, c15, c16).",
+ "valence": "curious",
+ "valence_defense": "Analysts 1 and 3 converged: the vote isn't over, so celebratory and cautionary would both prejudge it. Local caution is legitimate and the utility's case is a real potential win for ratepayers; the honest register is curiosity about how the process moved. Recent stances ran mixed, mixed; curious rotates.",
+ "who_it_serves": "Petersburg residents and ratepayers before December 14th; the seven Assembly members; other Alaska towns weighing load rules against a blanket pause.",
+ "peg": "The November 30th third reading (Petersburg Pilot, December 3rd) and the December 14th final vote.",
+ "wording_rules": [
+  "never 'lost', 'flipped', 'switched' or 'defected' about votes; report each tally on its own date",
+  "never give a reason for any vote, never predict December 14th",
+  "'advanced', never 'passed', for November 30th; the 5 to 2 is the widening amendment, the 7 to 0 the second reading",
+  "a data center, never an AI data center; never tie the Scow Bay bond to it"
+ ],
+ "cross_challenge": [
+  "A2 vs A1/A3: a vote count says the decision is close but not what's at stake; the utility's estimate makes December 14th mean something to a ratepayer. Kept as one attributed stakes beat.",
+  "A3 vs A2: the $2 million is the seller's projection about one prospective customer, and the pause delays rather than cancels (c12); calling it 'the price' turns an estimate into a certain loss and ignores the study list. Rejected as the thesis.",
+  "A3 self-check: '2026-24A' on November 30th may be a revised text from the one that passed 7 to 0, so 'lost three votes' implies defections the record doesn't show. The film states a narrowing margin across readings, each tally on its own date."
+ ],
+ "runner_up": [
+  {"angle": "The pause has a price the utility already named (A2)", "lost_because": "rests on the utility's own projection and reads the pause as a cancellation; grafted as the stakes beat instead"},
+  {"angle": "Rules written for the load became a rule for everything (November 7th thesis revisited)", "lost_because": "folded into the first movement; the margin is the new development"}
+ ]
+}

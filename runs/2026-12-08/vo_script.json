@@ -1,0 +1,85 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Seven to zero, then four to three on Petersburg's data center pause.",
+   "claims": [
+    "c5",
+    "c6"
+   ]
+  },
+  {
+   "idx": 1,
+   "text": "The first draft would block only ones over grid capacity, on generators, or with open cooling.",
+   "claims": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "idx": 2,
+   "text": "November sixteenth, the Assembly widened it to every data center and backed it seven to zero.",
+   "claims": [
+    "c3",
+    "c5"
+   ]
+  },
+  {
+   "idx": 3,
+   "text": "November thirtieth, at the next reading, it advanced four to three.",
+   "claims": [
+    "c6"
+   ]
+  },
+  {
+   "idx": 4,
+   "text": "The utility estimated the proposed one would buy over two million dollars of power yearly, lessening planned rate increases.",
+   "claims": [
+    "c26",
+    "c27",
+    "c19",
+    "c17"
+   ]
+  },
+  {
+   "idx": 5,
+   "text": "If adopted, a study may weigh noise and water.",
+   "claims": [
+    "c12",
+    "c16"
+   ]
+  },
+  {
+   "idx": 6,
+   "text": "Seven to zero, then four to three. Final vote, December fourteenth.",
+   "claims": [
+    "c5",
+    "c6",
+    "c10"
+   ]
+  }
+ ],
+ "caption_fixups": {
+  "Seven to zero": "7 to 0",
+  "seven to zero": "7 to 0",
+  "four to three": "4 to 3",
+  "November sixteenth": "November 16th",
+  "November thirtieth": "November 30th",
+  "two million dollars": "$2 million",
+  "December fourteenth": "December 14th",
+  "four to three on Petersburg's": "4 to 3, on Petersburg's"
+ },
+ "caption_split_after": [
+  "the proposed one would buy",
+  "to every data center",
+  "Seven to zero, then four to three"
+ ],
+ "pause_after": {
+  "0": 0.3,
+  "1": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.3,
+  "5": 0.3
+ }
+}

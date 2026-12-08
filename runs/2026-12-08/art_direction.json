@@ -1,0 +1,42 @@
+{
+ "run_date": "2026-12-08",
+ "title": "Two Piers",
+ "treatment": "Wrangell Narrows in steady rain. SAFEMARK, a faced red-and-white safe-water mark (the neutral mid-channel buoy), rides a steady current that is weather, never support. Each tally has its own place and its own boats: seven tar-black faceless seiners moored on one side of a NOVEMBER 16TH pier, and down-channel a separate NOVEMBER 30TH pier with four boats on one side and three on the other, joined only by a camera travel, never a re-seat. The first draft is one short boom across the cannery slip with three tags on its chain; a borough worker extends it across the whole channel, reaching the far piling with its shackle hanging open and unpinned (a draft, not law). The utility's estimate is a dashed ghost tender at anchor off the empty dock and a pencilled column on the utility's tide board. The manager readies a lead line of tagged knots and does not sound it. The close trucks sideways at eye level to the next daymark, FINAL VOTE \u00b7 DECEMBER 14TH \u00b7 NOT YET LAW, the mark riding exactly as it did in frame 1.",
+ "revision": 3,
+ "palette": {
+  "roles": {
+   "sky": "a low warm umber-grey rain lid #4C463F easing to a thin rose seam #B9A3A8 over the mainland (the only pink in the film), Devil's Thumb #2E2C28 with snow ribs #DCD8D2 desaturated and far, rain slants #CFCBC2. No blue and no plum",
+   "ground": "Wrangell Narrows as weathered olive-pewter water #74716A (deep #5A5850, sheen #8A877D) reflecting the seam; near-black conifer walls #1F2622; tide-flat umber #5B4B3A; tarred pilings #3A2F2A",
+   "hero": "SAFEMARK red-and-white vertical stripes #D8402E / #F2EEE6 with a red ball topmark and a dark collar #3A3438; the ONLY saturated red in the film",
+   "boats": "the NOVEMBER 16TH set in tar-black hulls #2A2826 with a cream sheer stripe #E9E1D0, the NOVEMBER 30TH set in ochre hulls #8A6A3E; within a pier every boat shares one hull colour, so colour marks the DATE, never a side; no green, red or amber on any hull",
+   "cannery": "weathered white clapboard #D8D2C6 with a dark red roof edge #6E3A30, kept in S2 only",
+   "light_accent": "one cold white range light #E8F0F4 on each pier head and the single bare bulb #F3E9C8 at the utility float; no sodium amber",
+   "neutral_tags": "every vote plate in cream #F1E6D0 or ink #15181F; no green or red on a vote"
+  },
+  "mood": "wet, close, curious, the rain steady to the last frame; nothing resolves",
+  "divergence": "12-03 had a saturated orange uncrewed sail boat alone on a bottle-teal open sea with a split-frame waterline cutaway: here the water is olive-pewter, the hero is a red-and-white striped pillar, the boats are moored and there is no cutaway. 12-07 was mauve #7A5A7E rising to plum #3B2A4A and plum-violet #5A4A6E over a slate roof #6E6A72 with sodium city windows: here the lid is umber-grey #4C463F, the water olive-pewter #74716A, the only pink a thin rose seam, no sodium. 11-07, the same town and project 31 days ago, was silver noon with a glass gauge, a tarped crate, a height chart, three padlocks, a raven, the transformer and a power line to the rooftops: none appear, the cannery is white clapboard in one shot, and the three tests are tags on one boom chain."
+ },
+ "light": {
+  "time": "about 3 p.m. in December under a rain lid",
+  "key": "flat soft key from the rose seam at frame left, low and cool-warm",
+  "fill": "warm pewter bounce off the water",
+  "rim": "a cold white rim from the pier-head range lights at frame right on wet surfaces; the bare bulb is S5's only warm source",
+  "arc": "S1 to S3 hard rain under the low umber lid; S4 the lid lifts slightly for the one high wide frame; S5 the darkest lid with the bare bulb at the utility float; S6 the same steady rain as frame 1, no clearing, no slack, so nothing reads as resolution",
+  "depth": "four planes: Devil's Thumb and the Coast Mountains far and desaturated, conifer walls and the town of Petersburg on its hill mid, the channel water with piers, boats and SAFEMARK on the hero plane, and a near plane of wet pier planks, a cleat and coiled line under the caption; rain at two speeds in two planes"
+ },
+ "shape_language": "A WEDGE: the two banks, both piers and their moored boats are converging diagonals toward the vanishing point down the Narrows, and the open water between them is the wedge's negative space, with the safe-water mark at its apex. Secondary pair: three soft hanging tags on one chain against the one hard straight boom. The pillar's vertical stripes are the only verticals on the water.",
+ "casting": {
+  "hero": "SafeMark, NET-NEW (lib/safemark.tsx): a red-and-white safe-water mark, neutral by its own nautical meaning, face built from its two bolted inspection hatches, lifting lugs and drain slot, never porthole rings; no number; a hang tag on its collar reads ORDINANCE 2026-24A so it is the thing being decided; its lean is constant weather the whole film. dedupe --hero SafeMark FRESH. Staged at the harbor approach off Petersburg's piers, where a safe-water mark belongs.",
+  "supporting": "FishingBoat (lib/vehicles.tsx, shelf) for both tally sets, faceless and unnamed, heave on; Suit (lib/people.tsx, shelf, talk={1}) as the faceless borough worker on the slip (S2 to S3) and the faceless manager seated in a skiff (S6); Gull (shelf fauna) on a piling; episode-local piers with range lights and dated signs, the short boom and its extension with an open shackle, the cannery slip, a dashed ghost tender, the utility's float with its sign, the utility's tide board, the skiff and the tagged line coil, and the FINAL VOTE daymark, each to the shelf bar (ink outline, multi-tone, contact shadow)",
+  "net_new": "SafeMark (registered in ASSET_MANIFEST.md, index regenerated)",
+  "people": "only faceless Suits doing work (extending a boom, readying a line); no Assembly member is drawn; names appear only as typed rolls on plates"
+ },
+ "motion_language": "Everything floats and the rain never stops: boats heave on two periods, the mark bobs on a constant lean, the boom rolls on the swell, the topmark ball swings. Hero moves with anticipation and overshoot: the camera travel down-channel from one pier to the other, the boom extension swinging out to touch the far piling with its shackle hanging open, the signature pullback from the NOVEMBER 30TH sign to the whole harbor, the ghost tender drawing in, the manager lifting each tag. One camera kick, on the landing of the pullback.",
+ "composition": {
+  "hierarchy": "the mark or the pier being discussed in the centre third, boats along converging diagonals, plates in the overlay at y 560 to 800",
+  "negative_space": "the open water of the wedge",
+  "safe_area": "hero actions and plates between y 560 and 1300 on the 9:16 master; the square keeps y 420 to 1500 so piers, boats and the mark sit at y 760 to 1200; the top band carries the rain lid and Devil's Thumb, the band under the caption carries wet pier planks, a cleat and coiled line",
+  "signature_shot": "S4: a real pullback from the NOVEMBER 30TH pier sign to the whole harbor of Petersburg composed as the wedge, four ochre boats on one side of the pier and three on the other converging toward the vanishing point, the safe-water mark at the apex of the open water, the town and Devil's Thumb beyond (the ONLY high wide frame in the film: S1 stays at water level and S6 trucks sideways at eye level)"
+ },
+ "craft_advance": "none (the film needs only the net-new SafeMark asset)"
+}

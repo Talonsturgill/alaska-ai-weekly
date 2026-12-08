@@ -1020,3 +1020,11 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **Plates that share one spot are a `plateSeq`** (lib/plateseq.ts): `const T = [b(15), b(16), b(17)]` and `p={plateSeq(f, T, i)}` on each, the same starts and opts on every plate. Each is gone a frame before the next lands, so the hand retire arithmetic and its plate-overlap-ok comment go; `{around: true}` centres every entrance on its beat for the strip window.
 - **held_beat_check's remedies now say the largest object's scale or slide is camera to the solve** (a 3 percent scale of a prop over half the frame reads under 1 percent solved). Draw something on, or travel a second object, inside [beat, beat + 7].
 - **Gate B's editor reads every round before its scorer**: `caption_rounds.py editor-stamp` after the editor's claims read, and `record` refuses a round without one.
+
+### 2026-12-08 panel findings, knowable in advance
+- A human figure seen from straight above needs a readable hood, shoulders and two arms with form shading and a stride, or every judge reads it as a blob. Prefer a three-quarter view when the beat is a person doing a thing.
+- Put on a plate only the tallies the VO speaks. Four counts on screen against a two-count hook reads as a contradiction to a muted viewer (two judges and the flow critic, 12-08).
+- A figure that rides or walks a moving prop keeps 30 px of air from every plate through the whole move, at the move's end pose as well as its start. Check the end frame, not the middle.
+- A reach has to end on the thing it touches. Place the tag at the hand's reach pose, not the hand near the tag.
+- An attribution line on a sign resolves only once the whole sign is inside the frame. A camera travel that cuts "PER THE PETERSBURG PILOT" to "PILO" loses the credit.
+- A crossing creature (a gull) flies in empty sky or empty water, clear of every label, sign and board, for its whole path.
