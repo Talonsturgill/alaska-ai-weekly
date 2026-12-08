@@ -210,6 +210,12 @@ def audit_live(send, ledger, since, apply, skip, report):
                 or not when or when < since or post_id in skip or item.get('job_id') in skip):
             continue
         caption = item.get('post_caption') or ''
+        # A photo post's LinkedIn and Facebook body is the title it was sent with, and history
+        # files the short description as post_caption (found Dec 8th, 2026: two full LinkedIn
+        # posts read as one line in history). Judge the longer of the two.
+        title = item.get('post_title') or ''
+        if platform in ('linkedin', 'facebook') and len(title) > len(caption):
+            caption = title
         if platform == 'linkedin' and item.get('job_id') in ledger['pending_comments']:
             lines = ledger['pending_comments'][item['job_id']]
             def act_pending(action, note=''):
@@ -438,6 +444,15 @@ def self_test():
     assert not [c for c in calls if c[0] != 'GET'], calls
     assert report == [], report
     assert plain_linkedin('A {hashtag|\\#|Alaska} \\(x\\)\\*2') == 'A #Alaska (x)*2'
+
+    # History files a photo post's short description as post_caption. The body is the title.
+    hist['history'] = [{'platform': 'linkedin', 'platform_post_id': 'urn:li:share:4', 'profile_username': USER,
+                        'success': True, 'media_type': 'photo', 'upload_timestamp': '2026-12-07T23:13:00Z',
+                        'post_caption': '$40 an hour for Kodiak records research.', 'post_title': full}]
+    calls.clear()
+    report = run(apply=True, send=send, now=now)
+    assert not [c for c in calls if c[0] != 'GET'], calls
+    assert report == [], report
     print('caption_audit self-test OK')
 
 
