@@ -528,3 +528,6 @@ of each asset you pick with grep -n -A6 on its name in ASSET_MANIFEST.md.
 
 ## PLATE SEQUENCES — lib/plateseq.ts (engine advance, machine pass 2026-12-07)
 - plateSeq (lib/plateseq.ts) , plateSeqWindows, entranceAround (plateseq.ts) ENGINE ADVANCE 2026-12-07 (queue plateseq-entrance-around, ...
+
+## THE CHANNEL BUOY — lib/nunbuoy.tsx (NET-NEW 2026-12-08, "Slack Water")
+- NunBuoy (lib/nunbuoy.tsx) (lib/nunbuoy.tsx) NET-NEW 2026-12-08, HERO of "Slack Water". A RED NUN CHANNEL BUOY: a vermilion cone on a ...
