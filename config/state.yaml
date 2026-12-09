@@ -4743,3 +4743,54 @@ dispatch_history:
     light_story: steady-rain-under-a-warm-umber-lid-with-a-rose-seam-white-range-lights-and-one-warm-amber-bulb
     metaphor: a neutral safe-water mark in a channel between two dated piers of moored
       boats, a boom left unshackled, a daymark for the final vote
+- date: '2026-12-09'
+  topic: Guardrails for AI Now (GAIN), a new Alaska coalition of unions and advocates,
+    holds its kickoff town hall December 10th at the Wilda Marston Theatre in Anchorage's
+    Loussac Library; five discussion areas (healthcare, driverless vehicles, surveillance
+    pricing, children's mental health, workers' rights), a goal of legislative guardrails
+    on AI, no bill language yet; JobRoute 5.5 percent of Alaska workers in highly
+    AI exposed jobs vs 6.9 nationally
+  slug: the-pen
+  key_entities:
+  - Guardrails for AI Now
+  - GAIN
+  - Alaska AFL-CIO
+  - Loussac Library
+  - Wilda Marston Theatre
+  - JobRoute
+  - AI guardrails
+  - town hall
+  - workers' rights
+  - driverless vehicles
+  - surveillance pricing
+  archetype: ''
+  palette: walnut, bottle-green velvet, canary, blue-hour street, chamber ivory
+  voice: Gemini Sulafat
+  stance: curious
+  angle: GAIN opens on December 10th with five discussion areas and a stated goal
+    but no bill language yet, so the Anchorage town hall is the point where Alaskans
+    can still shape what an AI bill covers before the Legislature convenes in January.
+  hero: LegalPad
+  cast:
+  - LegalPad
+  - Raven
+  - RaisedGavel
+  - HandSil
+  - TearCalendar
+  - WallClock
+  composition:
+    pov: macro-closeup
+    motion_vector: vertical-descent
+    hero_treatment: single-organic-hero
+    layout: single-object-void
+    register: tactile-collage-paper-on-a-lit-stage
+    palette: 'Wilda Marston stage at curtain time: walnut boards #6B4528, honey planks
+      #A8743F, bottle-green velvet curtain #1F4A30, gilt fringe #D9A441, deep spruce
+      house #22363C, canary legal pad #F6D84A, crimson margin #C8323C, royal pen #2D5BD8,
+      spotlight ivory #FFF1C9, aisle step lights #FFC86B, five inked sticky notes
+      jade #9EE3B5, sky #8CC7F0, coral #FF8A70, lilac #B9A3E3, persimmon #F07A1E'
+    camera_strategy: dolly-through
+    light_story: a warm golden spotlight from upper left on a honey stage, glowing
+      amber footlight rims, a soft blue-hour window far left
+    metaphor: a blank legal pad, acted upon, while a raven carries the pen through
+      a city street and an empty chamber to a hand raised in the room

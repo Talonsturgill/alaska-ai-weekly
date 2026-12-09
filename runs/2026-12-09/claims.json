@@ -1,0 +1,230 @@
+{
+ "run_date": "2026-12-09",
+ "fact_check_verdict": "PASS WITH CUTS. One adversarial validator fetched 8 distinct URLs: the Action Network event page (organizer, primary), The Alaska Story (Suzanne Downing, December 8th), Alaska Public Media (December 7th), akaflcio.org, akpirg.org and jobroute.ai/states/alaska loaded; challengergray.com and live.laborstats.alaska.gov returned 404. The event page is primary for the date, time, venue, sponsor, the five discussion areas, the organizer's own lines and the absence of any bill. The Alaska Story independently confirms date, time and venue. Neither the AFL-CIO nor AKPIRG homepage mentions GAIN, so The Alaska Story is the only independent second source for the launch. The acronym GAIN is the event page's only. The event page names no speakers, so named people are reserve. JobRoute's own page matches 5.5 percent against 6.9 percent nationally (16,597 of 299,659 workers). Chmura, Labor Department and Challenger figures rest on The Alaska Story alone and are attributed or held. No source gives an exact January convening date.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "A new Alaska coalition called Guardrails for A.I. Now, or GAIN, holds its public kickoff town hall on December 10th.",
+   "on_screen": "GAIN \u00b7 KICKOFF TOWN HALL \u00b7 DECEMBER 10TH",
+   "source": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "second_source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "verbatim_source": "On Dec. 10, from 6-8 p.m., GAIN will host our public kickoff event and town hall at the Wilda Marston Theatre in Anchorage.",
+   "requires": [
+    "The acronym GAIN comes from the event page only"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "It runs from 6 to 8 p.m.",
+   "on_screen": "6 TO 8 PM",
+   "source": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "second_source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "verbatim_source": "On Dec. 10, from 6-8 p.m., GAIN will host our public kickoff event and town hall",
+   "requires": []
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "The venue is the Wilda Marston Theatre in Anchorage's Loussac Library.",
+   "on_screen": "WILDA MARSTON THEATRE \u00b7 LOUSSAC LIBRARY \u00b7 ANCHORAGE",
+   "source": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "second_source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "verbatim_source": "at the Wilda Marston Theatre in Anchorage's Loussac Library, 3600 Denali Street.",
+   "requires": [
+    "Loussac Library comes only from The Alaska Story"
+   ]
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "The event page lists five discussion areas. Healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+   "on_screen": "HEALTHCARE \u00b7 DRIVERLESS VEHICLES \u00b7 SURVEILLANCE PRICING \u00b7 CHILDREN'S MENTAL HEALTH \u00b7 WORKERS' RIGHTS",
+   "source": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "second_source": null,
+   "verbatim_source": "Healthcare / Driverless Vehicles / Surveillance Pricing / Children's Mental Health / Workers' Rights",
+   "requires": [
+    "Keep this order and these exact words"
+   ]
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "GAIN calls itself a new coalition of Alaskan organizations and individuals focused on putting humans first in an age of emerging tech.",
+   "on_screen": "PUTTING HUMANS FIRST",
+   "source": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "second_source": null,
+   "verbatim_source": "Guardrails for AI Now (GAIN) is a new coalition of Alaskan organizations and individuals focused on putting humans first in an age of emerging tech.",
+   "requires": [
+    "attribute it to the organizer"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "Its stated goal is to pass legislative guardrails on artificial intelligence before it becomes too late.",
+   "on_screen": "GOAL \u00b7 LEGISLATIVE GUARDRAILS ON AI",
+   "source": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "second_source": null,
+   "verbatim_source": "Our goal is to pass legislative guardrails on artificial intelligence before it becomes too late.",
+   "requires": [
+    "present it as the coalition's goal, never as fact"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "The coalition says it stands for three truths. Human rights, human dignity and human endeavor.",
+   "on_screen": "HUMAN RIGHTS \u00b7 HUMAN DIGNITY \u00b7 HUMAN ENDEAVOR",
+   "source": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "second_source": null,
+   "verbatim_source": "We stand united in our advocacy efforts by a promise to protect three fundamental truths: human rights, human dignity, and human endeavor.",
+   "requires": [
+    "attribute it to the coalition"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-secondary",
+   "spoken": "The launch calls for legislation but offers no bill language and no specific limits on how employers use A.I.",
+   "on_screen": "NO BILL LANGUAGE YET",
+   "source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "second_source": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "verbatim_source": "The launch announcement calls for legislation but gives no bill language or specific limits on employers' use of AI.",
+   "requires": [
+    "never imply that a bill exists"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-secondary",
+   "spoken": "Organizers say the event will include a public Q and A and remarks from workers in health care and transportation.",
+   "on_screen": "PUBLIC Q&A \u00b7 HEALTH CARE AND TRANSPORTATION WORKERS",
+   "source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "second_source": null,
+   "verbatim_source": "Organizers say the event will include a public Q&A and remarks from workers in health care and transportation.",
+   "requires": [
+    "attribute to organizers as reported"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "verified-secondary",
+   "spoken": "Unions want lawmakers to take up A.I. protections when the Legislature convenes in January.",
+   "on_screen": "LEGISLATURE CONVENES \u00b7 JANUARY",
+   "source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "second_source": null,
+   "verbatim_source": "The coalition wants lawmakers to take up AI protections when the Legislature convenes in January.",
+   "requires": [
+    "never give an exact January date"
+   ]
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "According to JobRoute, 5.5 percent of Alaska workers are in highly A.I. exposed jobs.",
+   "on_screen": "5.5% OF ALASKA WORKERS \u00b7 HIGH AI EXPOSURE",
+   "source": "https://www.jobroute.ai/states/alaska",
+   "second_source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "verbatim_source": "5.5% of Alaska workers are in high AI-exposure occupations.",
+   "requires": [
+    "attribute it to JobRoute",
+    "exposure is not job loss, never say 5.5 percent will lose jobs"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "The national figure is 6.9 percent.",
+   "on_screen": "US \u00b7 6.9%",
+   "source": "https://www.jobroute.ai/states/alaska",
+   "second_source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "verbatim_source": "Alaska's share is 1.4 points below the national 6.9%,",
+   "requires": [
+    "attribute it to JobRoute",
+    "call it the national figure, US or nationally"
+   ]
+  },
+  {
+   "id": "c13",
+   "status": "attributed",
+   "spoken": "The Alaska Labor Department projects jobs will grow 2.6 percent from 2024 to 2034, from about 335,000 to nearly 344,000.",
+   "on_screen": "+2.6% \u00b7 335,000 TO 344,000 JOBS \u00b7 2024 TO 2034",
+   "source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "second_source": null,
+   "verbatim_source": "projects total employment will rise 2.6% from 2024 to 2034, from about 335,000 jobs to nearly 344,000.",
+   "requires": [
+    "say 'projects'",
+    "attribute to the Alaska Labor Department as cited by The Alaska Story"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "Governor Jonathan Kreiss-Tomkins was sworn in on December 7th in Sitka.",
+   "on_screen": "SWORN IN \u00b7 DECEMBER 7TH \u00b7 SITKA",
+   "source": "https://alaskapublic.org/news/politics/2026-12-07/gov-jonathan-kreiss-tomkins-takes-office-promising-today-we-are-changing-course",
+   "second_source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "verbatim_source": "Jonathan Kreiss-Tomkins was sworn in as Alaska's 13th governor Monday in his hometown of Sitka",
+   "requires": []
+  },
+  {
+   "id": "c15",
+   "status": "attributed",
+   "spoken": "He campaigned on a moratorium on new data centers until the Legislature writes rules for them.",
+   "on_screen": "DATA CENTER MORATORIUM PLEDGE",
+   "source": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "second_source": "https://alaskapublic.org/news/politics/2026-12-07/gov-jonathan-kreiss-tomkins-takes-office-promising-today-we-are-changing-course",
+   "verbatim_source": "Kreiss-Tomkins campaigned on a moratorium on new data centers until the Legislature writes rules for their development.",
+   "requires": [
+    "it is a campaign pledge, never say a moratorium is in effect"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "what": "Chmura estimate AI could displace about 6.5 percent of Alaska jobs over a decade",
+   "reason": "The Alaska Story only; projection"
+  },
+  {
+   "id": "r2",
+   "what": "Challenger, US employers cited AI in plans to cut 20,992 jobs in November against 1,265 in October",
+   "reason": "national; primary 404"
+  },
+  {
+   "id": "r3",
+   "what": "Named people: Oliver Ni (Alaska AFL-CIO), Patrick FitzGerald (Teamsters Local 959), Shannon Davenport (Alaska Nurses Association), Teresa Wrobel (Alaska Children's Trust), Claire Lubke (AKPIRG), Jesse Slone (Alaska Public Employees Association)",
+   "reason": "The Alaska Story only, never call them speakers"
+  },
+  {
+   "id": "r4",
+   "what": "The event's host contact is an Alaska AFL-CIO address",
+   "reason": "supports the AFL-CIO link, not narration"
+  },
+  {
+   "id": "r5",
+   "what": "Community and union leaders will discuss how AI is already impacting Alaskans and what legislation is needed to ensure safe, human-centered innovation",
+   "reason": "primary, held for space"
+  }
+ ],
+ "cut": [
+  {
+   "what": "any named person as a town hall speaker",
+   "reason": "no source says so"
+  },
+  {
+   "what": "an exact January convening date",
+   "reason": "not in fetched sources"
+  },
+  {
+   "what": "AFL-CIO or AKPIRG announced GAIN on their own sites",
+   "reason": "their homepages don't mention it"
+  },
+  {
+   "what": "any bill number or specific limit",
+   "reason": "none exists"
+  }
+ ]
+}

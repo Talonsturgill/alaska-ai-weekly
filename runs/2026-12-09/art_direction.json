@@ -1,0 +1,79 @@
+{
+ "run_date": "2026-12-09",
+ "title": "The Pen",
+ "treatment": "The Wilda Marston stage the night of a kickoff town hall. LEGGY, a canary legal pad with big eyes, is the unwritten page; the coalition is a banner that hosts the room, never the pad. An Anchorage raven steals the only pen at 0.6 s and carries it through the film. Five inked sticky notes with still icons land on the pad in the source's order. The middle travels: an Anchorage street at blue hour where an ALASKA facade lights 5 and a half of 100 windows and a US facade 6 and nine tenths, a JobRoute tag flipping to EXPOSURE, NOT LOSS; then the empty capitol chamber in Juneau, where the goal prints on the pad beside a GAIN wordmark over empty lines, a raised gavel has no text to strike and the five notes fly to five desks so the pad stretches thin and stays thin into the cut. Back in the room the lights come up to half and the raven drops the pen into a raised front-row hand at the stage lip, held up over the pad; the pen never touches the page.",
+ "palette": {
+  "roles": {
+   "sky": "no sky; a deep teal house #22363C to near-black teal #121A1D at the back rows, aisle step lights #FFC86B as small warm pricks",
+   "ground": "a walnut stage #6B4528 with honey planks #A8743F inside the pool, a true bottle-green velvet curtain #1F4A30 with a warm fold highlight #3E6B4A and gold fringe #D9A441, a hand-painted Chugach backdrop flat (stylized scenery), black stage paint #17171B under the pad in the overhead",
+   "hero": "LEGGY canary #F6D84A, shade #D9B52E, crimson margin #C8323C, binding #2B2A33; the ONLY large yellow in the film",
+   "accent": "five sticky notes, each inked 3 px with a hard contact shadow, each icon drawn in 3 px ink #15141A filling at least 40 percent of its note: HEALTHCARE jade #9EE3B5 stethoscope, DRIVERLESS VEHICLES sky #8CC7F0 steering wheel, SURVEILLANCE PRICING coral #FF8A70 price tag, CHILDREN'S MENTAL HEALTH lilac #B9A3E3 crayon house, WORKERS' RIGHTS persimmon #F07A1E hard hat (placed touching only jade and lilac); the pen royal blue #2D5BD8 with an ivory glint; the GAIN banner and wordmark ivory on bottle green",
+   "shadow": "ink #15141A outlines, cool teal shadows, ivory spotlight #FFF1C9 pool",
+   "street": "S3 Anchorage blue hour, no plum and no mauve: sky #24406A to #16243A, Chugach #1A2433 with cool snow ribs #C9D6E3, ALASKA facade dark slate siding #4A5563, US facade pale concrete #A9A69E, each with an ink sign plate, unlit windows #2B3442, lit windows spotlight ivory #FFF1C9 never sodium amber, lamppost cool LED white #E6EEF5, snow #E8EEF4, kraft tag #C49A6C",
+   "chamber": "S4 a plausible capitol chamber with no claim to likeness (no seal, no lettered flags): walls cream #E6DCC6, desks and dais pale ash #C8B896, gavel ebony #2A2224 with a cream glint, carpet slate-blue #34455A (no claret, no oxblood, no teal), an ink front panel #15141A on the dais"
+  },
+  "mood": "warm, expectant, a little comic, the stage the night before anyone speaks",
+  "divergence": "12-07 was a plum and apricot dusk rooftop with an oxblood binder, 12-08 an umber and pewter rain harbor. This is a lit interior: warm canary and walnut inside the spotlight pool, deep teal house and bottle-green velvet everywhere else (a warm hero against a cool world). No plum, no apricot, no oxblood, no pewter water. Leggy is always drawn in three-quarter with its page-stack thickness and binding, never as a flat form filling the screen (the 12-07 form look)."
+ },
+ "light": {
+  "time_of_day": "evening, house lights down",
+  "direction": "one hard ivory spotlight from high stage left onto Leggy; the painted Chugach flat lit by a pale-blue cyc wash #5E7FA0 at low intensity; warm rim from the footlights below; no window anywhere in the venue",
+  "key_fill_rim": "key ivory #FFF1C9 hard from upper left, fill a cool bounce off the house and the cyc wash, rim warm amber from the footlights; Leggy's core shade on its right side",
+  "depth": "three planes: the backdrop flat and curtain far, the stage and Leggy mid, the seat backs and raised hands near; the house dims with distance",
+  "per_shot": {
+   "S1": {
+    "key": "ivory spotlight from upper left on Leggy",
+    "fill": "a cool bounce off the house and the cyc wash on the painted Chugach flat",
+    "rim": "amber footlights from below",
+    "darkest": "the bottle-green curtain folds #1F4A30 at their deepest"
+   },
+   "S2": {
+    "key": "a low raking key from upper left so the pad and every note cast long hard shadows on black stage paint",
+    "fill": "none",
+    "rim": "none",
+    "darkest": "the black stage paint"
+   },
+   "S3": {
+    "key": "blue-hour skylight from behind the facades",
+    "fill": "snow bounce from the street",
+    "rim": "the lit windows and the cool LED lamppost on the raven's back and beak; the raven framed against the sky band, never a facade",
+    "darkest": "the Chugach silhouette and the gutter"
+   },
+   "S4": {
+    "key": "a warm practical desk lamp #FFE3A8 on the clerk's desk keying LEGGY, the brightest thing",
+    "fill": "house lights at low half, cool neutral",
+    "rim": "the row lamps flickering on, ivory #FFF1C9",
+    "darkest": "the back of the chamber and under the dais"
+   },
+   "S5": {
+    "key": "the stage pool, small and bright beyond, Leggy the brightest thing",
+    "fill": "the house lights come up partway as the hands rise (the room gets a say)",
+    "rim": "a narrow ivory follow-spot spill #FFF1C9 at about 60 percent of LEGGY's key on the receiving front-row hand at the stage lip, the second-brightest thing; the pen catches an ivory glint at the drop",
+    "darkest": "the back rows"
+   }
+  }
+ },
+ "shape_language": "Leggy's softness is in its silhouette: generous rounded corners, a permanent page curl at the dog-ear, a bowed page and folded feet. Every other prop is hard-edged and vertical (the facades, the dais, the desks, the gavel, the seat rows), and the raven is angular (wedge beak, fingered wing tips). The notes are tilted 5 to 12 degrees off the pad with one corner curled each.",
+ "casting": {
+  "hero": "LegalPad (net-new, lib/legalpad.tsx): a canary legal pad with eyes only. It gets a face where StateLetter did not because it is not a real filed document: it is the town hall's unwritten bill, a character waiting to be written. BillSheet is faceless and lies face down; no shelf asset is a blank page that can react.",
+  "supporting": [
+   "Raven (fauna.tsx) the pen thief, the carry thread and an Alaska cue",
+   "RaisedGavel (auction.tsx) over the empty dais",
+   "HandSil (stack.tsx) faceless raised hands",
+   "KraftTag (grocer.tsx) the JobRoute tag on a lamppost",
+   "TearCalendar (canary.tsx) and WallClock (fiber.tsx) on the proscenium"
+  ],
+  "net_new": "LegalPad only. Episode-local: the stage set and painted Chugach flat, the banner, the five notes with icons, the Anchorage street with two facades of 100 windows and a lamppost, the Juneau chamber with desks, lamps and a dais, the theatre house, the pen."
+ },
+ "motion_language": "Paper physics: everything drops, slaps and settles (sticky notes land with squash and a corner curl, the banner unrolls and swings). Leggy breathes with a page flutter and sways on its folded feet. Hero moves that earn motion blur, anticipation and overshoot: the raven's snatch at 0.6 s, the raven's drop of the pen at the button, the notes' slaps. The camera pushes slowly on held shots and never punctuates beats.",
+ "composition": {
+  "focal_hierarchy": "S1 and S2 LEGGY centre; S3 the two facades on the centre third, the raven and tag top-left as the second read; S4 LEGGY on the clerk's desk centre, the gavel and raven above it as the second read; S5 the stage pool beyond and the receiving hand as the second read",
+  "negative_space": "the dark house in S1 and S5, the blue-hour sky in S3, the empty rows in S4",
+  "safe_area": "Leggy's face and the notes sit inside y 420 to 1500 for the square; the spotlight cone and curtain top fill y 0 to 420, the stage lip and seat backs fill y 1470 to 1920",
+  "signature_shot": "S5: the camera starts close on LEGGY in the spotlight and cranes up and back over the front rows as the house lights come up to half; hands rise in silhouette; the raven glides down and drops the royal-blue pen, which catches an ivory glint, into one raised front-row hand at the stage lip, lit by a narrow ivory follow-spot spill; the hand closes on it and stays up, its shadow falling across LEGGY's blank top line, the nib never touching, as LEGGY turns its eyes to it."
+ },
+ "craft_advance": "none beyond the new LegalPad asset",
+ "revision": 5,
+ "hero_note": "LEGGY is the object acted upon; the raven and the room are the load-bearing performers.",
+ "s4_notes": "In S4 the five notes start on LEGGY's lower page; at b18 they peel off and fly one each to five desks in the source order left to right, joined to LEGGY by ink strings #15141A that go taut as LEGGY stretches thin, then slacken. LEGGY stands on a dark bottle-green blotter #1F4A30 about 1.4 times its footprint, with a hard contact shadow, so it separates from the pale ash desk; at the end of the push the carpet and the dais's ink front panel are its backdrop."
+}

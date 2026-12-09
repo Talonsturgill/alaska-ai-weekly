@@ -1,0 +1,38 @@
+{
+ "run_date": "2026-12-09",
+ "title": "The Pen",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"AI Policy Town Hall\" (Guardrails for A.I. Now (GAIN), event page, Action Network)",
+   "outlet": "Guardrails for A.I. Now",
+   "credit": "GAIN EVENT PAGE, ACTION NETWORK",
+   "url": "https://actionnetwork.org/events/ai-policy-town-hall",
+   "claims": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"]
+  },
+  {
+   "id": "s2",
+   "title": "\"Alaska unions add AI job protections to the demand list as Kreiss-Tomkins takes office\" (The Alaska Story, December 8th, 2026)",
+   "outlet": "The Alaska Story",
+   "credit": "THE ALASKA STORY",
+   "url": "https://thealaskastory.com/alaska-unions-add-ai-job-protections-to-the-demand-list-as-kreiss-tomkins-takes-office/",
+   "claims": ["c1", "c2", "c3", "c8", "c9", "c10", "c13", "c15"]
+  },
+  {
+   "id": "s3",
+   "title": "\"Alaska\" state page, share of workers in high AI exposure occupations (JobRoute)",
+   "outlet": "JobRoute",
+   "credit": "JOBROUTE ESTIMATE",
+   "url": "https://www.jobroute.ai/states/alaska",
+   "claims": ["c11", "c12"]
+  },
+  {
+   "id": "s4",
+   "title": "\"Gov. Jonathan Kreiss-Tomkins takes office promising 'today we are changing course'\" (Alaska Public Media, December 7th, 2026)",
+   "outlet": "Alaska Public Media",
+   "credit": "ALASKA PUBLIC MEDIA",
+   "url": "https://alaskapublic.org/news/politics/2026-12-07/gov-jonathan-kreiss-tomkins-takes-office-promising-today-we-are-changing-course",
+   "claims": ["c14", "c15"]
+  }
+ ]
+}

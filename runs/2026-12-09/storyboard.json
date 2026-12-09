@@ -1,0 +1,1076 @@
+{
+  "run_date": "2026-12-09",
+  "slug": "the-pen",
+  "title": "The Pen",
+  "concept": "A new Alaska coalition of unions and advocates, Guardrails for AI Now (GAIN), holds its kickoff town hall on December 10th, 6 to 8 p.m., at the Wilda Marston Theatre in Anchorage's Loussac Library, three days into the new governor's term. Its event page lists five discussion areas, healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights, and a goal of legislative guardrails on AI; the launch offers no bill language and no specific limits. One JobRoute estimate puts 5.5 percent of Alaska workers in highly AI exposed jobs against 6.9 nationally (exposure, never loss). Organizers say there's a public Q and A. Drawn on the bare stage of the theatre: LEGGY, a canary legal pad with a face, tries to look like a law with five sticky notes and no words while an Anchorage raven keeps the only pen. A coalition banner hosts the room. On an Anchorage street two facades of 100 windows light 5 and a half and 6 and nine tenths (exposure, never loss). In the empty capitol chamber in Juneau the goal prints on the pad beside a GAIN wordmark over empty lines, a raised gavel has no text to strike, and the five notes fly to five desks so the pad stretches thin. Back in the room the lights come up and the raven drops the pen into a raised front-row hand at the stage lip, which holds it up over the pad; the pen never touches the page. No speaker drawn or named, no bill implied, no January date, no data center beat.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 44.52,
+  "fingerprint": {
+    "pov": "macro-closeup",
+    "motion_vector": "vertical-descent",
+    "hero_treatment": "single-organic-hero",
+    "layout": "single-object-void",
+    "register": "tactile-collage-paper-on-a-lit-stage",
+    "palette": "Wilda Marston stage at curtain time: walnut boards #6B4528, honey planks #A8743F, bottle-green velvet curtain #1F4A30, gilt fringe #D9A441, deep spruce house #22363C, canary legal pad #F6D84A, crimson margin #C8323C, royal pen #2D5BD8, spotlight ivory #FFF1C9, aisle step lights #FFC86B, five inked sticky notes jade #9EE3B5, sky #8CC7F0, coral #FF8A70, lilac #B9A3E3, persimmon #F07A1E",
+    "camera_strategy": "dolly-through",
+    "light_story": "a warm golden spotlight from upper left on a honey stage, glowing amber footlight rims, a soft blue-hour window far left",
+    "metaphor": "a blank legal pad, acted upon, while a raven carries the pen through a city street and an empty chamber to a hand raised in the room"
+  },
+  "signature_shot": 5,
+  "palette": "Wilda Marston stage at curtain time: walnut boards #6B4528, honey planks #A8743F, bottle-green velvet curtain #1F4A30, gilt fringe #D9A441, deep spruce house #22363C, canary legal pad #F6D84A, crimson margin #C8323C, royal pen #2D5BD8, spotlight ivory #FFF1C9, aisle step lights #FFC86B, five inked sticky notes jade #9EE3B5, sky #8CC7F0, coral #FF8A70, lilac #B9A3E3, persimmon #F07A1E",
+  "divergence_note": "Against the last films: 12-08 a rain harbor channel at water level in umber and pewter with a faced safe-water buoy, two piers and moored seiners; 12-07 an Anchorage dusk rooftop in plum and apricot with a drone pod on a rulebook. This film is the week's first interior, a lit theatre stage in walnut, claret and canary with a slate-teal dark house, a soft paper hero with a face, sticky notes and a raven, shot close and overhead rather than travelling. Honest overlaps: 12-07 also put a rulebook and civic paper on screen (here the paper is the hero and blank, no binder); 11-30 used a raised gavel over a bench (here over an empty bench on a stage, carried by a raven); the November 7th film had a raven (here it is the recurring pen thief).",
+  "treatment": {
+    "title": "The Pen",
+    "summary": "The Wilda Marston stage the night of a kickoff town hall. LEGGY, a canary legal pad with big eyes, is the unwritten page; the coalition is a banner that hosts the room, never the pad. An Anchorage raven steals the only pen at 0.6 s and carries it through the film. Five inked sticky notes with still icons land on the pad in the source's order. The middle travels: an Anchorage street at blue hour where an ALASKA facade lights 5 and a half of 100 windows and a US facade 6 and nine tenths, a JobRoute tag flipping to EXPOSURE, NOT LOSS; then the empty capitol chamber in Juneau, where the goal prints on the pad beside a GAIN wordmark over empty lines, a raised gavel has no text to strike and the five notes fly to five desks so the pad stretches thin and stays thin into the cut. Back in the room the lights come up to half and the raven drops the pen into a raised front-row hand at the stage lip, held up over the pad; the pen never touches the page.",
+    "judge_reasoning": "Judge reasoning (scored in the main loop): all four pitches converged on the blank page as the thesis object, which is the angle (c8) drawn. The Comedian's version wins on scroll-stop power (a raven snatching a pen off a pad with a face at 0.6 s, motion before 1.3 s), charm without mockery (the coalition is never the joke, the pad is earnest), the cleanest promise and payoff (who holds the pen? the public hand, still over a blank line, so nothing is claimed as written), and an Alaska cue that is drawn (the raven, plus a window onto the Chugach in the theatre wall). The Dramatist's \"Five worries\" interprets the discussion areas; the Explainer's empty-seat block chart is clear but quieter; the Enthusiast's microphone is the strongest runner-up and loses because a mic implies speakers, which no source names."
+  },
+  "angle": {
+    "thesis": "GAIN opens on December 10th with five discussion areas and a stated goal but no bill language yet, so the Anchorage town hall is the point where Alaskans can still shape what an AI bill covers before the Legislature convenes in January.",
+    "falsifiability": "False if GAIN already has bill text, a specific limit or a named sponsor before December 10th, or if the event is presentation only with no public input. c8 (no bill language, no specific limits) and c9 (a public Q and A) say otherwise.",
+    "one_point": "The bill hasn't been written yet, and that makes the kickoff a real opening to shape it, not a finished demand.",
+    "proof_fact": "c8",
+    "supporting_facts": [
+      "c4 the five discussion areas in their exact order and words",
+      "c10 the ask is for lawmakers when the Legislature convenes in January",
+      "c9 a public Q and A and remarks from health care and transportation workers"
+    ],
+    "stakes_graft": "c11, c12 (from analyst B) one context beat, JobRoute puts Alaska's high-exposure share at 5.5 percent against 6.9 nationally, framed as time to draft carefully, never as job loss and never as a reason the concern is overblown",
+    "fair_counterpoint": "Lawmakers vote on text, not topics. Five broad areas this close to a session could spread effort thin and leave nothing specific enough to pass, so the window is only worth something if the room narrows the list into language.",
+    "valence": "curious",
+    "valence_defense": "Nothing is written yet, so neither celebration nor alarm is earned. The goal is treated with respect and the missing text as an opening for Alaskans, not a flaw. Recent stances ran celebratory, mixed, mixed, curious.",
+    "who_it_serves": "Alaskans deciding whether to show up December 10th or follow the January session, the health care and transportation workers whose input comes before any text exists, lawmakers and staff, and Alaska AI builders and employers who can still argue for workable rules while nothing is drafted.",
+    "peg": "December 10th kickoff town hall, the new governor's first week (c14)",
+    "wording_rules": [
+      "c8 says the launch offers no bill language, never that no bill will exist",
+      "never an exact January date",
+      "5.5 percent is exposure per JobRoute, never job loss",
+      "no named person is a speaker",
+      "the five areas in the page's order and words",
+      "no data center absence beat"
+    ],
+    "cross_challenge": "One cross-challenge round read all three. B's numbers are solid but its thesis answers the coalition's 'before it becomes too late' with a statewide average that covers one of five areas, a polite brush-off to labor, so it survives as one context beat. C's agenda reading is vivid but its clinic, road, price tag framing claims deployment no source carries, and its data center absence beat argues from silence in a discussion list and sets up a fight no source reports. A is supported by c8, c9, c10 and reads the missing text as the opening rather than a failure.",
+    "runner_up": [
+      {
+        "angle": "C agenda map plus data center absence",
+        "why_lost": "deployment claims the facts don't carry, absence argued from a discussion list; the five areas are grafted into A"
+      },
+      {
+        "angle": "B early ask not an emergency",
+        "why_lost": "plays down labor's stated urgency with an average that measures exposure, not loss; kept as one context beat"
+      }
+    ]
+  },
+  "claim_map": {
+    "1": [
+      "c4"
+    ],
+    "2": [
+      "c8"
+    ],
+    "19": [
+      "c5"
+    ],
+    "3": [
+      "c1"
+    ],
+    "4": [
+      "c1"
+    ],
+    "5": [
+      "c4"
+    ],
+    "6": [
+      "c4"
+    ],
+    "7": [
+      "c4"
+    ],
+    "8": [
+      "c4"
+    ],
+    "9": [
+      "c4"
+    ],
+    "18": [
+      "c11"
+    ],
+    "10": [
+      "c11"
+    ],
+    "20": [
+      "c11"
+    ],
+    "11": [
+      "c12"
+    ],
+    "12": [
+      "c6"
+    ],
+    "13": [
+      "c6"
+    ],
+    "14": [
+      "narration"
+    ],
+    "15": [
+      "narration"
+    ],
+    "16": [
+      "c9"
+    ],
+    "17": [
+      "c1",
+      "c8"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "arm": "tease",
+    "frame1": "Close on LEGGY, a canary legal pad with big eyes, alone in one spotlight on a bare walnut stage before a claret curtain, a royal-blue pen tucked under its binding and a raven's wing already entering the top of the frame, the headline burned in",
+    "headline": "5 TOPICS \u00b7 NO WORDS YET",
+    "motion_by_s": 0.6,
+    "loopback": "Frame 1 is the raven taking the pen from LEGGY's binding; the last shot is the pen held up in a raised front-row hand over LEGGY, the page still blank."
+  },
+  "open_loop": {
+    "plant_t": 0.6,
+    "pay_t": 42.73,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "caw",
+    "what": "Who gets the pen? Planted when the raven snatches the pen off the blank pad; paid when the raven drops it into a raised front-row hand at the stage lip, which holds it up over the pad while the page stays blank"
+  },
+  "throughline": {
+    "object": "the royal-blue pen",
+    "lands_in_button": "in a raised front-row hand at the stage lip, held up over the pad, never touching the page",
+    "states": [
+      {
+        "at_s": 0.0,
+        "state": "T0 snatched from under LEGGY's binding by the raven"
+      },
+      {
+        "at_s": 33.92,
+        "state": "T1 in the raven's beak on top of the raised gavel in the chamber"
+      },
+      {
+        "at_s": 42.73,
+        "state": "T2 caught by a raised front-row hand and held up over the pad"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 18.162,
+      "type": "build-on",
+      "what": "the fifth note lands and the five notes cover the pad, which sags one notch",
+      "hold_s": 0.6
+    },
+    {
+      "t": 40.04,
+      "type": "scale-pullback",
+      "what": "from close on LEGGY the view reverses and pulls back over the whole dark house of seats with hands rising",
+      "hold_s": 0.7
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 1,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "line": 3,
+        "offset": 0.0,
+        "level": 0.85
+      },
+      {
+        "line": 4,
+        "offset": 0.0,
+        "level": 0.95
+      },
+      {
+        "line": 5,
+        "offset": 0.0,
+        "level": 1.1
+      },
+      {
+        "at_s": 42.13,
+        "level": 0.35
+      },
+      {
+        "at_s": 43.23,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.4,
+        "level": 0.0
+      }
+    ],
+    "ambience": "room",
+    "build_steps": 3,
+    "dip_at": 42.23,
+    "riser_at": 31.97,
+    "silence_at": 42.23,
+    "payoff_at": 42.73,
+    "button_pattern": "callback",
+    "interrupt_at": 33.92,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "The pen",
+      "vo_line": 0,
+      "framing": "subject-portrait",
+      "scale": "close",
+      "height": "eye",
+      "stage": "theatre-stage-spotlight",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "LEGGY at x540 y1000",
+      "means": "Close on LEGGY alone on the bare walnut stage in one ivory spotlight, a bottle-green curtain and a painted Chugach backdrop flat behind; a raven drops in and snatches the pen; LEGGY checks its empty lines; a GUARDRAILS FOR AI NOW banner unrolls over the proscenium; a tear-off calendar stops on DECEMBER 10TH as a clock sweeps 6 to 8",
+      "ambient": "an empty theatre's room tone, the spotlight's hum",
+      "hero": {
+        "name": "LEGGY + raven + pen + banner + calendar + Chugach flat",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary LEGGY 50%, secondary the raven and pen 30%, tertiary the set 20%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-11.420"
+    },
+    {
+      "title": "Five notes",
+      "vo_line": 2,
+      "framing": "alt-vantage",
+      "scale": "medium",
+      "height": "overhead",
+      "stage": "stage-floor-overhead-notes",
+      "pov": "top-down-map",
+      "layout": "grid-modular",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "craneDown",
+      "transition_in": "match-action",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the pad at x540 y960",
+      "means": "From straight above on black stage paint, LEGGY lies flat and five inked sticky notes land on it one per word in the source's order, each with a still icon, until the pad sags",
+      "ambient": "room tone, paper on boards",
+      "hero": {
+        "name": "LEGGY flat + five inked sticky notes with icons",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the notes 50%, secondary LEGGY 40%, tertiary the stage paint 10%"
+      },
+      "id": 2,
+      "start_s": 11.42,
+      "t": "11.420-19.260"
+    },
+    {
+      "title": "Exposure",
+      "vo_line": 3,
+      "framing": "data-panel",
+      "scale": "wide",
+      "height": "low",
+      "stage": "anchorage-street-two-facades",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "data-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "whip-pan",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the two facades at x540 y900",
+      "means": "An Anchorage street at blue hour under the dark Chugach: a JOBROUTE kraft tag flips on a lamppost where the raven perches; an ALASKA facade lights 5 and a half of 100 windows and a US facade beside it 6 and nine tenths; a gust flips the tag to EXPOSURE, NOT LOSS",
+      "ambient": "a quiet winter street, a wire hum",
+      "hero": {
+        "name": "two facades of 100 windows + lamppost tag + raven + Chugach",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the lit windows 50%, secondary the tag 25%, tertiary the street 25%"
+      },
+      "id": 3,
+      "start_s": 19.26,
+      "t": "19.260-28.000"
+    },
+    {
+      "title": "Text, not topics",
+      "vo_line": 4,
+      "framing": "push-detail",
+      "scale": "medium",
+      "height": "high",
+      "stage": "juneau-chamber-dais",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "LEGGY at x480 y1000",
+      "means": "The capitol chamber in Juneau, empty desks and an empty dais: a high slow push down the centre aisle to the dais: LEGGY on the clerk's desk takes a printed heading beside a GAIN wordmark, every line under it empty, its five notes peeking from its lower page; the raven lands on the dais rail; a raised gavel trembles with nothing to strike; the five notes fly to five desks on taut strings and LEGGY stays stretched thin toward them into the cut",
+      "ambient": "a large empty chamber, a clock",
+      "hero": {
+        "name": "LEGGY + heading + raised gavel + empty dais + desks + raven",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary LEGGY 45%, secondary the gavel 35%, tertiary the chamber 20%"
+      },
+      "id": 4,
+      "start_s": 28.0,
+      "t": "28.000-40.040"
+    },
+    {
+      "title": "The room",
+      "vo_line": 6,
+      "framing": "wide-establish",
+      "scale": "extreme-wide",
+      "height": "high",
+      "stage": "theatre-house-reverse",
+      "pov": "orbital-aerial",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "riseWith",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the aisle and hand at x540 y1100",
+      "means": "The signature shot: back in the Anchorage house the view cranes up and back from LEGGY over the front rows as the lights come up to half; hands rise in silhouette; the raven glides down the aisle and drops the glinting pen into one raised front-row hand at the stage lip, which closes on it and stays up, its shadow across LEGGY's blank top line, the nib never touching, as LEGGY turns its eyes to it",
+      "ambient": "a large room settling, seats creaking",
+      "hero": {
+        "name": "theatre seats + raised hands + raven + pen + LEGGY in the pool",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the raven and hand 40%, secondary the seats 35%, tertiary LEGGY 25%"
+      },
+      "id": 5,
+      "start_s": 40.04,
+      "t": "40.040-44.520"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Five topics. No bill language yet.",
+      "phrase": "Five topics. No bill",
+      "shows": "an Anchorage raven drops into the spotlight and yanks the royal-blue pen out from under LEGGY's binding on the bare walnut stage, and LEGGY's eyes snap after it as its cowlick flops, a plate reads 5 TOPICS",
+      "sfx": "caw",
+      "means": "5 topics",
+      "rehook": "",
+      "draw": {
+        "subject": "an Anchorage raven",
+        "action": "drops into the spotlight and yanks the royal-blue pen out from under LEGGY's binding on the bare walnut stage, and LEGGY's eyes snap after it as its cowlick flops",
+        "emotion": "startled",
+        "annotation": "5 TOPICS"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "an Anchorage raven drops into the spotlight and yanks the royal-blue pen out from under LEGGY's binding on the bare walnut stage, and LEGGY's eyes snap after it as its cowlick flops, a plate reads 5 TOPICS",
+        "reaction": "LEGGY's pages flutter in the raven's wingbeat",
+        "ambient": "an empty theatre's room tone, the spotlight's hum"
+      },
+      "t": "0.000-1.870",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 1.87,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 1.87
+      },
+      "offset": 1.87,
+      "vo": "Five topics. No bill language yet.",
+      "phrase": "No bill language yet.",
+      "shows": "LEGGY, a canary-yellow legal pad with big round eyes, a crimson margin line, a dark binding strip and a dog-eared cowlick looks down at its own empty ruled lines and flips its top page up and back to check, finding nothing written on either side, a plate reads NO BILL LANGUAGE YET",
+      "sfx": "flutter",
+      "means": "no bill language yet",
+      "rehook": "",
+      "draw": {
+        "subject": "LEGGY, a canary-yellow legal pad with big round eyes, a crimson margin line, a dark binding strip and a dog-eared cowlick",
+        "action": "looks down at its own empty ruled lines and flips its top page up and back to check, finding nothing written on either side",
+        "emotion": "worried",
+        "annotation": "NO BILL LANGUAGE YET"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "LEGGY, a canary-yellow legal pad with big round eyes, a crimson margin line, a dark binding strip and a dog-eared cowlick looks down at its own empty ruled lines and flips its top page up and back to check, finding nothing written on either side, a plate reads NO BILL LANGUAGE YET",
+        "reaction": "the raven circles up out of the spotlight with the pen in its beak",
+        "ambient": "an empty theatre's room tone, the spotlight's hum"
+      },
+      "t": "1.870-4.380",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 4.38,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A new Alaska coalition, Guardrails for AI Now, holds its kickoff town hall December tenth.",
+      "phrase": "A new Alaska coalition,",
+      "shows": "an Anchorage raven lands on the fly rope above the stage with the pen and the rope shakes as a rolled banner starts to drop from the fly loft, a plate reads A NEW ALASKA COALITION",
+      "sfx": "rattle",
+      "means": "a new alaska coalition",
+      "rehook": "",
+      "draw": {
+        "subject": "an Anchorage raven",
+        "action": "lands on the fly rope above the stage with the pen and the rope shakes as a rolled banner starts to drop from the fly loft",
+        "emotion": "smug",
+        "annotation": "A NEW ALASKA COALITION"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c5"
+      ],
+      "choreo": {
+        "primary": "an Anchorage raven lands on the fly rope above the stage with the pen and the rope shakes as a rolled banner starts to drop from the fly loft, a plate reads A NEW ALASKA COALITION",
+        "reaction": "the banner's roll bounces on its ropes",
+        "ambient": "an empty theatre's room tone, the spotlight's hum"
+      },
+      "t": "4.380-6.370",
+      "key": 19
+    },
+    {
+      "id": 4,
+      "shot": 1,
+      "at_s": 6.37,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 1.99
+      },
+      "offset": 1.99,
+      "vo": "A new Alaska coalition, Guardrails for AI Now, holds its kickoff town hall December tenth.",
+      "phrase": "Guardrails for AI Now,",
+      "shows": "the banner over the proscenium unrolls with a slap and hangs swinging over the stage in front of the painted Chugach flat beside a small WILDA MARSTON THEATRE \u00b7 ANCHORAGE sign, the coalition hosting the room while LEGGY looks up at it, a plate reads GUARDRAILS FOR AI NOW \u00b7 GAIN",
+      "sfx": "slam",
+      "means": "guardrails for ai now \u00b7 gain",
+      "rehook": "",
+      "draw": {
+        "subject": "the banner over the proscenium",
+        "action": "unrolls with a slap and hangs swinging over the stage in front of the painted Chugach flat beside a small WILDA MARSTON THEATRE \u00b7 ANCHORAGE sign, the coalition hosting the room while LEGGY looks up at it",
+        "emotion": "eager",
+        "annotation": "GUARDRAILS FOR AI NOW \u00b7 GAIN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "the banner over the proscenium unrolls with a slap and hangs swinging over the stage in front of the painted Chugach flat beside a small WILDA MARSTON THEATRE \u00b7 ANCHORAGE sign, the coalition hosting the room while LEGGY looks up at it, a plate reads GUARDRAILS FOR AI NOW \u00b7 GAIN",
+        "reaction": "LEGGY's cowlick springs upright",
+        "ambient": "an empty theatre's room tone, the spotlight's hum"
+      },
+      "t": "6.370-9.770",
+      "key": 3
+    },
+    {
+      "id": 5,
+      "shot": 1,
+      "at_s": 9.77,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 5.39
+      },
+      "offset": 5.39,
+      "vo": "A new Alaska coalition, Guardrails for AI Now, holds its kickoff town hall December tenth.",
+      "phrase": "December tenth.",
+      "shows": "a tear-off calendar on the proscenium sheds pages and stops on DECEMBER 10TH as the clock beside it sweeps from 6 to 8, a plate reads KICKOFF TOWN HALL \u00b7 DECEMBER 10TH",
+      "sfx": "snap",
+      "means": "kickoff town hall \u00b7 december 10th",
+      "rehook": "",
+      "draw": {
+        "subject": "a tear-off calendar on the proscenium",
+        "action": "sheds pages and stops on DECEMBER 10TH as the clock beside it sweeps from 6 to 8",
+        "emotion": "eager",
+        "annotation": "KICKOFF TOWN HALL \u00b7 DECEMBER 10TH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a tear-off calendar on the proscenium sheds pages and stops on DECEMBER 10TH as the clock beside it sweeps from 6 to 8, a plate reads KICKOFF TOWN HALL \u00b7 DECEMBER 10TH",
+        "reaction": "LEGGY turns to look at the calendar",
+        "ambient": "an empty theatre's room tone, the spotlight's hum"
+      },
+      "t": "9.770-11.420",
+      "key": 4
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 11.42,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It lists healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+      "phrase": "It lists healthcare, driverless",
+      "shows": "a jade sticky note with a stethoscope icon drops from above and lands on LEGGY with a squash, LEGGY now lying flat on black stage paint seen from straight above, the note casting a long hard shadow, a plate reads HEALTHCARE",
+      "sfx": "splat",
+      "means": "healthcare",
+      "rehook": "",
+      "draw": {
+        "subject": "a jade sticky note with a stethoscope icon",
+        "action": "drops from above and lands on LEGGY with a squash, LEGGY now lying flat on black stage paint seen from straight above, the note casting a long hard shadow",
+        "emotion": "curious",
+        "annotation": "HEALTHCARE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "a jade sticky note with a stethoscope icon drops from above and lands on LEGGY with a squash, LEGGY now lying flat on black stage paint seen from straight above, the note casting a long hard shadow, a plate reads HEALTHCARE",
+        "reaction": "LEGGY's eyes look up at the note",
+        "ambient": "room tone, paper on boards"
+      },
+      "t": "11.420-12.518",
+      "key": 5
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 12.518,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.14,
+        "offset": 1.098
+      },
+      "offset": 1.098,
+      "vo": "It lists healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+      "phrase": "It lists healthcare, driverless",
+      "shows": "a sky-blue sticky note with a steering wheel icon lands tilted beside it and its corner curls up, a plate reads DRIVERLESS VEHICLES",
+      "sfx": "pop",
+      "means": "driverless vehicles",
+      "rehook": "",
+      "draw": {
+        "subject": "a sky-blue sticky note with a steering wheel icon",
+        "action": "lands tilted beside it and its corner curls up",
+        "emotion": "curious",
+        "annotation": "DRIVERLESS VEHICLES"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "a sky-blue sticky note with a steering wheel icon lands tilted beside it and its corner curls up, a plate reads DRIVERLESS VEHICLES",
+        "reaction": "LEGGY's eyes follow it",
+        "ambient": "room tone, paper on boards"
+      },
+      "t": "12.518-14.713",
+      "key": 6
+    },
+    {
+      "id": 8,
+      "shot": 2,
+      "at_s": 14.713,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.42,
+        "offset": 3.293
+      },
+      "offset": 3.293,
+      "vo": "It lists healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+      "phrase": "It lists healthcare, driverless",
+      "shows": "a coral sticky note with a price tag icon lands and skids a little before it sticks, a plate reads SURVEILLANCE PRICING",
+      "sfx": "tick",
+      "means": "surveillance pricing",
+      "rehook": "",
+      "draw": {
+        "subject": "a coral sticky note with a price tag icon",
+        "action": "lands and skids a little before it sticks",
+        "emotion": "curious",
+        "annotation": "SURVEILLANCE PRICING"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "a coral sticky note with a price tag icon lands and skids a little before it sticks, a plate reads SURVEILLANCE PRICING",
+        "reaction": "the note's shadow settles",
+        "ambient": "room tone, paper on boards"
+      },
+      "t": "14.713-15.810",
+      "key": 7
+    },
+    {
+      "id": 9,
+      "shot": 2,
+      "at_s": 15.81,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.56,
+        "offset": 4.39
+      },
+      "offset": 4.39,
+      "vo": "It lists healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+      "phrase": "It lists healthcare, driverless",
+      "shows": "a lilac sticky note with a child's crayon house drawing lands in the fourth corner and its curl springs flat, a plate reads CHILDREN'S MENTAL HEALTH",
+      "sfx": "pin",
+      "means": "children's mental health",
+      "rehook": "",
+      "draw": {
+        "subject": "a lilac sticky note with a child's crayon house drawing",
+        "action": "lands in the fourth corner and its curl springs flat",
+        "emotion": "steady",
+        "annotation": "CHILDREN'S MENTAL HEALTH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "a lilac sticky note with a child's crayon house drawing lands in the fourth corner and its curl springs flat, a plate reads CHILDREN'S MENTAL HEALTH",
+        "reaction": "its corner curls up and settles",
+        "ambient": "room tone, paper on boards"
+      },
+      "t": "15.810-18.162",
+      "key": 8
+    },
+    {
+      "id": 10,
+      "shot": 2,
+      "at_s": 18.162,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.86,
+        "offset": 6.742
+      },
+      "offset": 6.742,
+      "vo": "It lists healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+      "phrase": "It lists healthcare, driverless",
+      "shows": "a persimmon sticky note with a hard hat icon lands last in the middle and LEGGY's whole pad sags one notch under five notes, a plate reads WORKERS' RIGHTS",
+      "sfx": "thump",
+      "means": "workers' rights",
+      "rehook": "",
+      "draw": {
+        "subject": "a persimmon sticky note with a hard hat icon",
+        "action": "lands last in the middle and LEGGY's whole pad sags one notch under five notes",
+        "emotion": "strained",
+        "annotation": "WORKERS' RIGHTS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "a persimmon sticky note with a hard hat icon lands last in the middle and LEGGY's whole pad sags one notch under five notes, a plate reads WORKERS' RIGHTS",
+        "reaction": "LEGGY's eyes squeeze under the weight",
+        "ambient": "room tone, paper on boards"
+      },
+      "t": "18.162-19.260",
+      "key": 9
+    },
+    {
+      "id": 11,
+      "shot": 3,
+      "at_s": 19.26,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "JobRoute estimates five point five percent of Alaska workers hold highly AI exposed jobs, six point nine nationally.",
+      "phrase": "JobRoute estimates five point",
+      "shows": "a kraft tag on a lamppost on an Anchorage street at blue hour flips over on its string and swings to a stop, lettered with its source, the Chugach dark behind two tall facades, a plate reads JOBROUTE ESTIMATE",
+      "sfx": "flip",
+      "means": "jobroute estimate",
+      "rehook": "",
+      "draw": {
+        "subject": "a kraft tag on a lamppost on an Anchorage street at blue hour",
+        "action": "flips over on its string and swings to a stop, lettered with its source, the Chugach dark behind two tall facades",
+        "emotion": "steady",
+        "annotation": "JOBROUTE ESTIMATE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "a kraft tag on a lamppost on an Anchorage street at blue hour flips over on its string and swings to a stop, lettered with its source, the Chugach dark behind two tall facades, a plate reads JOBROUTE ESTIMATE",
+        "reaction": "the raven on the lamppost tips its head",
+        "ambient": "a quiet winter street, a wire hum"
+      },
+      "t": "19.260-22.010",
+      "key": 18
+    },
+    {
+      "id": 12,
+      "shot": 3,
+      "at_s": 22.01,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 2.75
+      },
+      "offset": 2.75,
+      "vo": "JobRoute estimates five point five percent of Alaska workers hold highly AI exposed jobs, six point nine nationally.",
+      "phrase": "percent of Alaska workers",
+      "shows": "the ALASKA facade's grid of 100 windows snaps its blinds up one after another so 5 and a half of 100 windows flood with light, the half window lit on one side, a plate reads ALASKA 5.5% \u00b7 HIGHLY AI EXPOSED",
+      "sfx": "ratchet",
+      "means": "alaska 5.5% \u00b7 highly ai exposed",
+      "rehook": "",
+      "draw": {
+        "subject": "the ALASKA facade's grid of 100 windows",
+        "action": "snaps its blinds up one after another so 5 and a half of 100 windows flood with light, the half window lit on one side",
+        "emotion": "steady",
+        "annotation": "ALASKA 5.5% \u00b7 HIGHLY AI EXPOSED"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "the ALASKA facade's grid of 100 windows snaps its blinds up one after another so 5 and a half of 100 windows flood with light, the half window lit on one side, a plate reads ALASKA 5.5% \u00b7 HIGHLY AI EXPOSED",
+        "reaction": "snow drifts past the lit windows",
+        "ambient": "a quiet winter street, a wire hum"
+      },
+      "t": "22.010-23.470",
+      "key": 10
+    },
+    {
+      "id": 13,
+      "shot": 3,
+      "at_s": 23.47,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 4.21
+      },
+      "offset": 4.21,
+      "vo": "JobRoute estimates five point five percent of Alaska workers hold highly AI exposed jobs, six point nine nationally.",
+      "phrase": "highly AI exposed jobs,",
+      "shows": "a snow gust sweeps down the street and flips the JobRoute tag to its back face, EXPOSURE, NOT LOSS, while in one lit window a silhouette keeps working at a desk, a plate reads ALASKA 5.5% \u00b7 HIGHLY AI EXPOSED",
+      "sfx": "whoosh",
+      "means": "alaska 5.5% \u00b7 highly ai exposed",
+      "rehook": "",
+      "draw": {
+        "subject": "a snow gust",
+        "action": "sweeps down the street and flips the JobRoute tag to its back face, EXPOSURE, NOT LOSS, while in one lit window a silhouette keeps working at a desk",
+        "emotion": "steady",
+        "annotation": "ALASKA 5.5% \u00b7 HIGHLY AI EXPOSED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c11"
+      ],
+      "choreo": {
+        "primary": "a snow gust sweeps down the street and flips the JobRoute tag to its back face, EXPOSURE, NOT LOSS, while in one lit window a silhouette keeps working at a desk, a plate reads ALASKA 5.5% \u00b7 HIGHLY AI EXPOSED",
+        "reaction": "snow swirls past the lit windows",
+        "ambient": "a quiet winter street, a wire hum"
+      },
+      "t": "23.470-26.470",
+      "key": 20
+    },
+    {
+      "id": 14,
+      "shot": 3,
+      "at_s": 26.47,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 7.21
+      },
+      "offset": 7.21,
+      "vo": "JobRoute estimates five point five percent of Alaska workers hold highly AI exposed jobs, six point nine nationally.",
+      "phrase": "six point nine nationally.",
+      "shows": "the US facade's grid of 100 windows beside it snaps its blinds up so 6 of 100 windows flood with light and a seventh nine tenths, a little more than its neighbour, a plate reads ALASKA 5.5% \u00b7 US 6.9%",
+      "sfx": "tick",
+      "means": "alaska 5.5% \u00b7 us 6.9%",
+      "rehook": "",
+      "draw": {
+        "subject": "the US facade's grid of 100 windows beside it",
+        "action": "snaps its blinds up so 6 of 100 windows flood with light and a seventh nine tenths, a little more than its neighbour",
+        "emotion": "curious",
+        "annotation": "ALASKA 5.5% \u00b7 US 6.9%"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c12"
+      ],
+      "choreo": {
+        "primary": "the US facade's grid of 100 windows beside it snaps its blinds up so 6 of 100 windows flood with light and a seventh nine tenths, a little more than its neighbour, a plate reads ALASKA 5.5% \u00b7 US 6.9%",
+        "reaction": "the two facades' lit windows stay side by side",
+        "ambient": "a quiet winter street, a wire hum"
+      },
+      "t": "26.470-28.000",
+      "key": 11
+    },
+    {
+      "id": 15,
+      "shot": 4,
+      "at_s": 28.0,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The coalition's stated goal is passing legislative guardrails on AI.",
+      "phrase": "The coalition's stated goal",
+      "shows": "LEGGY, a canary-yellow legal pad with big round eyes, a crimson margin line, a dark binding strip and a dog-eared cowlick stands on a dark green blotter on the clerk's desk under an empty dais in the capitol chamber in Juneau, its five notes peeking from its lower page, as a heading prints across it beside a small GAIN wordmark in the banner's colours, every ruled line under it empty, a plate reads THE COALITION'S STATED GOAL",
+      "sfx": "stamp",
+      "means": "the coalition's stated goal",
+      "rehook": "",
+      "draw": {
+        "subject": "LEGGY, a canary-yellow legal pad with big round eyes, a crimson margin line, a dark binding strip and a dog-eared cowlick",
+        "action": "stands on a dark green blotter on the clerk's desk under an empty dais in the capitol chamber in Juneau, its five notes peeking from its lower page, as a heading prints across it beside a small GAIN wordmark in the banner's colours, every ruled line under it empty",
+        "emotion": "proud",
+        "annotation": "THE COALITION'S STATED GOAL"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "LEGGY, a canary-yellow legal pad with big round eyes, a crimson margin line, a dark binding strip and a dog-eared cowlick stands on a dark green blotter on the clerk's desk under an empty dais in the capitol chamber in Juneau, its five notes peeking from its lower page, as a heading prints across it beside a small GAIN wordmark in the banner's colours, every ruled line under it empty, a plate reads THE COALITION'S STATED GOAL",
+        "reaction": "the heading's ink settles",
+        "ambient": "a large empty chamber, a clock"
+      },
+      "t": "28.000-31.970",
+      "key": 12
+    },
+    {
+      "id": 16,
+      "shot": 4,
+      "at_s": 31.97,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 3.97
+      },
+      "offset": 3.97,
+      "vo": "The coalition's stated goal is passing legislative guardrails on AI.",
+      "phrase": "guardrails on AI.",
+      "shows": "an Anchorage raven lands on the dais rail with the pen and looks down at the empty desks of the chamber, a plate reads LEGISLATIVE GUARDRAILS ON AI",
+      "sfx": "creak",
+      "means": "legislative guardrails on ai",
+      "rehook": "",
+      "draw": {
+        "subject": "an Anchorage raven",
+        "action": "lands on the dais rail with the pen and looks down at the empty desks of the chamber",
+        "emotion": "curious",
+        "annotation": "LEGISLATIVE GUARDRAILS ON AI"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "an Anchorage raven lands on the dais rail with the pen and looks down at the empty desks of the chamber, a plate reads LEGISLATIVE GUARDRAILS ON AI",
+        "reaction": "a desk lamp flickers on along the empty rows",
+        "ambient": "a large empty chamber, a clock"
+      },
+      "t": "31.970-33.920",
+      "key": 13
+    },
+    {
+      "id": 17,
+      "shot": 4,
+      "at_s": 33.92,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "But lawmakers vote on text, not topics, so five could spread thin.",
+      "phrase": "But lawmakers vote on",
+      "shows": "a raised gavel over the empty dais trembles in the air wanting to come down with no text on the dais to strike, the raven riding on its head, a plate reads LAWMAKERS VOTE ON TEXT, NOT TOPICS",
+      "sfx": "rattle",
+      "means": "lawmakers vote on text, not topics",
+      "rehook": "rehook: the turn, the gavel over the empty dais has nothing to strike because lawmakers vote on text, not topics",
+      "draw": {
+        "subject": "a raised gavel over the empty dais",
+        "action": "trembles in the air wanting to come down with no text on the dais to strike, the raven riding on its head",
+        "emotion": "tense",
+        "annotation": "LAWMAKERS VOTE ON TEXT, NOT TOPICS"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "a raised gavel over the empty dais trembles in the air wanting to come down with no text on the dais to strike, the raven riding on its head, a plate reads LAWMAKERS VOTE ON TEXT, NOT TOPICS",
+        "reaction": "the gavel's shadow on the dais shrinks and swells",
+        "ambient": "a large empty chamber, a clock"
+      },
+      "kick": true,
+      "t": "33.920-36.030",
+      "key": 14
+    },
+    {
+      "id": 18,
+      "shot": 4,
+      "at_s": 36.03,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 2.11
+      },
+      "offset": 2.11,
+      "vo": "But lawmakers vote on text, not topics, so five could spread thin.",
+      "phrase": "not topics, so five",
+      "shows": "the five sticky notes peel off LEGGY and fly one each to five desks along the chamber rows on ink strings tied to LEGGY, five desk lamps lighting one by one, the strings going taut, and LEGGY stretches toward all five and stays stretched thin and pale into the cut, a plate reads 5 COULD SPREAD THIN",
+      "sfx": "boing",
+      "means": "5 could spread thin",
+      "rehook": "",
+      "draw": {
+        "subject": "the five sticky notes",
+        "action": "peel off LEGGY and fly one each to five desks along the chamber rows on ink strings tied to LEGGY, five desk lamps lighting one by one, the strings going taut, and LEGGY stretches toward all five and stays stretched thin and pale into the cut",
+        "emotion": "strained",
+        "annotation": "5 COULD SPREAD THIN"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the five sticky notes peel off LEGGY and fly one each to five desks along the chamber rows on ink strings tied to LEGGY, five desk lamps lighting one by one, the strings going taut, and LEGGY stretches toward all five and stays stretched thin and pale into the cut, a plate reads 5 COULD SPREAD THIN",
+        "reaction": "the gavel still hangs unstruck",
+        "ambient": "a large empty chamber, a clock"
+      },
+      "t": "36.030-40.040",
+      "key": 15
+    },
+    {
+      "id": 19,
+      "shot": 5,
+      "at_s": 40.04,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Organizers say there's a public Q and A, so the room speaks before any bill does.",
+      "phrase": "Organizers say there's a",
+      "shows": "the theatre house in Anchorage comes up to half light as the view cranes up and back from LEGGY on its stage over the front rows, faceless hands rising in silhouette in the seats and the raven gliding down the aisle, a plate reads PUBLIC Q&A \u00b7 ORGANIZERS SAY",
+      "sfx": "swish",
+      "means": "public q&a \u00b7 organizers say",
+      "rehook": "",
+      "draw": {
+        "subject": "the theatre house in Anchorage",
+        "action": "comes up to half light as the view cranes up and back from LEGGY on its stage over the front rows, faceless hands rising in silhouette in the seats and the raven gliding down the aisle",
+        "emotion": "hopeful",
+        "annotation": "PUBLIC Q&A \u00b7 ORGANIZERS SAY"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "the theatre house in Anchorage comes up to half light as the view cranes up and back from LEGGY on its stage over the front rows, faceless hands rising in silhouette in the seats and the raven gliding down the aisle, a plate reads PUBLIC Q&A \u00b7 ORGANIZERS SAY",
+        "reaction": "the hands rise one after another",
+        "ambient": "a large room settling, seats creaking"
+      },
+      "t": "40.040-42.730",
+      "key": 16
+    },
+    {
+      "id": 20,
+      "shot": 5,
+      "at_s": 42.73,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 2.69
+      },
+      "offset": 2.69,
+      "vo": "Organizers say there's a public Q and A, so the room speaks before any bill does.",
+      "phrase": "room speaks before any",
+      "shows": "the royal-blue pen drops from the raven's beak with an ivory glint into one raised faceless front-row hand at the stage lip, which closes on it and stays up, its shadow across LEGGY's blank top line and the nib never touching, a question waiting, as LEGGY turns its eyes to it, a plate reads DECEMBER 10TH \u00b7 BEFORE ANY BILL TEXT",
+      "sfx": "tap",
+      "means": "december 10th \u00b7 before any bill text",
+      "rehook": "",
+      "draw": {
+        "subject": "the royal-blue pen",
+        "action": "drops from the raven's beak with an ivory glint into one raised faceless front-row hand at the stage lip, which closes on it and stays up, its shadow across LEGGY's blank top line and the nib never touching, a question waiting, as LEGGY turns its eyes to it",
+        "emotion": "hopeful",
+        "annotation": "DECEMBER 10TH \u00b7 BEFORE ANY BILL TEXT"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c1",
+        "c8"
+      ],
+      "choreo": {
+        "primary": "the royal-blue pen drops from the raven's beak with an ivory glint into one raised faceless front-row hand at the stage lip, which closes on it and stays up, its shadow across LEGGY's blank top line and the nib never touching, a question waiting, as LEGGY turns its eyes to it, a plate reads DECEMBER 10TH \u00b7 BEFORE ANY BILL TEXT",
+        "reaction": "LEGGY's eyes turn to the raised hand",
+        "ambient": "a large room settling, seats creaking"
+      },
+      "t": "42.730-44.520",
+      "key": 17
+    }
+  ]
+}

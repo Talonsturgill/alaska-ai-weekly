@@ -1,0 +1,84 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: curious and constructive, warm and plainspoken, a neighbor telling Alaskans about a new coalition's first meeting while nothing is written yet; respectful of the coalition's goal, never a verdict, never alarm, never booster. Open with a forward, curious lean on five topics and land yet softly so it sounds like an opening, not a flaw. Settle even and informative on the coalition's name and December tenth. Lift with gentle motion through the five areas, each one distinct, ending clearly on workers' rights. Slow and grounded on the JobRoute estimate, five point five percent said as exposure, take the short pause, then six point nine nationally plainly. Warm and respectful on the stated goal of legislative guardrails. The turn: brighter and firmer on text, not topics, a fair point said kindly, never a dig. Close warm and open, inviting on the public Q and A, take the short pause, then the callback said quieter and slower than the open, an invitation rather than a complaint. Pace: measured, filling about forty-three seconds; two short pauses only, keep them short.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host telling her neighbors about a new coalition's first town hall while nothing is written yet. Curious and constructive, respectful of the coalition and its goal, never a verdict, never alarm and never booster. Open with a forward, curious lean on five topics, and let yet land softly, like an opening rather than a flaw. Settle even and informative on the coalition's name and December tenth. Lift with gentle motion through the five areas, giving each its own small weight and ending clearly on workers' rights. Slow and grounded on the estimate: five point five percent of Alaska workers in highly exposed jobs, said as exposure and never as loss, take the short pause, then six point nine nationally, plain. Warm and respectful on the coalition's stated goal of legislative guardrails. Then the turn: a little brighter and firmer on text, not topics, a fair point said kindly, never a dig, easing on so five could spread thin. Close warm and open, inviting on the public Q and A, take the short pause, then say five topics, no bill language yet quieter and slower than the open, an invitation to show up rather than a complaint.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {
+  "JobRoute": "job route",
+  "AI": "A I"
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Five topics. No bill language yet.",
+   "intent": "hook",
+   "emphasis": "yet",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Number-first hook carrying the one point: a forward, curious lean, with yet landing as an open door rather than a criticism; no tag because a line-initial cue risks being spoken."
+  },
+  {
+   "idx": 1,
+   "text": "A new Alaska coalition, Guardrails for AI Now, holds its kickoff town hall December tenth.",
+   "intent": "setup",
+   "emphasis": "tenth",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Even, informative setup a clear step down from the hook; the coalition's name said whole and clean, the date as the peg."
+  },
+  {
+   "idx": 2,
+   "text": "It lists healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+   "intent": "setup",
+   "emphasis": "workers'",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The five areas in the page's order: gentle lift and list motion so each item is distinct, landing on workers' rights, the area the next line's number speaks to."
+  },
+  {
+   "idx": 3,
+   "text": "JobRoute estimates five point five percent of Alaska workers hold highly AI exposed jobs, [short pause] six point nine nationally.",
+   "intent": "stat",
+   "emphasis": "exposed",
+   "energy": 2,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The context stat: slower and grounded so the figure lands as exposure, never job loss; one mid-line short pause separates the Alaska figure from the national one."
+  },
+  {
+   "idx": 4,
+   "text": "The coalition's stated goal is passing legislative guardrails on AI.",
+   "intent": "stakes",
+   "emphasis": "guardrails",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Warm and respectful on the coalition's goal, lifting out of the stat so the ask is taken seriously before the fair counterpoint."
+  },
+  {
+   "idx": 5,
+   "text": "But lawmakers vote on text, not topics, so five could spread thin.",
+   "intent": "reveal",
+   "emphasis": "text",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The turn and the line I most want to land: brighter and firmer on text, said kindly as a practical point, easing on spread thin so it never sounds like a dig at the coalition."
+  },
+  {
+   "idx": 6,
+   "text": "Organizers say there's a public Q and A, so the room speaks before any bill does.",
+   "intent": "button",
+   "emphasis": "public",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Warm, open close: an invitation on the public Q and A, a short beat after the period, then the callback quieter and slower than the hook so it reads as the window still open."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host telling her neighbors about a new coalition's first town hall while nothing is written yet. Curious and constructive, respectful of the coalition and its goal, never a verdict, never alarm and never booster. Open with a forward, curious lean on five topics, and let yet land softly, like an opening rather than a flaw. Settle even and informative on the coalition's name and December tenth. Lift with gentle motion through the five areas, giving each its own small weight and ending clearly on workers' rights. Slow and grounded on the estimate: five point five percent of Alaska workers in highly exposed jobs, said as exposure and never as loss, take the short pause, then six point nine nationally, plain. Warm and respectful on the coalition's stated goal of legislative guardrails. Then the turn: a little brighter and firmer on text, not topics, a fair point said kindly, never a dig, easing on so five could spread thin. Close warm and open, inviting on the public Q and A, take the short pause, then say five topics, no bill language yet quieter and slower than the open, an invitation to show up rather than a complaint.\nPace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the read must fill it, so let every sentence land and take an easy breath at each period, a natural beat rather than a long pause. Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nFive topics. No bill language yet.\nA new Alaska coalition, Guardrails for AI Now, holds its kickoff town hall December tenth.\nIt lists healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.\nJobRoute estimates five point five percent of Alaska workers hold highly AI exposed jobs, [short pause] six point nine nationally.\nThe coalition's stated goal is passing legislative guardrails on AI.\nBut lawmakers vote on text, not topics, so five could spread thin.\nOrganizers say there's a public Q and A, so the room speaks before any bill does."
+}

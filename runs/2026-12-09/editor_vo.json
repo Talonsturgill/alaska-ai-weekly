@@ -1,0 +1,9 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {},
+ "rounds": 3,
+ "history": "r1 lines 4-6 rewritten for attribution and the conditional fair case; r2 ship; r3 the new button 'the bill' to 'any bill' (no assumed bill) and line 3 'hold highly AI exposed jobs' (JobRoute measures occupations), applied verbatim",
+ "script_sha256": "51c2d1fd99749efec5890cc04ecf83d809e7c353b548f870e577b0c7a9dfeaaa",
+ "claims_sha256": "6e03f0010295efb431b4758f30795014727fdf1b1e2f40aed223ee97f300fa0f"
+}
