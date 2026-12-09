@@ -471,6 +471,11 @@ the ordered photos), and video feed posts use `media_type=REELS`. Do not send a 
 Keep Stories link-free, including stickers. Do not substitute an image upload that would
 silently land in the feed for a Story.
 
+Each Story segment's `title` is the film's title alone, one line under 60 characters ("Two Piers").
+A Story shows no caption, and `scripts/caption_audit.py` tells a Story from a feed post by that short
+label, so a hook sentence there reads back as a thin feed post (the 12-08 Facebook Story segment 0,
+118 characters, was flagged needs-writer on 12-09).
+
 ### Duplicate prevention and interrupted runs
 
 A daily trigger can be re-fired. Treat each (repository, edition ID, profile, platform,

@@ -48,15 +48,15 @@ export const Barcode: React.FC<{x: number; y: number; w: number; h: number; seed
 export type TagFace = 'blank' | 'smudge' | 'ruled' | 'measured' | 'rule' | 'stamped';
 
 /** Face content in tag-local coordinates: origin top centre of the body, width w, height h. */
-const FaceContent: React.FC<{face: TagFace; w: number; h: number; tick?: number; f: number; destDots?: number; label?: string; label2?: string; stamp?: number}> =
-({face, w, h, tick = 0, f, destDots = 0, label, label2, stamp = 0}) => {
+const FaceContent: React.FC<{face: TagFace; w: number; h: number; tick?: number; f: number; destDots?: number; label?: string; label2?: string; stamp?: number; destination?: string}> =
+({face, w, h, tick = 0, f, destDots = 0, label, label2, stamp = 0, destination}) => {
   const bc = (mess: number, seed: number) => <Barcode x={-w / 2 + 28} y={64} w={w - 56} h={44} seed={seed} mess={mess} />;
   const box = null;
   if (face === 'blank') {
     return (
       <g>
         <path d={`M ${-w / 2 + 34} 70 L ${w / 2 - 34} 70 M ${-w / 2 + 34} 112 L ${w / 2 - 70} 112`} stroke={PAL.ink} strokeWidth={5} opacity={0.18} strokeLinecap="round" />
-        <text x={0} y={h - 22} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} letterSpacing={2} fill={PAL.ink} opacity={0.5}>DESTINATION</text>
+        {destination && <text x={0} y={h - 22} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} letterSpacing={2} fill={PAL.ink} opacity={0.5}>{destination}</text>}
         <path d={`M ${-w / 2 + 34} ${h - 50} L ${w / 2 - 34} ${h - 50}`} stroke={PAL.ink} strokeWidth={4} strokeDasharray={destDots > 0 ? '2 12' : '0'} opacity={destDots > 0 ? 0.75 : 0.25 + 0.2 * Math.sin(f / 5)} strokeLinecap="round" />
         {destDots > 0.02 && <text x={0} y={h - 62} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={28} letterSpacing={4} fill={PAL.greenDeep} opacity={clamp01(destDots)}>USDA</text>}
       </g>
@@ -68,7 +68,7 @@ const FaceContent: React.FC<{face: TagFace; w: number; h: number; tick?: number;
         {bc(1, 3)}
         {[0, 1].map((r) => <path key={r} d={`M ${-w / 2 + 30} ${112 + r * 26} q 40 ${-10 + r * 6} 80 0 t 80 0 t 70 ${4 - r * 3}`} fill="none" stroke={PAL.ink} strokeWidth={6} opacity={0.3} strokeLinecap="round" />)}
         <ellipse cx={30} cy={118} rx={62} ry={22} fill={PAL.kraftShade} opacity={0.35} />
-        <text x={0} y={h - 22} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} letterSpacing={2} fill={PAL.ink} opacity={0.5}>DESTINATION</text>
+        {destination && <text x={0} y={h - 22} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} letterSpacing={2} fill={PAL.ink} opacity={0.5}>{destination}</text>}
         <path d={`M ${-w / 2 + 34} ${h - 50} L ${w / 2 - 34} ${h - 50}`} stroke={PAL.ink} strokeWidth={4} opacity={0.3 + 0.35 * Math.sin(f / 5)} strokeLinecap="round" />
       </g>
     );
@@ -116,11 +116,14 @@ const FaceContent: React.FC<{face: TagFace; w: number; h: number; tick?: number;
   );
 };
 
-/** THE THROUGHLINE: a kraft tag on a string. Origin at the string's knot. `flip` 0..1 turns it through edge-on from `front` to `back`. */
+/** THE THROUGHLINE: a kraft tag on a string. Origin at the string's knot. `flip` 0..1 turns it through edge-on from `front` to `back`.
+ *  `destination` is the word printed under the blank and smudge faces' address line. It defaults to NONE (machine pass
+ *  2026-12-09): a lib default word is invisible to text_fit and visible_copy, and Ep1209 cut 1 shipped a stray
+ *  DESTINATION nobody wrote. Pass the word you mean, as Ep1011 passes destination="DESTINATION". */
 export const KraftTag: React.FC<{
   x: number; y: number; f: number; scale?: number; flip?: number; swing?: number; w?: number; h?: number; spin?: number;
-  front: TagFace; back?: TagFace; tick?: number; stamp?: number; destDots?: number; frontLabel?: string; backLabel?: string; backLabel2?: string; stringLen?: number; shade?: number;
-}> = ({x, y, f, scale = 1, flip = 0, swing = 0, w = 300, h = 200, spin, front, back = 'rule', tick = 0, stamp = 0, destDots = 0, frontLabel, backLabel, backLabel2, stringLen = 46, shade = 0}) => {
+  front: TagFace; back?: TagFace; tick?: number; stamp?: number; destDots?: number; frontLabel?: string; backLabel?: string; backLabel2?: string; stringLen?: number; shade?: number; destination?: string;
+}> = ({x, y, f, scale = 1, flip = 0, swing = 0, w = 300, h = 200, spin, front, back = 'rule', tick = 0, stamp = 0, destDots = 0, frontLabel, backLabel, backLabel2, stringLen = 46, shade = 0, destination}) => {
   const k = spin !== undefined ? spin : clamp01(flip);
   const ang = k * Math.PI;
   const sx = Math.cos(ang);
@@ -141,7 +144,7 @@ export const KraftTag: React.FC<{
         <RimLight d={`M ${-w / 2 + 38} 3 L ${w / 2 - 38} 3`} w={4} opacity={0.5} />
         {shade > 0 && <path d={body} fill="#000" opacity={0.28 * shade} />}
         <g>
-          <FaceContent face={face} w={w} h={h} tick={tick} f={f} destDots={destDots} label={sx >= 0 ? frontLabel : backLabel} label2={backLabel2} stamp={stamp} />
+          <FaceContent face={face} w={w} h={h} tick={tick} f={f} destDots={destDots} label={sx >= 0 ? frontLabel : backLabel} label2={backLabel2} stamp={stamp} destination={destination} />
         </g>
       </g>
     </g>

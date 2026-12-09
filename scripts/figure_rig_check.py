@@ -88,12 +88,12 @@ LIB_IMPORT = re.compile(r"import\s*\{([^}]*)\}\s*from\s*['\"](\./lib/[\w./-]+)['
 
 
 def faced_lib_exports(lib_src):
-    """Names of the lib file's exported components whose props declare `emotion` (it has a face)."""
-    out = set()
-    for m in re.finditer(r"^export const (\w+)\s*:\s*React\.FC<\{(.*?)\}>\s*=", lib_src, re.M | re.S):
-        if re.search(r"\bemotion\??\s*:", m.group(2)):
-            out.add(m.group(1))
-    return out
+    """Names of the lib file's exported components whose props declare `emotion` (it has a face).
+    Props typed through a named interface count too (machine pass 2026-12-09: LegalPad's
+    `React.FC<LegalPadProps>` was invisible here, so it was rigged only when it was the hero)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from faced_asset_lint import faced_exports
+    return set(faced_exports(lib_src))
 
 
 def lib_cast(src, ep_dir, hero=None, reader=None):

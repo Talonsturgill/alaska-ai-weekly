@@ -1,19 +1,19 @@
 {
   "last_pass": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "shipped": [
-      "hero-performance-thin (engine advance): lib/objectact.ts objectAct, an anticipate, commit, overshoot and settle act for faced object heroes, opt-in on SafeMark as act={cues, toward}, SafeMarkActLook look-dev, DISPATCH_STANDARD asks the board for one acting beat",
-      "unspoken-tallies-on-plates: scripts/tally_spoken_check.py, an advisory make_cut source step that notes an on-screen tally no VO line says",
-      "panel-card-not-on-disk: the runbook says panel_ledger.py record after every card and previous for every re-grade, kept by runbook_check, printed by make_cut",
-      "gemini-tts-402-fallback: a 402 is final on the first call, vo_synth_gemini falls back to edge-tts itself, and the email voice credit reads vo_report.backend",
-      "test-build-evidence-clock-needs-scratch: build_evidence derives no moves without a board, so its clock tests load in a fresh checkout"
+      "topdown-figure-unreadable (engine advance): lib/topfigure.tsx TopFigure, an overhead person that reads by contrast (hat or hood, lit shoulders, swinging arms, stepping boots, walk and reach), TopFigureLook stand beside the 12-08 worker",
+      "faced-asset-lint-at-registration: scripts/faced_asset_lint.py, run by asset_index.py, fails a NET-NEW faced asset with no cues/act prop or text under a facing mirror; figure_rig_check reads props interfaces too",
+      "kraft-tag-blank-face-destination: KraftTag destination is a prop with no default; Ep1011 and GrocerLook pass DESTINATION so their renders are unchanged",
+      "legalpad-flap-ghost: LegalPadLook stand; partial peek hides the eyes, so boards hold peek at 1",
+      "red-tests-on-main: test_film_scorecard Stamp starts from an unstarted copy of film_tests.json; full tests pass",
+      "caption-audit-fb-thin-body: the runbook says each Story segment title is the film title alone, under 60 characters"
     ],
     "left_queued": [
-      "topdown-figure-unreadable",
       "static-credits-dead-tail (owner decision)",
-      "gate0-critic-rounds (owner decision)",
-      "faced-asset-lint-at-registration",
-      "red-tests-on-main (film_scorecard arm stamp, mix dip floor)"
+      "gate0-critic-rounds (owner decision; art_direction board render queued)",
+      "coverage-fresh-leads-misdated (alaskaaicarousels)",
+      "caption_audit is_story by placement (alaskaaicarousels, shared file)"
     ]
   },
   "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py."

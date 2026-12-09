@@ -535,3 +535,6 @@ of each asset you pick with grep -n -A6 on its name in ASSET_MANIFEST.md.
 
 ## The legal pad (2026-12-09, "The Pen") — `lib/legalpad.tsx`
 - LegalPad (legalpad.tsx) NET-NEW 2026-12-09, HERO of "The Pen". A canary-yellow legal pad WITH A FACE (eyes and tilted brow bars, no ...
+
+## Overhead people (machine pass 2026-12-09) — `lib/topfigure.tsx`
+- TopFigure (lib/topfigure.tsx) (lib/topfigure.tsx) ENGINE ADVANCE, machine pass 2026-12-09 (queue topdown-figure-unreadable: Ep1208 S3's ...
