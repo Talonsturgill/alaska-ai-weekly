@@ -26,12 +26,12 @@ B = [
   "startled", "5 TOPICS", "LEGGY's pages flutter in the raven's wingbeat", ""),
  (2, 0, W("No"), "flutter", PAD,
   "looks down at its own empty ruled lines and flips its top page up and back to check, finding nothing written on either side",
-  "worried", "NO BILL LANGUAGE YET", "the raven settles on the curtain rail with the pen in its beak", ""),
+  "worried", "NO BILL LANGUAGE YET", "the raven circles up out of the spotlight with the pen in its beak", ""),
  (19, 1, 0.0, "rattle", RAVEN,
   "lands on the fly rope above the stage with the pen and the rope shakes as a rolled banner starts to drop from the fly loft",
   "smug", "A NEW ALASKA COALITION", "the banner's roll bounces on its ropes", ""),
  (3, 1, W("Guardrails"), "slam", "the banner over the proscenium",
-  "unrolls with a slap and hangs swinging over the stage in front of the painted Chugach flat, the coalition hosting the room while LEGGY looks up at it",
+  "unrolls with a slap and hangs swinging over the stage in front of the painted Chugach flat beside a small WILDA MARSTON THEATRE · ANCHORAGE sign, the coalition hosting the room while LEGGY looks up at it",
   "eager", "GUARDRAILS FOR AI NOW · GAIN", "LEGGY's cowlick springs upright", ""),
  (4, 1, W("December"), "snap", "a tear-off calendar on the proscenium",
   "sheds pages and stops on DECEMBER 10TH as the clock beside it sweeps from 6 to 8",
@@ -53,41 +53,41 @@ B = [
   "strained", "WORKERS' RIGHTS", "LEGGY's eyes squeeze under the weight", ""),
  (18, 3, 0.0, "flip", "a kraft tag on a lamppost on an Anchorage street at blue hour",
   "flips over on its string and swings to a stop, lettered with its source, the Chugach dark behind two tall facades",
-  "steady", "JOBROUTE · HIGH AI EXPOSURE, NOT JOB LOSS", "the raven on the lamppost tips its head", ""),
+  "steady", "JOBROUTE ESTIMATE", "the raven on the lamppost tips its head", ""),
  (10, 3, W("percent"), "ratchet", "the ALASKA facade's grid of 100 windows",
   "snaps its blinds up one after another so 5 and a half of 100 windows flood with light, the half window lit on one side",
-  "steady", "ALASKA 5.5%", "snow drifts past the lit windows", ""),
- (20, 3, 0.42, "whoosh", "a snow gust",
-  "sweeps down the street between the two facades and the raven on the lamppost ruffles and shakes it off",
-  "steady", "HIGHLY AI EXPOSED JOBS", "snow swirls past the lit windows", ""),
+  "steady", "ALASKA 5.5% · HIGHLY AI EXPOSED", "snow drifts past the lit windows", ""),
+ (20, 3, W("highly"), "whoosh", "a snow gust",
+  "sweeps down the street and flips the JobRoute tag to its back face, EXPOSURE, NOT LOSS, while in one lit window a silhouette keeps working at a desk",
+  "steady", "ALASKA 5.5% · HIGHLY AI EXPOSED", "snow swirls past the lit windows", ""),
  (11, 3, W("six"), "tick", "the US facade's grid of 100 windows beside it",
-  "snaps its blinds up so 7 of 100 windows flood with light, a little more than its neighbour",
-  "curious", "US · 6.9%", "the two facades' lit windows stay side by side", ""),
+  "snaps its blinds up so 6 of 100 windows flood with light and a seventh nine tenths, a little more than its neighbour",
+  "curious", "ALASKA 5.5% · US 6.9%", "the two facades' lit windows stay side by side", ""),
  (12, 4, 0.0, "stamp", PAD,
-  "stands on the clerk's desk under an empty dais in the capitol chamber in Juneau as a heading prints across its top margin in the coalition's type, every line under it empty",
-  "proud", "GOAL · LEGISLATIVE GUARDRAILS ON AI", "the heading's ink settles", ""),
- (13, 4, 0.72, "creak", RAVEN,
+  "stands on a dark green blotter on the clerk's desk under an empty dais in the capitol chamber in Juneau, its five notes peeking from its lower page, as a heading prints across it beside a small GAIN wordmark in the banner's colours, every ruled line under it empty",
+  "proud", "THE COALITION'S STATED GOAL", "the heading's ink settles", ""),
+ (13, 4, W("guardrails"), "creak", RAVEN,
   "lands on the dais rail with the pen and looks down at the empty desks of the chamber",
-  "curious", "LEGISLATURE CONVENES · JANUARY", "a desk lamp flickers on along the empty rows", ""),
+  "curious", "LEGISLATIVE GUARDRAILS ON AI", "a desk lamp flickers on along the empty rows", ""),
  (14, 5, 0.0, "rattle", "a raised gavel over the empty dais",
   "trembles in the air wanting to come down with no text on the dais to strike, the raven riding on its head",
   "tense", "LAWMAKERS VOTE ON TEXT, NOT TOPICS", "the gavel's shadow on the dais shrinks and swells",
   "rehook: the turn, the gavel over the empty dais has nothing to strike because lawmakers vote on text, not topics"),
- (15, 5, W("spread"), "boing", "the five sticky notes' strings",
-  "pull LEGGY five ways at once and the pad stretches thin and pale, its eyes thinning to worried dots, then snaps back to shape",
+ (15, 5, W("not"), "boing", "the five sticky notes",
+  "peel off LEGGY and fly one each to five desks along the chamber rows on ink strings tied to LEGGY, five desk lamps lighting one by one, the strings going taut, and LEGGY stretches toward all five and stays stretched thin and pale into the cut",
   "strained", "5 COULD SPREAD THIN", "the gavel still hangs unstruck", ""),
  (16, 6, 0.0, "swish", "the theatre house in Anchorage",
-  "comes up to half light as the view rises from LEGGY back on its stage to the whole room, faceless hands rising in silhouette in the seats and the raven gliding down the aisle",
+  "comes up to half light as the view cranes up and back from LEGGY on its stage over the front rows, faceless hands rising in silhouette in the seats and the raven gliding down the aisle",
   "hopeful", "PUBLIC Q&A · ORGANIZERS SAY", "the hands rise one after another", ""),
  (17, 6, W("room"), "tap", "the royal-blue pen",
-  "drops from the raven's beak with an ivory glint into one raised faceless hand, which lowers it to rest on LEGGY's margin and stays raised, a question waiting",
-  "hopeful", "DECEMBER 10TH · BEFORE ANY BILL TEXT", "LEGGY looks up at the hand", ""),
+  "drops from the raven's beak with an ivory glint into one raised faceless front-row hand at the stage lip, which closes on it and stays up, its shadow across LEGGY's blank top line and the nib never touching, a question waiting, as LEGGY turns its eyes to it",
+  "hopeful", "DECEMBER 10TH · BEFORE ANY BILL TEXT", "LEGGY's eyes turn to the raised hand", ""),
 ]
 
 PLATE_AT = {i: "on-object" for i in range(1, 40)}
 PLATE_AT.update({1: "lower-third", 2: "lower-third", 10: "lower-third", 11: "lower-third", 13: "lower-third", 14: "lower-third", 15: "lower-third", 16: "lower-third", 17: "lower-third"})
 CLAIM_MAP = {1: ["c4"], 2: ["c8"], 19: ["c5"], 3: ["c1"], 4: ["c1"], 5: ["c4"], 6: ["c4"], 7: ["c4"], 8: ["c4"], 9: ["c4"],
-             18: ["c11"], 10: ["c11"], 20: ["c11"], 11: ["c12"], 12: ["c6"], 13: ["c10"], 14: ["narration"], 15: ["narration"], 16: ["c9"], 17: ["c1", "c8"]}
+             18: ["c11"], 10: ["c11"], 20: ["c11"], 11: ["c12"], 12: ["c6"], 13: ["c6"], 14: ["narration"], 15: ["narration"], 16: ["c9"], 17: ["c1", "c8"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
@@ -96,18 +96,18 @@ S = [
  (2, 2, "alt-vantage", "medium", "overhead", "stage-floor-overhead-notes", "top-down-map", "grid-modular", "vertical-descent", "multiplicity-swarm", "match-action", "carry", "Five notes",
   "From straight above on black stage paint, LEGGY lies flat and five inked sticky notes land on it one per word in the source's order, each with a still icon, until the pad sags"),
  (3, 3, "data-panel", "wide", "low", "anchorage-street-two-facades", "eye-level-immersive", "fullbleed-split", "vertical-rise", "data-as-subject", "whip-pan", "travel", "Exposure",
-  "An Anchorage street at blue hour under the dark Chugach: a JOBROUTE kraft tag flips on a lamppost where the raven perches; an ALASKA facade lights 5 and a half of 100 windows and a US facade beside it 7 of 100"),
- (4, 4, "push-detail", "medium", "low", "juneau-chamber-dais", "eye-level-immersive", "centered-hero-lowerthird", "horizontal-traverse", "single-organic-hero", "match-cut", "match", "Text, not topics",
-  "The capitol chamber in Juneau, empty desks and an empty dais: LEGGY on the clerk's desk takes a printed heading with every line under it empty; the raven lands on the dais rail; a raised gavel trembles with nothing to strike; the five notes pull LEGGY thin"),
+  "An Anchorage street at blue hour under the dark Chugach: a JOBROUTE kraft tag flips on a lamppost where the raven perches; an ALASKA facade lights 5 and a half of 100 windows and a US facade beside it 6 and nine tenths; a gust flips the tag to EXPOSURE, NOT LOSS"),
+ (4, 4, "push-detail", "medium", "high", "juneau-chamber-dais", "eye-level-immersive", "centered-hero-lowerthird", "horizontal-traverse", "single-organic-hero", "match-cut", "match", "Text, not topics",
+  "The capitol chamber in Juneau, empty desks and an empty dais: a high slow push down the centre aisle to the dais: LEGGY on the clerk's desk takes a printed heading beside a GAIN wordmark, every line under it empty, its five notes peeking from its lower page; the raven lands on the dais rail; a raised gavel trembles with nothing to strike; the five notes fly to five desks on taut strings and LEGGY stays stretched thin toward them into the cut"),
  (5, 6, "wide-establish", "extreme-wide", "high", "theatre-house-reverse", "orbital-aerial", "stacked-layers", "vertical-rise", "multiplicity-swarm", "carried-element", "carry", "The room",
-  "The signature shot: back in the Anchorage house the lights come up to half as the view rises from LEGGY to the whole room, hands rising in silhouette; the raven glides down the aisle and drops the glinting pen into one raised hand, which rests it on LEGGY's margin and stays raised"),
+  "The signature shot: back in the Anchorage house the view cranes up and back from LEGGY over the front rows as the lights come up to half; hands rise in silhouette; the raven glides down the aisle and drops the glinting pen into one raised front-row hand at the stage lip, which closes on it and stays up, its shadow across LEGGY's blank top line, the nib never touching, as LEGGY turns its eyes to it"),
 ]
 
 AMBIENT = {1: "an empty theatre's room tone, the spotlight's hum", 2: "room tone, paper on boards", 3: "a quiet winter street, a wire hum",
            4: "a large empty chamber, a clock", 5: "a large room settling, seats creaking"}
 CENTER = {1: "LEGGY at x540 y1000", 2: "the pad at x540 y960", 3: "the two facades at x540 y900", 4: "LEGGY at x480 y1000", 5: "the aisle and hand at x540 y1100"}
 HERO = {
- 1: ("LEGGY + raven + pen + banner + calendar + curtain + Chugach flat", "primary LEGGY 50%, secondary the raven and pen 30%, tertiary the set 20%"),
+ 1: ("LEGGY + raven + pen + banner + calendar + Chugach flat", "primary LEGGY 50%, secondary the raven and pen 30%, tertiary the set 20%"),
  2: ("LEGGY flat + five inked sticky notes with icons", "primary the notes 50%, secondary LEGGY 40%, tertiary the stage paint 10%"),
  3: ("two facades of 100 windows + lamppost tag + raven + Chugach", "primary the lit windows 50%, secondary the tag 25%, tertiary the street 25%"),
  4: ("LEGGY + heading + raised gavel + empty dais + desks + raven", "primary LEGGY 45%, secondary the gavel 35%, tertiary the chamber 20%"),
@@ -115,9 +115,9 @@ HERO = {
 }
 PARTS = {1: 44, 2: 42, 3: 46, 4: 44, 5: 46}
 KICKS = (14,)
-CAMERA = {1: "dollyThrough", 2: "craneDown", 3: "truckAcross", 4: "truckAcross", 5: "riseWith"}
+CAMERA = {1: "dollyThrough", 2: "craneDown", 3: "truckAcross", 4: "dollyThrough", 5: "riseWith"}
 
-PALETTE = ("Wilda Marston stage at curtain time: walnut boards #6B4528, honey planks #A8743F, bottle-green velvet curtain #1E4A48, gilt fringe #D9A441, deep spruce house #22363C, "
+PALETTE = ("Wilda Marston stage at curtain time: walnut boards #6B4528, honey planks #A8743F, bottle-green velvet curtain #1F4A30, gilt fringe #D9A441, deep spruce house #22363C, "
            "canary legal pad #F6D84A, crimson margin #C8323C, royal pen #2D5BD8, spotlight ivory #FFF1C9, aisle step lights #FFC86B, "
            "five inked sticky notes jade #9EE3B5, sky #8CC7F0, coral #FF8A70, lilac #B9A3E3, persimmon #F07A1E")
 
@@ -129,13 +129,13 @@ def BOARD_HEAD(b_at, end, ad, tr):
                     "Its event page lists five discussion areas, healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights, and a goal of legislative guardrails on AI; the launch offers no bill language and no specific limits. "
                     "One JobRoute estimate puts 5.5 percent of Alaska workers in highly AI exposed jobs against 6.9 nationally (exposure, never loss). Organizers say there's a public Q and A. "
                     "Drawn on the bare stage of the theatre: LEGGY, a canary legal pad with a face, tries to look like a law with five sticky notes and no words while an Anchorage raven keeps the only pen. "
-                    "A gold seal slides off the empty page, a gavel over an empty bench has nothing to strike, and the notes pull the pad thin. The raven drops the pen into a hand raised in the seats; the nib hovers over the top line and never touches. "
+                    "A coalition banner hosts the room. On an Anchorage street two facades of 100 windows light 5 and a half and 6 and nine tenths (exposure, never loss). In the empty capitol chamber in Juneau the goal prints on the pad beside a GAIN wordmark over empty lines, a raised gavel has no text to strike, and the five notes fly to five desks so the pad stretches thin. Back in the room the lights come up and the raven drops the pen into a raised front-row hand at the stage lip, which holds it up over the pad; the pen never touches the page. "
                     "No speaker drawn or named, no bill implied, no January date, no data center beat."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end, 2),
         "fingerprint": {"pov": "macro-closeup", "motion_vector": "vertical-descent", "hero_treatment": "single-organic-hero", "layout": "single-object-void",
                         "register": "tactile-collage-paper-on-a-lit-stage", "palette": PALETTE, "camera_strategy": "dolly-through",
                         "light_story": "a warm golden spotlight from upper left on a honey stage, glowing amber footlight rims, a soft blue-hour window far left",
-                        "metaphor": "a blank legal pad with five sticky notes trying to look like a law while a raven holds the pen, until the pen lands in a hand in the audience"},
+                        "metaphor": "a blank legal pad, acted upon, while a raven carries the pen through a city street and an empty chamber to a hand raised in the room"},
         "signature_shot": 5,
         "palette": PALETTE,
         "divergence_note": ("Against the last films: 12-08 a rain harbor channel at water level in umber and pewter with a faced safe-water buoy, two piers and moored seiners; 12-07 an Anchorage dusk rooftop in plum and apricot with a drone pod on a rulebook. "
@@ -147,14 +147,14 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "hook": {"pattern": "in-medias-res", "arm": "tease",
                  "frame1": "Close on LEGGY, a canary legal pad with big eyes, alone in one spotlight on a bare walnut stage before a claret curtain, a royal-blue pen tucked under its binding and a raven's wing already entering the top of the frame, the headline burned in",
                  "headline": "5 TOPICS · NO WORDS YET", "motion_by_s": 0.6,
-                 "loopback": "Frame 1 is the raven taking the pen from LEGGY's binding; the last shot is the pen back over LEGGY's top line in a raised hand's reach, its nib hovering, the page still blank."},
+                 "loopback": "Frame 1 is the raven taking the pen from LEGGY's binding; the last shot is the pen held up in a raised front-row hand over LEGGY, the page still blank."},
         "open_loop": {"plant_t": round(b_at(1) + 0.6, 3), "pay_t": b_at(17), "plant_glow_s": 0.5, "plant_sfx": "caw",
-                      "what": "Who gets the pen? Planted when the raven snatches the pen off the blank pad; paid when the raven drops it into a hand raised in the seats and the nib hovers over the still blank page"},
-        "throughline": {"object": "the royal-blue pen", "lands_in_button": "in a raised hand in the seats, its nib hovering over LEGGY's top line, not touching",
+                      "what": "Who gets the pen? Planted when the raven snatches the pen off the blank pad; paid when the raven drops it into a raised front-row hand at the stage lip, which holds it up over the pad while the page stays blank"},
+        "throughline": {"object": "the royal-blue pen", "lands_in_button": "in a raised front-row hand at the stage lip, held up over the pad, never touching the page",
                         "states": [
                             {"at_s": b_at(1), "state": "T0 snatched from under LEGGY's binding by the raven"},
                             {"at_s": b_at(14), "state": "T1 in the raven's beak on top of the raised gavel in the chamber"},
-                            {"at_s": b_at(17), "state": "T2 dropped into a raised hand, nib over the blank top line"}]},
+                            {"at_s": b_at(17), "state": "T2 caught by a raised front-row hand and held up over the pad"}]},
         "reveals": [
             {"t": b_at(9), "type": "build-on", "what": "the fifth note lands and the five notes cover the pad, which sags one notch", "hold_s": 0.6},
             {"t": b_at(16), "type": "scale-pullback", "what": "from close on LEGGY the view reverses and pulls back over the whole dark house of seats with hands rising", "hold_s": 0.7}],

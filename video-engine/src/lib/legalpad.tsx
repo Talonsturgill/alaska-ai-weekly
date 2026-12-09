@@ -17,7 +17,7 @@ import {objectAct} from './objectact';
  *
  * Origin: the bottom centre of the pad (between the feet). Size at s=1: 380 wide, 520 tall.
  */
-export type PadEmotion = 'calm' | 'eager' | 'worried' | 'proud' | 'strained' | 'hopeful' | 'startled' | 'deflated';
+export type PadEmotion = 'calm' | 'curious' | 'eager' | 'worried' | 'proud' | 'strained' | 'hopeful' | 'startled' | 'deflated';
 
 export const PAD = {
   yellow: '#F6D84A', margin: '#C8323C', rule: '#7FA6C9', binding: '#2B2A33', ink: '#15141A', eye: '#FFFDF4', pupil: '#15141A',
@@ -36,6 +36,9 @@ export interface LegalPadProps {
   lying?: boolean;
   shadow?: boolean;
   act?: {cues: number[]; toward?: number[]; seed?: number};
+  /** shorthand for act={{cues}}: frames this hero performs on (lib/objectact.ts) */
+  cues?: number[];
+  toward?: number[];
   gain?: number;
   /** a little hop on the folded feet, 0..1 */
   hop?: number;
@@ -44,8 +47,9 @@ export interface LegalPadProps {
 
 export const LegalPad: React.FC<LegalPadProps> = ({
   f, x, y, s = 1, emotion = 'calm', look = 0, lookY = 0, sag = 0, thin = 0, flutter = 0, peek = 0, cowlick = 0, lean = 0,
-  lying = false, shadow = true, act, gain = 1, hop = 0, children,
+  lying = false, shadow = true, act: act0, cues, toward, gain = 1, hop = 0, children,
 }) => {
+  const act = act0 ?? (cues ? {cues, toward} : undefined);
   const A = act ? objectAct(f, act.cues, {toward: act.toward, seed: act.seed ?? Math.round(x), gain}) : null;
   const T = tones(PAD.yellow);
   const id = `lp${Math.round(x)}${Math.round(y)}${lying ? 'l' : 's'}`;
@@ -56,7 +60,7 @@ export const LegalPad: React.FC<LegalPadProps> = ({
   const sx = (1 + breath * 0.4 + 0.16 * tn) * (A ? A.sx : 1);
   const sy = (1 + breath - 0.08 * sg - 0.1 * tn) * (A ? A.sy : 1);
   const lift = (A ? A.lift : 0) - 26 * Math.sin(Math.PI * clamp01(hop));
-  const tilt = lean + sway + (A ? A.lean : 0);
+  const tilt = lean + sway + (A ? A.lean : 0) + clamp01(flutter) * 3.5 * Math.sin(f / 1.8);
   const W = 380, H = 520;
   const bow = 10 + 22 * sg;                                   // the page bows out under weight
   const body = `M ${-W / 2} ${-H} L ${W / 2} ${-H} Q ${W / 2 + bow * 0.3} ${-H / 2} ${W / 2} 0 L ${-W / 2} 0 Q ${-W / 2 - bow * 0.3} ${-H / 2} ${-W / 2} ${-H} Z`;
@@ -66,13 +70,13 @@ export const LegalPad: React.FC<LegalPadProps> = ({
   const wide = A ? A.wide : 0;
   const blink = (A ? A.blink : false) || ((f + Math.round(x)) % 97) < 4;
   const eyeR = 46 * (1 + 0.18 * wide + (emotion === 'startled' ? 0.16 : 0)) * (1 - 0.25 * tn);
-  const lid = blink ? 0.9 : ({worried: 0.22, strained: 0.42, deflated: 0.38, calm: 0.08, eager: 0, proud: 0.18, hopeful: 0.04, startled: 0}[emotion]) * (1 - wide);
-  const browTilt = ({worried: 16, strained: 22, deflated: 12, calm: 0, eager: -8, proud: -12, hopeful: -10, startled: -16}[emotion]) + (A ? A.brow : 0);
+  const lid = blink ? 0.9 : ({worried: 0.22, strained: 0.42, deflated: 0.38, calm: 0.08, curious: 0.04, eager: 0, proud: 0.18, hopeful: 0.04, startled: 0}[emotion]) * (1 - wide);
+  const browTilt = ({worried: 16, strained: 22, deflated: 12, calm: 0, curious: -6, eager: -8, proud: -12, hopeful: -10, startled: -16}[emotion]) + (A ? A.brow : 0);
   const eyeY = -H + 118;
   const cow = clamp01(cowlick);
   const fl = clamp01(flutter);
   const pk = clamp01(peek);
-  const flap = fl * (8 * Math.sin(f / 2.1) + 6) + pk * 70;   // top sheet lift, degrees about the binding
+  const flap = pk * 70;   // top sheet lift, degrees about the binding
   const eye = (ex: number, side: 1 | -1) => (
     <g transform={`translate(${ex} ${eyeY})`}>
       <ellipse rx={eyeR} ry={eyeR * 1.08} fill={PAD.eye} stroke={PAD.ink} strokeWidth={6} />
@@ -91,7 +95,7 @@ export const LegalPad: React.FC<LegalPadProps> = ({
       <defs>
         <clipPath id={`${id}eye`}><ellipse cx={0} cy={0} rx={eyeR + 2} ry={eyeR * 1.1 + 2} /></clipPath>
         <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="0.3">
-          <stop offset="0" stopColor={T.hi} />
+          <stop offset="0" stopColor={T.key} />
           <stop offset="0.45" stopColor={T.base} />
           <stop offset="1" stopColor={T.shade} />
         </linearGradient>
@@ -128,13 +132,13 @@ export const LegalPad: React.FC<LegalPadProps> = ({
         {/* the top sheet lifting about the binding (flutter / peek) */}
         {flap > 0.5 && (
           <g transform={`translate(0 ${-H + 18}) scale(1 ${Math.cos((Math.min(flap, 85) * Math.PI) / 180)})`}>
-            <path d={`M ${-W / 2 + 4} 0 L ${W / 2 - 4} 0 L ${W / 2 - 4} ${H * 0.55} Q 0 ${H * 0.6} ${-W / 2 + 4} ${H * 0.55} Z`}
-              fill={T.hi} stroke={PAD.ink} strokeWidth={5} opacity={0.92} />
+            <path d={`M ${-W / 2 + 4} 0 L ${W / 2 - 4} 0 L ${W / 2 - 4} ${H * 0.32} Q 0 ${H * 0.36} ${-W / 2 + 4} ${H * 0.32} Z`}
+              fill={T.key} stroke={PAD.ink} strokeWidth={5} opacity={0.92} />
           </g>
         )}
         {/* the dog-eared cowlick, top right */}
         <g transform={`translate(${W / 2 - 4} ${-H + 18}) rotate(${-12 + 70 * cow + 6 * Math.sin(f / 13)})`}>
-          <path d="M 0 0 L -66 0 L 0 62 Z" fill={T.hi} stroke={PAD.ink} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M 0 0 L -66 0 L 0 62 Z" fill={T.key} stroke={PAD.ink} strokeWidth={6} strokeLinejoin="round" />
           <path d="M -6 6 L -48 6 L -6 46 Z" fill={T.shade} opacity={0.4} />
         </g>
         {children}
