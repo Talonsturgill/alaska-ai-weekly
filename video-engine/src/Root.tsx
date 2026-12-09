@@ -110,6 +110,7 @@ import {Ep1205, ep1205Schema} from './Ep1205';
 import {Ep1206, ep1206Schema} from './Ep1206';
 import {Ep1207, ep1207Schema} from './Ep1207';
 import {Ep1208, ep1208Schema} from './Ep1208';
+import {Ep1209, ep1209Schema} from './Ep1209';
 import {ResearchAssetLook0912} from './ResearchAssetLook0912';
 import {FlightCrateLook} from './FlightCrateLook';
 import { EvidenceLook } from './EvidenceLook';
@@ -224,6 +225,10 @@ export const RemotionRoot: React.FC = () => {
         component={Ep1207} durationInFrames={2090}
         fps={30} width={1080} height={1920} schema={ep1207Schema} defaultProps={{captions: []}}
         calculateMetadata={({props})=>({durationInFrames:(props as {total?:number}).total??2090})}/>
+      <Composition id="Dispatch1209"
+        component={Ep1209} durationInFrames={1700}
+        fps={30} width={1080} height={1920} schema={ep1209Schema} defaultProps={{captions: []}}
+        calculateMetadata={({props})=>({durationInFrames:(props as {total?:number}).total??1700})}/>
       <Composition id="Dispatch1208"
         component={Ep1208} durationInFrames={1661}
         fps={30} width={1080} height={1920} schema={ep1208Schema} defaultProps={{captions: []}}

@@ -1,0 +1,19 @@
+{
+ "thesis": "GAIN opens on December 10th with five discussion areas and a stated goal but no bill language yet, so the Anchorage town hall is the point where Alaskans can still shape what an AI bill covers before the Legislature convenes in January.",
+ "falsifiability": "False if GAIN already has bill text, a specific limit or a named sponsor before December 10th, or if the event is presentation only with no public input. c8 (no bill language, no specific limits) and c9 (a public Q and A) say otherwise.",
+ "one_point": "The bill hasn't been written yet, and that makes the kickoff a real opening to shape it, not a finished demand.",
+ "proof_fact": "c8",
+ "supporting_facts": ["c4 the five discussion areas in their exact order and words", "c10 the ask is for lawmakers when the Legislature convenes in January", "c9 a public Q and A and remarks from health care and transportation workers"],
+ "stakes_graft": "c11, c12 (from analyst B) one context beat, JobRoute puts Alaska's high-exposure share at 5.5 percent against 6.9 nationally, framed as time to draft carefully, never as job loss and never as a reason the concern is overblown",
+ "fair_counterpoint": "Lawmakers vote on text, not topics. Five broad areas this close to a session could spread effort thin and leave nothing specific enough to pass, so the window is only worth something if the room narrows the list into language.",
+ "valence": "curious",
+ "valence_defense": "Nothing is written yet, so neither celebration nor alarm is earned. The goal is treated with respect and the missing text as an opening for Alaskans, not a flaw. Recent stances ran celebratory, mixed, mixed, curious.",
+ "who_it_serves": "Alaskans deciding whether to show up December 10th or follow the January session, the health care and transportation workers whose input comes before any text exists, lawmakers and staff, and Alaska AI builders and employers who can still argue for workable rules while nothing is drafted.",
+ "peg": "December 10th kickoff town hall, the new governor's first week (c14)",
+ "wording_rules": ["c8 says the launch offers no bill language, never that no bill will exist", "never an exact January date", "5.5 percent is exposure per JobRoute, never job loss", "no named person is a speaker", "the five areas in the page's order and words", "no data center absence beat"],
+ "cross_challenge": "One cross-challenge round read all three. B's numbers are solid but its thesis answers the coalition's 'before it becomes too late' with a statewide average that covers one of five areas, a polite brush-off to labor, so it survives as one context beat. C's agenda reading is vivid but its clinic, road, price tag framing claims deployment no source carries, and its data center absence beat argues from silence in a discussion list and sets up a fight no source reports. A is supported by c8, c9, c10 and reads the missing text as the opening rather than a failure.",
+ "runner_up": [
+  {"angle": "C agenda map plus data center absence", "why_lost": "deployment claims the facts don't carry, absence argued from a discussion list; the five areas are grafted into A"},
+  {"angle": "B early ask not an emergency", "why_lost": "plays down labor's stated urgency with an average that measures exposure, not loss; kept as one context beat"}
+ ]
+}

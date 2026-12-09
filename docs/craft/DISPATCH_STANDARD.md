@@ -1035,3 +1035,11 @@ Whole-mix loudness is not a voice-to-background measurement.
 - A reach has to end on the thing it touches. Place the tag at the hand's reach pose, not the hand near the tag.
 - An attribution line on a sign resolves only once the whole sign is inside the frame. A camera travel that cuts "PER THE PETERSBURG PILOT" to "PILO" loses the credit.
 - A crossing creature (a gull) flies in empty sky or empty water, clear of every label, sign and board, for its whole path.
+
+### 2026-12-09 panel findings, knowable in advance ("The Pen")
+- **A lib prop's default strings ship.** KraftTag's `blank` and `smudge` faces print DESTINATION whatever the story; a tag that must read the film's own words is drawn locally or uses a face that takes `label`.
+- **A plate over a pushed-in hero lands on its face.** A lower-third plate at y 1265 crosses the hero's eyes when the camera pushes toward something above it; on a push, plan where the hero's face lands on screen and move the plate or the hero, every judge named it.
+- **Two-line labels on small props trip label_footprint as two plates.** Wrap the label group in `data-overlap="ok"` and size it to the source's exact words; shortened labels (DRIVERLESS, KIDS) fail a claim that says "these exact words".
+- **An offset rim copy reads as a ghost outline.** A lighter copy of a silhouette drawn a few px off its twin looks like a double exposure; rim a flat silhouette with a same-centre slightly larger copy or a stroke.
+- **Fades over the hero read as type on character.** A plate retiring by opacity across the hero's silhouette was named on both rounds; retire it before the hero settles or keep plates off the silhouette.
+- **A closed lid is not an empty disc.** LegalPad's blink drew a pad-coloured disc; all three judges read hollow sockets. Draw a lash line and a darker lid, hold 2 to 3 frames.

@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 1,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.982,
+    "heard": "Five topics, no bill language yet. A new Alaska coalition, Guard Rails for AI now, holds its kickoff town hall December 10th. It lists healthcare, driverless vehicles, surveillance pricing, children's mental health, and workers' rights. Job route estimates 5.5% of Alaska workers hold highly AI-exposed jobs, 6.9 nationally. The coalition's stated goal is passing legislative guardrails on AI. But lawmakers vote on text, not topics, so 5 could spread thin. Organizers say there's a public Q&A, so the room speaks before any bill does.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.033,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 3.99,
+        "voiced_frac": 0.51,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 45.0,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 45.0,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 1 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (2 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 12,
+    "seconds": 7.66,
+    "runtime_s": 44.52,
+    "share": 0.1721,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 0.94
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.978,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.982,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.978,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

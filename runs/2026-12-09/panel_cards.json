@@ -1,0 +1,193 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 6.5,
+   "Color & grade": 7.0,
+   "Typography & captions": 7.0,
+   "Sound design & mix": 7.5,
+   "VO\u2013illustration sync & entertainment": 7.0,
+   "Accuracy & sourcing": 7.5,
+   "Alaska authenticity & cultural respect": 7.5,
+   "Writing & post quality": 7.0
+  },
+  "weighted": 7.09,
+  "concrete_defects": [
+   {
+    "t": "34.0-35.9",
+    "shot": "S4",
+    "defect": "LAWMAKERS plate across LEGGY's eyes; LEGGY cut by the left edge",
+    "fix": "move the plate, pull the pad right"
+   },
+   {
+    "t": "28.4-31.5",
+    "shot": "S4",
+    "defect": "raven wingtip sliver parked on the right edge",
+    "fix": "hold it off-frame until a clean entrance"
+   },
+   {
+    "t": "42.8-44.5",
+    "shot": "S5",
+    "defect": "crowd hands flat, catch never closes into a grip",
+    "fix": "shade the lit hand, close the fingers on the pen"
+   },
+   {
+    "t": "19.3-27.9",
+    "shot": "S3",
+    "defect": "snow dot reads as a period after US; cars static",
+    "fix": "snow behind the label plates; an exhaust puff"
+   },
+   {
+    "t": "10.5",
+    "shot": "S1",
+    "defect": "blank eyelid discs mid-blink",
+    "fix": "shorter closed-lid hold or a lash line"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.5,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.5,
+   "VO\u2013illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 8.0,
+   "Writing & post quality": 7.5
+  },
+  "weighted": 7.45,
+  "concrete_defects": [
+   {
+    "t": "35.7",
+    "shot": 4,
+    "defect": "LAWMAKERS plate across LEGGY's eyes, LEGGY cropped left",
+    "fix": "lift the plate, pull LEGGY right"
+   },
+   {
+    "t": "33.9-35.9",
+    "shot": 4,
+    "defect": "gavel barely moves in its own strip",
+    "fix": "8 to 12 degrees of lift and quiver with a hitch before 'text'"
+   },
+   {
+    "t": "2.1",
+    "shot": 1,
+    "defect": "raven silhouette falls apart mid-flight",
+    "fix": "extended-wing pose with primaries and a rim"
+   },
+   {
+    "t": "31.5-39.9",
+    "shot": 4,
+    "defect": "desks plainer than the gavel and LEGGY",
+    "fix": "top highlight, front shade, grain, contact shadow"
+   },
+   {
+    "t": "44.1",
+    "shot": 5,
+    "defect": "flat mitten hands; the sconce reads as a cup",
+    "fix": "rim-light the hands; a floor microphone for the Q&A"
+   },
+   {
+    "t": "46.0-56.8",
+    "shot": "credits",
+    "defect": "static credits about 11 s",
+    "fix": "4 to 5 s"
+   },
+   {
+    "t": "26.5",
+    "shot": 3,
+    "defect": "caption 6.9 nationally has no unit",
+    "fix": "percent in the VO or the caption"
+   },
+   {
+    "t": "10.5",
+    "shot": 1,
+    "defect": "the prop clock reads about 8:15",
+    "fix": "6:00 as the calendar lands"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 7.5,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.0,
+   "Alaska authenticity & cultural respect": 7.5,
+   "Writing & post quality": 7.5
+  },
+  "weighted": 7.32,
+  "concrete_defects": [
+   {
+    "t": "44.99-56.8",
+    "shot": "credits",
+    "defect": "about 12 s static credits",
+    "fix": "3 to 4 s or animate under the card"
+   },
+   {
+    "t": "10.5, 18.9, 31.5-35.9, 43.0",
+    "shot": "1, 2, 4, 5",
+    "defect": "closed eye drawn as an empty yellow disc",
+    "fix": "lash line and a darker lid, 2 to 3 frame hold"
+   },
+   {
+    "t": "35.7",
+    "shot": "4",
+    "defect": "LAWMAKERS plate across LEGGY's eyes, cropped left",
+    "fix": "re-anchor above the binding or frame LEGGY lower"
+   },
+   {
+    "t": "2.1, 6.3, 23.1",
+    "shot": "1, 3",
+    "defect": "raven less finished than the props",
+    "fix": "tapered beak, cool rim, separated wing"
+   },
+   {
+    "t": "27.3",
+    "shot": "3",
+    "defect": "US grid reads closer to 5.1 in the sampled frame",
+    "fix": "settle on 6 full and one 90 percent window before 26.52 s"
+   },
+   {
+    "t": "14.7",
+    "shot": "2",
+    "defect": "ghosted SURVEILLANCE PRICING behind the pad",
+    "fix": "finish the fade or clip it"
+   },
+   {
+    "t": "31.5",
+    "shot": "4",
+    "defect": "raven tail fragment at the right edge",
+    "fix": "enter whole"
+   },
+   {
+    "t": "26.52",
+    "shot": "3",
+    "defect": "6.9 nationally has no unit",
+    "fix": "6.9 percent nationally"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "LAWMAKERS plate across LEGGY's eyes during the S4 push (all three)",
+  "12.3 s credits hold (owner floor)",
+  "closed-eye lid drawn as a blank disc",
+  "raven finish below the props",
+  "6.9 nationally caption has no unit",
+  "gavel motion small in its own strip"
+ ]
+}

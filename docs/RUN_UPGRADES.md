@@ -4241,3 +4241,6 @@ Digest: 14 films, 42 cards, Motion the lowest axis on 33 of 42. Shipped and veri
 - A Gemini 402 is final on the first call and vo_synth_gemini falls back to edge-tts itself; the email credits the voice from vo_report.backend (gemini-tts-402-fallback).
 - build_evidence is importable without a board, so the clock tests are hermetic.
 - Verified by the orchestrator, every listed command exit 0; full suite 340 passed, 2 failing on unchanged main and queued (red-tests-on-main). Escalated to the owner, unchanged: the credits floor and the Gate 0 round cap.
+
+## 2026-12-09 "The Pen" (Guardrails for AI Now kickoff town hall)
+Shipped: a 58.8 s film (voice 44.5 s, Gemini Sulafat), hero LegalPad (net-new, lib/legalpad.tsx), Monkeys Spinning Monkeys. Panel round 4 median 7.32 (7.09, 7.45, 7.32), bar 7.0, no hard blockers; seat j1 ran 6.88, 6.91, 7.09 before the full panel. Gate 0: 0B four rounds, 0C three, 0D four, 0E two, 0F three. Caption capped at round 5 at 8.30 (bar 8.5). In-run fixes: LegalPad flap opacity, local JobRoute tag (KraftTag prints DESTINATION), plate and footprint fixes. Queued: gate0-critic-rounds (repeat 20), static-credits-dead-tail (repeat 4), kraft-tag-blank-face-destination, coverage-fresh-leads-misdated, legalpad-flap-ghost.

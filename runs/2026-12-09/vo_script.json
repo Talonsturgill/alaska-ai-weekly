@@ -1,0 +1,84 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Five topics. No bill language yet.",
+   "claims": [
+    "c4",
+    "c8"
+   ]
+  },
+  {
+   "idx": 1,
+   "text": "A new Alaska coalition, Guardrails for AI Now, holds its kickoff town hall December tenth.",
+   "claims": [
+    "c1",
+    "c5"
+   ]
+  },
+  {
+   "idx": 2,
+   "text": "It lists healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+   "claims": [
+    "c4"
+   ]
+  },
+  {
+   "idx": 3,
+   "text": "JobRoute estimates five point five percent of Alaska workers hold highly AI exposed jobs, six point nine nationally.",
+   "claims": [
+    "c11",
+    "c12"
+   ]
+  },
+  {
+   "idx": 4,
+   "text": "The coalition's stated goal is passing legislative guardrails on AI.",
+   "claims": [
+    "c6"
+   ]
+  },
+  {
+   "idx": 5,
+   "text": "But lawmakers vote on text, not topics, so five could spread thin.",
+   "claims": [
+    "narration"
+   ]
+  },
+  {
+   "idx": 6,
+   "text": "Organizers say there's a public Q and A, so the room speaks before any bill does.",
+   "claims": [
+    "c9",
+    "c8"
+   ]
+  }
+ ],
+ "caption_fixups": {
+  "Five topics": "5 topics",
+  "five topics": "5 topics",
+  "five point five percent": "5.5 percent",
+  "six point nine": "6.9",
+  "December tenth": "December 10th",
+  "Q and A": "Q&A"
+ },
+ "caption_split_after": [
+  "Guardrails for AI Now,",
+  "children's mental health",
+  "Organizers say",
+  "not topics,",
+  "JobRoute estimates",
+  "Alaska workers",
+  "exposed jobs,",
+  "public Q and A,"
+ ],
+ "caption_quotes": [],
+ "pause_after": {
+  "0": 0.3,
+  "1": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.3,
+  "5": 0.3
+ }
+}
