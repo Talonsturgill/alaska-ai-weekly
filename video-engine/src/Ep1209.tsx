@@ -14,7 +14,6 @@ import {LegalPad, PAD} from './lib/legalpad';
 import {Raven} from './lib/fauna';
 import {RaisedGavel} from './lib/auction';
 import {HandSil} from './lib/stack';
-import {KraftTag} from './lib/grocer';
 import {TearCalendar} from './lib/canary';
 import {WallClock} from './lib/fiber';
 import {plateSeq} from './lib/plateseq';
@@ -167,7 +166,7 @@ const Note: React.FC<{f: number; at: number; x: number; y: number; rot: number; 
   const xx = lerp(x, fx, fly), yy = lerp(y, fy, fly);
   const sc = s * (1 + 0.6 * drop) * (1 - 0.35 * fly);
   const curl = 10 + 6 * Math.sin(f / 17 + x);
-  const w = monoW(label, 15) + 16;
+  const w = monoW(label, 12) + 14;
   return (
     <g transform={`translate(${xx} ${yy}) rotate(${rot + 30 * drop}) scale(${sc * (2 - sq)} ${sc * sq})`} opacity={Math.min(1, k * 2)}>
       <rect x={-75 + 14 + 26 * drop} y={-75 + 18 + 30 * drop} width={150} height={150} rx={6} fill="#000" opacity={0.45 - 0.25 * drop} />
@@ -177,7 +176,7 @@ const Note: React.FC<{f: number; at: number; x: number; y: number; rot: number; 
       <g transform="translate(0 -8) scale(0.95)"><NoteIcon k={icon} /></g>
       {!bare && <g transform="translate(0 56)">
         <rect x={-w / 2} y={-12} width={w} height={22} rx={4} fill="#FFFDF4" stroke={INK} strokeWidth={2.5} />
-        <text x={0} y={5} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={INK}>{label}</text>
+        <text x={0} y={4} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={12} fill={INK}>{label}</text>
       </g>}
     </g>
   );
@@ -185,9 +184,9 @@ const Note: React.FC<{f: number; at: number; x: number; y: number; rot: number; 
 const NOTES: {col: string; icon: Icon; label: string}[] = [
   {col: C.jade, icon: 'stethoscope', label: 'HEALTHCARE'},
   {col: C.sky, icon: 'wheel', label: 'DRIVERLESS'},
-  {col: C.coral, icon: 'tag', label: 'PRICING'},
-  {col: C.lilac, icon: 'house', label: 'KIDS'},
-  {col: C.persimmon, icon: 'hat', label: 'WORKERS'},
+  {col: C.coral, icon: 'tag', label: 'SURVEILLANCE'},
+  {col: C.lilac, icon: 'house', label: "KIDS' MENTAL HEALTH"},
+  {col: C.persimmon, icon: 'hat', label: "WORKERS' RIGHTS"},
 ];
 
 /** the stage set: walnut floor in perspective, bottle-green velvet, gold fringe, the painted Chugach flat, footlights. */
@@ -204,7 +203,6 @@ const StageSet: React.FC<{f: number; pool?: number; banner?: number; bannerY?: n
         <path d="M 150 900 Q 400 860 640 890 T 930 880 L 930 980 L 150 980 Z" fill="#2A3B5C" />
         {Array.from({length: 22}, (_, i) => (<path key={i} d={`M ${170 + i * 35} 975 l 14 -46 l 14 46 Z`} fill="#1E2D45" stroke={INK} strokeWidth={2} />))}
         <rect x={150} y={420} width={780} height={560} fill="url(#wash)" opacity={0.25} />
-        <text x={914} y={968} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={16} fill="#E6ECF4" opacity={0.7}>PAINTED FLAT</text>
       </g>
       {/* the curtains, true bottle green with warm fold highlights where the spot spills */}
       {[-1, 1].map((side) => (
@@ -274,9 +272,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const T1 = [t1, t2, t19, t3, t4];
   return (
     <Frame p={p} cam={cam} bg={C.houseD} grade={{warmth: 0.05, vignette: 0.2}} overlay={<>
-      <Plate x={540} text="5 TOPICS · NO WORDS YET" y={560} size={48} tone="hot" p={f < t19 - 8 ? 1 - clamp01((f - t19 + 14) / 6) : 0} />
-      <Plate x={540} y={1265} size={34} tone="plate" text="5 TOPICS" p={plateSeq(f, T1, 0)} />
-      <Plate x={540} y={1265} size={34} tone="plate" text="NO BILL LANGUAGE YET" p={plateSeq(f, T1, 1)} />
+      <Plate x={540} text="5 TOPICS · NO BILL TEXT YET" y={560} size={48} tone="hot" p={f < t19 - 8 ? 1 - clamp01((f - t19 + 14) / 6) : 0} />
       <Plate x={540} y={1265} size={34} tone="plate" text="A NEW ALASKA COALITION" p={plateSeq(f, T1, 2)} />
       <Plate x={540} y={1265} size={34} tone="dark" text="GUARDRAILS FOR AI NOW · GAIN" p={plateSeq(f, T1, 3)} />
       <Plate x={540} y={1265} size={34} tone="hot" text="KICKOFF TOWN HALL · DECEMBER 10TH" p={plateSeq(f, T1, 4)} />
@@ -288,17 +284,19 @@ const S1: React.FC<SceneProps> = ({p}) => {
         <g><rect x={540 - (monoW("WILDA MARSTON THEATRE · ANCHORAGE", 17) + 40) / 2} y={1514} width={monoW("WILDA MARSTON THEATRE · ANCHORAGE", 17) + 40} height={40} rx={6} fill={C.ink} stroke={C.fringe} strokeWidth={3} /><text x={540} y={1540} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill={C.cream}>WILDA MARSTON THEATRE · ANCHORAGE</text></g>
         {/* the proscenium calendar and clock */}
         <g opacity={easeIO(f, t4 - 30, 20)}>
-          <TearCalendar f={f} x={880} y={800} s={0.55} top={'NOV 30'} under={'DEC 10'} torn={torn} seed={3} />
+          <TearCalendar f={f} x={880} y={800} s={0.55} top={'NOV 30'} under={'DEC 10TH'} torn={torn} seed={3} />
           <WallClock x={200} y={800} s={0.42} f={f} hand={hand} />
         </g>
         <HeldTravel f={f} x={300} y={640} w={480} h={620} mode="shadow" seed={4}>
-          <LegalPad f={f} x={540} y={1240} s={1.02} emotion={f < snatch ? 'calm' : f < t2 - 4 ? 'startled' : f < t3 - 4 ? 'worried' : 'eager'}
+          <LegalPad f={f} x={540} y={1180} s={1.02} emotion={f < snatch ? 'calm' : f < t2 - 4 ? 'startled' : f < t3 - 4 ? 'worried' : 'eager'}
             look={lookX} lookY={lookY} peek={peek} flutter={f > snatch - 4 && f < snatch + 26 ? 1 : 0} cowlick={f > snatch && f < t3 ? 1 : 0.1}
-            cues={[snatch, t2, t3, t4]} toward={[1, 0, -0.2, 1]} />
+            cues={[snatch, t2, t3, t4]} toward={[1, 0, -0.2, 1]}>
+            <g opacity={1 - easeIO(f, t3, 20)}>{[-120, -60, 0, 60, 120].map((dx, i) => <rect key={i} x={dx - 26} y={-150 + (i % 2) * 18} width={52} height={52} rx={4} fill="none" stroke={INK} strokeWidth={3} strokeDasharray="8 6" opacity={0.75} />)}</g>
+          </LegalPad>
         </HeldTravel>
         {/* the pen: tucked under the binding until the snatch, then in the raven's beak */}
-        {f < snatch ? <Pen x={640} y={712} rot={-28} s={0.8} /> : <Pen x={rx + 38 * facing} y={ry + 10} rot={facing > 0 ? 60 : -40} s={0.55} />}
-        <Raven x={rx} y={ry} scale={1.25} f={f} facing={facing} mode={perched ? 'perch' : 'fly'} />
+        {f < snatch ? <Pen x={640} y={652} rot={-28} s={0.8} /> : <Pen x={rx + 38 * facing} y={ry + 10} rot={facing > 0 ? 60 : -40} s={0.55} />}
+        <Raven x={rx} y={ry} scale={1.55} f={f} facing={facing} mode={perched ? 'perch' : 'fly'} />
       </SVG>
     </Frame>
   );
@@ -309,10 +307,10 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t = [b(5), b(6), b(7), b(8), b(9)];
   const sag = easeIO(f, t[4], 10);
-  const pos = [[372, 820, -8], [544, 800, 7], [716, 822, -5], [630, 1040, 9], [458, 1044, -6]];
+  const pos = [[372, 940, -8], [544, 930, 7], [716, 942, -5], [458, 1080, 9], [630, 1084, -6]];
   const cam = (fr: number): Cam => ({z: 1.06 - 0.05 * easeIO(fr, 0, dur), fx: 540, fy: 960});
   return (
-    <Frame p={p} cam={cam} bg={C.paint} grade={{warmth: 0.03, vignette: 0.22}} overlay={<>
+    <Frame p={p} cam={cam} bg={C.walnut} grade={{warmth: 0.05, vignette: 0.3}} overlay={<>
       <Plate x={540} y={1265} size={34} tone="plate" text="HEALTHCARE" p={plateSeq(f, t, 0)} />
       <Plate x={540} y={1265} size={34} tone="plate" text="DRIVERLESS VEHICLES" p={plateSeq(f, t, 1)} />
       <Plate x={540} y={1265} size={34} tone="plate" text="SURVEILLANCE PRICING" p={plateSeq(f, t, 2)} />
@@ -320,13 +318,13 @@ const S2: React.FC<SceneProps> = ({p}) => {
       <Plate x={540} y={1265} size={34} tone="hot" text="WORKERS' RIGHTS" p={plateSeq(f, t, 4)} />
     </>}>
       <SVG>
-        <rect x={0} y={0} width={1080} height={1920} fill={C.paint} data-band="ok" />
+        <rect x={0} y={0} width={1080} height={1920} fill={C.walnut} data-band="ok" />
+        {Array.from({length: 24}, (_, i) => <rect key={i} x={0} y={i * 80} width={1080} height={78} fill={i % 2 ? "#6B4528" : "#734B2C"} stroke="#4E321C" strokeWidth={3} data-band="ok" />)}
+        <ellipse cx={540} cy={920} rx={520} ry={600} fill={C.cream} opacity={0.22} />
+        <ellipse cx={540} cy={920} rx={360} ry={430} fill={C.cream} opacity={0.12} />
         {/* walnut board edges at the margins, gaffer tape, scuffs */}
-        <rect x={0} y={0} width={1080} height={330} fill={C.walnut} /><rect x={0} y={1590} width={1080} height={330} fill={C.walnut} />
-        {Array.from({length: 8}, (_, i) => <line key={i} x1={0} y1={40 * i} x2={1080} y2={40 * i} stroke="#4E321C" strokeWidth={3} />)}
-        <rect x={0} y={330} width={1080} height={10} fill={INK} /><rect x={0} y={1580} width={1080} height={10} fill={INK} />
         <path d="M 170 420 l 70 0 M 205 385 l 0 70 M 860 1480 l 70 0 M 895 1445 l 0 70" stroke="#E6DCC6" strokeWidth={9} opacity={0.6} />
-        {Array.from({length: 26}, (_, i) => <circle key={i} cx={100 + h01(i, 2) * 880} cy={360 + h01(i, 5) * 1200} r={2 + 3 * h01(i, 7)} fill="#2E2E36" />)}
+        {Array.from({length: 9}, (_, i) => <ellipse key={i} cx={80 + i * 115} cy={1880} rx={70} ry={26} fill={C.step} opacity={0.35} />)}
         {/* the raking key from upper left: a long hard shadow under the pad */}
         <rect x={330} y={600} width={460} height={640} rx={16} fill="#000" opacity={0.55} transform="translate(30 36)" />
         <HeldTravel f={f} x={300} y={540} w={480} h={700} mode="sweep" seed={8}>
@@ -377,7 +375,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t18 = b(18), t10 = b(10), t20 = b(20), t11 = b(11);
   const gust = clamp01((f - t20 + 4) / 30) * (1 - clamp01((f - t20 - 40) / 30));
-  const flip = 0.5 * easeIO(f, t18 - 4, 9) + 0.5 * easeIO(f, t20 - 4, 9);
+  const flip = easeIO(f, t20 - 4, 9);
+  const drop = easeIO(f, t18 - 4, 9);
   const cam = (fr: number): Cam => ({z: 1.04, fx: 520 + 60 * easeIO(fr, 0, dur), fy: 960});
   const T3 = [t18, t10, t11];
   return (
@@ -391,30 +390,39 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <rect x={-100} y={0} width={1280} height={900} fill="url(#bh)" />
         <path d="M -100 640 L 60 520 L 160 580 L 300 450 L 420 560 L 540 480 L 680 400 L 800 520 L 940 470 L 1180 600 L 1180 900 L -100 900 Z" fill="#1A2433" stroke={INK} strokeWidth={4} />
         <path d="M 280 470 L 300 450 L 322 474 Z M 660 420 L 680 400 L 704 428 Z M 920 488 L 940 470 L 962 492 Z" fill="#C9D6E3" />
-        <HeldTravel f={f} x={40} y={560} w={1020} h={880} mode="shadow" seed={21}>
-        <Facade f={f} x={40} y={560} w={470} h={880} fill="#4A5563" sign="ALASKA" lit={ALASKA_LIT} part={46} partK={0.5} at={t10} partAt={t10 + 26} />
-        <Facade f={f} x={590} y={560} w={470} h={880} fill="#A9A69E" sign="US" lit={US_LIT} part={74} partK={0.9} at={t11} partAt={t11 + 30} />
+        <HeldTravel f={f} x={40} y={470} w={1020} h={760} mode="shadow" seed={21}>
+        <Facade f={f} x={40} y={470} w={470} h={760} fill="#4A5563" sign="ALASKA" lit={ALASKA_LIT} part={46} partK={0.5} at={t10} partAt={t10 + 26} />
+        <Facade f={f} x={590} y={470} w={470} h={760} fill="#A9A69E" sign="US" lit={US_LIT} part={74} partK={0.9} at={t11} partAt={t11 + 30} />
         </HeldTravel>
         {/* the worker silhouette who keeps working in a lit window */}
         <g opacity={clamp01((f - t10 - 10) / 8)}>
-          <circle cx={40 + 20 + 2 * 45 + 22} cy={560 + 96 + 1 * 76 + 30} r={9} fill="#3A3A44" />
-          <rect x={40 + 20 + 2 * 45 + 10} y={560 + 96 + 1 * 76 + 40} width={24} height={20} rx={4} fill="#3A3A44" transform={`rotate(${4 * Math.sin(f / 9)} ${40 + 20 + 2 * 45 + 22} ${560 + 96 + 76 + 50})`} />
+          <circle cx={40 + 20 + 2 * 43 + 21} cy={470 + 96 + 1 * 64 + 26} r={9} fill="#3A3A44" />
+          <rect x={40 + 20 + 2 * 43 + 9} y={470 + 96 + 1 * 64 + 34} width={24} height={20} rx={4} fill="#3A3A44" transform={`rotate(${4 * Math.sin(f / 9)} ${40 + 20 + 2 * 45 + 22} ${560 + 96 + 76 + 50})`} />
         </g>
         {/* snowy sidewalk and street */}
-        <rect x={-100} y={1440} width={1280} height={480} fill="#C9D3DE" stroke={INK} strokeWidth={5} data-band="ok" />
-        <rect x={-100} y={1600} width={1280} height={320} fill="#5A6578" />
-        <ellipse cx={540} cy={1470} rx={180} ry={34} fill="#E6EEF5" opacity={0.5} />
+        <rect x={-100} y={1230} width={1280} height={690} fill="#C9D3DE" stroke={INK} strokeWidth={5} data-band="ok" />
+        <rect x={-100} y={1560} width={1280} height={360} fill="#5A6578" data-band="ok" />
+        {[[-20, 1600, "#7A4A3A"], [330, 1620, "#3E5A73"], [700, 1600, "#5E7A5A"]].map(([x, y, col], i) => (<g key={i}><rect x={Number(x)} y={Number(y)} width={300} height={110} rx={30} fill={String(col)} stroke={INK} strokeWidth={5} /><rect x={Number(x) + 40} y={Number(y) - 50} width={200} height={70} rx={20} fill={String(col)} stroke={INK} strokeWidth={5} /><rect x={Number(x) + 30} y={Number(y) - 60} width={220} height={24} rx={12} fill={C.snow} stroke={INK} strokeWidth={3} /><circle cx={Number(x) + 70} cy={Number(y) + 110} r={30} fill="#14181D" stroke={INK} strokeWidth={4} /><circle cx={Number(x) + 230} cy={Number(y) + 110} r={30} fill="#14181D" stroke={INK} strokeWidth={4} /><rect x={Number(x) + 60} y={Number(y) - 40} width={70} height={44} rx={6} fill="#9FB4C8" opacity={0.8} /><rect x={Number(x) + 150} y={Number(y) - 40} width={70} height={44} rx={6} fill="#9FB4C8" opacity={0.8} /></g>))}
+        <rect x={-100} y={1740} width={1280} height={40} fill={C.snow} opacity={0.6} />
+        <ellipse cx={540} cy={1250} rx={180} ry={30} fill="#E6EEF5" opacity={0.5} />
         {/* the lamppost with the JobRoute tag and the raven against the sky band */}
-        <rect x={528} y={380} width={24} height={1080} fill="#3E4652" stroke={INK} strokeWidth={5} data-band="ok" />
-        <path d="M 540 390 Q 540 340 600 340 L 640 340" stroke="#3E4652" strokeWidth={18} fill="none" />
-        <rect x={610} y={340} width={70} height={26} rx={6} fill="#E6EEF5" stroke={INK} strokeWidth={4} />
-        <ellipse cx={645} cy={372} rx={60} ry={14} fill="#E6EEF5" opacity={0.35} />
-        <g transform={`rotate(${gust * 18} 552 560)`}>
-          <HeldProp f={f} px={552} py={560} w={240} h={180} seed={23} kind="hang" sheen={0}>
-          <KraftTag x={552} y={560} f={f} scale={0.8} spin={flip} front="blank" back="blank" frontLabel="JOBROUTE" backLabel="EXPOSURE," backLabel2="NOT LOSS" w={300} h={160} />
+        <rect x={528} y={330} width={24} height={920} fill="#3E4652" stroke={INK} strokeWidth={5} />
+        <path d="M 540 340 Q 540 290 600 290 L 640 290" stroke="#3E4652" strokeWidth={18} fill="none" />
+        <rect x={610} y={290} width={70} height={26} rx={6} fill="#E6EEF5" stroke={INK} strokeWidth={4} />
+        <ellipse cx={645} cy={322} rx={60} ry={14} fill="#E6EEF5" opacity={0.35} />
+        <g transform={`translate(0 ${-140 * (1 - drop)}) rotate(${gust * 14 + 25 * (1 - drop)} 400 330)`} opacity={drop}>
+          <HeldProp f={f} px={400} py={330} w={230} h={130} seed={23} kind="hang" sheen={0}>
+            <path d="M 528 330 L 400 330 L 400 352" stroke={INK} strokeWidth={4} fill="none" />
+            {(() => { const sx = Math.cos(flip * Math.PI); const back = sx < 0; return (
+              <g transform={`translate(400 352) scale(${Math.max(0.04, Math.abs(sx))} 1)`}>
+                <path d="M -96 0 L 96 0 L 116 22 L 116 104 L -116 104 L -116 22 Z" fill={back ? '#D7B07E' : '#C49A6C'} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                <circle cx={0} cy={12} r={6} fill={C.houseD} stroke={INK} strokeWidth={3} />
+                <text x={0} y={56} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>{back ? 'EXPOSURE,' : 'JOBROUTE'}</text>
+                <text x={0} y={88} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>{back ? 'NOT LOSS' : 'ESTIMATE'}</text>
+              </g>); })()}
           </HeldProp>
         </g>
-        <Raven x={590} y={330} scale={1.0} f={f} facing={-1} mode="perch" />
+        <Raven x={600} y={278} scale={1.0} f={f} facing={-1} mode="perch" />
         {/* falling snow, swept sideways by the gust */}
         {Array.from({length: 70}, (_, i) => {
           const sp = 1.4 + h01(i, 3) * 1.4;
@@ -439,7 +447,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const flyK = easeIO(f, t15 - 4, 30);
   const lamps = (i: number) => clamp01((f - t15 - 18 - i * 6) / 5);
   const tremble = f >= t14 ? 1.6 + 1.4 * Math.exp(-(f - t14) / 20) : 0.6;
-  const cam = (fr: number): Cam => ({z: 1.0 + 0.1 * easeIO(fr, 0, t14 + 20), fx: 540, fy: 1000 - 120 * easeIO(fr, 0, t14 + 20)});
+  const cam = (fr: number): Cam => { const g = easeIO(fr, t14 - 4, 10) * (1 - easeIO(fr, t15 - 8, 18)); return {z: 1.0 + 0.1 * easeIO(fr, 0, t14) + 0.32 * g, fx: lerp(540, 680, g), fy: lerp(1000 - 120 * easeIO(fr, 0, t14), 640, g)}; };
   const T4 = [t12, t13, t14, t15];
   const padX = 540, padY = 1200;
   return (
@@ -458,7 +466,9 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <rect x={260} y={700} width={560} height={180} fill={INK} />
         <rect x={420} y={520} width={240} height={110} rx={10} fill="#8A6A4A" stroke={INK} strokeWidth={5} />
         <rect x={250} y={610} width={580} height={20} fill="#B4A47E" stroke={INK} strokeWidth={4} />
-        <RaisedGavel f={f} x={720} benchY={612} s={1.1} air={150} tremble={tremble} glint={0.6} />
+        <g transform={`translate(0 ${f >= t14 - 6 && f < t15 ? -18 * Math.sin(Math.PI * clamp01((f - t14 + 6) / 16)) + 5 * Math.sin((f - t14) / 1.6) * Math.exp(-Math.max(0, f - t14) / 30) : 0})`}><RaisedGavel f={f} x={720} benchY={612} s={1.1} air={150} tremble={tremble * 2.4} glint={0.6} /></g>
+        <rect x={440} y={448} width={200} height={44} rx={4} fill="#2A2224" stroke={C.brass} strokeWidth={3} />
+        <text x={540} y={478} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} letterSpacing={3} fill={C.brass}>JUNEAU</text>
         {/* carpet and rows of desks in perspective */}
         <path d="M 0 880 L 1080 880 L 1080 1920 L 0 1920 Z" fill="#34455A" />
         {[0, 1, 2].map((r) => (
@@ -492,12 +502,12 @@ const S4: React.FC<SceneProps> = ({p}) => {
           const slack = 60 * (1 - pull);
           return flyK > 0.02 ? <path key={i} d={`M ${sx} ${sy} Q ${(sx + ex) / 2} ${(sy + ey) / 2 + slack} ${ex} ${ey}`} stroke={INK} strokeWidth={4} fill="none" /> : null;
         })}
-        <HeldTravel f={f} x={340} y={560} w={400} h={660} mode="shadow" seed={12}>
+        <HeldTravel f={f} x={340} y={560} w={400} h={660} mode="sweep" seed={12}>
           <LegalPad f={f} x={padX} y={padY - 20} s={0.95} emotion={f < t14 ? 'hopeful' : f < t15 ? 'worried' : 'strained'} thin={pull} look={f > t13 ? 0.5 : 0} lookY={f > t13 && f < t15 ? -0.6 : 0}
             cues={[t12, t13, t14, t15]} toward={[0, 0.6, 0.6, 0]} />
         </HeldTravel>
         {heading > 0 && (
-          <g opacity={heading} transform={`translate(${padX} ${padY - 20}) scale(0.95)`}>
+          <g opacity={heading * (1 - easeIO(f, t14 - 6, 8) * (1 - easeIO(f, t15 - 8, 18)))} transform={`translate(${padX} ${padY - 20}) scale(0.95)`}>
             <rect x={-170} y={-330} width={340} height={78} rx={4} fill="#FFFDF4" opacity={0.85} />
             <rect x={-162} y={-322} width={52} height={62} rx={4} fill="#1F4A30" stroke={INK} strokeWidth={3} />
             <text x={-136} y={-284} textAnchor="middle" fontFamily="Fraunces" fontWeight={900} fontSize={18} fill={C.cream}>GAIN</text>
@@ -528,7 +538,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const rx = lerp(1040, 728, glide), ry = lerp(260, 640, glide);
   const caught = f >= t17 + 8;
   const away = clamp01((f - t17) / 26);
-  const cam = (fr: number): Cam => ({z: 1.0 + 0.03 * clamp01(fr / 200), fx: 540, fy: 960});
+  const cam = (fr: number): Cam => { const pk = easeIO(fr, b(17) - 2, 18); return {z: 1.0 + 0.03 * clamp01(fr / 200) + 0.4 * pk, fx: lerp(540, 680, pk), fy: lerp(960, 760, pk)}; };
   const T5 = [t16, t17];
   return (
     <Frame p={p} cam={cam} bg={C.houseD} grade={{warmth: 0.05, vignette: 0.22}} overlay={<>
@@ -541,7 +551,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <g transform={`translate(540 ${cy}) scale(${sc}) translate(-540 -960)`}>
           <StageSet f={f} banner={1} bannerY={232} pool={1} />
           <LegalPad f={f} x={540} y={1240} s={1.02} emotion={caught ? 'hopeful' : 'eager'} look={caught ? 0.7 : 0.2} lookY={caught ? 0.7 : 0.4} cues={[t16, t17]} toward={[0, 1]} />
-          {caught && <path d="M 420 560 L 700 520 L 704 560 L 424 600 Z" fill="#000" opacity={0.28} />}
+          {caught && <path d="M 400 770 L 690 730 L 694 758 L 404 798 Z" fill="#000" opacity={0.3} />}
         </g>
         {/* the house: rows of seat backs between the stage lip and the caption band, lights coming up to half */}
         <rect x={0} y={lerp(1560, 840, up)} width={1080} height={1100} fill="#1A2427" data-band="ok" />
@@ -558,13 +568,15 @@ const S5: React.FC<SceneProps> = ({p}) => {
         {/* the hands rising in silhouette; the front-row catcher in a narrow ivory spill */}
         <HeldTravel f={f} x={80} y={700} w={920} h={640} mode="shadow" seed={31}>
         {HANDS.map(([x, y, d], i) => {
-          const k = easeIO(f, t16 + d, 14);
+          const k = easeIO(f, t16 + 22 + d * 0.6, 14);
           const isCatcher = i === 3;
           const yy = lerp(y + 260, y, k);
           return (
-            <g key={i} opacity={Math.min(1, k * 1.5)}>
+            <g key={i} opacity={k > 0.01 ? 1 : 0}>
               {isCatcher && <ellipse cx={x} cy={yy - 70} rx={90} ry={130} fill={C.cream} opacity={0.18 * k} />}
-              <HandSil x={x} y={yy} s={isCatcher ? 0.85 : 0.65} curl={isCatcher && caught ? 0.75 : 0} fill={isCatcher ? '#2E3C44' : '#101618'} />
+              {isCatcher && <HandSil x={x - 4} y={yy - 4} s={0.89} curl={caught ? 0.75 : 0} fill={C.cream} />}
+              <HandSil x={x} y={yy} s={isCatcher ? 0.85 : 0.65} curl={isCatcher && caught ? 0.75 : 0} fill={isCatcher ? '#3A4A54' : '#101618'} />
+              <HandSil x={x + 3} y={yy + 4} s={isCatcher ? 0.82 : 0.62} curl={isCatcher && caught ? 0.75 : 0} fill={isCatcher ? '#2A363E' : '#0B1012'} />
             </g>
           );
         })}

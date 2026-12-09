@@ -103,7 +103,7 @@ export const LegalPad: React.FC<LegalPadProps> = ({
       </defs>
       {shadow && !lying && <ContactShadow cx={0} cy={4} rx={W * 0.6 * sx} ry={22} opacity={0.42} />}
       {shadow && lying && <rect x={-W / 2 + 14} y={-H + 18} width={W} height={H} rx={14} fill="#000" opacity={0.3} />}
-      <g transform={`rotate(${tilt}) scale(${sx} ${sy})`} opacity={1 - 0.32 * tn}>
+      <g transform={`rotate(${tilt}) scale(${sx} ${sy})`} >
         {/* the folded corner feet */}
         {!lying && <>
           <path d={`M ${-W / 2 + 26} -6 L ${-W / 2 + 92} -6 L ${-W / 2 + 70} 18 L ${-W / 2 + 18} 18 Z`} fill={T.shade} stroke={PAD.ink} strokeWidth={6} strokeLinejoin="round" />
