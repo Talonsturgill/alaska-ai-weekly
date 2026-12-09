@@ -166,7 +166,8 @@ const Note: React.FC<{f: number; at: number; x: number; y: number; rot: number; 
   const xx = lerp(x, fx, fly), yy = lerp(y, fy, fly);
   const sc = s * (1 + 0.6 * drop) * (1 - 0.35 * fly);
   const curl = 10 + 6 * Math.sin(f / 17 + x);
-  const w = monoW(label, 12) + 14;
+  const ls = label.split('|');
+  const w = Math.max(...ls.map((l) => monoW(l, 14))) + 14;
   return (
     <g transform={`translate(${xx} ${yy}) rotate(${rot + 30 * drop}) scale(${sc * (2 - sq)} ${sc * sq})`} opacity={Math.min(1, k * 2)}>
       <rect x={-75 + 14 + 26 * drop} y={-75 + 18 + 30 * drop} width={150} height={150} rx={6} fill="#000" opacity={0.45 - 0.25 * drop} />
@@ -174,19 +175,19 @@ const Note: React.FC<{f: number; at: number; x: number; y: number; rot: number; 
       <path d={`M 75 ${75 - curl} L ${75 - curl} 75 L ${75 - curl - 4} ${75 - curl - 4} Z`} fill="#000" opacity={0.25} stroke={INK} strokeWidth={3} />
       <rect x={-75} y={-75} width={150} height={20} fill="#fff" opacity={0.18} />
       <g transform="translate(0 -8) scale(0.95)"><NoteIcon k={icon} /></g>
-      {!bare && <g transform="translate(0 56)">
-        <rect x={-w / 2} y={-12} width={w} height={22} rx={4} fill="#FFFDF4" stroke={INK} strokeWidth={2.5} />
-        <text x={0} y={4} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={12} fill={INK}>{label}</text>
+      {!bare && <g data-overlap="ok" transform={`translate(0 ${ls.length > 1 ? 46 : 56})`}>
+        <rect x={-w / 2} y={-12} width={w} height={8 + 17 * ls.length} rx={4} fill="#FFFDF4" stroke={INK} strokeWidth={2.5} />
+        {ls.map((l, i) => <text key={i} x={0} y={5 + 17 * i} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={14} fill={INK}>{l}</text>)}
       </g>}
     </g>
   );
 };
 const NOTES: {col: string; icon: Icon; label: string}[] = [
   {col: C.jade, icon: 'stethoscope', label: 'HEALTHCARE'},
-  {col: C.sky, icon: 'wheel', label: 'DRIVERLESS'},
-  {col: C.coral, icon: 'tag', label: 'SURVEILLANCE'},
-  {col: C.lilac, icon: 'house', label: "KIDS' MENTAL HEALTH"},
-  {col: C.persimmon, icon: 'hat', label: "WORKERS' RIGHTS"},
+  {col: C.sky, icon: 'wheel', label: 'DRIVERLESS|VEHICLES'},
+  {col: C.coral, icon: 'tag', label: 'SURVEILLANCE|PRICING'},
+  {col: C.lilac, icon: 'house', label: "CHILDREN'S|MENTAL HEALTH"},
+  {col: C.persimmon, icon: 'hat', label: "WORKERS'|RIGHTS"},
 ];
 
 /** the stage set: walnut floor in perspective, bottle-green velvet, gold fringe, the painted Chugach flat, footlights. */
@@ -228,6 +229,7 @@ const StageSet: React.FC<{f: number; pool?: number; banner?: number; bannerY?: n
       <rect x={0} y={1500} width={1080} height={70} fill="#3A2418" stroke={INK} strokeWidth={6} />
       {Array.from({length: 9}, (_, i) => (<g key={i}><ellipse cx={80 + i * 115} cy={1512} rx={30} ry={10} fill={C.step} opacity={0.85 + 0.1 * Math.sin(f / 7 + i)} /><ellipse cx={80 + i * 115} cy={1500} rx={90} ry={30} fill={C.step} opacity={0.12} /></g>))}
       <rect x={0} y={1570} width={1080} height={350} fill={C.houseD} />
+      {[0, 1, 2].map((r) => (<g key={r}>{Array.from({length: 9}, (_, i) => <path key={i} d={`M ${i * 124 - 30 + (r % 2) * 62} ${1660 + r * 96} q 56 -60 112 0 l 0 90 l -112 0 Z`} fill={r ? "#141C1E" : "#1E2A2C"} stroke={INK} strokeWidth={4} />)}<rect x={0} y={1600 + r * 96} width={1080} height={6} fill={C.step} opacity={0.12 - r * 0.03} /></g>))}
       {/* the spotlight pool */}
       <ellipse cx={540} cy={1250} rx={340} ry={110} fill={C.cream} opacity={0.32 * pool} />
       <path d="M 300 0 L 120 1250 L 880 1250 L 520 0 Z" fill={C.cream} opacity={0.07 * pool} />
@@ -273,14 +275,13 @@ const S1: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={cam} bg={C.houseD} grade={{warmth: 0.05, vignette: 0.2}} overlay={<>
       <Plate x={540} text="5 TOPICS · NO BILL TEXT YET" y={560} size={48} tone="hot" p={f < t19 - 8 ? 1 - clamp01((f - t19 + 14) / 6) : 0} />
-      <Plate x={540} y={1265} size={34} tone="plate" text="A NEW ALASKA COALITION" p={plateSeq(f, T1, 2)} />
       <Plate x={540} y={1265} size={34} tone="dark" text="GUARDRAILS FOR AI NOW · GAIN" p={plateSeq(f, T1, 3)} />
       <Plate x={540} y={1265} size={34} tone="hot" text="KICKOFF TOWN HALL · DECEMBER 10TH" p={plateSeq(f, T1, 4)} />
     </>}>
       <SVG>
         <StageSet f={f} banner={banner} bannerY={232} />
         {/* the fly rope the raven lands on */}
-        <path d={`M 760 560 Q 920 ${570 + rope} 1080 560`} stroke="#8B7355" strokeWidth={8} fill="none" />
+        {f > t19 - 14 && <path d={`M 760 560 Q 920 ${570 + rope} 1080 560`} stroke="#8B7355" strokeWidth={8} fill="none" />}
         <g><rect x={540 - (monoW("WILDA MARSTON THEATRE · ANCHORAGE", 17) + 40) / 2} y={1514} width={monoW("WILDA MARSTON THEATRE · ANCHORAGE", 17) + 40} height={40} rx={6} fill={C.ink} stroke={C.fringe} strokeWidth={3} /><text x={540} y={1540} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill={C.cream}>WILDA MARSTON THEATRE · ANCHORAGE</text></g>
         {/* the proscenium calendar and clock */}
         <g opacity={easeIO(f, t4 - 30, 20)}>
@@ -307,7 +308,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b, dur} = p;
   const t = [b(5), b(6), b(7), b(8), b(9)];
   const sag = easeIO(f, t[4], 10);
-  const pos = [[372, 940, -8], [544, 930, 7], [716, 942, -5], [458, 1080, 9], [630, 1084, -6]];
+  const pos = [[372, 912, -8], [544, 902, 7], [716, 914, -5], [458, 1100, 9], [630, 1104, -6]];
   const cam = (fr: number): Cam => ({z: 1.06 - 0.05 * easeIO(fr, 0, dur), fx: 540, fy: 960});
   return (
     <Frame p={p} cam={cam} bg={C.walnut} grade={{warmth: 0.05, vignette: 0.3}} overlay={<>
@@ -390,27 +391,27 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <rect x={-100} y={0} width={1280} height={900} fill="url(#bh)" />
         <path d="M -100 640 L 60 520 L 160 580 L 300 450 L 420 560 L 540 480 L 680 400 L 800 520 L 940 470 L 1180 600 L 1180 900 L -100 900 Z" fill="#1A2433" stroke={INK} strokeWidth={4} />
         <path d="M 280 470 L 300 450 L 322 474 Z M 660 420 L 680 400 L 704 428 Z M 920 488 L 940 470 L 962 492 Z" fill="#C9D6E3" />
-        <HeldTravel f={f} x={40} y={470} w={1020} h={760} mode="shadow" seed={21}>
-        <Facade f={f} x={40} y={470} w={470} h={760} fill="#4A5563" sign="ALASKA" lit={ALASKA_LIT} part={46} partK={0.5} at={t10} partAt={t10 + 26} />
-        <Facade f={f} x={590} y={470} w={470} h={760} fill="#A9A69E" sign="US" lit={US_LIT} part={74} partK={0.9} at={t11} partAt={t11 + 30} />
+        <HeldTravel f={f} x={40} y={500} w={1020} h={720} mode="shadow" seed={21}>
+        <Facade f={f} x={40} y={500} w={470} h={720} fill="#4A5563" sign="ALASKA" lit={ALASKA_LIT} part={46} partK={0.5} at={t10} partAt={t10 + 26} />
+        <Facade f={f} x={590} y={500} w={470} h={720} fill="#A9A69E" sign="US" lit={US_LIT} part={74} partK={0.9} at={t11} partAt={t11 + 30} />
         </HeldTravel>
         {/* the worker silhouette who keeps working in a lit window */}
         <g opacity={clamp01((f - t10 - 10) / 8)}>
-          <circle cx={40 + 20 + 2 * 43 + 21} cy={470 + 96 + 1 * 64 + 26} r={9} fill="#3A3A44" />
-          <rect x={40 + 20 + 2 * 43 + 9} y={470 + 96 + 1 * 64 + 34} width={24} height={20} rx={4} fill="#3A3A44" transform={`rotate(${4 * Math.sin(f / 9)} ${40 + 20 + 2 * 45 + 22} ${560 + 96 + 76 + 50})`} />
+          <circle cx={40 + 20 + 2 * 43 + 21} cy={500 + 96 + 1 * 60 + 24} r={9} fill="#3A3A44" />
+          <rect x={40 + 20 + 2 * 43 + 9} y={500 + 96 + 1 * 60 + 32} width={24} height={20} rx={4} fill="#3A3A44" transform={`rotate(${4 * Math.sin(f / 9)} ${40 + 20 + 2 * 45 + 22} ${560 + 96 + 76 + 50})`} />
         </g>
         {/* snowy sidewalk and street */}
         <rect x={-100} y={1230} width={1280} height={690} fill="#C9D3DE" stroke={INK} strokeWidth={5} data-band="ok" />
         <rect x={-100} y={1560} width={1280} height={360} fill="#5A6578" data-band="ok" />
-        {[[-20, 1600, "#7A4A3A"], [330, 1620, "#3E5A73"], [700, 1600, "#5E7A5A"]].map(([x, y, col], i) => (<g key={i}><rect x={Number(x)} y={Number(y)} width={300} height={110} rx={30} fill={String(col)} stroke={INK} strokeWidth={5} /><rect x={Number(x) + 40} y={Number(y) - 50} width={200} height={70} rx={20} fill={String(col)} stroke={INK} strokeWidth={5} /><rect x={Number(x) + 30} y={Number(y) - 60} width={220} height={24} rx={12} fill={C.snow} stroke={INK} strokeWidth={3} /><circle cx={Number(x) + 70} cy={Number(y) + 110} r={30} fill="#14181D" stroke={INK} strokeWidth={4} /><circle cx={Number(x) + 230} cy={Number(y) + 110} r={30} fill="#14181D" stroke={INK} strokeWidth={4} /><rect x={Number(x) + 60} y={Number(y) - 40} width={70} height={44} rx={6} fill="#9FB4C8" opacity={0.8} /><rect x={Number(x) + 150} y={Number(y) - 40} width={70} height={44} rx={6} fill="#9FB4C8" opacity={0.8} /></g>))}
-        <rect x={-100} y={1740} width={1280} height={40} fill={C.snow} opacity={0.6} />
+        {[[-20, 1600, "#7A4A3A"], [330, 1620, "#3E5A73"], [700, 1600, "#5E7A5A"]].map(([x, y, col], i) => (<g key={i}><rect x={Number(x)} y={Number(y)} width={300} height={110} rx={30} fill={String(col)} stroke={INK} strokeWidth={5} /><rect x={Number(x) + 40} y={Number(y) - 50} width={200} height={70} rx={20} fill={String(col)} stroke={INK} strokeWidth={5} /><rect x={Number(x) + 30} y={Number(y) - 60} width={220} height={24} rx={12} fill={C.snow} stroke={INK} strokeWidth={3} /><circle cx={Number(x) + 70} cy={Number(y) + 110} r={30} fill="#14181D" stroke={INK} strokeWidth={4} /><circle cx={Number(x) + 230} cy={Number(y) + 110} r={30} fill="#14181D" stroke={INK} strokeWidth={4} /><rect x={Number(x)} y={Number(y) + 60} width={300} height={50} rx={20} fill="#000" opacity={0.25} /><rect x={Number(x) + 10} y={Number(y) + 8} width={280} height={10} rx={5} fill="#fff" opacity={0.18} /><rect x={Number(x) + 60} y={Number(y) - 40} width={70} height={44} rx={6} fill="#9FB4C8" /><rect x={Number(x) + 150} y={Number(y) - 40} width={70} height={44} rx={6} fill="#9FB4C8" /></g>))}
+
         <ellipse cx={540} cy={1250} rx={180} ry={30} fill="#E6EEF5" opacity={0.5} />
         {/* the lamppost with the JobRoute tag and the raven against the sky band */}
         <rect x={528} y={330} width={24} height={920} fill="#3E4652" stroke={INK} strokeWidth={5} />
         <path d="M 540 340 Q 540 290 600 290 L 640 290" stroke="#3E4652" strokeWidth={18} fill="none" />
         <rect x={610} y={290} width={70} height={26} rx={6} fill="#E6EEF5" stroke={INK} strokeWidth={4} />
         <ellipse cx={645} cy={322} rx={60} ry={14} fill="#E6EEF5" opacity={0.35} />
-        <g transform={`translate(0 ${-140 * (1 - drop)}) rotate(${gust * 14 + 25 * (1 - drop)} 400 330)`} opacity={drop}>
+        <g transform={`translate(0 ${-140 * (1 - drop)}) rotate(${gust * 26 * Math.sin(f / 3) + 25 * (1 - drop)} 400 330)`} opacity={drop}>
           <HeldProp f={f} px={400} py={330} w={230} h={130} seed={23} kind="hang" sheen={0}>
             <path d="M 528 330 L 400 330 L 400 352" stroke={INK} strokeWidth={4} fill="none" />
             {(() => { const sx = Math.cos(flip * Math.PI); const back = sx < 0; return (
@@ -422,7 +423,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
               </g>); })()}
           </HeldProp>
         </g>
-        <Raven x={600} y={278} scale={1.0} f={f} facing={-1} mode="perch" />
+        <Raven x={645} y={288 - 4 * gust} scale={1.0 + 0.06 * gust * Math.sin(f / 1.5)} f={f} facing={-1} mode="perch" />
+        {gust > 0.02 && Array.from({length: 26}, (_, i) => { const y = 380 + h01(i, 9) * 1100; const x0 = -200 + ((f - t20) * 60 + h01(i, 8) * 900) % 1500; return <path key={i} d={`M ${x0} ${y} l ${120 + 80 * h01(i, 3)} ${18 + 10 * h01(i, 4)}`} stroke="#F2F6FA" strokeWidth={3 + 3 * h01(i, 5)} strokeLinecap="round" opacity={0.7 * gust} />; })}
         {/* falling snow, swept sideways by the gust */}
         {Array.from({length: 70}, (_, i) => {
           const sp = 1.4 + h01(i, 3) * 1.4;
@@ -447,7 +449,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const flyK = easeIO(f, t15 - 4, 30);
   const lamps = (i: number) => clamp01((f - t15 - 18 - i * 6) / 5);
   const tremble = f >= t14 ? 1.6 + 1.4 * Math.exp(-(f - t14) / 20) : 0.6;
-  const cam = (fr: number): Cam => { const g = easeIO(fr, t14 - 4, 10) * (1 - easeIO(fr, t15 - 8, 18)); return {z: 1.0 + 0.1 * easeIO(fr, 0, t14) + 0.32 * g, fx: lerp(540, 680, g), fy: lerp(1000 - 120 * easeIO(fr, 0, t14), 640, g)}; };
+  const cam = (fr: number): Cam => { const g = easeIO(fr, t14 - 4, 10) * (1 - easeIO(fr, t15 - 8, 18)); return {z: 1.0 + 0.1 * easeIO(fr, 0, t14) + 0.42 * g, fx: lerp(540, 720, g), fy: lerp(1000 - 120 * easeIO(fr, 0, t14), 430, g)}; };
   const T4 = [t12, t13, t14, t15];
   const padX = 540, padY = 1200;
   return (
@@ -459,6 +461,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
     </>}>
       <SVG>
         <rect x={0} y={0} width={1080} height={1920} fill="#E6DCC6" data-band="ok" />
+        <defs><linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#CFC3A8" /><stop offset="1" stopColor="#E6DCC6" stopOpacity={0} /></linearGradient></defs>
+        <rect x={0} y={0} width={1080} height={820} fill="url(#wallg)" />
         {Array.from({length: 6}, (_, i) => <rect key={i} x={40 + i * 180} y={180} width={60} height={600} fill="#D1C6AE" stroke={INK} strokeWidth={3} />)}
         <rect x={0} y={780} width={1080} height={30} fill={C.chamberD} stroke={INK} strokeWidth={4} />
         {/* the dais */}
@@ -475,14 +479,16 @@ const S4: React.FC<SceneProps> = ({p}) => {
           <g key={r}>
             {Array.from({length: 6}, (_, i) => {
               const y = 930 + r * 110, x = 70 + i * 170 + r * 10;
-              return <g key={i}><rect x={x} y={y} width={130} height={60} rx={4} fill="#C8B896" stroke={INK} strokeWidth={4} /><rect x={x} y={y + 60} width={130} height={30} fill="#9E8E6C" stroke={INK} strokeWidth={4} /><circle cx={x + 104} cy={y + 14} r={9} fill={C.brass} stroke={INK} strokeWidth={3} /></g>;
+              return <g key={i}><ellipse cx={x + 65} cy={y + 94} rx={74} ry={10} fill="#000" opacity={0.28} /><rect x={x} y={y} width={130} height={60} rx={4} fill="#C8B896" stroke={INK} strokeWidth={4} /><path d={`M ${x + 8} ${y + 18} l 114 0 M ${x + 8} ${y + 34} l 90 0`} stroke="#A8966E" strokeWidth={2} opacity={0.7} /><rect x={x} y={y + 60} width={130} height={30} fill="#9E8E6C" stroke={INK} strokeWidth={4} /><circle cx={x + 104} cy={y + 14} r={9} fill={C.brass} stroke={INK} strokeWidth={3} /></g>;
             })}
           </g>
         ))}
         {/* the five near desks the notes fly to, each with a lamp that lights */}
         {DESKS.map(([x, y], i) => (
           <g key={i}>
+            <ellipse cx={x} cy={y + 116} rx={90} ry={12} fill="#000" opacity={0.3} />
             <rect x={x - 80} y={y} width={160} height={70} rx={5} fill="#C8B896" stroke={INK} strokeWidth={5} />
+            <path d={`M ${x - 70} ${y + 20} l 140 0 M ${x - 70} ${y + 40} l 110 0`} stroke="#A8966E" strokeWidth={2} opacity={0.7} />
             <rect x={x - 80} y={y + 70} width={160} height={40} fill="#9E8E6C" stroke={INK} strokeWidth={5} />
             <path d={`M ${x + 50} ${y} l 0 -50 l -22 -10`} stroke={C.brass} strokeWidth={6} fill="none" />
             <ellipse cx={x + 24} cy={y - 62} rx={22} ry={12} fill={lamps(i) > 0.5 ? '#FFE3A8' : C.brass} stroke={INK} strokeWidth={3} />
@@ -551,8 +557,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <g transform={`translate(540 ${cy}) scale(${sc}) translate(-540 -960)`}>
           <StageSet f={f} banner={1} bannerY={232} pool={1} />
           <LegalPad f={f} x={540} y={1240} s={1.02} emotion={caught ? 'hopeful' : 'eager'} look={caught ? 0.7 : 0.2} lookY={caught ? 0.7 : 0.4} cues={[t16, t17]} toward={[0, 1]} />
-          {caught && <path d="M 400 770 L 690 730 L 694 758 L 404 798 Z" fill="#000" opacity={0.3} />}
         </g>
+        {[150, 930].map((x, i) => <g key={i} opacity={0.6 + lightsUp}><ellipse cx={x} cy={620} rx={120} ry={160} fill={C.step} opacity={0.14} /><path d={`M ${x - 26} 640 l 52 0 l -10 -60 l -32 0 Z`} fill="#C9A24A" stroke={INK} strokeWidth={4} /><ellipse cx={x} cy={578} rx={20} ry={8} fill={C.step} /></g>)}
         {/* the house: rows of seat backs between the stage lip and the caption band, lights coming up to half */}
         <rect x={0} y={lerp(1560, 840, up)} width={1080} height={1100} fill="#1A2427" data-band="ok" />
         {[0, 1, 2, 3, 4].map((r) => {
@@ -574,9 +580,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
           return (
             <g key={i} opacity={k > 0.01 ? 1 : 0}>
               {isCatcher && <ellipse cx={x} cy={yy - 70} rx={90} ry={130} fill={C.cream} opacity={0.18 * k} />}
-              {isCatcher && <HandSil x={x - 4} y={yy - 4} s={0.89} curl={caught ? 0.75 : 0} fill={C.cream} />}
+              {isCatcher && <HandSil x={x} y={yy + 2} s={0.875} curl={caught ? 0.75 : 0} fill="#F3D9A0" />}
               <HandSil x={x} y={yy} s={isCatcher ? 0.85 : 0.65} curl={isCatcher && caught ? 0.75 : 0} fill={isCatcher ? '#3A4A54' : '#101618'} />
-              <HandSil x={x + 3} y={yy + 4} s={isCatcher ? 0.82 : 0.62} curl={isCatcher && caught ? 0.75 : 0} fill={isCatcher ? '#2A363E' : '#0B1012'} />
             </g>
           );
         })}

@@ -133,7 +133,7 @@ export const LegalPad: React.FC<LegalPadProps> = ({
         {flap > 0.5 && (
           <g transform={`translate(0 ${-H + 18}) scale(1 ${Math.cos((Math.min(flap, 85) * Math.PI) / 180)})`}>
             <path d={`M ${-W / 2 + 4} 0 L ${W / 2 - 4} 0 L ${W / 2 - 4} ${H * 0.32} Q 0 ${H * 0.36} ${-W / 2 + 4} ${H * 0.32} Z`}
-              fill={T.key} stroke={PAD.ink} strokeWidth={5} opacity={0.92} />
+              fill={T.key} stroke={PAD.ink} strokeWidth={5} />
           </g>
         )}
         {/* the dog-eared cowlick, top right */}
