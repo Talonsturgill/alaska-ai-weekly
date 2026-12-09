@@ -15,6 +15,9 @@ in the same commit as the asset. This file is DERIVED from it and never edited:
   python3 scripts/asset_index.py            # rewrite video-engine/src/lib/ASSET_INDEX.md
   python3 scripts/asset_index.py --check    # exit 1 when the index is stale against the manifest
 
+Both modes also run scripts/faced_asset_lint.py and exit 1 when a faced asset the manifest marks
+NET-NEW on or after its cutoff has no `cues`/`act` beat rig or mirrored <text> (machine pass 2026-12-09).
+
 A run reads the index to cast, then `grep -n -A6 '`AssetName`' ASSET_MANIFEST.md` for the full
 entry of each asset it picks.
 """
@@ -63,8 +66,22 @@ def build(text):
     return "\n".join(out), seen
 
 
+def faced_lint():
+    """A NEW faced asset owes a beat rig and unmirrored text when it is registered (machine pass
+    2026-12-09, queue faced-asset-lint-at-registration). Both modes run scripts/faced_asset_lint.py."""
+    sys.path.insert(0, str(REPO / "scripts"))
+    from faced_asset_lint import lint
+    return lint()
+
+
 def main(argv):
     text, n = build(MANIFEST.read_text())
+    if faced_lint():
+        if "--check" not in argv:
+            INDEX.write_text(text)
+        print("asset_index: FAIL, a faced asset registered today is not rigged (above). Fix the asset, "
+              "then rerun.")
+        return 1
     if "--check" in argv:
         current = INDEX.read_text() if INDEX.exists() else ""
         if current != text:

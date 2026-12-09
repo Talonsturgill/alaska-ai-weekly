@@ -4244,3 +4244,13 @@ Digest: 14 films, 42 cards, Motion the lowest axis on 33 of 42. Shipped and veri
 
 ## 2026-12-09 "The Pen" (Guardrails for AI Now kickoff town hall)
 Shipped: a 58.8 s film (voice 44.5 s, Gemini Sulafat), hero LegalPad (net-new, lib/legalpad.tsx), Monkeys Spinning Monkeys. Panel round 4 median 7.32 (7.09, 7.45, 7.32), bar 7.0, no hard blockers; seat j1 ran 6.88, 6.91, 7.09 before the full panel. Gate 0: 0B four rounds, 0C three, 0D four, 0E two, 0F three. Caption capped at round 5 at 8.30 (bar 8.5). In-run fixes: LegalPad flap opacity, local JobRoute tag (KraftTag prints DESTINATION), plate and footprint fixes. Queued: gate0-critic-rounds (repeat 20), static-credits-dead-tail (repeat 4), kraft-tag-blank-face-destination, coverage-fresh-leads-misdated, legalpad-flap-ghost.
+
+## 2026-12-09 weekly machine pass (after "The Pen")
+Digest: 14 films, 42 cards. Shipped and verified by the orchestrator (tsc, asset_index --check, faced_asset_lint and figure_rig_check with self-tests, runbook_check, pytest on the film scorecard, mix dip floor and kraft tag tests, probe frames of GrocerLook, LegalPadLook and TopFigureLook):
+- Engine advance, lib TopFigure for overhead people, with a look-dev stand beside the 12-08 worker.
+- faced_asset_lint at registration, through asset_index.
+- KraftTag's destination word is now a prop and no longer a lib default.
+- LegalPadLook stand, which shows partial peek hides the eyes.
+- red-tests-on-main fixed (the film scorecard stamp test is hermetic).
+- Story segment titles are the film title alone, so the caption audit stops flagging Stories as thin posts.
+Left for the owner: the credits 10 s floor and the Gate 0 round cap. Reported to alaskaaicarousels: caption_audit is_story by placement, and coverage.json dating by source date.

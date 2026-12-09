@@ -210,7 +210,7 @@ const CrateOnTundra: React.FC<{f: number; spin: number; lift: number; tagSpin: n
       <ContactShadow cx={x} cy={ground + 8} rx={250 * (1 - lift / 400)} ry={26} opacity={0.5 * (1 - lift / 260)} />
       <Rotors x={x} y={cy} scale={scale} f={f} spin={spin} fold={fold} />
       <FlightCrate x={x} y={cy} f={f} scale={scale} proposed={false} />
-      <KraftTag x={x - 6} y={cy - 300 * scale / 1.35 + 30} f={f} scale={0.62} spin={tagSpin} front={front} back={back} stringLen={20} />
+      <KraftTag destination="DESTINATION" x={x - 6} y={cy - 300 * scale / 1.35 + 30} f={f} scale={0.62} spin={tagSpin} front={front} back={back} stringLen={20} />
     </g>
   );
 };
@@ -351,12 +351,12 @@ const S3: React.FC<SceneProps> = ({p}) => {
           return (
             <g key={i} transform={`translate(${bx},${by}) rotate(${rot})`}>
               <g opacity={1 - asTag}><rect x={-6} y={-60} width={12} height={120} rx={5} fill={PAL.paper} stroke={INK} strokeWidth={4} /><circle cy={0} r={9} fill={PAL.brass} stroke={INK} strokeWidth={3} /></g>
-              <g opacity={asTag}><KraftTag x={0} y={-34} f={f + i * 5} scale={0.34} front="smudge" stringLen={14} /></g>
+              <g opacity={asTag}><KraftTag destination="DESTINATION" x={0} y={-34} f={f + i * 5} scale={0.34} front="smudge" stringLen={14} /></g>
             </g>
           );
         })}
         <g opacity={tagIn > 0.01 ? 1 : 0}>
-          <KraftTag x={540} y={lerp(-300, 380, tagIn)} f={f + p.from} scale={0.85} flip={flip} front="blank" back="smudge" swing={4 * Math.sin(f / 7) * (1 - tagIn)} destDots={0} />
+          <KraftTag destination="DESTINATION" x={540} y={lerp(-300, 380, tagIn)} f={f + p.from} scale={0.85} flip={flip} front="blank" back="smudge" swing={4 * Math.sin(f / 7) * (1 - tagIn)} destDots={0} />
         </g>
       </SVG>
     </Frame>
@@ -405,12 +405,12 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <g transform={`translate(${460 * (1 - slide)},0)`}>
           <CodeSheet x={800} y={830} f={f + p.from} w={440} h={740} progress={printP} comb={comb} scale={1} />
         </g>
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => <g key={i} transform={`translate(${70 + i * 150},${1600 + (i % 3) * 34}) rotate(${(rnd(i + 9) - 0.5) * 80})`}><KraftTag x={0} y={0} f={f + p.from + i * 7} scale={0.36} front={i % 2 ? 'smudge' : 'ruled'} stringLen={10} /></g>)}
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => <g key={i} transform={`translate(${70 + i * 150},${1600 + (i % 3) * 34}) rotate(${(rnd(i + 9) - 0.5) * 80})`}><KraftTag destination="DESTINATION" x={0} y={0} f={f + p.from + i * 7} scale={0.36} front={i % 2 ? 'smudge' : 'ruled'} stringLen={10} /></g>)}
         <rect data-band="ok" x={-20} y={1500} width={1120} height={14} fill={PAL.mint} opacity={0.25 + 0.1 * Math.sin(f / 8)} />
         <path d="M 40 1190 L 1040 1190" stroke={PAL.steelHi} strokeWidth={10} strokeLinecap="round" />
         <path d="M 40 1190 L 1040 1190" stroke={INK} strokeWidth={3} strokeLinecap="round" opacity={0.5} />
         <g opacity={tagIn > 0.01 ? 1 : 0}>
-          <KraftTag x={540} y={lerp(900, 1196, tagIn)} f={f + p.from} scale={0.6} front="ruled" tick={0} swing={5 * Math.sin(f / 6) * (1 - tagIn)} />
+          <KraftTag destination="DESTINATION" x={540} y={lerp(900, 1196, tagIn)} f={f + p.from} scale={0.6} front="ruled" tick={0} swing={5 * Math.sin(f / 6) * (1 - tagIn)} />
         </g>
       </SVG>
     </Frame>
@@ -453,13 +453,13 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <TallyCounter x={80} y={1090} s={0.9} f={f + p.from} count="0001" spin={1} roll={0} />
         <g transform="translate(300,0)"><Silhouette x={0} y={1250} f={f + p.from} scale={0.78} work={1} /></g>
         <g transform={`translate(0,${-16 * Math.max(0, 1 - (f - t42) / 14)})`} opacity={0}><rect width={1} height={1} /></g>
-        {[0, 1, 2, 3, 4, 5].map((i) => <g key={i} transform={`translate(${60 + i * 86},${1560 + (i % 3) * 36}) rotate(${(rnd(i + 4) - 0.5) * 70})`}><KraftTag x={0} y={0} f={f + p.from + i * 5} scale={0.3} front={i % 2 ? 'smudge' : 'ruled'} stringLen={10} /></g>)}
+        {[0, 1, 2, 3, 4, 5].map((i) => <g key={i} transform={`translate(${60 + i * 86},${1560 + (i % 3) * 36}) rotate(${(rnd(i + 4) - 0.5) * 70})`}><KraftTag destination="DESTINATION" x={0} y={0} f={f + p.from + i * 5} scale={0.3} front={i % 2 ? 'smudge' : 'ruled'} stringLen={10} /></g>)}
         {/* right: the mint code sheet carried over from the shelf shot, and a person's hand with a red pen reading down its lines */}
         <CodeSheet x={sheetX} y={830} f={f + p.from} w={440} h={h} progress={1} scale={1} />
         {Array.from({length: rows}, (_, r) => r < done ? <rect key={r} x={sheetX - 190} y={830 - h / 2 + 80 + r * rh + rh * 0.5} width={70 + (r % 4) * 40} height={5} rx={2} fill={PAL.red} opacity={0.9} /> : null)}
         <g opacity={f > t15 ? 1 : 0}><ReviewPen x={sheetX - 90 + 40 * Math.sin(penGo * 5)} y={penY + penHover} f={f + p.from} color={PAL.red} cuffColor="#8E2A22" grip={1} angle={30} scale={0.62} /></g>
         {/* the combed shelf tag lifts off and slides toward the seam as the shelf prices are named */}
-        {f > t50 && <KraftTag x={lerp(sheetX + 40, 640, slide)} y={lerp(1060, 1040, slide)} f={f + p.from} scale={0.5} front="ruled" stringLen={14} swing={6 * Math.sin(f / 5) * (1 - slide)} />}
+        {f > t50 && <KraftTag destination="DESTINATION" x={lerp(sheetX + 40, 640, slide)} y={lerp(1060, 1040, slide)} f={f + p.from} scale={0.5} front="ruled" stringLen={14} swing={6 * Math.sin(f / 5) * (1 - slide)} />}
         {/* the seam */}
         <path d="M 540 -20 L 540 1940" stroke={INK} strokeWidth={10} />
         <path d="M 534 -20 L 534 1940" stroke="#fff" strokeWidth={3} opacity={0.5} />
@@ -556,7 +556,7 @@ const S6B: React.FC<SceneProps> = ({p}) => {
         <DrawerWall f={f + p.from} />
         {/* the shelf tag hangs from the knob of the drawer that holds the rule */}
         <g opacity={tagIn > 0.01 ? 1 : 0}>
-          <KraftTag x={415} y={lerp(300, 940, tagIn)} f={f + p.from} scale={1.0} flip={flip} front="measured" back="rule" stringLen={20} swing={5 * Math.sin(f / 6) * (1 - tagIn)} />
+          <KraftTag destination="DESTINATION" x={415} y={lerp(300, 940, tagIn)} f={f + p.from} scale={1.0} flip={flip} front="measured" back="rule" stringLen={20} swing={5 * Math.sin(f / 6) * (1 - tagIn)} />
         </g>
       </SVG>
     </Frame>
@@ -598,14 +598,14 @@ const S7: React.FC<SceneProps> = ({p}) => {
         {/* the post between them, and the shelf tag that hangs from it through the gust */}
         <rect x={532} y={740} width={16} height={330} fill="#8F6B36" stroke={INK} strokeWidth={4} />
         <rect x={470} y={748} width={140} height={14} fill="#8F6B36" stroke={INK} strokeWidth={4} />
-        <KraftTag x={540} y={762} f={f + p.from} scale={0.6} front="measured" stringLen={16} swing={gust * 7 * Math.sin(f / 4)} />
+        <KraftTag destination="DESTINATION" x={540} y={762} f={f + p.from} scale={0.6} front="measured" stringLen={16} swing={gust * 7 * Math.sin(f / 4)} />
         {/* right: the gust of rural tags, a few torn away */}
         <g opacity={0.35 + 0.65 * gust}>
           <RuralSwirl f={f + p.from} cx={800} cy={930} n={9} r={210} gust={1} scale={0.4} skip={4} />
         </g>
         {blow > 0.01 && [0, 1].map((i) => (
           <g key={i} transform={`translate(${lerp(760 + i * 60, 1220, blow)},${lerp(900 - i * 80, 620 - i * 90, blow) - 40 * Math.sin(blow * 6 + i)}) rotate(${blow * 540 * (i ? -1 : 1)})`}>
-            <KraftTag x={0} y={-30} f={f + i * 9} scale={0.34} front="smudge" stringLen={10} />
+            <KraftTag destination="DESTINATION" x={0} y={-30} f={f + i * 9} scale={0.34} front="smudge" stringLen={10} />
           </g>
         ))}
         <g opacity={0.7}>
@@ -675,7 +675,7 @@ const S8: React.FC<SceneProps> = ({p}) => {
       </>}>
       <SVG>
         <ProofDesk f={f + p.from} />
-        <KraftTag x={540} y={810} f={f + p.from} scale={1.25} front="stamped" stamp={stamp} frontLabel="NOT PUBLISHED YET" tick={0} swing={swing} stringLen={70} />
+        <KraftTag destination="DESTINATION" x={540} y={810} f={f + p.from} scale={1.25} front="stamped" stamp={stamp} frontLabel="NOT PUBLISHED YET" tick={0} swing={swing} stringLen={70} />
         <g transform={`translate(540,${sy})`}>
           <rect x={-70} y={-260} width={140} height={190} rx={22} fill="#9B6A3E" stroke={INK} strokeWidth={7} />
           <rect x={-90} y={-80} width={180} height={34} rx={6} fill="#6C6F76" stroke={INK} strokeWidth={7} />
@@ -720,7 +720,7 @@ const S9: React.FC<SceneProps> = ({p}) => {
         {Array.from({length: 54}, (_, i) => <path key={i} d={`M ${i * 21} 1590 l 0 ${i % 5 === 0 ? 34 : 18}`} stroke={INK} strokeWidth={3} opacity={0.7} />)}
         <UsdaMarker x={880} y={1260} f={f + p.from} scale={0.8} rise={markIn} />
         <path d={`M 130 1010 Q 420 1070 ${130 + 594 * line} ${1010 - 130 * line + 60 * Math.sin(line * 3.14)}`} fill="none" stroke={PAL.glacier} strokeWidth={9} strokeLinecap="round" strokeDasharray="2 22" strokeDashoffset={-(f * 0.9)} opacity={0.9} />
-        <KraftTag x={tagX} y={820} f={f + p.from} scale={0.9} flip={flip} front="measured" back="blank" destDots={dest} swing={4 * Math.sin(f / 7)} />
+        <KraftTag destination="DESTINATION" x={tagX} y={820} f={f + p.from} scale={0.9} flip={flip} front="measured" back="blank" destDots={dest} swing={4 * Math.sin(f / 7)} />
       </SVG>
     </Frame>
   );
@@ -753,7 +753,7 @@ const S10: React.FC<SceneProps> = ({p}) => {
         <path d={`M 110 ${ropeY(110)} Q 540 ${700 + sag * 2 - 8} 970 ${ropeY(970)}`} fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" />
         {glint > 0 && glint < 1 && <circle cx={lerp(110, 970, glint)} cy={ropeY(lerp(110, 970, glint)) + 2} r={12} fill="#FFF3D0" opacity={0.9 * (1 - glint)} />}
         <g opacity={shelfIn > 0.01 ? 1 : 0} transform={`translate(0,${-60 * (1 - shelfIn)})`}>
-          <KraftTag x={290} y={730} f={f + p.from} scale={0.8} front="measured" stringLen={60} swing={4 * Math.sin(f / 9) + 16 * (1 - shelfIn)} />
+          <KraftTag destination="DESTINATION" x={290} y={730} f={f + p.from} scale={0.8} front="measured" stringLen={60} swing={4 * Math.sin(f / 9) + 16 * (1 - shelfIn)} />
         </g>
         <g opacity={steelIn > 0.01 ? 1 : 0} transform={`translate(${160 * (1 - steelIn)},${-40 * (1 - steelIn)})`}>
           <SteelTag x={790} y={730} f={f + p.from} scale={0.9} text="ANCHORAGE + ZONE" />

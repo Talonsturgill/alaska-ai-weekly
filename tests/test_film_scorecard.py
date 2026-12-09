@@ -90,15 +90,26 @@ class Readings(unittest.TestCase):
 
 class Stamp(unittest.TestCase):
     def test_refuses_a_storyboard_on_another_arm(self):
+        # Hermetic: the live config is stamped by every run (12-08 set active.started), so
+        # the test starts from an unstarted test of its own and never reads that date.
         data = copy.deepcopy(BASE)
+        data["active"]["started"] = None
+        data["editions"] = {}
+        data["levers"][data["active"]["lever"]] = data["active"]["arm"]
         with tempfile.TemporaryDirectory() as tmp:
             sb = pathlib.Path(tmp) / "storyboard.json"
-            sb.write_text(json.dumps({"hook": {"arm": "name_number"}}))
+            sb.write_text(json.dumps({"hook": {"arm": data["active"]["control"]}}))
             with self.assertRaises(SystemExit):
                 fs.stamp(data, "2026-12-09", sb)
             sb.write_text(json.dumps({"hook": {"arm": data["levers"]["hook_headline"]}}))
             fs.stamp(data, "2026-12-09", sb)
         self.assertEqual(data["active"]["started"], "2026-12-09")
+
+    def test_a_started_test_keeps_its_first_day(self):
+        data = copy.deepcopy(BASE)
+        data["active"]["started"] = "2026-12-08"
+        fs.stamp(data, "2026-12-09")
+        self.assertEqual(data["active"]["started"], "2026-12-08")
 
     def test_storyboard_check_reads_the_lever(self):
         self.assertEqual(storyboard_check.hook_headline_arm(), BASE["levers"]["hook_headline"])

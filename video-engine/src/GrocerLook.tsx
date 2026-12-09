@@ -19,7 +19,7 @@ export const GrocerLook: React.FC = () => {
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         <rect width={1080} height={1920} fill="#2d4a70" />
         {panel === 0 && <g>
-          <KraftTag x={270} y={420} f={f} front="blank" />
+          <KraftTag x={270} y={420} f={f} front="blank" destination="DESTINATION" />
           <KraftTag x={800} y={420} f={f} front="smudge" />
           <KraftTag x={270} y={820} f={f} front="ruled" tick={0} />
           <KraftTag x={800} y={820} f={f} front="ruled" tick={1} />
