@@ -73,6 +73,18 @@
    "blocks": [],
    "action": "edited",
    "note": "Alaska's next governor takes office Monday with an AI agenda already on paper and agencies, vendors and AI companies doing business in the state should read it closely. Governor-elect Jonathan Kreiss-Tomkins is sworn in December 7 in Sitka. His campaign platform, released July 23, calls for\n\n• Holding AI companies liable in Alaska courts for harms their products cause\n• A ban on deepfakes\n• Disclosure of AI in political ads\n• A crackdown on AI fraud and voice cloning aimed at kids and seniors\n• Protections for children against harmful AI content\n• A human behind every state decision\n\nOn data centers he backs a moratorium on new projects until the Legislature passes comprehensive regulation, with local approval required and no rate increases or subsidies carried by Alaskans.\n\nFor agencies and vendors that put AI into public services, \"a human behind every state decision\" is the line to watch this session."
+  },
+  {
+   "at": "2026-12-09T07:20:41+00:00",
+   "platform": "facebook",
+   "post": "1727192152073472",
+   "posted": "2026-12-08T18:01:20.239Z",
+   "fixes": [],
+   "blocks": [
+    "body on facebook is 118 characters, a full post needs 150"
+   ],
+   "action": "needs-writer",
+   "note": "the gate cannot rewrite this; fix it at the writer"
   }
  ],
  "pending_comments": {}
