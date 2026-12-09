@@ -224,7 +224,7 @@ const StageSet: React.FC<{f: number; pool?: number; banner?: number; bannerY?: n
       <path d="M -40 1000 L 1120 1000 L 1080 1500 L 0 1500 Z" fill={C.walnut} stroke={INK} strokeWidth={6} />
       {Array.from({length: 18}, (_, i) => { const x = -40 + i * 68; return <line key={i} x1={540 + (x - 540) * 0.8} y1={1000} x2={x} y2={1500} stroke="#4E321C" strokeWidth={3} />; })}
       {[1080, 1170, 1270, 1390].map((y, i) => <line key={i} x1={0} y1={y} x2={1080} y2={y} stroke="#4E321C" strokeWidth={2} opacity={0.7} />)}
-      <path d="M 380 1260 l 60 0 M 410 1230 l 0 60" stroke="#E6DCC6" strokeWidth={7} opacity={0.55} />
+      <rect x={380} y={1254} width={60} height={12} fill="#E8C24A" opacity={0.7} transform="rotate(-6 410 1260)" />
       {/* stage lip and footlights */}
       <rect x={0} y={1500} width={1080} height={70} fill="#3A2418" stroke={INK} strokeWidth={6} />
       {Array.from({length: 9}, (_, i) => (<g key={i}><ellipse cx={80 + i * 115} cy={1512} rx={30} ry={10} fill={C.step} opacity={0.85 + 0.1 * Math.sin(f / 7 + i)} /><ellipse cx={80 + i * 115} cy={1500} rx={90} ry={30} fill={C.step} opacity={0.12} /></g>))}
@@ -259,7 +259,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const t1 = b(1), t2 = b(2), t19 = b(19), t3 = b(3), t4 = b(4);
   // the raven: dives in from upper left, snatches the pen at 0.5 s, circles up out of the pool, lands on the fly rope at t19
   const snatch = 15;
-  const rx = f < snatch ? lerp(80, 600, Easing.in(Easing.quad)(clamp01(f / snatch))) : f < t19 ? 600 + 260 * Math.sin((f - snatch) / 22) : lerp(860, 960, easeIO(f, t19 - 10, 14));
+  const rx = f < snatch ? lerp(80, 600, Easing.in(Easing.quad)(clamp01(f / snatch))) : f < t19 ? 600 + 260 * Math.sin((f - snatch) / 22) : lerp(860, 880, easeIO(f, t19 - 10, 14));
   const ry = f < snatch ? lerp(300, 610, Easing.in(Easing.quad)(clamp01(f / snatch))) : f < t19 ? 460 - 110 * clamp01((f - snatch) / 30) + 40 * Math.cos((f - snatch) / 22) : lerp(340, 556, easeIO(f, t19 - 10, 14));
   const perched = f >= t19 + 4;
   const facing: 1 | -1 = f < snatch ? 1 : f < t19 ? (Math.cos((f - snatch) / 22) > 0 ? 1 : -1) : -1;
@@ -324,7 +324,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <ellipse cx={540} cy={920} rx={520} ry={600} fill={C.cream} opacity={0.22} />
         <ellipse cx={540} cy={920} rx={360} ry={430} fill={C.cream} opacity={0.12} />
         {/* walnut board edges at the margins, gaffer tape, scuffs */}
-        <path d="M 170 420 l 70 0 M 205 385 l 0 70 M 860 1480 l 70 0 M 895 1445 l 0 70" stroke="#E6DCC6" strokeWidth={9} opacity={0.6} />
+        <rect x={170} y={410} width={70} height={14} fill="#E8C24A" opacity={0.7} transform="rotate(-8 205 417)" /><rect x={860} y={1470} width={70} height={14} fill="#E8C24A" opacity={0.7} transform="rotate(5 895 1477)" />
         {Array.from({length: 9}, (_, i) => <ellipse key={i} cx={80 + i * 115} cy={1880} rx={70} ry={26} fill={C.step} opacity={0.35} />)}
         {/* the raking key from upper left: a long hard shadow under the pad */}
         <rect x={330} y={600} width={460} height={640} rx={16} fill="#000" opacity={0.55} transform="translate(30 36)" />
@@ -449,7 +449,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const flyK = easeIO(f, t15 - 4, 30);
   const lamps = (i: number) => clamp01((f - t15 - 18 - i * 6) / 5);
   const tremble = f >= t14 ? 1.6 + 1.4 * Math.exp(-(f - t14) / 20) : 0.6;
-  const cam = (fr: number): Cam => { const g = easeIO(fr, t14 - 4, 10) * (1 - easeIO(fr, t15 - 8, 18)); return {z: 1.0 + 0.1 * easeIO(fr, 0, t14) + 0.42 * g, fx: lerp(540, 720, g), fy: lerp(1000 - 120 * easeIO(fr, 0, t14), 430, g)}; };
+  const cam = (fr: number): Cam => { const g = easeIO(fr, t14 - 4, 10) * (1 - easeIO(fr, t15 - 8, 18)); return {z: 1.0 + 0.1 * easeIO(fr, 0, t14) + 0.42 * g, fx: lerp(540, 720, g), fy: lerp(1000 - 120 * easeIO(fr, 0, t14), 360, g)}; };
   const T4 = [t12, t13, t14, t15];
   const padX = 540, padY = 1200;
   return (
@@ -525,8 +525,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
           <Note key={i} f={f} at={0} x={NPOS[i][0]} y={NPOS[i][1]} rot={(i - 2) * 5} col={n.col} icon={n.icon} label={n.label} s={0.5} bare
             fly={flyK} fx={DESKS[i][0]} fy={DESKS[i][1] - 20} />
         ))}
-        <Raven x={lerp(1150, 300, ravenK)} y={lerp(300, 600, ravenK)} scale={1.0} f={f} facing={-1} mode={ravenK > 0.95 ? 'perch' : 'fly'} />
-        {ravenK > 0.95 && <Pen x={262} y={612} rot={-50} s={0.5} />}
+        <Raven x={lerp(1150, 840, ravenK)} y={lerp(300, 600, ravenK)} scale={1.0} f={f} facing={-1} mode={ravenK > 0.95 ? 'perch' : 'fly'} />
+        {ravenK > 0.95 && <Pen x={802} y={612} rot={-50} s={0.5} />}
       </SVG>
     </Frame>
   );
@@ -579,8 +579,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           const yy = lerp(y + 260, y, k);
           return (
             <g key={i} opacity={k > 0.01 ? 1 : 0}>
-              {isCatcher && <ellipse cx={x} cy={yy - 70} rx={90} ry={130} fill={C.cream} opacity={0.18 * k} />}
-              {isCatcher && <HandSil x={x} y={yy + 2} s={0.875} curl={caught ? 0.75 : 0} fill="#F3D9A0" />}
+              {isCatcher && <ellipse cx={x} cy={yy - 150} rx={80} ry={90} fill={C.cream} opacity={0.16 * k} />}
               <HandSil x={x} y={yy} s={isCatcher ? 0.85 : 0.65} curl={isCatcher && caught ? 0.75 : 0} fill={isCatcher ? '#3A4A54' : '#101618'} />
             </g>
           );
