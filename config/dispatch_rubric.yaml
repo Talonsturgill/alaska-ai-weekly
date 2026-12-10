@@ -20,7 +20,7 @@ rubric:
   # below, 8.6 is where "genuinely excellent: zero concrete defects, characters at finish parity
   # with props, full articulation and idle life" lands empirically. Hard blockers still fail a
   # dispatch at ANY score, and judges must still name every concrete within-style flaw they see.
-  max_revision_cycles: unlimited   # NO CAP. The loop self-heals and never stops for quality — it iterates until BOTH gates pass, then delivers. No best-of-N, no early stop.
+  max_revision_cycles: 5   # HARD CAP (owner rule, 2026-12-09): "review loops are hard-capped at five rounds: by round five the best cut ships, with no option for failure or holding it back." Counted in graded rounds (panel_ledger.py round numbers). ship_gate.py snapshot keeps each graded cut; release-at-cap ships the highest-median one. Replaces "unlimited".
   # ---------------------------------------------------------------------------
   # STYLE CHARTER (2026-07-21, owner decision — recorded via the repeat-offender tracker):
   # the render style is a PRODUCT/BRAND choice, not a defect to be graded away.
