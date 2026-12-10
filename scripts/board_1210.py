@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""2026-12-10 "The Red Pen": the storyboard as DATA, plus its conform step.
+"""2026-12-10 "The Final Mark": the storyboard as DATA, plus its conform step.
 
     python3 scripts/board_1210.py gen       # write out/dispatch/storyboard.json
     python3 scripts/board_1210.py conform   # re-time every beat, shot, loop and reveal to vo_lines.json and words.json
@@ -17,150 +17,151 @@ OUT = ROOT / "out" / "dispatch"
 LINES = base.LINES
 
 W = lambda w, n=1: (w, n)
-LAP = "LAPPY, a dented slate-grey school-issue laptop with its face on the mint screen, a scuffed asset-tag sticker and a graphite charger-cable arm ending in a small mint plug-hand"
-HAND = "the teacher's articulated hand in a rust cardigan sleeve, faceless"
+LAP = "LAPPY, a dented slate school-issue laptop whose face is its hardware: two camera-housing eyes in a chunky top bezel, privacy-shutter lids, a seafoam screen and a graphite cord arm ending in a seafoam plug-hand"
+HAND = "the teacher's articulated hand in a moss sleeve, faceless"
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
- (1, 0, 0.0, "whoosh", LAP,
-  "coils its cable arm back and lunges it across the birch desk at the red pen lying on a stack of quizzes, its screen eyes locked on the pen",
-  "eager", "THE LAPTOP WANTS THE RED PEN", "the quiz stack's top sheet lifts in the gust", ""),
- (2, 0, W("holds"), "snap", HAND,
-  "drops into frame, closes its fingers round the red pen a beat before the plug-hand arrives and lifts it clear, and LAPPY's lid sags",
-  "sheepish", "ALASKA'S SCHOOL AI GUIDANCE", "the plug-hand pinches empty air", ""),
- (3, 1, 0.0, "roll", "a proclamation scroll at the top of the spruce chalkboard",
-  "drops its roll and unrolls down the board with a bounce while LAPPY turns on its rubber feet to look, the Brooks Range and a parked bush plane bright in the window beside it",
-  "curious", "PROCLAIMED · DECEMBER 7TH", "chalk dust puffs off the board", ""),
- (4, 1, W("proclaimed"), "flutter", "the scroll's bottom rail",
-  "snaps down to its stop and the scroll's big lettering settles, the week's dates in a ribbon across it",
-  "eager", "COMPUTER SCIENCE EDUCATION WEEK · DECEMBER 7TH TO 13TH", "LAPPY bounces once on its feet", ""),
- (19, 2, 0.0, "click", LAP,
-  "rolls on its rubber feet to face the scroll and reads down it, its screen eyes scanning line by line, as the words HOUR OF AI glow on the scroll",
-  "curious", "\"THE NEXT FRONTIER OF COMPUTING\"", "the scroll's rail sways", ""),
- (5, 2, W("literacy"), "scribble", "a stick of chalk",
-  "snaps down onto the board and scrapes AI LITERACY across it under the scroll in fat strokes, breaking in half on the last letter and dropping into the tray with a puff of dust",
-  "steady", "AI LITERACY", "LAPPY's screen glows warmer", ""),
- (6, 2, W("safely"), "pop", "three chalk word boxes",
-  "pop onto the board one per spoken word, SAFELY then ETHICALLY then EFFECTIVELY, each landing with a squash",
-  "proud", "SAFELY · ETHICALLY · EFFECTIVELY", "LAPPY nods along with each box", ""),
- (7, 3, 0.0, "thud", "a navy state guidance binder",
-  "slams onto the desk beside LAPPY and the pen cup jumps, its spine label sliding into view",
-  "startled", "ALASKA K-12 AI FRAMEWORK · OCTOBER 2025", "a quiz sheet flips in the draft", ""),
- (8, 3, W("bans"), "clank", "a steel BAN padlock clamped on LAPPY's lid",
-  "springs open and pops off the lid in an arc, and LAPPY flings its lid wide with a grin",
-  "delighted", "MOVE BEYOND BANS · PER ALASKA PUBLIC MEDIA", "the padlock skids to a stop on the desk", ""),
- (9, 3, W("principle"), "flip", "seven coloured tabs on the binder",
-  "fan up out of its edge one after another and the OVERSIGHT tab lifts higher than the rest and lights up",
-  "curious", "7 GUIDING PRINCIPLES · OVERSIGHT", "LAPPY leans toward the lit tab", ""),
- (10, 3, W("mandatory"), "slam", "a cream MANDATORY slug",
-  "slams down onto the OVERSIGHT tab, and LAPPY's cable arm, sneaking toward the pen cup again, freezes in mid air an inch from the pen",
-  "shocked", "HUMAN OVERSIGHT IS MANDATORY", "the frozen plug-hand trembles", ""),
- (11, 4, W("decisions"), "slide", HAND,
-  "slides the red pen out from under the frozen plug-hand and carries it up to the quiz stack, LAPPY's screen eyes following it wide",
-  "surprised", "DECISIONS THAT DIRECTLY IMPACT STUDENTS",
-  "the plug-hand slowly lowers",
-  "rehook: the cable arm frozen an inch from the pen while the human hand takes it, the answer to who holds the pen"),
- (12, 4, W("grading"), "stamp", "a red GRADING tray",
-  "stamps down on the desk beside the hand and the hand drops the marked quiz into it",
-  "steady", "GRADING", "the tray's paper settles", ""),
- (13, 4, W("discipline"), "knock", "a red DISCIPLINE tray",
-  "knocks down beside the first and the hand rests on its rim, while LAPPY folds its cable arm back into its port",
-  "steady", "DISCIPLINE", "LAPPY's lid tips back to neutral", ""),
- (14, 5, 0.0, "crack", "the frame",
-  "splits down a hard centre seam into two school hallways, JUNEAU on the left with rain on the window and Mount Juneau behind, FAIRBANKS on the right with ice fog and spruce, each with an empty reading stand",
-  "curious", "IT'S GUIDANCE", "rain streaks on the left, fog drifts on the right", ""),
- (15, 5, W("Juneau"), "paper", "one slim school handbook",
-  "drops onto the Juneau stand and falls open to a single page with an AI line",
-  "steady", "JUNEAU · ONE SCHOOL'S HANDBOOK · 2025", "the page flutters in the draft", ""),
- (16, 5, W("Fairbanks"), "thump", "a fat bolted district binder",
-  "lands on the Fairbanks stand so the stand flexes, its spine reading DISTRICT-WIDE",
-  "steady", "FAIRBANKS · DISTRICT-WIDE AI POLICY · 2025", "the fog swirls off its cover", ""),
- (17, 6, 0.0, "tick", HAND,
-  "ticks a quiz on the desk with the red pen while LAPPY, beside it, happily runs a mint highlighter along a line of a reading",
-  "warm", "HUMANS HOLD THE PEN", "the highlighter streak glows", ""),
- (18, 6, W("district"), "boing", LAP,
-  "lets its cable arm creep across the desk toward the red pen again and freezes as the hand's fingers tighten round it, back where the film began",
-  "sheepish", "DOES YOUR DISTRICT SAY SO?", "the bush plane sits in the window", ""),
+ (1, 0, 0.0, "click", LAP,
+  "bounces on its rubber feet and stitches a DASHED grey check onto a quiz with its plug-hand, its camera eyes bright, the oat guidance binder standing on the desk shelf behind it and an Alaska flag on the classroom wall",
+  "eager", "ONE WORD STANDS OVER YOUR GRADE", "the dashes land one by one with tiny puffs", ""),
+ (2, 0, W("seven"), "flip", "the oat guidance binder on the shelf",
+  "flicks up seven coloured tabs along its edge one after another",
+  "curious", "7 PRINCIPLES", "LAPPY turns its eyes to the tabs", ""),
+ (3, 0, W("grade"), "pop", "one tab, OVERSIGHT",
+  "rises higher than the other six and its long shadow falls across LAPPY's dashed check on the quiz",
+  "curious", "ONE COVERS YOUR GRADE", "LAPPY's shutters lift, eyes wide", ""),
+ (4, 1, 0.0, "roll", "a proclamation scroll on a school hallway wall beside the Alaska flag",
+  "drops its roll and unrolls down the slate-teal wall with a bounce while the flag ripples in the hall draft",
+  "steady", "GOVERNOR'S PROCLAMATION · DAY ONE IN OFFICE", "the flag's gold stars catch the hall light", ""),
+ (5, 1, W("proclaimed"), "stamp", "a gold seal",
+  "stamps onto the foot of the scroll with a squash and a ring of gold dust as a ribbon unfurls under it",
+  "proud", "COMPUTER SCIENCE EDUCATION WEEK · DECEMBER 7TH TO 13TH", "the scroll's rail sways", ""),
+ (6, 2, W("requires"), "slide", "a brass magnifier",
+  "glides down the scroll to a printed WHEREAS line and settles over AI REQUIRES and LITERACY, which swell under the glass",
+  "curious", "A WHEREAS · AI REQUIRES LITERACY", "the glass glints", ""),
+ (7, 2, W("safely"), "ding", "a marigold highlighter",
+  "wipes SAFELY, then ETHICALLY, then EFFECTIVELY inside the printed line, one per spoken word",
+  "warm", "SAFELY · ETHICALLY · EFFECTIVELY", "each word lifts a little as it lights", ""),
+ (8, 3, 0.0, "thud", LAP,
+  "tugs the oat binder down off the shelf with its cord arm and it flops open on the desk in front of it",
+  "eager", "ALASKA K-12 AI FRAMEWORK · OCTOBER 2025", "dust puffs off the binder's top edge", ""),
+ (9, 3, W("bans"), "page", "the binder's first page",
+  "turns over to a printed line, MOVE BEYOND BANS, with a printed arrow curving past a small grey padlock icon",
+  "delighted", "MOVE BEYOND BANS · PER ALASKA PUBLIC MEDIA", "LAPPY's hinge flaps open wider", ""),
+ (10, 3, W("oversight"), "flip", "the OVERSIGHT tab",
+  "flips the binder over to its own page, a printed sentence in a ruled box",
+  "curious", "THE OVERSIGHT PRINCIPLE", "the page settles with a soft bounce", ""),
+ (11, 3, W("mandatory"), "clink", "the brass magnifier",
+  "lands on the printed sentence and the one word MANDATORY highlights marigold in place inside it while LAPPY leans in over the page, camera eyes wide",
+  "surprised", "HUMAN OVERSIGHT IS MANDATORY", "the highlight's edge shimmers", ""),
+ (12, 4, W("decisions"), "swoosh", "the marigold highlight",
+  "runs on along the same printed sentence over DECISIONS THAT DIRECTLY IMPACT STUDENTS as the magnifier slides with it",
+  "steady", "DECISIONS THAT DIRECTLY IMPACT STUDENTS", "LAPPY's irises track the highlight", ""),
+ (13, 4, W("grading"), "tick", "the printed word GRADING",
+  "lights under the glass and LAPPY glances down at its own dashed check on the quiz beside the binder",
+  "steady", "GRADING", "the dashed check sits unfinished", ""),
+ (14, 4, W("discipline"), "tap", "the printed words DISCIPLINARY ACTIONS",
+  "light at the end of the sentence and the magnifier lifts off the page",
+  "steady", "DISCIPLINE", "LAPPY nods once", ""),
+ (15, 5, 0.0, "whoosh", "the binder page",
+  "pulls back and away into two equal rows of six schoolhouses on equal paper, JUNEAU on the left under rain and a steep green mountain, FAIRBANKS on the right in ice fog and spruce, split by a hard seam",
+  "curious", "IT'S GUIDANCE", "rain streaks on the left, fog drifts on the right",
+  "rehook: the one desk pulls back to two whole towns of schools, the turn from mandatory to it's guidance, so how far does it reach"),
+ (16, 5, W("twenty"), "clack", "a brass 2025 date tag",
+  "drops on a chain down the centre seam and swings to a stop",
+  "steady", "IN 2025", "the tag's chain sways", ""),
+ (17, 5, W("Juneau"), "thock", "one sheet",
+  "drops from above and lands on the roof of ONE Juneau schoolhouse, opening to its handbook page with an AI line, while frost creeps over the other five, lettered NOT STATED",
+  "steady", "JUNEAU · ONE SCHOOL'S HANDBOOK", "the frost creeps across the five windows", ""),
+ (18, 5, W("Fairbanks"), "cascade", "one policy sheet",
+  "lands on the first Fairbanks schoolhouse and the same sheet copies across all six, one after another, under a DISTRICT-WIDE banner",
+  "steady", "FAIRBANKS · DISTRICT POLICY", "each copy lands with a puff", ""),
+ (19, 6, 0.0, "pencil", HAND,
+  "comes in with the red pen, reads LAPPY's dashed grey check and inks it SOLID in red with one firm stroke, LAPPY beaming beside it in low afternoon light under the classroom's Alaska flag",
+  "warm", "GUIDANCE SAYS · A PERSON OVERSEES YOUR GRADE", "LAPPY's hinge lifts proudly", ""),
+ (20, 6, W("district"), "chime", LAP,
+  "turns its camera eyes to the window, where frost draws a faint dashed row of six schoolhouses on the glass",
+  "curious", "DOES YOUR DISTRICT?", "the frost glints in the low sun", ""),
 ]
 
 PLATE_AT = {i: "lower-third" for i in range(1, 40)}
-PLATE_AT.update({19: "on-object", 3: "on-object", 4: "on-object", 5: "on-object", 6: "on-object", 7: "on-object", 9: "on-object", 12: "on-object", 13: "on-object"})
-CLAIM_MAP = {1: ["narration"], 2: ["c5", "c7"], 3: ["c1"], 4: ["c1"], 5: ["c3"], 6: ["c3"], 7: ["c5"], 8: ["c8"], 9: ["c6", "c7"],
-             10: ["c7"], 11: ["c7"], 12: ["c7"], 13: ["c7"], 14: ["c5"], 15: ["c10"], 16: ["c9"], 17: ["c7"], 18: ["c9"], 19: ["c2"]}
+PLATE_AT.update({2: "on-object", 5: "on-object", 6: "on-object", 7: "on-object", 10: "on-object", 13: "on-object", 14: "on-object", 16: "on-object"})
+CLAIM_MAP = {1: ["narration"], 2: ["c6"], 3: ["c7"], 4: ["c1"], 5: ["c1"], 6: ["c3"], 7: ["c3"], 8: ["c5"], 9: ["c8"],
+             10: ["c6", "c7"], 11: ["c7"], 12: ["c7"], 13: ["c7"], 14: ["c7"], 15: ["c5"], 16: ["c9", "c10"], 17: ["c10"], 18: ["c9"], 19: ["c7"], 20: ["c9"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
- (1, 0, "macro-closeup", "insert", "eye", "village-classroom-desk-noon", "eye-level-immersive", "centered-hero-lowerthird", "horizontal-traverse", "single-object-hero", "", "", "The reach",
-  "Close on LAPPY on a birch desk at winter noon, the window behind it full of rose sky, the Brooks Range and a parked bush plane; its cable arm lunges at the red pen on a quiz stack and the teacher's hand closes on the pen first and lifts it; LAPPY's lid sags"),
- (2, 1, "wide-establish", "wide", "eye", "village-classroom-chalkboard", "eye-level-immersive", "stacked-layers", "vertical-descent", "data-as-subject", "whip-pan", "carry", "The proclamation",
-  "The whole small classroom: a proclamation scroll unrolls down the spruce chalkboard with the week's dates, then chalk writes AI LITERACY and pops SAFELY · ETHICALLY · EFFECTIVELY one per word while LAPPY watches from its desk and bounces"),
- (3, 3, "push-detail", "medium", "high", "desk-top-binder", "top-down-map", "grid-modular", "vertical-descent", "single-object-hero", "match-action", "carry", "Mandatory",
-  "From above the desk: the state binder slams down, the BAN padlock pops off LAPPY's lid, seven tabs fan and OVERSIGHT lights; MANDATORY slams onto it and the sneaking cable arm freezes an inch from the pen; the hand slides the pen out from under it and drops a marked quiz in a red GRADING tray, a red DISCIPLINE tray knocks down beside it"),
- (4, 5, "two-up", "extreme-wide", "eye", "two-hallways-juneau-fairbanks", "eye-level-immersive", "fullbleed-split", "horizontal-traverse", "data-as-subject", "whip-pan", "travel", "Two rulebooks",
-  "A hard centre seam: Juneau on the left (rain on the window, Mount Juneau) where one slim school handbook lands on a stand, Fairbanks on the right (ice fog, spruce) where a fat bolted district-wide binder lands and flexes its stand, both tagged 2025, under IT'S GUIDANCE"),
- (5, 6, "subject-portrait", "medium", "eye", "village-classroom-desk-noon", "eye-level-immersive", "centered-hero-lowerthird", "horizontal-traverse", "single-object-hero", "match-cut", "match", "The pen",
-  "The signature callback: back on the desk at noon, the hand ticks a quiz with the red pen while LAPPY happily highlights a reading in mint, then its cable creeps toward the pen again and freezes as the fingers tighten, the same desk and window as the first frame"),
+ (1, 0, "macro-closeup", "close", "eye", "school-desk-noon", "macro-closeup", "centered-hero-lowerthird", "diagonal-reach", "single-object-hero", "", "", "The draft",
+  "Close on LAPPY on a birch desk at noon, the window behind full of salmon sky over snowy spruce and white peaks; LAPPY stitches a dashed grey check onto a quiz; the oat guidance binder on the shelf behind flicks up seven tabs and one, OVERSIGHT, rises so its shadow falls across the dashed check"),
+ (2, 1, "data-panel", "medium", "eye", "school-hallway-proclamation", "eye-level-immersive", "stacked-layers", "vertical-descent", "data-as-subject", "whip-pan", "travel", "The proclamation",
+  "A school hallway wall beside the Alaska flag: the governor's proclamation unrolls, a gold seal stamps its foot over the ribbon COMPUTER SCIENCE EDUCATION WEEK, and a brass magnifier finds AI REQUIRES LITERACY in a printed WHEREAS while a marigold highlighter lights SAFELY · ETHICALLY · EFFECTIVELY one per word"),
+ (3, 3, "push-detail", "insert", "high", "desk-open-binder-three-quarter", "top-down-map", "single-object-void", "vertical-descent", "single-object-hero", "match-cut", "carry", "The word",
+  "The signature: a high three-quarter over the open oat binder in front of LAPPY: the page MOVE BEYOND BANS, then the OVERSIGHT tab flips to its printed sentence, the magnifier lands and MANDATORY highlights inside it while LAPPY leans in, then DECISIONS THAT DIRECTLY IMPACT STUDENTS, GRADING and DISCIPLINARY ACTIONS light along the same line"),
+ (4, 5, "two-up", "extreme-wide", "high", "two-towns-school-rows", "orbital-aerial", "fullbleed-split", "horizontal-traverse", "multiplicity-swarm", "whip-pan", "travel", "How far",
+  "The page pulls back into two equal rows of six schoolhouses on equal paper, Juneau (rain, a steep mountain) and Fairbanks (ice fog, spruce), under IT'S GUIDANCE: a 2025 tag drops on the seam, one Juneau school lights with its handbook page while five frost NOT STATED, and one policy sheet copies across all six Fairbanks schools"),
+ (5, 6, "subject-portrait", "medium", "eye", "school-desk-afternoon", "eye-level-immersive", "centered-hero-lowerthird", "horizontal-traverse", "single-object-hero", "match-cut", "match", "The final mark",
+  "The callback: the same desk in low afternoon light; the teacher's hand reads LAPPY's dashed check and inks it solid red in one stroke while LAPPY beams, then LAPPY looks to the window where frost draws a faint dashed row of six schoolhouses"),
 ]
 
-AMBIENT = {1: "a quiet classroom at noon, a radiator tick, faint wind on the window", 2: "the classroom, chalk on a board, the radiator",
-           3: "close room tone, paper on a desk", 4: "rain on glass on the left, a soft winter wind on the right", 5: "the classroom, the radiator"}
-CENTER = {1: "LAPPY at x430 y1020", 2: "the chalkboard at x540 y820", 3: "the binder at x560 y960", 4: "the two stands at x270 and x810 y1010", 5: "LAPPY and the hand at x540 y1040"}
+AMBIENT = {1: "a quiet classroom at noon, a radiator tick", 2: "a school hallway, a far door, the flag's rope tapping", 3: "close room tone, paper",
+           4: "rain on glass on the left, a soft winter wind on the right", 5: "the classroom in the afternoon, the radiator"}
+CENTER = {1: "LAPPY at x430 y1060 and the quiz at x700 y1150", 2: "the scroll at x560 y880", 3: "the open binder at x540 y1000", 4: "the two rows at x270 and x810 y1000", 5: "the quiz and hand at x640 y1120"}
 HERO = {
- 1: ("LAPPY + red pen + teacher's hand + window with Brooks Range and bush plane", "primary LAPPY 50%, secondary the pen and hand 30%, tertiary the window 20%"),
- 2: ("proclamation scroll + chalk words + LAPPY on its desk + window", "primary the scroll and chalk 50%, secondary LAPPY 30%, tertiary the room 20%"),
- 3: ("binder + seven tabs + MANDATORY + padlock + LAPPY + hand + red trays", "primary the binder and frozen cable 45%, secondary the hand and pen 35%, tertiary the trays 20%"),
- 4: ("Juneau handbook on a stand vs Fairbanks binder on a stand, split seam", "primary the two documents 55%, secondary the two halls 30%, tertiary the plates 15%"),
- 5: ("LAPPY + hand + red pen + highlighter + window", "primary LAPPY and the hand 55%, secondary the pen 25%, tertiary the window 20%"),
+ 1: ("LAPPY + dashed check on the quiz + binder with seven tabs + Alaska flag", "primary LAPPY and the dashed check 55%, secondary the binder 25%, tertiary the window 20%"),
+ 2: ("proclamation scroll + gold seal + magnifier + highlighter + Alaska flag", "primary the scroll's words 55%, secondary the seal and flag 30%, tertiary the hall 15%"),
+ 3: ("open binder page + magnifier + MANDATORY highlight + LAPPY leaning in", "primary the printed sentence 50%, secondary LAPPY 30%, tertiary the quiz 20%"),
+ 4: ("two equal rows of six schoolhouses + sheets + 2025 tag + seam", "primary the sheets on schools 55%, secondary the towns 30%, tertiary the plates 15%"),
+ 5: ("hand + red solid stroke over the dashed check + LAPPY + frost window", "primary the stroke 45%, secondary LAPPY 35%, tertiary the window 20%"),
 }
-PARTS = {1: 44, 2: 46, 3: 48, 4: 42, 5: 44}
-KICKS = (10,)
-CAMERA = {1: "dollyThrough", 2: "craneDown", 3: "craneDown", 4: "truckAcross", 5: "dollyThrough"}
+PARTS = {1: 46, 2: 46, 3: 48, 4: 44, 5: 44}
+KICKS = ()
+CAMERA = {1: "dollyThrough", 2: "craneDown", 3: "orbitReveal", 4: "riseWith", 5: "truckAcross"}
 
-PALETTE = ('Noon schoolroom: chalkboard jade #1F3D36, chalkdust #DDE6DF, birch desktop #E6D5B0, parchment wall #F4EFE3, polar-noon salmon horizon #E7A9A0, winter periwinkle #8FA7C2, drift glare #F1F4F6, LAPPY slate #5E6B78 with seafoam screen #BDF2DC, graphite cord #2B2F36, navy folder #23365C, marigold plate #F7C77E, scarlet grading marker #D2302C reserved for the marker and both decision trays')
+PALETTE = ('Noon schoolroom: chalkboard jade #1F3D36, chalkdust #DDE6DF, birch desktop #E6D5B0, parchment wall #F4EFE3, polar-noon salmon horizon #E7A9A0, winter periwinkle #8FA7C2, drift glare #F1F4F6, LAPPY slate #5E6B78 with seafoam screen #BDF2DC, graphite cord #2B2F36, oat card folder #D9C79E, marigold highlighter #F7C77E, scarlet ink #D2302C reserved for the one solid human mark')
 
 
 def BOARD_HEAD(b_at, end, ad, tr):
     return {
-        "run_date": "2026-12-10", "slug": "the-red-pen", "title": "The Red Pen",
-        "concept": ("On December 7th, his first day in office, Governor Jonathan Kreiss-Tomkins proclaimed December 7th to 13th Computer Science Education Week; the proclamation names the Hour of AI and says AI requires a focus on AI literacy and training so students have the skills to use AI safely, ethically and effectively. "
-                    "Alaska's education department already has K-12 AI guidelines (presented to the State Board October 9th, 2025): seven guiding principles, a recommendation to move beyond bans (per Alaska Public Media), and under Oversight the line that robust human oversight is mandatory for any decision that directly impacts students, such as grading or disciplinary actions. "
+        "run_date": "2026-12-10", "slug": "the-final-mark", "title": "The Final Mark",
+        "concept": ("On December 7th, his first day in office, Governor Jonathan Kreiss-Tomkins proclaimed December 7th to 13th Computer Science Education Week; the proclamation's WHEREAS says AI requires a focus on AI literacy and training so students have the skills to use AI safely, ethically and effectively. "
+                    "Alaska's education department already has K-12 AI guidelines (presented to the State Board October 9th, 2025): seven guiding principles, a recommendation to move beyond bans (per Alaska Public Media), and in the Oversight principle the word mandatory, robust human oversight for any decision that directly impacts students, such as grading or disciplinary actions. "
                     "It's guidance, and in 2025 the AI rules ranged from one Juneau school's handbook to a district-wide Fairbanks policy. "
-                    "Drawn in a village school classroom at winter noon with the Brooks Range and a parked bush plane out the window: LAPPY, a school laptop with a face and a charger-cable arm, keeps reaching for the red grading pen and a teacher's hand keeps it. The proclamation unrolls down the chalkboard, the guidance binder slams onto the desk, a BAN padlock pops off LAPPY's lid, OVERSIGHT lights, MANDATORY freezes the cable arm an inch from the pen, and the hand drops a marked quiz into red GRADING and DISCIPLINE trays. A split frame sets one Juneau school handbook against a fat Fairbanks district binder. The hand ticks a quiz while LAPPY highlights happily, and the cable creeps toward the pen again. "
-                    "The governor is never drawn; no student face; no claim the guidelines are binding, adopted or law."),
+                    "Drawn: LAPPY, a school laptop whose face is its hardware, HELPS by drafting dashed grey checks; only a person's hand makes a mark solid in red. The proclamation is a document on a school hallway wall beside the Alaska flag, read under a magnifier. The guidance is an oat binder LAPPY opens and reads; MANDATORY highlights inside its printed Oversight sentence. The page pulls back into two equal rows of six schools: one Juneau school lit with its handbook, five frosted NOT STATED; one Fairbanks sheet copied to all six. The hand inks LAPPY's dashed check solid while LAPPY beams. "
+                    "The governor is never drawn; no student face; nothing slams on or freezes the laptop; no claim the guidance is binding, adopted or law; no named Arctic range."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end, 2),
         "fingerprint": {"pov": "macro-closeup", "motion_vector": "diagonal-reach", "hero_treatment": "single-object-hero", "layout": "centered-hero-lowerthird",
                         "register": "daylit-classroom-gadget-comedy", "palette": PALETTE, "camera_strategy": "crane-down-then-split",
-                        "light_story": "a low warm noon sun raking in from the left window over snow, cool snow-bounce fill, LAPPY's own mint screen glow",
-                        "metaphor": "a red grading pen a laptop keeps reaching for and a human hand keeps holding"},
+                        "light_story": "noon window light on the desk, a warm hall light pool on the proclamation, one neutral daylight on two towns, low afternoon sun for the final stroke",
+                        "metaphor": "a dashed draft mark a laptop makes that only a person's hand inks solid"},
         "signature_shot": 3,
         "palette": PALETTE,
-        "divergence_note": ("Against the last films: 12-09 a dark lit theatre stage in walnut and canary with a faced legal pad and a raven; 12-08 a rain harbor at water level in umber and pewter; 12-07 an Anchorage dusk rooftop in plum and apricot. "
-                            "This is a daylit classroom interior in spruce, cream and rose noon light, with a hard-shell gadget hero (no paper face) and a single red accent. "
-                            "Honest overlaps: 12-09 also had a pen as the throughline (there a raven carried it to the public; here a teacher's hand keeps it from a laptop); 10-05 was a school AI rules film drawn as a hallway of doors (here a single desk, no doors); 12-07 had a binder (here it is the state's guidance and it opens)."),
-        "treatment": {"title": "The Red Pen", "summary": ad["treatment"], "judge_reasoning": tr[2] if len(tr) > 2 else ""},
+        "divergence_note": ("Against the last films: 12-09 'The Pen' was a dark theatre stage with a faced legal pad, a raven and a PEN passed to a raised hand; this film has no pen loop: its throughline is a dashed draft mark that only a person makes solid, on a daylit desk, a hallway wall and two rows of schools. 12-08 a rain harbor at water level, 12-07 a dusk rooftop with a drone pod on a rulebook. "
+                            "Honest overlaps: 12-09 and 12-08 also had faced object heroes (here a gadget whose face is its hardware); a red pen appears once, in the human hand at the button, as the instrument of the solid mark, never chased; 12-07 also had a binder (here the state's guidance, read under a magnifier, never a weight); 10-05 was a school AI rules film as a hallway of doors (here no doors, a single desk and two school rows)."),
+        "treatment": {"title": "The Final Mark", "summary": ad["treatment"], "judge_reasoning": tr[2] if len(tr) > 2 else ""},
         "angle": json.loads((OUT / "angle.json").read_text()),
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
         "hook": {"pattern": "in-medias-res", "arm": "tease",
-                 "frame1": "Close on LAPPY, a slate school laptop with a mint screen face, on a birch desk at winter noon, its cable arm already coiling back to lunge at the red pen on a quiz stack, the Brooks Range in the window behind, the headline burned in",
-                 "headline": "THE LAPTOP WANTS THE RED PEN", "motion_by_s": 0.4,
-                 "loopback": "Frame 1 is LAPPY's cable lunging at the red pen; the last shot is the same desk with the cable creeping toward the pen again and freezing as the hand's fingers tighten round it."},
-        "open_loop": {"plant_t": round(b_at(1) + 0.4, 3), "pay_t": b_at(17), "plant_glow_s": 0.5, "plant_sfx": "whoosh",
-                      "what": "Does the laptop get the red pen? Planted when LAPPY's cable lunges at the pen and the hand takes it first; paid when the hand ticks a quiz with the pen while LAPPY highlights happily beside it"},
-        "throughline": {"object": "the red pen", "lands_in_button": "in the teacher's hand ticking a quiz, LAPPY's cable creeping toward it and freezing",
+                 "frame1": "Close on LAPPY, a slate school laptop whose camera eyes sit in its top bezel, mid-bounce on a birch desk at noon, its cord arm stitching a dashed grey check onto a quiz, the oat guidance binder on the shelf behind, salmon sky in the window, the headline burned in",
+                 "headline": "ONE WORD STANDS OVER YOUR GRADE", "motion_by_s": 0.3,
+                 "loopback": "Frame 1 is LAPPY's dashed draft check; the last shot is the same check inked solid red by a person's hand while LAPPY beams, then a dashed row of schools frosts on the window."},
+        "open_loop": {"plant_t": round(b_at(3) + 0.3, 3), "pay_t": b_at(19), "plant_glow_s": 0.5, "plant_sfx": "pop",
+                      "what": "Does LAPPY's dashed check become final, and who makes it final? Planted when the OVERSIGHT tab's shadow falls across the dashed check; paid when the teacher's hand inks that check solid red"},
+        "throughline": {"object": "the quiz check mark", "lands_in_button": "inked solid red by the teacher's hand while LAPPY beams",
                         "states": [
-                            {"at_s": b_at(2), "state": "T0 lifted by the hand a beat before the plug-hand arrives"},
-                            {"at_s": b_at(11), "state": "T1 slid out from under the frozen plug-hand after MANDATORY"},
-                            {"at_s": b_at(17), "state": "T2 ticking a quiz in the hand while LAPPY highlights"}]},
+                            {"at_s": b_at(1), "state": "T0 a dashed grey draft check stitched by LAPPY"},
+                            {"at_s": b_at(13), "state": "T1 still dashed beside the binder as GRADING lights in the printed sentence"},
+                            {"at_s": b_at(19), "state": "T2 inked solid red by a person's hand"}]},
         "reveals": [
-            {"t": b_at(9), "type": "build-on", "what": "seven tabs fan out of the binder one after another and OVERSIGHT rises and lights", "hold_s": 0.6},
-            {"t": b_at(14), "type": "scale-pullback", "what": "from one desk the frame splits into two whole school hallways in two Alaska towns", "hold_s": 0.7}],
+            {"t": b_at(2), "type": "build-on", "what": "seven tabs flick up along the binder one after another", "hold_s": 0.5},
+            {"t": b_at(15), "type": "scale-pullback", "what": "from one binder page the view pulls back to two whole towns of six schools each", "hold_s": 0.7}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 1, "offset": 0.0, "level": 0.95}, {"line": 2, "offset": 0.0, "level": 1.05},
-            {"line": 3, "offset": 0.0, "level": 1.0}, {"line": 4, "offset": 0.0, "level": 0.9}, {"line": 5, "offset": 0.0, "level": 1.05},
-            {"at_s": round(b_at(17) - 0.6, 3), "level": 0.35}, {"at_s": round(b_at(17) + 0.5, 3), "level": 1.0},
+            {"line": 3, "offset": 0.0, "level": 1.0}, {"line": 4, "offset": 0.0, "level": 0.9}, {"line": 5, "offset": 0.0, "level": 1.05}, {"at_s": round(b_at(15), 3), "level": 0.5}, {"at_s": round(b_at(15) + 1.0, 3), "level": 1.05},
+            {"at_s": round(b_at(19) - 0.6, 3), "level": 0.35}, {"at_s": round(b_at(19) + 0.5, 3), "level": 1.0},
             {"from_end": 0.4, "level": 0.0}],
             "ambience": "room",
-            "build_steps": 3, "dip_at": round(b_at(17) - 0.5, 3), "riser_at": round(b_at(9), 3), "silence_at": round(b_at(17) - 0.5, 3),
-            "payoff_at": b_at(17), "button_pattern": "callback", "interrupt_at": b_at(10), "extra_dips": []},
+            "build_steps": 3, "dip_at": round(b_at(19) - 0.5, 3), "riser_at": round(b_at(10), 3), "silence_at": round(b_at(19) - 0.5, 3),
+            "payoff_at": b_at(19), "button_pattern": "callback", "interrupt_at": b_at(15), "extra_dips": []},
     }
 
 
