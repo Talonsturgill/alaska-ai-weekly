@@ -87,9 +87,17 @@ guessed still names and graded Motion without a filmstrip. `scripts/build_eviden
 Each judge, editor and flow-critic prompt says: read `out/evidence/INDEX.txt` first and open
 files by the names it lists.
 
+## The credits card is not graded for motion (owner decision, 2026-12-10)
+
+Every judge docked the 12.3 s end credits as a static tail on four straight nights, while its
+10 s readable floor is the owner's and does not move. Each judge, editor and flow-critic prompt
+says: the card after the last shot, which INDEX.txt labels "after the last shot (credits)", is out
+of scope for Motion, Pacing and dead-air findings. Its readability and completeness still count.
+
 ## The rule this protocol does NOT contain
 
 Nothing here permits a run to stop, to ship below bar, or to decide a score is "really"
-higher than measured. Drift is a reason to measure better. It is never a reason to argue with
+higher than measured. The round cap in config/dispatch_rubric.yaml (five graded rounds, then the
+best kept cut ships, owner 2026-12-09) is the one bounded exit, and ship_gate.py enforces it. Drift is a reason to measure better. It is never a reason to argue with
 the measurement, and a run that finds itself explaining why the panel is wrong should re-run
 the panel rather than write the explanation.

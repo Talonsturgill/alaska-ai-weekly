@@ -1510,16 +1510,23 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   whose beats never stage a person (fix the BOARD: give them a beat or take them out). Deliberate
   stillness is acting and the gate knows it; do not add fidgeting. ADVISORY in preflight until a
   run has staged its cast.
+- **GATE 0B TO 0D ARE CAPPED AT TWO ROUNDS EACH** (owner, 2026-12-10: they took three to four rounds
+  nightly and were escalated 20 times). Round 1 reads the board; apply every named fix. Round 2
+  re-reads it. If round 2 still says ship:false, apply its named fixes and move on with no third
+  read: write its open notes to `out/dispatch/gate0_open.json` {"0B"|"0C"|"0D": [notes]} and hand
+  them to the editor and the first panel judge, who check them on the cut. The cap holds even when
+  a round-2 note is new. Fact, claim and rights gates (Phase 2, Gate 0A, 0E, 0F) are not critics and
+  keep their own rules.
 - GATE 0B: storyboard-critic red-teams genuine divergence, silent-first storytelling and retention,
   and owns the other half of staging (every figure on screen needs a reason and something to do);
-  iterate to ship:true.
+  iterate to ship:true, at most two rounds.
 - GATE 0C: flow-critic (MODE=PRE) red-teams the beat map (never-rest cadence, say-it-show-it
-  coverage, a motivated sound on every beat); iterate to ship:true.
+  coverage, a motivated sound on every beat); iterate to ship:true, at most two rounds.
 - GATE 0D (ART DIRECTION): `out/dispatch/art_direction.json` exists and is COMPLETE, then an
   art-director critic red-teams it (fresh, diverged palette; a deliberate shape contrast; a concrete
   light/depth plan; the casting and any net-new asset named; ONE signature shot). Iterate to
-  ship:true. The plan is then BINDING and Phase 6 checks the render against it. No scene code until
-  0D ships.
+  ship:true, at most two rounds. The plan is then BINDING and Phase 6 checks the render against it.
+  No scene code until 0D ships or its second round is applied.
 - GATE 0E (NAIVE COLD-READ, the smartness gate): an editor agent shown ONLY the final VO text (plus
   "this is the narration of a video under one minute" and the no-spawn line) returns JSON with (a) a
   retelling as a causal chain, (b) who each named actor is AS ESTABLISHED BY THE TEXT ALONE, (c) the
@@ -1607,6 +1614,11 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
    called a 12 s card of identical stills a dead tail): pass the last shot, still running, as
    `backdrop={<Sequence from={-last.dur}><Shot .. /></Sequence>}`. EndCredits dims it and lays every
    credit row on its own near-opaque band, so the readable floor and credits_check are unchanged.
+   **THE CREDITS ARE NOT GRADED FOR MOTION** (owner decision through the 2026-12-10 audit: every
+   judge docked the 12.3 s tail on four straight nights while the 10 s readable floor is the owner's
+   and does not move). Every judge, editor and flow-critic brief says the card after the last shot
+   (INDEX.txt labels it "after the last shot (credits)") is excluded from Motion, Pacing and
+   dead-air findings. Judges still check it is readable and complete.
 3a. **THE ROUGH CUT, BEFORE ANY POLISH** (THE ONE OUTCOME LAW). Every shot gets a scene component
    that renders SOMETHING at the right time for the right duration (shelf assets, blocked shapes, a
    labeled placeholder), wired into the episode, rendered at draft resolution with the real VO:
