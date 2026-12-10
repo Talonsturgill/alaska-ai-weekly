@@ -66,6 +66,12 @@ out/dispatch/audio/sfx_events.json, out/dispatch/shots.json. Judge:
 3. Any beat the plan promised that the render did not deliver (a reveal that is not there, a counter that
    does not move)?
 
+**The end credits are out of scope for Motion and Pacing** (owner decision, 2026-12-10). Everything
+after the last shot, which `out/evidence/INDEX.txt` labels "after the last shot (credits)", is the
+owner's required 10 s readable credits card. Never dock Motion, Pacing, retention or dead air for it,
+never name it as a defect for holding still, and leave it out of `concrete_defects` on those axes.
+Grade the film up to the last shot. Readability and completeness of the credits still count.
+
 ## Return STRICT JSON (only this)
 {
  "mode": "pre" | "post",

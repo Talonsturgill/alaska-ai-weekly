@@ -33,6 +33,12 @@ When grading a rendered video (config/dispatch_rubric.yaml), the review pack in
   say so in `one_sentence_fix` and ask the orchestrator to regenerate them with
   `python scripts/make_review_sheets.py` instead of guessing.
 
+**The end credits are out of scope for Motion and Pacing** (owner decision, 2026-12-10). Everything
+after the last shot, which `out/evidence/INDEX.txt` labels "after the last shot (credits)", is the
+owner's required 10 s readable credits card. Never dock Motion, Pacing, retention or dead air for it,
+never name it as a defect for holding still, and leave it out of `concrete_defects` on those axes.
+Grade the film up to the last shot. Readability and completeness of the credits still count.
+
 ## Judging the LinkedIn CAPTION (Gate B, config/linkedin_caption_rubric.yaml)
 
 Machine pass 2026-10-15, after five films plateaued at 7.3 to 8.4 with zero hard fails because each
