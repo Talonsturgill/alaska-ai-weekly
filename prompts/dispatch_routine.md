@@ -718,7 +718,7 @@ spend tokens on nothing, and each has a replacement:
    scale where detail decides it. Never open full-size frames one by one to judge composition, and
    never Read the evidence pack yourself: the judges read it in their own context.
 4. **The panel as a design loop.** One judge until the film clears the bar, three to decide the ship
-   (Phase 6).
+   (Phase 6). Five graded rounds at most: at the cap the best kept cut ships.
 5. **Reading whole files.** Grep for what you need. Cast from `video-engine/src/lib/ASSET_INDEX.md`,
    not the full manifest. Do not re-read this file; grep the phase you are in.
 6. **Machine work in the film's context.** Engine, gate and doctrine upgrades the film does not
@@ -1679,7 +1679,9 @@ mid-delivery change.
     (the standing seat plus two, same protocol) with the editor and flow-critic. The PANEL MEDIAN
     decides, and it is the only verdict `ship_gate.py record` accepts.
   - If the full panel fails, fix the union of its named defects and re-grade with all three seats
-    carrying their cards until the median clears.
+    carrying their cards until the median clears or the round cap is reached.
+  - **EVERY GRADED ROUND IS KEPT** (owner, 2026-12-09). Right after a round's cards are recorded,
+    `python3 scripts/ship_gate.py snapshot --round <n>` keeps that cut's bytes, evidence and median.
   - On ANY failure: ONE dispatch-fixer per named failure, patch the ROOT CAUSE, re-cut with
     make_cut.sh (which rebuilds the evidence from the new render), re-grade. Never re-grade bytes
     that were not re-rendered; that measures the panel, not the film.
@@ -1698,7 +1700,15 @@ mid-delivery change.
   the affected range and read the frame.
 - A FAILING PANEL IS NOT AN OUTCOME. IT IS AN INSTRUCTION TO GO BACK TO THE LOOP (owner, 2026-07-31).
   Shipping slop and declaring defeat are both ways of not doing the work, and neither is available.
-  The loop's only exit is a passing median. The OWNER alone may release a single run to a lower
+- **THE ROUND CAP** (owner rule, 2026-12-09: "review loops are hard-capped at five rounds: by round
+  five the best cut ships, with no option for failure or holding it back"). The cap is
+  `max_revision_cycles` in config/dispatch_rubric.yaml, counted in graded rounds. When `snapshot`
+  prints ROUND CAP REACHED, grade no further round: run
+  `python3 scripts/ship_gate.py release-at-cap` (it restores the highest-median kept cut and binds
+  the verdict to it), then `ship_gate.py check`, and deliver that cut through Phase 7 like any
+  other. There is no fail or hold path at the cap. The email's scorecard says it shipped at the cap
+  with each round's median. Before the cap, the loop's exits are a passing median or the cap.
+  The OWNER alone may release a single run to a lower
   floor by writing `config/owner_release.json` (run_date, floor, their verbatim instruction); the
   gate applies it only on that date and the email carries it. YOU MAY NOT WRITE THAT FILE, and a
   slow loop is not an owner instruction.
@@ -1772,6 +1782,7 @@ breaks a house rule.
        python3 scripts/ship_gate.py record --judges <j1>,<j2>,<j3>
        python3 scripts/ship_gate.py check
 
+   At the round cap, `ship_gate.py release-at-cap` replaces `record` (Phase 6, THE ROUND CAP).
    `check` MUST exit 0 before a single byte is uploaded, before the draft is built, and before the
    PR is merged. Exit 1 means THE RUN IS NOT DONE: fix, re-cut, re-grade, re-record. Do not upload
    "so the links exist", draft "so it is ready", or merge "and fix it tomorrow". no_exit.py is NOT

@@ -54,6 +54,13 @@ impossible for a run to grant itself one:
 If you are a future run reading this and thinking about writing that file yourself:
 don't. That is the exact thing the 2026-07-31 directive forbade.
 
+ROUND CAP (owner rule, 2026-12-09: review loops are hard-capped at five rounds, by round five
+the best cut ships, with no option for failure or holding it back). The cap is the rubric's
+max_revision_cycles. `snapshot --round n` keeps every graded cut (bytes, evidence, the median
+panel_ledger.py recorded). Once that many rounds are kept, `release-at-cap` restores the
+highest-median cut and binds the verdict to it, and `check` passes it below the bar. It is not a
+run granting itself a lower bar: it needs the graded rounds on disk and can only pick the best.
+
 Usage
 -----
   # after the FINAL render, rebuild evidence from it, then have the panel grade THAT
@@ -62,6 +69,11 @@ Usage
 
   # before upload / email / merge. exit 0 = you may ship. exit 1 = you may not.
   python3 scripts/ship_gate.py check
+
+  # after EVERY graded round (its cards already recorded with panel_ledger.py)
+  python3 scripts/ship_gate.py snapshot --round 3
+  # once max_revision_cycles rounds are kept
+  python3 scripts/ship_gate.py release-at-cap && python3 scripts/ship_gate.py check
 """
 import argparse, hashlib, json, os, subprocess, sys, time
 from pathlib import Path
@@ -89,9 +101,15 @@ REVIEW = ROOT / "out" / "evidence"
 VERDICT = OUT / "panel_verdict.json"
 ATTEMPTS = OUT / "gate_attempts.json"
 RUBRIC = ROOT / "config" / "dispatch_rubric.yaml"
+# Every graded cut is kept here, bytes and evidence, so the round cap can ship the BEST one.
+ROUNDS = OUT / "rounds"
+PANEL_CARDS = ROOT / "out" / "panel" / "cards.json"
 
 # every artifact a viewer could actually receive
 DELIVERABLES = ["dispatch_master.mp4", "dispatch_square.mp4", "dispatch_master_720.mp4"]
+# encode_deliverables.sh outputs that travel with a cut but are not graded. A round snapshot keeps
+# them so a cut restored at the round cap is uploaded with its own poster and hosted encode.
+COMPANIONS = ["dispatch_master_hosted.mp4", "poster.png", "poster_thumb.jpg"]
 
 # Everything whose contents can change what a frame looks like. If any of it is NEWER than
 # the deliverables, the deliverables were rendered from code that no longer exists.
@@ -122,6 +140,18 @@ def ship_threshold() -> float:
     except Exception:
         pass
     return 8.6
+
+
+def max_cycles():
+    """The review-round cap from the rubric (`max_revision_cycles`), or None when it is not a
+    number. Owner rule, 2026-12-09: a hard cap of five review rounds, and by round five the best
+    cut ships, with no option for failure or holding it back."""
+    import re
+    try:
+        m = re.search(r"^\s*max_revision_cycles:\s*(\d+)", RUBRIC.read_text(), re.M)
+    except OSError:
+        return None
+    return int(m.group(1)) if m else None
 
 
 RELEASE = ROOT / "config" / "owner_release.json"
@@ -224,8 +254,8 @@ def artifact_state():
 
 def log_attempt(reasons, median=None):
     """Every blocked attempt is appended, so the editing loop is auditable and a run
-    cannot quietly stall in it. This is a LEDGER, not a budget: there is no attempt
-    count at which stopping becomes allowed."""
+    cannot quietly stall in it. This is a LEDGER, not a budget. The budget is the rubric's
+    max_revision_cycles, counted in graded rounds (see cmd_release_at_cap)."""
     hist = []
     if ATTEMPTS.exists():
         try:
@@ -250,10 +280,10 @@ def fail(lines, median=None):
     print("  Return to Phase 6. Take the panel's named defects, fix them, re-render,")
     print("  rebuild the evidence FROM the new render, re-grade, re-record, run this again.")
     print()
-    print("  There is no override flag and there is no round count at which stopping")
-    print("  becomes acceptable. A below-bar film is unfinished, not failed. The only")
-    print("  exit from this loop is a passing median. Quality is never a blocker;")
-    print("  the only thing that legitimately halts a run is a tool that will not run.")
+    print("  There is no override flag. The one other exit is the ROUND CAP: after every")
+    print("  graded round run `ship_gate.py snapshot --round <n>`, and once the rubric's")
+    print(f"  max_revision_cycles ({max_cycles()}) rounds are graded, `ship_gate.py release-at-cap`")
+    print("  restores the best-median cut and that cut ships. No hold, no fail.")
     sys.exit(1)
 
 
@@ -457,17 +487,159 @@ def check_delivered_length():
               "read: trim the script, re-synth, run build_scenes.py and render again."])
 
 
-def cmd_check(a):
+def _median(xs):
+    s = sorted(xs)
+    if not s:
+        return None
+    return s[len(s) // 2] if len(s) % 2 else (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2
+
+
+def round_cards(n):
+    """The weighted totals panel_ledger.py recorded for graded round n."""
+    try:
+        cards = json.loads(PANEL_CARDS.read_text()).get("cards", {})
+    except (OSError, ValueError):
+        return []
+    return [float(c["weighted_total"]) for c in cards.values()
+            if c.get("_round") == n and isinstance(c.get("weighted_total"), (int, float))]
+
+
+def round_manifests():
+    """Every snapshotted graded round, oldest first."""
+    out = []
+    for m in sorted(ROUNDS.glob("r*/manifest.json")):
+        try:
+            out.append(json.loads(m.read_text()))
+        except (OSError, ValueError):
+            continue
+    return sorted(out, key=lambda d: d.get("round", 0))
+
+
+def best_round(manifests):
+    """Highest median wins; a tie goes to the later round (the film the fixes were made on)."""
+    return max(manifests, key=lambda d: (float(d["median"]), int(d["round"])))
+
+
+def cap_release_problems(v):
+    """None when a released_at_cap verdict is legitimate, else the reasons it is not.
+
+    Legitimate means: the rubric has a numeric cap, at least that many graded rounds were
+    snapshotted, the released round is the best median among them, and the verdict's bytes are
+    that snapshot's bytes. A run cannot reach this by writing a verdict by hand without also
+    having graded the rounds."""
+    rel = v.get("released_at_cap") or {}
+    cap = max_cycles()
+    mans = round_manifests()
+    if cap is None:
+        return ["the rubric's max_revision_cycles is not a number, so there is no cap to release at."]
+    if len(mans) < cap:
+        return [f"released_at_cap needs {cap} graded rounds snapshotted; {len(mans)} are."]
+    best = best_round(mans)
+    probs = []
+    if int(rel.get("round", -1)) != int(best["round"]):
+        probs.append(f"released round {rel.get('round')} is not the best round ({best['round']}, "
+                     f"median {best['median']}).")
+    if (v.get("artifacts") or {}) != best.get("artifacts"):
+        probs.append("the verdict's deliverable hashes are not the best round's snapshot.")
+    return probs or None
+
+
+def cmd_snapshot(a):
+    """Keep one graded round: its deliverables, its evidence and its median from the ledger.
+
+    Run after EVERY graded round, the moment its cards are in panel_ledger.py. Provenance is
+    checked here, on the bytes the judges just graded, so a later release-at-cap can restore them
+    even after the source has moved on."""
     check_render_is_current()
+    arts, ev = artifact_state()
+    if not ev:
+        sys.exit(f"ship_gate snapshot: no review evidence in {REVIEW}; nothing was graded.")
+    totals = round_cards(a.round)
+    if not totals:
+        sys.exit(f"ship_gate snapshot: no cards for round {a.round} in {PANEL_CARDS}. Record the "
+                 f"round with scripts/panel_ledger.py first.")
+    vid_mtime = max((RENDER / n).stat().st_mtime for n in DELIVERABLES)
+    stale = [n for n in ev if (REVIEW / n).stat().st_mtime < vid_mtime - 1]
+    if stale:
+        sys.exit(f"ship_gate snapshot: evidence older than the render ({', '.join(sorted(stale)[:4])}); "
+                 f"the judges did not grade these bytes.")
+    import shutil
+    dest = ROUNDS / f"r{a.round}"
+    man = dest / "manifest.json"
+    if man.exists() and json.loads(man.read_text()).get("artifacts") != arts:
+        sys.exit(f"ship_gate snapshot: round {a.round} is already kept with DIFFERENT bytes. "
+                 f"A new cut is a new round number.")
+    (dest / "evidence").mkdir(parents=True, exist_ok=True)
+    for n in DELIVERABLES + [c for c in COMPANIONS if (RENDER / c).exists()]:
+        shutil.copy2(RENDER / n, dest / n)
+    for n in ev:
+        shutil.copy2(REVIEW / n, dest / "evidence" / n)
+    med = _median(totals)
+    man.write_text(json.dumps({
+        "round": a.round, "median": med, "judges": totals,
+        "snapshotted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "artifacts": arts, "evidence": ev}, indent=2))
+    cap = max_cycles()
+    n = len(round_manifests())
+    print(f"ship_gate: round {a.round} kept (median {med:.2f}, {len(totals)} card(s)). "
+          f"{n} of {cap} graded rounds.")
+    if cap is not None and n >= cap:
+        print("  ROUND CAP REACHED. Run `python3 scripts/ship_gate.py release-at-cap`, then "
+              "`ship_gate.py check`, and deliver. Do not grade another round.")
+
+
+def cmd_release_at_cap(a):
+    """At the cap, restore the best-median graded cut and bind the verdict to it."""
+    import shutil
+    cap = max_cycles()
+    mans = round_manifests()
+    if cap is None or len(mans) < cap:
+        sys.exit(f"ship_gate release-at-cap: {len(mans)} of {cap} graded rounds are kept. "
+                 f"The cap is not reached; keep improving the film.")
+    best = best_round(mans)
+    src = ROUNDS / f"r{best['round']}"
+    for n in DELIVERABLES + [c for c in COMPANIONS if (src / c).exists()]:
+        shutil.copy2(src / n, RENDER / n)
+    REVIEW.mkdir(parents=True, exist_ok=True)
+    for p in list(REVIEW.glob("*.png")) + list(REVIEW.glob("*.jpg")):
+        p.unlink()
+    for n in best["evidence"]:
+        shutil.copy2(src / "evidence" / n, REVIEW / n)
+    arts, ev = artifact_state()
+    if arts != best["artifacts"] or ev != best["evidence"]:
+        sys.exit("ship_gate release-at-cap: restored bytes do not match the kept round's hashes.")
+    VERDICT.write_text(json.dumps({
+        "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "median": best["median"], "judges": best["judges"], "threshold": ship_threshold(),
+        "notes": f"released at the {cap}-round cap: best of {len(mans)} graded rounds",
+        "released_at_cap": {"round": best["round"], "cap": cap,
+                            "medians": {str(m["round"]): m["median"] for m in mans}},
+        "artifacts": arts, "evidence": ev}, indent=2))
+    print(f"ship_gate: RELEASED AT THE {cap}-ROUND CAP. Round {best['round']} restored "
+          f"(median {best['median']:.2f}, bar {ship_threshold()}).")
+    print("  medians by round: " + ", ".join(f"r{m['round']} {m['median']:.2f}" for m in mans))
+    print("  Run `ship_gate.py check`, then deliver this cut. The email states it shipped at the cap.")
+
+
+def cmd_check(a):
+    v = json.loads(VERDICT.read_text()) if VERDICT.exists() else None
+    capped = bool(v and v.get("released_at_cap"))
+    if capped:
+        why = cap_release_problems(v)
+        if why:
+            fail(["released_at_cap verdict is not valid: " + " ".join(why)])
+        # The restored bytes were provenance-checked when their round was snapshotted, and step 2
+        # below binds them to that snapshot by sha256. The source may have moved on since.
+    else:
+        check_render_is_current()
     check_delivered_length()
     check_not_blank()
     check_beats_delivered()
     problems = []
-    if not VERDICT.exists():
+    if v is None:
         fail([f"no {VERDICT.name}. The 3-judge panel has not graded this cut. "
               f"A Dispatch may not ship ungraded."])
 
-    v = json.loads(VERDICT.read_text())
     arts, ev = artifact_state()
     thr = ship_threshold()
 
@@ -477,13 +649,20 @@ def cmd_check(a):
     effective = thr
     if rel and float(rel["floor"]) < thr:
         effective = float(rel["floor"])
+    if capped:
+        effective = min(effective, median)
+        print("=" * 72)
+        print(f"SHIPPING AT THE ROUND CAP: round {v['released_at_cap']['round']} of "
+              f"{v['released_at_cap']['cap']}, median {median} against the {thr} bar.")
+        print("  Owner rule 2026-12-09: by round five the best cut ships. Every other check applies.")
+        print("=" * 72)
     if median < effective:
         problems.append(
             f"PANEL MEDIAN {median} IS BELOW THE {effective} SHIP BAR. This is a hard stop. "
             f"The routine's old 'deliver with the scorecard disclosed' clause was DELETED "
             f"on 2026-07-31 because a run used it to ship a 6.98. Disclosure is not a "
             f"substitute for fixing. Fix the defects, re-render, re-grade.")
-    elif effective < thr:
+    elif effective < thr and not capped:
         print("=" * 72)
         print(f"SHIPPING UNDER AN OWNER RELEASE — the rubric bar is {thr}, this cut scored "
               f"{median}.")
@@ -492,7 +671,7 @@ def cmd_check(a):
         print("  Every other check below still applies and none of them were waived.")
         print("=" * 72)
     judges = v.get("judges") or []
-    if len(judges) < 3:
+    if len(judges) < (1 if capped else 3):
         problems.append(f"verdict records {len(judges)} judges, not 3.")
 
     # ---- 2. DID THEY GRADE WHAT IS ABOUT TO SHIP? ----
@@ -616,6 +795,12 @@ def main():
     r.set_defaults(fn=cmd_record)
     c = sub.add_parser("check", help="the hard gate. run before upload/email/merge")
     c.set_defaults(fn=cmd_check)
+    sn = sub.add_parser("snapshot", help="keep one graded round's bytes, evidence and median")
+    sn.add_argument("--round", type=int, required=True)
+    sn.set_defaults(fn=cmd_snapshot)
+    rc = sub.add_parser("release-at-cap",
+                        help="at max_revision_cycles graded rounds, restore and bind the best cut")
+    rc.set_defaults(fn=cmd_release_at_cap)
     a = ap.parse_args()
     a.fn(a)
 

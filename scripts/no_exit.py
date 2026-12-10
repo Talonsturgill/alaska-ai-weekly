@@ -310,6 +310,11 @@ def panel_state():
         med = sorted(js)[len(js) // 2] if js else None
     if med is None:
         return True, False, None, bar, "a panel verdict exists but records no median"
+    if v.get("released_at_cap"):
+        # ship_gate.py release-at-cap: the best of max_revision_cycles graded rounds ships (owner
+        # rule 2026-12-09). ship_gate check validates it; this gate only must not call it a failure.
+        return True, True, med, bar, (f"median {med} against a {bar} bar, released at the "
+                                      f"{v['released_at_cap'].get('cap')}-round cap")
     # HONOUR THE OWNER RELEASE, OR THIS GATE CALLS A LEGITIMATE SHIP A FAILURE (2026-08-13).
     # ship_gate already reads config/owner_release.json and passes a released cut. This one did
     # not, so on the very run where the owner said "ship it" it printed BYTES EXIST AND THE PANEL
