@@ -6,6 +6,7 @@ Machine pass 2026-11-21, queue pace-line-pads: "take a real breath at every peri
 import pathlib
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -33,6 +34,26 @@ class PaceLineTest(unittest.TestCase):
         self.assertTrue(vs._pace_names_runtime(line, 43.0))
         # an old two-minute line copied into a short film's notes is replaced, not trusted
         self.assertFalse(vs._pace_names_runtime(vo_length_probe.PACE_MODES["anchored_two_minute"], 43.0))
+
+    def test_short_line_is_brisk_and_declares_the_rate(self):
+        line = vs._pace_line(43.0, 40.0)
+        self.assertTrue(line.startswith("Pace: BRISK"))
+        self.assertIn("about one hundred and seventy words a minute", line)
+        self.assertNotIn("MEASURED", line)
+
+    def test_an_old_measured_short_line_is_replaced(self):
+        plan = {"lines": [{"text": "Nine governors signed it on Tuesday."}]}
+        old = vo_length_probe.PACE_MODES["anchored_measured_short"]
+        prompt = "\n".join(['Read ONLY the transcript below aloud as speech. The lines above '
+                             '"Transcript:" are direction; never speak them.',
+                             "# AUDIO PROFILE: narrator", "### DIRECTOR'S NOTES", "Style: warm",
+                             old, "Emphasis: numbers", "Transcript:",
+                             "Nine governors signed it on Tuesday."])
+        with patch.object(vs.sc, "_target_band", return_value=(40.0, 45.0, 43.0)):
+            fixed, notes = vs.repair_prompt(prompt, plan)
+        self.assertTrue(notes)
+        self.assertIn(vs._pace_line(43.0, 40.0), fixed)
+        self.assertNotIn(old, fixed)
 
     def test_without_a_band_floor_the_seconds_name_the_target(self):
         self.assertIn("about one hundred and twenty seconds", vs._pace_line(120.0))

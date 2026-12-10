@@ -104,7 +104,16 @@ PACE_MODES = {
     # daily runs are its measurement (vo_report.json seconds and gap_share); re-run this probe with
     # `--band 40,45` when a key is to hand and record the takes here. The 2026-12-03 run read the
     # 55 s version of this line at 131 words in 55.4 s.
-    "anchored": ("Pace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, "
+    # BRISK SHORT LINE (2026-12-10): vo_synth_gemini._pace_line(43, 40) since that day. Not yet
+    # measured by this probe (no TTS key in the session that made the change); the daily runs'
+    # vo_report.json seconds are its measurement until a probe run records takes here.
+    "anchored": ("Pace: BRISK and clear, about one hundred and seventy words a minute, never rushed or "
+                 "clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the "
+                 "words fill it at that pace, so keep it moving with a short natural breath at each "
+                 "period and no long pauses. Save real rests for the marked short pauses. Land every "
+                 "number cleanly. Vary the tone line to line so no two sentences sound the same."),
+    # the measured 43 s line it replaces (2026-12-04 to 2026-12-10): 86 to 94 words in 40 to 45 s.
+    "anchored_measured_short": ("Pace: MEASURED and unhurried, never padded. THIS IS A SHORT PIECE, UNDER ONE MINUTE, "
                  "about forty-three seconds, and the read must fill it, so let every sentence land "
                  "and take an easy breath at each period, a natural beat rather than a long pause. "
                  "Save real rests for the marked short pauses. Do not rush the numbers. Vary the tone "

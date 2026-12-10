@@ -1295,10 +1295,12 @@ because build_scenes.py adds the tail and the 12.3 s end credits (the owner's 10
 which never goes down). So the voice targets 43 seconds in an accepted band of 40 to 45 seconds,
 and the delivered film, credits included, lands about 56 to 58 s and never over
 `dispatch_delivered_max_seconds` (59.9). build_scenes.py refuses a longer film and ship_gate.py
-measures the master. Read the words band out of config/state.yaml, never from prose (86 to 94
-words on 2026-12-05, derived from the archive fit in scripts/vo_length_estimate.py, scaled to the takes read with the current Pace line). Exceeding the band costs a trim and
-a re-synth. Do NOT plan from a words-per-minute figure, and NEVER make it short by speeding up the
-read, cutting the render or thinning the picture: the length comes out of the SCRIPT. Run
+measures the master. Read the words band out of config/state.yaml, never from prose (116 to 126
+words on 2026-12-10, when the read went BRISK at about 170 words a minute so the same 43 seconds
+carry more story; vo_length_estimate.py holds the archive fit to that declared rate until four takes
+are measured under the line, then scales to the takes). Exceeding the band costs a trim and
+a re-synth. Plan from the words band, not a words-per-minute figure, and NEVER make it short by
+time-stretching the read, cutting the render or thinning the picture: the length comes out of the SCRIPT. Run
 `python3 scripts/vo_length_estimate.py` on the script before any synth.
 Owner review 2026-11-19 (One Thousand Knocks) still holds: retain the visual craft and readable
 narration, cut for momentum. Shorten routine pauses to about 0.2 to 0.4s; reserve longer rests for

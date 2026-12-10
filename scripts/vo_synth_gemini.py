@@ -481,6 +481,9 @@ def _num_words(n):
         return str(int(n))
 
 
+BRISK_WPM = 170   # the short format's read rate (2026-12-10); vo_length_estimate.py reads it
+
+
 def _pace_line(target, lo=None):
     """THE REQUIRED PACE PARAGRAPH, built around the CURRENT target from config.
 
@@ -507,7 +510,19 @@ def _pace_line(target, lo=None):
         # the seconds name the target itself. The halfway aim below exists to stop a two-minute
         # read padding out to the band top; at this length the band is eight seconds wide and
         # the words band, not the aim, is what holds it, so naming the target is the honest steer.
-        unit, aim = "SHORT PIECE, UNDER ONE MINUTE", target
+        # BRISK, ABOUT 170 WORDS A MINUTE (owner, 2026-12-10, through the dispatch audit). The
+        # MEASURED line read 86 to 94 words over 40 to 45 s, about 115 to 135 wpm, and motion was the
+        # panel's lowest axis on 33 of 42 cards: a slow read leaves the picture holding. The fix adds
+        # words, not seconds: config/state.yaml's words band moved up so the film keeps its length.
+        # The 2026-08-05 probe read 288 words in 105 s (165 wpm) under a BRISK line, the only
+        # measured brisk rate on file; vo_length_estimate.py uses the declared rate below until four
+        # takes are measured under this line.
+        unit = "SHORT PIECE, UNDER ONE MINUTE"
+        return (f"Pace: BRISK and clear, about {_num_words(BRISK_WPM)} words a minute, never rushed "
+                f"or clipped. THIS IS A {unit}, about {_num_words(round(target))} seconds, and the "
+                f"words fill it at that pace, so keep it moving with a short natural breath at each "
+                f"period and no long pauses. Save real rests for the marked short pauses. Land every "
+                f"number cleanly. Vary the tone line to line so no two sentences sound the same.")
     else:
         unit = (f"{_num_words(round(mins)).upper()} MINUTE PIECE" if abs(mins - round(mins)) < 0.05
                 else f"{_num_words(round(target)).upper()} SECOND PIECE")
@@ -585,6 +600,9 @@ def repair_prompt(prompt, plan):
             notes.append(f"the Pace line did not name the target runtime, which is the format's "
                          f"only reliable length control; replaced with the required "
                          f"{target:.0f}s paragraph")
+        elif target < 60 and "words a minute" not in head:
+            notes.append(f"the Pace line is not the brisk short-format line (about {BRISK_WPM} words "
+                         f"a minute, 2026-12-10); replaced with the required paragraph")
         if "Style:" not in head:
             notes.append("no Style line")
         if "AUDIO PROFILE" not in head:

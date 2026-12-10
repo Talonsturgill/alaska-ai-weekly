@@ -9,8 +9,8 @@ dispatch_seconds_band:
 - 40
 - 45
 dispatch_vo_words_band:
-- 86
-- 94
+- 116
+- 126
 dispatch_delivered_max_seconds: 59.9
 dispatch_history:
 - date: 2026-06-24

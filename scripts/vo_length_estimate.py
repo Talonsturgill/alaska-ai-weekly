@@ -132,6 +132,9 @@ PACE_TAKES = [
 # (vo_patch_lines replaces a line in its slot). A sentence costs about half a second, so a miscount
 # of one moves a take's prediction far less than the 5 s spread between takes of one script.
 MIN_PACE_TAKES = 4
+# Every PACE_TAKES row above was read under the MEASURED short line. A take only scales the line it
+# was read under, so the mode word after "Pace:" is part of the match as well as the seconds.
+PACE_TAKES_MODE = "MEASURED"
 
 _UNITS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -170,34 +173,65 @@ def pace_seconds_of(text):
     return words_to_int(m.group(1)) if m else None
 
 
-def current_pace_seconds():
-    """The seconds named by the Pace line the synth would send today, built from state.yaml."""
+_MODE_RE = re.compile(r"Pace: ([A-Z]+)")
+_WPM_RE = re.compile(r"about ([a-z0-9 -]+?) words a minute")
+
+
+def pace_key_of(text):
+    """(mode word, seconds) of a Pace line, e.g. ('BRISK', 43). A take scales only its own line."""
+    flat = re.sub(r"\s+", " ", text.replace("\\n", " "))
+    m = _MODE_RE.search(flat)
+    sec = pace_seconds_of(flat)
+    return (m.group(1) if m else None, sec) if sec is not None else None
+
+
+def pace_wpm_of(text):
+    """The words-a-minute a Pace line declares, or None."""
+    m = _WPM_RE.search(re.sub(r"\s+", " ", text.replace("\\n", " ")))
+    return words_to_int(m.group(1)) if m else None
+
+
+def current_pace_line():
+    """The Pace line the synth would send today, built from state.yaml, or None."""
     try:
         import yaml
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import vo_synth_gemini as _g
         d = yaml.safe_load(open(STATE)) or {}
         band_ = d.get("dispatch_seconds_band") or [None]
-        return pace_seconds_of(_g._pace_line(float(d["dispatch_target_seconds"]),
-                                             float(band_[0]) if band_[0] is not None else None))
+        return _g._pace_line(float(d["dispatch_target_seconds"]),
+                             float(band_[0]) if band_[0] is not None else None)
     except Exception:
         return None
 
 
+def current_pace_seconds():
+    """The seconds named by the Pace line the synth would send today, built from state.yaml."""
+    line = current_pace_line()
+    return pace_seconds_of(line) if line else None
+
+
 def pace_points(runs=RUNS, pace=None):
-    """[(words, sentences, seconds, label)] for every take read with the Pace line naming `pace`."""
-    pace = current_pace_seconds() if pace is None else pace
+    """[(words, sentences, seconds, label)] for every take read with the Pace line keyed `pace`
+    ((mode, seconds); a bare number of seconds matches any mode)."""
+    if pace is None:
+        line = current_pace_line()
+        pace = pace_key_of(line) if line else None
     if pace is None:
         return []
+    def same(key):
+        if key is None:
+            return False
+        return key[1] == pace if isinstance(pace, (int, float)) else key == tuple(pace)
     out = []
     for w, n, sec, d in archive_points(runs):
         try:
             text = open(os.path.join(runs, d, "vo_direction.json")).read()
         except OSError:
             continue
-        if pace_seconds_of(text) == pace:
+        if same(pace_key_of(text)):
             out.append((w, n, sec, d))
-    out += [(w, n, sec, note) for w, n, sec, ps, note in PACE_TAKES if ps == pace]
+    out += [(w, n, sec, note) for w, n, sec, ps, note in PACE_TAKES if same((PACE_TAKES_MODE, ps))]
     return out
 
 
@@ -231,6 +265,18 @@ def model(runs=RUNS, pace=None):
         k = pace_scale(a, b, pp)
         a, b = a * k, b * k
         source += f", scaled x{k:.3f} on {len(pp)} takes read with the current Pace line"
+    elif pace is None:
+        # A Pace line that declares a rate and has too few measured takes is held to that rate at
+        # the archive's median sentence density: a design rate, replaced by the measured scale as
+        # soon as MIN_PACE_TAKES takes are read under the line.
+        line = current_pace_line()
+        wpm = pace_wpm_of(line) if line else None
+        if wpm:
+            dens = sorted(p[1] / p[0] for p in pts)[len(pts) // 2]
+            k = (60.0 / wpm) / (a + b * dens)
+            a, b = a * k, b * k
+            source += (f", scaled x{k:.3f} to the Pace line's declared {wpm} wpm (a design rate, "
+                       f"{len(pp)} of {MIN_PACE_TAKES} takes measured under it so far)")
     return a, b, pts, source
 
 
@@ -418,7 +464,8 @@ def self_test() -> int:
                 bad.append(f"pace-scaled backtest bias {pbias:+.1f} s / MAE {pmae:.1f} s outside "
                            f"{MAX_BIAS_S:g} / {MAX_MAE_S:g}")
         else:
-            print(f"  current Pace line: {len(pp)} matched takes, under {MIN_PACE_TAKES}; archive shape unscaled")
+            print(f"  current Pace line: {len(pp)} matched takes, under {MIN_PACE_TAKES}; "
+                  f"{'held to its declared rate' if 'declared' in source else 'archive shape unscaled'}")
         lo, hi, wlo, whi = band()
         dens = sorted(p[1] / p[0] for p in pts)[len(pts) // 2]
         at_lo, at_hi = (per_word + per_sentence * dens) * wlo, (per_word + per_sentence * dens) * whi
@@ -447,6 +494,10 @@ def self_test() -> int:
         import vo_synth_gemini as _g
         if pace_seconds_of(_g._pace_line(43.0, 40.0)) != 43 or pace_seconds_of(_g._pace_line(120.0, 112.0)) != 115:
             bad.append("pace_seconds_of does not read back the seconds _pace_line names")
+        if pace_wpm_of(_g._pace_line(43.0, 40.0)) != _g.BRISK_WPM:
+            bad.append("pace_wpm_of does not read back the rate the short Pace line declares")
+        if pace_key_of(_g._pace_line(43.0, 40.0))[0] == PACE_TAKES_MODE:
+            bad.append("the short Pace line changed but still matches the MEASURED takes")
     except ImportError:
         pass
     k = pace_scale(0.4, 0.5, [(100, 10, 49.5, ""), (90, 9, 44.55, "")])
