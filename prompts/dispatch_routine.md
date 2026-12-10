@@ -107,6 +107,7 @@ Publish only this routine's final released edition, after all existing release g
 requirements pass. A failed or cancelled edition is never made publishable by this section.
 Do not revive older backlog editions as part of a daily run. Re-firing an already-produced
 edition means reconcile its social status, not render or publish another copy.
+`scripts/edition_status.py --date <date>` says which: `SHIPPED` is reconcile-and-finish only.
 
 Use REST `POST /api/upload`: the released square feed cut for LinkedIn, and the released vertical
 master for Instagram Reels, TikTok and YouTube. Facebook receives the complete released video
@@ -1007,7 +1008,14 @@ a brief or a verdict file: a number restated in a second place will be wrong in 
    CA: `npm config set cafile /root/.ccr/ca-bundle.crt`.
 3. Voice venv ONLY for the retired cloned-voice fallback: `.venv-voice/bin/python -c "import
    chatterbox, faster_whisper, resemblyzer"`, built by scripts/setup_env.sh if missing.
-4. Create the run branch `claude/dispatch-<date>` off latest main.
+4. **WHERE DOES THIS EDITION STAND** (2026-12-10: the run died on the weekly usage limit mid-build
+   with its board pushed to the run branch, and this step said to start over off main). Run
+   `python3 scripts/edition_status.py --date <date>` and do what its `next` line says. Only `NEW`
+   creates the run branch `claude/dispatch-<date>` off latest main. `IN_PROGRESS` checks out the
+   existing remote run branch and resumes at the last finished phase. `SEALED_LOCAL`,
+   `SEALED_HOSTED` and `SHIPPED` never produce, grade or render the film again: a sealed cut goes
+   straight to Phase 7, and a shipped one finishes its social delivery only, where the remote
+   claim branch already refuses a second post to any claimed destination.
 5. STAMP THE RUN before producing any artifact: `python3 scripts/run_guard.py init --run-id <date>`.
    `out/` survives across container sessions and the pipeline reads BY PATH, so a leftover file
    silently ships as fresh (07-18, 07-19). Consumers that read through `run_guard.fresh()`
@@ -1021,7 +1029,12 @@ a brief or a verdict file: a number restated in a second place will be wrong in 
    run write or regenerate.
 6. Worklog: if `out/dispatch/WORKLOG.md` exists for this run, read it first and resume from its
    task table. For a long run, keep it current after every commit so compaction never loses the
-   plan. Commit the work of each phase to the run branch as it finishes (`wip(<date>): ...`).
+   plan. Commit the work of each phase to the run branch as it finishes (`wip(<date>): ...`), and
+   with it copy that phase's finished `out/dispatch` files (angle, claims, sources, candidates,
+   storyboard, art_direction, vo_script, post.txt, social_copy and the like, the same files Phase 7
+   archives) into `runs/<date>/`, so a re-fire on a fresh container copies them back into
+   `out/dispatch/` after `run_guard.py init` instead of redoing the phase. Paid voice takes come
+   back through `paid_outputs.py restore`.
 
 ## PHASE 0.5: THE STORY QUEUE (before spending a single search)
 
@@ -1783,6 +1796,11 @@ breaks a house rule.
        python3 scripts/ship_gate.py check
 
    At the round cap, `ship_gate.py release-at-cap` replaces `record` (Phase 6, THE ROUND CAP).
+   **SEAL, THEN HOST, AT ONCE.** A passing `check` writes `runs/<date>/seal.json`. Commit it to the
+   run branch right away (`seal(<date>): ...`, the hook pushes it), then do step 2's uploads before
+   anything else, so a run that dies after the seal leaves a re-fire the seal and the hosted cuts
+   (`edition_status.py` reads both) instead of a film to make again. The film is posted by this
+   run through Upload-Post (DAILY SOCIAL DELIVERY), never handed to another chat or session.
    `check` MUST exit 0 before a single byte is uploaded, before the draft is built, and before the
    PR is merged. Exit 1 means THE RUN IS NOT DONE: fix, re-cut, re-grade, re-record. Do not upload
    "so the links exist", draft "so it is ready", or merge "and fix it tomorrow". no_exit.py is NOT

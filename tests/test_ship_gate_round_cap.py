@@ -34,6 +34,8 @@ class RoundCapTests(unittest.TestCase):
             patch.object(sg, "ATTEMPTS", self.out / "gate_attempts.json"),
             patch.object(sg, "RUBRIC", self.rubric), patch.object(sg, "ROUNDS", self.out / "rounds"),
             patch.object(sg, "PANEL_CARDS", self.cards),
+            patch.object(sg, "RUNS", root / "runs"),
+            patch.object(sg, "run_date", lambda: "2026-12-10"),
             patch.object(sg, "RELEASE", root / "no_release.json"),
             patch.object(sg, "check_render_is_current", lambda: None),
             patch.object(sg, "check_delivered_length", lambda: None),
@@ -97,6 +99,9 @@ class RoundCapTests(unittest.TestCase):
         self.assertEqual(code, 0, text)
         self.assertIn("SHIPPING AT THE ROUND CAP", text)
         self.assertTrue((self.out / "SHIP_NOW").exists())
+        seal = json.loads((Path(self.tmp.name) / "runs" / "2026-12-10" / "seal.json").read_text())
+        self.assertEqual(seal["released_at_cap"]["round"], 2)
+        self.assertEqual(seal["artifacts"], v["artifacts"])
 
     def test_tie_goes_to_the_later_round(self):
         for r in range(1, 6):
