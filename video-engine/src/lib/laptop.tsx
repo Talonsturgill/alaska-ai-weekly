@@ -3,30 +3,31 @@ import {tones, ContactShadow} from './lighting';
 import {objectAct} from './objectact';
 
 /**
- * SchoolLaptop ("LAPPY"), NET-NEW 2026-12-10, hero of "The Red Pen".
+ * SchoolLaptop ("LAPPY"), NET-NEW 2026-12-10, hero of "The Final Mark".
  *
- * A dented school-issue clamshell laptop WITH A FACE BUILT FROM ITS OWN SCREEN: the screen's two
- * rounded UI windows are its eyes (pupils are dark pixel blocks that look around), the webcam dot in
- * the top bezel is its nose, a progress-bar line low on the screen is its mouth, and the top bezel's
- * two thick ends tilt as brows. The LID ANGLE is its mood (`open` 1 flung open, 0.55 sagging,
- * sheepish), the screen glow warms from seafoam toward a pale apricot when it's happy (`warm`). A
- * scuffed silver asset-tag sticker (barcode only, no words), a dent in the lid corner and four rubber
- * feet on the base.
+ * A dented school-issue clamshell laptop WHOSE FACE IS ITS HARDWARE (Gate 0D 2026-12-10: no face
+ * drawn on the screen). The chunky top bezel holds two big camera housings as eyes (the webcam lens
+ * and its matched light sensor, glass irises that look around), privacy shutters slide down over them
+ * as eyelids with a lash line on the shutter edge (a blink is a shutter, never an empty disc), the
+ * bezel's thick ends lift and tilt as brows, an activity LED sits between the eyes. The HINGE is its
+ * jaw: `open` 1 is flung open and eager, about 0.55 is a sheepish sag (defaults by emotion). The
+ * screen stays a screen: `children` draw UI content in screen space (x -172..172 from the lid centre,
+ * y 0 down from the screen's top edge); with no children it shows a reading and a blinking cursor.
+ * `warm` warms the screen glow. A scuffed silver asset-tag sticker (barcode only, no words), a dent in
+ * the lid corner and four rubber feet.
  *
- * THE CABLE ARM: a graphite charger cord leaves the right-hand port and ends in a small seafoam
+ * THE CORD ARM: a graphite charger cord leaves the right-hand port and ends in a small seafoam
  * plug-hand (two prongs that open and pinch). `reach` is the plug-hand's target in the SAME space as
- * x,y (scene space), so the arm points at things that exist; `reachK` 0..1 eases it from its coiled
- * rest beside the base out to the target, with follow-through. `pinch` 0..1 closes the prongs,
- * `freeze` 0..1 locks the arm with a fine tremble (a frozen reach is still alive). `armOff` hides it.
+ * x,y (scene space), so the arm touches things that exist; `reachK` 0..1 eases it from its coiled
+ * rest beside the base out to the target with a follow-through wobble. `pinch` 0..1 closes the
+ * prongs, `armOff` hides it. There is no freeze: nothing outside it ever stops it.
  *
  * Acting: `cues` / `act={{cues, toward}}` performs each cue through lib/objectact.ts (anticipation,
- * commit toward the cue, overshoot, settle, eyes turning and widening). Between cues a breath, a
- * sway on the rubber feet and a seeded blink (a lash line and a darker lid band, never an empty
- * disc) keep it alive. `hop` 0..1 is a little bounce on its feet.
+ * commit toward the cue, overshoot, settle, eyes turning and widening). Between cues a breath, a sway
+ * on the rubber feet and a seeded shutter blink keep it alive. `hop` 0..1 is a little bounce.
  *
  * Origin: the bottom centre of the base on the desk. Size at s=1: base 420 wide, lid 400 wide and
- * 280 tall when fully open. `children` draw ON the screen in screen space (x -180..180, y -260..0
- * above the hinge, before the face), e.g. a highlighter page.
+ * 280 tall when fully open. Look-dev: the episode's first probe.
  */
 export type LaptopEmotion = 'eager' | 'sheepish' | 'delighted' | 'shocked' | 'curious' | 'surprised' | 'steady' | 'warm' | 'proud' | 'startled';
 
@@ -58,9 +59,8 @@ export interface SchoolLaptopProps {
   reach?: {x: number; y: number};
   reachK?: number;
   pinch?: number;
-  freeze?: number;
   armOff?: boolean;
-  /** draw a BAN padlock clamped on the lid edge (0 = none, 1 = on); the caller animates its pop */
+  /** the contact shadow under the base */
   shadow?: boolean;
   act?: {cues: number[]; toward?: number[]; seed?: number};
   cues?: number[];
@@ -75,7 +75,7 @@ const OPEN_BY: Record<LaptopEmotion, number> = {
 
 export const SchoolLaptop: React.FC<SchoolLaptopProps> = ({
   f, x, y, s = 1, emotion = 'steady', open, look = 0, lookY = 0, warm = 0, lean = 0, hop = 0,
-  reach, reachK = 0, pinch = 0, freeze = 0, armOff = false, shadow = true, act: act0, cues, toward, gain = 1, children,
+  reach, reachK = 0, pinch = 0, armOff = false, shadow = true, act: act0, cues, toward, gain = 1, children,
 }) => {
   const act = act0 ?? (cues ? {cues, toward} : undefined);
   const A = act ? objectAct(f, act.cues, {toward: act.toward, seed: act.seed ?? Math.round(x), gain}) : null;
@@ -101,19 +101,16 @@ export const SchoolLaptop: React.FC<SchoolLaptopProps> = ({
   const browTilt = ({sheepish: 14, steady: 0, curious: -6, eager: -10, delighted: -12, shocked: -18, surprised: -16, warm: -6, proud: -10, startled: -18}[emotion]) + (A ? A.brow : 0);
   const glow = mixHex(LAP.screen, LAP.screenWarm, clamp01(warm + (emotion === 'delighted' || emotion === 'warm' ? 0.45 : 0)));
   const sc = (LH - 40) / 240;                  // the screen face scales with the lid
-  const mouthY = lidTop + 30 + 190 * sc;
-  const mouthCurve = ({sheepish: -10, steady: 0, curious: 4, eager: 16, delighted: 26, shocked: -2, surprised: -4, warm: 14, proud: 12, startled: -6}[emotion]);
-  const mouthOpen = emotion === 'shocked' || emotion === 'surprised' || emotion === 'startled' ? 22 : emotion === 'delighted' ? 12 : 0;
   const bez = 66 * (0.55 + 0.45 * sc);
   const eyeCY = lidTop + 4 + bez * 0.52;
-  const eyeR = 22 * (1 + 0.18 * wide + (emotion === 'shocked' || emotion === 'startled' || emotion === 'surprised' ? 0.16 : 0));
+  const eyeR = Math.min(22, (bez - 22) / 2) * (1 + 0.18 * wide + (emotion === 'shocked' || emotion === 'startled' || emotion === 'surprised' ? 0.16 : 0));
   const browLift = (_side: number) => (emotion === 'shocked' || emotion === 'surprised' || emotion === 'startled' ? 6 : 0) + 5 * wide;
   const eye = (ex: number, side: 1 | -1) => (
     <g transform={`translate(${ex} ${eyeCY})`}>
       {/* the housing ring and the lens: a glass iris that looks around */}
       <circle r={eyeR + 9} fill="#2E343C" stroke={LAP.ink} strokeWidth={5} />
       <circle r={eyeR} fill="#EAF4F1" stroke="#0E1014" strokeWidth={3} />
-      <circle cx={lx * eyeR * 0.38} cy={lookY * eyeR * 0.3} r={eyeR * 0.58} fill={side < 0 ? '#2C6B7A' : '#3B5F6E'} />
+      <circle cx={lx * eyeR * 0.38} cy={lookY * eyeR * 0.3} r={eyeR * 0.58} fill="#2C6B7A" />
       <circle cx={lx * eyeR * 0.38} cy={lookY * eyeR * 0.3} r={eyeR * 0.3} fill={LAP.pupil} />
       <circle cx={lx * eyeR * 0.38 - eyeR * 0.22} cy={lookY * eyeR * 0.3 - eyeR * 0.24} r={eyeR * 0.16} fill="#FFFFFF" />
       {/* the privacy shutter: a slider that comes down as the eyelid, with a lash line on its edge */}
@@ -132,10 +129,9 @@ export const SchoolLaptop: React.FC<SchoolLaptopProps> = ({
   const rest = {x: BW / 2 + 70, y: 6};
   const rk = clamp01(reachK);
   const tgt = reach ? {x: (reach.x - x) / s, y: (reach.y - (y + lift * s)) / s} : rest;
-  const trem = clamp01(freeze) * 2.2;
   const tip = {
-    x: lerp(rest.x, tgt.x, rk) + Math.sin(f * 1.9) * trem + (1 - clamp01(freeze)) * Math.sin(f / 7) * 4 * rk,
-    y: lerp(rest.y, tgt.y, rk) + Math.cos(f * 2.3) * trem + (1 - clamp01(freeze)) * Math.cos(f / 9) * 3 * rk,
+    x: lerp(rest.x, tgt.x, rk) + Math.sin(f / 7) * 4 * rk,
+    y: lerp(rest.y, tgt.y, rk) + Math.cos(f / 9) * 3 * rk,
   };
   const sag = 60 * (1 - rk) + 24;
   const c1 = {x: port.x + 70, y: port.y + sag * 0.6};
@@ -196,10 +192,10 @@ export const SchoolLaptop: React.FC<SchoolLaptopProps> = ({
             (the webcam lens and its matched light sensor) as eyes, privacy shutters slide down over them as
             eyelids, the bezel's thick ends lift as brows. The screen stays a screen. */}
         <path d={`M ${-LW / 2 + 16} ${lidTop + 4} L ${LW / 2 - 16} ${lidTop + 4} L ${LW / 2 - 16} ${lidTop + 4 + bez} L ${-LW / 2 + 16} ${lidTop + 4 + bez} Z`} fill={LAP.bezel} />
-        <rect x={-LW / 2 + 40} y={lidTop + 2 - browLift(-1)} width={96} height={12} rx={6} fill="#4A525D" transform={`rotate(${-browTilt} ${-LW / 2 + 88} ${lidTop + 8})`} />
-        <rect x={LW / 2 - 136} y={lidTop + 2 - browLift(1)} width={96} height={12} rx={6} fill="#4A525D" transform={`rotate(${browTilt} ${LW / 2 - 88} ${lidTop + 8})`} />
         {eye(-64, -1)}
         {eye(64, 1)}
+        <rect x={-LW / 2 + 24} y={lidTop + 2 - browLift(-1)} width={70} height={12} rx={6} fill="#4A525D" transform={`rotate(${-browTilt} ${-LW / 2 + 59} ${lidTop + 8})`} />
+        <rect x={LW / 2 - 94} y={lidTop + 2 - browLift(1)} width={70} height={12} rx={6} fill="#4A525D" transform={`rotate(${browTilt} ${LW / 2 - 59} ${lidTop + 8})`} />
         {/* the activity LED between them */}
         <circle cx={0} cy={lidTop + 4 + bez * 0.55} r={4} fill={warm > 0.3 ? '#9BF0B5' : '#3E8F6A'} />
         {/* the base: a slab with a keyboard face, a front edge, rubber feet */}
