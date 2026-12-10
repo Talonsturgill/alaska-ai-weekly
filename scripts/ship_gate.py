@@ -103,6 +103,9 @@ ATTEMPTS = OUT / "gate_attempts.json"
 RUBRIC = ROOT / "config" / "dispatch_rubric.yaml"
 # Every graded cut is kept here, bytes and evidence, so the round cap can ship the BEST one.
 ROUNDS = OUT / "rounds"
+# The durable seal: committed on the run branch the moment the gate passes, so a re-fire on a fresh
+# container knows this edition already has a passing cut (scripts/edition_status.py reads it).
+RUNS = ROOT / "runs"
 PANEL_CARDS = ROOT / "out" / "panel" / "cards.json"
 
 # every artifact a viewer could actually receive
@@ -746,8 +749,16 @@ def cmd_check(a):
         "SHIP THESE BYTES. Do not edit, do not re-render, do not improve.\n"
         "Every further fix is next run's work. Delete this file only if you are deliberately\n"
         "abandoning a passing cut, and say so out loud when you do.\n")
+    seal = RUNS / run_date() / "seal.json"
+    seal.parent.mkdir(parents=True, exist_ok=True)
+    seal.write_text(json.dumps({
+        "sealed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "edition": run_date(), "median": median, "judges": judges,
+        "released_at_cap": v.get("released_at_cap"), "artifacts": arts}, indent=2))
     print("=" * 72)
     print("SHIP GATE: PASS  ->  SHIP NOW, DO NOT KEEP EDITING")
+    print(f"  sealed: {seal.relative_to(ROOT) if seal.is_relative_to(ROOT) else seal}  "
+          f"(commit it to the run branch now)")
     print("=" * 72)
     # print the EFFECTIVE bar, not the rubric one. The first version of this line printed
     # "7.2 >= 7.5" under a release, which is a false statement in the pass banner of the gate
