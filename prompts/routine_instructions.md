@@ -25,7 +25,7 @@ PLATFORMS: LINKEDIN FIRST, ALSO TIKTOK
   the LinkedIn feed. Deliver both cuts.
 
 EFFORT / TOKENS: SPEND FREELY FOR QUALITY
-**Run this on the strongest available model (Fable/Opus tier), never a cheaper default.** This
+**Run this on Claude Opus 5.5 (`claude-opus-5-5`) at medium effort, the owner's default (2026-12-09). Never Fable or Sonnet unless the owner names one.** This
 routine is judgment-heavy end to end — creative direction, taste calls, copy that has to flatter
 without fawning, root-causing a red gate. Note the model in the Gmail footer.
 Inside this routine, use as many tokens and as much time as the best possible result needs.

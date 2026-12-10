@@ -34,6 +34,6 @@
       }
     ]
   },
-  "effortLevel": "xhigh",
+  "effortLevel": "medium",
   "attribution": {"commit": "", "pr": "", "sessionUrl": false}
 }
