@@ -76,7 +76,7 @@ B = [
   "steady", "DROP THE CONDITION", "the twine's cut end flicks", ""),
  (17, 3, W("condition"), "clink", "the brass hang tag",
   "drops off the hook and bounces on the PG 3 floor stripe, its cut twine curling slack, while far down the hall the cobalt door settles into the glowing niche under the arch with a flash of its transom and the glyph turns to read the arch",
-  "steady", "THE CONDITION · CUT", "the tag spins to a stop on its edge",
+  "steady", "MOVE IT UP · DROP THE CONDITION", "the tag spins to a stop on its edge",
   "rehook: the snip and the glide, the faculty power leaves page 3 and its condition behind and settles in the niche under the opening principles"),
  (18, 4, 0.0, "rush", "the view",
   "pulls straight up and out of the hall until the whole corridor is an architect's ink drawing pinned flat on a drafting table, the cobalt door the only solid object standing on the sheet and casting a shadow",
