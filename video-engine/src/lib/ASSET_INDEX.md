@@ -538,3 +538,6 @@ of each asset you pick with grep -n -A6 on its name in ASSET_MANIFEST.md.
 
 ## Overhead people (machine pass 2026-12-09) — `lib/topfigure.tsx`
 - TopFigure (lib/topfigure.tsx) (lib/topfigure.tsx) ENGINE ADVANCE, machine pass 2026-12-09 (queue topdown-figure-unreadable: Ep1208 S3's ...
+
+## The modelled folder (machine pass 2026-12-11) — `lib/folder.tsx`
+- ModelledFolder (lib/folder.tsx) (lib/folder.tsx) ENGINE ADVANCE, machine pass 2026-12-11 (queue panel-art-flat-props: 12-11's S3 folder, one ...
