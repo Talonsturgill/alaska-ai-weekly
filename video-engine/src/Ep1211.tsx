@@ -138,7 +138,7 @@ type HallState = {
   tagSlide: number; twine: number; tagDrop: number; tagFlip?: number;
   /** page plate ping for PG 3, wall print ripple, arch plates */
   pgPing?: number; print?: number; uaPlate?: number; proposed?: number; openPlate?: number; regentsPlate?: number;
-  tabPin?: number; scissors?: number; snipOpen?: number; cues?: number[]; doorAjar?: number; hookLabel?: number; tagSwing?: number; pgFlip?: number; printDraw?: number; scissorsIn?: number; chalk?: number; glyphLook?: number; glyphUp?: number; nicheGlow?: number; knobRattle?: number;
+  tabPin?: number; scissors?: number; snipOpen?: number; cues?: number[]; doorAjar?: number; hookLabel?: number; nicheChalk?: number; openSway?: number; tagSwing?: number; pgFlip?: number; printDraw?: number; scissorsIn?: number; chalk?: number; glyphLook?: number; glyphUp?: number; nicheGlow?: number; knobRattle?: number;
 };
 
 /** brass hang tag with two printed lines (lines appear by `lit`) */
@@ -201,7 +201,6 @@ const Hall3D: React.FC<{s: HallState; ink?: number}> = ({s, ink = 0}) => {
   const drop = clamp01(s.tagDrop);
   const tagFinal = {x: hook.x - 20, y: 1000 - 12};
   const tagPos = drop > 0 ? {x: lerp(hook.x, tagFinal.x, drop), y: lerp(hook.y, tagFinal.y, Easing.in(Easing.quad)(drop)) - (drop >= 1 ? 0 : 0)} : {x: tagX, y: tagY};
-  const tagBounce = drop >= 1 ? Math.abs(settle(f, s.tagDrop >= 1 ? f : f, 1)) : 0;
   const onWall = sw < 0.01;
   const fill = 1 - clamp01(ink);
   const plasterFill = fill > 0.01 ? C.plaster : 'none';
@@ -273,7 +272,7 @@ const Hall3D: React.FC<{s: HallState; ink?: number}> = ({s, ink = 0}) => {
             {(onWall || drop > 0) && <HangTag x={tagPos.x} y={tagPos.y + 4} rot={(6 * Math.sin(f / 9) + (s.tagSwing ?? 0)) * (drop >= 1 ? 0 : 1) + (s.tagFlip ?? 0) * 20} s={1.5} flat={drop >= 1 ? 1 : 0} lit={[0, 0]} />}
             {drop >= 1 && <path d={`M ${tagFinal.x + 30} ${tagFinal.y + 10} q 30 -6 44 6 q 8 8 -2 14`} stroke={C.twine} strokeWidth={5} fill="none" />}
             {(s.scissors ?? 0) > 0.01 && (
-              <g transform={`translate(${hook.x + 70 + 160 * (1 - clamp01(s.scissorsIn ?? 1))} ${hook.y + 70 - 120 * (1 - clamp01(s.scissorsIn ?? 1))}) rotate(${205 - 90 * (1 - clamp01(s.scissorsIn ?? 1))}) scale(1.4)`} opacity={clamp01((s.scissors ?? 0) * 3)}>
+              <g transform={`translate(${hook.x + 70 + 160 * (1 - clamp01(s.scissorsIn ?? 1))} ${hook.y + 70 - 120 * (1 - clamp01(s.scissorsIn ?? 1))}) rotate(${205 - 90 * (1 - clamp01(s.scissorsIn ?? 1))}) scale(2.4)`} opacity={clamp01((s.scissors ?? 0) * 3)}>
                 <path d={`M 0 0 L 110 ${-18 + 16 * clamp01(s.snipOpen ?? 0)} L 110 ${18 - 16 * clamp01(s.snipOpen ?? 0)} Z`} fill="#D6DCE2" stroke={INK} strokeWidth={4} />
                 <circle cx={-28} cy={-22} r={18} fill="none" stroke={C.coral} strokeWidth={9} /><circle cx={-28} cy={22} r={18} fill="none" stroke={C.coral} strokeWidth={9} />
                 <circle cx={0} cy={0} r={6} fill={INK} />
@@ -283,7 +282,7 @@ const Hall3D: React.FC<{s: HallState; ink?: number}> = ({s, ink = 0}) => {
             {(s.tabPin ?? 0) > 0.01 && (
               <g transform={`translate(${PG[3] - 215} ${1000 - 470})`} opacity={clamp01(s.tabPin ?? 0)}>
                 <rect x={-34} y={-46} width={68} height={92} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
-                <text x={0} y={14} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={42} fill={INK}>2</text>
+                <path d="M 0 -28 L 22 2 L 8 2 L 8 30 L -8 30 L -8 2 L -22 2 Z" fill={C.cobalt} stroke={INK} strokeWidth={3} />
                 <circle cx={0} cy={-36} r={7} fill={C.brass} stroke={INK} strokeWidth={3} />
               </g>
             )}
@@ -319,10 +318,12 @@ const Hall3D: React.FC<{s: HallState; ink?: number}> = ({s, ink = 0}) => {
             {/* the niche */}
             <rect x={NICHE_X - 150} y={360} width={300} height={640} fill={fill > 0.01 ? '#FFE7B0' : C.paper} stroke={INK} strokeWidth={7} />
             <rect x={NICHE_X - 150} y={360} width={300} height={640} fill="#FFF6D8" opacity={0.6 * clamp01(s.nicheGlow ?? 0) * fill} />
+            <ellipse cx={NICHE_X} cy={720} rx={320} ry={380} fill="#FFF3C0" opacity={0.35 * clamp01(s.nicheGlow ?? 0) * fill} />
+            {(s.nicheChalk ?? 0) > 0.01 && <g transform={`translate(${NICHE_X} 1000) scale(1.25)`}><path d="M -95 0 L -95 -420 L 95 -420 L 95 0 M -95 -362 L 95 -362" fill="none" stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" strokeDasharray={`${1500 * clamp01(s.nicheChalk ?? 0)} 2000`} opacity={0.95} /><circle cx={-34} cy={-392} r={16} fill="none" stroke="#FFFFFF" strokeWidth={6} opacity={clamp01((s.nicheChalk ?? 0) * 2 - 1)} /><circle cx={34} cy={-392} r={16} fill="none" stroke="#FFFFFF" strokeWidth={6} opacity={clamp01((s.nicheChalk ?? 0) * 2 - 1)} /></g>}
             {/* the arch */}
             <path d={`M ${NICHE_X - 220} 380 L ${NICHE_X - 220} 260 Q ${NICHE_X} 120 ${NICHE_X + 220} 260 L ${NICHE_X + 220} 380 L ${NICHE_X + 170} 380 L ${NICHE_X + 170} 280 Q ${NICHE_X} 180 ${NICHE_X - 170} 280 L ${NICHE_X - 170} 380 Z`} fill={fill > 0.01 ? C.oak : C.paper} stroke={INK} strokeWidth={7} />
             <ArchPlate y={92} text="UNIVERSITY OF ALASKA" sub="AI PRINCIPLES" p={s.uaPlate ?? 0} f={f} proposed={s.proposed ?? 0} />
-            <ArchPlate y={232} text="OPENING PRINCIPLES" sub="STATEMENT OF INTENT" p={s.openPlate ?? 0} f={f} hot />
+            <ArchPlate y={232} text="OPENING PRINCIPLES" sub="STATEMENT OF INTENT" p={s.openPlate ?? 0} f={f} hot sway={s.openSway ?? 0} />
             <ArchPlate y={-40} text="REGENTS VOTE" sub="FEBRUARY" p={s.regentsPlate ?? 0} f={f} />
           </svg>
         </div>
@@ -343,11 +344,11 @@ const Hall3D: React.FC<{s: HallState; ink?: number}> = ({s, ink = 0}) => {
   );
 };
 
-const ArchPlate: React.FC<{y: number; text: string; sub: string; p: number; f: number; hot?: boolean; proposed?: number}> = ({y, text, sub, p, f, hot = false, proposed = 0}) => {
+const ArchPlate: React.FC<{y: number; text: string; sub: string; p: number; f: number; hot?: boolean; proposed?: number; sway?: number}> = ({y, text, sub, p, f, hot = false, proposed = 0, sway: swayAmp = 0}) => {
   const k = clamp01(p);
   if (k <= 0.01) return null;
   const drop = (1 - Easing.out(Easing.back(1.6))(k)) * -120;
-  const sway = 3 * Math.sin(f / 13 + y) * (1 - k * 0.6);
+  const sway = 3 * Math.sin(f / 13 + y) * (1 - k * 0.6) + swayAmp * 7 * Math.sin(f / 9);
   const w = Math.max(monoW(text, 34), monoW(sub, 24)) + 60;
   return (
     <g transform={`translate(${NICHE_X} ${y + drop}) rotate(${sway})`}>
@@ -358,7 +359,7 @@ const ArchPlate: React.FC<{y: number; text: string; sub: string; p: number; f: n
       <text x={0} y={6} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={INK}>{text}</text>
       <text x={0} y={44} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>{sub}</text>
       {proposed > 0.01 && (
-        <g transform={`translate(${w / 2 - 70} -22) rotate(-12) scale(${1 + 0.4 * (1 - clamp01(proposed))})`} opacity={clamp01(proposed * 2)}>
+        <g transform={`translate(${w / 2 - 60} 82) rotate(-8) scale(${1 + 0.4 * (1 - clamp01(proposed))})`} opacity={clamp01(proposed * 2)}>
           <rect x={-78} y={-20} width={156} height={40} rx={4} fill="none" stroke={C.cobaltD} strokeWidth={5} />
           <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={24} fill={C.cobaltD}>PROPOSED</text>
         </g>
@@ -366,6 +367,17 @@ const ArchPlate: React.FC<{y: number; text: string; sub: string; p: number; f: n
     </g>
   );
 };
+
+/** the hall bench at frame right with the AI glyph waiting on it, ask mark always (it never gets a verdict) */
+const BenchGlyph: React.FC<{f: number; look?: number; up?: number}> = ({f, look = 0, up = 0}) => (
+  <g transform="translate(948 1214)">
+    <ContactShadow cx={0} cy={66} rx={150} ry={14} opacity={0.4} blur={8} />
+    <rect x={-150} y={10} width={300} height={28} rx={6} fill={C.oak} stroke={INK} strokeWidth={6} />
+    <rect x={-150} y={10} width={300} height={8} rx={4} fill="#B98454" />
+    {[-130, 110].map((lx) => <rect key={lx} x={lx} y={38} width={20} height={30} fill={C.brassD} stroke={INK} strokeWidth={4} />)}
+    <g transform={`translate(${-10 + 8 * look} ${-36 - 26 * clamp01(up) + 2 * Math.sin(f / 14)}) rotate(${look * 16})`}><Glyph kind="ask" s={0.95} f={f} /></g>
+  </g>
+);
 
 // ------------------------------------------------------------------ S1: page three of four (0 to 9.46 s)
 const S1: React.FC<SceneProps> = ({p}) => {
@@ -382,11 +394,12 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const T = [0, t2, t3, t4], O = {end: p.dur};
   return (
     <Frame p={p} cam={() => ({z: 1, fx: 540, fy: 960})} bg={C.terrazzo} grade={{warmth: 0.06}} overlay={<>
-      <HeldTravel f={f} x={70} y={480} w={940} h={760} mode="shadow" seed={11} />
+      <HeldTravel f={f} x={0} y={230} w={470} h={1330} mode="shadow" seed={11} clipD="M 0 230 L 470 520 L 470 1200 L 0 1560 Z" />
+      <BenchGlyph f={f} look={lerp(0.6, -0.8, easeIO(f, 4, 20))} up={ease(f, 8, 12)} />
       <Plate x={540} y={560} size={46} tone="hot" text="WHERE THE RIGHT TO SAY NO SITS" p={f < t25 + 10 ? 1 - clamp01((f - t25 - 4) / 6) : 0} />
       <Plate x={540} y={1250} size={34} tone="cobalt" text="FACULTY POWER TO EXCLUDE AI" p={plateSeq(f, T, 0, O)} />
       <Plate x={540} y={1250} size={34} tone="plate" text="PAGE 3 OF 4" p={plateSeq(f, T, 1, O)} />
-      <Plate x={540} y={1250} size={34} tone="plate" text="AI ENGAGED · 4 PAGES" p={plateSeq(f, T, 2, O)} />
+      <Plate x={540} y={1250} size={34} tone="plate" text="AI ENGAGED" p={plateSeq(f, T, 2, O)} />
       <Plate x={540} y={1250} size={30} tone="dark" text="UNIVERSITY OF ALASKA · PROPOSED AI PRINCIPLES" p={plateSeq(f, T, 3, O)} />
     </>}>
       <Hall3D s={s} />
@@ -456,6 +469,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <g transform={`translate(${lerp(560, 650, pencil)} ${lerp(672, 740, pencil * pencil)}) rotate(${pencil * 260})`}>
           <rect x={-40} y={-6} width={80} height={12} rx={3} fill="#E8B84A" stroke={INK} strokeWidth={3} /><path d="M 40 -6 L 54 0 L 40 6 Z" fill={INK} />
         </g>
+        <g transform="translate(140 336)"><circle r={30} fill={C.cream} stroke={INK} strokeWidth={5} /><line x1={0} y1={0} x2={0} y2={-20} stroke={INK} strokeWidth={4} transform={`rotate(${f * 6})`} /><line x1={0} y1={0} x2={14} y2={0} stroke={INK} strokeWidth={4} /></g>
         <g transform="translate(560 520) scale(0.86) translate(-540 -500)"><SplitFlapBoard f={f} x={540} y={500} word={word} flapAt={flapAt} /></g>
         {/* the back wall folded down and stood upright: the door's hall face, its tag and the SYSTEM-WIDE hook on its frame */}
         <rect x={60} y={990} width={960} height={300} fill={C.plaster} stroke={INK} strokeWidth={6} />
@@ -478,9 +492,14 @@ const S2: React.FC<SceneProps> = ({p}) => {
         {/* below the caption: the hall floor outside the door, terrazzo with the PG 3 stripe */}
         <rect x={0} y={1480} width={1080} height={440} fill={C.terrazzo} data-band="ok" />
         {Array.from({length: 60}, (_, i) => <circle key={i} cx={h01(i, 7) * 1080} cy={1490 + h01(i, 8) * 420} r={3 + h01(i, 9) * 4} fill={i % 3 ? C.fleck : C.oak} opacity={0.5} />)}
-        <path d={`M 120 1560 L 560 1560 L 600 1900 L 80 1900 Z`} fill={C.chalk} stroke={INK} strokeWidth={5} />
-        <text x={340} y={1760} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={80} fill={INK} opacity={0.25}>PG 3</text>
-        <path d={`M 700 1520 L 1020 1520 L 1080 1900 L 640 1900 Z`} fill={C.sun} opacity={0.4} />
+        <path d={`M 140 1490 L 460 1490 L 480 1920 L 120 1920 Z`} fill={C.chalk} stroke={INK} strokeWidth={5} />
+        <path d={`M 700 1490 L 1020 1490 L 1080 1920 L 640 1920 Z`} fill={C.sun} opacity={0.35} />
+        <g transform="translate(780 1700)">
+          <ContactShadow cx={0} cy={70} rx={220} ry={18} opacity={0.4} />
+          <rect x={-210} y={0} width={420} height={40} rx={8} fill={C.oak} stroke={INK} strokeWidth={6} />
+          {[-180, 150].map((lx) => <rect key={lx} x={lx} y={40} width={26} height={40} fill={C.brassD} stroke={INK} strokeWidth={4} />)}
+          <g transform={`translate(-20 ${-56 + 3 * Math.sin(f / 13)}) rotate(${word >= 3 ? -14 : 6 * Math.sin(f / 20)})`}><Glyph kind="ask" s={1.3} f={f} /></g>
+        </g>
         <HeldTravel f={f} x={70} y={380} w={940} h={900} mode="shadow" seed={12} />
         {/* the magnifier comes down through the transom over the threshold */}
         {magK > 0.01 && <g opacity={magK}><Magnifier f={f} x={lerp(820, 420, magK)} y={lerp(760, 1180, magK)} scale={0.62} hover={0.4} /></g>}
@@ -490,7 +509,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ S3: the vote (18.52 to 24.84 s)
-const DialGauge: React.FC<{f: number; x: number; y: number; v: number; s?: number}> = ({f, x, y, v, s = 1}) => {
+const DialGauge: React.FC<{f: number; x: number; y: number; v: number; s?: number; readout?: number}> = ({f, x, y, v, s = 1, readout = 1}) => {
   const ang = -120 + 240 * clamp01(v / 100);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -501,7 +520,7 @@ const DialGauge: React.FC<{f: number; x: number; y: number; v: number; s?: numbe
       <path d={`M ${Math.sin(-120 * Math.PI / 180) * 100} ${-Math.cos(-120 * Math.PI / 180) * 100} A 100 100 0 ${ang > 60 ? 1 : 0} 1 ${Math.sin(ang * Math.PI / 180) * 100} ${-Math.cos(ang * Math.PI / 180) * 100}`} stroke={C.cobalt} strokeWidth={22} fill="none" />
       <g transform={`rotate(${ang + settle(f, f, 0)})`}><path d="M -10 10 L 0 -128 L 10 10 Z" fill={INK} /></g>
       <circle cx={0} cy={0} r={18} fill={C.brassD} stroke={INK} strokeWidth={4} />
-      <text x={0} y={80} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={54} fill={INK}>{`${Math.round(v)}%`}</text>
+      {readout > 0.01 && <text x={0} y={80} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={54} fill={INK} opacity={readout}>76%</text>}
       <path d="M -120 -80 Q -60 -140 20 -136" stroke="#FFFFFF" strokeWidth={8} fill="none" opacity={0.5} />
     </g>
   );
@@ -513,9 +532,10 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const stamp = clamp01((f - t29 + 6) / 6), lift = easeIO(f, t29 + 2, 10);
   const open = easeIO(f, t11 - 4, 10);
   const sweepStart = t12 - 20; // starts on 'seventy-six', locks on 'percent'
-  const v = 76 * Easing.out(Easing.back(1.3))(clamp01((f - sweepStart) / 24));
+  const v = 76 * Easing.out(Easing.cubic)(clamp01((f - sweepStart) / 24));
+  const locked = clamp01((f - sweepStart - 22) / 4);
   const cam = (fr: number): Cam => ({z: 1.0 + 0.07 * easeIO(fr, 0, p.dur), fx: lerp(540, 600, easeIO(fr, t11, 60)), fy: lerp(960, 1040, easeIO(fr, t11, 60))});
-  const T = [t10, t29, t11, t12], O = {end: p.dur};
+  const T = [t10, t29, t11, t12 - 22], O = {end: p.dur};
   return (
     <Frame p={p} cam={cam} bg={C.overcast} grade={{warmth: -0.02}} overlay={<>
       <Plate x={540} y={1250} size={36} tone="plate" text="DECEMBER 4TH" p={plateSeq(f, T, 0, O)} />
@@ -525,12 +545,14 @@ const S3: React.FC<SceneProps> = ({p}) => {
     </>}>
       <SVG>
         {/* the window wall behind, overcast */}
-        <rect x={0} y={0} width={1080} height={760} fill={C.overcast} data-band="ok" />
-        {[120, 420, 720].map((x) => <g key={x}><rect x={x} y={120} width={240} height={480} fill="#E3EAEF" stroke={INK} strokeWidth={7} /><line x1={x + 120} y1={120} x2={x + 120} y2={600} stroke={INK} strokeWidth={5} /><path d={`M ${x} 520 L ${x + 60} 470 L ${x + 110} 500 L ${x + 170} 440 L ${x + 240} 500 L ${x + 240} 600 L ${x} 600 Z`} fill={C.snow} stroke={INK} strokeWidth={3} opacity={0.9} /></g>)}
-        {/* the baize table in eye-level perspective */}
-        <path d="M -60 760 L 1140 760 L 1400 1920 L -320 1920 Z" fill={C.baize} stroke={INK} strokeWidth={8} />
-        <path d="M -60 760 L 1140 760 L 1160 800 L -80 800 Z" fill={C.baizeD} />
-        {Array.from({length: 8}, (_, i) => <path key={i} d={`M ${i * 160 - 40} 760 L ${(i * 160 - 40 - 540) * 1.6 + 540} 1920`} stroke={C.baizeD} strokeWidth={3} opacity={0.5} />)}
+        <rect x={0} y={0} width={1080} height={560} fill="#AEB9C2" data-band="ok" />
+        {[90, 420, 750].map((x) => <g key={x}><rect x={x - 14} y={150} width={268} height={364} fill="#7E8A94" stroke={INK} strokeWidth={6} /><rect x={x} y={164} width={240} height={340} fill="#E3EAEF" stroke={INK} strokeWidth={5} /><rect x={x} y={164} width={240} height={340} fill="url(#glassg)" /><line x1={x + 120} y1={164} x2={x + 120} y2={504} stroke={INK} strokeWidth={6} /><path d={`M ${x} 440 L ${x + 60} 400 L ${x + 110} 424 L ${x + 170} 376 L ${x + 240} 424 L ${x + 240} 504 L ${x} 504 Z`} fill={C.snow} stroke={INK} strokeWidth={3} /><rect x={x - 20} y={510} width={280} height={16} fill="#7E8A94" stroke={INK} strokeWidth={4} /></g>)}
+        <defs><linearGradient id="glassg" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF" stopOpacity={0.55} /><stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0} /></linearGradient></defs>
+        {/* the baize table in low eye-level perspective, filling the frame */}
+        <path d="M -60 560 L 1140 560 L 1500 1920 L -420 1920 Z" fill={C.baize} stroke={INK} strokeWidth={8} />
+        <path d="M -60 560 L 1140 560 L 1160 600 L -80 600 Z" fill={C.baizeD} />
+        {Array.from({length: 9}, (_, i) => <path key={i} d={`M ${i * 150 - 60} 560 L ${(i * 150 - 60 - 540) * 1.9 + 540} 1920`} stroke={C.baizeD} strokeWidth={3} opacity={0.5} />)}
+        {[0, 1, 2].map((i) => <path key={i} d={`M ${200 + i * 330} 600 L ${330 + i * 330} 600 L ${380 + i * 420} 1300 L ${140 + i * 420} 1300 Z`} fill="#FFFFFF" opacity={0.06} />)}
         {/* the agenda sheet sliding toward the lens; its punched brass eyelet corner (the graphic match from the tag) */}
         <HeldProp f={f} px={420} py={1060} w={420} h={300} kind="rest" sheen={0} seed={2}>
           <g transform={`translate(${lerp(560, 360, sheet)} ${lerp(820, 940, sheet)}) scale(${lerp(0.6, 1, sheet)}) rotate(-6)`}>
@@ -553,6 +575,9 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <g transform="translate(790 1120)">
           <ContactShadow cx={0} cy={110} rx={240} ry={24} opacity={0.4} />
           <path d="M -220 100 L 220 100 L 200 -20 L -200 -20 Z" fill={C.folder} stroke={INK} strokeWidth={6} />
+          <path d="M -196 -16 L 196 -16 L 214 94 L -214 94 Z" fill="#3B4150" />
+          <path d="M -200 -20 L 200 -20 L 186 -44 L -186 -44 Z" fill="#454C5C" stroke={INK} strokeWidth={5} />
+          <rect x={-206} y={-6} width={412} height={10} fill="#1C2029" opacity={0.6} />
           {[0, 1, 2, 3, 4].map((i) => {
             const k = Easing.out(Easing.back(1.8))(clamp01((f - t11 - i * 4) / 10)) * open;
             const tx = -160 + i * 80;
@@ -560,7 +585,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
             return (
               <g key={i} transform={`translate(${tx + (i === 1 ? 26 * easeIO(f, t12 - 3, 12) : 0)} ${-20 - 130 * k - lift}) rotate(${(i - 2) * 6 * k + (i === 1 ? 10 * easeIO(f, t12 - 3, 12) : 0)})`}>
                 <rect x={-34} y={-50} width={68} height={100} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
-                <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={44} fill={INK}>{i + 1}</text>
+                {i === 1 ? <path d="M 0 -28 L 22 2 L 8 2 L 8 30 L -8 30 L -8 2 L -22 2 Z" fill={C.cobalt} stroke={INK} strokeWidth={3} /> : [0, 1, 2].map((r) => <rect key={r} x={-20} y={-24 + r * 18} width={40 - r * 8} height={7} rx={2} fill={INK} opacity={0.4} />)}
               </g>
             );
           })}
@@ -569,11 +594,11 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {/* below the caption: the near edge of the table, a mug and two pencils */}
         <rect x={0} y={1560} width={1080} height={360} fill={C.oakD} stroke={INK} strokeWidth={6} data-band="ok" />
         <rect x={0} y={1560} width={1080} height={26} fill={C.oak} />
-        <g transform="translate(860 1500)"><ContactShadow cx={0} cy={70} rx={90} ry={14} opacity={0.4} /><rect x={-60} y={-60} width={120} height={130} rx={14} fill={C.cream} stroke={INK} strokeWidth={6} /><path d="M 60 -30 q 50 0 50 40 q 0 40 -50 40" fill="none" stroke={INK} strokeWidth={10} /><ellipse cx={0} cy={-60} rx={60} ry={14} fill="#5A3A22" stroke={INK} strokeWidth={5} /></g>
+        <g transform="translate(960 760) scale(0.7)"><ContactShadow cx={0} cy={70} rx={90} ry={14} opacity={0.4} /><rect x={-60} y={-60} width={120} height={130} rx={14} fill={C.cream} stroke={INK} strokeWidth={6} /><path d="M 60 -30 q 50 0 50 40 q 0 40 -50 40" fill="none" stroke={INK} strokeWidth={10} /><ellipse cx={0} cy={-60} rx={60} ry={14} fill="#5A3A22" stroke={INK} strokeWidth={5} /></g>
         {[0, 1].map((i) => <g key={i} transform={`translate(${360 + i * 90} ${1640 + i * 40}) rotate(${-12 + i * 20})`}><rect x={-120} y={-9} width={240} height={18} rx={4} fill={i ? C.cobalt : '#E8B84A'} stroke={INK} strokeWidth={4} /><path d="M 120 -9 L 146 0 L 120 9 Z" fill={INK} /></g>)}
         <HeldTravel f={f} x={70} y={760} w={940} h={520} mode="shadow" seed={13} />
         {/* the dial gauge in the foreground */}
-        <DialGauge f={f} x={270} y={1135} v={v} s={0.78} />
+        <DialGauge f={f} x={250} y={1110} v={v} s={0.8} readout={locked} />
       </SVG>
     </Frame>
   );
@@ -589,7 +614,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const doorD = lerp(PG[3], HL - 260, glide) + rock;
   const swing = easeIO(f, t17 - 10, 16);
   const s: HallState = {
-    f, camZ: lerp(700, 860, camIn), camX: lerp(-120, -150, camIn), yaw: lerp(-8, -22, camIn), doorD, doorSwing: swing, doorEyes: 1, doorFlash: f >= t17 + 4 ? Math.max(0, 1 - (f - t17 - 4) / 10) : 0,
+    f, camZ: lerp(700, 860, camIn) + 170 * easeIO(f, t16 - 16, 14) * (1 - easeIO(f, t17 + 6, 14)), camX: lerp(-120, -150, camIn) - 40 * easeIO(f, t16 - 16, 14) * (1 - easeIO(f, t17 + 6, 14)), yaw: lerp(-8, -22, camIn), doorD, doorSwing: swing, doorEyes: 1, doorFlash: f >= t17 + 4 ? Math.max(0, 1 - (f - t17 - 4) / 10) : 0,
     cues: [t13, t14, t17], scissors: f >= t16 - 10 && f < t16 + 16 ? 1 : 0, scissorsIn: easeIO(f, t16 - 6, 8), snipOpen: clamp01((f - t16 + 1) / 4),
     tagSlide: easeIO(f, t14, 20), twine: f < t16 ? 1 : 0, tagDrop: clamp01((f - t17 + 4) / 8), tabPin: ease(f, t13 + 18, 8),
     openPlate: ease(f, t15 - 5, 10), uaPlate: 1, proposed: 1, nicheGlow: easeIO(f, t15, 20), glyphLook: f > t14 ? -1 : 0.4,
@@ -603,12 +628,13 @@ const S4: React.FC<SceneProps> = ({p}) => {
       {tf > 0 && tf < 1 && (
         <g transform={`translate(${lerp(560, tabP.x, tf)} ${lerp(2000, tabP.y, tf) - 260 * Math.sin(Math.PI * tf)}) rotate(${(1 - tf) * 220}) scale(${lerp(1.3, tabP.s * DS, tf)})`}>
           <rect x={-34} y={-46} width={68} height={92} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
-          <text x={0} y={14} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={42} fill={INK}>2</text>
+          <path d="M 0 -28 L 22 2 L 8 2 L 8 30 L -8 30 L -8 2 L -22 2 Z" fill={C.cobalt} stroke={INK} strokeWidth={3} />
         </g>
       )}
-      <HeldTravel f={f} x={70} y={480} w={940} h={760} mode="shadow" seed={14} />
-      <Plate x={540} y={1250} size={36} tone="plate" text="REVISION 2 OF 5" p={plateSeq(f, T, 0, O)} />
-      <Plate x={540} y={1250} size={36} tone="cobalt" text="MOVE IT" p={plateSeq(f, T, 1, O)} />
+      <HeldTravel f={f} x={0} y={230} w={470} h={1330} mode="shadow" seed={14} clipD="M 0 230 L 470 520 L 470 1200 L 0 1560 Z" />
+      <BenchGlyph f={f} look={f < t14 ? -0.6 : lerp(-0.6, 1, easeIO(f, t14, 30))} up={f > t17 ? 0.5 : 0.2} />
+      <Plate x={540} y={1250} size={36} tone="plate" text="ONE OF 5 REVISIONS" p={plateSeq(f, T, 0, O)} />
+      <Plate x={540} y={1250} size={34} tone="cobalt" text="THE ASK · MOVE IT UP" p={plateSeq(f, T, 1, O)} />
       <Plate x={540} y={1250} size={30} tone="hot" text="OPENING PRINCIPLES · STATEMENT OF INTENT" p={plateSeq(f, T, 2, O)} />
       <Plate x={540} y={1250} size={36} tone="dark" text="DROP THE CONDITION" p={plateSeq(f, T, 3, O)} />
       <Plate x={540} y={1250} size={32} tone="plate" text="THE CONDITION · CUT" p={plateSeq(f, T, 4, O)} />
@@ -655,7 +681,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const t18 = b(18), t19 = b(19), t20 = b(20);
   const rise = easeIO(f, t18, 36);
-  const drain = easeIO(f, t18, 30);
+  const drain = easeIO(f, t18 + 2, 16);
   const sc = lerp(1, 0.52, rise);
   const tilt = lerp(0, 1, rise);
   const camZ = 860;
@@ -670,18 +696,26 @@ const S5: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={(fr) => ({z: 1.0 + 0.03 * easeIO(fr, 40, p.dur), fx: 540, fy: 960})} bg={C.table} grade={{warmth: 0.02, vignette: 0.18}} overlay={<>
       <Plate x={540} y={1250} size={36} tone="plate" text="STILL A DRAWING" p={plateSeq(f, T, 0, O)} />
       <Plate x={540} y={1250} size={25} tone="dark" text={'"THIS STATEMENT IS NOT A POLICY" · AI ENGAGED'} p={plateSeq(f, T, 1, O)} />
-      <Plate x={540} y={1250} size={30} tone="plate" text="EMPHASIS, MORE THAN WHO DECIDES" p={plateSeq(f, T, 2, O)} />
+      <Plate x={540} y={1250} size={30} tone="plate" text="MAY SHIFT EMPHASIS" p={plateSeq(f, T, 2, O)} />
     </>}>
       <SVG>
         {/* the drafting table under the drafting room's warm tube lights */}
         <rect x={0} y={0} width={1080} height={1920} fill={C.table} data-band="ok" />
         {Array.from({length: 14}, (_, i) => <line key={i} x1={0} y1={i * 150} x2={1080} y2={i * 150 + 40} stroke="#5D6A60" strokeWidth={3} opacity={0.5} />)}
+        {/* drafting props in the raking light: a scale ruler, an eraser and its crumbs, a triangle */}
+        <g opacity={rise}>
+          <g transform="translate(150 1560) rotate(-8)"><rect x={-130} y={-22} width={460} height={44} fill="#E9E2C8" stroke={INK} strokeWidth={5} />{Array.from({length: 23}, (_, i) => <line key={i} x1={-120 + i * 20} y1={-22} x2={-120 + i * 20} y2={i % 5 ? -8 : 4} stroke={INK} strokeWidth={3} />)}</g>
+          <g transform="translate(880 330) rotate(18)"><rect x={-60} y={-26} width={120} height={52} rx={8} fill="#E88A8A" stroke={INK} strokeWidth={5} /><rect x={-60} y={-26} width={44} height={52} rx={8} fill="#5B7BB8" stroke={INK} strokeWidth={5} /></g>
+          {Array.from({length: 9}, (_, i) => <circle key={i} cx={800 + h01(i, 4) * 120} cy={400 + h01(i, 5) * 60} r={4 + h01(i, 6) * 4} fill="#E88A8A" stroke={INK} strokeWidth={2} />)}
+          <g transform="translate(140 260) rotate(-14)"><path d="M 0 0 L 220 0 L 0 180 Z" fill="#BFD8C8" fillOpacity={0.55} stroke={INK} strokeWidth={5} /><path d="M 40 30 L 130 30 L 40 104 Z" fill={C.table} stroke={INK} strokeWidth={3} /></g>
+        </g>
         <HeldProp f={f} px={540} py={1600} w={560} h={1000} kind="rest" sheen={0} seed={7}>
         <g transform={`translate(540 ${lerp(960, 900, tilt)}) scale(${sc}) translate(-540 -960)`}>
           {/* the sheet, its shadow, pushpins */}
           <rect x={10} y={22} width={sheetW} height={sheetH} fill="#000" opacity={0.3 * rise} />
           <rect x={0} y={0} width={sheetW} height={sheetH} fill={C.paper} stroke={INK} strokeWidth={6 / sc} />
-          <InkHall camZ={camZ} fill={1 - drain} f={f} doorAt="niche" />
+          <clipPath id="sheetclip"><rect x={0} y={0} width={sheetW} height={sheetH} /></clipPath>
+          <g clipPath="url(#sheetclip)"><InkHall camZ={camZ} fill={1 - drain} f={f} doorAt="niche" /></g>
           {/* the title block, lower right */}
           <g transform="translate(470 1060) scale(1.25)" opacity={clamp01((rise - 0.55) / 0.2)}>
             <rect x={0} y={0} width={480} height={300} fill={C.paper} stroke={INK} strokeWidth={5} />
@@ -719,14 +753,17 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const back = easeIO(f, t21, 20); // the drawing fills back in and folds up into the solid hall
   const crane = easeIO(f, t21 + 16, 50);
   const s: HallState = {
-    f, camZ: lerp(980, 840, crane), camX: lerp(40, -150, crane), yaw: lerp(0, -22, crane), doorD: HL - 260, doorSwing: 1, doorEyes: 1,
-    tagSlide: 1, twine: 0, tagDrop: 1, openPlate: 1, uaPlate: 1, proposed: 1, regentsPlate: ease(f, t22 - 5, 10), nicheGlow: 1,
-    cues: [t22, t24], doorAjar: 0.18 * easeIO(f, t24 - 4, 9), chalk: easeIO(f, t23 - 4, 10), glyphLook: f < t23 ? -1 : f < t24 ? 1 : -1, glyphUp: 0.3,
+    f, camZ: lerp(980, 820, crane) + 70 * easeIO(f, t22 + 10, 40), camX: lerp(40, -150, crane), yaw: lerp(0, -22, crane), doorD: PG[3], doorSwing: 0, doorEyes: 1,
+    tagSlide: 0, twine: 1, tagDrop: 0, openPlate: 1, openSway: 1, uaPlate: 1, proposed: 1, regentsPlate: ease(f, t22 - 5, 10), nicheGlow: 0.7,
+    cues: [t22, t23, t24], pgPing: f >= t23 - 3 ? Math.max(0, 1 - (f - t23) / 30) * ease(f, t23 - 3, 6) : 0, pgFlip: 1,
+    tagSwing: 28 * Math.sin(clamp01((f - t23 + 4) / 16) * Math.PI), nicheChalk: easeIO(f, t24 - 4, 14),
+    glyphLook: f < t23 ? 0 : f < t24 ? -1 : 1, glyphUp: 0.3,
   };
   const T = [t21, t22, t23, t24], O = {end: p.dur};
   return (
     <Frame p={p} cam={() => ({z: 1, fx: 540, fy: 960})} bg={C.terrazzo} grade={{warmth: 0.06}} overlay={<>
-      <HeldTravel f={f} x={70} y={480} w={940} h={760} mode="shadow" seed={15} />
+      <HeldTravel f={f} x={0} y={230} w={470} h={1330} mode="shadow" seed={15} clipD="M 0 230 L 470 520 L 470 1200 L 0 1560 Z" />
+      <BenchGlyph f={f} look={f < t23 ? 0 : f < t24 ? -1 : 1} up={0.3} />
       <Plate x={540} y={1250} size={34} tone="plate" text="THE BOARD OF REGENTS" p={plateSeq(f, T, 0, O)} />
       <Plate x={540} y={1250} size={36} tone="dark" text="REGENTS VOTE · FEBRUARY" p={plateSeq(f, T, 1, O)} />
       <Plate x={540} y={1250} size={36} tone="plate" text="PAGE 3" p={plateSeq(f, T, 2, O)} />
@@ -737,7 +774,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
           <g opacity={1 - back}>
             <rect width={1080} height={1920} fill={C.paper} />
-            <InkHall camZ={s.camZ} fill={back} f={f} doorAt="niche" />
+            <InkHall camZ={s.camZ} fill={back} f={f} doorAt="pg3" />
           </g>
         </svg>
       )}

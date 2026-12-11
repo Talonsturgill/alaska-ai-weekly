@@ -31,7 +31,7 @@ B = [
   "steady", "PAGE 3 OF 4", "the tag swings through the flash", ""),
  (3, 0, W("Engaged"), "whoosh", "the hall",
   "rushes past as the view dollies down its length to the arch at the far end, the four page doors sliding by on the left",
-  "curious", "AI ENGAGED · 4 PAGES", "the bench and the glyph slide out of frame", ""),
+  "curious", "AI ENGAGED", "the bench and the glyph slide out of frame", ""),
  (4, 0, W("proposed"), "clank", "an enamel plate on the arch",
   "drops on two chains and swings to a stop at the top of the arch, a PROPOSED stencil slapping across its corner on the word with a puff of chalk",
   "steady", "UNIVERSITY OF ALASKA · PROPOSED AI PRINCIPLES", "the chains sway and settle", ""),
@@ -62,17 +62,17 @@ B = [
  (12, 2, W("percent"), "ratchet", "a brass dial gauge in the table's foreground",
   "sweeps its needle up and locks about 3 in 4 of the way round, at 76",
   "steady", "76% APPROVE · 33 VOTES", "the needle quivers as it locks", ""),
- (13, 3, 0.0, "swoosh", "tab 2 of the folder",
-  "lifts off the table and flies up out of frame into the hall, where it pins itself to the frame of the PG 3 door",
-  "eager", "REVISION 2 OF 5", "the cobalt door's transom eyes widen at the tab", ""),
+ (13, 3, 0.0, "swoosh", "one tab of the folder, marked with an up arrow",
+  "lifts off the table and flies up out of frame into the hall, where it pins itself to the wall beside the PG 3 door",
+  "eager", "ONE OF 5 REVISIONS", "the cobalt door's transom eyes widen at the tab", ""),
  (14, 3, W("move"), "slide", "the cobalt door",
   "rocks back and glides off its frame down the hall toward the arch and the snowy Chugach in the end window, shrinking with distance, while its tag slides back along the twine to the SYSTEM-WIDE hook on the empty PG 3 frame, the twine paying out from the knob",
-  "eager", "MOVE IT", "the glyph on the bench turns to watch it go", ""),
+  "eager", "THE ASK · MOVE IT UP", "the glyph on the bench turns to watch it go", ""),
  (15, 3, W("opening"), "ding", "the arch at the far end",
   "lights a plate over an empty lit niche ahead of PG 1 where the door is heading",
   "steady", "OPENING PRINCIPLES · STATEMENT OF INTENT", "the niche glows warmer", ""),
  (16, 3, W("drop"), "snap", "a pair of coral-handled scissors",
-  "opens out of tab 2 on the PG 3 frame and snips the taut twine on the door's side of the tag",
+  "swing out of the pinned tab and snip the taut twine on the door's side of the tag",
   "steady", "DROP THE CONDITION", "the twine's cut end flicks", ""),
  (17, 3, W("condition"), "clink", "the brass hang tag",
   "drops off the hook and bounces on the PG 3 floor stripe, its cut twine curling slack, while far down the hall the cobalt door settles into the glowing niche under the arch with a flash of its transom and the glyph turns to read the arch",
@@ -86,19 +86,19 @@ B = [
   "steady", "\"THIS STATEMENT IS NOT A POLICY\" · AI ENGAGED", "the ink dries matte", ""),
  (20, 4, W("shift"), "pencil", "a red pencil on the drafting table",
   "rolls over and circles the solid door on the sheet in one loop",
-  "curious", "EMPHASIS, MORE THAN WHO DECIDES", "the door looks up at the red circle", ""),
+  "curious", "MAY SHIFT EMPHASIS", "the door looks up at the red circle", ""),
  (21, 5, 0.0, "swell", "the drawing",
-  "folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the glyph back on its bench",
+  "folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the cobalt door back in its PG 3 frame with its tag and twine intact, the request not yet decided",
   "steady", "THE BOARD OF REGENTS", "the sun patches return to the floor", ""),
  (22, 5, W("February"), "clank", "an enamel plate",
   "clacks onto the arch under the principles plate and swings to a stop",
   "steady", "REGENTS VOTE · FEBRUARY", "the plate's chain rattles", ""),
- (23, 5, W("three"), "squeak", "a chalk outline of the cobalt door",
-  "draws itself on the sun-faded plaster at the empty PG 3 frame over the dropped tag, the shape the door left behind, its edges smeared",
-  "curious", "PAGE 3", "chalk dust drifts off the outline", ""),
- (24, 5, W("or"), "tick", "the solid cobalt door in the niche",
-  "flicks its transom eyes to the front and back while the glyph on the bench looks from the solid door to the chalk outline and back",
-  "curious", "OR THE FRONT", "the ghost door flickers", ""),
+ (23, 5, W("three"), "clink", "the cobalt door at PG 3",
+  "swings its tag on the knob as its PG 3 plate lifts bright on the word",
+  "curious", "PAGE 3", "the tag's twine sways", ""),
+ (24, 5, W("or"), "squeak", "a chalk outline of the door",
+  "draws itself in the empty lit niche under the swinging OPENING PRINCIPLES plate, while the real door's transom eyes and the glyph on the bench both turn from PG 3 to the front",
+  "curious", "OR THE FRONT", "chalk dust drifts off the outline", ""),
 ]
 
 PLATE_AT = {i: "lower-third" for i in range(1, 40)}
@@ -120,7 +120,7 @@ S = [
  (5, 4, "alt-vantage", "extreme-wide", "overhead", "drafting-table-reveal", "orbital-aerial", "centered-hero-lowerthird", "vertical-rise", "single-organic-hero", "pull-out", "carry", "Still a drawing",
   "The scale reveal: the view pulls up and out until the whole hall is an architect's ink drawing pinned on a drafting table with the cobalt door the only solid object on it; the title block inks in, THIS STATEMENT IS NOT A POLICY, and a red pencil circles the door"),
  (6, 5, "wide-establish", "insert", "eye", "one-point-hall-two-doors", "one-point-vanishing", "vanishing-point-corridor", "z-depth-pull", "single-organic-hero", "morph", "carry", "Page three, or the front",
-  "The drawing folds back into the solid hall with the snowy Chugach in its end window: a REGENTS VOTE plate clacks onto the arch at February, a chalk outline of the door draws itself on the sun-faded plaster at the empty PG 3 frame over the dropped tag, and the solid door in the niche flicks its eyes between the two while the glyph looks from one to the other"),
+  "The drawing folds back into the solid hall with the snowy Chugach in its end window and the cobalt door back in its PG 3 frame, tag intact: a REGENTS VOTE plate clacks onto the arch at February, the door's plate lifts on 'page three', and on 'or the front' a chalk outline of the door draws itself in the empty niche under the swinging OPENING PRINCIPLES plate while the door and the glyph look from one to the other"),
 ]
 
 AMBIENT = {1: "a quiet university hall after class, a radiator tick", 2: "a quiet classroom, a wall clock", 3: "a small seminar room's tone, paper on wood",
@@ -150,7 +150,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "concept": ("On December 4th the UAA Faculty Senate passed a resolution asking for five revisions to AI Engaged, the University of Alaska's proposed AI principles (76 percent approve of 33 votes; regents are set to vote in February). "
                     "AI Engaged already says, on page 3, that faculty may require, encourage, limit or exclude AI, within each university's AI policies and consistent with system-wide principles. One revision asks to move that faculty power into the Statement of Intent and Guiding Principles and drop the conditional phrasing. "
                     "AI Engaged calls itself not a policy, so the move may shift emphasis more than who decides. "
-                    "Drawn as a one-point view down a university hall whose four doors are the document's four pages, the opening principles an arch at the far end: the cobalt door at PG 3 is the faculty power, the condition a brass tag on linen twine tied to its knob. Through its transom, the classroom where the power applies; on a seminar table, the vote; then the door glides down the hall, scissors snip the twine and the door settles in an empty niche under the arch. The view pulls out to show the hall is still an architect's drawing titled NOT A POLICY, and the button shows the door solid at the front and as a chalk outline at PG 3. "
+                    "Drawn as a one-point view down a university hall whose four doors are the document's four pages, the opening principles an arch at the far end: the cobalt door at PG 3 is the faculty power, the condition a brass tag on linen twine tied to its knob. Through its transom, the classroom where the power applies; on a seminar table, the vote; then the door glides down the hall, scissors snip the twine and the door settles in an empty niche under the arch. The view pulls out to show the hall is still an architect's drawing titled NOT A POLICY, and the button shows the door still at PG 3 with its tag and a chalk outline of it in the niche at the front, the choice still open. "
                     "No person drawn or named, no tabled resolution, no Claude draft beat, no derived vote counts, no approval stamp, and the AI glyph never gets a verdict."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end, 2),
         "fingerprint": {"pov": "one-point-vanishing", "motion_vector": "z-depth-push", "hero_treatment": "single-organic-hero", "layout": "vanishing-point-corridor",
@@ -168,14 +168,14 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "hook": {"pattern": "in-medias-res", "arm": "tease",
                  "frame1": "A one-point view down a butter-plaster university hall in low lemon sun, four doors receding on the left wall to an arch at the far end, the cobalt third door rattling its knob so a brass tag swings, its transom eyes opening, the AI glyph on the bench sitting up, the headline burned in",
                  "headline": "WHERE THE RIGHT TO SAY NO SITS", "motion_by_s": 0.4,
-                 "loopback": "Frame 1 is the door at PG 3 with its tag; the last shot shows the door solid in the niche at the front and its chalk outline on the PG 3 plaster over the dropped tag, the same hall from the same vantage."},
+                 "loopback": "Frame 1 is the door at PG 3 with its tag; the last shot returns the door to PG 3 with its tag and draws a chalk outline of it in the niche at the front, the same hall from the same vantage."},
         "open_loop": {"plant_t": round(b_at(1) + 0.4, 3), "pay_t": b_at(23), "plant_glow_s": 0.5, "plant_sfx": "clunk",
                       "what": "Page three, or the front? Planted on the cobalt door at PG 3 with its tag; the request moves it to the front, and the button lays both places side by side for the regents' February vote"},
-        "throughline": {"object": "the brass hang tag", "lands_in_button": "on the PG 3 floor stripe under the ghost door",
+        "throughline": {"object": "the brass hang tag", "lands_in_button": "back on the knob of the cobalt door at PG 3, the request undecided",
                         "states": [
                             {"at_s": b_at(1), "state": "T0 swinging on the knob of the PG 3 door"},
                             {"at_s": b_at(9), "state": "T1 read under the magnifier, its twine taut to the SYSTEM-WIDE plate"},
-                            {"at_s": b_at(17), "state": "T2 snipped, bouncing on the PG 3 stripe"}]},
+                            {"at_s": b_at(17), "state": "T2 snipped in the proposal, bouncing on the PG 3 stripe"}, {"at_s": b_at(21), "state": "T3 back on the knob when the drawing folds back, the vote still ahead"}]},
         "reveals": [
             {"t": b_at(18), "type": "scale-pullback", "what": "the view pulls up and out until the whole hall is an architect's drawing on a drafting table, the door the only solid object", "hold_s": 0.7}],
         "tail_s": 2.0, "audio_arc": {"bed": [
