@@ -30,6 +30,10 @@ the sheet does not count) that its column means explain, 1.0 a perfect vertical 
 over the probed frames. 'shadow' must read at or
 over BAND_STRIPE (the stand still reproduces the chrome) and 'cast' under BAND_BLOB.
 
+EDGE (machine pass 2026-12-11; queue heldtravel-shadow-clip-hard-edge). 'wall' is a self-closing shadow
+through a box on the bare wall, the 12-11 hall construct. PASS also needs its step in shade across every
+side of the box at most EDGE_MAX levels (a feathered edge, not a cut) and its lift at least LIFT.
+
     python3 scripts/held_travel_look_check.py      # exit 0 PASS, 1 FAIL
 """
 import json
@@ -130,13 +134,55 @@ def band_share(mode, tmp):
     return statistics.median(vals) if vals else 0.0
 
 
+# WALL_BOX in HeldTravelLook.tsx: a bare shadow box on the flat wall, no prop stroke over its edges
+WALL_BOX = (500, 160, 980, 600)
+EDGE_MAX = 4.0        # luminance levels; the unfeathered shadow stepped about 45 at every side
+
+
+def edge_step(mode, tmp):
+    """(worst step, side): the largest jump in shade across one side of WALL_BOX over the probed
+    frames, in luminance levels. The shade is 'none' minus the mode at the same frame, so the wall
+    and the cord do not count; each side compares the 3 px just inside with the 3 px just outside,
+    as a median along the middle 60 percent of that side (the rounded corners left out).
+
+    WHY (machine pass 2026-12-11; queue heldtravel-shadow-clip-hard-edge). A sweep or shadow band is
+    flat at 0.92 to 1.0 of its opacity across most of its width and the box clip cut it there, so
+    wherever a band crossed a side of the box the frame showed a straight edge in shade. On a prop
+    the prop's stroke hid it; on 12-11's CSS-3D hall wall it read as a grey band at x 470 to j1 and
+    the flow critic for two rounds. lib/heldidle.tsx now feathers the travel to zero over the outer
+    15 percent of the box on every side."""
+    import numpy as np
+    from PIL import Image
+    x0, y0, x1, y1 = WALL_BOX
+    my0, my1 = y0 + (y1 - y0) // 5, y1 - (y1 - y0) // 5
+    mx0, mx1 = x0 + (x1 - x0) // 5, x1 - (x1 - x0) // 5
+    worst, where = 0.0, ""
+    for w in WINDOWS:
+        for fr in (w, w + 7):
+            a = np.asarray(Image.open(os.path.join(tmp, "none", f"f{fr:05d}.png")).convert("L"), dtype=np.float64)
+            b = np.asarray(Image.open(os.path.join(tmp, mode, f"f{fr:05d}.png")).convert("L"), dtype=np.float64)
+            d = a - b
+            sides = {
+                "left": (d[my0:my1, x0 + 1:x0 + 4].mean(axis=1), d[my0:my1, x0 - 4:x0 - 1].mean(axis=1)),
+                "right": (d[my0:my1, x1 - 4:x1 - 1].mean(axis=1), d[my0:my1, x1 + 1:x1 + 4].mean(axis=1)),
+                "top": (d[y0 + 1:y0 + 4, mx0:mx1].mean(axis=0), d[y0 - 4:y0 - 1, mx0:mx1].mean(axis=0)),
+                "bottom": (d[y1 - 4:y1 - 1, mx0:mx1].mean(axis=0), d[y1 + 1:y1 + 4, mx0:mx1].mean(axis=0)),
+            }
+            for side, (inside, outside) in sides.items():
+                step = float(np.median(np.abs(inside - outside)))
+                if step > worst:
+                    worst, where = step, f"{side} side, frame {fr}"
+    return worst, where
+
+
 def main():
     res = {}
     with tempfile.TemporaryDirectory(prefix="held-travel-") as tmp:
-        for mode in ("none", "sweep", "shadow", "cast", "runner", "wrap", "loose"):
+        for mode in ("none", "sweep", "shadow", "cast", "runner", "wrap", "loose", "wall"):
             res[mode] = measure(mode, tmp)
         spill = {m: outside_change(m, tmp) for m in ("wrap", "loose")}
         band = {m: band_share(m, tmp) for m in ("shadow", "cast")}
+        edge = edge_step("wall", tmp)
     for mode, (med, lo) in res.items():
         print(f"  {mode:7s} median {med:5.2f}%  min {lo:5.2f}%  (whole frame, camera solved out)")
     base = res["none"][0]
@@ -161,6 +207,12 @@ def main():
         fails.append(f"shadow reads {band['shadow']:.2f} column-band, the stand no longer reproduces the stripe")
     if band["cast"] >= BAND_BLOB:
         fails.append(f"cast reads {band['cast']:.2f} column-band, a stripe like the mode it replaces on paper")
+    print(f"  shadow box on a bare wall: worst step in shade across a side {edge[0]:.1f} levels "
+          f"({edge[1] or 'none'}; at most {EDGE_MAX:g})")
+    if res["wall"][0] - base < LIFT:
+        fails.append(f"the feathered wall shadow lifts {res['wall'][0] - base:.2f} points, under {LIFT}")
+    if edge[0] > EDGE_MAX:
+        fails.append(f"a shadow box on a bare wall steps {edge[0]:.1f} levels across its {edge[1]}: a hard edge")
     if fails:
         print("FAIL [held_travel_look] " + "; ".join(fails))
         return 1

@@ -314,6 +314,47 @@ export const HeldTravel: React.FC<{
   );
 };
 
+// FEATHERED AT THE BOX (machine pass 2026-12-11; queue heldtravel-shadow-clip-hard-edge). A band is flat
+// at 0.92 to 1.0 of its opacity across most of its width, so the box clip (or clipD) cut it there and
+// every side the band crossed showed a straight edge in shade. On a prop the prop's stroke hid it; on
+// 12-11's CSS-3D hall wall a screen-space shadow box painted a grey band at x 470 on every frame for
+// two rounds. The travel now fades to zero over the outer EDGE_FEATHER of the box on every side, by two
+// nested luminance masks (one per axis, so the corners fade as the product). held_travel_look_check's
+// 'wall' stand measures the step across each side of a bare box: 56 levels before, 2 after. The bands
+// ('sweep', 'shadow') only: 'cast' is a radial blob already soft at its rim, feathering it too cost it
+// its lift on the stand (1.87 points against 2.0), and on a CSS-3D set the cast belongs over the full
+// frame, where its clip is the frame's own edge.
+const EDGE_FEATHER = 0.15;
+
+const EdgeFeather: React.FC<{id: string; x: number; y: number; w: number; h: number; children: React.ReactNode}> = (
+  {id, x, y, w, h, children}) => {
+  const stops = (
+    <>
+      <stop offset={0} stopColor="#fff" stopOpacity={0} />
+      <stop offset={EDGE_FEATHER} stopColor="#fff" stopOpacity={1} />
+      <stop offset={1 - EDGE_FEATHER} stopColor="#fff" stopOpacity={1} />
+      <stop offset={1} stopColor="#fff" stopOpacity={0} />
+    </>
+  );
+  return (
+    <>
+      <defs>
+        <linearGradient id={`${id}-fx`} x1={0} y1={0} x2={1} y2={0}>{stops}</linearGradient>
+        <linearGradient id={`${id}-fy`} x1={0} y1={0} x2={0} y2={1}>{stops}</linearGradient>
+        <mask id={`${id}-mx`} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}>
+          <rect x={x} y={y} width={w} height={h} fill={`url(#${id}-fx)`} />
+        </mask>
+        <mask id={`${id}-my`} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}>
+          <rect x={x} y={y} width={w} height={h} fill={`url(#${id}-fy)`} />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-mx)`} style={{pointerEvents: 'none'}}>
+        <g mask={`url(#${id}-my)`} style={{pointerEvents: 'none'}}>{children}</g>
+      </g>
+    </>
+  );
+};
+
 const HeldTravelBands: React.FC<{
   f: number; x: number; y: number; w: number; h: number; mode: TravelMode; period?: number; seed: number;
   color?: string; strength?: number; clipD?: string; rx: number; path?: [number, number][];
@@ -404,13 +445,15 @@ const HeldTravelBands: React.FC<{
           <stop offset={1} stopColor={col} stopOpacity={0} />
         </linearGradient>
       </defs>
-      <g clipPath={`url(#${id}-c)`} style={style}>
-        {centres.map((cx, i) => (
-          <rect key={i} x={cx - band / 2} y={y - h * 0.5} width={band} height={h * 2} fill={`url(#${id}-g)`} style={style}
-            opacity={i === 0 ? 1 : 0.85}
-            transform={`translate(${cx},${y + h / 2}) skewX(${-dir * slant * 45}) translate(${-cx},${-(y + h / 2)})`} />
-        ))}
-      </g>
+      <EdgeFeather id={id} x={x} y={y} w={w} h={h}>
+        <g clipPath={`url(#${id}-c)`} style={style}>
+          {centres.map((cx, i) => (
+            <rect key={i} x={cx - band / 2} y={y - h * 0.5} width={band} height={h * 2} fill={`url(#${id}-g)`} style={style}
+              opacity={i === 0 ? 1 : 0.85}
+              transform={`translate(${cx},${y + h / 2}) skewX(${-dir * slant * 45}) translate(${-cx},${-(y + h / 2)})`} />
+          ))}
+        </g>
+      </EdgeFeather>
     </g>
   );
 };
