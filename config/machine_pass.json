@@ -1,19 +1,17 @@
 {
   "last_pass": {
-    "date": "2026-12-09",
+    "date": "2026-12-11",
     "shipped": [
-      "topdown-figure-unreadable (engine advance): lib/topfigure.tsx TopFigure, an overhead person that reads by contrast (hat or hood, lit shoulders, swinging arms, stepping boots, walk and reach), TopFigureLook stand beside the 12-08 worker",
-      "faced-asset-lint-at-registration: scripts/faced_asset_lint.py, run by asset_index.py, fails a NET-NEW faced asset with no cues/act prop or text under a facing mirror; figure_rig_check reads props interfaces too",
-      "kraft-tag-blank-face-destination: KraftTag destination is a prop with no default; Ep1011 and GrocerLook pass DESTINATION so their renders are unchanged",
-      "legalpad-flap-ghost: LegalPadLook stand; partial peek hides the eyes, so boards hold peek at 1",
-      "red-tests-on-main: test_film_scorecard Stamp starts from an unstarted copy of film_tests.json; full tests pass",
-      "caption-audit-fb-thin-body: the runbook says each Story segment title is the film title alone, under 60 characters"
+      "panel-art-flat-props, partly (engine advance): lib/folder.tsx ModelledFolder with tab, label, sheet edges, card ramp, rim, crease, contact shadow, open and riffle; FolderLook stand",
+      "heldtravel-shadow-clip-hard-edge: sweep and shadow bands feather over the outer 15 percent of the box (EdgeFeather); held_travel_look_check EDGE measures the step at 2.0 levels against 4",
+      "vo-pace-170-not-read: PACE_TAKES records the 12-11 take, the measured scale replaces the declared pace from 2 takes, words band re-derived to 94-104",
+      "board-sync-json-middot: board_sync_check dumps beat text with ensure_ascii=False, self-test case added",
+      "make-cut-source-only-arg-order: make_cut.sh reads --source-only in any position and refuses unknown arguments"
     ],
     "left_queued": [
-      "static-credits-dead-tail (owner decision)",
-      "gate0-critic-rounds (owner decision; art_direction board render queued)",
-      "coverage-fresh-leads-misdated (alaskaaicarousels)",
-      "caption_audit is_story by placement (alaskaaicarousels, shared file)"
+      "panel-art-flat-props rest (varied Chugach panes, a gauge with a printed scale; AnchorageSkylineBG already exists)",
+      "held_plan advice half of heldtravel-shadow-clip-hard-edge",
+      "17 older repeat offenders, not reached"
     ]
   },
   "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py."

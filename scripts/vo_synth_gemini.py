@@ -515,8 +515,9 @@ def _pace_line(target, lo=None):
         # panel's lowest axis on 33 of 42 cards: a slow read leaves the picture holding. The fix adds
         # words, not seconds: config/state.yaml's words band moved up so the film keeps its length.
         # The 2026-08-05 probe read 288 words in 105 s (165 wpm) under a BRISK line, the only
-        # measured brisk rate on file; vo_length_estimate.py uses the declared rate below until four
-        # takes are measured under this line.
+        # measured brisk rate on file. MEASURED 2026-12-11: Sulafat reads this line at about 140 to
+        # 146 wpm, not 170, so vo_length_estimate.py scales to the takes from the second one on and
+        # the words band is derived from the read, not from BRISK_WPM.
         unit = "SHORT PIECE, UNDER ONE MINUTE"
         return (f"Pace: BRISK and clear, about {_num_words(BRISK_WPM)} words a minute, never rushed "
                 f"or clipped. THIS IS A {unit}, about {_num_words(round(target))} seconds, and the "

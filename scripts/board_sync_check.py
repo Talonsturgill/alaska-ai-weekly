@@ -54,6 +54,13 @@ QUOTE = re.compile(r"\b(?:reads?|reading|says|saying|marked|labell?ed|types?|typ
 CAPS = re.compile(r"\b[A-Z0-9][A-Z0-9'.%$]*(?:[ ,\-·]+[A-Z0-9][A-Z0-9'.%$]*)+\b")
 
 
+def _dump(obj):
+    # ensure_ascii=False: the default escapes a middot to \u00b7, which _norm_caps then reads as
+    # the word U00B7, so a means phrase with " · " was reported as carried by no beat (12-11,
+    # two false advisories).
+    return json.dumps(obj, ensure_ascii=False)
+
+
 def _norm_caps(s):
     return re.sub(r"[^A-Z0-9]+", " ", str(s or "").upper()).strip()
 
@@ -115,7 +122,7 @@ def stale_cast(shot, beats):
     10-31). After a restage the critics failed Gate 0B to 0D for rounds on brass, token, drool, a
     mini map, a bench, stamps and coin stacks still named in these fields. On the shipped boards
     10-24 to 11-06 it names 15 parts, among them 11-02's token, dotted map trail and tiny hand."""
-    bw = _prop_words(" ".join(json.dumps({k: b.get(k) for k in ("shows", "draw", "choreo")}) for b in beats))
+    bw = _prop_words(" ".join(_dump({k: b.get(k) for k in ("shows", "draw", "choreo")}) for b in beats))
     h = shot.get("hero")
     name = h.get("name") if isinstance(h, dict) else h
     out = []
@@ -183,7 +190,7 @@ def analyze(sb):
                             f"beats' choreo.ambient: set both from one table")
 
         anns = " | ".join(_norm_caps((b.get("draw") or {}).get("annotation")) for b in bs)
-        beat_text = " ".join(json.dumps({k: b.get(k) for k in ("shows", "draw", "choreo", "vo", "means")})
+        beat_text = " ".join(_dump({k: b.get(k) for k in ("shows", "draw", "choreo", "vo", "means")})
                              for b in bs)
         beat_caps = _norm_caps(beat_text)
         for b in bs:
@@ -272,6 +279,11 @@ def _self_test():
     cast["shots"][0]["hero"] = {"name": "CubbyDoor x2 + the Plate"}
     cast["shots"][0]["centered"] = "the hero at x540 y1000"
     assert not analyze(cast)["problems"], analyze(cast)
+    dot = json.loads(json.dumps(good))
+    dot["shots"][0]["means"] = "the Plate reads FILED · NOT HEARD on the Cubby door"
+    dot["beats"][0]["draw"]["annotation"] = "FILED · NOT HEARD"
+    dot["beats"][0]["shows"] = "the Plate slams onto the Cubby door, a plate reads FILED · NOT HEARD"
+    assert not analyze(dot)["warnings"], ("a middot phrase is carried by its beat", analyze(dot))
     print("board_sync_check self-test: PASS")
     return 0
 

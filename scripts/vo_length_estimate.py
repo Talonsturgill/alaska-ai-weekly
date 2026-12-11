@@ -127,11 +127,24 @@ PACE_TAKES = [
     (98, 8, 50.3, 43, "2026-12-05 trimmed script, high take"),
     (94, 8, 40.6, 43, "2026-12-05 delivered round, other in-band take"),
     (94, 8, 45.8, 43, "2026-12-05 delivered round, rejected take (WER)"),
+    # Read under the BRISK line ("about one hundred and seventy words a minute", 2026-12-10). The
+    # 4th field names the line as (mode, seconds) when it is not PACE_TAKES_MODE. 12-11's first script
+    # was not kept (out/ is scratch); its sentence count is the 12-05 convention, 8, and a miscount
+    # of one moves the prediction about 0.4 s against the 8 s miss below.
+    (126, 8, 51.9, ("BRISK", 43), "2026-12-11 first script, rejected take (queue vo-pace-170-not-read)"),
 ]
 # Sentences are 8 for every 12-05 take: the script kept its eight lines through each trim
 # (vo_patch_lines replaces a line in its slot). A sentence costs about half a second, so a miscount
 # of one moves a take's prediction far less than the 5 s spread between takes of one script.
 MIN_PACE_TAKES = 4
+# A DECLARED RATE IS NOT A READ (machine pass 2026-12-11, queue vo-pace-170-not-read). The BRISK line
+# declares about 170 wpm; Sulafat read it at about 140 to 146 (126 words in 51.9 s, 104 words in
+# 44.0 s). Held to the declared rate, the fit said 42.9 s for the 51.9 s read and 35.7 s for the
+# shipped 44.0 s one, and the run paid a script rewrite, two gate rounds and a re-synth for it. Two
+# takes of one line already miss by far less than a declared rate the voice does not follow, so from
+# MIN_MEASURED_TAKES the measured scale replaces the declared rate; MIN_PACE_TAKES still names when
+# the scale is trusted enough to backtest.
+MIN_MEASURED_TAKES = 2
 # Every PACE_TAKES row above was read under the MEASURED short line. A take only scales the line it
 # was read under, so the mode word after "Pace:" is part of the match as well as the seconds.
 PACE_TAKES_MODE = "MEASURED"
@@ -231,7 +244,8 @@ def pace_points(runs=RUNS, pace=None):
             continue
         if same(pace_key_of(text)):
             out.append((w, n, sec, d))
-    out += [(w, n, sec, note) for w, n, sec, ps, note in PACE_TAKES if same((PACE_TAKES_MODE, ps))]
+    out += [(w, n, sec, note) for w, n, sec, ps, note in PACE_TAKES
+            if same(tuple(ps) if isinstance(ps, (tuple, list)) else (PACE_TAKES_MODE, ps))]
     return out
 
 
@@ -261,10 +275,12 @@ def model(runs=RUNS, pace=None):
     a, b = solve(pts)
     source = f"{len(pts)} shipped films in runs/"
     pp = pace_points(runs, pace)
-    if len(pp) >= MIN_PACE_TAKES:
+    if len(pp) >= MIN_MEASURED_TAKES:
         k = pace_scale(a, b, pp)
         a, b = a * k, b * k
         source += f", scaled x{k:.3f} on {len(pp)} takes read with the current Pace line"
+        if len(pp) < MIN_PACE_TAKES:
+            source += f" ({len(pp)} of {MIN_PACE_TAKES} for a backtest; the measured read replaces the declared rate)"
     elif pace is None:
         # A Pace line that declares a rate and has too few measured takes is held to that rate at
         # the archive's median sentence density: a design rate, replaced by the measured scale as
@@ -465,7 +481,13 @@ def self_test() -> int:
                            f"{MAX_BIAS_S:g} / {MAX_MAE_S:g}")
         else:
             print(f"  current Pace line: {len(pp)} matched takes, under {MIN_PACE_TAKES}; "
-                  f"{'held to its declared rate' if 'declared' in source else 'archive shape unscaled'}")
+                  f"{'held to its declared rate' if 'declared wpm' in source else 'measured scale' if 'scaled x' in source else 'archive shape unscaled'}")
+        if len(pp) >= MIN_MEASURED_TAKES:
+            pa, pb = model()[:2]
+            worst = max(abs(pa * p[0] + pb * p[1] - p[2]) for p in pp)
+            print(f"  measured takes under the current line: worst miss {worst:.1f} s")
+            if worst > MAX_BIAS_S * 2:   # the declared 170 wpm missed 12-11's takes by 7.8 and 9.0 s
+                bad.append(f"the model misses a take read under the current Pace line by {worst:.1f} s")
         lo, hi, wlo, whi = band()
         dens = sorted(p[1] / p[0] for p in pts)[len(pts) // 2]
         at_lo, at_hi = (per_word + per_sentence * dens) * wlo, (per_word + per_sentence * dens) * whi

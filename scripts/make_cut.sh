@@ -31,16 +31,30 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
+# --source-only is read in ANY position (12-11: `make_cut.sh Dispatch1211 --source-only` ran the
+# full 13 minute cut because the flag was only honoured before the composition name), and any
+# other argument after the composition is refused rather than silently ignored.
 SOURCE_ONLY=0
-if [ "${1:-}" = "--source-only" ]; then
-  SOURCE_ONLY=1
-  shift
+POSITIONAL=()
+for arg in "$@"; do
+  case "$arg" in
+    --source-only) SOURCE_ONLY=1 ;;
+    -*) echo "make_cut.sh: unknown option '$arg'. usage: make_cut.sh [--source-only] <Comp>" >&2; exit 2 ;;
+    *) POSITIONAL+=("$arg") ;;
+  esac
+done
+if [ ${#POSITIONAL[@]} -gt 1 ]; then
+  echo "make_cut.sh: one composition only, got: ${POSITIONAL[*]}. usage: make_cut.sh [--source-only] <Comp>" >&2
+  exit 2
 fi
-if [ $# -lt 1 ] && [ $SOURCE_ONLY = 0 ]; then
+if [ ${#POSITIONAL[@]} -lt 1 ] && [ $SOURCE_ONLY = 0 ]; then
   echo "usage: make_cut.sh [--source-only] <Comp>" >&2
   exit 2
 fi
-COMP="${1:-source-gates}"
+COMP="${POSITIONAL[0]:-source-gates}"
+if [ "${MAKE_CUT_PARSE_ONLY:-0}" = 1 ]; then   # argument test hook, touches nothing
+  echo "SOURCE_ONLY=$SOURCE_ONLY COMP=$COMP"; exit 0
+fi
 SOURCE_FAILS=()
 OUT=out/dispatch
 LOGS="$OUT/cut_logs"

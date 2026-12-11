@@ -37,7 +37,13 @@ const Sheet: React.FC = () => (
 // sheet as children, so the sweep is masked to the sheet's own pixels and paints nothing outside it.
 const LOOSE = {x: 110, y: 660, w: 860, h: 520};
 
-export const HeldTravelLook: React.FC<{mode?: TravelMode | 'none' | 'wrap' | 'loose'}> = ({mode = 'none'}) => {
+// 'wall' (machine pass 2026-12-11, heldtravel-shadow-clip-hard-edge): a self-closing shadow through a
+// screen-space box on the bare wall, with no prop stroke to hide the box's edge. On 12-11 the same
+// construct on a CSS-3D hall wall painted a vertical grey hard edge at x 470 on every frame for two
+// rounds. held_travel_look_check measures the step in shade across each side of WALL_BOX.
+export const WALL_BOX = {x: 500, y: 160, w: 480, h: 440};
+
+export const HeldTravelLook: React.FC<{mode?: TravelMode | 'none' | 'wrap' | 'loose' | 'wall'}> = ({mode = 'none'}) => {
   const f = useCurrentFrame();
   const cord: [number, number][] = [[120, 300], [200, 520], [330, 640], [420, 760]];
   return (
@@ -53,6 +59,7 @@ export const HeldTravelLook: React.FC<{mode?: TravelMode | 'none' | 'wrap' | 'lo
           {mode === 'loose' && <HeldTravel f={f} {...LOOSE} mode="sweep" seed={1} />}
           {(mode === 'sweep' || mode === 'shadow' || mode === 'cast') && <HeldTravel f={f} x={310} y={760} w={460} h={320} mode={mode} seed={1} />}
         </HeldProp>
+        {mode === 'wall' && <HeldTravel f={f} {...WALL_BOX} mode="shadow" seed={1} />}
         {mode === 'runner' && <HeldTravel f={f} x={120} y={300} w={300} h={460} mode="runner" path={cord} seed={1} />}
       </svg>
     </AbsoluteFill>

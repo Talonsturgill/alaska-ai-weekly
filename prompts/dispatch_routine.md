@@ -1295,10 +1295,11 @@ because build_scenes.py adds the tail and the 12.3 s end credits (the owner's 10
 which never goes down). So the voice targets 43 seconds in an accepted band of 40 to 45 seconds,
 and the delivered film, credits included, lands about 56 to 58 s and never over
 `dispatch_delivered_max_seconds` (59.9). build_scenes.py refuses a longer film and ship_gate.py
-measures the master. Read the words band out of config/state.yaml, never from prose (116 to 126
-words on 2026-12-10, when the read went BRISK at about 170 words a minute so the same 43 seconds
-carry more story; vo_length_estimate.py holds the archive fit to that declared rate until four takes
-are measured under the line, then scales to the takes). Exceeding the band costs a trim and
+measures the master. Read the words band out of config/state.yaml, never from prose (94 to 104
+words from 2026-12-11: the Pace line went BRISK at a declared 170 words a minute on 2026-12-10, but
+Sulafat reads it at about 140 to 146, so 116 to 126 words ran 50 to 54 s; vo_length_estimate.py scales
+the archive fit to the takes measured under the line from the second take on, and holds it to the
+declared rate only before that). Exceeding the band costs a trim and
 a re-synth. Plan from the words band, not a words-per-minute figure, and NEVER make it short by
 time-stretching the read, cutting the render or thinning the picture: the length comes out of the SCRIPT. Run
 `python3 scripts/vo_length_estimate.py` on the script before any synth.
