@@ -1,0 +1,43 @@
+{
+  "total": 43.52,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "Faculty power to exclude A I is already on paper, page three of A I Engaged, the University of Alaska's proposed principles.",
+      "start": 0.0,
+      "end": 8.68
+    },
+    {
+      "idx": 1,
+      "text": "Faculty may require, encourage, limit or exclude it, within each university's policies and consistent with system-wide principles.",
+      "start": 9.46,
+      "end": 17.7
+    },
+    {
+      "idx": 2,
+      "text": "On December fourth, the UAA Faculty Senate asked for five revisions, seventy-six percent in favor.",
+      "start": 18.52,
+      "end": 24.84
+    },
+    {
+      "idx": 3,
+      "text": "One asks to move that power into the opening principles and drop the condition.",
+      "start": 24.84,
+      "end": 30.28
+    },
+    {
+      "idx": 4,
+      "text": "To be fair, A I Engaged calls itself not a policy, so the move may shift emphasis more than who decides.",
+      "start": 30.96,
+      "end": 37.58
+    },
+    {
+      "idx": 5,
+      "text": "The Board of Regents is set to vote in February. Page three, or the front.",
+      "start": 38.52,
+      "end": 43.52
+    }
+  ]
+}

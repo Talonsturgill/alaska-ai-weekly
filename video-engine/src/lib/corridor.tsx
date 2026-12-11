@@ -96,8 +96,11 @@ export const ClassroomDoor: React.FC<{
   x: number; y: number; scale?: number; f: number; glyph?: GlyphKind; flip?: number; state?: DoorState;
   swing?: number; lamp?: number; eyes?: number; slip?: number; shadow?: boolean; phase?: number; sign?: boolean;
   inside?: React.ReactNode;
-}> = ({x, y, scale = 1, f, glyph = 'none', flip = 1, state = 'shut', swing, lamp = 0, eyes = 0, slip = 0, shadow = true, phase = 0, sign = true, inside}) => {
-  const oak = tones(COR.oak);
+  /** optional re-key (2026-12-11): door slab, frame shade and brass; defaults are the 10-05 COR plum. */
+  palette?: {oak?: string; frame?: string; brass?: string};
+}> = ({x, y, scale = 1, f, glyph = 'none', flip = 1, state = 'shut', swing, lamp = 0, eyes = 0, slip = 0, shadow = true, phase = 0, sign = true, inside, palette}) => {
+  const oak = tones(palette?.oak ?? COR.oak);
+  const brass = palette?.brass ?? COR.brass;
   const id = `cd${Math.round(x)}_${Math.round(y)}_${Math.round(phase * 10)}`;
   const sw = swing ?? (state === 'open' ? 1 : state === 'ajar' ? 0.12 : 0);
   const dark = state === 'dark';
@@ -118,7 +121,7 @@ export const ClassroomDoor: React.FC<{
         </linearGradient>
       </defs>
       {/* frame */}
-      <rect x={-108} y={-438} width={216} height={438} fill={oak.shade} stroke={INK} strokeWidth={7} />
+      <rect x={-108} y={-438} width={216} height={438} fill={palette?.frame ?? oak.shade} stroke={INK} strokeWidth={7} />
       {/* what is behind the door */}
       <rect x={-95} y={-420} width={190} height={420} fill={behind ? `url(#${id}g)` : dark ? '#202A3A' : '#2B3446'} />
       {inside && sw > 0.05 && (
@@ -148,7 +151,7 @@ export const ClassroomDoor: React.FC<{
             <rect x={slabW * 0.14} y={-190} width={slabW * 0.72} height={150} fill="none" stroke={oak.shade} strokeWidth={6} />
             <rect x={slabW * 0.14 + 2} y={-334} width={slabW * 0.72 - 4} height={3} fill={oak.key} opacity={0.6} />
             {/* knob */}
-            <circle cx={slabW * 0.86} cy={-176 + breathe * 0.3} r={12} fill={COR.brass} stroke={INK} strokeWidth={4} />
+            <circle cx={slabW * 0.86} cy={-176 + breathe * 0.3} r={12} fill={brass} stroke={INK} strokeWidth={4} />
             <circle cx={slabW * 0.86 - 3} cy={-179} r={4} fill="#FFF3C4" opacity={0.8} />
           </g>
         )}

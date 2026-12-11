@@ -1,0 +1,62 @@
+{
+ "run_date": "2026-12-11",
+ "locked_story": {
+  "headline": "UAA Faculty Senate passes a five-revision resolution on the University of Alaska's AI Engaged framework (December 4th, 33 votes, 76% approve) and tables the earlier reject-and-replace measure; it asks regents to move the faculty opt-out from page 3 into the guiding principles before their February vote",
+  "found_at_rung": "primary_source_mining",
+  "primary_url": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+  "second_source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+  "beat": "education_policy"
+ },
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 6,
+   "note": "4 researchers (science, government/energy, defense/aviation/rural/health, wildcard/primary), 80 WebSearch calls (all budgets spent) plus about 170 uncapped fetches. All four called the week slow. agency-ai.json unreviewed empty; coverage.json leads already covered or mis-dated; bills.json moved list holds no major AI move. The 12-10 film's own story (governor's AI literacy proclamation, Juneau AI scale) was posted by the deck and velocity lanes on 12-10 and is a REPEAT."
+  },
+  {
+   "rung": "outlet_index_sweep",
+   "attempted": true,
+   "candidates_found": 3,
+   "note": "ADN, Alaska Public, Alaska's News Source, KTOO, Juneau Empire, News-Miner, KDLL, KBBI, Must Read Alaska, The Alaska Story, Alaska Native News, AlaskaNews.com read. Beacon 403, KYUK 404."
+  },
+  {
+   "rung": "primary_source_mining",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "UAA Faculty Senate December 4th agenda/summary and Resolution 12042026-01 text, linked from uaa.alaska.edu; unreported by any outlet found. Federal Register zero Alaska AI hits; NSF API and Online Public Notices 503."
+  }
+ ],
+ "in_window_sweep": [
+  {
+   "headline": "UAA Faculty Senate AI Engaged resolution, December 4th",
+   "url": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "verdict": "LOCKED: in window, primary text plus vote record, ADN background, story_guard clear, dedupe FRESH"
+  },
+  {
+   "headline": "CFC26 salmon sonar counting preprint tested on Kenai and Nushagak",
+   "url": "https://arxiv.org/abs/2610.22549",
+   "verdict": "runner-up, 57 days old, story_guard clear, carried as a lead"
+  },
+  {
+   "headline": "House passes Begich H.R. 8597 tower displays",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8597rh/html/BILLS-119hr8597rh.htm",
+   "verdict": "rejected, no AI angle"
+  },
+  {
+   "headline": "DNR commissioner Crowther kept on, STAK lease reconsideration pending",
+   "url": "https://www.ktoo.org/2026/12/09/here-are-alaska-gov-kreiss-tomkins-picks-to-lead-all-15-state-departments/",
+   "verdict": "rejected, inside 30-day dedupe of 11-12 and no new decision"
+  },
+  {
+   "headline": "AIDEA new director pledges review",
+   "url": "https://alaskapublic.org/news/politics/alaska-legislature/2026-12-10/new-aidea-head-pledges-transparency-we-can-no-longer-do-business-in-the-dark",
+   "verdict": "rejected, AIDEA covered within 7 days, no AI in the reporting"
+  },
+  {
+   "headline": "AI-assisted attacks on 17 state unemployment systems",
+   "url": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/",
+   "verdict": "rejected, Alaska not named"
+  }
+ ]
+}

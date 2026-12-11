@@ -1,0 +1,1 @@
+{"ship": true, "round": 5, "findings": [{"line": "2", "claim": "ai_engaged.txt l140, c12", "risk": "low, paraphrase of spirit and direction as emphasis, hedged by may", "fix": "optional, not applied"}], "findings_applied": [], "not_applied": ["optional L2 paraphrase note, hedge already present"]}

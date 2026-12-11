@@ -1,0 +1,315 @@
+{
+ "run_date": "2026-12-11",
+ "fact_check_verdict": "PASS WITH REWORDS. One adversarial validator fetched S1 (UAA Faculty Senate Resolution 12042026-01 text), S2 (December 4th agenda and summary with the vote line), S3 (ADN, Tim Rockey, November 12th), S4 (the AI Engaged document, UA Board of Regents November 5th packet pp. 88 to 91, linked from an ADN opinion) and S5 (Alaska's News Source, November 9th, February postponement). All verbatim strings match. Eight claims reworded for scope (proposed not adopted, tabled item never equated with the reject and replace measure, Claude draft prompted with human ideas, opt-out is the resolution's word and excluding is the document's, Cooper's 'we' quoted). The page 3 location of faculty authority is confirmed in S4. No outlet found reporting the December 4th vote.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "On December 4th, the U A A Faculty Senate passed a resolution on AI Engaged, the University of Alaska's proposed statement of A.I. principles.",
+   "on_screen": "UAA FACULTY SENATE \u00b7 DECEMBER 4TH",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": "https://docs.google.com/document/d/1d5NkMTM0ZGz6qduDbrPx_KSIx9iXIj708Xv8ibvfL3Q/edit?usp=drive_link",
+   "verbatim_source": "Resolution passed on Dec 4, 2026.",
+   "requires": [
+    "AI Engaged is proposed, never adopted; say proposed or draft"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "Thirty-three votes were cast. Seventy-six percent approved.",
+   "on_screen": "33 VOTES \u00b7 76% APPROVE",
+   "source": "https://docs.google.com/document/d/1d5NkMTM0ZGz6qduDbrPx_KSIx9iXIj708Xv8ibvfL3Q/edit?usp=drive_link",
+   "second_source": null,
+   "verbatim_source": "Resolution passed: 33 votes (76% approve, 6% Reject, 18% abstain)",
+   "requires": []
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "Six percent rejected it and eighteen percent abstained.",
+   "on_screen": "6% REJECT \u00b7 18% ABSTAIN",
+   "source": "https://docs.google.com/document/d/1d5NkMTM0ZGz6qduDbrPx_KSIx9iXIj708Xv8ibvfL3Q/edit?usp=drive_link",
+   "second_source": null,
+   "verbatim_source": "Resolution passed: 33 votes (76% approve, 6% Reject, 18% abstain)",
+   "requires": []
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "At the same meeting, the senate tabled an A.I. Engaged resolution left over from earlier business, with no objections.",
+   "on_screen": "EARLIER RESOLUTION \u00b7 TABLED",
+   "source": "https://docs.google.com/document/d/1d5NkMTM0ZGz6qduDbrPx_KSIx9iXIj708Xv8ibvfL3Q/edit?usp=drive_link",
+   "second_source": null,
+   "verbatim_source": "AI Engaged Resolution / Move to table: Mark Fitch / Second: Andrew Harnish / No objecting votes, motion tabled",
+   "requires": [
+    "never say the tabled item is the reject and replace resolution"
+   ]
+  },
+  {
+   "id": "c5",
+   "status": "verified-secondary",
+   "spoken": "In November, the Daily News reported that a senate resolution rejecting and replacing A.I. Engaged had been put off until this month's meeting.",
+   "on_screen": "REJECT AND REPLACE \u00b7 PER ADN",
+   "source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "second_source": null,
+   "verbatim_source": "Faculty Senate members at UAA also postponed voting on a resolution rejecting and replacing AI Engaged until next month.",
+   "requires": [
+    "keep beside c4 without equating them"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "A.I. Engaged is a four-page document of principles for A.I. use across University of Alaska campuses.",
+   "on_screen": "AI ENGAGED \u00b7 4 PAGES",
+   "source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "second_source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "verbatim_source": "AI Engaged \u2014 a four-page document establishing principles for AI use across UA campuses",
+   "requires": []
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "Its first draft was written by prompting Anthropic's Claude with people's ideas about A.I. use.",
+   "on_screen": "FIRST DRAFT \u00b7 WRITTEN WITH CLAUDE",
+   "source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "second_source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "verbatim_source": "Ben Shier, chief information technology officer for the university system, created the initial AI Engaged draft by prompting Claude with human ideas about appropriate AI use.",
+   "requires": [
+    "never wholly machine-written; human inputs and human edits"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-secondary",
+   "spoken": "The system's I T chief said only about twenty percent of that first draft survived human edits.",
+   "on_screen": "ABOUT 20% OF THE FIRST DRAFT SURVIVED \u00b7 PER UA CIO",
+   "source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "second_source": null,
+   "verbatim_source": "Shier said only about 20% of the initial two-page AI Engaged draft survived several rounds of edits from humans over the summer.",
+   "requires": [
+    "the 20 percent is of the initial two-page draft, never of the four-page document"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-secondary",
+   "spoken": "Regents postponed their vote on A.I. Engaged to their February meeting.",
+   "on_screen": "REGENTS VOTE \u00b7 FEBRUARY",
+   "source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "second_source": "https://www.alaskasnewssource.com/2026/11/10/ua-regents-delay-statement-intent-ai-amid-feedback/",
+   "verbatim_source": "Regents postponed voting on AI Engaged until their February meeting to allow more time for input.",
+   "requires": []
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "The resolution asks for five revisions.",
+   "on_screen": "5 REVISIONS",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": null,
+   "verbatim_source": "RECOMMENDS THAT SYSTEM LEADERSHIP AND THE BOARD OF REGENTS REVISE AND RESTRUCTURE THE AI ENGAGED FRAMEWORK TO IMPLEMENT THE FOLLOWING REVISIONS: (numbered 1 to 5)",
+   "requires": []
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "It says A.I. Engaged leaves faculty authority, including the right to opt out of A.I., on page three.",
+   "on_screen": "THE OPT-OUT \u00b7 PAGE 3",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "verbatim_source": "AI Engaged leaves faculty authority, including the right to restrict or opt out of AI use, on page 3 instead of placing it in the Statement of Intent and Guiding Principles",
+   "requires": []
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "It asks to move that authority into the framework's opening, its Statement of Intent and Guiding Principles, and drop the conditional phrasing.",
+   "on_screen": "MOVE IT UP \u00b7 DROP THE CONDITION",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "verbatim_source": "Move pedagogical autonomy directly into the Statement of Intent and Guiding Principles and drop the conditional phrasing.",
+   "requires": []
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "It says faculty keep the right to opt out of generative A.I. entirely and require unassisted human work.",
+   "on_screen": "OPT OUT ENTIRELY \u00b7 UNASSISTED HUMAN WORK",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": null,
+   "verbatim_source": "including the right to opt out of generative AI entirely and require unassisted human work to protect degree integrity and licensure standards",
+   "requires": [
+    "a right the resolution says faculty already hold; attribute to the resolution"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "It says A.I. use should follow teaching and research needs, and may range from no A.I., to teaching about A.I. without using it, to adopting it.",
+   "on_screen": "NO AI \u00b7 TEACH ABOUT IT \u00b7 ADOPT IT",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": null,
+   "verbatim_source": "AI use should be driven by pedagogical needs and research practice, which may range from no AI, to instruction about advantages and limitations of AI without using the tool, to AI adoption.",
+   "requires": [
+    "the range is may, not should"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "It asks regents to strike A.I. literacy as a core competency.",
+   "on_screen": "STRIKE AI AS A CORE COMPETENCY",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "verbatim_source": "3. Clarify Curricular Boundaries and Strike AI as a \u201cCore Competency.\u201d",
+   "requires": []
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary",
+   "spoken": "It asks for bias safeguards that protect Alaska Native knowledge systems.",
+   "on_screen": "PROTECT ALASKA NATIVE KNOWLEDGE SYSTEMS",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": null,
+   "verbatim_source": "The framework should also state explicitly that institutional AI use must actively protect Alaska Native knowledge systems and minority perspectives across teaching and research",
+   "requires": []
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary",
+   "spoken": "And it asks for environmental impact disclosure whenever the university scales its use of A.I.",
+   "on_screen": "ENVIRONMENTAL DISCLOSURE",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": null,
+   "verbatim_source": "Revise the framework to require transparent environmental disclosure whenever the University scales its use of AI.",
+   "requires": []
+  },
+  {
+   "id": "c18",
+   "status": "verified-primary",
+   "spoken": "The resolution doesn't ask to ban A.I. or scrap the framework. It asks for revisions.",
+   "on_screen": "REVISE, NOT BAN",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": null,
+   "verbatim_source": "(absence: the five resolved revisions ask to revise and restructure; none asks to ban AI or reject the framework; item 1 lists AI adoption as one valid choice)",
+   "requires": [
+    "say what it asks, never that it doesn't ban (it has no power to)",
+    "state as what the resolution asks, never as what faculty believe"
+   ]
+  },
+  {
+   "id": "c19",
+   "status": "verified-secondary",
+   "spoken": "At the regents' November meeting, before the senate vote, university president Matthew Cooper said, we're never going to have everyone on the same page with A.I.",
+   "on_screen": "\"WE'RE NEVER GOING TO HAVE EVERYONE ON THE SAME PAGE WITH AI\" \u00b7 UA PRESIDENT MATTHEW COOPER",
+   "source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "second_source": null,
+   "verbatim_source": "\u201cIt\u2019s a situation where we\u2019re never going to have everyone on the same page with AI.\u201d",
+   "requires": [
+    "November regents meeting, no specific date",
+    "said at the November Board of Regents meeting, before the December vote"
+   ]
+  },
+  {
+   "id": "c20",
+   "status": "verified-secondary",
+   "spoken": "Cooper said, we also have heard real strong support for moving, and moving with urgency.",
+   "on_screen": "\"REAL STRONG SUPPORT FOR MOVING\" \u00b7 UA PRESIDENT MATTHEW COOPER",
+   "source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "second_source": null,
+   "verbatim_source": "\u201cWhile we have heard many concerns, we also have heard real strong support for moving, and moving with urgency,\u201d",
+   "requires": [
+    "quote 'we' directly, never 'the board'"
+   ]
+  },
+  {
+   "id": "c21",
+   "status": "verified-primary",
+   "spoken": "A.I. Engaged also says each of the three universities must develop its own A.I. policy.",
+   "on_screen": "EACH UNIVERSITY DEVELOPS ITS OWN POLICY",
+   "source": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "second_source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "verbatim_source": "The document also requires each of the three universities to create their own policy governing AI use",
+   "requires": []
+  },
+  {
+   "id": "c22",
+   "status": "verified-primary",
+   "spoken": "The resolution's own words, classroom authority is the foundation of academic governance, not a secondary detail.",
+   "on_screen": "\"CLASSROOM AUTHORITY IS THE FOUNDATION\" \u00b7 UAA FACULTY SENATE",
+   "source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "second_source": null,
+   "verbatim_source": "Classroom authority is the foundation of academic governance, not a secondary detail.",
+   "requires": []
+  },
+  {
+   "id": "c23",
+   "status": "verified-primary",
+   "spoken": "On page three, A.I. Engaged says faculty may require, encourage, limit or exclude A.I., within each university's A.I. policies and consistent with system-wide principles.",
+   "on_screen": "PAGE 3 \u00b7 REQUIRING, ENCOURAGING, LIMITING, OR EXCLUDING IT",
+   "source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "second_source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "verbatim_source": "Within each university's AI policies and consistent with these System-wide principles, faculty exercise professional judgment in determining how AI is used in their courses\u2014requiring, encouraging, limiting, or excluding it as learning objectives warrant",
+   "requires": [
+    "the document's word is excluding; opt out is the resolution's word"
+   ]
+  },
+  {
+   "id": "c24",
+   "status": "verified-primary",
+   "spoken": "A.I. Engaged calls itself not a policy but an aspiration and a call to action.",
+   "on_screen": "\"THIS STATEMENT IS NOT A POLICY\" \u00b7 AI ENGAGED",
+   "source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "second_source": null,
+   "verbatim_source": "This statement is not a policy. It is an aspiration and a call to action; the development and adoption of AI policy rest with each university.",
+   "requires": []
+  },
+  {
+   "id": "c25",
+   "status": "verified-primary",
+   "spoken": "A.I. Engaged names A.I. literacy as a core competency.",
+   "on_screen": "AI LITERACY \u00b7 A CORE COMPETENCY",
+   "source": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "second_source": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "verbatim_source": "Student Learning \u2014 AI literacy as a core competency and increasingly essential skill in today's job market",
+   "requires": []
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "what": "Same consent agenda listed three AI courses (CNT A167, A227, A237) and an Occupational Endorsement Certificate in Cybersecurity and Artificial Intelligence",
+   "reason": "consent items, approval line not printed for them; held"
+  },
+  {
+   "id": "r2",
+   "what": "Nearly 200 students and staff signed a petition for a short human-written statement (ADN)",
+   "reason": "held for space"
+  },
+  {
+   "id": "r3",
+   "what": "Movers Mark Fitch (table), Yvonne Chase (introduce)",
+   "reason": "names not needed"
+  }
+ ],
+ "cut": [
+  {
+   "what": "the tabled item was the reject and replace resolution",
+   "reason": "no source equates them"
+  },
+  {
+   "what": "AI Engaged was written by AI",
+   "reason": "prompted with human ideas, human edited"
+  },
+  {
+   "what": "derived vote counts (25, 2, 6)",
+   "reason": "not printed"
+  },
+  {
+   "what": "33 senators present",
+   "reason": "quorum header differs"
+  }
+ ]
+}

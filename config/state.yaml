@@ -4794,3 +4794,48 @@ dispatch_history:
       amber footlight rims, a soft blue-hour window far left
     metaphor: a blank legal pad, acted upon, while a raven carries the pen through
       a city street and an empty chamber to a hand raised in the room
+- date: '2026-12-11'
+  topic: UAA Faculty Senate resolution on University of Alaska AI Engaged principles,
+    faculty authority to exclude AI
+  slug: 2026-12-11-page-three
+  key_entities:
+  - UAA Faculty Senate
+  - University of Alaska
+  - AI Engaged
+  - Board of Regents
+  archetype: ''
+  palette: 'University hall, December afternoon: butter plaster #EADFC2 shade #CDBF9C,
+    terrazzo #D9D2C4 flecked #8E8778, oak wainscot #9A6A3E, teal-ink lockers #2F5560,
+    cobalt door #2F57B8 shade #1F3C82, brass #C9A24A, linen twine #D9CBB0, lemon sun
+    #FFF0B8, end-window lavender #A9B4C6, birch table #E8DCC0 unde'
+  voice: Sulafat
+  stance: curious
+  angle: The faculty right to say no to AI is already in AI Engaged, on page 3 behind
+    a condition, and the UAA Faculty Senate's December 4th resolution asks regents
+    to lift it into the opening principles and drop that condition, a revise-not-reject
+    ask the regents take up in February.
+  hero: ClassroomDoor
+  cast:
+  - ClassroomDoor
+  - Glyph
+  - Magnifier
+  - IdleFigure
+  composition:
+    pov: one-point-vanishing
+    motion_vector: z-depth-push
+    hero_treatment: single-organic-hero
+    layout: vanishing-point-corridor
+    register: document-as-building-one-point-hall
+    palette: 'University hall, December afternoon: butter plaster #EADFC2 shade #CDBF9C,
+      terrazzo #D9D2C4 flecked #8E8778, oak wainscot #9A6A3E, teal-ink lockers #2F5560,
+      cobalt door #2F57B8 shade #1F3C82, brass #C9A24A, linen twine #D9CBB0, lemon
+      sun #FFF0B8, end-window lavender #A9B4C6, birch table #E8DCC0 under overcast
+      #C9D3DA, drafting paper #F3F0E6 with ink #232838, vermilion pencil #D23A2A,
+      glyph #FF5C4D'
+    camera_strategy: dolly-down-the-axis
+    light_story: a warm lemon winter sun through windows in the unseen near wall laying
+      three bright parallelogram patches on the door wall and terrazzo, the warm tube
+      lights taking over in the fair case
+    metaphor: a document as a building, its pages as doors down a hall, a condition
+      as a tag tied to the knob, the opening principles as the arch at the end, and
+      the whole building revealed as a drawing

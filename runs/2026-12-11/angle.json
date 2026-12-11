@@ -1,0 +1,38 @@
+{
+ "thesis": "The faculty right to say no to AI is already in AI Engaged, on page 3 behind a condition, and the UAA Faculty Senate's December 4th resolution asks regents to lift it into the opening principles and drop that condition, a revise-not-reject ask the regents take up in February.",
+ "falsifiability": "False if the page 3 Instructional Judgment sentence carried no condition, or if AI Engaged's Statement of Intent or Guiding Principles already granted faculty the right to limit or exclude AI, or if the resolution asked to reject, replace or ban. Checked in ai_engaged.txt: Statement of Intent lines 10 to 31 and Guiding Principles lines 34 to 65 hold no such right; 'excluding' appears only in Instructional Judgment (lines 135 to 138), which opens 'Within each university's AI policies and consistent with these System-wide principles'. res_passed.txt resolves to 'REVISE AND RESTRUCTURE' and item 1 lists AI adoption as a valid choice.",
+ "one_point": "The teacher's right to say no is already on paper. The vote is about whether it's a footnote on page 3 or one of the principles.",
+ "proof_fact": "c23",
+ "supporting_facts": [
+  "c11 and c12 the resolution's ask, page 3 instead of the opening, move it up and drop the conditional phrasing",
+  "c2 33 votes, 76 percent approve",
+  "c18 and c14 revise not ban, adoption stays a valid choice",
+  "c9 regents vote in February"
+ ],
+ "fair_counterpoint": "AI Engaged calls itself not a policy (c24), so moving one sentence may change emphasis more than who actually decides.",
+ "valence": "curious",
+ "valence_defense": "Nothing is adopted and nobody is blocking AI; the document already grants the authority and adoption stays a valid choice. The honest register is a precise structural question whose answer comes in February. Not a win, not a warning.",
+ "who_it_serves": "UA regents before the February vote, UAA, UAF and UAS faculty and students who saw November's clash headline but not the actual ask, and Alaskans who want UA to adopt AI with its faculty on board.",
+ "peg": "December 4th UAA Faculty Senate vote, unreported; regents vote in February",
+ "wording_rules": [
+  "AI Engaged is proposed, never adopted",
+  "the tabled item is never called the reject and replace resolution, and the reject push is never said to have failed",
+  "'excluding' is the document's word, 'opt out' the resolution's",
+  "the first draft was prompted from Claude with human ideas, never written by AI",
+  "no derived vote counts",
+  "the condition is never tied to core competency"
+ ],
+ "cross_challenge": "Round one read all three against each other. B (core competency strike moves student AI literacy to campuses) is sharp and real but needs two movements (literacy and jurisdiction) and asks the film to explain accreditation, too much for 43 seconds; it also reads the resolution's least central item as its point. C (replace narrowed to revise) carries the news but its proof leans on c5 beside c4, the one pairing the fact-check forbids equating, so the surprise is soft. A is the falsifiable, drawable claim: one sentence, one condition, one page number, checked in both primaries. C's revise-not-reject and February frame grafts onto A as context; B's literacy point is the honest counterweight in the post copy, and A's own counterpoint (not a policy, c24) is the drawn fair case.",
+ "runner_up_angles": [
+  {
+   "lens": "AI-first (B)",
+   "thesis": "Striking AI literacy as a core competency leaves whether a UA student graduates AI-literate to each campus",
+   "lost_because": "two movements, least central item, accreditation needs explaining; kept for the caption"
+  },
+  {
+   "lens": "reporter (C)",
+   "thesis": "The ask narrowed from replace to revise, so February decides what the framework says, not whether there is one",
+   "lost_because": "its contrast rests on the c4 and c5 pairing that can't be equated; grafted as frame"
+  }
+ ]
+}

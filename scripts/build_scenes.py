@@ -255,9 +255,19 @@ def _apply_caption_fixups(caps):
     for c in caps:
         t = c.get("text", "")
         for wrong, right in sorted(fixups.items(), key=lambda kv: -len(kv[0])):
-            t = _re.sub(r"(?<![A-Za-z0-9])" + _re.escape(wrong) + r"(?![A-Za-z0-9])", right, t, flags=_re.IGNORECASE)
+            # keep the matched word's leading capital (2026-12-11: 'Page three' fixed by the key
+            # 'page three' shipped as 'page 3' at the start of a sentence, a judge hard blocker)
+            t = _re.sub(r"(?<![A-Za-z0-9])" + _re.escape(wrong) + r"(?![A-Za-z0-9])",
+                        lambda m, r=right: (r[:1].upper() + r[1:]) if (m.group(0)[:1].isupper() and r[:1].islower()) else r,
+                        t, flags=_re.IGNORECASE)
         t = _re.sub(r"\s+([.,!?])", r"\1", t)
         c["text"] = t
+    # a cue that follows sentence-ending punctuation starts a sentence (2026-12-11 hard blocker:
+    # 'page 3, or the front.' after 'February.')
+    for a, b in zip(caps, caps[1:]):
+        at, bt = a.get("text", "").rstrip(), b.get("text", "")
+        if at[-1:] in ".!?" and bt[:1].islower():
+            b["text"] = bt[:1].upper() + bt[1:]
     return [c for c in caps if c.get("text", "").strip()]
 
 
@@ -384,7 +394,9 @@ def apply_fixups(text, fix):
     caption_spelling_check passed it, because the spelled key was gone by then. One
     ordering rule for every place a fixup is applied."""
     for k, v in sorted(fix.items(), key=lambda kv: -len(kv[0])):
-        text = re.sub(r"(?<![A-Za-z0-9])" + re.escape(k) + r"(?![A-Za-z0-9])", v, text, flags=re.I)
+        text = re.sub(r"(?<![A-Za-z0-9])" + re.escape(k) + r"(?![A-Za-z0-9])",
+                      lambda m, r=v: (r[:1].upper() + r[1:]) if (m.group(0)[:1].isupper() and r[:1].islower()) else r,
+                      text, flags=re.I)
     return text
 
 
@@ -1038,6 +1050,11 @@ def main():
         raise SystemExit(f"build_scenes: {len(bad)} caption cue(s) have a non-positive duration "
                          f"and would never display: {bad[:3]}")
 
+    # a card after sentence-ending punctuation starts a sentence (2026-12-11 hard blocker)
+    for _a, _b in zip(caps, caps[1:]):
+        _at, _bt = str(_a.get("text", "")).rstrip(), str(_b.get("text", ""))
+        if _at[-1:] in ".!?" and _bt[:1].islower():
+            _b["text"] = _bt[:1].upper() + _bt[1:]
     props = {"captions": caps, "scenes": scenes, "total": total_f,
              "lines": [round(L["start"], 3) for L in sorted(lines, key=lambda x: x["idx"])]}
     # voice-acting data (scripts/vo_envelope.py): per-frame mouth envelope + the

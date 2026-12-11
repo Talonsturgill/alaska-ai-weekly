@@ -1,0 +1,73 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: curious and precise, warm and plainspoken, a neighbor pointing at one sentence on one page and asking where it belongs; not a win, not a warning, never a verdict on AI or on the faculty. Open with a forward, curious lean, landing already on paper as a small discovery. Drop to an even, informative read on the page three sentence, leaning lightly on within, the condition. Lift and move on the Senate vote, seventy-six percent said cleanly. The turn is brightest: opening principles and drop the condition, a clear structural ask. Settle plain and reassuring on no A I to adopting it, revise rather than ban. To be fair said with a half-smile, fair and kind, landing on not a policy. Close warm and steady on February, take the short pause, then page three, or the front quieter and slower than the open, an open question rather than a punchline. Pace: brisk, about one hundred and seventy words a minute, about forty-three seconds; one short pause only, keep it short.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host pointing her neighbors at one sentence on one page and asking, with real curiosity, where it belongs. A precise structural question, not a win and not a warning, never a verdict on A I or on the faculty. Open with a forward, curious lean and let already on paper land as a small discovery. Step down to an even, informative read on the page three sentence, giving the list its own light rhythm and a gentle lean on within, the condition. Lift and keep moving through the Senate vote, December fourth and seventy-six percent said cleanly. Then the turn, the brightest line: move that power into the opening principles and drop the condition, clear and firm. Say to be fair with a half-smile, fair and kind, landing on not a policy. Close warm and steady on February, take the short pause, then say page three, or the front quieter and slower than the open, an open question left with the listener.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {
+  "UAA": "U A A"
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Faculty power to exclude A I is already on paper, page three of A I Engaged, the University of Alaska's proposed principles.",
+   "intent": "hook",
+   "emphasis": "already",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Number-bearing hook carrying the one point: a curious forward lean on already, the small surprise that the right exists; no tag, since a line-initial cue risks being spoken."
+  },
+  {
+   "idx": 1,
+   "text": "Faculty may require, encourage, limit or exclude it, within each university's policies and consistent with system-wide principles.",
+   "intent": "setup",
+   "emphasis": "within",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The document's own sentence read even and informative, a clear step down from the hook, with a light lean on within so the condition is heard before the next lines ask to drop it."
+  },
+  {
+   "idx": 2,
+   "text": "On December fourth, the UAA Faculty Senate asked for five revisions, seventy-six percent in favor.",
+   "intent": "stat",
+   "emphasis": "seventy-six",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The peg and the number: lift and motion back up from the setup, seventy-six percent landed cleanly without slowing the brisk read."
+  },
+  {
+   "idx": 3,
+   "text": "One asks to move that power into the opening principles and drop the condition.",
+   "intent": "reveal",
+   "emphasis": "opening",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The structural ask is the story's turn: brightest and firmest line, opening against page three, drop the condition said plain."
+  },
+  {
+   "idx": 4,
+   "text": "To be fair, A I Engaged calls itself not a policy, so the move may shift emphasis more than who decides.",
+   "intent": "wry",
+   "emphasis": "policy",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The fair counterpoint with a half-smile, lifted a notch from the line before; wit carried in the notes rather than a [wry] tag to keep the read clean."
+  },
+  {
+   "idx": 5,
+   "text": "The Board of Regents is set to vote in February. [short pause] Page three, or the front.",
+   "intent": "button",
+   "emphasis": "front",
+   "energy": 2,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The line I most want to land: warm and steady on February, one short mid-line pause, then the callback quieter and slower than the hook, left as an open question."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host pointing her neighbors at one sentence on one page and asking, with real curiosity, where it belongs. A precise structural question, not a win and not a warning, never a verdict on A I or on the faculty. Open with a forward, curious lean and let already on paper land as a small discovery. Step down to an even, informative read on the page three sentence, giving the list its own light rhythm and a gentle lean on within, the condition. Lift and keep moving through the Senate vote, December fourth and seventy-six percent said cleanly. Then the turn, the brightest line: move that power into the opening principles and drop the condition, clear and firm. Say to be fair with a half-smile, fair and kind, landing on not a policy. Close warm and steady on February, take the short pause, then say page three, or the front quieter and slower than the open, an open question left with the listener.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nFaculty power to exclude A I is already on paper, page three of A I Engaged, the University of Alaska's proposed principles.\nFaculty may require, encourage, limit or exclude it, within each university's policies and consistent with system-wide principles.\nOn December fourth, the UAA Faculty Senate asked for five revisions, seventy-six percent in favor.\nOne asks to move that power into the opening principles and drop the condition.\nTo be fair, A I Engaged calls itself not a policy, so the move may shift emphasis more than who decides.\nThe Board of Regents is set to vote in February. [short pause] Page three, or the front."
+}
