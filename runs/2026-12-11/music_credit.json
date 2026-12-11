@@ -1,0 +1,13 @@
+{
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frost%20Waltz.mp3",
+  "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Frost%20Waltz.mp3",
+  "size_bytes": 5526812,
+  "title": "Frost Waltz",
+  "composer": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "incompetech.com",
+  "credit": "\"Frost Waltz\" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
+  "fetched_from": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frost%20Waltz.mp3",
+  "wav": "out/dispatch/music_bed.wav",
+  "duration": 135.5
+}

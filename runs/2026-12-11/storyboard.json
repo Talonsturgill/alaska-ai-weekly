@@ -2,7 +2,7 @@
   "run_date": "2026-12-11",
   "slug": "page-three",
   "title": "Page Three",
-  "concept": "On December 4th the UAA Faculty Senate passed a resolution asking for five revisions to AI Engaged, the University of Alaska's proposed AI principles (76 percent approve of 33 votes; regents are set to vote in February). AI Engaged already says, on page 3, that faculty may require, encourage, limit or exclude AI, within each university's AI policies and consistent with system-wide principles. One revision asks to move that faculty power into the Statement of Intent and Guiding Principles and drop the conditional phrasing. AI Engaged calls itself not a policy, so the move may shift emphasis more than who decides. Drawn as a one-point view down a university hall whose four doors are the document's four pages, the opening principles an arch at the far end: the cobalt door at PG 3 is the faculty power, the condition a brass tag on linen twine tied to its knob. Through its transom, the classroom where the power applies; on a seminar table, the vote; then the door glides down the hall, scissors snip the twine and the door settles in an empty niche under the arch. The view pulls out to show the hall is still an architect's drawing titled NOT A POLICY, and the button shows the door solid at the front and as a chalk outline at PG 3. No person drawn or named, no tabled resolution, no Claude draft beat, no derived vote counts, no approval stamp, and the AI glyph never gets a verdict.",
+  "concept": "On December 4th the UAA Faculty Senate passed a resolution asking for five revisions to AI Engaged, the University of Alaska's proposed AI principles (76 percent approve of 33 votes; regents are set to vote in February). AI Engaged already says, on page 3, that faculty may require, encourage, limit or exclude AI, within each university's AI policies and consistent with system-wide principles. One revision asks to move that faculty power into the Statement of Intent and Guiding Principles and drop the conditional phrasing. AI Engaged calls itself not a policy, so the move may shift emphasis more than who decides. Drawn as a one-point view down a university hall whose four doors are the document's four pages, the opening principles an arch at the far end: the cobalt door at PG 3 is the faculty power, the condition a brass tag on linen twine tied to its knob. Through its transom, the classroom where the power applies; on a seminar table, the vote; then the door glides down the hall, scissors snip the twine and the door settles in an empty niche under the arch. The view pulls out to show the hall is still an architect's drawing titled NOT A POLICY, and the button shows the door still at PG 3 with its tag and a chalk outline of it in the niche at the front, the choice still open. No person drawn or named, no tabled resolution, no Claude draft beat, no derived vote counts, no approval stamp, and the AI glyph never gets a verdict.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
   "total_seconds": 43.52,
@@ -151,7 +151,7 @@
     "frame1": "A one-point view down a butter-plaster university hall in low lemon sun, four doors receding on the left wall to an arch at the far end, the cobalt third door rattling its knob so a brass tag swings, its transom eyes opening, the AI glyph on the bench sitting up, the headline burned in",
     "headline": "WHERE THE RIGHT TO SAY NO SITS",
     "motion_by_s": 0.4,
-    "loopback": "Frame 1 is the door at PG 3 with its tag; the last shot shows the door solid in the niche at the front and its chalk outline on the PG 3 plaster over the dropped tag, the same hall from the same vantage."
+    "loopback": "Frame 1 is the door at PG 3 with its tag; the last shot returns the door to PG 3 with its tag and draws a chalk outline of it in the niche at the front, the same hall from the same vantage."
   },
   "open_loop": {
     "plant_t": 0.4,
@@ -162,7 +162,7 @@
   },
   "throughline": {
     "object": "the brass hang tag",
-    "lands_in_button": "on the PG 3 floor stripe under the ghost door",
+    "lands_in_button": "back on the knob of the cobalt door at PG 3, the request undecided",
     "states": [
       {
         "at_s": 0.0,
@@ -174,7 +174,11 @@
       },
       {
         "at_s": 29.83,
-        "state": "T2 snipped, bouncing on the PG 3 stripe"
+        "state": "T2 snipped in the proposal, bouncing on the PG 3 stripe"
+      },
+      {
+        "at_s": 38.52,
+        "state": "T3 back on the knob when the drawing folds back, the vote still ahead"
       }
     ]
   },
@@ -399,7 +403,7 @@
       "thread": "carry",
       "stage3d": "planes",
       "centered": "the niche and the PG 3 frame at x540 y1000",
-      "means": "The drawing folds back into the solid hall with the snowy Chugach in its end window: a REGENTS VOTE plate clacks onto the arch at February, a chalk outline of the door draws itself on the sun-faded plaster at the empty PG 3 frame over the dropped tag, and the solid door in the niche flicks its eyes between the two while the glyph looks from one to the other",
+      "means": "The drawing folds back into the solid hall with the snowy Chugach in its end window and the cobalt door back in its PG 3 frame, tag intact: a REGENTS VOTE plate clacks onto the arch at February, the door's plate lifts on 'page three', and on 'or the front' a chalk outline of the door draws itself in the empty niche under the swinging OPENING PRINCIPLES plate while the door and the glyph look from one to the other",
       "ambient": "a quiet university hall, a radiator tick",
       "hero": {
         "name": "solid door + ghost door + regents plate + glyph",
@@ -532,22 +536,22 @@
       "offset": 5.49,
       "vo": "Faculty power to exclude A I is already on paper, page three of A I Engaged, the University of Alaska's proposed principles.",
       "phrase": "Engaged, the University of",
-      "shows": "the hall rushes past as the view dollies down its length to the arch at the far end, the four page doors sliding by on the left, a plate reads AI ENGAGED \u00b7 4 PAGES",
+      "shows": "the hall rushes past as the view dollies down its length to the arch at the far end, the four page doors sliding by on the left, a plate reads AI ENGAGED",
       "sfx": "whoosh",
-      "means": "ai engaged \u00b7 4 pages",
+      "means": "ai engaged",
       "rehook": "",
       "draw": {
         "subject": "the hall",
         "action": "rushes past as the view dollies down its length to the arch at the far end, the four page doors sliding by on the left",
         "emotion": "curious",
-        "annotation": "AI ENGAGED \u00b7 4 PAGES"
+        "annotation": "AI ENGAGED"
       },
       "plate_at": "lower-third",
       "claims": [
         "c6"
       ],
       "choreo": {
-        "primary": "the hall rushes past as the view dollies down its length to the arch at the far end, the four page doors sliding by on the left, a plate reads AI ENGAGED \u00b7 4 PAGES",
+        "primary": "the hall rushes past as the view dollies down its length to the arch at the far end, the four page doors sliding by on the left, a plate reads AI ENGAGED",
         "reaction": "the bench and the glyph slide out of frame",
         "ambient": "a quiet university hall after class, a radiator tick"
       },
@@ -917,15 +921,15 @@
       "offset": 0.0,
       "vo": "One asks to move that power into the opening principles and drop the condition.",
       "phrase": "One asks to move",
-      "shows": "tab 2 of the folder lifts off the table and flies up out of frame into the hall, where it pins itself to the frame of the PG 3 door, a plate reads REVISION 2 OF 5",
+      "shows": "one tab of the folder, marked with an up arrow lifts off the table and flies up out of frame into the hall, where it pins itself to the wall beside the PG 3 door, a plate reads ONE OF 5 REVISIONS",
       "sfx": "swoosh",
-      "means": "revision 2 of 5",
+      "means": "one of 5 revisions",
       "rehook": "",
       "draw": {
-        "subject": "tab 2 of the folder",
-        "action": "lifts off the table and flies up out of frame into the hall, where it pins itself to the frame of the PG 3 door",
+        "subject": "one tab of the folder, marked with an up arrow",
+        "action": "lifts off the table and flies up out of frame into the hall, where it pins itself to the wall beside the PG 3 door",
         "emotion": "eager",
-        "annotation": "REVISION 2 OF 5"
+        "annotation": "ONE OF 5 REVISIONS"
       },
       "plate_at": "lower-third",
       "claims": [
@@ -933,7 +937,7 @@
         "c11"
       ],
       "choreo": {
-        "primary": "tab 2 of the folder lifts off the table and flies up out of frame into the hall, where it pins itself to the frame of the PG 3 door, a plate reads REVISION 2 OF 5",
+        "primary": "one tab of the folder, marked with an up arrow lifts off the table and flies up out of frame into the hall, where it pins itself to the wall beside the PG 3 door, a plate reads ONE OF 5 REVISIONS",
         "reaction": "the cobalt door's transom eyes widen at the tab",
         "ambient": "a quiet hall, a rail glide"
       },
@@ -953,22 +957,22 @@
       "offset": 1.75,
       "vo": "One asks to move that power into the opening principles and drop the condition.",
       "phrase": "move that power into",
-      "shows": "the cobalt door rocks back and glides off its frame down the hall toward the arch and the snowy Chugach in the end window, shrinking with distance, while its tag slides back along the twine to the SYSTEM-WIDE hook on the empty PG 3 frame, the twine paying out from the knob, a plate reads MOVE IT",
+      "shows": "the cobalt door rocks back and glides off its frame down the hall toward the arch and the snowy Chugach in the end window, shrinking with distance, while its tag slides back along the twine to the SYSTEM-WIDE hook on the empty PG 3 frame, the twine paying out from the knob, a plate reads THE ASK \u00b7 MOVE IT UP",
       "sfx": "slide",
-      "means": "move it",
+      "means": "the ask \u00b7 move it up",
       "rehook": "",
       "draw": {
         "subject": "the cobalt door",
         "action": "rocks back and glides off its frame down the hall toward the arch and the snowy Chugach in the end window, shrinking with distance, while its tag slides back along the twine to the SYSTEM-WIDE hook on the empty PG 3 frame, the twine paying out from the knob",
         "emotion": "eager",
-        "annotation": "MOVE IT"
+        "annotation": "THE ASK \u00b7 MOVE IT UP"
       },
       "plate_at": "lower-third",
       "claims": [
         "c12"
       ],
       "choreo": {
-        "primary": "the cobalt door rocks back and glides off its frame down the hall toward the arch and the snowy Chugach in the end window, shrinking with distance, while its tag slides back along the twine to the SYSTEM-WIDE hook on the empty PG 3 frame, the twine paying out from the knob, a plate reads MOVE IT",
+        "primary": "the cobalt door rocks back and glides off its frame down the hall toward the arch and the snowy Chugach in the end window, shrinking with distance, while its tag slides back along the twine to the SYSTEM-WIDE hook on the empty PG 3 frame, the twine paying out from the knob, a plate reads THE ASK \u00b7 MOVE IT UP",
         "reaction": "the glyph on the bench turns to watch it go",
         "ambient": "a quiet hall, a rail glide"
       },
@@ -1023,13 +1027,13 @@
       "offset": 4.39,
       "vo": "One asks to move that power into the opening principles and drop the condition.",
       "phrase": "drop the condition.",
-      "shows": "a pair of coral-handled scissors opens out of tab 2 on the PG 3 frame and snips the taut twine on the door's side of the tag, a plate reads DROP THE CONDITION",
+      "shows": "a pair of coral-handled scissors swing out of the pinned tab and snip the taut twine on the door's side of the tag, a plate reads DROP THE CONDITION",
       "sfx": "snap",
       "means": "drop the condition",
       "rehook": "",
       "draw": {
         "subject": "a pair of coral-handled scissors",
-        "action": "opens out of tab 2 on the PG 3 frame and snips the taut twine on the door's side of the tag",
+        "action": "swing out of the pinned tab and snip the taut twine on the door's side of the tag",
         "emotion": "steady",
         "annotation": "DROP THE CONDITION"
       },
@@ -1038,7 +1042,7 @@
         "c12"
       ],
       "choreo": {
-        "primary": "a pair of coral-handled scissors opens out of tab 2 on the PG 3 frame and snips the taut twine on the door's side of the tag, a plate reads DROP THE CONDITION",
+        "primary": "a pair of coral-handled scissors swing out of the pinned tab and snip the taut twine on the door's side of the tag, a plate reads DROP THE CONDITION",
         "reaction": "the twine's cut end flicks",
         "ambient": "a quiet hall, a rail glide"
       },
@@ -1058,22 +1062,22 @@
       "offset": 4.99,
       "vo": "One asks to move that power into the opening principles and drop the condition.",
       "phrase": "condition.",
-      "shows": "the brass hang tag drops off the hook and bounces on the PG 3 floor stripe, its cut twine curling slack, while far down the hall the cobalt door settles into the glowing niche under the arch with a flash of its transom and the glyph turns to read the arch, a plate reads THE CONDITION \u00b7 CUT",
+      "shows": "the brass hang tag drops off the hook and bounces on the PG 3 floor stripe, its cut twine curling slack, while far down the hall the cobalt door settles into the glowing niche under the arch with a flash of its transom and the glyph turns to read the arch, a plate reads MOVE IT UP \u00b7 DROP THE CONDITION",
       "sfx": "clink",
-      "means": "the condition \u00b7 cut",
+      "means": "move it up \u00b7 drop the condition",
       "rehook": "rehook: the snip and the glide, the faculty power leaves page 3 and its condition behind and settles in the niche under the opening principles",
       "draw": {
         "subject": "the brass hang tag",
         "action": "drops off the hook and bounces on the PG 3 floor stripe, its cut twine curling slack, while far down the hall the cobalt door settles into the glowing niche under the arch with a flash of its transom and the glyph turns to read the arch",
         "emotion": "steady",
-        "annotation": "THE CONDITION \u00b7 CUT"
+        "annotation": "MOVE IT UP \u00b7 DROP THE CONDITION"
       },
       "plate_at": "lower-third",
       "claims": [
         "c12"
       ],
       "choreo": {
-        "primary": "the brass hang tag drops off the hook and bounces on the PG 3 floor stripe, its cut twine curling slack, while far down the hall the cobalt door settles into the glowing niche under the arch with a flash of its transom and the glyph turns to read the arch, a plate reads THE CONDITION \u00b7 CUT",
+        "primary": "the brass hang tag drops off the hook and bounces on the PG 3 floor stripe, its cut twine curling slack, while far down the hall the cobalt door settles into the glowing niche under the arch with a flash of its transom and the glyph turns to read the arch, a plate reads MOVE IT UP \u00b7 DROP THE CONDITION",
         "reaction": "the tag spins to a stop on its edge",
         "ambient": "a quiet hall, a rail glide"
       },
@@ -1164,22 +1168,22 @@
       "offset": 4.61,
       "vo": "To be fair, A I Engaged calls itself not a policy, so the move may shift emphasis more than who decides.",
       "phrase": "shift emphasis more than",
-      "shows": "a red pencil on the drafting table rolls over and circles the solid door on the sheet in one loop, a plate reads EMPHASIS, MORE THAN WHO DECIDES",
+      "shows": "a red pencil on the drafting table rolls over and circles the solid door on the sheet in one loop, a plate reads MAY SHIFT EMPHASIS",
       "sfx": "pencil",
-      "means": "emphasis, more than who decides",
+      "means": "may shift emphasis",
       "rehook": "",
       "draw": {
         "subject": "a red pencil on the drafting table",
         "action": "rolls over and circles the solid door on the sheet in one loop",
         "emotion": "curious",
-        "annotation": "EMPHASIS, MORE THAN WHO DECIDES"
+        "annotation": "MAY SHIFT EMPHASIS"
       },
       "plate_at": "lower-third",
       "claims": [
         "narration"
       ],
       "choreo": {
-        "primary": "a red pencil on the drafting table rolls over and circles the solid door on the sheet in one loop, a plate reads EMPHASIS, MORE THAN WHO DECIDES",
+        "primary": "a red pencil on the drafting table rolls over and circles the solid door on the sheet in one loop, a plate reads MAY SHIFT EMPHASIS",
         "reaction": "the door looks up at the red circle",
         "ambient": "a drafting room's quiet, paper settling"
       },
@@ -1199,13 +1203,13 @@
       "offset": 0.0,
       "vo": "The Board of Regents is set to vote in February. Page three, or the front.",
       "phrase": "The Board of Regents",
-      "shows": "the drawing folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the glyph back on its bench, a plate reads THE BOARD OF REGENTS",
+      "shows": "the drawing folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the cobalt door back in its PG 3 frame with its tag and twine intact, the request not yet decided, a plate reads THE BOARD OF REGENTS",
       "sfx": "swell",
       "means": "the board of regents",
       "rehook": "",
       "draw": {
         "subject": "the drawing",
-        "action": "folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the glyph back on its bench",
+        "action": "folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the cobalt door back in its PG 3 frame with its tag and twine intact, the request not yet decided",
         "emotion": "steady",
         "annotation": "THE BOARD OF REGENTS"
       },
@@ -1214,7 +1218,7 @@
         "c9"
       ],
       "choreo": {
-        "primary": "the drawing folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the glyph back on its bench, a plate reads THE BOARD OF REGENTS",
+        "primary": "the drawing folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the cobalt door back in its PG 3 frame with its tag and twine intact, the request not yet decided, a plate reads THE BOARD OF REGENTS",
         "reaction": "the sun patches return to the floor",
         "ambient": "a quiet university hall, a radiator tick"
       },
@@ -1269,13 +1273,13 @@
       "offset": 3.55,
       "vo": "The Board of Regents is set to vote in February. Page three, or the front.",
       "phrase": "three, or the front.",
-      "shows": "a chalk outline of the cobalt door draws itself on the sun-faded plaster at the empty PG 3 frame over the dropped tag, the shape the door left behind, its edges smeared, a plate reads PAGE 3",
-      "sfx": "squeak",
+      "shows": "the cobalt door at PG 3 swings its tag on the knob as its PG 3 plate lifts bright on the word, a plate reads PAGE 3",
+      "sfx": "clink",
       "means": "page 3",
       "rehook": "",
       "draw": {
-        "subject": "a chalk outline of the cobalt door",
-        "action": "draws itself on the sun-faded plaster at the empty PG 3 frame over the dropped tag, the shape the door left behind, its edges smeared",
+        "subject": "the cobalt door at PG 3",
+        "action": "swings its tag on the knob as its PG 3 plate lifts bright on the word",
         "emotion": "curious",
         "annotation": "PAGE 3"
       },
@@ -1284,8 +1288,8 @@
         "narration"
       ],
       "choreo": {
-        "primary": "a chalk outline of the cobalt door draws itself on the sun-faded plaster at the empty PG 3 frame over the dropped tag, the shape the door left behind, its edges smeared, a plate reads PAGE 3",
-        "reaction": "chalk dust drifts off the outline",
+        "primary": "the cobalt door at PG 3 swings its tag on the knob as its PG 3 plate lifts bright on the word, a plate reads PAGE 3",
+        "reaction": "the tag's twine sways",
         "ambient": "a quiet university hall, a radiator tick"
       },
       "t": "42.070-42.930",
@@ -1304,13 +1308,13 @@
       "offset": 4.41,
       "vo": "The Board of Regents is set to vote in February. Page three, or the front.",
       "phrase": "or the front.",
-      "shows": "the solid cobalt door in the niche flicks its transom eyes to the front and back while the glyph on the bench looks from the solid door to the chalk outline and back, a plate reads OR THE FRONT",
-      "sfx": "tick",
+      "shows": "a chalk outline of the door draws itself in the empty lit niche under the swinging OPENING PRINCIPLES plate, while the real door's transom eyes and the glyph on the bench both turn from PG 3 to the front, a plate reads OR THE FRONT",
+      "sfx": "squeak",
       "means": "or the front",
       "rehook": "",
       "draw": {
-        "subject": "the solid cobalt door in the niche",
-        "action": "flicks its transom eyes to the front and back while the glyph on the bench looks from the solid door to the chalk outline and back",
+        "subject": "a chalk outline of the door",
+        "action": "draws itself in the empty lit niche under the swinging OPENING PRINCIPLES plate, while the real door's transom eyes and the glyph on the bench both turn from PG 3 to the front",
         "emotion": "curious",
         "annotation": "OR THE FRONT"
       },
@@ -1319,8 +1323,8 @@
         "narration"
       ],
       "choreo": {
-        "primary": "the solid cobalt door in the niche flicks its transom eyes to the front and back while the glyph on the bench looks from the solid door to the chalk outline and back, a plate reads OR THE FRONT",
-        "reaction": "the ghost door flickers",
+        "primary": "a chalk outline of the door draws itself in the empty lit niche under the swinging OPENING PRINCIPLES plate, while the real door's transom eyes and the glyph on the bench both turn from PG 3 to the front, a plate reads OR THE FRONT",
+        "reaction": "chalk dust drifts off the outline",
         "ambient": "a quiet university hall, a radiator tick"
       },
       "t": "42.930-43.520",

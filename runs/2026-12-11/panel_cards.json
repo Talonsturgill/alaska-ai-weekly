@@ -1,0 +1,194 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 6.9,
+   "Color & grade": 7.0,
+   "Typography & captions": 7.2,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.1,
+   "Accuracy & sourcing": 7.4,
+   "Alaska authenticity & cultural respect": 6.8,
+   "Writing & post quality": 7.1
+  },
+  "weighted_total": 7.04,
+  "concrete_defects": [
+   {
+    "t": "0-3.82",
+    "shot": "S1",
+    "defect": "chip repeats caption",
+    "fix": "change chip"
+   },
+   {
+    "t": "18.5-24.8",
+    "shot": "S3",
+    "defect": "repeated peaks, folder reads as tray, flat baize",
+    "fix": "vary peaks, manila folder"
+   },
+   {
+    "t": "33.4-37.9",
+    "shot": "S5",
+    "defect": "stillest stretch; quote plate duplicates title block",
+    "fix": "drop duplicate plate"
+   },
+   {
+    "t": "30.96-33.6",
+    "shot": "S5",
+    "defect": "ghost plate behind caption",
+    "fix": "time clear"
+   },
+   {
+    "t": "hall shots",
+    "shot": "S1/S4/S6",
+    "defect": "empty lower third",
+    "fix": "bring floor stripe and tag into band"
+   },
+   {
+    "t": "film",
+    "shot": "all",
+    "defect": "generic Alaska cue",
+    "fix": "one specific UAA cue"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.2,
+   "Illustration craft & detail": 7.1,
+   "Motion & animation craft": 6.9,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.6,
+   "Typography & captions": 7.3,
+   "Sound design & mix": 7.3,
+   "VO\u2013illustration sync & entertainment": 7.2,
+   "Accuracy & sourcing": 8.2,
+   "Alaska authenticity & cultural respect": 7.3,
+   "Writing & post quality": 7.8
+  },
+  "weighted_total": 7.31,
+  "concrete_defects": [
+   {
+    "t": "10.3-18.5",
+    "shot": "S2",
+    "defect": "hall floor band under classroom plan reads as collage; duplicate REQUIRING plate",
+    "fix": "classroom floor plan, drop bench"
+   },
+   {
+    "t": "18.5-24.8",
+    "shot": "S3",
+    "defect": "flat finish, gauge has no scale, near-overhead angle, folder tabs shown early",
+    "fix": "shading, printed scale, lower camera"
+   },
+   {
+    "t": "18.6",
+    "shot": "S3",
+    "defect": "DECEMBER 4TH plate over folder base",
+    "fix": "move to clear baize"
+   },
+   {
+    "t": "29.2-30.9",
+    "shot": "S4",
+    "defect": "snip and tag drop barely register at frame edge",
+    "fix": "frame them mid-left, hold the spin"
+   },
+   {
+    "t": "31-38.5",
+    "shot": "S5",
+    "defect": "low motion, sparse sheet",
+    "fix": "pen nib ink-on, push in"
+   },
+   {
+    "t": "39.2",
+    "shot": "S6",
+    "defect": "hero door cut by left edge",
+    "fix": "reframe inside safe margin"
+   },
+   {
+    "t": "film",
+    "shot": "S1,S4,S6",
+    "defect": "glyph same pose, floats",
+    "fix": "idle, turns, contact shadow"
+   },
+   {
+    "t": "2.1, 9.0",
+    "shot": "S1",
+    "defect": "PG plates too small, PG 3 rotated at hook",
+    "fix": "enlarge, keep upright"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 7.4,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 6.9,
+   "Composition & staging": 7.6,
+   "Color & grade": 7.6,
+   "Typography & captions": 7.8,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.3,
+   "Accuracy & sourcing": 8.3,
+   "Alaska authenticity & cultural respect": 7.2,
+   "Writing & post quality": 7.8
+  },
+  "weighted_total": 7.45,
+  "concrete_defects": [
+   {
+    "t": "10.3-14.5",
+    "shot": "2",
+    "defect": "split-flap seam strikes through the word; duplicate chip",
+    "fix": "move hinge below x-height"
+   },
+   {
+    "t": "18.6",
+    "shot": "3",
+    "defect": "DECEMBER 4TH chip fades in over tray edge",
+    "fix": "move clear"
+   },
+   {
+    "t": "0-45",
+    "shot": "1,2,4,6",
+    "defect": "mascot has no idle life or rim",
+    "fix": "breath, hop on snip, contact shadow"
+   },
+   {
+    "t": "33.5-38",
+    "shot": "5",
+    "defect": "shot 5 barely moves",
+    "fix": "secondary life, push in"
+   },
+   {
+    "t": "22.7-24.6",
+    "shot": "3",
+    "defect": "needle at about two thirds under 76%",
+    "fix": "lock to 76% of sweep"
+   },
+   {
+    "t": "35.1-37.9",
+    "shot": "5",
+    "defect": "analysis line has no claim id",
+    "fix": "tie to c24 and c21"
+   },
+   {
+    "t": "43.1-43.5",
+    "shot": "6",
+    "defect": "chalk outline payoff tiny, low contrast",
+    "fix": "push in, heavier line"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "S3 props flat (folder, peaks, gauge scale)",
+  "S5 lowest motion stretch",
+  "glyph has no idle life or contact shadow",
+  "hall lower third empty",
+  "S1 chip repeats caption",
+  "S6 hero door cut by left edge at 39.2 s",
+  "S2 hall floor band reads as collage"
+ ]
+}
