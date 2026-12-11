@@ -1043,3 +1043,12 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **An offset rim copy reads as a ghost outline.** A lighter copy of a silhouette drawn a few px off its twin looks like a double exposure; rim a flat silhouette with a same-centre slightly larger copy or a stroke.
 - **Fades over the hero read as type on character.** A plate retiring by opacity across the hero's silhouette was named on both rounds; retire it before the hero settles or keep plates off the silhouette.
 - **A closed lid is not an empty disc.** LegalPad's blink drew a pad-coloured disc; all three judges read hollow sockets. Draw a lash line and a darker lid, hold 2 to 3 frames.
+
+### 2026-12-11 panel findings, knowable in advance ("Page Three")
+- **An eased gauge prints numbers no claim supports.** A dial that springs past its target and counts its numeral up showed 0, 13, 77 and 79 percent before settling on 76; the judge and the editor both called it a hard blocker. Ease the needle without overshoot, keep the numeral hidden while it moves, and print only the claimed value once it locks.
+- **A proposal that ends in its new place reads as done.** The door left in the niche at the button read as the revision adopted under "the regents are set to vote". When the story is a request, return the subject to where it stands today and draw the ask as a ghost (chalk, dashed) at the destination.
+- **A number on a prop is a claim.** An item number on the flying tab ("2") was a hard blocker because no claim numbers the revision; use an icon unless a claim gives the number.
+- **A full-frame HeldTravel shadow over a CSS-3D set reads as a pasted scrim with hard edges.** Clip it (`clipD`) to one surface, a wall or a floor, so it reads as cloud shadow on that surface.
+- **In a CSS-3D set, a label on a wall plane is hidden by anything else on that plane.** Put tags, twine, plates and tabs on a second layer 14 px in front of the wall (`rotateY(90deg) translateZ(14px)`).
+- **A stamp across a name hides the name.** PROPOSED across ALASKA left "UNIVERSITY OF A" on every wide; stamp a margin.
+- **The caption fixup used to paste the map's case.** "Page three" mapped by "page three" shipped lowercase at a sentence start; build_scenes.py now keeps the matched capital and capitalizes a card after sentence-ending punctuation.

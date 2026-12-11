@@ -359,7 +359,7 @@ const ArchPlate: React.FC<{y: number; text: string; sub: string; p: number; f: n
       <text x={0} y={6} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={INK}>{text}</text>
       <text x={0} y={44} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>{sub}</text>
       {proposed > 0.01 && (
-        <g transform={`translate(${w / 2 - 60} 82) rotate(-8) scale(${1 + 0.4 * (1 - clamp01(proposed))})`} opacity={clamp01(proposed * 2)}>
+        <g transform={`translate(${-w / 2 - 96} 20) rotate(-10) scale(${1 + 0.4 * (1 - clamp01(proposed))})`} opacity={clamp01(proposed * 2)}>
           <rect x={-78} y={-20} width={156} height={40} rx={4} fill="none" stroke={C.cobaltD} strokeWidth={5} />
           <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={24} fill={C.cobaltD}>PROPOSED</text>
         </g>
