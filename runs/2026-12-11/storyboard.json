@@ -1288,22 +1288,22 @@
         "reaction": "chalk dust drifts off the outline",
         "ambient": "a quiet university hall, a radiator tick"
       },
-      "t": "42.070-43.270",
+      "t": "42.070-42.930",
       "key": 23
     },
     {
       "id": 26,
       "shot": 6,
-      "at_s": 43.27,
+      "at_s": 42.93,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 4.75
+        "offset": 4.41
       },
-      "offset": 4.75,
+      "offset": 4.41,
       "vo": "The Board of Regents is set to vote in February. Page three, or the front.",
-      "phrase": "front.",
+      "phrase": "or the front.",
       "shows": "the solid cobalt door in the niche flicks its transom eyes to the front and back while the glyph on the bench looks from the solid door to the chalk outline and back, a plate reads OR THE FRONT",
       "sfx": "tick",
       "means": "or the front",
@@ -1323,7 +1323,7 @@
         "reaction": "the ghost door flickers",
         "ambient": "a quiet university hall, a radiator tick"
       },
-      "t": "43.270-43.520",
+      "t": "42.930-43.520",
       "key": 24
     }
   ]

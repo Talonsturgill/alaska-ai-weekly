@@ -96,7 +96,7 @@ B = [
  (23, 5, W("three"), "squeak", "a chalk outline of the cobalt door",
   "draws itself on the sun-faded plaster at the empty PG 3 frame over the dropped tag, the shape the door left behind, its edges smeared",
   "curious", "PAGE 3", "chalk dust drifts off the outline", ""),
- (24, 5, W("front"), "tick", "the solid cobalt door in the niche",
+ (24, 5, W("or"), "tick", "the solid cobalt door in the niche",
   "flicks its transom eyes to the front and back while the glyph on the bench looks from the solid door to the chalk outline and back",
   "curious", "OR THE FRONT", "the ghost door flickers", ""),
 ]

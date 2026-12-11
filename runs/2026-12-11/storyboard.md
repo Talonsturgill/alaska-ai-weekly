@@ -1,5 +1,5 @@
 # Page Three (Dispatch 2026-12-11)
-<!-- rendered by scripts/board_md.py from storyboard.json sha256:133e1638dded31f5 -->
+<!-- rendered by scripts/board_md.py from storyboard.json sha256:6323a60a904264a7 -->
 
 Concept. On December 4th the UAA Faculty Senate passed a resolution asking for five revisions to AI Engaged, the University of Alaska's proposed AI principles (76 percent approve of 33 votes; regents are set to vote in February). AI Engaged already says, on page 3, that faculty may require, encourage, limit or exclude AI, within each university's AI policies and consistent with system-wide principles. One revision asks to move that faculty power into the Statement of Intent and Guiding Principles and drop the conditional phrasing. AI Engaged calls itself not a policy, so the move may shift emphasis more than who decides. Drawn as a one-point view down a university hall whose four doors are the document's four pages, the opening principles an arch at the far end: the cobalt door at PG 3 is the faculty power, the condition a brass tag on linen twine tied to its knob. Through its transom, the classroom where the power applies; on a seminar table, the vote; then the door glides down the hall, scissors snip the twine and the door settles in an empty niche under the arch. The view pulls out to show the hall is still an architect's drawing titled NOT A POLICY, and the button shows the door solid at the front and as a chalk outline at PG 3. No person drawn or named, no tabled resolution, no Claude draft beat, no derived vote counts, no approval stamp, and the AI glyph never gets a verdict.
 
@@ -46,7 +46,7 @@ Palette. University hall, December afternoon: butter plaster #EADFC2 shade #CDBF
   - b23 38.52s [swell] the drawing folds back up into the solid hall, ink lines filling with plaster and terrazzo and the snowy Chugach coming back into the end window, the glyph back on its bench. Plate: THE BOARD OF REGENTS. Reaction: the sun patches return to the floor
   - b24 40.29s [clank] an enamel plate clacks onto the arch under the principles plate and swings to a stop. Plate: REGENTS VOTE · FEBRUARY. Reaction: the plate's chain rattles
   - b25 42.07s [squeak] a chalk outline of the cobalt door draws itself on the sun-faded plaster at the empty PG 3 frame over the dropped tag, the shape the door left behind, its edges smeared. Plate: PAGE 3. Reaction: chalk dust drifts off the outline
-  - b26 43.27s [tick] the solid cobalt door in the niche flicks its transom eyes to the front and back while the glyph on the bench looks from the solid door to the chalk outline and back. Plate: OR THE FRONT. Reaction: the ghost door flickers
+  - b26 42.93s [tick] the solid cobalt door in the niche flicks its transom eyes to the front and back while the glyph on the bench looks from the solid door to the chalk outline and back. Plate: OR THE FRONT. Reaction: the ghost door flickers
 
 ## Loops, reveals and throughline
 
