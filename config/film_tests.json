@@ -123,7 +123,24 @@
     "instagram": "4a5b4591d11c46baa38b8748c58d3107",
     "tiktok": "74aaf4a5f41c43a5b2d9e78101b0fab3"
    },
-   "readings": {}
+   "readings": {
+    "instagram": {
+     "age_h": 74.1,
+     "source": "upload-post cached",
+     "views": 114,
+     "reels_skip_rate": 44.8,
+     "avg_watch_seconds": 7.122,
+     "reach": 105
+    },
+    "tiktok": {
+     "age_h": 70.4,
+     "source": "upload-post cached",
+     "views": 0,
+     "avg_watch_seconds": 0,
+     "reach": 0,
+     "follows": 0
+    }
+   }
   },
   "2026-12-07": {
    "levers": {
@@ -133,7 +150,24 @@
     "instagram": "f9f68ff9d05c41eb90a593e78671e333",
     "tiktok": "62b03960f64c41448ef2d783c978c893"
    },
-   "readings": {}
+   "readings": {
+    "instagram": {
+     "age_h": 50.1,
+     "source": "upload-post cached",
+     "views": 169,
+     "reels_skip_rate": 32.0,
+     "avg_watch_seconds": 12.023,
+     "reach": 152
+    },
+    "tiktok": {
+     "age_h": 46.4,
+     "source": "upload-post cached",
+     "views": 6,
+     "avg_watch_seconds": 1.02,
+     "reach": 0,
+     "follows": 0
+    }
+   }
   },
   "2026-12-08": {
    "levers": {
@@ -146,6 +180,16 @@
    "readings": {}
   },
   "2026-12-09": {
+   "levers": {
+    "hook_headline": "tease"
+   },
+   "request_ids": {
+    "tiktok": "5856b6e56aa34ca28cee281d1a1aa033",
+    "instagram": "64f8b38b2fe14b03ab9f9d94b204b963"
+   },
+   "readings": {}
+  },
+  "2026-12-11": {
    "levers": {
     "hook_headline": "tease"
    },
