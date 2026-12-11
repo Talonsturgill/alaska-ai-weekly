@@ -27,7 +27,7 @@ B = [
  (2, 0, W("paper"), "whoosh", "the corridor",
   "trucks left past the PG 2 and PG 1 doors to the front of the hall, chalk floor stripes counting off under each door, and an arch over the PG 1 slot swings down on two chains",
   "curious", "AI ENGAGED · 4 PAGES", "the arch's chains sway and settle", ""),
- (3, 0, W("University"), "clack", "the arch over the front slot",
+ (3, 0, W("proposed"), "clack", "the arch over the front slot",
   "drops a second enamel plate under its first with a clack, a PROPOSED stencil across one corner",
   "steady", "UNIVERSITY OF ALASKA · PROPOSED AI PRINCIPLES", "the plates swing once on their chains", ""),
  (4, 1, 0.0, "flip", "the door's enamel sign at eye height",
@@ -46,7 +46,7 @@ B = [
   "sheds pages and stops on DECEMBER 4TH as a spruce curtain sways behind the lectern",
   "steady", "UAA FACULTY SENATE · DECEMBER 4TH", "the lectern's reading lamp clicks on", ""),
  (9, 2, W("five"), "flip", "an ink folder on the lectern",
-  "falls open and fans five numbered tabs up out of its edge one after another, 1 to 5",
+  "falls open and fans its numbered tabs up out of its edge one after another, 5 of 5 tabs standing, 1 to 5",
   "curious", "5 REVISIONS", "the tabs bounce as each one rises", ""),
  (10, 2, W("seventy-six"), "pop", "four cream voting paddles at the stage lip",
   "rise on ink handles with a stagger, three of the four up and the fourth staying down, 3 of 4 paddles raised",
@@ -84,11 +84,11 @@ CLAIM_MAP = {1: ["c23", "c6"], 2: ["c6"], 3: ["c1"], 4: ["c23"], 5: ["c23"], 6: 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
  (1, 0, "wide-establish", "wide", "eye", "corridor-side-on-four-page-doors", "side-scroll-cutaway", "horizontal-row", "horizontal-traverse", "single-organic-hero", "", "", "Page three of four",
-  "A side-on seafoam school corridor in low winter sun: four classroom doors in a row with page plates PG 1 to PG 4; the plum door at PG 3 glows with a brass tag on its knob; the coral glyph waits on the bench; the camera trucks left to the front of the hall where an arch drops UNIVERSITY OF ALASKA · PROPOSED AI PRINCIPLES"),
+  "A side-on seafoam school corridor in low winter sun: four classroom doors in a row with page plates PG 1 to PG 4; the plum door at PG 3 glows with a brass tag on its knob; the coral glyph waits on the bench; the camera trucks left to the front of the hall where an arch drops its PROPOSED AI PRINCIPLES plate"),
  (2, 1, "push-detail", "close", "eye", "door-knob-and-sign-macro", "macro-closeup", "centered-hero-lowerthird", "vertical-descent", "single-organic-hero", "match-cut", "match", "The condition",
   "Close on the plum door: its sign split-flaps REQUIRING, ENCOURAGING, LIMITING and lands on EXCLUDING; a brass magnifier swings down to the knob tag and reads its two lines, WITHIN EACH UNIVERSITY'S AI POLICIES and CONSISTENT WITH SYSTEM-WIDE PRINCIPLES, as the string pulls taut"),
  (3, 2, "data-panel", "medium", "low", "senate-stage-lectern", "eye-level-immersive", "stacked-layers", "vertical-rise", "data-as-subject", "whip-pan", "travel", "The vote",
-  "A cedar stage with a cream lectern and a spruce curtain: a tear calendar stops on DECEMBER 4TH, an ink folder fans five numbered tabs, and four voting paddles rise three of four under 33 VOTES · 76% APPROVE"),
+  "A cedar stage with a cream lectern and a spruce curtain: a tear calendar stops on DECEMBER 4TH, an ink folder fans five numbered tabs, and four voting paddles rise three of four under the 33 VOTES and 76% APPROVE plate"),
  (4, 3, "subject-portrait", "wide", "eye", "corridor-side-on-slide", "side-scroll-cutaway", "fullbleed-split", "horizontal-traverse", "single-organic-hero", "carried-element", "carry", "Move it up",
   "The signature shot: tab 2 flies from the lectern into the corridor and pins beside the PG 3 door; the door rocks back and glides left along the wall through three sun shafts; coral scissors snip its tag string and the tag bounces on the PG 3 stripe as the door settles in the front slot under the arch and blinks"),
  (5, 4, "alt-vantage", "insert", "eye", "corridor-blueprint-drain", "eye-level-immersive", "centered-hero-lowerthird", "vertical-rise", "single-organic-hero", "match-action", "carry", "Still a drawing",
@@ -106,7 +106,7 @@ HERO = {
  2: ("door sign split-flap + knob tag + magnifier", "primary the tag and magnifier 50%, secondary the sign 35%, tertiary the door 15%"),
  3: ("lectern + folder with five tabs + calendar + four paddles", "primary the paddles and plate 45%, secondary the folder 35%, tertiary the calendar and curtain 20%"),
  4: ("plum door gliding + scissors + falling tag + arch", "primary the door 50%, secondary the scissors and tag 30%, tertiary the corridor 20%"),
- 5: ("door + glyph + stamp robot + blueprint walls", "primary the door 45%, secondary the stamp and arch 30%, tertiary the glyph 25%"),
+ 5: ("plum door + stamp robot + blueprint walls", "primary the door 45%, secondary the stamp and arch 30%, tertiary the glyph 25%"),
  6: ("solid door + ghost door + calendar + glyph", "primary the two doors 55%, secondary the calendar 25%, tertiary the corridor 20%"),
 }
 PARTS = {1: 46, 2: 40, 3: 44, 4: 46, 5: 44, 6: 42}
@@ -122,8 +122,8 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "run_date": "2026-12-11", "slug": "page-three", "title": "Page Three",
         "concept": ("On December 4th the UAA Faculty Senate passed a resolution asking for five revisions to AI Engaged, the University of Alaska's proposed AI principles (76 percent approve of 33 votes; regents are set to vote in February). "
                     "AI Engaged already says, on page 3, that faculty may require, encourage, limit or exclude AI, within each university's AI policies and consistent with system-wide principles. One revision asks to move that faculty power into the Statement of Intent and Guiding Principles and drop the conditional phrasing. "
-                    "The resolution says AI use may range from no AI to adopting it, and AI Engaged calls itself not a policy, so the move may shift emphasis more than who decides. "
-                    "Drawn as a side-on school corridor whose four doors are the document's four pages: the plum door at PG 3 is the faculty power, with the condition on a brass tag tied to its knob. A lectern on a senate stage fans five tabs; one flies into the hall, scissors snip the tag and the door slides to the front slot under the arch. The transom shows the range, a stamp lands pale on the arch and the walls drain to blueprint, and the button shows the door in both places. "
+                    "AI Engaged calls itself not a policy, so the move may shift emphasis more than who decides. "
+                    "Drawn as a side-on school corridor whose four doors are the document's four pages: the plum door at PG 3 is the faculty power, with the condition on a brass tag tied to its knob. A lectern on a senate stage fans five tabs; one flies into the hall, scissors snip the tag and the door slides to the front slot under the arch. The visitor glyph's ask mark turns to a tick, a stamp lands pale on the arch and the walls drain to blueprint, and the button shows the door in both places. "
                     "No person drawn or named, no tabled resolution, no Claude draft beat, no derived vote counts."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end, 2),
         "fingerprint": {"pov": "side-scroll-cutaway", "motion_vector": "horizontal-traverse", "hero_treatment": "single-organic-hero", "layout": "horizontal-row",

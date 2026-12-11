@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 0,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.995,
+    "heard": "Faculty power to exclude AI is already on paper. Page 3 of AI engaged. The University of Alaska's proposed principles. Faculty may require, encourage, limit, or exclude it within each university's policies and consistent with system-wide principles. On December 4, the UA-A faculty senate asked for five revisions, 76% in favor. One asks to move that power into the opening principles and drop the condition. To be fair, AI engaged calls itself not a policy, so the move may shift emphasis more than who decides. The Board of Regents is set to vote in February. Page 3, or the front.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.01,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 4.48,
+        "voiced_frac": 0.56,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 44.04,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 44.04,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 1 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (1 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 12,
+    "seconds": 7.9,
+    "runtime_s": 43.52,
+    "share": 0.1815,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.04
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.985,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.99,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}
