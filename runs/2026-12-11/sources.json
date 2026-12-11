@@ -1,0 +1,84 @@
+{
+ "run_date": "2026-12-11",
+ "title": "TBD",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "\"Resolution on AI Engaged Regarding Pedagogical Autonomy and Environmental Impact\" (UAA Faculty Senate Resolution No. 12042026-01, passed December 4th, 2026)",
+   "outlet": "UAA Faculty Senate",
+   "credit": "UAA FACULTY SENATE RESOLUTION",
+   "url": "https://docs.google.com/document/d/1qtHmTSI6RhKgJfyE-uksEQlggjx2h70qM45h378LZ4M/edit?usp=sharing",
+   "claims": [
+    "c1",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c22"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "UAA Faculty Senate meeting agenda and summary, December 4th, 2026",
+   "outlet": "UAA Faculty Senate",
+   "credit": "UAA FACULTY SENATE MINUTES",
+   "url": "https://docs.google.com/document/d/1d5NkMTM0ZGz6qduDbrPx_KSIx9iXIj708Xv8ibvfL3Q/edit?usp=drive_link",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "\"UA faculty clash over postponed artificial intelligence guidelines\" (Anchorage Daily News, Tim Rockey, November 12th, 2026)",
+   "outlet": "Anchorage Daily News",
+   "credit": "ANCHORAGE DAILY NEWS",
+   "url": "https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/",
+   "claims": [
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c19",
+    "c20",
+    "c21"
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "\"AI Engaged\" (University of Alaska Board of Regents, Statement of Intent and Guiding Principles, November 5th, 2026 board packet, item 10.b)",
+   "outlet": "University of Alaska Board of Regents",
+   "credit": "UA BOARD OF REGENTS",
+   "url": "https://drive.google.com/file/d/12UgvL60MCNKi7C2GMsDr_dH1IN8YORUv/view",
+   "claims": [
+    "c6",
+    "c7",
+    "c11",
+    "c12",
+    "c15",
+    "c21",
+    "c23",
+    "c24",
+    "c25"
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "\"UA regents delay statement of intent on AI amid feedback\" (Alaska's News Source, November 9th, 2026)",
+   "outlet": "Alaska's News Source",
+   "credit": "ALASKA'S NEWS SOURCE",
+   "url": "https://www.alaskasnewssource.com/2026/11/10/ua-regents-delay-statement-intent-ai-amid-feedback/",
+   "claims": [
+    "c9"
+   ]
+  }
+ ]
+}
