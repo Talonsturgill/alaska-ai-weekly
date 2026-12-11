@@ -6,24 +6,24 @@
   "roles": {
    "sky": "no sky; one tall end window at far right shows a cold winter sky #CFE0EE over the snowy Chugach #E9EEF2 with ridge shadow #8FA3B8",
    "ground": "butter plaster walls #EADFC2 (shade #CDBF9C), terrazzo floor #D9D2C4 flecked #8E8778, oak wainscot and door frames #9A6A3E (shade #6E4A2A), teal-ink lockers #2F5560 on the right wall, chalk page stripes #F4F1E6 under each door",
-   "hero": "the cobalt ClassroomDoor #2F57B8 (shade #1F3C82, key #4C74D4), the ONLY saturated mass in the hall; brass knob and hang tag both #C9A24A; the tag's twine kraft #C49A6C",
+   "hero": "the cobalt ClassroomDoor slab #2F57B8 (shade #1F3C82, key #4C74D4) in an oak frame #9A6A3E, the ONLY saturated mass in the hall; brass knob, hang tag, magnifier rim and gauge bezel all #C9A24A; the tag's twine undyed linen #D9CBB0",
    "accent": "coral #FF5C4D on the AI glyph and the scissors' handles only; the vermilion pencil #D23A2A appears once in the fair case",
-   "shadow": "ink #232838 outlines, warm umber shadows #7A6450 in the hall, a dusk mauve #B8A3A8 at the far end",
+   "shadow": "ink #232838 outlines, warm umber shadows #7A6450 in the hall, a cool end-window lavender-grey #A9B4C6 at the far end",
    "classroom": "S2 desks birch #D8C49C on a slate floor #5E6A72, the syllabus board ink #232838 with cream cards #F3EEDC",
-   "table": "S3 pale birch #E8DCC0 under overcast window light #C9D3DA, an ink folder #2B2F3A with cream tabs, a brass gauge #C9A24A",
+   "table": "S3 green baize #2F5A45 (shade #22422F) seen low at eye level under overcast window light #C9D3DA, an ink folder #2B2F3A with cream tabs, a brass gauge #C9A24A in the foreground",
    "drawing": "S5 drafting paper #F3F0E6 with ink #232838 linework, a grey-green drafting table #6F7D72, steel pushpins"
   },
   "mood": "bright, orderly, curious, a university hall at the end of a short winter day with a decision pending",
-  "divergence": "Hex against hex. 10-05 (same door asset) was seafoam #BFE3D0 walls, plum #5B4B7A doors, dusty-blue lockers #6F8FA8, coral glyph on every door, side-on tube light; here butter plaster #EADFC2, a single cobalt #2F57B8 door, teal-ink lockers #2F5560, warm lemon sun #FFF0B8, shot down the axis. 12-07 plum and apricot dusk rooftop: no plum, no apricot here. 12-08 umber and pewter rain harbor: no pewter, no umber water. 12-09 walnut, canary and teal stage: no stage, no canary, no walnut, no curtain."
+  "divergence": "Hex against hex. 10-05 (same door asset) was seafoam #BFE3D0 walls, plum #5B4B7A doors, dusty-blue lockers #6F8FA8, coral glyph on every door, side-on tube light; here butter plaster #EADFC2, a single cobalt #2F57B8 door, teal-ink lockers #2F5560, warm lemon sun #FFF0B8, shot down the axis. 12-07 plum and apricot dusk rooftop: no plum, no apricot here. 12-08 umber and pewter rain harbor: no pewter, no umber water. 12-09 walnut, canary and teal stage: no stage, no canary, no walnut, no curtain. Checked: 12-08's rose seam #B9A3A8 and 12-09's kraft #C49A6C are not used (far end is #A9B4C6, twine is linen #D9CBB0)."
  },
  "light": {
   "time_of_day": "about 3 p.m. on a short Anchorage December day, the sun low",
-  "geometry": "the windows are in the unseen near (camera-side) wall. The low sun through them lays three warm parallelogram patches on the left door wall and the terrazzo, at the PG 4, PG 3 and PG 2 positions, so the S4 glide crosses all three. The tall end window at far right shows the Chugach and is a cool secondary source.",
+  "geometry": "Three clerestory windows sit high on the RIGHT wall above the lockers, in the bays opposite PG 3, PG 2 and PG 1. The low 3 p.m. sun from the southwest lays three raked lemon parallelograms across the terrazzo and up the left door wall at PG 3, PG 2 and PG 1, so the S4 glide crosses them light, shade, light, light, and those windows give the warm rim on the door's right stile. The tall end window at far right shows the snowy Chugach and is the cool secondary source.",
   "key_fill_rim": "key warm lemon #FFF0B8 from the near wall, fill cool sky bounce #CFE0EE from the end window, rim a thin warm edge on the door's right stile",
   "depth": "one-point: the near lockers and bench edge at frame right as the foreground, the door wall receding in perspective as the middle, the arch, niche and end window at the vanishing point as the background; S2 overhead desks over floor; S3 table top over a soft floor; S5 sheet over table over floor",
   "per_shot": {
    "S1": {
-    "key": "three lemon patches #FFF0B8, PG 3's the brightest",
+    "key": "three lemon patches #FFF0B8 at PG 3, PG 2 and PG 1 from the right-wall clerestories, PG 3's nearest and brightest",
     "fill": "cool end-window bounce #CFE0EE",
     "rim": "warm stile edge on the cobalt door",
     "darkest": "the lockers' recesses #1B2E36"
@@ -35,13 +35,13 @@
     "darkest": "slate floor gaps #3C454C; the magnifier's lens concentrates the existing window light into a hot spot on the tag"
    },
    "S3": {
-    "key": "flat cool overcast from above #C9D3DA",
-    "fill": "soft bounce off the birch",
-    "rim": "a thin highlight on the gauge bezel",
-    "darkest": "the folder's ink cover #2B2F3A"
+    "key": "flat cool overcast from a window behind the table #C9D3DA",
+    "fill": "soft bounce off the baize",
+    "rim": "a bright highlight on the gauge bezel in the foreground",
+    "darkest": "under the folder #16241B"
    },
    "S4": {
-    "key": "the three lemon patches fixed on the wall while the door glides through them light, shade, light",
+    "key": "the three lemon patches fixed on the wall at PG 3, PG 2 and PG 1 while the door glides through them; the niche glows two stops over the hall",
     "fill": "end-window cool",
     "rim": "warm stile edge",
     "darkest": "the empty PG 3 frame after the door leaves #1B2E36"
@@ -60,16 +60,16 @@
    }
   }
  },
- "shape_language": "SOLID against DASHED is the film's thesis contrast: the faculty power is the one solid, fully inked cobalt mass; the document around it becomes dotted blueprint in the fair case (b18), and the button repeats it as a solid door against a dashed ghost (b23). HANGING against FIXED is the secondary pair: the condition dangles on twine from the knob (b1, b9) while the door rides a fixed rail down the hall (b14); the snip (b16) ends the hanging. Everything solid is ink-outlined with a contact shadow.",
+ "shape_language": "SOLID against DASHED is the thesis: the faculty power is the one solid, fully inked cobalt mass; the hall around it becomes ink linework in the fair case (b18), and the button repeats it as the solid door in the niche against a chalk outline on the sun-faded plaster where it stood (b23). TETHERED against FREE is the secondary pair: the condition is a tag tied by linen twine from the knob to a SYSTEM-WIDE hook on the frame (b1, b9); the snip (b16) frees the door and the tag flops slack with a curling cut end (b17).",
  "casting": {
-  "hero": "ClassroomDoor (lib/corridor.tsx), shelf reuse, re-keyed through a new optional `palette` prop (net-new, small) so the shelf door can be cobalt; last hero 10-05, not the last two films (LegalPad, SafeMark).",
+  "hero": "ClassroomDoor (lib/corridor.tsx), shelf reuse, re-keyed through a widened optional `palette` prop {slab, frame, knob, glass, behind} and a `part` prop ('both' | 'frame' | 'slab') so the slab can glide off its frame and leave the empty frame behind; sign={false} on every door so no coral leaks onto the doors. PG 3 cobalt slab in an oak frame; PG 1, 2 and 4 oak slab and frame. Last hero 10-05, not the last two films.",
   "supporting": [
    "Glyph (corridor.tsx) the AI waiting on the bench with its ask mark, no verdict ever",
    "Magnifier (groundstop.tsx) reads the tag"
   ],
-  "net_new": "Library: a `palette` prop on ClassroomDoor (oak, oakDk, ink overrides). Episode-local, candidates for promotion: HangTag (brass tag on twine with two printed lines), SplitFlapBoard (a syllabus board that drops verb cards), DialGauge, the one-point Hall set (plaster, terrazzo, wainscot, lockers, end window with the Chugach, arch and niche), the drafting-table drawing. The arch is new, not HandbookPlate: it is a lintel sign over an empty niche, a place to arrive, where HandbookPlate is a bar with an empty dashed word box. No VISITOR badge, no stamp robot, no tear calendar."
+  "net_new": "Library: ClassroomDoor `palette` and `part` props. Episode-local, candidates for promotion: HangTag (brass tag on linen twine with two printed lines), SplitFlapBoard, DialGauge, the one-point Hall set (plaster, terrazzo, oak wainscot, teal lockers, three clerestories, end window with the Chugach, arch with chained plates, the lit niche), the PG page plates and chalk floor stripes, the SYSTEM-WIDE hook plate, the five-tab ink folder, the scissors that open out of tab 2, the agenda sheet with a punched brass eyelet and its rubber stamp, the drafting-table sheet, the vermilion pencil, and the chalk outline. No rail, no stamp robot, no tear calendar, no VISITOR badge."
  },
- "motion_language": "Things hang and swing: the tag swings on its twine, the arch plates swing on chains, the split-flap cards slap down. The door's glide is the hero move: anticipation (it rocks back off its frame), a smooth glide in depth down the hall through the three sun patches, overshoot and settle in the niche, motion blur on the glide. The snip is a hard cut of taut twine and the tag whips back and bounces on the terrazzo. The camera dollies down the hall's axis in S1 and S4, drops through the transom in S2, sweeps slowly over the table in S3, and pulls straight up and out in S5; held shots push slowly and the frame never punctuates beats.",
+ "motion_language": "Things hang and swing: the tag swings on its twine, the arch plates swing on chains, the split-flap cards slap down. The door's glide is the hero move: anticipation (it rocks back off its frame), a smooth glide in depth down the hall through the three sun patches, overshoot and settle in the niche, motion blur on the glide. The snip is a hard cut of taut twine and the tag whips back and bounces on the terrazzo. The camera dollies down the hall's axis in S1, dollies in to PG 3 and then LOCKS in S4 so the door's glide is the only depth motion (with a focus rack to the niche on b17), and cranes back from the niche to frame niche and PG 3 together in S6, drops through the transom in S2, sweeps slowly over the table in S3, and pulls straight up and out in S5; held shots push slowly and the frame never punctuates beats.",
  "composition": {
   "focal_hierarchy": "S1 the PG 3 door at left third with its tag, the arch at the vanishing point, the glyph's bench at frame right; S2 the syllabus board top centre, the tag lower centre; S3 the gauge and tabs centre; S4 the door gliding from left third to the vanishing point; S5 the solid door centre on the sheet, the title block lower right; S6 the niche at the vanishing point and the PG 3 frame at left third",
   "negative_space": "the long terrazzo floor and plaster wall in S1 and S4; the birch table in S3; the paper in S5",
@@ -77,5 +77,6 @@
   "signature_shot": "S4, locked: the door glides AWAY in depth from the PG 3 position at the left third toward the niche at the vanishing point, through three lemon patches; the arch hangs over an EMPTY niche ahead of PG 1 so no door is displaced; PG 3 is left as a dark empty frame with its plate; the scissors are parented to tab 2, which opens into blades and snips the taut twine; the tag whips back and lands on the PG 3 stripe; the door settles and blinks once."
  },
  "craft_advance": "none beyond episode-local props",
- "revision": 2
+ "revision": 3,
+ "s5_registration": "The sheet is a perspective rendering of exactly the S4 end frame, its vanishing point registered to the frame centre at the hand-off. Over about 1.2 s the camera rises and tilts from eye level to overhead, the hall's colour drains to ink lines, and the door stays a raised solid cutout about 9 percent of sheet height casting the one hard shadow; pushpins at the sheet corners in the foreground, the drafting table edge soft. S6 reverses the same registration, plaster and terrazzo filling the line art back in from the vanishing point outward."
 }
