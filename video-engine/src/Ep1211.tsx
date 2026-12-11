@@ -267,7 +267,7 @@ const Hall3D: React.FC<{s: HallState; ink?: number}> = ({s, ink = 0}) => {
             )}
             {/* the twine from the knob (or the hook end) and the tag */}
             {s.twine > 0.01 && onWall && (
-              <path d={`M ${knob.x} ${knob.y} Q ${(knob.x + hook.x) / 2} ${Math.max(knob.y, hook.y) + 30 * (1 - Math.min(1, Math.abs(knob.x - hook.x) / 300))} ${hook.x} ${hook.y + 30}`} stroke={C.twine} strokeWidth={8} fill="none" />
+              <path d={`M ${knob.x} ${knob.y} Q ${(knob.x + hook.x) / 2} ${Math.max(knob.y, hook.y) + 30 * (1 - Math.min(1, Math.abs(knob.x - hook.x) / 300))} ${hook.x} ${hook.y + 30}`} stroke={(s.retied ?? 0) > 0.01 ? C.chalk : C.twine} strokeWidth={8} strokeDasharray={(s.retied ?? 0) > 0.01 ? '16 10' : undefined} fill="none" />
             )}
             {(s.retied ?? 0) > 0.01 && onWall && s.twine > 0.01 && (() => { const cx = (knob.x + hook.x) / 2, cy = Math.max(knob.y, hook.y) + 30 * (1 - Math.min(1, Math.abs(knob.x - hook.x) / 300)); const mx = 0.25 * knob.x + 0.5 * cx + 0.25 * hook.x, my = 0.25 * knob.y + 0.5 * cy + 0.25 * (hook.y + 30); return <g transform={`translate(${mx} ${my})`} opacity={clamp01(s.retied ?? 0)}><circle r={11} fill={C.twine} stroke={INK} strokeWidth={3} /><path d="M 4 8 q 6 16 -4 26 M -4 8 q -10 14 -2 24" stroke={C.twine} strokeWidth={5} fill="none" /></g>; })()}
             {s.twine <= 0.01 && drop < 1 && <path d={`M ${hook.x} ${hook.y + 30} q -8 30 -24 36`} stroke={C.twine} strokeWidth={5} fill="none" />}
@@ -465,7 +465,13 @@ const S2: React.FC<SceneProps> = ({p}) => {
       <SVG>
         {/* the classroom plan from straight above, front wall folded up: lemon window light from the right */}
         <rect x={0} y={0} width={1080} height={1920} fill={C.slate} data-band="ok" />
+        <rect x={0} y={40} width={1080} height={280} fill="#59646C" data-band="ok" />
+        {Array.from({length: 9}, (_, i) => <line key={`ct${i}`} x1={i * 135} y1={40} x2={i * 135} y2={320} stroke={INK} strokeWidth={2} opacity={0.3} />)}
+        <rect x={60} y={300} width={960} height={22} fill={C.oakD} stroke={INK} strokeWidth={4} />
+        {[0, 1, 2].map((i) => <rect key={`ch${i}`} x={200 + i * 260} y={292} width={70 - i * 14} height={10} rx={4} fill={C.chalk} stroke={INK} strokeWidth={2} />)}
+        {[300, 780].map((x, i) => <g key={`pl${i}`} transform={`rotate(${4 * Math.sin(f / 22 + i * 2)} ${x} 40)`}><line x1={x} y1={40} x2={x} y2={170} stroke={INK} strokeWidth={4} /><path d={`M ${x - 70} 220 L ${x - 40} 170 L ${x + 40} 170 L ${x + 70} 220 Z`} fill={C.cream} stroke={INK} strokeWidth={5} /><ellipse cx={x} cy={224} rx={54} ry={10} fill={C.sun} opacity={0.9} /></g>)}
         <rect x={60} y={380} width={960} height={600} fill="#6E7A82" stroke={INK} strokeWidth={8} />
+        {Array.from({length: 22}, (_, i) => <line key={`pk${i}`} x1={60 + i * 44} y1={380} x2={60 + i * 44} y2={980} stroke="#5E6A72" strokeWidth={3} />)}
         {Array.from({length: 7}, (_, i) => <line key={i} x1={60} y1={380 + i * 92} x2={1020} y2={380 + i * 92} stroke={INK} strokeWidth={2} opacity={0.2} />)}
         {[0, 1].map((i) => <path key={i} d={`M 1020 ${600 + i * 200} L 1020 ${720 + i * 200} L 420 ${840 + i * 120} L 420 ${720 + i * 120} Z`} fill={C.sun} opacity={0.22} />)}
         {[0, 1].map((r) => [0, 1, 2].map((c) => <Desk key={`${r}${c}`} x={260 + c * 280} y={700 + r * 170 + (c % 2) * 12} s={0.8} seed={r * 3 + c} />))}
@@ -550,13 +556,13 @@ const S3: React.FC<SceneProps> = ({p}) => {
       <SVG>
         {/* the window wall behind, overcast */}
         <rect x={0} y={0} width={1080} height={560} fill="#AEB9C2" data-band="ok" />
-        {[90, 420, 750].map((x) => <g key={x}><rect x={x - 14} y={150} width={268} height={364} fill="#7E8A94" stroke={INK} strokeWidth={6} /><rect x={x} y={164} width={240} height={340} fill="#E3EAEF" stroke={INK} strokeWidth={5} /><rect x={x} y={164} width={240} height={340} fill="url(#glassg)" /><line x1={x + 120} y1={164} x2={x + 120} y2={504} stroke={INK} strokeWidth={6} /><path d={`M ${x} 456 L ${x + 28} 420 L ${x + 52} 436 L ${x + 84} 384 L ${x + 104} 404 L ${x + 132} 352 L ${x + 160} 396 L ${x + 186} 372 L ${x + 214} 414 L ${x + 240} 398 L ${x + 240} 504 L ${x} 504 Z`} fill={C.ridge} stroke={INK} strokeWidth={3} /><path d={`M ${x + 70} 404 L ${x + 84} 384 L ${x + 104} 404 L ${x + 132} 352 L ${x + 160} 396 L ${x + 186} 372 L ${x + 204} 398 L ${x + 186} 392 L ${x + 160} 412 L ${x + 132} 380 L ${x + 110} 418 L ${x + 90} 404 Z`} fill={C.snow} /><path d={`M ${x} 476 L ${x + 240} 470 L ${x + 240} 504 L ${x} 504 Z`} fill="#5E7286" opacity={0.6} /><rect x={x - 20} y={510} width={280} height={16} fill="#7E8A94" stroke={INK} strokeWidth={4} /></g>)}
+        {[90, 420, 750].map((x, wi) => <g key={x} transform={wi === 1 ? `translate(${2 * x + 240} 0) scale(-1 1)` : undefined}><rect x={x - 14} y={150} width={268} height={364} fill="#7E8A94" stroke={INK} strokeWidth={6} /><rect x={x} y={164} width={240} height={340} fill="#E3EAEF" stroke={INK} strokeWidth={5} /><rect x={x} y={164} width={240} height={340} fill="url(#glassg)" /><line x1={x + 120} y1={164} x2={x + 120} y2={504} stroke={INK} strokeWidth={6} /><path d={`M ${x} 456 L ${x + 28} 420 L ${x + 52} 436 L ${x + 84} 384 L ${x + 104} 404 L ${x + 132} 352 L ${x + 160} 396 L ${x + 186} 372 L ${x + 214} 414 L ${x + 240} 398 L ${x + 240} 504 L ${x} 504 Z`} fill={C.ridge} stroke={INK} strokeWidth={3} /><path d={`M ${x + 70} 404 L ${x + 84} 384 L ${x + 104} 404 L ${x + 132} 352 L ${x + 160} 396 L ${x + 186} 372 L ${x + 204} 398 L ${x + 186} 392 L ${x + 160} 412 L ${x + 132} 380 L ${x + 110} 418 L ${x + 90} 404 Z`} fill={C.snow} /><path d={`M ${x} 476 L ${x + 240} 470 L ${x + 240} 504 L ${x} 504 Z`} fill="#5E7286" opacity={0.6} /><rect x={x - 20} y={510} width={280} height={16} fill="#7E8A94" stroke={INK} strokeWidth={4} /></g>)}
         <defs><linearGradient id="glassg" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF" stopOpacity={0.55} /><stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0} /></linearGradient></defs>
         {/* the baize table in low eye-level perspective, filling the frame */}
         <path d="M -60 560 L 1140 560 L 1500 1920 L -420 1920 Z" fill={C.baize} stroke={INK} strokeWidth={8} />
         <path d="M -60 560 L 1140 560 L 1160 600 L -80 600 Z" fill={C.baizeD} />
         {Array.from({length: 9}, (_, i) => <path key={i} d={`M ${i * 150 - 60} 560 L ${(i * 150 - 60 - 540) * 1.9 + 540} 1920`} stroke={C.baizeD} strokeWidth={3} opacity={0.5} />)}
-        {[0, 1, 2].map((i) => <path key={i} d={`M ${200 + i * 330} 600 L ${330 + i * 330} 600 L ${380 + i * 420} 1300 L ${140 + i * 420} 1300 Z`} fill="#FFFFFF" opacity={0.06} />)}
+        {Array.from({length: 90}, (_, i) => <line key={i} x1={h01(i, 41) * 1080} y1={620 + h01(i, 42) * 1280} x2={h01(i, 41) * 1080 + 10} y2={620 + h01(i, 42) * 1280 + 4} stroke={C.baizeD} strokeWidth={3} opacity={0.55} />)}
         {/* the agenda sheet sliding toward the lens; its punched brass eyelet corner (the graphic match from the tag) */}
         <HeldProp f={f} px={420} py={1060} w={420} h={300} kind="rest" sheen={0} seed={2}>
           <g transform={`translate(${lerp(560, 360, sheet)} ${lerp(820, 940, sheet)}) scale(${lerp(0.6, 1, sheet)}) rotate(-6)`}>
@@ -583,6 +589,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
           <path d="M -200 -20 L 200 -20 L 186 -44 L -186 -44 Z" fill="#454C5C" stroke={INK} strokeWidth={5} />
           <rect x={-206} y={-6} width={412} height={10} fill="#1C2029" opacity={0.6} />
           <path d="M -196 -16 L 196 -16 L 200 6 L -200 6 Z" fill="#6A7590" opacity={0.7} />
+          {[0, 1, 2].map((k) => <path key={k} d={`M ${-190 + k * 6} ${-22 - k * 5} L ${190 - k * 6} ${-22 - k * 5} L ${186 - k * 6} ${-10 - k * 5} L ${-186 + k * 6} ${-10 - k * 5} Z`} fill={C.paper} stroke={INK} strokeWidth={2} />)}
+          <rect x={-226} y={-20} width={14} height={124} rx={4} fill="#2A2F3A" stroke={INK} strokeWidth={4} />
           <path d="M -200 -20 L 200 -20" stroke="#FFFFFF" strokeWidth={4} opacity={0.45} />
           <path d="M -214 94 L 214 94" stroke="#11141B" strokeWidth={8} opacity={0.5} />
           <path d="M 120 -12 L 150 90" stroke="#FFFFFF" strokeWidth={3} opacity={0.18} />
@@ -642,7 +650,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </g>
       )}
       <HeldTravel f={f} x={0} y={0} w={1080} h={1920} mode="cast" strength={0.3} seed={14} />
-      {f >= t17 - 2 && <rect x={0} y={0} width={1080} height={1920} fill="#FFE7A0" data-note="caption-band-ok" style={{mixBlendMode: 'screen'}} opacity={0.2 * (f < t17 + 3 ? clamp01((f - t17 + 2) / 5) : Math.max(0.2, 1 - (f - t17 - 3) / 14))} />}
+      {f >= t17 - 2 && <rect x={0} y={0} width={1080} height={1920} fill="#FFE7A0" data-note="caption-band-ok" style={{mixBlendMode: 'screen'}} opacity={0.34 * (f < t17 + 3 ? clamp01((f - t17 + 2) / 5) : Math.max(0.2, 1 - (f - t17 - 3) / 14))} />}
       <BenchGlyph f={f} look={f < t14 ? -0.6 : lerp(-0.6, 1, easeIO(f, t14, 30))} up={f > t17 ? 0.5 : 0.2} slide={easeIO(f, t15 - 2, 9)} />
       <Plate x={540} y={1250} size={36} tone="plate" text="ONE OF 5 REVISIONS" p={plateSeq(f, T, 0, O)} />
       <Plate x={540} y={1250} size={34} tone="cobalt" text="THE ASK · MOVE IT UP" p={plateSeq(f, T, 1, O)} />
@@ -683,6 +691,12 @@ const InkHall: React.FC<{camZ: number; fill: number; f: number; chalk?: number; 
       <rect x={nicheTL.x} y={nicheTL.y} width={nicheBR.x - nicheTL.x} height={nicheBR.y - nicheTL.y} fill={fill > 0.01 ? '#FFE7B0' : 'none'} fillOpacity={fill} stroke={INK} strokeWidth={4} />
       {Array.from({length: 7}, (_, i) => { const x = 1060, d = 500 + i * 330; return line(P(x, 620, d), P(x, 1220, d), `lk${i}`, 3); })}
       {chalk > 0 && <path d={quad(doorQuad(PG[3]))} fill="none" stroke={C.chalk} strokeWidth={8} opacity={chalk} />}
+      {/* ink detail: locker doors on the right wall, hatching on the left wall and ceiling, the arch and end window on the far wall */}
+      {Array.from({length: 6}, (_, i) => { const d0 = 500 + i * 330, d1 = d0 + 330; return <path key={`ld${i}`} d={quad([P(1060, 1220, d0 + 20), P(1060, 1220, d1 - 20), P(1060, 640, d1 - 20), P(1060, 640, d0 + 20)])} fill={fill > 0.01 ? (i % 2 ? C.locker : C.lockerL) : 'none'} fillOpacity={fill} stroke={INK} strokeWidth={3} />; })}
+      {Array.from({length: 22}, (_, i) => { const d = 260 + i * 130; return <g key={`h${i}`} opacity={0.5}>{line(P(60, 360, d), P(60, 760, d + 90), `hw${i}`, 2)}{line(P(160 + (i % 5) * 180, 320, d), P(240 + (i % 5) * 180, 320, d + 60), `hc${i}`, 2)}</g>; })}
+      {(() => { const a = P(60 + NICHE_X - 220, 320 + 380, HL), b2 = P(60 + NICHE_X + 220, 320 + 380, HL), top = P(60 + NICHE_X, 320 + 120, HL), l = P(60 + NICHE_X - 220, 320 + 260, HL), r = P(60 + NICHE_X + 220, 320 + 260, HL); return <path d={`M ${a.x} ${a.y} L ${l.x} ${l.y} Q ${top.x} ${top.y} ${r.x} ${r.y} L ${b2.x} ${b2.y}`} fill="none" stroke={INK} strokeWidth={5} />; })()}
+      {(() => { const w0 = P(60 + 760, 320 + 160, HL), w1 = P(60 + 950, 320 + 720, HL); return <g><rect x={w0.x} y={w0.y} width={w1.x - w0.x} height={w1.y - w0.y} fill={fill > 0.01 ? C.sky : 'none'} fillOpacity={fill} stroke={INK} strokeWidth={4} /><line x1={(w0.x + w1.x) / 2} y1={w0.y} x2={(w0.x + w1.x) / 2} y2={w1.y} stroke={INK} strokeWidth={3} /></g>; })()}
+      {[3, 2, 1].map((pg) => { const q = P(60, 1320 - 600, PG[pg as 4 | 3 | 2 | 1]); return <text key={`pt${pg}`} x={q.x + 6} y={q.y} fontFamily={MONO} fontWeight={800} fontSize={Math.max(10, 30 * q.s)} fill={INK}>PG {pg}</text>; })}
     </g>
   );
 };
@@ -698,10 +712,10 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const camZ = 860;
   const np = proj(60 + NICHE_X, 1320, HL - 4, camZ);
   const doorH = 500 * DS * np.s;
-  const titleTop = clamp01((f - t19 + 40) / 30), titleBot = clamp01((f - t19 + 4) / 8);
+  const titleTop = clamp01((f - t19 + 40) / 30), titleBot = clamp01((f - t19) / 12);
   const circle = clamp01((f - t20 + 4) / 16);
   const pencilIn = easeIO(f, t20 - 10, 8);
-  const T = [t18, t19, t20], O = {end: p.dur};
+  const T = [Math.max(t18, 12), t19, t20], O = {end: p.dur};
   const sheetW = 1080, sheetH = 1920;
   return (
     <Frame p={p} cam={(fr) => ({z: 1.0 + 0.09 * easeIO(fr, 20, p.dur - 20), fx: lerp(540, 590, easeIO(fr, 30, p.dur - 30)), fy: lerp(960, 1010, easeIO(fr, 30, p.dur - 30))})} bg={C.table} grade={{warmth: 0.02, vignette: 0.18}} overlay={<>
@@ -726,6 +740,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           {/* the sheet, its shadow, pushpins */}
           <rect x={10} y={22} width={sheetW} height={sheetH} fill="#000" opacity={0.3 * rise} />
           <rect x={0} y={0} width={sheetW} height={sheetH} fill={C.paper} stroke={INK} strokeWidth={6 / sc} />
+          {Array.from({length: 160}, (_, i) => <circle key={i} cx={h01(i, 31) * sheetW} cy={h01(i, 32) * sheetH} r={2 + h01(i, 33) * 2} fill="#B9AE92" opacity={0.35} />)}
           <clipPath id="sheetclip"><rect x={0} y={0} width={sheetW} height={sheetH} /></clipPath>
           <g clipPath="url(#sheetclip)"><InkHall camZ={camZ} fill={1 - drain} f={f} doorAt="niche" /></g>
           {/* the title block, lower right */}
