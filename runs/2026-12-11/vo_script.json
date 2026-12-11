@@ -1,0 +1,79 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Faculty power to exclude A I is already on paper, page three of A I Engaged, the University of Alaska's proposed principles.",
+   "claims": [
+    "c23",
+    "c1",
+    "c6"
+   ]
+  },
+  {
+   "idx": 1,
+   "text": "Faculty may require, encourage, limit or exclude it, within each university's policies and consistent with system-wide principles.",
+   "claims": [
+    "c23"
+   ]
+  },
+  {
+   "idx": 2,
+   "text": "On December fourth, the UAA Faculty Senate asked for five revisions, seventy-six percent in favor.",
+   "claims": [
+    "c1",
+    "c10",
+    "c2"
+   ]
+  },
+  {
+   "idx": 3,
+   "text": "One asks to move that power into the opening principles and drop the condition.",
+   "claims": [
+    "c11",
+    "c12"
+   ]
+  },
+  {
+   "idx": 4,
+   "text": "To be fair, A I Engaged calls itself not a policy, so the move may shift emphasis more than who decides.",
+   "claims": [
+    "c24"
+   ]
+  },
+  {
+   "idx": 5,
+   "text": "The Board of Regents is set to vote in February. Page three, or the front.",
+   "claims": [
+    "c9"
+   ]
+  }
+ ],
+ "caption_fixups": {
+  "A I": "AI",
+  "December fourth": "December 4th",
+  "seventy-six percent": "76 percent",
+  "page three": "page 3",
+  "Page three": "Page 3",
+  "five revisions": "5 revisions"
+ },
+ "caption_split_after": [
+  "already on paper,",
+  "page three of A I Engaged,",
+  "limit or exclude it,",
+  "each university's policies",
+  "Faculty Senate",
+  "five revisions,",
+  "into the opening principles",
+  "not a policy,",
+  "may shift emphasis",
+  "in February."
+ ],
+ "caption_quotes": [],
+ "pause_after": {
+  "0": 0.3,
+  "1": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.3
+ }
+}

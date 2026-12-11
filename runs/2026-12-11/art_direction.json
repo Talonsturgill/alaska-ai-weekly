@@ -1,0 +1,53 @@
+{
+ "run_date": "2026-12-11",
+ "title": "Page Three",
+ "treatment": "The University of Alaska's proposed AI principles, AI Engaged, drawn as a school corridor seen side-on: four classroom doors in a row are its four pages, each with a page plate over the frame (PG 1 to PG 4), and the front of the hall carries the arch STATEMENT OF INTENT \u00b7 GUIDING PRINCIPLES over the PG 1 slot. The hero is the plum ClassroomDoor at PG 3, the faculty's right to require, encourage, limit or exclude AI, with a brass hang tag tied to its knob that carries the condition (WITHIN EACH UNIVERSITY'S AI POLICIES). A coral Glyph waits on the hall bench with a VISITOR badge and an ask mark the whole film. A Magnifier reads the tag and the door's sign flips through its four verbs. Cut to a lectern on the UAA senate stage: a tear calendar stops on DECEMBER 4TH, a folder fans five numbered tabs, four voting paddles rise three of four. Back in the hall at the rehook one tab flies to the door, scissors snip the tag, and the door slides along the wall from PG 3 to the front slot under the arch. The transom shows three panes, NO AI, TEACH ABOUT IT, ADOPT IT, and the Glyph's ask mark turns to a tick. The fair case: a stamp lands on the arch in pale ink, THIS STATEMENT IS NOT A POLICY, and the walls drain to blueprint dotted lines, a hall that is still a drawing. Button: a calendar on the lockers tears to FEBRUARY and the door shows in both places, solid at the front and dashed at PG 3, its eyes flicking between them.",
+ "palette": {
+  "roles": {
+   "sky": "no sky; the clerestory windows show a low 3 p.m. Anchorage winter sun, pale apricot #FFC9A0 fading to dusk cornflower #7F9CC9",
+   "ground": "the corridor family's seafoam wall #BFE3D0 with hi #D8F0E2 and lo #9CCBB6, a dusty-blue locker band #6F8FA8, lino #9AA79C, page stripes chalk white #F4F1E6 on the floor under each door",
+   "hero": "the plum ClassroomDoor #5B4B7A (shade #3E3257) with a brass hang tag #C9A24A on a red-orange string; the ONLY plum in the film",
+   "accent": "coral #FF5C4D spent only on the Glyph and on the scissors' handles; teal-green tick #2FA37A once at the payoff",
+   "shadow": "ink #1B2133 outlines, cool slate shadows #5A6E86, warm apricot light shafts across the lino",
+   "senate": "S3 a warm cedar stage #8A5A3C with a cream lectern #EFE4CC and an ink folder, curtain deep spruce #1F3B36 (no claret, no canary, no walnut), voting paddles cream with ink handles",
+   "blueprint": "the fair case drains walls to blueprint #2E5C8A with dotted chalk lines #DCE8F4"
+  },
+  "mood": "bright, orderly, a little comic, a school hall at the end of the day with a decision pending",
+  "divergence": "12-09 was a dark lit stage in walnut, canary and teal with a soft paper hero; 12-08 an umber and pewter rain harbor at water level. This is a bright daylit interior in seafoam and plum with low apricot winter sun, a rigid hard-cornered hero, shot side-on and travelling. No canary, no walnut, no pewter. Honest overlap: 10-05 used this corridor family; this film changes the camera (truck along the hall, not a dolly toward doors), the light (low winter sun, not tube light), adds the senate stage and the blueprint drain, and makes the doors pages, not courses."
+ },
+ "light": {
+  "time_of_day": "about 3 p.m. in an Anchorage December, the sun already low",
+  "direction": "low apricot sun through the clerestory from screen right, long warm shafts across the lino and up the doors; the tube lights on but secondary",
+  "key_fill_rim": "key warm apricot from upper right, fill cool cornflower bounce from the wall, rim a thin warm edge on the door's right stile",
+  "depth": "three planes: the lockers and windows far at 0.55 camera speed, the door row and floor mid at 1.0, the bench, the Glyph and a near locker edge foreground at 1.3; the senate stage in S3 as curtain far, lectern mid, paddles near",
+  "per_shot": {
+   "S1": "sun shafts raking left across four doors, PG 3 lit warmest",
+   "S2": "close on the knob, a hot specular on the brass tag, the magnifier lens brightening it",
+   "S3": "a warm stage key from above left, spruce curtain in shadow",
+   "S4": "the shafts stay put while the door slides through them, so it passes light and dark",
+   "S5": "light cools as the walls drain to blueprint, the stamp ink pale",
+   "S6": "back to warm, the calendar in a shaft"
+  }
+ },
+ "shape_language": "The hall is rectilinear and hard-cornered (doors, lockers, plates, the arch, the lectern) and the tag, its string, the Glyph and the voting paddles are round and soft: one hard document, one soft condition hanging off it. The door is always drawn with its frame depth and a contact shadow, never flat.",
+ "casting": {
+  "hero": "ClassroomDoor (lib/corridor.tsx), shelf reuse: a door is the faculty's right to decide what happens behind it, and the classroom is where the right applies. Last hero use 10-05, not the last two films (LegalPad, SafeMark).",
+  "supporting": [
+   "HallWall (corridor.tsx) the corridor",
+   "Glyph (corridor.tsx) the AI as a patient visitor with an ask mark, turns to ok at the payoff",
+   "Lectern (ballot.tsx) on the senate stage",
+   "TearCalendar (canary.tsx) DECEMBER 4TH and FEBRUARY",
+   "Magnifier (groundstop.tsx) reads the tag",
+   "StampBot (credentials.tsx) the pale NOT A POLICY stamp"
+  ],
+  "net_new": "none in the library. Episode-local: the hang tag on a string, the page plates, the arch, the scissors, the voting paddles, the folder with five tabs, the blueprint drain. Candidates for promotion: HangTag and VotePaddles."
+ },
+ "motion_language": "Things hang and swing: the tag swings on its string and keeps swinging, the arch sign settles, the calendar pages tear and flutter. The door's slide is the hero move: anticipation (it rocks back), a smooth rail glide through the light shafts, overshoot and settle under the arch, with motion blur on the glide. The snip is a hard cut of the string with the tag dropping and bouncing on the lino. Paddles rise with a stagger. The camera trucks along the hall at floor speed and pushes slowly on held shots; it never punctuates beats.",
+ "composition": {
+  "focal_hierarchy": "S1 the PG 3 door centre with the tag, the arch at left and the Glyph on the bench right as second reads; S2 the tag and magnifier centre, the sign upper right; S3 the lectern and folder centre, calendar upper left, paddles lower; S4 the door gliding left to right of frame centre toward the arch; S5 the transom panes then the stamped arch; S6 the two door positions left and right of centre with the calendar between",
+  "negative_space": "the long seafoam wall between doors in S1 and S4; the dark curtain in S3; the blueprint field in S5",
+  "safe_area": "every plate and the door's face live inside y 420 to 1500 for the square; the clerestory and arch top fill y 0 to 420; lino and bench fill y 1500 to 1920 above the caption band",
+  "signature_shot": "S4: the snip and the slide, the tag dropping onto the PG 3 stripe while the door glides through three sun shafts to the front slot under STATEMENT OF INTENT \u00b7 GUIDING PRINCIPLES and blinks once."
+ },
+ "craft_advance": "none beyond episode-local props"
+}
