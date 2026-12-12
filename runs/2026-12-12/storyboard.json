@@ -2,7 +2,7 @@
   "run_date": "2026-12-12",
   "slug": "the-card-stays",
   "title": "The Card Stays",
-  "concept": "Workforce 2100, an independent two-person research site, modeled Alaska's work to 2035. In its Juneau brief (data as of November 2026, reported by the Juneau Empire December 11th) AI could take over 15.9 percent of Juneau's work, about 2,820 jobs' worth, second of Alaska's 30 areas behind Anchorage, but Juneau ranks 17th of 30 on jobs lost in shrinking occupations, because most of that work comes off workers who keep their jobs. Office and admin work shrinks (-532), health care grows (+379). In the main case total jobs grow about 489; in a stress test where new demand replaces only three quarters of the work, Juneau loses about 173. Drawn as a time card on the Juneau waterfront: the card is the job, its hour cells are the work. A brass punch knocks cells out and the card stays in its slot; a ranking rack puts it at slot 2, the header flips to JOBS LOST and the card slides down the rail to slot 17; two separate racks lose and gain cards; a float plane's mail sack brings new cards, full in the main case, three quarters full in the stress test. No person drawn or named, no Capitol, no arrow from office to health care, no 'predicts', and the AI is only ever the punch's work, never a character.",
+  "concept": "Workforce 2100, an independent two-person research site, modeled Alaska's work to 2035. In its Juneau brief (data as of November 2026, reported by the Juneau Empire December 11th) AI could take over 15.9 percent of Juneau's work, about 2,820 jobs' worth, second of Alaska's 30 areas behind Anchorage, but Juneau ranks 17th of 30 on jobs lost in shrinking occupations, because most of that work is spread across workers who keep their jobs. Office and admin work shrinks most (-532), the health care sector grows (+379). In the main case total jobs grow about 489; in a stress test where new demand replaces only three quarters of the work, Juneau loses about 173. Drawn as Juneau's own time card, Punchy, seated in a cedar rack on a snowy float dock in Gastineau Channel: a gunmetal AI punch lifts 8 of its 50 hour cells out as orange plugs and Punchy never leaves its slot. A split-flap board on the freight shed holds two columns, WORK AI TAKES OVER with JUNEAU at row 2 and JOBS LOST IN SHRINKING OCCUPATIONS with JUNEAU at row 17, tied by a graphite line. An office rack dims 2 of 9 slots to dashed outlines while the health care rack's own press prints one new card. A two-up dock shows the main case (8 of 8 holes filled with new work, +489) beside the stress test (6 of 8, -173). No person drawn or named, no Capitol, no path from office to health care, no 'predicts', the punch is mechanical with no face, and counters show a number only once it locks.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
   "total_seconds": 43.84,
@@ -19,10 +19,10 @@
   },
   "signature_shot": 3,
   "palette": "Gastineau midday snow: snow white #EEF2F3, conifer #2E4A3E, manila card #E8CF95, signal orange #FF7A2E (lifted cells only), cedar-silver floats #8C9096, glacier-milk channel #7E9AA3, graphite grid #4A4E5A, office blue #4F6D8F, sea-glass #3E9C86, enamel cream #F2EBDD",
-  "divergence_note": "Against the last films: 12-11 a bright butter-plaster university hall shot one-point with a cobalt door; 12-09 a dark walnut theatre stage with a legal pad; 12-08 a rain harbor channel at water level in umber and pewter. This film is an exterior dusk waterfront in teal-indigo and mauve with a manila card hero and one signal-orange accent, staged as racks and rails with a vertical slide as its signature move. Honest overlaps: 12-08 was also a harbour (that one at water level in rain along moored hulls; here the water is a backdrop behind a dock of racks at dusk); 12-09 used a JobRoute AI exposure figure in a coalition story (a different source, a statewide share, no Juneau brief).",
+  "divergence_note": "Against the last films: 12-11 a bright butter-plaster university hall shot one-point with a cobalt door; 12-09 a dark walnut theatre stage with a legal pad; 12-08 a rain harbor channel at water level in umber and pewter. This film is a bright snowy midday exterior on a float dock in white, conifer and manila with one signal-orange accent, staged as a card rack, a split-flap board and a two-up dock, its signature a tie line drawn between two ranking columns. Honest overlaps: 12-08 was also a harbour (that one at water level in rain along moored hulls; here the water is a bright snowy backdrop behind a float dock); 12-09 used a JobRoute AI exposure figure in a coalition story (a different source, a statewide share, no Juneau brief).",
   "treatment": {
     "title": "The Card Stays",
-    "summary": "Juneau's work is one big manila time card, PUNCHY, its name line reading JUNEAU \u00b7 17,800 JOBS, its body a grid of hour cells that are the town's work hours. It hangs in a wooden card rack on a snow-dusted float dock in Gastineau Channel, seen from the water looking northeast: downtown's roofline and the low girder Douglas bridge across the water, Mount Roberts and Mount Juneau behind under snow. A brass punch knocks hour cells out in uneven clusters (not an even band) and they fall as round orange chips into a heap counted 2,820 JOBS' WORTH OF WORK, while the card stays in its slot. A small unlabelled brass balance on the card's margin tips as cells light, the model's rule drawn as a mechanism. A rack of 30 area cards ranks Alaska: Punchy in slot 2 under ANCHORAGE, the header flips to JOBS LOST IN SHRINKING OCCUPATIONS and Punchy slides down the rail to slot 17. Two different racks: OFFICE AND ADMIN WORK \u00b7 OCCUPATION GROUP lets cards slide out; HEALTH CARE SECTOR takes cards in; no path between. A float plane's mail sack brings new cards in the main case and the counter reads +489; a plain brass lever with a hanging STRESS TEST, NOT A FORECAST tag drops, the sack comes three quarters full and the counter rolls to -173. Button: Punchy in its slot with its holes, the bridge lights clicking on across the channel, the quote WORK, NOT PEOPLE.",
+    "summary": "Juneau's work is one manila time card, PUNCHY, its NAME line reading JUNEAU \u00b7 17,800 JOBS, its body a grid of 50 HOURS OF WORK cells. It sits in a cedar rack on a snow-dusted float dock in Gastineau Channel, seen from the water looking northeast: frame left the low girder Douglas bridge spanning toward downtown, the downtown roofline, Mount Juneau behind centre-left and Mount Roberts right. S1: a mechanical gunmetal AI punch (no face) lifts 8 of the 50 cells out as round orange plugs in two clusters; Punchy watches with curious eyes and NEVER leaves its slot all film; a WORKFORCE 2100 paper source tag is pinned to the rack post. S2: the plugs fill a glass jar whose counter locks on 2,820 as it is said; a split-flap board on the freight shed wall flaps column one, WORK AI TAKES OVER, to ANCHORAGE at row 1 and JUNEAU at row 2. S3 (signature, locked low on the board): column two slides in headed JOBS LOST IN SHRINKING OCCUPATIONS, its rows ripple, a graphite tie line draws from JUNEAU at row 2 and lands with a dot on JUNEAU at row 17. S4 (high, plain): a blue OFFICE AND ADMIN WORK rack dims 2 of 9 slots to dashed outlines with a 2035 tag; across a piling and water a sea-glass HEALTH CARE SECTOR rack's own press prints one new card into 1 new slot in 6. S5: the dock splits into a two-up, left MAIN CASE where a canvas sack fills all 8 holes of a copy of Punchy's grid with sea-glass new work and its counter opens on +489, right a dashed blueprint STRESS TEST, NOT A FORECAST panel switching on with a neutral click, its sack filling 6 of 8 holes and its counter opening on -173. S6: the S1 framing, Punchy in its slot with its 8 holes, the bridge lights clicking on warm white, 15.9% OF THE WORK, then the punch comes to rest and the quote WORK, NOT PEOPLE lands on its words.",
     "judge_reasoning": "Judge reasoning (scorer agent): C has the clearest single idea, the holes are work and the card is the person. Its cutaway is the only beat that draws the checking-and-mistakes rule, its separate racks are the fairest picture of office shrinking and health care growing, and it stays off the Capitol. Its weak points were stale podiums and too many beats; D's fireman's-pole slide fixes the podiums and proves #2 vs #17 in one move, and B's three-quarter mail sack makes the stress test easy to read. Scores: A 6.0 (Capitol setting, robot arm as AI hero, trays to the clinic read as clerks becoming aides), B 6.3 (snips every card breaks c9 scope, health cards summed to +489), C 7.8, D 7.0 (Capitol window, grin reads as reassurance, range bracket misapplies c15)."
   },
   "angle": {
@@ -66,7 +66,7 @@
   },
   "claim_map": {
     "1": [
-      "c4"
+      "c2"
     ],
     "2": [
       "c3"
@@ -118,10 +118,10 @@
       "c14"
     ],
     "18": [
-      "c20"
+      "c3"
     ],
     "19": [
-      "c1"
+      "c20"
     ]
   },
   "hook": {
@@ -134,26 +134,26 @@
   },
   "open_loop": {
     "plant_t": 0.3,
-    "pay_t": 39.04,
+    "pay_t": 42.21,
     "plant_glow_s": 0.5,
     "plant_sfx": "punch",
     "what": "If AI takes 15.9 percent of the work, does Juneau lose 15.9 percent of its jobs? Planted by the punch lifting cells from a card that stays seated; paid by the quote WORK, NOT PEOPLE over the same card, still in its slot"
   },
   "throughline": {
-    "object": "Punchy's first punched hole, rimmed orange",
-    "lands_in_button": "still open on the card in its same slot as the punch rests above",
+    "object": "Punchy's 8 open holes, rimmed orange",
+    "lands_in_button": "still open on Punchy in its same slot under the resting punch",
     "states": [
       {
-        "at_s": 0.0,
-        "state": "T0 punched open in the hook, the card stays seated"
+        "at_s": 2.87,
+        "state": "T0 8 of 50 cells punched open on Punchy in its slot"
       },
       {
-        "at_s": 18.93,
-        "state": "T1 on the card as it slides down the rail to slot 17"
+        "at_s": 28.55,
+        "state": "T1 the same 8 holes on the two-up copies, filled 8 of 8 in the main case against 6 of 8 in the stress test"
       },
       {
         "at_s": 39.04,
-        "state": "T2 still open on the card in its same slot at the button"
+        "state": "T2 open and glowing on Punchy in its slot under the resting punch"
       }
     ]
   },
@@ -199,11 +199,11 @@
         "level": 0.9
       },
       {
-        "at_s": 38.44,
+        "at_s": 41.61,
         "level": 0.35
       },
       {
-        "at_s": 39.54,
+        "at_s": 42.71,
         "level": 1.0
       },
       {
@@ -213,10 +213,10 @@
     ],
     "ambience": "wind",
     "build_steps": 3,
-    "dip_at": 38.54,
+    "dip_at": 41.71,
     "riser_at": 25.24,
-    "silence_at": 38.54,
-    "payoff_at": 39.04,
+    "silence_at": 41.71,
+    "payoff_at": 42.21,
     "button_pattern": "callback",
     "interrupt_at": 33.15,
     "extra_dips": []
@@ -405,22 +405,22 @@
       "offset": 0.0,
       "vo": "By 2035, A I could take over fifteen point nine percent of Juneau's work, in Workforce 2100's model.",
       "phrase": "By 2035, A I",
-      "shows": "a steel AI punch with a small AI die on its head, its own gunmetal material drops in over PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind, a plate reads JUNEAU \u00b7 17,800 JOBS",
+      "shows": "a steel AI punch with a small AI die on its head, its own gunmetal material drops in over PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind, a plate reads JUNEAU \u00b7 BY 2035",
       "sfx": "punch",
-      "means": "juneau \u00b7 17,800 jobs",
+      "means": "juneau \u00b7 by 2035",
       "rehook": "",
       "draw": {
         "subject": "a steel AI punch with a small AI die on its head, its own gunmetal material",
-        "action": "drops in over PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind",
+        "action": "drops in over PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind",
         "emotion": "curious",
-        "annotation": "JUNEAU \u00b7 17,800 JOBS"
+        "annotation": "JUNEAU \u00b7 BY 2035"
       },
       "plate_at": "lower-third",
       "claims": [
-        "c4"
+        "c2"
       ],
       "choreo": {
-        "primary": "a steel AI punch with a small AI die on its head, its own gunmetal material drops in over PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind, a plate reads JUNEAU \u00b7 17,800 JOBS",
+        "primary": "a steel AI punch with a small AI die on its head, its own gunmetal material drops in over PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind, a plate reads JUNEAU \u00b7 BY 2035",
         "reaction": "the plug spins in the punch's jaw",
         "ambient": "harbour wind, water lapping on a float, a far gull"
       },
@@ -510,13 +510,13 @@
       "offset": 0.0,
       "vo": "That's two thousand eight hundred twenty jobs' worth of work, second of Alaska's thirty areas.",
       "phrase": "That's two thousand eight",
-      "shows": "the eight orange plugs tumble down into a glass jar on the dock whose counter window stays blank while it fills, then locks and shows its number, a plate reads 2,820 JOBS' WORTH OF WORK",
+      "shows": "the eight orange plugs tumble down into a glass jar on the dock whose counter window stays blank for the first half second, then locks on its number as the narrator says it while the jar keeps filling, a plate reads 2,820 JOBS' WORTH OF WORK",
       "sfx": "glass",
       "means": "2,820 jobs' worth of work",
       "rehook": "",
       "draw": {
         "subject": "the eight orange plugs",
-        "action": "tumble down into a glass jar on the dock whose counter window stays blank while it fills, then locks and shows its number",
+        "action": "tumble down into a glass jar on the dock whose counter window stays blank for the first half second, then locks on its number as the narrator says it while the jar keeps filling",
         "emotion": "curious",
         "annotation": "2,820 JOBS' WORTH OF WORK"
       },
@@ -525,7 +525,7 @@
         "c2"
       ],
       "choreo": {
-        "primary": "the eight orange plugs tumble down into a glass jar on the dock whose counter window stays blank while it fills, then locks and shows its number, a plate reads 2,820 JOBS' WORTH OF WORK",
+        "primary": "the eight orange plugs tumble down into a glass jar on the dock whose counter window stays blank for the first half second, then locks on its number as the narrator says it while the jar keeps filling, a plate reads 2,820 JOBS' WORTH OF WORK",
         "reaction": "the jar's lid rattles as it seats",
         "ambient": "the shed's wind, a far gull"
       },
@@ -1001,13 +1001,48 @@
       "offset": 0.0,
       "vo": "Workforce 2100 calls that fifteen point nine percent work, not people.",
       "phrase": "Workforce 2100 calls that",
-      "shows": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel sits in its slot exactly as in the first shot, its 8 open holes glowing, while the Douglas bridge's lights click on one by one across the water, a plate reads \"WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
+      "shows": "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel sits in its slot exactly as in the first shot, 8 of 50 cells open and glowing, while the Douglas bridge's lights click on one by one across the water, a plate reads 15.9% OF THE WORK",
       "sfx": "shimmer",
+      "means": "15.9% of the work",
+      "rehook": "",
+      "draw": {
+        "subject": "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel",
+        "action": "sits in its slot exactly as in the first shot, 8 of 50 cells open and glowing, while the Douglas bridge's lights click on one by one across the water",
+        "emotion": "steady",
+        "annotation": "15.9% OF THE WORK"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel sits in its slot exactly as in the first shot, 8 of 50 cells open and glowing, while the Douglas bridge's lights click on one by one across the water, a plate reads 15.9% OF THE WORK",
+        "reaction": "the bridge lights' reflections shimmer",
+        "ambient": "harbour wind, the bridge lights' hum"
+      },
+      "t": "39.040-42.210",
+      "key": 18
+    },
+    {
+      "id": 19,
+      "shot": 6,
+      "at_s": 42.21,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 3.17
+      },
+      "offset": 3.17,
+      "vo": "Workforce 2100 calls that fifteen point nine percent work, not people.",
+      "phrase": "work, not people.",
+      "shows": "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel blinks its stamp-box eyes as the AI punch comes to rest on the rack's top rail just right of its top corner, the punch's long shadow raking left across the card's top edge, a plate reads \"WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
+      "sfx": "click",
       "means": "\"work, not people\" \u00b7 workforce 2100",
       "rehook": "",
       "draw": {
-        "subject": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel",
-        "action": "sits in its slot exactly as in the first shot, its 8 open holes glowing, while the Douglas bridge's lights click on one by one across the water",
+        "subject": "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel",
+        "action": "blinks its stamp-box eyes as the AI punch comes to rest on the rack's top rail just right of its top corner, the punch's long shadow raking left across the card's top edge",
         "emotion": "steady",
         "annotation": "\"WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100"
       },
@@ -1016,46 +1051,11 @@
         "c20"
       ],
       "choreo": {
-        "primary": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel sits in its slot exactly as in the first shot, its 8 open holes glowing, while the Douglas bridge's lights click on one by one across the water, a plate reads \"WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
-        "reaction": "the bridge lights' reflections shimmer",
-        "ambient": "harbour wind, the bridge lights' hum"
-      },
-      "t": "39.040-43.470",
-      "key": 18
-    },
-    {
-      "id": 19,
-      "shot": 6,
-      "at_s": 43.47,
-      "vo_line": 5,
-      "anchor": {
-        "vo_line": 5,
-        "fraction": 0.0,
-        "offset": 4.43
-      },
-      "offset": 4.43,
-      "vo": "Workforce 2100 calls that fifteen point nine percent work, not people.",
-      "phrase": "people.",
-      "shows": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel blinks its stamp-box eyes as the AI punch settles to rest on the rack's top rail above it, the punch's shadow lying on Punchy's top edge, a plate reads WORKFORCE 2100 \u00b7 JUNEAU BRIEF",
-      "sfx": "click",
-      "means": "workforce 2100 \u00b7 juneau brief",
-      "rehook": "",
-      "draw": {
-        "subject": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel",
-        "action": "blinks its stamp-box eyes as the AI punch settles to rest on the rack's top rail above it, the punch's shadow lying on Punchy's top edge",
-        "emotion": "steady",
-        "annotation": "WORKFORCE 2100 \u00b7 JUNEAU BRIEF"
-      },
-      "plate_at": "lower-third",
-      "claims": [
-        "c1"
-      ],
-      "choreo": {
-        "primary": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel blinks its stamp-box eyes as the AI punch settles to rest on the rack's top rail above it, the punch's shadow lying on Punchy's top edge, a plate reads WORKFORCE 2100 \u00b7 JUNEAU BRIEF",
+        "primary": "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel blinks its stamp-box eyes as the AI punch comes to rest on the rack's top rail just right of its top corner, the punch's long shadow raking left across the card's top edge, a plate reads \"WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
         "reaction": "the punch's die glints",
         "ambient": "harbour wind, the bridge lights' hum"
       },
-      "t": "43.470-43.840",
+      "t": "42.210-43.840",
       "key": 19
     }
   ]

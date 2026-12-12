@@ -17,13 +17,13 @@ OUT = ROOT / "out" / "dispatch"
 LINES = base.LINES
 
 W = lambda w, n=1: (w, n)
-CARD = "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU · 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel"
+CARD = "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes the printed IN and OUT stamp boxes, its body a grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel"
 PUNCH = "a steel AI punch with a small AI die on its head, its own gunmetal material"
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "punch", PUNCH,
   "drops in over " + CARD + " and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind",
-  "curious", "JUNEAU · 17,800 JOBS", "the plug spins in the punch's jaw", ""),
+  "curious", "JUNEAU · BY 2035", "the plug spins in the punch's jaw", ""),
  (2, 0, W("fifteen"), "pop", "the AI punch",
   "hops across Punchy's grid lifting plugs out in two uneven clusters until 8 of 50 cells are open, orange rims glowing",
   "curious", "15.9% OF THE WORK", "Punchy's stamp-box eyes follow each plug", ""),
@@ -31,7 +31,7 @@ B = [
   "is pinned to the rack's corner post with a tack and swings once, a smaller NOT A STATE FORECAST slip pinned under it",
   "steady", "WORKFORCE 2100 · AN INDEPENDENT MODEL", "the tag's twine sways in the wind", ""),
  (4, 1, 0.0, "glass", "the eight orange plugs",
-  "tumble down into a glass jar on the dock whose counter window stays blank while it fills, then locks and shows its number",
+  "tumble down into a glass jar on the dock whose counter window stays blank for the first half second, then locks on its number as the narrator says it while the jar keeps filling",
   "curious", "2,820 JOBS' WORTH OF WORK", "the jar's lid rattles as it seats", ""),
  (5, 1, W("second"), "flap", "a split-flap board on the freight shed wall beside the dock, column one headed WORK AI TAKES OVER",
   "flaps its rows through and stops with ANCHORAGE at row 1 and a manila JUNEAU tab at row 2",
@@ -74,18 +74,18 @@ B = [
   "opens its window on −173 with a dull clunk",
   "steady", "−173 JOBS · STRESS TEST", "the counter's shutter judders", ""),
  (18, 5, 0.0, "shimmer", CARD,
-  "sits in its slot exactly as in the first shot, its 8 open holes glowing, while the Douglas bridge's lights click on one by one across the water",
-  "steady", "\"WORK, NOT PEOPLE\" · WORKFORCE 2100", "the bridge lights' reflections shimmer", ""),
- (19, 5, W("people"), "click", CARD,
-  "blinks its stamp-box eyes as the AI punch settles to rest on the rack's top rail above it, the punch's shadow lying on Punchy's top edge",
-  "steady", "WORKFORCE 2100 · JUNEAU BRIEF", "the punch's die glints", ""),
+  "sits in its slot exactly as in the first shot, 8 of 50 cells open and glowing, while the Douglas bridge's lights click on one by one across the water",
+  "steady", "15.9% OF THE WORK", "the bridge lights' reflections shimmer", ""),
+ (19, 5, W("work"), "click", CARD,
+  "blinks its stamp-box eyes as the AI punch comes to rest on the rack's top rail just right of its top corner, the punch's long shadow raking left across the card's top edge",
+  "steady", "\"WORK, NOT PEOPLE\" · WORKFORCE 2100", "the punch's die glints", ""),
 ]
 
 PLATE_AT = {i: "lower-third" for i in range(1, 40)}
 PLATE_AT.update({3: "on-object", 5: "on-object", 7: "on-object", 10: "on-object", 11: "on-object", 14: "on-object", 15: "on-object", 17: "on-object"})
-CLAIM_MAP = {1: ["c4"], 2: ["c3"], 3: ["c1"], 4: ["c2"], 5: ["c5"], 6: ["c23"], 7: ["c19"], 8: ["narration"], 9: ["c19"],
+CLAIM_MAP = {1: ["c2"], 2: ["c3"], 3: ["c1"], 4: ["c2"], 5: ["c5"], 6: ["c23"], 7: ["c19"], 8: ["narration"], 9: ["c19"],
              10: ["c10"], 11: ["c13"], 12: ["c8"], 13: ["c8", "c14"], 14: ["c8"], 15: ["c14"], 16: ["c14"], 17: ["c14"],
-             18: ["c20"], 19: ["c1"]}
+             18: ["c3"], 19: ["c20"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
@@ -125,9 +125,9 @@ PALETTE = ("Gastineau midday snow: snow white #EEF2F3, conifer #2E4A3E, manila c
 def BOARD_HEAD(b_at, end, ad, tr):
     return {
         "run_date": "2026-12-12", "slug": "the-card-stays", "title": "The Card Stays",
-        "concept": ("Workforce 2100, an independent two-person research site, modeled Alaska's work to 2035. In its Juneau brief (data as of November 2026, reported by the Juneau Empire December 11th) AI could take over 15.9 percent of Juneau's work, about 2,820 jobs' worth, second of Alaska's 30 areas behind Anchorage, but Juneau ranks 17th of 30 on jobs lost in shrinking occupations, because most of that work comes off workers who keep their jobs. Office and admin work shrinks (-532), health care grows (+379). In the main case total jobs grow about 489; in a stress test where new demand replaces only three quarters of the work, Juneau loses about 173. "
-                    "Drawn as a time card on the Juneau waterfront: the card is the job, its hour cells are the work. A brass punch knocks cells out and the card stays in its slot; a ranking rack puts it at slot 2, the header flips to JOBS LOST and the card slides down the rail to slot 17; two separate racks lose and gain cards; a float plane's mail sack brings new cards, full in the main case, three quarters full in the stress test. "
-                    "No person drawn or named, no Capitol, no arrow from office to health care, no 'predicts', and the AI is only ever the punch's work, never a character."),
+        "concept": ("Workforce 2100, an independent two-person research site, modeled Alaska's work to 2035. In its Juneau brief (data as of November 2026, reported by the Juneau Empire December 11th) AI could take over 15.9 percent of Juneau's work, about 2,820 jobs' worth, second of Alaska's 30 areas behind Anchorage, but Juneau ranks 17th of 30 on jobs lost in shrinking occupations, because most of that work is spread across workers who keep their jobs. Office and admin work shrinks most (-532), the health care sector grows (+379). In the main case total jobs grow about 489; in a stress test where new demand replaces only three quarters of the work, Juneau loses about 173. "
+                    "Drawn as Juneau's own time card, Punchy, seated in a cedar rack on a snowy float dock in Gastineau Channel: a gunmetal AI punch lifts 8 of its 50 hour cells out as orange plugs and Punchy never leaves its slot. A split-flap board on the freight shed holds two columns, WORK AI TAKES OVER with JUNEAU at row 2 and JOBS LOST IN SHRINKING OCCUPATIONS with JUNEAU at row 17, tied by a graphite line. An office rack dims 2 of 9 slots to dashed outlines while the health care rack's own press prints one new card. A two-up dock shows the main case (8 of 8 holes filled with new work, +489) beside the stress test (6 of 8, -173). "
+                    "No person drawn or named, no Capitol, no path from office to health care, no 'predicts', the punch is mechanical with no face, and counters show a number only once it locks."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end, 2),
         "fingerprint": {"pov": "instrument-screen", "motion_vector": "assemble-build", "hero_treatment": "instrument-as-subject", "layout": "fullbleed-split",
                         "register": "time-card-rack-on-a-snowy-float-dock", "palette": PALETTE, "camera_strategy": "crane-down-then-locked-board",
@@ -136,8 +136,8 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "signature_shot": 3,
         "palette": PALETTE,
         "divergence_note": ("Against the last films: 12-11 a bright butter-plaster university hall shot one-point with a cobalt door; 12-09 a dark walnut theatre stage with a legal pad; 12-08 a rain harbor channel at water level in umber and pewter. "
-                            "This film is an exterior dusk waterfront in teal-indigo and mauve with a manila card hero and one signal-orange accent, staged as racks and rails with a vertical slide as its signature move. "
-                            "Honest overlaps: 12-08 was also a harbour (that one at water level in rain along moored hulls; here the water is a backdrop behind a dock of racks at dusk); 12-09 used a JobRoute AI exposure figure in a coalition story (a different source, a statewide share, no Juneau brief)."),
+                            "This film is a bright snowy midday exterior on a float dock in white, conifer and manila with one signal-orange accent, staged as a card rack, a split-flap board and a two-up dock, its signature a tie line drawn between two ranking columns. "
+                            "Honest overlaps: 12-08 was also a harbour (that one at water level in rain along moored hulls; here the water is a bright snowy backdrop behind a float dock); 12-09 used a JobRoute AI exposure figure in a coalition story (a different source, a statewide share, no Juneau brief)."),
         "treatment": {"title": "The Card Stays", "summary": ad["treatment"], "judge_reasoning": tr[2] if len(tr) > 2 else ""},
         "angle": json.loads((OUT / "angle.json").read_text()),
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
@@ -145,23 +145,23 @@ def BOARD_HEAD(b_at, end, ad, tr):
                  "frame1": "Bright snowy midday on a float dock in Gastineau Channel, downtown Juneau and the snowy peaks behind: a steel AI punch lifts the first orange plug out of Juneau's manila time card while the card watches with curious eyes and stays seated, the headline burned in",
                  "headline": "15.9% OF THE WORK, NOT THE JOBS", "motion_by_s": 0.3,
                  "loopback": "Frame 1 is the AI punch over Punchy in its dock slot; the last shot is the same framing with Punchy still in its slot and the punch resting on the rail above it, its shadow on the card, so the cut back to frame 1 reads as the next stroke."},
-        "open_loop": {"plant_t": round(b_at(1) + 0.3, 3), "pay_t": b_at(18), "plant_glow_s": 0.5, "plant_sfx": "punch",
+        "open_loop": {"plant_t": round(b_at(1) + 0.3, 3), "pay_t": b_at(19), "plant_glow_s": 0.5, "plant_sfx": "punch",
                       "what": "If AI takes 15.9 percent of the work, does Juneau lose 15.9 percent of its jobs? Planted by the punch lifting cells from a card that stays seated; paid by the quote WORK, NOT PEOPLE over the same card, still in its slot"},
-        "throughline": {"object": "Punchy's first punched hole, rimmed orange", "lands_in_button": "still open on the card in its same slot as the punch rests above",
+        "throughline": {"object": "Punchy's 8 open holes, rimmed orange", "lands_in_button": "still open on Punchy in its same slot under the resting punch",
                         "states": [
-                            {"at_s": b_at(1), "state": "T0 punched open in the hook, the card stays seated"},
-                            {"at_s": b_at(9), "state": "T1 on the card as it slides down the rail to slot 17"},
-                            {"at_s": b_at(18), "state": "T2 still open on the card in its same slot at the button"}]},
+                            {"at_s": b_at(2), "state": "T0 8 of 50 cells punched open on Punchy in its slot"},
+                            {"at_s": b_at(13), "state": "T1 the same 8 holes on the two-up copies, filled 8 of 8 in the main case against 6 of 8 in the stress test"},
+                            {"at_s": b_at(18), "state": "T2 open and glowing on Punchy in its slot under the resting punch"}]},
         "reveals": [
             {"t": b_at(15), "type": "build-on", "what": "the second panel builds on beside the first, the same card in the stress test case", "hold_s": 0.6}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 1, "offset": 0.0, "level": 0.9}, {"line": 2, "offset": 0.0, "level": 1.05},
             {"line": 3, "offset": 0.0, "level": 1.0}, {"line": 4, "offset": 0.0, "level": 1.1}, {"line": 5, "offset": 0.0, "level": 0.9},
-            {"at_s": round(b_at(18) - 0.6, 3), "level": 0.35}, {"at_s": round(b_at(18) + 0.5, 3), "level": 1.0},
+            {"at_s": round(b_at(19) - 0.6, 3), "level": 0.35}, {"at_s": round(b_at(19) + 0.5, 3), "level": 1.0},
             {"from_end": 0.4, "level": 0.0}],
             "ambience": "wind",
-            "build_steps": 3, "dip_at": round(b_at(18) - 0.5, 3), "riser_at": round(b_at(12), 3), "silence_at": round(b_at(18) - 0.5, 3),
-            "payoff_at": b_at(18), "button_pattern": "callback", "interrupt_at": b_at(15), "extra_dips": []},
+            "build_steps": 3, "dip_at": round(b_at(19) - 0.5, 3), "riser_at": round(b_at(12), 3), "silence_at": round(b_at(19) - 0.5, 3),
+            "payoff_at": b_at(19), "button_pattern": "callback", "interrupt_at": b_at(15), "extra_dips": []},
     }
 
 

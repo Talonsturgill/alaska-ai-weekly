@@ -121,7 +121,7 @@
    "on_screen": "OFFICE AND ADMIN · 2,390 JOBS · −532 BY 2035",
    "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
    "second_source": null,
-   "verbatim_source": "table row: \"Office and administrative support\t2,390\t30%\t93%\t−22.3%\t−532\t−589\"",
+   "verbatim_source": "table row: \"Office and administrative support\t2,390\t30%\t93%\t−22.3%\t−532\t−589\"; largest net loss in the occupation table (next: Retail and sales −153, Education −119, Business and finance −52)",
    "requires": [
     "net change to 2035 in the main case"
    ]
