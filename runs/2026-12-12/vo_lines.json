@@ -1,0 +1,43 @@
+{
+  "total": 43.84,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "By 2035, A I could take over fifteen point nine percent of Juneau's work, in Workforce 2100's model.",
+      "start": 0.0,
+      "end": 7.76
+    },
+    {
+      "idx": 1,
+      "text": "That's two thousand eight hundred twenty jobs' worth of work, second of Alaska's thirty areas.",
+      "start": 8.34,
+      "end": 13.92
+    },
+    {
+      "idx": 2,
+      "text": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
+      "start": 14.46,
+      "end": 20.22
+    },
+    {
+      "idx": 3,
+      "text": "Office and admin work shrinks most. The health care sector grows.",
+      "start": 20.7,
+      "end": 24.42
+    },
+    {
+      "idx": 4,
+      "text": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+      "start": 25.24,
+      "end": 38.28
+    },
+    {
+      "idx": 5,
+      "text": "Workforce 2100 calls that fifteen point nine percent work, not people.",
+      "start": 39.04,
+      "end": 43.84
+    }
+  ]
+}

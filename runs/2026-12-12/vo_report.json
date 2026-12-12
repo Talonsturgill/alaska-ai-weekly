@@ -1,0 +1,102 @@
+{
+ "backend": "gemini-tts",
+ "model": "gemini-3.1-flash-tts-preview",
+ "voice": "Sulafat",
+ "take": 0,
+ "takes": 3,
+ "soundcheck": {
+  "pass": true,
+  "score": 0.977,
+  "heard": "By 2035, AI could take over 15.9% of Juno's work in Workforce 2100's model. That's 2,820 jobs worth of work, second of Alaska's 30 areas. But most comes off jobs that stay. On shrinking jobs, Juno ranks 17th. Office and admin work shrinks most. The healthcare sector grows. In the main case, new demand replaces the work AI takes and Juno gains about 489 jobs. In a stress test where it replaces only three quarters, Juno loses about 173. Workforce 2100 calls that 15.9% work, not people.",
+  "checks": {
+   "word_accuracy": {
+    "wer": 0.047,
+    "pass": true
+   },
+   "no_leak": {
+    "leaked": [],
+    "pass": true
+   },
+   "expressive": {
+    "pitch_std_semitones": 6.57,
+    "voiced_frac": 0.61,
+    "pass": true
+   },
+   "duration": {
+    "seconds": 44.2,
+    "pass": true
+   },
+   "loudness": {
+    "lufs": null,
+    "pass": true
+   }
+  },
+  "diagnosis": "clean"
+ },
+ "prompt_repairs": [
+  "pronunciation guide injected into the notes (2 entries)"
+ ],
+ "runtime_warning": null,
+ "gap_share": {
+  "min_gap_s": 0.35,
+  "gaps": 15,
+  "seconds": 8.42,
+  "runtime_s": 43.84,
+  "share": 0.1921,
+  "aim": 0.15,
+  "over_aim": true,
+  "longest_s": 0.82
+ },
+ "all_reports": [
+  {
+   "pass": false,
+   "score": 0.958,
+   "diagnosis": "WORDS: WER 0.084 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are directed names, run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+  },
+  {
+   "pass": false,
+   "score": 0.958,
+   "diagnosis": "WORDS: WER 0.084 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are directed names, run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+  },
+  {
+   "pass": false,
+   "score": 0.958,
+   "diagnosis": "WORDS: WER 0.084 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are directed names, run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+  }
+ ],
+ "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+ "license": "Google Gemini API preset voice (per-use billing)",
+ "soundcheck_original": {
+  "pass": false,
+  "score": 0.958,
+  "heard": "By 2035, AI could take over 15.9% of Juno's work in workforce 2100's model. That's 2,820 jobs worth of work, second of Alaska's 30 areas. But most comes off jobs that stay. On shrinking jobs, Juno ranks 17th. Office and admin work shrinks most. The healthcare sector grows. In the main case, new demand replaces the work AI takes and Juno gains about 489 jobs. In a stress test where it replaces only three quarters, Juno loses about 173. Workforce 2100 calls that 15.9% work, not people.",
+  "checks": {
+   "word_accuracy": {
+    "wer": 0.084,
+    "pass": false
+   },
+   "no_leak": {
+    "leaked": [],
+    "pass": true
+   },
+   "expressive": {
+    "pitch_std_semitones": 6.57,
+    "voiced_frac": 0.61,
+    "pass": true
+   },
+   "duration": {
+    "seconds": 44.2,
+    "pass": true
+   },
+   "loudness": {
+    "lufs": null,
+    "pass": true
+   }
+  },
+  "diagnosis": "WORDS: WER 0.084 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are directed names, run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1.",
+  "seconds": 44.2,
+  "in_target_band": true,
+  "selection": "in the 40-45s band, best quality of 2 in-band take(s)"
+ },
+ "soundcheck_note": "re-scored the kept take after adding the vo_direction heard map Juneau->Juno (Whisper's spelling; the voice says Juneau)"
+}

@@ -1,0 +1,84 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: curious and precise, warm and plainspoken, a neighbor correcting how one number is heard; not reassurance and not alarm, never a verdict on A I. Open with a forward, curious lean on fifteen point nine percent, A I said as the letters, Workforce twenty-one hundred said that way. Drop to an even, exact read on the two thousand eight hundred twenty, leaning on second. The turn is brightest: jobs that stay, the short pause, then seventeenth landed as the discovery. Step to a plain, honest middle on office and admin shrinking, no softening. Settle grounded and a little slower on the two cases: gains four hundred eighty-nine said cleanly, the short pause, then the stress test said just as plainly, loses a hundred seventy-three, the fair case and not a warning. Close warm and clear with a half-smile on work, not people. Pace: brisk, about one hundred and seventy words a minute, about forty-three seconds; two short pauses only, keep them short.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host gently correcting how her neighbors heard one number. Curious and precise, neither reassurance nor alarm, never a verdict on A I. A I is always said as the two letters, and Workforce 2100 is always said Workforce twenty-one hundred. Open with a forward, curious lean and let fifteen point nine percent land clearly. Step down to an even, exact read on the jobs' worth of work, leaning on second. Then the turn, the brightest line: jobs that stay, the short pause, and seventeenth landed as a small discovery. Read the office and admin line plain and honest, shrinks said straight, grows answering lightly. Settle grounded and a little slower on the two cases: gains about four hundred eighty-nine said cleanly, the short pause, then the stress test said just as plainly, the fair case, not a warning. Close warm and clear with a quiet half-smile, landing on work, not people.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {
+  "Workforce 2100": "Workforce twenty-one hundred",
+  "A I": "the letters A I"
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "By 2035, A I could take over fifteen point nine percent of Juneau's work, in Workforce 2100's model.",
+   "intent": "hook",
+   "emphasis": "work",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Number-first hook with a curious forward lean; the weight goes on work, not the figure alone, so the correction the piece makes is planted from the first line; no tag, since a line-initial cue risks being spoken."
+  },
+  {
+   "idx": 1,
+   "text": "That's two thousand eight hundred twenty jobs' worth of work, second of Alaska's thirty areas.",
+   "intent": "stat",
+   "emphasis": "second",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "A clear step down from the hook to an even, exact read; the number lands unhurried and second is the setup for seventeenth two lines on."
+  },
+  {
+   "idx": 2,
+   "text": "But most comes off jobs that stay. [short pause] On shrinking jobs, Juneau ranks seventeenth.",
+   "intent": "reveal",
+   "emphasis": "seventeenth",
+   "energy": 4,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The line I most want to land: the turn of the piece, energy back up from the stat, one mid-line breath after stay so seventeenth arrives as the discovery against second."
+  },
+  {
+   "idx": 3,
+   "text": "Office and admin work shrinks most. The health care sector grows.",
+   "intent": "setup",
+   "emphasis": "shrinks",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Plain and honest, a notch under the reveal; shrinks said straight so the read is not reassurance, grows answering lightly."
+  },
+  {
+   "idx": 4,
+   "text": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. [short pause] In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+   "intent": "stakes",
+   "emphasis": "loses",
+   "energy": 2,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "Grounded and a little slower, both numbers landed cleanly; the mid-line pause separates the two cases so the stress test is heard as the fair case, said evenly, not as alarm."
+  },
+  {
+   "idx": 5,
+   "text": "Workforce 2100 calls that fifteen point nine percent work, not people.",
+   "intent": "button",
+   "emphasis": "people",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Lifted warm and clear from the settled stakes line, a quiet half-smile carried in the notes rather than a [wry] tag, landing the correction on people."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, like a public-radio host gently correcting how her neighbors heard one number. Curious and precise, neither reassurance nor alarm, never a verdict on A I. A I is always said as the two letters, and Workforce 2100 is always said Workforce twenty-one hundred. Open with a forward, curious lean and let fifteen point nine percent land clearly. Step down to an even, exact read on the jobs' worth of work, leaning on second. Then the turn, the brightest line: jobs that stay, the short pause, and seventeenth landed as a small discovery. Read the office and admin line plain and honest, shrinks said straight, grows answering lightly. Settle grounded and a little slower on the two cases: gains about four hundred eighty-nine said cleanly, the short pause, then the stress test said just as plainly, the fair case, not a warning. Close warm and clear with a quiet half-smile, landing on work, not people.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nBy 2035, A I could take over fifteen point nine percent of Juneau's work, in Workforce 2100's model.\nThat's two thousand eight hundred twenty jobs' worth of work, second of Alaska's thirty areas.\nBut most comes off jobs that stay. [short pause] On shrinking jobs, Juneau ranks seventeenth.\nOffice and admin work shrinks most. The health care sector grows.\nIn the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. [short pause] In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.\nWorkforce 2100 calls that fifteen point nine percent work, not people.",
+ "heard": {
+  "Juneau": [
+   "Juno"
+  ],
+  "Juneau's": [
+   "Juno's"
+  ]
+ }
+}

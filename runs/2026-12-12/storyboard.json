@@ -5,24 +5,24 @@
   "concept": "Workforce 2100, an independent two-person research site, modeled Alaska's work to 2035. In its Juneau brief (data as of November 2026, reported by the Juneau Empire December 11th) AI could take over 15.9 percent of Juneau's work, about 2,820 jobs' worth, second of Alaska's 30 areas behind Anchorage, but Juneau ranks 17th of 30 on jobs lost in shrinking occupations, because most of that work comes off workers who keep their jobs. Office and admin work shrinks (-532), health care grows (+379). In the main case total jobs grow about 489; in a stress test where new demand replaces only three quarters of the work, Juneau loses about 173. Drawn as a time card on the Juneau waterfront: the card is the job, its hour cells are the work. A brass punch knocks cells out and the card stays in its slot; a ranking rack puts it at slot 2, the header flips to JOBS LOST and the card slides down the rail to slot 17; two separate racks lose and gain cards; a float plane's mail sack brings new cards, full in the main case, three quarters full in the stress test. No person drawn or named, no Capitol, no arrow from office to health care, no 'predicts', and the AI is only ever the punch's work, never a character.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
-  "total_seconds": 47.9,
+  "total_seconds": 43.84,
   "fingerprint": {
-    "pov": "eye-level-immersive",
-    "motion_vector": "vertical-descent",
+    "pov": "instrument-screen",
+    "motion_vector": "assemble-build",
     "hero_treatment": "instrument-as-subject",
-    "layout": "stacked-layers",
-    "register": "time-card-rack-on-a-dusk-waterfront",
-    "palette": "Gastineau dusk: indigo zenith #1E3A52, mauve horizon #7A6A8E, alpenglow salmon #E89A7A, conifer slopes #24403A, channel petrol #2C4E63, umber dock #5B4636, manila card #E8CF95, signal orange #FF7A2E (holes and chips only), lamplight amber #FFD9A0, sea-glass #3E9C86, enamel cream #F2EBDD",
-    "camera_strategy": "crane-down-then-rail-tilt",
-    "light_story": "warm amber dock lamplight from frame left inside a clear teal dusk, golden alpenglow on the peaks fading to lamps-on at the button",
-    "metaphor": "a job as a time card and its work as the hour cells punched out of it; a ranking as slots in a rack; new demand as cards flown in by mail sack"
+    "layout": "fullbleed-split",
+    "register": "time-card-rack-on-a-snowy-float-dock",
+    "palette": "Gastineau midday snow: snow white #EEF2F3, conifer #2E4A3E, manila card #E8CF95, signal orange #FF7A2E (lifted cells only), cedar-silver floats #8C9096, glacier-milk channel #7E9AA3, graphite grid #4A4E5A, office blue #4F6D8F, sea-glass #3E9C86, enamel cream #F2EBDD",
+    "camera_strategy": "crane-down-then-locked-board",
+    "light_story": "a bright, clear snowy midday with a low warm golden sun from frame right, the bridge lights clicking on at the button",
+    "metaphor": "a town's work as the hour cells on one time card, lifted out by a punch while the card stays; two rankings as two split-flap columns tied by a line; new demand as new cells poured into the holes"
   },
   "signature_shot": 3,
-  "palette": "Gastineau dusk: indigo zenith #1E3A52, mauve horizon #7A6A8E, alpenglow salmon #E89A7A, conifer slopes #24403A, channel petrol #2C4E63, umber dock #5B4636, manila card #E8CF95, signal orange #FF7A2E (holes and chips only), lamplight amber #FFD9A0, sea-glass #3E9C86, enamel cream #F2EBDD",
+  "palette": "Gastineau midday snow: snow white #EEF2F3, conifer #2E4A3E, manila card #E8CF95, signal orange #FF7A2E (lifted cells only), cedar-silver floats #8C9096, glacier-milk channel #7E9AA3, graphite grid #4A4E5A, office blue #4F6D8F, sea-glass #3E9C86, enamel cream #F2EBDD",
   "divergence_note": "Against the last films: 12-11 a bright butter-plaster university hall shot one-point with a cobalt door; 12-09 a dark walnut theatre stage with a legal pad; 12-08 a rain harbor channel at water level in umber and pewter. This film is an exterior dusk waterfront in teal-indigo and mauve with a manila card hero and one signal-orange accent, staged as racks and rails with a vertical slide as its signature move. Honest overlaps: 12-08 was also a harbour (that one at water level in rain along moored hulls; here the water is a backdrop behind a dock of racks at dusk); 12-09 used a JobRoute AI exposure figure in a coalition story (a different source, a statewide share, no Juneau brief).",
   "treatment": {
     "title": "The Card Stays",
-    "summary": "Every Juneau job is a time card in a big wooden rack on the Juneau waterfront at dusk, Gastineau Channel behind it, Mount Juneau and Mount Roberts above, the Douglas bridge low across the water and a float plane at the dock. The hero, PUNCHY, a manila time card with a face (eyes in its header band, its body a grid of hour cells), gets punched: a brass punch knocks hour cells out of its grid and they fall as orange confetti into a heap counted 2,820 JOBS' WORTH OF WORK, while Punchy stays in its slot. A cutaway opens the grid: only cells where AI COST + CHECKING + MISTAKES < WAGE light and punch. Then a rack of 30 slots ranks Alaska's areas: Punchy in slot 2 under Anchorage, the label flips to JOBS LOST and Punchy slides down the rack's rail like a fireman's pole to slot 17. Two separate racks: OFFICE AND ADMIN (work) loses cards, HEALTH CARE (sector) gains them, no path between. A counter reads +489 MAIN CASE as the float plane brings a mail sack of new cards; in the turn the sack arrives three quarters full, STRESS TEST, NOT A FORECAST, and the counter rolls to -173. Button: Punchy back in its slot with holes, the quote THIS IS WORK, NOT PEOPLE.",
+    "summary": "Juneau's work is one big manila time card, PUNCHY, its name line reading JUNEAU \u00b7 17,800 JOBS, its body a grid of hour cells that are the town's work hours. It hangs in a wooden card rack on a snow-dusted float dock in Gastineau Channel, seen from the water looking northeast: downtown's roofline and the low girder Douglas bridge across the water, Mount Roberts and Mount Juneau behind under snow. A brass punch knocks hour cells out in uneven clusters (not an even band) and they fall as round orange chips into a heap counted 2,820 JOBS' WORTH OF WORK, while the card stays in its slot. A small unlabelled brass balance on the card's margin tips as cells light, the model's rule drawn as a mechanism. A rack of 30 area cards ranks Alaska: Punchy in slot 2 under ANCHORAGE, the header flips to JOBS LOST IN SHRINKING OCCUPATIONS and Punchy slides down the rail to slot 17. Two different racks: OFFICE AND ADMIN WORK \u00b7 OCCUPATION GROUP lets cards slide out; HEALTH CARE SECTOR takes cards in; no path between. A float plane's mail sack brings new cards in the main case and the counter reads +489; a plain brass lever with a hanging STRESS TEST, NOT A FORECAST tag drops, the sack comes three quarters full and the counter rolls to -173. Button: Punchy in its slot with its holes, the bridge lights clicking on across the channel, the quote WORK, NOT PEOPLE.",
     "judge_reasoning": "Judge reasoning (scorer agent): C has the clearest single idea, the holes are work and the card is the person. Its cutaway is the only beat that draws the checking-and-mistakes rule, its separate racks are the fairest picture of office shrinking and health care growing, and it stays off the Capitol. Its weak points were stale podiums and too many beats; D's fireman's-pole slide fixes the podiums and proves #2 vs #17 in one move, and B's three-quarter mail sack makes the stress test easy to read. Scores: A 6.0 (Capitol setting, robot arm as AI hero, trays to the clinic read as clerks becoming aides), B 6.3 (snips every card breaks c9 scope, health cards summed to +489), C 7.8, D 7.0 (Capitol window, grin reads as reassurance, range bracket misapplies c15)."
   },
   "angle": {
@@ -66,7 +66,7 @@
   },
   "claim_map": {
     "1": [
-      "c3"
+      "c4"
     ],
     "2": [
       "c3"
@@ -78,16 +78,16 @@
       "c2"
     ],
     "5": [
-      "c16"
-    ],
-    "6": [
       "c5"
     ],
-    "7": [
+    "6": [
       "c23"
     ],
-    "8": [
+    "7": [
       "c19"
+    ],
+    "8": [
+      "narration"
     ],
     "9": [
       "c19"
@@ -99,74 +99,69 @@
       "c13"
     ],
     "12": [
+      "c8"
+    ],
+    "13": [
       "c8",
       "c14"
     ],
-    "13": [
-      "c8"
-    ],
     "14": [
-      "c14"
+      "c8"
     ],
     "15": [
       "c14"
     ],
     "16": [
-      "c14",
-      "c22"
+      "c14"
     ],
     "17": [
-      "c20"
+      "c14"
     ],
     "18": [
-      "narration"
+      "c20"
     ],
     "19": [
-      "c23"
-    ],
-    "20": [
-      "c8",
-      "c14"
+      "c1"
     ]
   },
   "hook": {
     "pattern": "in-medias-res",
     "arm": "tease",
-    "frame1": "Dusk on the Juneau waterfront, the peaks in alpenglow behind an oak card rack: a brass punch slams into the manila time card in its slot, an orange-rimmed hole snaps open and a chip tumbles out while the card flinches and stays seated, the headline burned in",
-    "headline": "THE WORK GOES. THE CARD STAYS.",
+    "frame1": "Bright snowy midday on a float dock in Gastineau Channel, downtown Juneau and the snowy peaks behind: a steel AI punch lifts the first orange plug out of Juneau's manila time card while the card watches with curious eyes and stays seated, the headline burned in",
+    "headline": "15.9% OF THE WORK, NOT THE JOBS",
     "motion_by_s": 0.3,
-    "loopback": "Frame 1 is the punch striking Punchy in its waterfront slot; the last shot returns Punchy to that slot with its holes as the punch rises out of frame, the same rack from the same vantage."
+    "loopback": "Frame 1 is the AI punch over Punchy in its dock slot; the last shot is the same framing with Punchy still in its slot and the punch resting on the rail above it, its shadow on the card, so the cut back to frame 1 reads as the next stroke."
   },
   "open_loop": {
     "plant_t": 0.3,
-    "pay_t": 42.75,
+    "pay_t": 39.04,
     "plant_glow_s": 0.5,
     "plant_sfx": "punch",
-    "what": "If AI takes the work, does the card leave its slot? Planted by the punch on the seated card; paid when the card is back in its slot with its holes and the quote says work, not people"
+    "what": "If AI takes 15.9 percent of the work, does Juneau lose 15.9 percent of its jobs? Planted by the punch lifting cells from a card that stays seated; paid by the quote WORK, NOT PEOPLE over the same card, still in its slot"
   },
   "throughline": {
     "object": "Punchy's first punched hole, rimmed orange",
-    "lands_in_button": "still glowing on the card back in its slot as the punch rises away",
+    "lands_in_button": "still open on the card in its same slot as the punch rests above",
     "states": [
       {
         "at_s": 0.0,
         "state": "T0 punched open in the hook, the card stays seated"
       },
       {
-        "at_s": 20.746,
+        "at_s": 18.93,
         "state": "T1 on the card as it slides down the rail to slot 17"
       },
       {
-        "at_s": 47.432,
-        "state": "T2 glowing on the card back in its waterfront slot"
+        "at_s": 39.04,
+        "state": "T2 still open on the card in its same slot at the button"
       }
     ]
   },
   "reveals": [
     {
-      "t": 21.25,
-      "type": "scale-pullback",
-      "what": "the view pulls back and up from one rack to the whole waterfront with an office rack losing cards and a health care rack gaining them",
+      "t": 33.15,
+      "type": "build-on",
+      "what": "the second panel builds on beside the first, the same card in the stress test case",
       "hold_s": 0.6
     }
   ],
@@ -204,11 +199,11 @@
         "level": 0.9
       },
       {
-        "at_s": 42.15,
+        "at_s": 38.44,
         "level": 0.35
       },
       {
-        "at_s": 43.25,
+        "at_s": 39.54,
         "level": 1.0
       },
       {
@@ -218,12 +213,12 @@
     ],
     "ambience": "wind",
     "build_steps": 3,
-    "dip_at": 42.25,
-    "riser_at": 27.0,
-    "silence_at": 42.25,
-    "payoff_at": 42.75,
+    "dip_at": 38.54,
+    "riser_at": 25.24,
+    "silence_at": 38.54,
+    "payoff_at": 39.04,
     "button_pattern": "callback",
-    "interrupt_at": 36.625,
+    "interrupt_at": 33.15,
     "extra_dips": []
   },
   "shots": [
@@ -233,7 +228,7 @@
       "framing": "subject-portrait",
       "scale": "medium",
       "height": "eye",
-      "stage": "juneau-waterfront-rack",
+      "stage": "float-dock-card-rack",
       "pov": "eye-level-immersive",
       "layout": "centered-hero-lowerthird",
       "motion_vector": "push-in-only",
@@ -242,74 +237,74 @@
       "transition_in": "",
       "thread": "",
       "stage3d": "planes",
-      "centered": "PUNCHY at x540 y980 and the punch above at x540 y720",
-      "means": "On the Juneau waterfront at December dusk, Mount Juneau and Mount Roberts in alpenglow and the Douglas bridge across Gastineau Channel, Punchy sits in its oak rack slot; a brass punch strikes its grid and hammers a band of hour cells open, orange chips raining down, and a WORKFORCE 2100 maker's plate swings onto the rack rail while Punchy stays seated",
-      "ambient": "dusk harbour, water lapping on pilings, a far gull",
+      "centered": "PUNCHY at x540 y980 and the punch above at x540 y700",
+      "means": "On a snow-dusted float dock in Gastineau Channel at bright midday, downtown, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau behind, Punchy, Juneau's time card, sits in its cedar rack slot; a steel AI punch lifts 8 of its 50 hour cells out as orange plugs in clusters while Punchy watches, and a WORKFORCE 2100 source tag is pinned to the rack post",
+      "ambient": "harbour wind, water lapping on a float, a far gull",
       "hero": {
-        "name": "Punchy + brass punch + oak rack + Juneau peaks and bridge",
+        "name": "Punchy + AI punch + cedar rack + Juneau across the water",
         "parts": 46,
         "zones": 3,
         "detail_note": "primary Punchy 50%, secondary the punch 25%, tertiary the waterfront 25%"
       },
       "id": 1,
       "start_s": 0.0,
-      "t": "0.000-7.950"
+      "t": "0.000-8.340"
     },
     {
-      "title": "Jobs' worth",
+      "title": "Second of thirty",
       "vo_line": 1,
-      "framing": "macro-closeup",
-      "scale": "close",
+      "framing": "data-panel",
+      "scale": "wide",
       "height": "eye",
-      "stage": "card-grid-cutaway",
+      "stage": "freight-shed-splitflap-board",
       "pov": "instrument-screen",
       "layout": "grid-modular",
       "motion_vector": "assemble-build",
       "hero_treatment": "data-as-subject",
       "camera": "dollyThrough",
-      "transition_in": "match-cut",
-      "thread": "carry",
+      "transition_in": "hard-cut",
+      "thread": "build",
       "stage3d": "planes",
-      "centered": "the grid and balance at x540 y960",
-      "means": "The chips pour into a heap counted 2,820 JOBS' WORTH OF WORK; close on Punchy's grid a brass balance on its margin tips and only the cells where AI cost plus checking plus mistakes beats the wage light and punch; then a tall 30-slot ranking rack takes Punchy at slot 2 under ANCHORAGE",
-      "ambient": "dusk harbour, a soft wind",
+      "centered": "the jar at x300 y1080 and the board at x620 y800",
+      "means": "The plugs fill a glass jar whose counter locks on 2,820 JOBS' WORTH OF WORK, then a split-flap board on the freight shed wall flaps column one, WORK AI TAKES OVER, to ANCHORAGE at row 1 and JUNEAU at row 2",
+      "ambient": "the shed's wind, a far gull",
       "hero": {
-        "name": "chip heap + tally counter + grid cutaway + balance + 30-slot rack",
+        "name": "plug jar + counter + split-flap board",
         "parts": 44,
         "zones": 3,
-        "detail_note": "primary the grid and balance 45%, secondary the heap 30%, tertiary the rack 25%"
+        "detail_note": "primary the board 45%, secondary the jar 35%, tertiary the shed 20%"
       },
       "id": 2,
-      "start_s": 7.95,
-      "t": "7.950-14.700"
+      "start_s": 8.34,
+      "t": "8.340-14.460"
     },
     {
       "title": "Seventeenth",
       "vo_line": 2,
-      "framing": "data-panel",
-      "scale": "wide",
-      "height": "eye",
-      "stage": "ranking-rack-rail",
-      "pov": "eye-level-immersive",
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "low",
+      "stage": "splitflap-two-columns",
+      "pov": "instrument-screen",
       "layout": "stacked-layers",
       "motion_vector": "vertical-descent",
-      "hero_treatment": "single-organic-hero",
-      "camera": "riseWith",
-      "transition_in": "whip-pan",
+      "hero_treatment": "data-as-subject",
+      "camera": "static:locked low on the board so the tie line's draw is the only travel",
+      "transition_in": "match-cut",
       "thread": "carry",
       "stage3d": "planes",
-      "centered": "the ranking rack and rail at x560 y900",
-      "means": "The signature shot: chips lift off cards up and down the ranking rack while every card stays seated; the header flips to JOBS LOST IN SHRINKING OCCUPATIONS and Punchy slides down the brass rail like a fireman's pole to slot 17, the view tilting with it",
-      "ambient": "dusk harbour, a rope creak",
+      "centered": "the board's two columns at x540 y880",
+      "means": "The signature shot, low and close on the board: a second column slides in headed JOBS LOST IN SHRINKING OCCUPATIONS, its rows ripple, a graphite tie line draws from JUNEAU at row 2 down column two and lands on JUNEAU at row 17, held",
+      "ambient": "the shed's wind, flaps settling",
       "hero": {
-        "name": "ranking rack + header board + Punchy on the rail",
+        "name": "two split-flap columns + tie line + JUNEAU tabs",
         "parts": 44,
         "zones": 3,
-        "detail_note": "primary Punchy on the rail 50%, secondary the header 30%, tertiary the rack 20%"
+        "detail_note": "primary the tie line and tabs 55%, secondary the columns 35%, tertiary the shed wall 10%"
       },
       "id": 3,
-      "start_s": 14.7,
-      "t": "14.700-21.250"
+      "start_s": 14.46,
+      "t": "14.460-20.700"
     },
     {
       "title": "Where it bites",
@@ -317,63 +312,63 @@
       "framing": "wide-establish",
       "scale": "extreme-wide",
       "height": "high",
-      "stage": "waterfront-two-racks",
+      "stage": "dock-two-racks-piling",
       "pov": "orbital-aerial",
-      "layout": "fullbleed-split",
-      "motion_vector": "pull-out",
+      "layout": "stacked-layers",
+      "motion_vector": "assemble-build",
       "hero_treatment": "multiplicity-swarm",
-      "camera": "static:pulled back and up once so the two racks read as a map of the dock",
-      "transition_in": "pull-out",
+      "camera": "riseWith",
+      "transition_in": "hard-cut",
       "thread": "build",
       "stage3d": "planes",
       "centered": "the two racks at x300 and x780 y1000",
-      "means": "The view pulls back and up over the waterfront: a blue OFFICE AND ADMIN rack at left lets cards slide out face down, a sea-green HEALTH CARE rack at right takes new cards dropping in, dock planks and no path between them, the channel and the bridge beyond",
+      "means": "From high above the dock: a blue OFFICE AND ADMIN WORK rack dims 2 of 9 slots to dashed outlines with a 2035 tag; across a piling and a strip of water a sea-glass HEALTH CARE SECTOR rack's own press stamps out one new card into a new slot",
       "ambient": "high harbour wind, far traffic on the bridge",
       "hero": {
-        "name": "office rack + health care rack + waterfront",
+        "name": "office rack + health care rack + piling",
         "parts": 46,
         "zones": 3,
-        "detail_note": "primary the two racks 60%, secondary the cards 25%, tertiary the channel 15%"
+        "detail_note": "primary the two racks 60%, secondary the slots and press 25%, tertiary the dock and water 15%"
       },
       "id": 4,
-      "start_s": 21.25,
-      "t": "21.250-27.000"
+      "start_s": 20.7,
+      "t": "20.700-25.240"
     },
     {
-      "title": "Three quarters",
+      "title": "Two cases",
       "vo_line": 4,
       "framing": "two-up",
       "scale": "medium",
-      "height": "low",
-      "stage": "float-dock-counter",
+      "height": "eye",
+      "stage": "split-dock-two-cases",
       "pov": "eye-level-immersive",
-      "layout": "single-object-void",
+      "layout": "fullbleed-split",
       "motion_vector": "horizontal-traverse",
       "hero_treatment": "data-as-subject",
       "camera": "dollyThrough",
       "transition_in": "hard-cut",
       "thread": "travel",
       "stage3d": "planes",
-      "centered": "the counter at x540 y760 and the sack at x540 y1120",
-      "means": "Low on the float dock a float plane drops a full mail sack of new cards and the cream counter board rolls to +489; a STRESS TEST lever drops, the plane comes back, the sack lands only three quarters full and the counter rolls back through zero to -173",
-      "ambient": "water lapping at a float dock, a float plane's idling prop",
+      "centered": "the two panels at x280 and x800 y960",
+      "means": "The dock splits into two panels: left MAIN CASE, a sack fills all 8 holes in a copy of Punchy's grid with sea-glass new work and the counter opens on +489; right, a dashed blueprint panel switches on, STRESS TEST, NOT A FORECAST, its sack fills only 6 of 8 holes and its counter opens on -173",
+      "ambient": "water lapping at the float, harbour wind",
       "hero": {
-        "name": "float plane + mail sack + counter board + lever",
+        "name": "the dock split in two + the left panel's sack and counter + the right panel",
         "parts": 44,
         "zones": 3,
-        "detail_note": "primary the counter 40%, secondary the sack 35%, tertiary the plane and lever 25%"
+        "detail_note": "primary the counters 40%, secondary the cards 40%, tertiary the sacks 20%"
       },
       "id": 5,
-      "start_s": 27.0,
-      "t": "27.000-42.750"
+      "start_s": 25.24,
+      "t": "25.240-39.040"
     },
     {
-      "title": "The card stays",
+      "title": "Work, not people",
       "vo_line": 5,
       "framing": "push-detail",
       "scale": "close",
       "height": "eye",
-      "stage": "juneau-waterfront-rack-lamps",
+      "stage": "float-dock-card-rack-lights",
       "pov": "eye-level-immersive",
       "layout": "centered-hero-lowerthird",
       "motion_vector": "push-in-only",
@@ -383,17 +378,17 @@
       "thread": "match",
       "stage3d": "planes",
       "centered": "PUNCHY at x540 y980",
-      "means": "Back on the waterfront rack as the dock lamps come on, Punchy sits in its slot with its holes, the quote plate THIS IS WORK, NOT PEOPLE over it, blinks and settles as the brass punch rises out of frame, matching frame 1",
-      "ambient": "dusk harbour, a lamp's hum",
+      "means": "Back to the first framing: Punchy in its slot with its 8 holes, the Douglas bridge's lights clicking on across the water, the quote WORK, NOT PEOPLE over it; the AI punch settles on the rack's top rail and its shadow lies on Punchy's top edge, matching frame 1",
+      "ambient": "harbour wind, the bridge lights' hum",
       "hero": {
-        "name": "Punchy + quote plate + lamps",
+        "name": "Punchy + quote plate + bridge lights",
         "parts": 42,
         "zones": 3,
-        "detail_note": "primary Punchy 55%, secondary the plate 30%, tertiary the lamps 15%"
+        "detail_note": "primary Punchy 55%, secondary the plate 25%, tertiary the bridge 20%"
       },
       "id": 6,
-      "start_s": 42.75,
-      "t": "42.750-47.900"
+      "start_s": 39.04,
+      "t": "39.040-43.840"
     }
   ],
   "beats": [
@@ -410,49 +405,49 @@
       "offset": 0.0,
       "vo": "By 2035, A I could take over fifteen point nine percent of Juneau's work, in Workforce 2100's model.",
       "phrase": "By 2035, A I",
-      "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront flinches as a brass hand punch drops out of the dusk and strikes its grid with a squash, an orange-rimmed hole snapping open and a round chip tumbling out, Mount Juneau and Mount Roberts in alpenglow behind the rack and the Douglas bridge low across Gastineau Channel, a plate reads BY 2035",
+      "shows": "a steel AI punch with a small AI die on its head, its own gunmetal material drops in over PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind, a plate reads JUNEAU \u00b7 17,800 JOBS",
       "sfx": "punch",
-      "means": "by 2035",
+      "means": "juneau \u00b7 17,800 jobs",
       "rehook": "",
       "draw": {
-        "subject": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront",
-        "action": "flinches as a brass hand punch drops out of the dusk and strikes its grid with a squash, an orange-rimmed hole snapping open and a round chip tumbling out, Mount Juneau and Mount Roberts in alpenglow behind the rack and the Douglas bridge low across Gastineau Channel",
-        "emotion": "surprised",
-        "annotation": "BY 2035"
+        "subject": "a steel AI punch with a small AI die on its head, its own gunmetal material",
+        "action": "drops in over PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind",
+        "emotion": "curious",
+        "annotation": "JUNEAU \u00b7 17,800 JOBS"
       },
       "plate_at": "lower-third",
       "claims": [
-        "c3"
+        "c4"
       ],
       "choreo": {
-        "primary": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront flinches as a brass hand punch drops out of the dusk and strikes its grid with a squash, an orange-rimmed hole snapping open and a round chip tumbling out, Mount Juneau and Mount Roberts in alpenglow behind the rack and the Douglas bridge low across Gastineau Channel, a plate reads BY 2035",
-        "reaction": "the chip bounces on the dock planks",
-        "ambient": "dusk harbour, water lapping on pilings, a far gull"
+        "primary": "a steel AI punch with a small AI die on its head, its own gunmetal material drops in over PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel and lifts the first hour cell out of its grid as a round orange plug, while Punchy watches it with curious eyes and stays seated, downtown's roofline, the low girder Douglas bridge and snowy Mount Roberts and Mount Juneau across the water behind, a plate reads JUNEAU \u00b7 17,800 JOBS",
+        "reaction": "the plug spins in the punch's jaw",
+        "ambient": "harbour wind, water lapping on a float, a far gull"
       },
-      "t": "0.000-3.092",
+      "t": "0.000-2.870",
       "key": 1
     },
     {
       "id": 2,
       "shot": 1,
-      "at_s": 3.092,
+      "at_s": 2.87,
       "vo_line": 0,
       "anchor": {
         "vo_line": 0,
         "fraction": 0.0,
-        "offset": 3.092
+        "offset": 2.87
       },
-      "offset": 3.092,
+      "offset": 2.87,
       "vo": "By 2035, A I could take over fifteen point nine percent of Juneau's work, in Workforce 2100's model.",
       "phrase": "fifteen point nine percent",
-      "shows": "a band of hour cells across Punchy's grid pops open cell after cell in a row as the punch hammers along it, the open band filling 15.9 percent of the grid, chips raining down, a plate reads 15.9% OF THE WORK",
+      "shows": "the AI punch hops across Punchy's grid lifting plugs out in two uneven clusters until 8 of 50 cells are open, orange rims glowing, a plate reads 15.9% OF THE WORK",
       "sfx": "pop",
       "means": "15.9% of the work",
       "rehook": "",
       "draw": {
-        "subject": "a band of hour cells across Punchy's grid",
-        "action": "pops open cell after cell in a row as the punch hammers along it, the open band filling 15.9 percent of the grid, chips raining down",
-        "emotion": "uneasy",
+        "subject": "the AI punch",
+        "action": "hops across Punchy's grid lifting plugs out in two uneven clusters until 8 of 50 cells are open, orange rims glowing",
+        "emotion": "curious",
         "annotation": "15.9% OF THE WORK"
       },
       "plate_at": "lower-third",
@@ -460,52 +455,52 @@
         "c3"
       ],
       "choreo": {
-        "primary": "a band of hour cells across Punchy's grid pops open cell after cell in a row as the punch hammers along it, the open band filling 15.9 percent of the grid, chips raining down, a plate reads 15.9% OF THE WORK",
-        "reaction": "Punchy's eyes track the punch along the row",
-        "ambient": "dusk harbour, water lapping on pilings, a far gull"
+        "primary": "the AI punch hops across Punchy's grid lifting plugs out in two uneven clusters until 8 of 50 cells are open, orange rims glowing, a plate reads 15.9% OF THE WORK",
+        "reaction": "Punchy's stamp-box eyes follow each plug",
+        "ambient": "harbour wind, water lapping on a float, a far gull"
       },
-      "t": "3.092-6.625",
+      "t": "2.870-6.110",
       "key": 2
     },
     {
       "id": 3,
       "shot": 1,
-      "at_s": 6.625,
+      "at_s": 6.11,
       "vo_line": 0,
       "anchor": {
         "vo_line": 0,
         "fraction": 0.0,
-        "offset": 6.625
+        "offset": 6.11
       },
-      "offset": 6.625,
+      "offset": 6.11,
       "vo": "By 2035, A I could take over fifteen point nine percent of Juneau's work, in Workforce 2100's model.",
       "phrase": "Workforce 2100's model.",
-      "shows": "an enamel maker's plate on the rack's top rail drops on two hooks and swings to a stop over the slot while Punchy stays seated, upright, in its slot, a plate reads WORKFORCE 2100 \u00b7 AN INDEPENDENT MODEL, NOT A STATE FORECAST",
-      "sfx": "stamp",
-      "means": "workforce 2100 \u00b7 an independent model, not a state forecast",
+      "shows": "a paper source tag on twine is pinned to the rack's corner post with a tack and swings once, a smaller NOT A STATE FORECAST slip pinned under it, a plate reads WORKFORCE 2100 \u00b7 AN INDEPENDENT MODEL",
+      "sfx": "pin",
+      "means": "workforce 2100 \u00b7 an independent model",
       "rehook": "",
       "draw": {
-        "subject": "an enamel maker's plate on the rack's top rail",
-        "action": "drops on two hooks and swings to a stop over the slot while Punchy stays seated, upright, in its slot",
+        "subject": "a paper source tag on twine",
+        "action": "is pinned to the rack's corner post with a tack and swings once, a smaller NOT A STATE FORECAST slip pinned under it",
         "emotion": "steady",
-        "annotation": "WORKFORCE 2100 \u00b7 AN INDEPENDENT MODEL, NOT A STATE FORECAST"
+        "annotation": "WORKFORCE 2100 \u00b7 AN INDEPENDENT MODEL"
       },
       "plate_at": "on-object",
       "claims": [
         "c1"
       ],
       "choreo": {
-        "primary": "an enamel maker's plate on the rack's top rail drops on two hooks and swings to a stop over the slot while Punchy stays seated, upright, in its slot, a plate reads WORKFORCE 2100 \u00b7 AN INDEPENDENT MODEL, NOT A STATE FORECAST",
-        "reaction": "the hooks chatter and settle",
-        "ambient": "dusk harbour, water lapping on pilings, a far gull"
+        "primary": "a paper source tag on twine is pinned to the rack's corner post with a tack and swings once, a smaller NOT A STATE FORECAST slip pinned under it, a plate reads WORKFORCE 2100 \u00b7 AN INDEPENDENT MODEL",
+        "reaction": "the tag's twine sways in the wind",
+        "ambient": "harbour wind, water lapping on a float, a far gull"
       },
-      "t": "6.625-7.950",
+      "t": "6.110-8.340",
       "key": 3
     },
     {
       "id": 4,
       "shot": 2,
-      "at_s": 7.95,
+      "at_s": 8.34,
       "vo_line": 1,
       "anchor": {
         "vo_line": 1,
@@ -515,13 +510,13 @@
       "offset": 0.0,
       "vo": "That's two thousand eight hundred twenty jobs' worth of work, second of Alaska's thirty areas.",
       "phrase": "That's two thousand eight",
-      "shows": "the orange chips on the dock pour into a heap that rises beside the rack in rings, a brass tally counter on the heap's peg rolling up as it grows, a plate reads 2,820 JOBS' WORTH OF WORK",
-      "sfx": "rustle",
+      "shows": "the eight orange plugs tumble down into a glass jar on the dock whose counter window stays blank while it fills, then locks and shows its number, a plate reads 2,820 JOBS' WORTH OF WORK",
+      "sfx": "glass",
       "means": "2,820 jobs' worth of work",
       "rehook": "",
       "draw": {
-        "subject": "the orange chips on the dock",
-        "action": "pour into a heap that rises beside the rack in rings, a brass tally counter on the heap's peg rolling up as it grows",
+        "subject": "the eight orange plugs",
+        "action": "tumble down into a glass jar on the dock whose counter window stays blank while it fills, then locks and shows its number",
         "emotion": "curious",
         "annotation": "2,820 JOBS' WORTH OF WORK"
       },
@@ -530,87 +525,52 @@
         "c2"
       ],
       "choreo": {
-        "primary": "the orange chips on the dock pour into a heap that rises beside the rack in rings, a brass tally counter on the heap's peg rolling up as it grows, a plate reads 2,820 JOBS' WORTH OF WORK",
-        "reaction": "the heap's top chips slide and settle",
-        "ambient": "dusk harbour, a soft wind"
+        "primary": "the eight orange plugs tumble down into a glass jar on the dock whose counter window stays blank while it fills, then locks and shows its number, a plate reads 2,820 JOBS' WORTH OF WORK",
+        "reaction": "the jar's lid rattles as it seats",
+        "ambient": "the shed's wind, a far gull"
       },
-      "t": "7.950-11.100",
+      "t": "8.340-12.010",
       "key": 4
     },
     {
       "id": 5,
       "shot": 2,
-      "at_s": 11.1,
+      "at_s": 12.01,
       "vo_line": 1,
       "anchor": {
         "vo_line": 1,
         "fraction": 0.0,
-        "offset": 3.15
+        "offset": 3.67
       },
-      "offset": 3.15,
-      "vo": "That's two thousand eight hundred twenty jobs' worth of work, second of Alaska's thirty areas.",
-      "phrase": "worth of work, second",
-      "shows": "Punchy's grid, seen close as a cutaway lights only the hour cells where a small brass balance on the card's margin tips, AI COST + CHECKING + MISTAKES on one pan sinking below WAGE on the other, and only those lit cells punch out, a plate reads AI COST + CHECKING + MISTAKES < WAGE",
-      "sfx": "click",
-      "means": "ai cost + checking + mistakes < wage",
-      "rehook": "",
-      "draw": {
-        "subject": "Punchy's grid, seen close as a cutaway",
-        "action": "lights only the hour cells where a small brass balance on the card's margin tips, AI COST + CHECKING + MISTAKES on one pan sinking below WAGE on the other, and only those lit cells punch out",
-        "emotion": "curious",
-        "annotation": "AI COST + CHECKING + MISTAKES < WAGE"
-      },
-      "plate_at": "lower-third",
-      "claims": [
-        "c16"
-      ],
-      "choreo": {
-        "primary": "Punchy's grid, seen close as a cutaway lights only the hour cells where a small brass balance on the card's margin tips, AI COST + CHECKING + MISTAKES on one pan sinking below WAGE on the other, and only those lit cells punch out, a plate reads AI COST + CHECKING + MISTAKES < WAGE",
-        "reaction": "the balance pans bob",
-        "ambient": "dusk harbour, a soft wind"
-      },
-      "t": "11.100-12.450",
-      "key": 5
-    },
-    {
-      "id": 6,
-      "shot": 2,
-      "at_s": 12.45,
-      "vo_line": 1,
-      "anchor": {
-        "vo_line": 1,
-        "fraction": 0.0,
-        "offset": 4.5
-      },
-      "offset": 4.5,
+      "offset": 3.67,
       "vo": "That's two thousand eight hundred twenty jobs' worth of work, second of Alaska's thirty areas.",
       "phrase": "second of Alaska's thirty",
-      "shows": "a tall ranking rack of 30 numbered slots on the dock slots Punchy in at slot 2 with a clack, an ANCHORAGE 16.2% card above it in slot 1, the rack's header board reading WORK AI TAKES OVER, a plate reads #2 OF 30 AREAS ON WORK AI TAKES OVER \u00b7 ANCHORAGE 16.2%",
-      "sfx": "clack",
-      "means": "#2 of 30 areas on work ai takes over \u00b7 anchorage 16.2%",
+      "shows": "a split-flap board on the freight shed wall beside the dock, column one headed WORK AI TAKES OVER flaps its rows through and stops with ANCHORAGE at row 1 and a manila JUNEAU tab at row 2, a plate reads #2 OF 30 AREAS \u00b7 ANCHORAGE #1",
+      "sfx": "flap",
+      "means": "#2 of 30 areas \u00b7 anchorage #1",
       "rehook": "",
       "draw": {
-        "subject": "a tall ranking rack of 30 numbered slots on the dock",
-        "action": "slots Punchy in at slot 2 with a clack, an ANCHORAGE 16.2% card above it in slot 1, the rack's header board reading WORK AI TAKES OVER",
-        "emotion": "proud",
-        "annotation": "#2 OF 30 AREAS ON WORK AI TAKES OVER \u00b7 ANCHORAGE 16.2%"
+        "subject": "a split-flap board on the freight shed wall beside the dock, column one headed WORK AI TAKES OVER",
+        "action": "flaps its rows through and stops with ANCHORAGE at row 1 and a manila JUNEAU tab at row 2",
+        "emotion": "steady",
+        "annotation": "#2 OF 30 AREAS \u00b7 ANCHORAGE #1"
       },
       "plate_at": "on-object",
       "claims": [
         "c5"
       ],
       "choreo": {
-        "primary": "a tall ranking rack of 30 numbered slots on the dock slots Punchy in at slot 2 with a clack, an ANCHORAGE 16.2% card above it in slot 1, the rack's header board reading WORK AI TAKES OVER, a plate reads #2 OF 30 AREAS ON WORK AI TAKES OVER \u00b7 ANCHORAGE 16.2%",
-        "reaction": "the rack sways on its feet",
-        "ambient": "dusk harbour, a soft wind"
+        "primary": "a split-flap board on the freight shed wall beside the dock, column one headed WORK AI TAKES OVER flaps its rows through and stops with ANCHORAGE at row 1 and a manila JUNEAU tab at row 2, a plate reads #2 OF 30 AREAS \u00b7 ANCHORAGE #1",
+        "reaction": "the flaps' clatter echoes off the shed",
+        "ambient": "the shed's wind, a far gull"
       },
-      "t": "12.450-14.700",
-      "key": 6
+      "t": "12.010-14.460",
+      "key": 5
     },
     {
-      "id": 7,
+      "id": 6,
       "shot": 3,
-      "at_s": 14.7,
+      "at_s": 14.46,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -620,13 +580,13 @@
       "offset": 0.0,
       "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
       "phrase": "But most comes off",
-      "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront looks down at its own holes and back up, still seated in slot 2, a plate reads MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS",
-      "sfx": "flip",
+      "shows": "a second column on the split-flap board slides in on a rail beside the first, its header flapping to JOBS LOST IN SHRINKING OCCUPATIONS, a plate reads MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS",
+      "sfx": "swoosh",
       "means": "most of it \u00b7 workers who keep their jobs",
       "rehook": "",
       "draw": {
-        "subject": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront",
-        "action": "looks down at its own holes and back up, still seated in slot 2",
+        "subject": "a second column on the split-flap board",
+        "action": "slides in on a rail beside the first, its header flapping to JOBS LOST IN SHRINKING OCCUPATIONS",
         "emotion": "curious",
         "annotation": "MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS"
       },
@@ -635,68 +595,33 @@
         "c23"
       ],
       "choreo": {
-        "primary": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront looks down at its own holes and back up, still seated in slot 2, a plate reads MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS",
-        "reaction": "its holes glint orange",
-        "ambient": "dusk harbour, a rope creak"
+        "primary": "a second column on the split-flap board slides in on a rail beside the first, its header flapping to JOBS LOST IN SHRINKING OCCUPATIONS, a plate reads MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS",
+        "reaction": "the rail squeaks as it stops",
+        "ambient": "the shed's wind, flaps settling"
       },
-      "t": "14.700-17.723",
-      "key": 7
+      "t": "14.460-16.070",
+      "key": 6
     },
     {
-      "id": 8,
+      "id": 7,
       "shot": 3,
-      "at_s": 17.723,
+      "at_s": 16.07,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
         "fraction": 0.0,
-        "offset": 3.023
+        "offset": 1.61
       },
-      "offset": 3.023,
+      "offset": 1.61,
       "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
       "phrase": "stay. On shrinking jobs,",
-      "shows": "the other cards up and down the ranking rack each give up one or two small hour chips that lift off and drift down, and every card stays seated in its slot, a plate reads MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS",
-      "sfx": "tick",
-      "means": "most of it \u00b7 workers who keep their jobs",
-      "rehook": "",
-      "draw": {
-        "subject": "the other cards up and down the ranking rack",
-        "action": "each give up one or two small hour chips that lift off and drift down, and every card stays seated in its slot",
-        "emotion": "steady",
-        "annotation": "MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS"
-      },
-      "plate_at": "lower-third",
-      "claims": [
-        "c23"
-      ],
-      "choreo": {
-        "primary": "the other cards up and down the ranking rack each give up one or two small hour chips that lift off and drift down, and every card stays seated in its slot, a plate reads MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS",
-        "reaction": "the chips drift down past the slots",
-        "ambient": "dusk harbour, a rope creak"
-      },
-      "t": "17.723-18.731",
-      "key": 19
-    },
-    {
-      "id": 9,
-      "shot": 3,
-      "at_s": 18.731,
-      "vo_line": 2,
-      "anchor": {
-        "vo_line": 2,
-        "fraction": 0.0,
-        "offset": 4.031
-      },
-      "offset": 4.031,
-      "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
-      "phrase": "shrinking jobs, Juneau ranks",
-      "shows": "the ranking rack's header board flips over like a split-flap sign from WORK AI TAKES OVER to JOBS LOST IN SHRINKING OCCUPATIONS, a plate reads JOBS LOST IN SHRINKING OCCUPATIONS",
-      "sfx": "flap",
+      "shows": "the second column's 30 rows flap through their places in a ripple from top to bottom, a plate reads JOBS LOST IN SHRINKING OCCUPATIONS",
+      "sfx": "flutter",
       "means": "jobs lost in shrinking occupations",
       "rehook": "",
       "draw": {
-        "subject": "the ranking rack's header board",
-        "action": "flips over like a split-flap sign from WORK AI TAKES OVER to JOBS LOST IN SHRINKING OCCUPATIONS",
+        "subject": "the second column's 30 rows",
+        "action": "flap through their places in a ripple from top to bottom",
         "emotion": "steady",
         "annotation": "JOBS LOST IN SHRINKING OCCUPATIONS"
       },
@@ -705,34 +630,69 @@
         "c19"
       ],
       "choreo": {
-        "primary": "the ranking rack's header board flips over like a split-flap sign from WORK AI TAKES OVER to JOBS LOST IN SHRINKING OCCUPATIONS, a plate reads JOBS LOST IN SHRINKING OCCUPATIONS",
-        "reaction": "the header's hinges rattle",
-        "ambient": "dusk harbour, a rope creak"
+        "primary": "the second column's 30 rows flap through their places in a ripple from top to bottom, a plate reads JOBS LOST IN SHRINKING OCCUPATIONS",
+        "reaction": "the ripple's dust drifts off the board",
+        "ambient": "the shed's wind, flaps settling"
       },
-      "t": "18.731-20.746",
-      "key": 8
+      "t": "16.070-17.230",
+      "key": 7
     },
     {
-      "id": 10,
+      "id": 8,
       "shot": 3,
-      "at_s": 20.746,
+      "at_s": 17.23,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
         "fraction": 0.0,
-        "offset": 6.046
+        "offset": 2.77
       },
-      "offset": 6.046,
+      "offset": 2.77,
+      "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
+      "phrase": "shrinking jobs, Juneau ranks",
+      "shows": "a graphite tie line draws itself from the JUNEAU tab at row 2 of column one across the gap and down the face of column two, a plate reads SAME TOWN \u00b7 TWO MEASURES",
+      "sfx": "pencil",
+      "means": "same town \u00b7 two measures",
+      "rehook": "",
+      "draw": {
+        "subject": "a graphite tie line",
+        "action": "draws itself from the JUNEAU tab at row 2 of column one across the gap and down the face of column two",
+        "emotion": "curious",
+        "annotation": "SAME TOWN \u00b7 TWO MEASURES"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "a graphite tie line draws itself from the JUNEAU tab at row 2 of column one across the gap and down the face of column two, a plate reads SAME TOWN \u00b7 TWO MEASURES",
+        "reaction": "the line's pencil tip scratches",
+        "ambient": "the shed's wind, flaps settling"
+      },
+      "t": "17.230-18.930",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 18.93,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 4.47
+      },
+      "offset": 4.47,
       "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
       "phrase": "seventeenth.",
-      "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront slides down the rack's brass side rail like a fireman's pole, past slots 3, 8 and 12, and lands in slot 17 with an overshoot and a settle bounce, a plate reads #17 OF 30 ON JOBS LOST",
-      "sfx": "whoosh",
+      "shows": "the JUNEAU tab in column two flaps up at row 17 and the tie line lands on it with a small graphite dot, column one's JUNEAU still at row 2, a plate reads #17 OF 30 ON JOBS LOST",
+      "sfx": "clack",
       "means": "#17 of 30 on jobs lost",
       "rehook": "",
       "draw": {
-        "subject": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront",
-        "action": "slides down the rack's brass side rail like a fireman's pole, past slots 3, 8 and 12, and lands in slot 17 with an overshoot and a settle bounce",
-        "emotion": "surprised",
+        "subject": "the JUNEAU tab in column two",
+        "action": "flaps up at row 17 and the tie line lands on it with a small graphite dot, column one's JUNEAU still at row 2",
+        "emotion": "steady",
         "annotation": "#17 OF 30 ON JOBS LOST"
       },
       "plate_at": "lower-third",
@@ -740,17 +700,17 @@
         "c19"
       ],
       "choreo": {
-        "primary": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront slides down the rack's brass side rail like a fireman's pole, past slots 3, 8 and 12, and lands in slot 17 with an overshoot and a settle bounce, a plate reads #17 OF 30 ON JOBS LOST",
-        "reaction": "the rail hums after it",
-        "ambient": "dusk harbour, a rope creak"
+        "primary": "the JUNEAU tab in column two flaps up at row 17 and the tie line lands on it with a small graphite dot, column one's JUNEAU still at row 2, a plate reads #17 OF 30 ON JOBS LOST",
+        "reaction": "the board's frame settles",
+        "ambient": "the shed's wind, flaps settling"
       },
-      "t": "20.746-21.250",
+      "t": "18.930-20.700",
       "key": 9
     },
     {
-      "id": 11,
+      "id": 10,
       "shot": 4,
-      "at_s": 21.25,
+      "at_s": 20.7,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
@@ -760,67 +720,67 @@
       "offset": 0.0,
       "vo": "Office and admin work shrinks most. The health care sector grows.",
       "phrase": "Office and admin work",
-      "shows": "a blue rack labelled OFFICE AND ADMIN at the left of the dock lets single cards slide out of its slots one after another and stack face down on the planks, while the view pulls back to show the whole waterfront with two racks and dock planks between them, a plate reads OFFICE AND ADMIN \u00b7 2,390 JOBS \u00b7 \u2212532 BY 2035",
-      "sfx": "slide",
-      "means": "office and admin \u00b7 2,390 jobs \u00b7 \u2212532 by 2035",
+      "shows": "a blue OFFICE AND ADMIN WORK rack on the dock, seen from high above dims 2 of its 9 slots to dashed outlines with a small 2035 tag, its other cards staying put, a tall piling and a strip of channel between it and the next rack, a plate reads OFFICE AND ADMIN WORK \u00b7 \u2212532 BY 2035",
+      "sfx": "fade",
+      "means": "office and admin work \u00b7 \u2212532 by 2035",
       "rehook": "",
       "draw": {
-        "subject": "a blue rack labelled OFFICE AND ADMIN at the left of the dock",
-        "action": "lets single cards slide out of its slots one after another and stack face down on the planks, while the view pulls back to show the whole waterfront with two racks and dock planks between them",
+        "subject": "a blue OFFICE AND ADMIN WORK rack on the dock, seen from high above",
+        "action": "dims 2 of its 9 slots to dashed outlines with a small 2035 tag, its other cards staying put, a tall piling and a strip of channel between it and the next rack",
         "emotion": "uneasy",
-        "annotation": "OFFICE AND ADMIN \u00b7 2,390 JOBS \u00b7 \u2212532 BY 2035"
+        "annotation": "OFFICE AND ADMIN WORK \u00b7 \u2212532 BY 2035"
       },
       "plate_at": "on-object",
       "claims": [
         "c10"
       ],
       "choreo": {
-        "primary": "a blue rack labelled OFFICE AND ADMIN at the left of the dock lets single cards slide out of its slots one after another and stack face down on the planks, while the view pulls back to show the whole waterfront with two racks and dock planks between them, a plate reads OFFICE AND ADMIN \u00b7 2,390 JOBS \u00b7 \u2212532 BY 2035",
-        "reaction": "the emptied slots gape",
+        "primary": "a blue OFFICE AND ADMIN WORK rack on the dock, seen from high above dims 2 of its 9 slots to dashed outlines with a small 2035 tag, its other cards staying put, a tall piling and a strip of channel between it and the next rack, a plate reads OFFICE AND ADMIN WORK \u00b7 \u2212532 BY 2035",
+        "reaction": "the dashed slots' outlines flicker as they set",
         "ambient": "high harbour wind, far traffic on the bridge"
       },
-      "t": "21.250-24.909",
+      "t": "20.700-23.170",
       "key": 10
     },
     {
-      "id": 12,
+      "id": 11,
       "shot": 4,
-      "at_s": 24.909,
+      "at_s": 23.17,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
         "fraction": 0.0,
-        "offset": 3.659
+        "offset": 2.47
       },
-      "offset": 3.659,
+      "offset": 2.47,
       "vo": "Office and admin work shrinks most. The health care sector grows.",
       "phrase": "health care sector grows.",
-      "shows": "a sea-green rack labelled HEALTH CARE at the right of the dock takes new cards that drop into its empty slots from above one after another with springs, no path or arrow between the two racks, a plate reads HEALTH CARE +379 \u00b7 HOME HEALTH AIDES +161",
-      "sfx": "pop",
-      "means": "health care +379 \u00b7 home health aides +161",
+      "shows": "a sea-glass HEALTH CARE SECTOR rack across the piling has a small press at its top stamp out one new sea-glass card that drops into a new slot, 1 new slot in 6, a plate reads HEALTH CARE SECTOR \u00b7 +379 BY 2035",
+      "sfx": "press",
+      "means": "health care sector \u00b7 +379 by 2035",
       "rehook": "",
       "draw": {
-        "subject": "a sea-green rack labelled HEALTH CARE at the right of the dock",
-        "action": "takes new cards that drop into its empty slots from above one after another with springs, no path or arrow between the two racks",
+        "subject": "a sea-glass HEALTH CARE SECTOR rack across the piling",
+        "action": "has a small press at its top stamp out one new sea-glass card that drops into a new slot, 1 new slot in 6",
         "emotion": "warm",
-        "annotation": "HEALTH CARE +379 \u00b7 HOME HEALTH AIDES +161"
+        "annotation": "HEALTH CARE SECTOR \u00b7 +379 BY 2035"
       },
       "plate_at": "on-object",
       "claims": [
         "c13"
       ],
       "choreo": {
-        "primary": "a sea-green rack labelled HEALTH CARE at the right of the dock takes new cards that drop into its empty slots from above one after another with springs, no path or arrow between the two racks, a plate reads HEALTH CARE +379 \u00b7 HOME HEALTH AIDES +161",
-        "reaction": "the new cards wobble and settle",
+        "primary": "a sea-glass HEALTH CARE SECTOR rack across the piling has a small press at its top stamp out one new sea-glass card that drops into a new slot, 1 new slot in 6, a plate reads HEALTH CARE SECTOR \u00b7 +379 BY 2035",
+        "reaction": "the press's arm springs back",
         "ambient": "high harbour wind, far traffic on the bridge"
       },
-      "t": "24.909-27.000",
+      "t": "23.170-25.240",
       "key": 11
     },
     {
-      "id": 13,
+      "id": 12,
       "shot": 5,
-      "at_s": 27.0,
+      "at_s": 25.24,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -830,49 +790,48 @@
       "offset": 0.0,
       "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "In the main case,",
-      "shows": "a float plane on the channel taxis to the dock and its door drops a full canvas mail sack that spills new blank cards toward the racks, a cream counter board above the dock rolling its digits up, a plate reads MAIN CASE \u00b7 NEW DEMAND REPLACES THE WORK",
-      "sfx": "splash",
-      "means": "main case \u00b7 new demand replaces the work",
+      "shows": "the dock splits into two panels side by side, left MAIN CASE and right drawn in dashed blueprint lines, each with a copy of Punchy's 8 open holes and a canvas sack, a plate reads MAIN CASE",
+      "sfx": "door",
+      "means": "main case",
       "rehook": "",
       "draw": {
-        "subject": "a float plane on the channel",
-        "action": "taxis to the dock and its door drops a full canvas mail sack that spills new blank cards toward the racks, a cream counter board above the dock rolling its digits up",
-        "emotion": "eager",
-        "annotation": "MAIN CASE \u00b7 NEW DEMAND REPLACES THE WORK"
+        "subject": "the dock",
+        "action": "splits into two panels side by side, left MAIN CASE and right drawn in dashed blueprint lines, each with a copy of Punchy's 8 open holes and a canvas sack",
+        "emotion": "curious",
+        "annotation": "MAIN CASE"
       },
       "plate_at": "lower-third",
       "claims": [
-        "c8",
-        "c14"
+        "c8"
       ],
       "choreo": {
-        "primary": "a float plane on the channel taxis to the dock and its door drops a full canvas mail sack that spills new blank cards toward the racks, a cream counter board above the dock rolling its digits up, a plate reads MAIN CASE \u00b7 NEW DEMAND REPLACES THE WORK",
-        "reaction": "the float plane bobs on its floats",
-        "ambient": "water lapping at a float dock, a float plane's idling prop"
+        "primary": "the dock splits into two panels side by side, left MAIN CASE and right drawn in dashed blueprint lines, each with a copy of Punchy's 8 open holes and a canvas sack, a plate reads MAIN CASE",
+        "reaction": "the split line settles with a click",
+        "ambient": "water lapping at the float, harbour wind"
       },
-      "t": "27.000-31.812",
+      "t": "25.240-28.550",
       "key": 12
     },
     {
-      "id": 14,
+      "id": 13,
       "shot": 5,
-      "at_s": 31.812,
+      "at_s": 28.55,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 4.812
+        "offset": 3.31
       },
-      "offset": 4.812,
+      "offset": 3.31,
       "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "takes, and Juneau gains",
-      "shows": "the new blank cards from the sack fan out across the dock in a long arc and drop into empty slots on the health care rack and other racks along the dock, none of them coming from the office rack, a plate reads NEW DEMAND \u00b7 NEW WORK",
-      "sfx": "whoosh",
+      "shows": "the left panel's sack tips and pours new sea-glass work cells that fill all 8 of its card's holes, a plate reads NEW DEMAND \u00b7 NEW WORK",
+      "sfx": "cascade",
       "means": "new demand \u00b7 new work",
       "rehook": "",
       "draw": {
-        "subject": "the new blank cards from the sack",
-        "action": "fan out across the dock in a long arc and drop into empty slots on the health care rack and other racks along the dock, none of them coming from the office rack",
+        "subject": "the left panel's sack",
+        "action": "tips and pours new sea-glass work cells that fill all 8 of its card's holes",
         "emotion": "warm",
         "annotation": "NEW DEMAND \u00b7 NEW WORK"
       },
@@ -882,69 +841,69 @@
         "c14"
       ],
       "choreo": {
-        "primary": "the new blank cards from the sack fan out across the dock in a long arc and drop into empty slots on the health care rack and other racks along the dock, none of them coming from the office rack, a plate reads NEW DEMAND \u00b7 NEW WORK",
-        "reaction": "the cards' arc whistles past the counter",
-        "ambient": "water lapping at a float dock, a float plane's idling prop"
+        "primary": "the left panel's sack tips and pours new sea-glass work cells that fill all 8 of its card's holes, a plate reads NEW DEMAND \u00b7 NEW WORK",
+        "reaction": "the filled cells wobble and settle",
+        "ambient": "water lapping at the float, harbour wind"
       },
-      "t": "31.812-33.125",
-      "key": 20
+      "t": "28.550-29.870",
+      "key": 13
     },
     {
-      "id": 15,
+      "id": 14,
       "shot": 5,
-      "at_s": 33.125,
+      "at_s": 29.87,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 6.125
+        "offset": 4.63
       },
-      "offset": 6.125,
+      "offset": 4.63,
       "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "gains about four hundred",
-      "shows": "the cream counter board rolls its last digit and locks on +489 with a ding, a plate reads +489 JOBS BY 2035 \u00b7 MAIN CASE",
+      "shows": "the left panel's counter opens its window on +489 with a ding, a plate reads +489 JOBS BY 2035",
       "sfx": "ding",
-      "means": "+489 jobs by 2035 \u00b7 main case",
+      "means": "+489 jobs by 2035",
       "rehook": "",
       "draw": {
-        "subject": "the cream counter board",
-        "action": "rolls its last digit and locks on +489 with a ding",
+        "subject": "the left panel's counter",
+        "action": "opens its window on +489 with a ding",
         "emotion": "warm",
-        "annotation": "+489 JOBS BY 2035 \u00b7 MAIN CASE"
+        "annotation": "+489 JOBS BY 2035"
       },
       "plate_at": "on-object",
       "claims": [
         "c8"
       ],
       "choreo": {
-        "primary": "the cream counter board rolls its last digit and locks on +489 with a ding, a plate reads +489 JOBS BY 2035 \u00b7 MAIN CASE",
-        "reaction": "the counter's flaps settle",
-        "ambient": "water lapping at a float dock, a float plane's idling prop"
+        "primary": "the left panel's counter opens its window on +489 with a ding, a plate reads +489 JOBS BY 2035",
+        "reaction": "the counter's shutter bounces",
+        "ambient": "water lapping at the float, harbour wind"
       },
-      "t": "33.125-36.625",
-      "key": 13
+      "t": "29.870-33.150",
+      "key": 14
     },
     {
-      "id": 16,
+      "id": 15,
       "shot": 5,
-      "at_s": 36.625,
+      "at_s": 33.15,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 9.625
+        "offset": 7.91
       },
-      "offset": 9.625,
+      "offset": 7.91,
       "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "stress test where it",
-      "shows": "a big brass lever on the dock marked STRESS TEST is thrown down with a clunk and a red lamp beside it lights, the float plane taxiing back in for a second run, a plate reads STRESS TEST, NOT A FORECAST",
-      "sfx": "klaxon",
+      "shows": "the right panel switches on with a neutral click, its blueprint lines inking in and a hanging tag swinging on a plain lever, a plate reads STRESS TEST, NOT A FORECAST",
+      "sfx": "thock",
       "means": "stress test, not a forecast",
-      "rehook": "rehook: the lever drops and the float plane comes back for a second run",
+      "rehook": "rehook: the second panel switches on beside the first, the same card in a different case",
       "draw": {
-        "subject": "a big brass lever on the dock marked STRESS TEST",
-        "action": "is thrown down with a clunk and a red lamp beside it lights, the float plane taxiing back in for a second run",
-        "emotion": "uneasy",
+        "subject": "the right panel",
+        "action": "switches on with a neutral click, its blueprint lines inking in and a hanging tag swinging on a plain lever",
+        "emotion": "curious",
         "annotation": "STRESS TEST, NOT A FORECAST"
       },
       "plate_at": "on-object",
@@ -952,34 +911,33 @@
         "c14"
       ],
       "choreo": {
-        "primary": "a big brass lever on the dock marked STRESS TEST is thrown down with a clunk and a red lamp beside it lights, the float plane taxiing back in for a second run, a plate reads STRESS TEST, NOT A FORECAST",
-        "reaction": "the lamp's glow sweeps the planks",
-        "ambient": "water lapping at a float dock, a float plane's idling prop"
+        "primary": "the right panel switches on with a neutral click, its blueprint lines inking in and a hanging tag swinging on a plain lever, a plate reads STRESS TEST, NOT A FORECAST",
+        "reaction": "the tag swings and settles",
+        "ambient": "water lapping at the float, harbour wind"
       },
-      "kick": true,
-      "t": "36.625-39.688",
-      "key": 14
+      "t": "33.150-35.190",
+      "key": 15
     },
     {
-      "id": 17,
+      "id": 16,
       "shot": 5,
-      "at_s": 39.688,
+      "at_s": 35.19,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 12.688
+        "offset": 9.95
       },
-      "offset": 12.688,
+      "offset": 9.95,
       "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "quarters, Juneau loses about",
-      "shows": "the canvas mail sack lands on the dock only three quarters full, sagging, three quarters of the cards spilling out and the last quarter of the sack empty and flat, a plate reads NEW DEMAND REPLACES ONLY 3/4",
-      "sfx": "thud",
+      "shows": "the right panel's sack tips and pours sea-glass cells that fill only 6 of its card's 8 holes, 2 holes left open and orange, a plate reads NEW DEMAND REPLACES ONLY 3/4",
+      "sfx": "rattle",
       "means": "new demand replaces only 3/4",
       "rehook": "",
       "draw": {
-        "subject": "the canvas mail sack",
-        "action": "lands on the dock only three quarters full, sagging, three quarters of the cards spilling out and the last quarter of the sack empty and flat",
+        "subject": "the right panel's sack",
+        "action": "tips and pours sea-glass cells that fill only 6 of its card's 8 holes, 2 holes left open and orange",
         "emotion": "uneasy",
         "annotation": "NEW DEMAND REPLACES ONLY 3/4"
       },
@@ -988,53 +946,52 @@
         "c14"
       ],
       "choreo": {
-        "primary": "the canvas mail sack lands on the dock only three quarters full, sagging, three quarters of the cards spilling out and the last quarter of the sack empty and flat, a plate reads NEW DEMAND REPLACES ONLY 3/4",
+        "primary": "the right panel's sack tips and pours sea-glass cells that fill only 6 of its card's 8 holes, 2 holes left open and orange, a plate reads NEW DEMAND REPLACES ONLY 3/4",
         "reaction": "the sack's empty corner flops",
-        "ambient": "water lapping at a float dock, a float plane's idling prop"
+        "ambient": "water lapping at the float, harbour wind"
       },
-      "t": "39.688-40.562",
-      "key": 15
+      "t": "35.190-36.490",
+      "key": 16
     },
     {
-      "id": 18,
+      "id": 17,
       "shot": 5,
-      "at_s": 40.562,
+      "at_s": 36.49,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 13.562
+        "offset": 11.25
       },
-      "offset": 13.562,
+      "offset": 11.25,
       "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "loses about a hundred",
-      "shows": "the cream counter board rolls its digits back down through zero and stops on \u2212173, while small blue and sea-green bars on its side still show office down and health care up, a plate reads STRESS TEST, NOT A FORECAST \u00b7 \u2212173",
-      "sfx": "ratchet",
-      "means": "stress test, not a forecast \u00b7 \u2212173",
+      "shows": "the right panel's counter opens its window on \u2212173 with a dull clunk, a plate reads \u2212173 JOBS \u00b7 STRESS TEST",
+      "sfx": "clunk",
+      "means": "\u2212173 jobs \u00b7 stress test",
       "rehook": "",
       "draw": {
-        "subject": "the cream counter board",
-        "action": "rolls its digits back down through zero and stops on \u2212173, while small blue and sea-green bars on its side still show office down and health care up",
-        "emotion": "uneasy",
-        "annotation": "STRESS TEST, NOT A FORECAST \u00b7 \u2212173"
+        "subject": "the right panel's counter",
+        "action": "opens its window on \u2212173 with a dull clunk",
+        "emotion": "steady",
+        "annotation": "\u2212173 JOBS \u00b7 STRESS TEST"
       },
       "plate_at": "on-object",
       "claims": [
-        "c14",
-        "c22"
+        "c14"
       ],
       "choreo": {
-        "primary": "the cream counter board rolls its digits back down through zero and stops on \u2212173, while small blue and sea-green bars on its side still show office down and health care up, a plate reads STRESS TEST, NOT A FORECAST \u00b7 \u2212173",
-        "reaction": "the counter shudders as it stops",
-        "ambient": "water lapping at a float dock, a float plane's idling prop"
+        "primary": "the right panel's counter opens its window on \u2212173 with a dull clunk, a plate reads \u2212173 JOBS \u00b7 STRESS TEST",
+        "reaction": "the counter's shutter judders",
+        "ambient": "water lapping at the float, harbour wind"
       },
-      "t": "40.562-42.750",
-      "key": 16
+      "t": "36.490-39.040",
+      "key": 17
     },
     {
-      "id": 19,
+      "id": 18,
       "shot": 6,
-      "at_s": 42.75,
+      "at_s": 39.04,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
@@ -1044,62 +1001,62 @@
       "offset": 0.0,
       "vo": "Workforce 2100 calls that fifteen point nine percent work, not people.",
       "phrase": "Workforce 2100 calls that",
-      "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront is back in its own slot on the waterfront rack at dusk, holes and all, upright, its eyes opening as the dock lamps come on, a plate reads \"THIS IS WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
-      "sfx": "swell",
-      "means": "\"this is work, not people\" \u00b7 workforce 2100",
+      "shows": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel sits in its slot exactly as in the first shot, its 8 open holes glowing, while the Douglas bridge's lights click on one by one across the water, a plate reads \"WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
+      "sfx": "shimmer",
+      "means": "\"work, not people\" \u00b7 workforce 2100",
       "rehook": "",
       "draw": {
-        "subject": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront",
-        "action": "is back in its own slot on the waterfront rack at dusk, holes and all, upright, its eyes opening as the dock lamps come on",
+        "subject": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel",
+        "action": "sits in its slot exactly as in the first shot, its 8 open holes glowing, while the Douglas bridge's lights click on one by one across the water",
         "emotion": "steady",
-        "annotation": "\"THIS IS WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100"
+        "annotation": "\"WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100"
       },
       "plate_at": "lower-third",
       "claims": [
         "c20"
       ],
       "choreo": {
-        "primary": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront is back in its own slot on the waterfront rack at dusk, holes and all, upright, its eyes opening as the dock lamps come on, a plate reads \"THIS IS WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
-        "reaction": "lamp reflections shimmer on the channel",
-        "ambient": "dusk harbour, a lamp's hum"
+        "primary": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel sits in its slot exactly as in the first shot, its 8 open holes glowing, while the Douglas bridge's lights click on one by one across the water, a plate reads \"WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
+        "reaction": "the bridge lights' reflections shimmer",
+        "ambient": "harbour wind, the bridge lights' hum"
       },
-      "t": "42.750-47.432",
-      "key": 17
+      "t": "39.040-43.470",
+      "key": 18
     },
     {
-      "id": 20,
+      "id": 19,
       "shot": 6,
-      "at_s": 47.432,
+      "at_s": 43.47,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 4.682
+        "offset": 4.43
       },
-      "offset": 4.682,
+      "offset": 4.43,
       "vo": "Workforce 2100 calls that fifteen point nine percent work, not people.",
       "phrase": "people.",
-      "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront blinks and settles into its slot as the brass punch rises back up out of frame, the first hole still glowing orange, a plate reads THE CARD STAYS",
+      "shows": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel blinks its stamp-box eyes as the AI punch settles to rest on the rack's top rail above it, the punch's shadow lying on Punchy's top edge, a plate reads WORKFORCE 2100 \u00b7 JUNEAU BRIEF",
       "sfx": "click",
-      "means": "the card stays",
+      "means": "workforce 2100 \u00b7 juneau brief",
       "rehook": "",
       "draw": {
-        "subject": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront",
-        "action": "blinks and settles into its slot as the brass punch rises back up out of frame, the first hole still glowing orange",
+        "subject": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel",
+        "action": "blinks its stamp-box eyes as the AI punch settles to rest on the rack's top rail above it, the punch's shadow lying on Punchy's top edge",
         "emotion": "steady",
-        "annotation": "THE CARD STAYS"
+        "annotation": "WORKFORCE 2100 \u00b7 JUNEAU BRIEF"
       },
       "plate_at": "lower-third",
       "claims": [
-        "narration"
+        "c1"
       ],
       "choreo": {
-        "primary": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront blinks and settles into its slot as the brass punch rises back up out of frame, the first hole still glowing orange, a plate reads THE CARD STAYS",
-        "reaction": "the punch's shadow slides off the card",
-        "ambient": "dusk harbour, a lamp's hum"
+        "primary": "PUNCHY, Juneau's manila time card (its NAME line printed JUNEAU \u00b7 17,800 JOBS, its eyes the printed IN and OUT stamp boxes, its body a 5 by 10 grid of HOURS OF WORK cells), seated upright in its slot in a cedar card rack on a snow-dusted float dock in Gastineau Channel blinks its stamp-box eyes as the AI punch settles to rest on the rack's top rail above it, the punch's shadow lying on Punchy's top edge, a plate reads WORKFORCE 2100 \u00b7 JUNEAU BRIEF",
+        "reaction": "the punch's die glints",
+        "ambient": "harbour wind, the bridge lights' hum"
       },
-      "t": "47.432-47.900",
-      "key": 18
+      "t": "43.470-43.840",
+      "key": 19
     }
   ]
 }
