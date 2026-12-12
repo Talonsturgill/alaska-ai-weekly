@@ -325,6 +325,30 @@ def suggest_heard(script_text, heard_text, names):
     return out
 
 
+def script_names(script_text):
+    """The script's proper nouns, in order: every capitalized word that does not open a sentence,
+    and every all-caps word, two letters or more each, possessive dropped.
+
+    Machine pass 2026-12-12 (soundcheck-heard-map-place-names). --suggest-heard proposed forms
+    only for names already in the direction's pronunciations or heard map, so a plain place name
+    the voice said correctly and Whisper spelled its own way (12-12: Juneau written "Juno", WER
+    0.084 against the 0.08 ceiling) got no suggestion and the run typed the alias by hand. A
+    suggestion is still only a proposal the vo-director copies into vo_direction.json; it
+    forgives nothing until it is written there."""
+    out = []
+    for sent in re.split(r"(?<=[.!?:])\s+|\n+", script_text or ""):
+        words = re.findall(r"[A-Za-z][A-Za-z0-9'\u2019.-]*", sent)
+        for i, w in enumerate(words):
+            w = re.sub(r"['\u2019]s$", "", w).strip(".-")
+            if len(w) < 2:                       # "I", "Plan A": a letter is not a name
+                continue
+            caps = len(w) >= 2 and w.isupper()
+            if caps or (i > 0 and w[0].isupper()):
+                if w not in out:
+                    out.append(w)
+    return out
+
+
 def _default_aliases():
     try:
         return direction_aliases(json.load(open(_DIRECTION)))
@@ -471,7 +495,7 @@ def _diagnose(c):
         return f"LEAK: model spoke {c['no_leak']['leaked']} — remove those inline tags, move emotion to the notes, re-synth."
     if not c["word_accuracy"]["pass"]:
         return (f"WORDS: WER {c['word_accuracy']['wer']} too high (dropped/garbled or a 500 text-fallback) — re-roll. "
-                f"If the misses are directed names, run `python3 scripts/vo_soundcheck.py --suggest-heard` first, "
+                f"If the misses are names (directed or any capitalized script word), run `python3 scripts/vo_soundcheck.py --suggest-heard` first, "
                 f"add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1.")
     if not c["expressive"]["pass"]:
         return f"MONOTONE: pitch std {c['expressive']['pitch_std_semitones']} st below floor {PITCH_STD_MIN} — add ENERGY CONTRAST between adjacent lines (VO_DIRECTION step 5), then re-synth."
@@ -578,7 +602,31 @@ def _self_test():
                      "Idaho took money from Idea. Its new sun is small. Ideas money counts.",
                      ["AIDEA", "NuSun", "Oklo"]),
        {"AIDEA": ["idea"], "NuSun": ["new sun"]})
+    eq("script_names takes mid-sentence capitals and acronyms, not sentence openers",
+       script_names("By 2035, AI could take over Juneau's work. Office work shrinks. In Juneau, NOAA counts."),
+       ["AI", "Juneau", "NOAA"])
+    eq("suggest_heard proposes a plain place name off the script's own capitals",
+       suggest_heard("AI could take over Juneau's work. Juneau ranks 17th.",
+                     "AI could take over Juno's work. Juno ranks 17th.",
+                     script_names("AI could take over Juneau's work. Juneau ranks 17th.")),
+       {"Juneau": ["juno"]})
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    try:
+        # 12-12: the shipped take failed WER on Juneau heard as Juno alone, and --suggest-heard,
+        # reading only the direction's names, proposed nothing.
+        rep12 = json.load(open(os.path.join(root, "runs/2026-12-12/vo_report.json")))
+        heard12 = (rep12.get("soundcheck") or rep12)["heard"]
+        script12 = open(os.path.join(root, "runs/2026-12-12/vo_script.txt")).read()
+        pron12 = json.load(open(os.path.join(root, "runs/2026-12-12/vo_direction.json")))["pronunciations"]
+        names12 = list(pron12) + [n for n in script_names(script12) if n not in pron12]
+        sug12 = suggest_heard(script12, heard12, names12)
+        w12 = _wer(script12, heard12, {**spoken_aliases(pron12), **heard_aliases(sug12)})
+        print(f"  12-12 shipped take: WER {_wer(script12, heard12, spoken_aliases(pron12)):.3f} on its "
+              f"pronunciations, {w12:.3f} with the heard map suggested off its capitals {sug12}")
+        eq("12-12 suggestion names Juneau", "Juneau" in sug12, True)
+        eq("12-12 take passes on the suggested heard map", w12 <= WER_MAX, True)
+    except Exception as e:                       # archive absent: report, don't fake
+        print(f"  [-] 12-12 re-score skipped: {e}")
     try:
         # The 10-29 shipped take against its script, with the DIRECTED pronunciations it began
         # with (syllable respellings, so no alias) plus a heard map suggested from its own ASR.
@@ -641,6 +689,7 @@ def main():
             script = open(script).read()
         direction = json.load(open(a.direction or _DIRECTION))
         names = list((direction.get("pronunciations") or {}).keys()) + list((direction.get("heard") or {}).keys())
+        names += [n for n in script_names(script) if n not in names]
         sug = suggest_heard(script, heard, dict.fromkeys(names))
         merged = {k: list(dict.fromkeys(list(direction.get("heard", {}).get(k, [])) + v)) for k, v in sug.items()}
         print(json.dumps({"heard": merged}, indent=2))

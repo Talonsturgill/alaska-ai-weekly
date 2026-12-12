@@ -9,9 +9,13 @@
 // Machine pass 2026-12-02 (restage-head-height-collision): three lib Suits along the top of shot 1, one
 // with a rail across its face (must FAIL as a covered head, Ep1202's round 2 toggle rail), one wholly
 // behind a board (staging, passes) and one clear (passes).
+// Machine pass 2026-12-12 (faced-prop-label-collision): shot 2, under the CSS push-in, holds a faced card
+// drawn to Ep1212 cut 1's TimeCard geometry, its NAME line printed through the bottom strokes of its own
+// eye boxes (must FAIL as struck), beside the lib TimeCard as fixed that day (its NAME line clear, passes).
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {Suit} from '../lib/people';
+import {TimeCard} from '../lib/timecard';
 
 const MONO = 'monospace';
 const T: React.FC<{x: number; y: number; children: string; size?: number}> = ({x, y, children, size = 40}) => (
@@ -79,6 +83,14 @@ const ShotTwo: React.FC = () => {
         <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
           <rect width={1080} height={1920} fill="#D9E4EC" />
           <T x={800} y={960}>CARD PAST THE EDGE</T>
+          {/* Ep1212 cut 1's TimeCard face: eye boxes y 92 to 144, the NAME line's baseline at 150 */}
+          <g transform="translate(300,500) scale(0.8)">
+            <rect x={0} y={0} width={300} height={440} fill="#E8CF95" />
+            <rect x={59} y={92} width={74} height={52} rx={6} fill="#FBF3DA" stroke="#1C2530" strokeWidth={3.5} />
+            <rect x={167} y={92} width={74} height={52} rx={6} fill="#FBF3DA" stroke="#1C2530" strokeWidth={3.5} />
+            <text x={168} y={150} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill="#1C2530">JUNEAU 17,800</text>
+          </g>
+          <TimeCard f={f} x={300} y={900} s={0.8} label="CLEAR NAME" shadow={false} />
         </svg>
       </div>
     </AbsoluteFill>

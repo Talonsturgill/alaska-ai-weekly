@@ -68,6 +68,87 @@ function measureLabels() {
     const mirror = m ? (m.a * m.d - m.b * m.c) < 0 : false;
     const face = {turn, mirror};
     const mine = own(t);
+    // STRUCK BY ITS OWN PROP (machine pass 2026-12-12, faced-prop-label-collision). Ep1212's TimeCard
+    // printed its NAME line 6 px into the bottom stroke of its own IN and OUT eye boxes, a judge's hard
+    // blocker, and nothing above saw it: those strokes are painted BEFORE the text, so they are under it
+    // in the stack and never cover it. A line drawn through the middle of the glyphs reads as clipped
+    // type whichever is on top. So the hit test also reads what lies UNDER each glyph point, inside the
+    // text's component (its nearest transformed ancestor <g> smaller than a third of the frame: a lib
+    // prop, a sign, a card; never the camera or a full scene), and counts a point struck when another
+    // shape's STROKE, not its fill, passes through it at 0.4 opacity or more. A plate's fill under its
+    // own text is backing and never counts; the plate's border crossing the glyph rows does. The shapes
+    // are read from the component itself (getScreenCTM carries the CSS camera), so paint order is moot.
+    let comp = t.parentElement;
+    while (comp && !(comp.tagName.toLowerCase() === 'g' && comp.hasAttribute('transform'))) comp = comp.parentElement;
+    if (comp && comp.tagName.toLowerCase() === 'g') {
+      const cr = comp.getBoundingClientRect();
+      if (cr.width * cr.height > FA / 3) comp = null;
+    } else comp = null;
+    // The mapping into a shape's own space is getScreenCTM, which is affine. Under a CSS 3D or
+    // perspective transform (Ep1211's hall walls, rotateY) it is not where the label lands, so a stroke
+    // would be hit-tested in the wrong place: when the text's own box, mapped by its CTM, is not its
+    // rendered box within 3 px, the label is not graded for strokes at all.
+    if (comp && m) {
+      try {
+        const bb = t.getBBox();
+        const cs = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x, bb.y + bb.height], [bb.x + bb.width, bb.y + bb.height]]
+          .map(([px, py]) => new DOMPoint(px, py).matrixTransform(m));
+        const xs = cs.map((p) => p.x), ys = cs.map((p) => p.y);
+        if (Math.abs(Math.min(...xs) - r.left) > 3 || Math.abs(Math.max(...xs) - r.right) > 3
+            || Math.abs(Math.min(...ys) - r.top) > 3 || Math.abs(Math.max(...ys) - r.bottom) > 3) comp = null;
+      } catch (err) { comp = null; }
+    }
+    const strokes = [];
+    if (comp) {
+      for (const e of comp.querySelectorAll('path,rect,line,polyline,polygon,ellipse,circle')) {
+        if (e.contains(t)) continue;
+        const s = st(e);
+        if (s.stroke === 'none' || s.stroke === 'transparent' || !(parseFloat(s.strokeWidth) > 0)) continue;
+        if (op(e) * Number(s.strokeOpacity) < 0.4) continue;
+        const er = e.getBoundingClientRect();
+        if (er.right < r.left || er.left > r.right || er.bottom < r.top || er.top > r.bottom) continue;
+        const m = e.getScreenCTM();
+        if (m) strokes.push([e, m.inverse()]);
+      }
+    }
+    let struck = 0, struckOn = 0;
+    const struckBy = new Map();
+    // The cap band, not the two cover rows: a box edge across the tops of the capitals is the 12-12 case.
+    if (strokes.length) {
+      const sc = Math.max(4, Math.min(48, Math.round(r.width / 7)));
+      for (const fy of [0.25, 0.4, 0.55, 0.7]) {
+        for (let i = 0; i < sc; i++) {
+          const x = r.left + (i + 0.5) * r.width / sc, y = r.top + fy * r.height;
+          if (x < 0 || x >= W || y < 0 || y >= H) continue;
+          // Only a stroke that SHOWS under the glyph counts: the first painted shape beneath the text at
+          // this point (elementsFromPoint carries paint order and every CSS camera). Ep1207's DEC 1ST tab
+          // sits on the memo's top edge, and the tab's own fill hides that edge, so it is not struck.
+          const stack = document.elementsFromPoint(x, y), at = stack.indexOf(t);
+          if (at < 0) continue;
+          struckOn++;
+          let under = null;
+          for (let k = at + 1; k < stack.length; k++) {
+            const e = stack[k];
+            if (!(e instanceof SVGElement)) break;
+            const tag = e.tagName.toLowerCase();
+            if (tag === 'svg' || tag === 'g' || tag === 'defs' || tag === 'clippath' || e.contains(t)) continue;
+            if (op(e) * paints(e) < 0.4) continue;
+            under = e;
+            break;
+          }
+          const hitE = under && strokes.find(([e]) => e === under);
+          if (!hitE) continue;
+          // This Chrome takes only an SVGPoint here (a DOMPoint throws a TypeError, which read as "clean").
+          const q = new DOMPoint(x, y).matrixTransform(hitE[1]), sp = (under.ownerSVGElement || comp.ownerSVGElement).createSVGPoint();
+          sp.x = q.x; sp.y = q.y;
+          if (under.isPointInStroke(sp)) {
+            struck++;
+            const d = describe(under);
+            struckBy.set(d, (struckBy.get(d) || 0) + 1);
+          }
+        }
+      }
+    }
     const cols = Math.max(4, Math.min(48, Math.round(r.width / 7)));
     let onText = 0, covered = 0, left = 0, right = 0;
     const by = new Map(), byBox = new Map();
@@ -123,6 +204,10 @@ function measureLabels() {
     const plate = [Math.round(Math.min(g.left, r.left)), Math.round(Math.min(g.top, r.top)),
       Math.round(Math.max(g.right, r.right)), Math.round(Math.max(g.bottom, r.bottom))];
     face.box = box; face.plate = plate; face.group = mine ? idOf(mine) : idOf(t);
+    if (struck) {
+      face.struck = struckOn ? struck / struckOn : 0;
+      face.struckBy = [...struckBy.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    }
     if (!cut && frac === 0) { out.push({id: idOf(t), text, frac: 0, cut: false, onText, ...face}); continue; }
     const top = [...by.entries()].sort((a, b) => b[1] - a[1])[0];
     out.push({id: idOf(t), text, frac, cut, onText, ...face, side: left >= right ? 'left' : 'right',

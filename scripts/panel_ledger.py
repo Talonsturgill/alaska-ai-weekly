@@ -25,6 +25,7 @@ on disk.
 WHAT IT DOES
     record   store one judge's card for a round, and refuse to overwrite a different card
     previous print the judge's most recent PRIOR card as the block a re-grade prompt needs
+    --self-test  hermetic checks of the card shape and the re-record rule
     median   print the round's median weighted total and whether every judge cleared the bar,
              reading the threshold from config/dispatch_rubric.yaml rather than restating it
 
@@ -67,14 +68,41 @@ def threshold() -> float:
     sys.exit("panel_ledger: no ship_threshold in the rubric, which is not a thing to guess at")
 
 
+def normalize(card, bar=None):
+    """The card in the one shape this ledger keeps, from either shape a judge returns.
+
+    Machine pass 2026-12-12 (panel-card-shape). The runbook's panel prompts ask judges for
+    `axis_scores` (the shape runs/<date>/panel_cards.json and week_digest.py read), while record
+    demanded `axes` and `ship`, so 12-12 reshaped its cards by hand. `axis_scores` is now read as
+    `axes` (both are kept), and a card with no `ship` gets one derived from its own total against
+    the rubric's bar and its own hard blockers, never typed. A card that declares `ship` keeps it."""
+    card = dict(card)
+    if "axes" not in card and isinstance(card.get("axis_scores"), dict):
+        card["axes"] = card["axis_scores"]
+    if "ship" not in card and isinstance(card.get("weighted_total"), (int, float)):
+        bar = threshold() if bar is None else bar
+        card["ship"] = bool(card["weighted_total"] >= bar and not (card.get("hard_blockers") or []))
+        card["ship_derived"] = True
+    return card
+
+
+def _same(stored, card):
+    """A stored card carries the ledger's own _round and _judge; the file on disk does not.
+    Before 2026-12-12 they were compared whole, so re-recording the IDENTICAL file was refused
+    as a DIFFERENT card."""
+    strip = lambda c: {k: v for k, v in c.items() if not k.startswith("_")}
+    return strip(stored) == strip(card)
+
+
 def cmd_record(a) -> int:
-    card = json.load(open(a.card))
+    card = normalize(json.load(open(a.card)))
     for req in ("axes", "weighted_total", "ship"):
         if req not in card:
-            sys.exit(f"panel_ledger: card is missing '{req}', so it is not a card")
+            sys.exit(f"panel_ledger: card is missing '{req}'" +
+                     (" (or 'axis_scores')" if req == "axes" else "") + ", so it is not a card")
     d = _load()
     key = f"r{a.round}j{a.judge}"
-    if key in d["cards"] and d["cards"][key] != card:
+    if key in d["cards"] and not _same(d["cards"][key], card):
         # A round is a measurement of specific bytes. Silently replacing one loses the trail
         # that makes drift visible at all, which is the entire point of this file.
         sys.exit(f"panel_ledger: {key} is already recorded with a DIFFERENT card. "
@@ -83,8 +111,58 @@ def cmd_record(a) -> int:
     d["cards"][key] = card
     _save(d)
     print(f"panel_ledger: recorded {key}  total {card['weighted_total']}  "
-          f"ship {card['ship']}  ({len(card['axes'])} axes)")
+          f"ship {card['ship']}{' (derived)' if card.get('ship_derived') else ''}  "
+          f"({len(card['axes'])} axes)")
     return 0
+
+
+def _self_test() -> int:
+    """Hermetic: a temp ledger, the 12-12 card shape, a re-record of the same file."""
+    import tempfile
+    global LEDGER
+    fails = []
+
+    def eq(name, got, want):
+        ok = got == want
+        print(f"  [{'x' if ok else ' '}] {name}: {got}")
+        if not ok:
+            fails.append(f"{name}: got {got!r}, want {want!r}")
+    saved = LEDGER
+    with tempfile.TemporaryDirectory() as td:
+        LEDGER = os.path.join(td, "cards.json")
+        try:
+            c = {"axis_scores": {"Hook & retention": 7.1, "Motion & animation craft": 7.0},
+                 "weighted_total": 7.37, "concrete_defects": [], "hard_blockers": []}
+            n = normalize(c, bar=7.0)
+            eq("axis_scores is read as axes", n["axes"], c["axis_scores"])
+            eq("ship derived from total against the bar", (n["ship"], n["ship_derived"]), (True, True))
+            eq("ship derived false under the bar", normalize(c, bar=8.0)["ship"], False)
+            eq("a hard blocker derives ship false",
+               normalize({**c, "hard_blockers": [{"what": "x"}]}, bar=7.0)["ship"], False)
+            eq("a declared ship is kept", normalize({**c, "ship": False}, bar=7.0)["ship"], False)
+            path = os.path.join(td, "j1.json")
+            json.dump(c, open(path, "w"))
+            ns = argparse.Namespace(round=1, judge=1, card=path)
+            eq("record takes the axis_scores card", cmd_record(ns), 0)
+            eq("re-recording the identical file is not a DIFFERENT card", cmd_record(ns), 0)
+            json.dump({**c, "weighted_total": 7.5}, open(path, "w"))
+            try:
+                cmd_record(ns)
+                eq("a changed card is still refused", "accepted", "refused")
+            except SystemExit as e:
+                eq("a changed card is still refused", "DIFFERENT" in str(e), True)
+            json.dump({"weighted_total": 7.0}, open(path, "w"))
+            try:
+                cmd_record(argparse.Namespace(round=2, judge=1, card=path))
+                eq("a card with no axes is refused", "accepted", "refused")
+            except SystemExit as e:
+                eq("a card with no axes is refused", "missing 'axes'" in str(e), True)
+        finally:
+            LEDGER = saved
+    print("SELF-TEST", "FAIL" if fails else "PASS")
+    for f in fails:
+        print("  FAIL", f)
+    return 1 if fails else 0
 
 
 def cmd_previous(a) -> int:
@@ -134,6 +212,8 @@ def cmd_median(a) -> int:
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--self-test"]:
+        return _self_test()
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)

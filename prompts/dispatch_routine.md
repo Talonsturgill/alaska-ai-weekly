@@ -1696,7 +1696,9 @@ mid-delivery change.
     seat card lived only in context and was rebuilt by hand after a compaction). Write the judge's
     JSON to `out/panel/round<n>/j<judge>.json`, then
     `python3 scripts/panel_ledger.py record --round <n> --judge <j> --card out/panel/round<n>/j<j>.json`
-    before reading the next card or touching the film. A re-grade prompt carries the block printed
+    before reading the next card or touching the film; the judge's own `axis_scores` shape records as
+    returned (ship is derived from the bar when the card omits it), and re-recording the same file is
+    not a DIFFERENT card. A re-grade prompt carries the block printed
     by `python3 scripts/panel_ledger.py previous --round <n> --judge <j>`, never a card from memory,
     and `python3 scripts/panel_ledger.py median --round <n>` reads the round.
   - **Early rounds: ONE judge**, one standing seat that carries its own card across rounds, graded
