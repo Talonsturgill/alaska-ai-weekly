@@ -52,6 +52,13 @@ shipped Ep1202 it names the round 2 rail (on ef9a993's S13) and, on the final cu
 the middle staff member in S6, members sliced by the S11 board edges and the S13 easel, and the S13 placard
 over two members' faces, all of which the panel named or shows.
 
+And it FAILS a label whose own prop strokes through it (machine pass 2026-12-12, faced-prop-label-collision):
+a rule or box edge of the label's own component (its nearest transformed <g> under a third of the frame) that
+is the first painted thing beneath 12 percent or more of the glyph points across the cap band, for 0.5 s.
+Ep1212 cut 1's TimeCard printed JUNEAU · 17,800 JOBS through the bottom of its own eye boxes, a judge's hard
+blocker; painted first, those strokes were under the text and the cover test could not see them. Rerun on
+that cut's timecard.tsx (git 2c8fc7e) it FAILS S1 and S6 at 34 to 36 percent; the shipped card is clean.
+
 WHAT IT CAN'T SEE: HTML text (only SVG <text>), text clipped by a clipPath or mask (the hit test
 honours the clip, so the clipped part is simply not on the text), type under about 10 px, and the
 4:5 square cut. caption_band_check owns the caption band.
@@ -313,6 +320,67 @@ def describe_touch(run):
             f"x {pb[0]}-{pb[2]} y {pb[1]}-{pb[3]}")
 
 
+# STRUCK BY ITS OWN PROP (machine pass 2026-12-12, queue faced-prop-label-collision). Ep1212's lib
+# TimeCard printed its NAME line into the bottom stroke of its own IN and OUT eye boxes and shipped that
+# way in cut 1, a judge's hard blocker. The cover test above never saw it: the eye boxes are painted
+# before the text, so they sit UNDER it, and they belong to the same prop. The probe now also reports,
+# per label, the share of glyph points a sibling shape's STROKE crosses inside the label's own
+# component (its nearest transformed <g> smaller than a third of the frame), fills never counted.
+# STRUCK_MIN of the glyph points for 0.5 s in one shot FAILS; a rule a label is meant to sit across
+# says so with data-overlap="ok" on the label or a parent and stays a NOTE.
+STRUCK_MIN = 0.12
+
+
+def aggregate_struck(data):
+    """(fails, notes): runs of a label whose glyph rows a stroke of its own component crosses, per
+    label, within one shot. A run breaks on a missing sample, a shot boundary, or the share falling
+    under STRUCK_MIN."""
+    fails, notes, open_runs, prev_shot = [], [], {}, None
+
+    def close(lid):
+        run = open_runs.pop(lid, None)
+        if not run:
+            return
+        run["frames"] = run["last"] - run["first"] + 1
+        (fails if run["frames"] >= MIN_FRAMES and not run["ok"] else notes).append(run)
+
+    for s in sorted(data["samples"], key=lambda s: s["frame"]):
+        if s["shot"] != prev_shot:
+            for lid in list(open_runs):
+                close(lid)
+            prev_shot = s["shot"]
+        seen = set()
+        for lab in s["labels"]:
+            if lab.get("onText", 0) < MIN_POINTS or (lab.get("struck") or 0) < STRUCK_MIN:
+                continue
+            lid = lab["id"]
+            seen.add(lid)
+            run = open_runs.get(lid)
+            if not run:
+                open_runs[lid] = run = {"id": lid, "shot": s["shot"], "text": lab["text"], "first": s["frame"],
+                                        "last": s["frame"], "max": 0.0, "by": {}, "box": lab.get("box"),
+                                        "ok": bool(lab.get("overlapOk"))}
+            run["last"] = s["frame"]
+            if lab["struck"] > run["max"]:
+                run["max"], run["box"] = lab["struck"], lab.get("box") or run["box"]
+            if lab.get("struckBy"):
+                run["by"][lab["struckBy"]] = run["by"].get(lab["struckBy"], 0) + 1
+        for lid in list(open_runs):
+            if lid not in seen:
+                close(lid)
+    for lid in list(open_runs):
+        close(lid)
+    return fails, notes
+
+
+def describe_struck(run):
+    t0, t1 = run["first"] / FPS, (run["last"] + 1) / FPS
+    b = run.get("box") or [0, 0, 0, 0]
+    return (f"S{run['shot']} {t0:.1f}-{t1:.1f}s ({run['frames']} frames) '{run['text'][:40]}': "
+            f"{round(run['max'] * 100)} percent of its glyph rows crossed by a stroke of its own prop, "
+            f"{top(run['by'])}; label on screen x {b[0]}-{b[2]} y {b[1]}-{b[3]}")
+
+
 HEAD_FRAC = 0.35        # a third of a face under a prop reads as a prop across the face
 
 
@@ -415,6 +483,9 @@ REMEDY = {
     "head": "move the prop off the face (after a restage, re-read every prop's screen y against every head), "
             "move the figure, or draw the prop behind it; if the figure stands behind it on purpose, mark a parent "
             "data-hidden=\"ok\"",
+    "struck": "move the text off its own prop's rule or box edge (inside the component: shrink the box, move "
+              "the baseline, or give the line a clear band at least the font's cap height tall); if the rule is "
+              "meant to run through it (a strike-through), mark it data-overlap=\"ok\"",
     "facing": "counter-rotate the <text> inside the turning group (rotate(-angle) about its own centre) so "
               "it stays upright, or hide it while the prop is past a quarter turn; never let a turn carry a label",
 }
@@ -466,6 +537,13 @@ def report(data, rel):
     for run in touch:
         print(f"  FAIL {describe_touch(run)}")
         print(f"       fix: {REMEDY['touch']}")
+    struck, struck_notes = aggregate_struck(data)
+    for run in struck:
+        print(f"  FAIL {describe_struck(run)}")
+        print(f"       fix: {REMEDY['struck']}")
+    for run in struck_notes[:4]:
+        why = "marked data-overlap=ok" if run["ok"] else "under 0.5 s"
+        print(f"  NOTE {describe_struck(run)} ({why})")
     long_touch = [r for r in touch_notes if r["frames"] >= MIN_FRAMES]
     for run in long_touch[:6]:
         why = "marked data-overlap=ok" if run["ok"] else f"under {TOUCH_FAIL} px, a touch"
@@ -473,8 +551,10 @@ def report(data, rel):
     if n == 0:
         print("label_footprint_check: measured NOTHING, which is a failure and not a pass")
         return 1, fails, notes
-    if facing or fails or touch or heads:
+    if facing or fails or touch or heads or struck:
         parts = []
+        if struck:
+            parts.append(f"{len(struck)} label(s) crossed by a stroke of their own prop")
         if heads:
             parts.append(f"{len(heads)} Suit head(s) covered by a prop or another figure")
         if facing:
@@ -484,7 +564,7 @@ def report(data, rel):
         if touch:
             parts.append(f"{len(touch)} pair(s) of labels whose plates overlap {TOUCH_FAIL} px or more")
         print("\nlabel_footprint_check: " + ", ".join(parts) + ", for 0.5 s or more.")
-        return 1, fails + facing + touch + heads, notes
+        return 1, fails + facing + touch + heads + struck, notes
     print("label_footprint_check: clean, no label is cut by art or the frame edge, faces the reader wrong, "
           "or has its plate on another label's plate, for 0.5 s or more")
     return 0, fails, notes
@@ -581,6 +661,18 @@ def self_test():
     f, n = aggregate_heads(hser(lambda f: hd(0.2)))
     expect("a prop over a fifth of a face is not a fail", not f and not n)
 
+    sl = lambda v, **k: dict(lab(9, text="JUNEAU"), struck=v, struckBy="a rect", **k)
+    sser = lambda fn, n=10: {"samples": series(range(0, 3 * n, 3), lambda f: [fn(f)]), "frames": n, "step": 3}
+    f, n = aggregate_struck(sser(lambda f: sl(0.3)))
+    expect("a label whose own eye box stroke crosses 30 percent of its glyphs for 28 frames fails (Ep1212 TimeCard)",
+           len(f) == 1 and f[0]["frames"] == 28 and "own prop" in describe_struck(f[0]))
+    f, n = aggregate_struck(sser(lambda f: sl(0.05)))
+    expect("a stroke under 12 percent of the glyph points is not graded", not f and not n)
+    f, n = aggregate_struck(sser(lambda f: sl(0.3), n=4))
+    expect("a stroke passing a label for 10 frames is a note", not f and len(n) == 1)
+    f, n = aggregate_struck(sser(lambda f: sl(0.3, overlapOk=True)))
+    expect("a strike-through marked data-overlap=ok is a note", not f and len(n) == 1)
+
     # The browser half: a fixture episode with one defect of each kind and two controls.
     if not os.path.exists(FIXTURE):
         expect("fixture episode exists", False)
@@ -618,6 +710,11 @@ def self_test():
     expect("fixture: the stack marked data-overlap=ok is a note, not a fail",
            any(set(r["texts"]) == {"STACK", "ON PURPOSE"} and r["ok"] for r in touch_notes))
     expect("fixture: the touch names both plates on screen", bool(touch) and "on screen x" in describe_touch(touch[0]))
+    struck, struck_notes = aggregate_struck(data)
+    expect("fixture: the faced card's NAME line through its own eye box strokes fails as struck, and only it",
+           [r["text"] for r in struck] == ["JUNEAU 17,800"])
+    expect("fixture: the same card with the line clear of the boxes is not struck",
+           not any(r["text"] == "CLEAR NAME" for r in struck + struck_notes))
     heads, head_notes = aggregate_heads(data)
     expect("fixture: the Suit with a rail across its face fails as a covered head, and only it",
            len(heads) == 1 and heads[0]["box"][0] < 300)

@@ -4268,3 +4268,4 @@ Digest: 13 films, 39 judge cards, Motion the lowest axis on 31. Shipped: Modelle
 - Caption: five Gate B rounds, 7.68 to 8.29, shipped at the cap below the 8.5 bar with zero hard fails.
 - New asset: lib/timecard.tsx TimeCard (face from its own IN/OUT stamp boxes, cells as data) and Plug.
 - Queued: soundcheck-heard-map-place-names, panel-card-shape, faced-prop-label-collision.
+- 2026-12-12 weekly machine pass: soundcheck heard-map suggestions from the script's own proper nouns; panel_ledger accepts axis_scores and identical re-records; label_footprint fails a label struck by its own component's strokes. Verified by vo_soundcheck, panel_ledger and label_footprint self-tests, runbook_check, tsc, and a clean label_footprint run on Ep1212.

@@ -1,18 +1,33 @@
 {
-  "last_pass": {
-    "date": "2026-12-11",
-    "shipped": [
-      "panel-art-flat-props, partly (engine advance): lib/folder.tsx ModelledFolder with tab, label, sheet edges, card ramp, rim, crease, contact shadow, open and riffle; FolderLook stand",
-      "heldtravel-shadow-clip-hard-edge: sweep and shadow bands feather over the outer 15 percent of the box (EdgeFeather); held_travel_look_check EDGE measures the step at 2.0 levels against 4",
-      "vo-pace-170-not-read: PACE_TAKES records the 12-11 take, the measured scale replaces the declared pace from 2 takes, words band re-derived to 94-104",
-      "board-sync-json-middot: board_sync_check dumps beat text with ensure_ascii=False, self-test case added",
-      "make-cut-source-only-arg-order: make_cut.sh reads --source-only in any position and refuses unknown arguments"
-    ],
-    "left_queued": [
-      "panel-art-flat-props rest (varied Chugach panes, a gauge with a printed scale; AnchorageSkylineBG already exists)",
-      "held_plan advice half of heldtravel-shadow-clip-hard-edge",
-      "17 older repeat offenders, not reached"
-    ]
-  },
-  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py."
+ "last_pass": {
+  "date": "2026-12-12",
+  "shipped": [
+   "soundcheck-heard-map-place-names: vo_soundcheck --suggest-heard proposes heard forms for the script's own proper nouns (12-12 take, Juneau->juno, WER 0.084 to 0.047), self-test extended",
+   "panel-card-shape: panel_ledger normalize() reads axis_scores as axes, derives ship from the bar when absent, and re-recording an identical card no longer refuses; hermetic --self-test",
+   "faced-prop-label-collision: label_footprint 'struck' FAIL for a label crossed by its own component's strokes (reproduces 12-12 cut 1 at 34 to 36 percent, shipped Ep1212 clean); fixture cases added"
+  ],
+  "not_done": [
+   "vo-take-runtime-variance (measured, already in place)",
+   "per-run-tables-from-board (not reached)",
+   "other repeat offenders left open to keep the pass small"
+  ]
+ },
+ "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
+ "history": [
+  {
+   "date": "2026-12-11",
+   "shipped": [
+    "panel-art-flat-props, partly (engine advance): lib/folder.tsx ModelledFolder with tab, label, sheet edges, card ramp, rim, crease, contact shadow, open and riffle; FolderLook stand",
+    "heldtravel-shadow-clip-hard-edge: sweep and shadow bands feather over the outer 15 percent of the box (EdgeFeather); held_travel_look_check EDGE measures the step at 2.0 levels against 4",
+    "vo-pace-170-not-read: PACE_TAKES records the 12-11 take, the measured scale replaces the declared pace from 2 takes, words band re-derived to 94-104",
+    "board-sync-json-middot: board_sync_check dumps beat text with ensure_ascii=False, self-test case added",
+    "make-cut-source-only-arg-order: make_cut.sh reads --source-only in any position and refuses unknown arguments"
+   ],
+   "left_queued": [
+    "panel-art-flat-props rest (varied Chugach panes, a gauge with a printed scale; AnchorageSkylineBG already exists)",
+    "held_plan advice half of heldtravel-shadow-clip-hard-edge",
+    "17 older repeat offenders, not reached"
+   ]
+  }
+ ]
 }
