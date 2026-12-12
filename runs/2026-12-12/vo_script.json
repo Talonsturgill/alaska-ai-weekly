@@ -1,0 +1,83 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "By 2035, A I could take over fifteen point nine percent of Juneau's work, in Workforce 2100's model.",
+   "claims": [
+    "c3",
+    "c1"
+   ]
+  },
+  {
+   "idx": 1,
+   "text": "That's two thousand eight hundred twenty jobs' worth of work, second of Alaska's thirty areas.",
+   "claims": [
+    "c2",
+    "c5"
+   ]
+  },
+  {
+   "idx": 2,
+   "text": "But most of it comes off jobs that stay. On jobs lost, Juneau ranks seventeenth.",
+   "claims": [
+    "c23",
+    "c19"
+   ]
+  },
+  {
+   "idx": 3,
+   "text": "The jobs that do shrink are office and admin, while health care grows.",
+   "claims": [
+    "c10",
+    "c13"
+   ]
+  },
+  {
+   "idx": 4,
+   "text": "In the main case, new demand replaces that work and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+   "claims": [
+    "c8",
+    "c14"
+   ]
+  },
+  {
+   "idx": 5,
+   "text": "As Workforce 2100 puts it, this is work, not people.",
+   "claims": [
+    "c20"
+   ]
+  }
+ ],
+ "caption_fixups": {
+  "A I": "AI",
+  "fifteen point nine percent": "15.9 percent",
+  "two thousand eight hundred twenty": "2,820",
+  "thirty areas": "30 areas",
+  "seventeenth": "17th",
+  "four hundred eighty-nine": "489",
+  "a hundred seventy-three": "173"
+ },
+ "caption_split_after": [
+  "fifteen point nine percent",
+  "of Juneau's work,",
+  "jobs' worth of work,",
+  "jobs that stay.",
+  "On jobs lost,",
+  "office and admin,",
+  "In the main case,",
+  "replaces that work",
+  "In a stress test",
+  "only three quarters,",
+  "As Workforce 2100 puts it,"
+ ],
+ "caption_quotes": [
+  "this is work, not people"
+ ],
+ "pause_after": {
+  "0": 0.3,
+  "1": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.35
+ }
+}

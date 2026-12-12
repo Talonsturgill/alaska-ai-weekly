@@ -1,0 +1,36 @@
+{
+ "run_date": "2026-12-12",
+ "title": "The Card Stays",
+ "treatment": "Every Juneau job is a time card in a big wooden rack on the Juneau waterfront at dusk, Gastineau Channel behind it, Mount Juneau and Mount Roberts above, the Douglas bridge low across the water and a float plane at the dock. The hero, PUNCHY, a manila time card with a face (eyes in its header band, its body a grid of hour cells), gets punched: a brass punch knocks hour cells out of its grid and they fall as orange confetti into a heap counted 2,820 JOBS' WORTH OF WORK, while Punchy stays in its slot. A cutaway opens the grid: only cells where AI COST + CHECKING + MISTAKES < WAGE light and punch. Then a rack of 30 slots ranks Alaska's areas: Punchy in slot 2 under Anchorage, the label flips to JOBS LOST and Punchy slides down the rack's rail like a fireman's pole to slot 17. Two separate racks: OFFICE AND ADMIN (work) loses cards, HEALTH CARE (sector) gains them, no path between. A counter reads +489 MAIN CASE as the float plane brings a mail sack of new cards; in the turn the sack arrives three quarters full, STRESS TEST, NOT A FORECAST, and the counter rolls to -173. Button: Punchy back in its slot with holes, the quote THIS IS WORK, NOT PEOPLE.",
+ "palette": {
+  "roles": {
+   "sky": "Juneau December dusk: deep teal-indigo #1E3A52 at top grading to dusty mauve #7A6A8E at the ridge line, one band of alpenglow salmon #E89A7A on the peaks",
+   "ground": "spruce-dark mountains #24403A (shade #172B27, snow streaks #DCE6EA), channel water slate #2C4E63 with lamp-reflection streaks, wet dock planks umber #5B4636",
+   "hero": "Punchy: manila card #E8CF95 (shade #C9AE6E, highlight #F6E6BC), ink #1C1F2A, hour-grid rules in faded cobalt #6B86B8",
+   "accent": "signal orange #FF7A2E for the punched holes and the confetti, and for nothing else",
+   "shadow": "aubergine-ink #2A1F33 for cast shadows and AO",
+   "support": "rack oak #8A5A34 (shade #5E3B20), brass punch #C99A3C, office-rack slate #5F6B78, health-care rack sea green #3E9C86, counter enamel cream #F2EBDD"
+  },
+  "mood": "warm lamplight inside a cold blue dusk: the town closing up for the day, the work counted, nothing panicked",
+  "divergence": "12-11 was a bright butter-and-terrazzo interior with a cobalt door; 12-09 a dark walnut theatre stage in canary and teal; 12-08 a rain harbour in umber and pewter. This film is an exterior dusk waterfront in teal-indigo and mauve with a manila hero and a single signal-orange accent, never cobalt-led, never a bright interior."
+ },
+ "light": {
+  "time_of_day": "about 3:30 p.m. on a December day in Juneau, the sun already behind Douglas Island, alpenglow on the peaks of Mount Juneau and Mount Roberts",
+  "geometry": "Key is warm lamplight from dock lamps at frame left (#FFD9A0), fill is the cold blue sky from above, rim is the salmon alpenglow on mountain tops and on Punchy's top edge. The rack is lit from the left so every card casts a short shadow to the right onto the oak.",
+  "depth": "Stage3D planes: far sky and peaks, mid Douglas bridge and channel with lamp reflections, near dock and rack. Atmosphere haze between planes. lib/lighting GradeLayer with a warm-cool split."
+ },
+ "shape_language": "RIGID GRID against ROUND LOOSE: the card, the rack and the counters are hard rectangles on a grid; the work that leaves is round orange confetti that tumbles and heaps. The card stays square and upright through the whole film; only round things fall. Secondary pair: SLOT against SLIDE, the ranking is a vertical rail the card slides along.",
+ "casting": {
+  "hero": "PUNCHY, NET-NEW reusable lib asset `TimeCard` (lib/timecard.tsx): a manila time card with thickness, a dented top corner, eyes in a header band (lids, brows, a small mouth line drawn from the band's own printed rule), a body grid of hour cells (rows x cols param) where any cell can be `punched` (an orange-rimmed hole) or `lit`, cues for objectAct, contact shadow. Gap: the shelf has paper sheets and folders but no card whose cells are the subject.",
+  "supporting": "lib Odometer for the +489/-173 counter if present, else an episode counter; lib BushPlane (water mode) for the float plane; lib Gull or Raven for life; FjordBG or an episode Juneau backdrop drawn from simple Stage3D planes (Mount Juneau, Mount Roberts, the Douglas bridge as a low arched span); a brass hand punch as a StrikeProp; a canvas mail sack episode prop.",
+  "reason": "A time card is the one object where the job (the card in its slot) and the work (the hours on it) are visibly two different things, so the thesis is one prop. No people are drawn; no real person is named; no Native imagery; no Capitol building, so government is not singled out."
+ },
+ "motion_language": "The punch is the hero move: anticipation (lifts), strike with squash on the card, a hole snaps open with an orange rim, a cell-sized disc pops out and tumbles with motion blur. Confetti falls with gravity and spin, heaps with settle. The card never leaves its slot except on the rank slide, which accelerates down the rail and lands at slot 17 with overshoot and a settle bounce. Racks gain or lose cards by single cards sliding out or dropping in with springs. The counter digits roll with easing and land with a click. The float plane bobs; water lamp-reflections shimmer; a gull crosses empty sky once. The camera pushes slowly on every hold, one crane down from the peaks to the dock in shot 1, a dolly along the rack rail in shot 3.",
+ "composition": {
+  "focal_hierarchy": "S1 Punchy centre in its slot, the punch above it, Juneau peaks behind; S2 the confetti heap lower centre and the open grid cutaway upper centre; S3 the 30-slot rack centre, rail on its right edge; S4 two racks left and right with a gap of dock between; S5 the counter centre top, the float plane and sack lower; S6 Punchy close in its slot, the quote plate above.",
+  "safe_area": "Hero action and plates inside y 420 to 1336 for the square; the peaks and sky above y 420 stage the vertical, the dock planks and water fill y 1480 to 1920 under the caption.",
+  "signature_shot": "S3, the fireman's pole: the rack label flips from WORK AI COULD TAKE OVER to JOBS LOST and Punchy slides down the rail from slot 2 to slot 17, the camera tilting with it."
+ },
+ "craft_advance": "TimeCard lib asset (cells as data: punched, lit, count), registered in ASSET_MANIFEST.md",
+ "revision": 1
+}

@@ -263,6 +263,18 @@
     "stress test, not a forecast",
     "label office as work (occupation group) and health care as a sector"
    ]
+  },
+  {
+   "id": "c23",
+   "status": "verified-primary",
+   "spoken": "Most of that work is spread across workers who keep their jobs.",
+   "on_screen": "MOST OF IT · WORKERS WHO KEEP THEIR JOBS",
+   "source": "https://workforce2100.org/methods.html",
+   "second_source": null,
+   "verbatim_source": "\"This is work, not people. Most of it is spread across workers who keep their jobs and spend their time differently.\"",
+   "requires": [
+    "the authors' general method statement, said of the model's work measure"
+   ]
   }
  ],
  "reserve": [],
