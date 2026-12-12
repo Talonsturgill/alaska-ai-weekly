@@ -734,10 +734,11 @@ estimates nothing, and it says what it leaves out.
 
 ## MODEL AND EFFORT
 
-The routine runs on Claude Opus 5.5 (`claude-opus-5-5`, set on the trigger) at medium effort, and every
-agent in `.claude/agents/` names that exact id, because the `opus` alias resolved to different models
-on different CLI versions. Owner rule, 2026-12-09: everything runs on Opus 5.5 at medium effort by
-default, never Fable or Sonnet unless the owner names one. `.claude/settings.json` holds
+The routine runs on Claude Fable 5.2 (`claude-fable-5-2`, set on the trigger) at medium effort, and every
+agent in `.claude/agents/` names that exact id, because a model alias resolved to different models
+on different CLI versions. Owner rule, 2026-12-12 ("Just turn my automations ... on Fable"): everything
+runs on Fable 5.2 at medium effort. It replaces the 2026-12-09 Opus 5.5 default, which let the owner
+name another model. Never Opus or Sonnet unless the owner names one. `.claude/settings.json` holds
 `effortLevel: medium` to match. Never launch a subagent with a model override, and never raise the
 level unless the owner asks. Record `$CLAUDE_EFFORT` in the run log at wake so every run says which
 level it ran at.
