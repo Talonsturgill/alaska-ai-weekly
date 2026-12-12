@@ -44,7 +44,7 @@ B = [
  (19, 2, W("stay"), "tick", "the other cards up and down the ranking rack",
   "each give up one or two small hour chips that lift off and drift down, and every card stays seated in its slot",
   "steady", "MOST OF IT · WORKERS WHO KEEP THEIR JOBS", "the chips drift down past the slots", ""),
- (8, 2, W("lost"), "flap", "the ranking rack's header board",
+ (8, 2, W("shrinking"), "flap", "the ranking rack's header board",
   "flips over like a split-flap sign from WORK AI TAKES OVER to JOBS LOST IN SHRINKING OCCUPATIONS",
   "steady", "JOBS LOST IN SHRINKING OCCUPATIONS", "the header's hinges rattle", ""),
  (9, 2, W("seventeenth"), "whoosh", CARD,
@@ -59,6 +59,9 @@ B = [
  (12, 4, 0.0, "splash", "a float plane on the channel",
   "taxis to the dock and its door drops a full canvas mail sack that spills new blank cards toward the racks, a cream counter board above the dock rolling its digits up",
   "eager", "MAIN CASE · NEW DEMAND REPLACES THE WORK", "the float plane bobs on its floats", ""),
+ (20, 4, W("takes"), "whoosh", "the new blank cards from the sack",
+  "fan out across the dock in a long arc and drop into empty slots on the health care rack and other racks along the dock, none of them coming from the office rack",
+  "warm", "NEW DEMAND · NEW WORK", "the cards' arc whistles past the counter", ""),
  (13, 4, W("gains"), "ding", "the cream counter board",
   "rolls its last digit and locks on +489 with a ding",
   "warm", "+489 JOBS BY 2035 · MAIN CASE", "the counter's flaps settle", ""),
@@ -84,7 +87,7 @@ PLATE_AT = {i: "lower-third" for i in range(1, 40)}
 PLATE_AT.update({3: "on-object", 6: "on-object", 8: "on-object", 10: "on-object", 11: "on-object", 13: "on-object", 14: "on-object", 16: "on-object"})
 CLAIM_MAP = {1: ["c3"], 2: ["c3"], 3: ["c1"], 4: ["c2"], 5: ["c16"], 6: ["c5"], 7: ["c23"], 8: ["c19"], 9: ["c19"],
              10: ["c10"], 11: ["c13"], 12: ["c8", "c14"], 13: ["c8"], 14: ["c14"], 15: ["c14"], 16: ["c14", "c22"],
-             17: ["c20"], 18: ["narration"], 19: ["c23"]}
+             17: ["c20"], 18: ["narration"], 19: ["c23"], 20: ["c8", "c14"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [

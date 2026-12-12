@@ -5,7 +5,7 @@
   "concept": "Workforce 2100, an independent two-person research site, modeled Alaska's work to 2035. In its Juneau brief (data as of November 2026, reported by the Juneau Empire December 11th) AI could take over 15.9 percent of Juneau's work, about 2,820 jobs' worth, second of Alaska's 30 areas behind Anchorage, but Juneau ranks 17th of 30 on jobs lost in shrinking occupations, because most of that work comes off workers who keep their jobs. Office and admin work shrinks (-532), health care grows (+379). In the main case total jobs grow about 489; in a stress test where new demand replaces only three quarters of the work, Juneau loses about 173. Drawn as a time card on the Juneau waterfront: the card is the job, its hour cells are the work. A brass punch knocks cells out and the card stays in its slot; a ranking rack puts it at slot 2, the header flips to JOBS LOST and the card slides down the rail to slot 17; two separate racks lose and gain cards; a float plane's mail sack brings new cards, full in the main case, three quarters full in the stress test. No person drawn or named, no Capitol, no arrow from office to health care, no 'predicts', and the AI is only ever the punch's work, never a character.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
-  "total_seconds": 47.3,
+  "total_seconds": 47.9,
   "fingerprint": {
     "pov": "eye-level-immersive",
     "motion_vector": "vertical-descent",
@@ -123,6 +123,10 @@
     ],
     "19": [
       "c23"
+    ],
+    "20": [
+      "c8",
+      "c14"
     ]
   },
   "hook": {
@@ -135,7 +139,7 @@
   },
   "open_loop": {
     "plant_t": 0.3,
-    "pay_t": 42.55,
+    "pay_t": 42.75,
     "plant_glow_s": 0.5,
     "plant_sfx": "punch",
     "what": "If AI takes the work, does the card leave its slot? Planted by the punch on the seated card; paid when the card is back in its slot with its holes and the quote says work, not people"
@@ -149,18 +153,18 @@
         "state": "T0 punched open in the hook, the card stays seated"
       },
       {
-        "at_s": 21.56,
+        "at_s": 20.746,
         "state": "T1 on the card as it slides down the rail to slot 17"
       },
       {
-        "at_s": 46.825,
+        "at_s": 47.432,
         "state": "T2 glowing on the card back in its waterfront slot"
       }
     ]
   },
   "reveals": [
     {
-      "t": 22.05,
+      "t": 21.25,
       "type": "scale-pullback",
       "what": "the view pulls back and up from one rack to the whole waterfront with an office rack losing cards and a health care rack gaining them",
       "hold_s": 0.6
@@ -200,11 +204,11 @@
         "level": 0.9
       },
       {
-        "at_s": 41.95,
+        "at_s": 42.15,
         "level": 0.35
       },
       {
-        "at_s": 43.05,
+        "at_s": 43.25,
         "level": 1.0
       },
       {
@@ -214,12 +218,12 @@
     ],
     "ambience": "wind",
     "build_steps": 3,
-    "dip_at": 42.05,
-    "riser_at": 28.0,
-    "silence_at": 42.05,
-    "payoff_at": 42.55,
+    "dip_at": 42.25,
+    "riser_at": 27.0,
+    "silence_at": 42.25,
+    "payoff_at": 42.75,
     "button_pattern": "callback",
-    "interrupt_at": 36.377,
+    "interrupt_at": 36.625,
     "extra_dips": []
   },
   "shots": [
@@ -305,7 +309,7 @@
       },
       "id": 3,
       "start_s": 14.7,
-      "t": "14.700-22.050"
+      "t": "14.700-21.250"
     },
     {
       "title": "Where it bites",
@@ -332,8 +336,8 @@
         "detail_note": "primary the two racks 60%, secondary the cards 25%, tertiary the channel 15%"
       },
       "id": 4,
-      "start_s": 22.05,
-      "t": "22.050-28.000"
+      "start_s": 21.25,
+      "t": "21.250-27.000"
     },
     {
       "title": "Three quarters",
@@ -360,8 +364,8 @@
         "detail_note": "primary the counter 40%, secondary the sack 35%, tertiary the plane and lever 25%"
       },
       "id": 5,
-      "start_s": 28.0,
-      "t": "28.000-42.550"
+      "start_s": 27.0,
+      "t": "27.000-42.750"
     },
     {
       "title": "The card stays",
@@ -388,8 +392,8 @@
         "detail_note": "primary Punchy 55%, secondary the plate 30%, tertiary the lamps 15%"
       },
       "id": 6,
-      "start_s": 42.55,
-      "t": "42.550-47.300"
+      "start_s": 42.75,
+      "t": "42.750-47.900"
     }
   ],
   "beats": [
@@ -614,8 +618,8 @@
         "offset": 0.0
       },
       "offset": 0.0,
-      "vo": "But most of it comes off jobs that stay. On jobs lost, Juneau ranks seventeenth.",
-      "phrase": "But most of it",
+      "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
+      "phrase": "But most comes off",
       "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront looks down at its own holes and back up, still seated in slot 2, a plate reads MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS",
       "sfx": "flip",
       "means": "most of it \u00b7 workers who keep their jobs",
@@ -635,22 +639,22 @@
         "reaction": "its holes glint orange",
         "ambient": "dusk harbour, a rope creak"
       },
-      "t": "14.700-18.620",
+      "t": "14.700-17.723",
       "key": 7
     },
     {
       "id": 8,
       "shot": 3,
-      "at_s": 18.62,
+      "at_s": 17.723,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
         "fraction": 0.0,
-        "offset": 3.92
+        "offset": 3.023
       },
-      "offset": 3.92,
-      "vo": "But most of it comes off jobs that stay. On jobs lost, Juneau ranks seventeenth.",
-      "phrase": "stay. On jobs lost,",
+      "offset": 3.023,
+      "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
+      "phrase": "stay. On shrinking jobs,",
       "shows": "the other cards up and down the ranking rack each give up one or two small hour chips that lift off and drift down, and every card stays seated in its slot, a plate reads MOST OF IT \u00b7 WORKERS WHO KEEP THEIR JOBS",
       "sfx": "tick",
       "means": "most of it \u00b7 workers who keep their jobs",
@@ -670,22 +674,22 @@
         "reaction": "the chips drift down past the slots",
         "ambient": "dusk harbour, a rope creak"
       },
-      "t": "18.620-20.090",
+      "t": "17.723-18.731",
       "key": 19
     },
     {
       "id": 9,
       "shot": 3,
-      "at_s": 20.09,
+      "at_s": 18.731,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
         "fraction": 0.0,
-        "offset": 5.39
+        "offset": 4.031
       },
-      "offset": 5.39,
-      "vo": "But most of it comes off jobs that stay. On jobs lost, Juneau ranks seventeenth.",
-      "phrase": "lost, Juneau ranks seventeenth.",
+      "offset": 4.031,
+      "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
+      "phrase": "shrinking jobs, Juneau ranks",
       "shows": "the ranking rack's header board flips over like a split-flap sign from WORK AI TAKES OVER to JOBS LOST IN SHRINKING OCCUPATIONS, a plate reads JOBS LOST IN SHRINKING OCCUPATIONS",
       "sfx": "flap",
       "means": "jobs lost in shrinking occupations",
@@ -705,21 +709,21 @@
         "reaction": "the header's hinges rattle",
         "ambient": "dusk harbour, a rope creak"
       },
-      "t": "20.090-21.560",
+      "t": "18.731-20.746",
       "key": 8
     },
     {
       "id": 10,
       "shot": 3,
-      "at_s": 21.56,
+      "at_s": 20.746,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
         "fraction": 0.0,
-        "offset": 6.86
+        "offset": 6.046
       },
-      "offset": 6.86,
-      "vo": "But most of it comes off jobs that stay. On jobs lost, Juneau ranks seventeenth.",
+      "offset": 6.046,
+      "vo": "But most comes off jobs that stay. On shrinking jobs, Juneau ranks seventeenth.",
       "phrase": "seventeenth.",
       "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront slides down the rack's brass side rail like a fireman's pole, past slots 3, 8 and 12, and lands in slot 17 with an overshoot and a settle bounce, a plate reads #17 OF 30 ON JOBS LOST",
       "sfx": "whoosh",
@@ -740,13 +744,13 @@
         "reaction": "the rail hums after it",
         "ambient": "dusk harbour, a rope creak"
       },
-      "t": "21.560-22.050",
+      "t": "20.746-21.250",
       "key": 9
     },
     {
       "id": 11,
       "shot": 4,
-      "at_s": 22.05,
+      "at_s": 21.25,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
@@ -754,8 +758,8 @@
         "offset": 0.0
       },
       "offset": 0.0,
-      "vo": "The jobs that do shrink are office and admin, while health care grows.",
-      "phrase": "The jobs that do",
+      "vo": "Office and admin work shrinks most. The health care sector grows.",
+      "phrase": "Office and admin work",
       "shows": "a blue rack labelled OFFICE AND ADMIN at the left of the dock lets single cards slide out of its slots one after another and stack face down on the planks, while the view pulls back to show the whole waterfront with two racks and dock planks between them, a plate reads OFFICE AND ADMIN \u00b7 2,390 JOBS \u00b7 \u2212532 BY 2035",
       "sfx": "slide",
       "means": "office and admin \u00b7 2,390 jobs \u00b7 \u2212532 by 2035",
@@ -775,22 +779,22 @@
         "reaction": "the emptied slots gape",
         "ambient": "high harbour wind, far traffic on the bridge"
       },
-      "t": "22.050-26.627",
+      "t": "21.250-24.909",
       "key": 10
     },
     {
       "id": 12,
       "shot": 4,
-      "at_s": 26.627,
+      "at_s": 24.909,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
         "fraction": 0.0,
-        "offset": 4.577
+        "offset": 3.659
       },
-      "offset": 4.577,
-      "vo": "The jobs that do shrink are office and admin, while health care grows.",
-      "phrase": "health care grows.",
+      "offset": 3.659,
+      "vo": "Office and admin work shrinks most. The health care sector grows.",
+      "phrase": "health care sector grows.",
       "shows": "a sea-green rack labelled HEALTH CARE at the right of the dock takes new cards that drop into its empty slots from above one after another with springs, no path or arrow between the two racks, a plate reads HEALTH CARE +379 \u00b7 HOME HEALTH AIDES +161",
       "sfx": "pop",
       "means": "health care +379 \u00b7 home health aides +161",
@@ -810,13 +814,13 @@
         "reaction": "the new cards wobble and settle",
         "ambient": "high harbour wind, far traffic on the bridge"
       },
-      "t": "26.627-28.000",
+      "t": "24.909-27.000",
       "key": 11
     },
     {
       "id": 13,
       "shot": 5,
-      "at_s": 28.0,
+      "at_s": 27.0,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -824,7 +828,7 @@
         "offset": 0.0
       },
       "offset": 0.0,
-      "vo": "In the main case, new demand replaces that work and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+      "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "In the main case,",
       "shows": "a float plane on the channel taxis to the dock and its door drops a full canvas mail sack that spills new blank cards toward the racks, a cream counter board above the dock rolling its digits up, a plate reads MAIN CASE \u00b7 NEW DEMAND REPLACES THE WORK",
       "sfx": "splash",
@@ -846,21 +850,57 @@
         "reaction": "the float plane bobs on its floats",
         "ambient": "water lapping at a float dock, a float plane's idling prop"
       },
-      "t": "28.000-32.850",
+      "t": "27.000-31.812",
       "key": 12
     },
     {
       "id": 14,
       "shot": 5,
-      "at_s": 32.85,
+      "at_s": 31.812,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 4.85
+        "offset": 4.812
       },
-      "offset": 4.85,
-      "vo": "In the main case, new demand replaces that work and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+      "offset": 4.812,
+      "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+      "phrase": "takes, and Juneau gains",
+      "shows": "the new blank cards from the sack fan out across the dock in a long arc and drop into empty slots on the health care rack and other racks along the dock, none of them coming from the office rack, a plate reads NEW DEMAND \u00b7 NEW WORK",
+      "sfx": "whoosh",
+      "means": "new demand \u00b7 new work",
+      "rehook": "",
+      "draw": {
+        "subject": "the new blank cards from the sack",
+        "action": "fan out across the dock in a long arc and drop into empty slots on the health care rack and other racks along the dock, none of them coming from the office rack",
+        "emotion": "warm",
+        "annotation": "NEW DEMAND \u00b7 NEW WORK"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c8",
+        "c14"
+      ],
+      "choreo": {
+        "primary": "the new blank cards from the sack fan out across the dock in a long arc and drop into empty slots on the health care rack and other racks along the dock, none of them coming from the office rack, a plate reads NEW DEMAND \u00b7 NEW WORK",
+        "reaction": "the cards' arc whistles past the counter",
+        "ambient": "water lapping at a float dock, a float plane's idling prop"
+      },
+      "t": "31.812-33.125",
+      "key": 20
+    },
+    {
+      "id": 15,
+      "shot": 5,
+      "at_s": 33.125,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 6.125
+      },
+      "offset": 6.125,
+      "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "gains about four hundred",
       "shows": "the cream counter board rolls its last digit and locks on +489 with a ding, a plate reads +489 JOBS BY 2035 \u00b7 MAIN CASE",
       "sfx": "ding",
@@ -881,21 +921,21 @@
         "reaction": "the counter's flaps settle",
         "ambient": "water lapping at a float dock, a float plane's idling prop"
       },
-      "t": "32.850-36.377",
+      "t": "33.125-36.625",
       "key": 13
     },
     {
-      "id": 15,
+      "id": 16,
       "shot": 5,
-      "at_s": 36.377,
+      "at_s": 36.625,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 8.377
+        "offset": 9.625
       },
-      "offset": 8.377,
-      "vo": "In the main case, new demand replaces that work and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+      "offset": 9.625,
+      "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "stress test where it",
       "shows": "a big brass lever on the dock marked STRESS TEST is thrown down with a clunk and a red lamp beside it lights, the float plane taxiing back in for a second run, a plate reads STRESS TEST, NOT A FORECAST",
       "sfx": "klaxon",
@@ -917,21 +957,21 @@
         "ambient": "water lapping at a float dock, a float plane's idling prop"
       },
       "kick": true,
-      "t": "36.377-39.464",
+      "t": "36.625-39.688",
       "key": 14
     },
     {
-      "id": 16,
+      "id": 17,
       "shot": 5,
-      "at_s": 39.464,
+      "at_s": 39.688,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 11.464
+        "offset": 12.688
       },
-      "offset": 11.464,
-      "vo": "In the main case, new demand replaces that work and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+      "offset": 12.688,
+      "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "quarters, Juneau loses about",
       "shows": "the canvas mail sack lands on the dock only three quarters full, sagging, three quarters of the cards spilling out and the last quarter of the sack empty and flat, a plate reads NEW DEMAND REPLACES ONLY 3/4",
       "sfx": "thud",
@@ -952,21 +992,21 @@
         "reaction": "the sack's empty corner flops",
         "ambient": "water lapping at a float dock, a float plane's idling prop"
       },
-      "t": "39.464-40.345",
+      "t": "39.688-40.562",
       "key": 15
     },
     {
-      "id": 17,
+      "id": 18,
       "shot": 5,
-      "at_s": 40.345,
+      "at_s": 40.562,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 12.345
+        "offset": 13.562
       },
-      "offset": 12.345,
-      "vo": "In the main case, new demand replaces that work and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
+      "offset": 13.562,
+      "vo": "In the main case, new demand replaces the work A I takes, and Juneau gains about four hundred eighty-nine jobs. In a stress test where it replaces only three quarters, Juneau loses about a hundred seventy-three.",
       "phrase": "loses about a hundred",
       "shows": "the cream counter board rolls its digits back down through zero and stops on \u2212173, while small blue and sea-green bars on its side still show office down and health care up, a plate reads STRESS TEST, NOT A FORECAST \u00b7 \u2212173",
       "sfx": "ratchet",
@@ -988,13 +1028,13 @@
         "reaction": "the counter shudders as it stops",
         "ambient": "water lapping at a float dock, a float plane's idling prop"
       },
-      "t": "40.345-42.550",
+      "t": "40.562-42.750",
       "key": 16
     },
     {
-      "id": 18,
+      "id": 19,
       "shot": 6,
-      "at_s": 42.55,
+      "at_s": 42.75,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
@@ -1002,8 +1042,8 @@
         "offset": 0.0
       },
       "offset": 0.0,
-      "vo": "As Workforce 2100 puts it, this is work, not people.",
-      "phrase": "As Workforce 2100 puts",
+      "vo": "Workforce 2100 calls that fifteen point nine percent work, not people.",
+      "phrase": "Workforce 2100 calls that",
       "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront is back in its own slot on the waterfront rack at dusk, holes and all, upright, its eyes opening as the dock lamps come on, a plate reads \"THIS IS WORK, NOT PEOPLE\" \u00b7 WORKFORCE 2100",
       "sfx": "swell",
       "means": "\"this is work, not people\" \u00b7 workforce 2100",
@@ -1023,21 +1063,21 @@
         "reaction": "lamp reflections shimmer on the channel",
         "ambient": "dusk harbour, a lamp's hum"
       },
-      "t": "42.550-46.825",
+      "t": "42.750-47.432",
       "key": 17
     },
     {
-      "id": 19,
+      "id": 20,
       "shot": 6,
-      "at_s": 46.825,
+      "at_s": 47.432,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 4.275
+        "offset": 4.682
       },
-      "offset": 4.275,
-      "vo": "As Workforce 2100 puts it, this is work, not people.",
+      "offset": 4.682,
+      "vo": "Workforce 2100 calls that fifteen point nine percent work, not people.",
       "phrase": "people.",
       "shows": "PUNCHY, a manila time card with a face (two eyes in its printed header band, a small mouth line on the band's rule), its body a grid of hour cells, seated upright in its slot in an oak card rack on the Juneau waterfront blinks and settles into its slot as the brass punch rises back up out of frame, the first hole still glowing orange, a plate reads THE CARD STAYS",
       "sfx": "click",
@@ -1058,7 +1098,7 @@
         "reaction": "the punch's shadow slides off the card",
         "ambient": "dusk harbour, a lamp's hum"
       },
-      "t": "46.825-47.300",
+      "t": "47.432-47.900",
       "key": 18
     }
   ]
