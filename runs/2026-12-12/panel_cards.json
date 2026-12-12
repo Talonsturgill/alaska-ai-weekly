@@ -1,0 +1,195 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.1,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.2,
+   "Color & grade": 7.0,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.4,
+   "Alaska authenticity & cultural respect": 7.8,
+   "Writing & post quality": 7.6
+  },
+  "weighted_total": 7.37,
+  "concrete_defects": [
+   {
+    "t": "8.4-10.4",
+    "shot": "S2",
+    "defect": "plugs fall from the sky; 6 of 8 countable; stray deck plugs",
+    "fix": "arc from card, stack 8"
+   },
+   {
+    "t": "20.7-25",
+    "shot": "S4",
+    "defect": "empty lower water; presses float",
+    "fix": "lower racks, seat presses"
+   },
+   {
+    "t": "33.1-38.3",
+    "shot": "S5",
+    "defect": "empty blueprint lower; sack clipped",
+    "fix": "move sack in, mirror props"
+   },
+   {
+    "t": "14.5",
+    "shot": "S3",
+    "defect": "column two cut off for 0.3 s",
+    "fix": "faster slide"
+   },
+   {
+    "t": "39-43.8",
+    "shot": "S6",
+    "defect": "ending repeats open, little payoff move",
+    "fix": "cells turn on the quote"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.5,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 6.5,
+   "Color & grade": 7.0,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.5,
+   "VO\u2013illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 8.0,
+   "Writing & post quality": 7.5
+  },
+  "weighted_total": 7.37,
+  "concrete_defects": [
+   {
+    "t": "14.5-20.2",
+    "shot": "S3",
+    "defect": "boards mostly empty rows, tiny type, bare wall",
+    "fix": "push in, enlarge tabs"
+   },
+   {
+    "t": "12.06",
+    "shot": "S2",
+    "defect": "rank grammatically on the 2,820 count",
+    "fix": "VO locked; plate carries share"
+   },
+   {
+    "t": "10.4",
+    "shot": "S2",
+    "defect": "no clear hero",
+    "fix": "jar bigger"
+   },
+   {
+    "t": "27-38.5",
+    "shot": "S5",
+    "defect": "lower half empty; right sack cropped",
+    "fix": "bigger cards"
+   },
+   {
+    "t": "36.48",
+    "shot": "S5",
+    "defect": "-173 sfx is a chime like +489",
+    "fix": "thud"
+   },
+   {
+    "t": "all",
+    "shot": "all",
+    "defect": "uneven finish on props and boards",
+    "fix": "rim, grain"
+   },
+   {
+    "t": "8.5-13.9",
+    "shot": "S2",
+    "defect": "motion thins",
+    "fix": "idle"
+   },
+   {
+    "t": "credits",
+    "shot": "credits",
+    "defect": "dark oval drifts behind plate",
+    "fix": "uniform scrim"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 7.2,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.6,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.4,
+   "Alaska authenticity & cultural respect": 8.0,
+   "Writing & post quality": 8.0
+  },
+  "weighted_total": 7.42,
+  "concrete_defects": [
+   {
+    "t": "0-2.4",
+    "shot": "S1",
+    "defect": "open reads as text on a card; headline duplicates caption",
+    "fix": "first hit in 0.5 s, shorten headline"
+   },
+   {
+    "t": "14.5",
+    "shot": "S3",
+    "defect": "board hard left, col two cropped, dead wall",
+    "fix": "frame both columns"
+   },
+   {
+    "t": "22.8-25",
+    "shot": "S4",
+    "defect": "empty water below caption; Punchy thumbnail",
+    "fix": "raise racks, scale Punchy, react"
+   },
+   {
+    "t": "33.3-38.5",
+    "shot": "S5",
+    "defect": "lower thirds empty, repeated props",
+    "fix": "move cards down"
+   },
+   {
+    "t": "all",
+    "shot": "1-6",
+    "defect": "Punchy idle and number reactions thin",
+    "fix": "sway, breath, flinch/lift/slump"
+   },
+   {
+    "t": "all",
+    "shot": "all",
+    "defect": "bed 43 dB under voice; LRA 16; gaps",
+    "fix": "bed -20 to -24 under VO"
+   },
+   {
+    "t": "39-43.8",
+    "shot": "S6",
+    "defect": "quote scope paraphrase",
+    "fix": "VO locked"
+   },
+   {
+    "t": "all",
+    "shot": "all",
+    "defect": "one mono face",
+    "fix": "hero numbers in Fraunces"
+   }
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "S2 plugs fall across the mountain, 6 of 8 countable",
+  "S3 boards mostly empty rows, column two enters cropped",
+  "S4 empty water below the caption, presses float",
+  "S5 lower halves empty, right sack clipped",
+  "S6 ending repeats the open with little payoff move",
+  "music bed 43 dB under voice in speech",
+  "one mono type face for hero numbers",
+  "credits backdrop dark oval"
+ ]
+}

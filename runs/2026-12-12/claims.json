@@ -275,6 +275,18 @@
    "requires": [
     "the authors' general method statement, said of the model's work measure"
    ]
+  },
+  {
+   "id": "c24",
+   "status": "verified-primary",
+   "spoken": "In the main case, new demand replaces the work A I takes.",
+   "on_screen": "MAIN CASE · NEW DEMAND · NEW WORK",
+   "source": "https://workforce2100.org/methods.html",
+   "second_source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "verbatim_source": "\"We keep BLS's total for US employment, so the work AI removes is replaced by new demand.\" (methods); stress test: \"What if only 75% of the work AI takes over is replaced by new demand by 2035? It is a stress test, not a forecast.\" (Juneau brief)",
+   "requires": [
+    "main case only; the stress test replaces three quarters"
+   ]
   }
  ],
  "reserve": [],

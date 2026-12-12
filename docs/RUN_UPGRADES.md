@@ -4260,3 +4260,11 @@ Shipped at round 4 of 5: three-judge median 7.31 (7.04, 7.31, 7.45), bar 7.0, no
 
 ## 2026-12-11 weekly machine pass
 Digest: 13 films, 39 judge cards, Motion the lowest axis on 31. Shipped: ModelledFolder (engine advance, answers "the folder reads as a tray"), feathered HeldTravel sweep and shadow edges with an EDGE check on the stand, the VO length model on measured Sulafat pace (words band 94-104), board_sync_check's middot fix, make_cut.sh argument parsing. Left queued: varied Chugach panes and a scaled gauge, the held_plan advice half, 17 older repeat offenders.
+
+## 2026-12-12 "The Card Stays" (Workforce 2100 Juneau AI work estimate)
+- Shipped: 46 s film, voice 43.8 s, panel round 2 median 7.37 (7.37, 7.37, 7.42) against 7.0, zero hard blockers. Round 1 (judge 1 alone) 7.30 with a hard blocker (the card's NAME line clipped by its eye boxes).
+- Gates: 0B, 0C and 0D each capped at two rounds (restage: one meaning for the hero, ranking on a split-flap board, two-up for main case and stress test); 0E passed on round 2; 0F on round 2. Source gates took four make_cut --source-only passes (text_fit, caption_band, zoom_clip, label_footprint on the punch over the NAME line).
+- Voice: WER 0.084 on take 0 from Whisper writing Juneau as Juno; heard map added, re-scored 0.047.
+- Caption: five Gate B rounds, 7.68 to 8.29, shipped at the cap below the 8.5 bar with zero hard fails.
+- New asset: lib/timecard.tsx TimeCard (face from its own IN/OUT stamp boxes, cells as data) and Plug.
+- Queued: soundcheck-heard-map-place-names, panel-card-shape, faced-prop-label-collision.
