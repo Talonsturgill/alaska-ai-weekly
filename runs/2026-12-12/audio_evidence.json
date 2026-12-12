@@ -1,0 +1,825 @@
+{
+  "schema": 1,
+  "edition_date": "2026-12-12",
+  "scope": "Measured audio and hash-bound delivery provenance; not a listening review or publication receipt.",
+  "delivery_sha256": {
+    "dispatch_master.mp4": "e2e78486c281ceaa2d62bbe13bbe8cabf58a2d9742bf55c28c4199b89733b71d",
+    "dispatch_square.mp4": "b38c0154f59ea7ee0a6a9411aad06308e9668450a55ca12d53efc2ce19603abc",
+    "dispatch_master_720.mp4": "dd78f253b69648d9f3232a175c1261446c99a2096258abde94e16a9f272b9600",
+    "dispatch_master_hosted.mp4": "18a3c4b729fc856d777b3975c9e1d86a20f217998f5d5a06491f4c6c0b15d9ab",
+    "poster.png": "8cc9ea8a7834b431004629326afcb137a27b9fb05f5c71bbd4ff042d193b862b",
+    "poster_thumb.jpg": "25e3a483bae36b7296a594fd576c532cd0e2731de05e5c6244f58634cd271644"
+  },
+  "audio_report": {
+    "measured_on": "dispatch_square.mp4",
+    "measured_sha256": "b38c0154f59ea7ee0a6a9411aad06308e9668450a55ca12d53efc2ce19603abc",
+    "also_covers_master": true,
+    "master_measured": {
+      "i": -13.74,
+      "tp": -2.85,
+      "lra": 16.1
+    },
+    "master_identity": "the 9:16 master measures I=-13.74 TP=-2.85 LRA=16.1 against the delivered square's I=-13.74 TP=-2.85 LRA=16.1. The square is a video-only crop of the master, so the two carry the same mix and every figure below describes both.",
+    "tool": "ffmpeg loudnorm + forced-alignment word timings",
+    "delivered_i": -13.74,
+    "delivered_tp": -2.85,
+    "delivered_lra": 16.1,
+    "targets": {
+      "i": -14.0,
+      "tp_max": -1.0
+    },
+    "lra_advisory_only": true,
+    "pass": {
+      "loudness": true,
+      "true_peak": true,
+      "speech_priority": true
+    },
+    "vo_gaps_ge_0_35s": 15,
+    "vo_gaps_ge_0_50s": 9,
+    "vo_silence_in_gaps_s": 8.42,
+    "last_word_ends_s": 43.84,
+    "longest_gaps": [
+      {
+        "at": 24.42,
+        "len": 0.82
+      },
+      {
+        "at": 32.2,
+        "len": 0.78
+      },
+      {
+        "at": 38.28,
+        "len": 0.76
+      },
+      {
+        "at": 42.78,
+        "len": 0.62
+      },
+      {
+        "at": 16.5,
+        "len": 0.6
+      },
+      {
+        "at": 22.5,
+        "len": 0.6
+      },
+      {
+        "at": 7.76,
+        "len": 0.58
+      },
+      {
+        "at": 13.92,
+        "len": 0.54
+      }
+    ],
+    "diagnosis": "LRA is 16.1 LU, reported as descriptive evidence only. Never attenuate narration or increase background through speech to chase LRA. Use the measured speech-priority report for narration/background balance.",
+    "speech_priority": {
+      "schema": 1,
+      "pass": true,
+      "scope": "pre-master stems, not perceptual intelligibility",
+      "margin_target_db": 18.0,
+      "window_seconds": 0.05,
+      "voice_activity_floor_dbfs": -60,
+      "speech_windows": 770,
+      "minimum_stereo_margin_db": 17.999999999999996,
+      "minimum_mono_margin_db": 18.0,
+      "maximum_background_reduction_db": 49.07004107894483,
+      "shared_headroom_gain": 1.0,
+      "attack_db_per_s": 120.0,
+      "release_db_per_s": 30.0,
+      "gap_release_db_per_s": 100.0,
+      "score_attack_db_per_s": 200.0,
+      "score_release_db_per_s": 90.0,
+      "music_under_speech_mono": {
+        "opening": {
+          "windows": 185,
+          "median_music_relative_to_voice_db": -45.41684609557878
+        },
+        "middle": {
+          "windows": 323,
+          "median_music_relative_to_voice_db": -43.19924531123426
+        }
+      },
+      "music_meter_sha256": "07f6741e0f194d8d0135604e50e8d318e8cc37e0b4d178c8536cd4edff5c0428",
+      "voice_sha256": "de1aecc696cc2745b275e0cc862b5ec6e956bb2661e198e046642e1d33520d0d",
+      "background_sha256": "876fcc331033407a14b9c1003c1f0f3c718a7e6340ca44a8f9e0fc2d476fd6f1",
+      "premix_sha256": "b2bb2eca34cfa014b6c73683db7f4fb3a4d3db4a5791e015bfea1800bb56feea",
+      "master_sha256": "1d82fbfbb63f781c316b48ce05bb2725d8ebf43e80d72248f11e3631b1c9c1c1"
+    },
+    "lra_windows": {
+      "median_short_term_lufs": -13.8,
+      "quietest": [
+        {
+          "t": 25.3,
+          "short_term_lufs": -17.5,
+          "vo_silent_s_of_3": 1.42
+        }
+      ],
+      "loudest": []
+    },
+    "sfx_hits": [
+      {
+        "t": 0.0,
+        "kind": "pop",
+        "class": "standard",
+        "beat": "a steel AI punch with a small AI die on its head, its own gunmetal material drops in over "
+      },
+      {
+        "t": 2.88,
+        "kind": "boom",
+        "class": "hero",
+        "beat": "the AI punch hops across Punchy's grid lifting plugs out in two uneven clusters until 8 of"
+      },
+      {
+        "t": 6.1,
+        "kind": "snap",
+        "class": "standard",
+        "beat": "a paper source tag on twine is pinned to the rack's corner post with a tack and swings onc"
+      },
+      {
+        "t": 8.34,
+        "kind": "ding",
+        "class": "standard",
+        "beat": "the eight orange plugs tumble down into a glass jar on the dock whose counter window stays"
+      },
+      {
+        "t": 12.01,
+        "kind": "paper",
+        "class": "texture",
+        "beat": "a split-flap board on the freight shed wall beside the dock, column one headed WORK AI TAK"
+      },
+      {
+        "t": 14.45,
+        "kind": "whoosh",
+        "class": "texture",
+        "beat": "a second column on the split-flap board slides in on a rail beside the first, its header f"
+      },
+      {
+        "t": 16.08,
+        "kind": "paper",
+        "class": "texture",
+        "beat": "the second column's 30 rows flap through their places in a ripple from top to bottom, a pl"
+      },
+      {
+        "t": 17.22,
+        "kind": "chain",
+        "class": "texture",
+        "beat": "a graphite tie line draws itself from the JUNEAU tab at row 2 of column one across the gap"
+      },
+      {
+        "t": 18.94,
+        "kind": "tick",
+        "class": "standard",
+        "beat": "the JUNEAU tab in column two flaps up at row 17 and the tie line lands on it with a small "
+      },
+      {
+        "t": 20.69,
+        "kind": "creak",
+        "class": "texture",
+        "beat": "a blue OFFICE AND ADMIN WORK rack on the dock, seen from high above dims 2 of its 9 slots "
+      },
+      {
+        "t": 23.17,
+        "kind": "stamp",
+        "class": "hero",
+        "beat": "a sea-glass HEALTH CARE SECTOR rack across the piling has a small press at its top stamp o"
+      },
+      {
+        "t": 25.23,
+        "kind": "riser",
+        "class": "texture",
+        "beat": "the dock splits into two panels side by side, left MAIN CASE and right drawn in dashed blu"
+      },
+      {
+        "t": 28.56,
+        "kind": "chain",
+        "class": "texture",
+        "beat": "the left panel's sack tips and pours new sea-glass work cells that fill all 8 of its card'"
+      },
+      {
+        "t": 29.86,
+        "kind": "ding",
+        "class": "standard",
+        "beat": "the left panel's counter opens its window on +489 with a ding, a plate reads +489 JOBS BY "
+      },
+      {
+        "t": 33.13,
+        "kind": "tick",
+        "class": "standard",
+        "beat": "the right panel switches on with a neutral click, its blueprint lines inking in and a hang"
+      },
+      {
+        "t": 35.2,
+        "kind": "chain",
+        "class": "texture",
+        "beat": "the right panel's sack tips and pours sea-glass cells that fill only 6 of its card's 8 hol"
+      },
+      {
+        "t": 36.48,
+        "kind": "chime",
+        "class": "standard",
+        "beat": "the right panel's counter opens its window on \u2212173 with a dull clunk, a plate reads \u2212173 J"
+      },
+      {
+        "t": 39.04,
+        "kind": "clank",
+        "class": "standard",
+        "beat": "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes th"
+      },
+      {
+        "t": 42.21,
+        "kind": "tick",
+        "class": "standard",
+        "beat": "PUNCHY, Juneau's manila time card (its NAME line printed with the town's name, its eyes th"
+      }
+    ],
+    "sfx_note": "The mix's performed schedule, from out/dispatch/sfx_events.json: class gain tiers hero about -11 dBFS, standard about -15, texture about -19, ducked under the VO.",
+    "gap_beds_summary": {
+      "voice_median_dbfs": -13.8,
+      "gaps_measured": 9,
+      "gap_median_dbfs": -29.4,
+      "gap_quietest_dbfs": -45.8,
+      "dead_air_gaps": 0,
+      "dead_air_floor_dbfs": -55.0,
+      "note": "every one of the 9 gaps of 0.5 s or more carries sound: what plays in them (music, effects, ambience) measures -29.4 dBFS median (quietest -45.8) against the voice's -13.8, so no gap is dead air",
+      "layers_played": [
+        "air (synthesised brown noise, lowpassed)",
+        "dusk wind and wire hum (synthesised brown noise, 180 Hz to 2.2 kHz, gusting, audio_arc.ambience)"
+      ],
+      "ambience_alone_dbfs": -30.6,
+      "ambience_under_gap_db": 1.2,
+      "ambience_note": "the ambience layers alone measure -30.6 dBFS RMS, 1.2 dB under the gap median of -29.4 dBFS, close enough to be heard in the gaps"
+    },
+    "gap_beds": [
+      {
+        "at": 7.76,
+        "len": 0.58,
+        "gap_dbfs": -37.9,
+        "under_voice_db": 24.1
+      },
+      {
+        "at": 13.92,
+        "len": 0.54,
+        "gap_dbfs": -36.3,
+        "under_voice_db": 22.5
+      },
+      {
+        "at": 16.5,
+        "len": 0.6,
+        "gap_dbfs": -45.8,
+        "under_voice_db": 32.0
+      },
+      {
+        "at": 22.5,
+        "len": 0.6,
+        "gap_dbfs": -29.4,
+        "under_voice_db": 15.6
+      },
+      {
+        "at": 24.42,
+        "len": 0.82,
+        "gap_dbfs": -29.2,
+        "under_voice_db": 15.4
+      },
+      {
+        "at": 32.2,
+        "len": 0.78,
+        "gap_dbfs": -33.4,
+        "under_voice_db": 19.6
+      },
+      {
+        "at": 35.58,
+        "len": 0.54,
+        "gap_dbfs": -17.3,
+        "under_voice_db": 3.5
+      },
+      {
+        "at": 38.28,
+        "len": 0.76,
+        "gap_dbfs": -28.4,
+        "under_voice_db": 14.6
+      },
+      {
+        "at": 42.78,
+        "len": 0.62,
+        "gap_dbfs": -21.5,
+        "under_voice_db": 7.7
+      }
+    ]
+  },
+  "speech_priority": {
+    "schema": 1,
+    "pass": true,
+    "scope": "pre-master stems, not perceptual intelligibility",
+    "margin_target_db": 18.0,
+    "window_seconds": 0.05,
+    "voice_activity_floor_dbfs": -60,
+    "speech_windows": 770,
+    "minimum_stereo_margin_db": 17.999999999999996,
+    "minimum_mono_margin_db": 18.0,
+    "maximum_background_reduction_db": 49.07004107894483,
+    "shared_headroom_gain": 1.0,
+    "attack_db_per_s": 120.0,
+    "release_db_per_s": 30.0,
+    "gap_release_db_per_s": 100.0,
+    "score_attack_db_per_s": 200.0,
+    "score_release_db_per_s": 90.0,
+    "music_under_speech_mono": {
+      "opening": {
+        "windows": 185,
+        "median_music_relative_to_voice_db": -45.41684609557878
+      },
+      "middle": {
+        "windows": 323,
+        "median_music_relative_to_voice_db": -43.19924531123426
+      }
+    },
+    "music_meter_sha256": "07f6741e0f194d8d0135604e50e8d318e8cc37e0b4d178c8536cd4edff5c0428",
+    "voice_sha256": "de1aecc696cc2745b275e0cc862b5ec6e956bb2661e198e046642e1d33520d0d",
+    "background_sha256": "876fcc331033407a14b9c1003c1f0f3c718a7e6340ca44a8f9e0fc2d476fd6f1",
+    "premix_sha256": "b2bb2eca34cfa014b6c73683db7f4fb3a4d3db4a5791e015bfea1800bb56feea",
+    "master_sha256": "1d82fbfbb63f781c316b48ce05bb2725d8ebf43e80d72248f11e3631b1c9c1c1"
+  },
+  "provenance": {
+    "schema": 2,
+    "kind": "encode",
+    "state": "complete",
+    "render": {
+      "schema": 2,
+      "kind": "render",
+      "state": "complete",
+      "manifest": {
+        "sources": {
+          "out/dispatch/captions.json": "81632e247e776b6fbed3084a1477263797206512b2b39fcfcbe5d2b7ad8739de",
+          "scripts/build_scenes.py": "aea273dfae056a971059cfedde2f38d1899563372848e39467030131444910c1",
+          "scripts/parse_engine.cjs": "a668989b16cbf173a46e200d41a5da830588ea5761b17ac8ae665b1e6d26697d",
+          "scripts/render_parallel.sh": "c9919c8fcf3a2766df39de5ff63f1876525af2e9c4ad84179a73d5f0968b8767",
+          "scripts/render_provenance.py": "2d8d71d1f176463ab5a6b7e70f6ea96f7d965c57b15ec1c2bfacd972a2dc8778",
+          "video-engine/node_modules/.package-lock.json": "4e57476d50d63942ce8bf7d5c62f6d3c64d9760b3fe8d34f242a1291ba0c336a",
+          "video-engine/package-lock.json": "faa7fe934415a6477f28edf783fd322e5abbcc8f5f92dcfb7b73ee1a30778a7a",
+          "video-engine/package.json": "4d4b9daf0791719f5c638a0bde733aae2e66aac4029924a88677e39ca284aa68",
+          "video-engine/public/fonts/Fraunces-OFL.txt": "6732d6cc72c5d09292ff754dc1f39d9ea14918f74e87a17afa3f00a5120c3d48",
+          "video-engine/public/fonts/Fraunces-Var.ttf": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+          "video-engine/public/fonts/JetBrainsMono-Bold.ttf": "d22c4f3821d725eb01210d278d95dfcfcaadc34699a06658d47c8a5cc5830ada",
+          "video-engine/public/fonts/JetBrainsMono-OFL.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+          "video-engine/remotion.config.ts": "b68f30ff8167a0c4cc8703922e074270bd414dd1f9ec5a3d9a36a6ae89f23eb7",
+          "video-engine/src/AkGeoLook.tsx": "fa5ae9fed54c867f368330743b9caf09758fc7f0c7cfd355ed8c1a85a4ce0186",
+          "video-engine/src/BenchLook.tsx": "fa6eda15cd2e25b0f9ed118d92a89d6e7b8e04288f1495de5ae8d4fd6eea1320",
+          "video-engine/src/BiomeShowcase.tsx": "a4cbc1a6be1cbcff3e505c5151889d932719348cf5a12e679be521fdcc3b96a4",
+          "video-engine/src/BiomeShowcase2.tsx": "35b383e5c9ace4a9dde0993689d21ef9de52c5c723c6e537e4784b417ef4b9bb",
+          "video-engine/src/BiomeShowcase3.tsx": "c5937992c5250aa2e21f26a0a6787e8dd3f8398b3902939f2d874b9fea23a03d",
+          "video-engine/src/CalfLook.tsx": "a7401f905039f52399e75afa2588ed182196401d720d98190818b7f39c72676e",
+          "video-engine/src/CanopyLook.tsx": "99989223e88bf13f5c7ac0ec2114b0759873f944da06dbb30a663903b9493a09",
+          "video-engine/src/CityShowcase.tsx": "eccf6303556389ab004263a0c03221dcd0e389d6671094dd58718ab09d65e952",
+          "video-engine/src/CraftShowcase.tsx": "bd69bf7e7ec93aae477299182a18ae724c4174ea87cbd07273e8a5b605d9f31c",
+          "video-engine/src/CreditsLook.tsx": "04d14a6910644e8321e2443baf0071af5c9ed0f88528860b68867e36538e6d53",
+          "video-engine/src/Dispatch.tsx": "e56560bc0d2cd9b47ec588f17a7a55816602c61b2378ff36da61e9a2f759127a",
+          "video-engine/src/EEGDemo0912.tsx": "c8a5ea0b159fc5e81da328c596ef41d1be15719b9b3b741c984dc1f364bff945",
+          "video-engine/src/Ep0729.tsx": "3a50650e050b4e6de01e791b36c1400b3387bae32a23c7b3bc61323490a50d06",
+          "video-engine/src/Ep0730.tsx": "204f6732e4ff330fb015429ae951b11c9baf924af6bc47617e7311ce9b35f2d5",
+          "video-engine/src/Ep0731.tsx": "4ce52711763d23c79c8e1be8befa7b0249eda0f51c272f5c352a368acee58e5e",
+          "video-engine/src/Ep0802.tsx": "584146ac24efd8b0ce0cf46aaebf04ea3328895b7084cffba7d42f2d9a1b5858",
+          "video-engine/src/Ep0803.tsx": "01c545e6edc07470728681c7029966dfa4c3c1a4edc940ea892b6679c033471b",
+          "video-engine/src/Ep0805.tsx": "0ffef3b756e2146c187bc34a9e0425512d223a87c27a6c3398e973e3880c01ce",
+          "video-engine/src/Ep0806.tsx": "6818ffac34419da05f02bb63f4f952d12ae1c42ed1dfc95d9a6546473e02c100",
+          "video-engine/src/Ep0807.tsx": "5d3a1e40ae77a32a77cabc66f345dc49dd97d874644c2fa273806a5216720bbc",
+          "video-engine/src/Ep0808.tsx": "1747f25f8a6f18e40f33394c7bfd2eea051a2f57d23f207c96c9688d37113240",
+          "video-engine/src/Ep0809.tsx": "0a997fd61b1b7b16874247aefa78ac06fd6d03b84675a967ae9fda3c978a3818",
+          "video-engine/src/Ep0812.tsx": "f384c7f406e76b5e3b3f2f434ada90f3f7e629a96499fb58409c7c5a5eb2d112",
+          "video-engine/src/Ep0813.tsx": "9a08278ecd02222ec215e3d19e833ef0be76d38827791d50615d3f53856beb9b",
+          "video-engine/src/Ep0830.tsx": "1d2e9cbe6d5581731ced19224d02916e2be1575bf188d16734faea09d3098176",
+          "video-engine/src/Ep0901.tsx": "fb9de1b38cb2bb8111376d0afeef8cdfedce10a617ab567bfbafcfecc2eede9f",
+          "video-engine/src/Ep0902.tsx": "650442af46fdebd24f7202d6566ab39938244642b601f6cde451babbb047bf99",
+          "video-engine/src/Ep0903.tsx": "b15510f15190b8079d633b32986241eb62efecbd91e13333329c5eec37c4a036",
+          "video-engine/src/Ep0906.tsx": "f4ca1b8ca08bb34bcd1332d0057e4ce791001b172ae2c4e058ec3f46b83c6b41",
+          "video-engine/src/Ep0910.tsx": "21dfbfd778e88e02b0c8743f85e52c72a88120cf3edaa8f6f04fb5d02f43d7ec",
+          "video-engine/src/Ep0911.tsx": "7d24695c736a8e555cb1561ae7a47e95d4f86354c3e91479cc00781ce25bc608",
+          "video-engine/src/Ep0912.tsx": "2c3f82ea4d80f437de5abc7796a044392f8874edc68c94536ee8085a2bef9331",
+          "video-engine/src/Ep0913.tsx": "16a12b24c5e3ca56a3505673389075288d10b061590412cce6534803edf04d81",
+          "video-engine/src/Ep0914.tsx": "6e4646b70a93c3f60ec35e30c2a9721e4bc4ec3850aadb6f818b537ca5407803",
+          "video-engine/src/Ep0919.tsx": "ef9a9007726f37d8a13bc6669fe62ef0beb48c44a0cbbede80e4b4a08edce12b",
+          "video-engine/src/Ep0923.tsx": "39399b6feda141218a4a22e1217fd4277cdce2b6d54853924cc379d8c0e0cbfb",
+          "video-engine/src/Ep0930.tsx": "00831aa2df551660dbdcf39d83e3b7e1a25638dc8b8798201b32106d35b88e95",
+          "video-engine/src/Ep1002.tsx": "a50701905aa01d0d2459d52fe1a50eea1a1fbb02348726ca8dcce7f38705ec8e",
+          "video-engine/src/Ep1003.tsx": "9a66440b87b752ffe00700bcc06fb699a621193f6b096615e46f1775948395be",
+          "video-engine/src/Ep1005.tsx": "44de041290dfff1b181a6a5ee142f368edea3f605ada60b74d464ff95c739f1f",
+          "video-engine/src/Ep1006.tsx": "5a847e5f0c4ed7ee92574778a00f6ee7b43802857c6302ca888e3499da129e20",
+          "video-engine/src/Ep1007.tsx": "c1dfaf4e92c5a57163dfdb9cefd1f691cfb14af1d39d7d8fcb7dc45e45c0a40b",
+          "video-engine/src/Ep1008.tsx": "108e7afae6a8e4dc2fe60f362192cef25c9900c6e4a6147bfe971cd3f7e51c47",
+          "video-engine/src/Ep1009.tsx": "0cb690892793f3cae03e09bf8db4d52d80048ba832f40fc62f68416f4227b50f",
+          "video-engine/src/Ep1010.tsx": "184d145f3abb739f380a493ffa6e1d045a09d2d7f4b0a35be696f933e9d644f6",
+          "video-engine/src/Ep1011.tsx": "ee6f33518cd4593f7aa3133cec00898e56d2638cb796f67ace4252bfeb024aba",
+          "video-engine/src/Ep1011Ids.ts": "63f3be2c40293871de7e357f33cf6b565286051294c06ae338ca8d03f3a7ef58",
+          "video-engine/src/Ep1015.tsx": "f473181bd83a9c649f7ea2f031f6f20f0e1c5c680305d1e04bb7ea947f6d0abe",
+          "video-engine/src/Ep1015Ids.ts": "28912b865127c5c28cea978d221310f2399f992f4b4c799789705f3acd9310c7",
+          "video-engine/src/Ep1016.tsx": "5315afc093c00c2eec79c65c7c2dbe0e85b7cbcf088680edcece1b659f6eb57b",
+          "video-engine/src/Ep1016Ids.ts": "ded5bfc4b5ef2072473c3fd1dfeb53bea9f256d6e0598b7b611b73951cb5c45b",
+          "video-engine/src/Ep1017.tsx": "e8981578f1bc9717a27c824f5f3d98436c53988f396fdd5f5dba2a28518edf8a",
+          "video-engine/src/Ep1017Ids.ts": "2dcb4226e6e0d30a8146469fe2a7e5253c4a17ac8fb06390c2d6cb7b176e55cd",
+          "video-engine/src/Ep1018.tsx": "15e384d1e73cd5fe746a8cf2e6e76bd48dd2ec2054dab7e94b7664eb725cf08f",
+          "video-engine/src/Ep1018Ids.ts": "75ea5ce19cf17ed49c65989ce7849e24730a988d30c5dcece913c8f61303d89f",
+          "video-engine/src/Ep1020.tsx": "1bfc35bd6fdaade731799c37db49dcc6e8881582d45ee5a58e0d447eb2976fd4",
+          "video-engine/src/Ep1020Ids.ts": "39a757062118a391f14c2d7c8c29dfa8593a74f37c8b9a9373d166b8359f14ac",
+          "video-engine/src/Ep1021.tsx": "fd03ecb2570010f95d00fe75faf180be580c7d77c6fb43c29f75ad24d09efcc5",
+          "video-engine/src/Ep1021Ids.ts": "754c74c7c4d3c8939b3ee37172da9206d4c8f0add5c6b7467f0f01a677420453",
+          "video-engine/src/Ep1022.tsx": "863b21eaeac56bbfd966395a951e1597c0b24bd69758b951e39d73076f05269d",
+          "video-engine/src/Ep1022Ids.ts": "63cdabc27a258a96f9f26867ed6038ef48b488c3e7c82e5656da87a59f7d3922",
+          "video-engine/src/Ep1023.tsx": "a52c693f677126bb8419dafe6290bfdc3fbd44b6132d6ea41488ec45424b94aa",
+          "video-engine/src/Ep1023Ids.ts": "600aa13f13dbed286e0a52b1250a03e39c3cb1f25989047838eacfc90ecf5485",
+          "video-engine/src/Ep1024.tsx": "291a3889e3bd777846b58287e50e7de848f3616add36dab440fa0d7c95e630d6",
+          "video-engine/src/Ep1024Ids.ts": "e31c284fb09774c71740ef5a615d6a88596fb91a9541e246369c987081d3d115",
+          "video-engine/src/Ep1025.tsx": "4d5ba9f2c02b259c8bb756cd835d0fc5a737b0a1e7170e0fab6c1db1d39ff209",
+          "video-engine/src/Ep1025Ids.ts": "ce612cf02dad7cdc878201d730813b2393100988e9aa838cf642828ba65bebac",
+          "video-engine/src/Ep1026.tsx": "2cd0e19ae5e7bf03e46778e9999e60dc327acc30d7a9ec7f01c31f853c080c21",
+          "video-engine/src/Ep1026Ids.ts": "78d239292daabcb73a7172c95f5b530449cefa274cdf433fe2080da17576e557",
+          "video-engine/src/Ep1028.tsx": "d27bdda80de35936b5c3ac44d22ee84987a13d3a675acb917eb0c68bc81771cd",
+          "video-engine/src/Ep1028Ids.ts": "218fd4c4a439f98dfd7d37159d57c6024e0f23d2cb5883aafd6f0f54f4854ac1",
+          "video-engine/src/Ep1029.tsx": "10858a7c209935c3194629ce30641f6dea788fd2bbdb73252305b0edf13cf06c",
+          "video-engine/src/Ep1029Ids.ts": "bbed285fd8d4df7c9d56926423a3de5bdeb8b139132485ef2e04aa295060eb77",
+          "video-engine/src/Ep1031.tsx": "0d60201992d6a8d0670d18ed0880ef866aa2af5eb854ccf9befeeb0b0a27785b",
+          "video-engine/src/Ep1031Ids.ts": "20b63dddbe1c072e4efd26081fe0863032ea8bd65a9dbe0139bed5c60438b710",
+          "video-engine/src/Ep1101.tsx": "9a0b3b08b2f157f414185ec4a111cc823e7e365a7e05147fcd8eac48b12ddf12",
+          "video-engine/src/Ep1101Ids.ts": "afc098bf9f4329e35bfa338f299ac8e0110159ba4f607076ade0bea31e5c9753",
+          "video-engine/src/Ep1102.tsx": "77ffa6a6f37d9011f6544453995fa81730ca440e7a2c090818ab06f8b029fa52",
+          "video-engine/src/Ep1102Ids.ts": "86652803b0b49216f9e9def87dc53f65411726d20596c769b45f8bbcc8e1bb74",
+          "video-engine/src/Ep1104.tsx": "e842576303d19b832293216e54e2210bf877083089364f0472f6294f992d0d64",
+          "video-engine/src/Ep1104Ids.ts": "a30fc31f02981c6fc4dc8772280a6bbdba3129d67a2102161910ab74b79fd155",
+          "video-engine/src/Ep1105.tsx": "c9ea06c7dba67aa30a251f730a9eed798c85c076c855ac21d1aa8052f7622905",
+          "video-engine/src/Ep1105Ids.ts": "089c26d6c6b3977a1f005cea840f2c7830a01a9ac849e647411650e6cb814b64",
+          "video-engine/src/Ep1106.tsx": "b96c790c32a4c2d22cd9110f79320355e205c97416f27ffbcdc2c396857d6453",
+          "video-engine/src/Ep1106Ids.ts": "50a9000c8b6cdaa029e2acd5935e88b6d3e33a5f66af8d0ec3f472b77f1cd6a6",
+          "video-engine/src/Ep1106_body.txt": "5986349c074a345ba84469312f6b09ee8ccaa676dade9e648f9846621bbc9bf0",
+          "video-engine/src/Ep1106_head.txt": "3948bab9d0d841938b382f9d1f7edaf8be31a412b5769fdf569430f0f8cc4fc0",
+          "video-engine/src/Ep1106_post.txt": "9f7b51e846454a16b906ec231a9495a5755cb02f3542b0b96ade2938e248dd5f",
+          "video-engine/src/Ep1106_pre.txt": "66b356bfb2f5a124ced30a104df3e4a220f9e15187fae738909827e5c181fec9",
+          "video-engine/src/Ep1106_scenes.txt": "9ac3d69eea1cea196cca0f0b51fc2f2ae858ecb44a910f7d2740c9c4d52311b2",
+          "video-engine/src/Ep1107.tsx": "7a0e90a990bccaf32bb51a11b6235078fd6f75bc25ee83bb0f910e32f815ce64",
+          "video-engine/src/Ep1107Ids.ts": "2b42ea012ba204e44948cc7df91b442d4a3f3d6b53d627b1a1cec3d884bd3aba",
+          "video-engine/src/Ep1107_comps.txt": "40fcc5327ce7afd50be33f00fbee46083b75bfca922036fe397d713e1326c1a1",
+          "video-engine/src/Ep1107_head.txt": "a61686f7f29ea89826f23bc1be44c1d98b2d02d57fb3537024e2045bd72b1979",
+          "video-engine/src/Ep1107_post.txt": "dd2be79bc8e2b9526d4493584b10e66094e623fce1c3f38cdea7ed3225097163",
+          "video-engine/src/Ep1107_scenes.txt": "5d1d677d638499790d72b881d66da45d174c767d4d507b04696df1d74d1c439c",
+          "video-engine/src/Ep1108.tsx": "8edd9ccbcbd12afd59420e07c9276909c814b76394ada98ad30b6ca1afc4fce2",
+          "video-engine/src/Ep1108Ids.ts": "d0cd4f7950f35b882932dd69aaf9cedebc06227f5da9c3d56b5478cca37429a5",
+          "video-engine/src/Ep1109.tsx": "2721d2395d00948f32d21724d0cea0cbdd49d35029337823a7817a7d1fc55380",
+          "video-engine/src/Ep1109Ids.ts": "3f673abf462dfabf1aff393a8e771801c5208d5c968999fb18bcabe390db9455",
+          "video-engine/src/Ep1110.tsx": "c6e5dd54d8f940eefcdac78481ac5681622cd3f9796f5b1759f5cd41798e33f9",
+          "video-engine/src/Ep1110Ids.ts": "770885afa63380bc6c3d7cbb77b9dfe3f5591fd0998e0472c9cc8e16f285a04d",
+          "video-engine/src/Ep1111.tsx": "4b4cd869e47f58035374673ad2e4bee7909ec051b267e6d65a08e77bf80164c3",
+          "video-engine/src/Ep1111Ids.ts": "d6a45ff7d92cf72ffb2e63b0e33c63419dc80f0e7e3448308edb1de25961a6b8",
+          "video-engine/src/Ep1112.tsx": "9dd68083c0b7cbef7aeab58d68ce0bf19eeb1195bb9dbde28ebfbd42198932db",
+          "video-engine/src/Ep1112Ids.ts": "ebf7135846a304e58a844e53550414f4060b22ef2153481a5dd5b714bcc6541a",
+          "video-engine/src/Ep1113.tsx": "d38c1c0e3f5723f4a75f7f2dd6f20f1c1a4e1eb55f2bf4805debff01bafe8208",
+          "video-engine/src/Ep1113Ids.ts": "5d8d483e272444bbdd3e1af3df1474d76ad43ca3d04ff523c35deb4121c11d41",
+          "video-engine/src/Ep1114.tsx": "5a0103a41d713db6ff003749d9bbd13764c0b7582f66c2589858b33ab5f7f6f8",
+          "video-engine/src/Ep1114Ids.ts": "fc3a2b61eae2902eede2863c024790d9da2ec72a246722e77bc8f15889666465",
+          "video-engine/src/Ep1115.tsx": "50144685c944110c6ec03e4146e90670b408b033feb710854e07ae2041a974b2",
+          "video-engine/src/Ep1115Ids.ts": "4170eef9deabed111f08923c9d04400aadb77a5ecbd46c0e3d51c9da994263dd",
+          "video-engine/src/Ep1116.tsx": "e815008e5e69714fb5c7acb09e0253047f3ae2cf2a41137152d1fcbf6cc36fbd",
+          "video-engine/src/Ep1116Ids.ts": "12ac2f224acfa67ff9a9e7321fee654731356830106d65906b9f81ef9c1a2efc",
+          "video-engine/src/Ep1118.tsx": "f99b8829215d0eb4749cb517f0bbb74dbee3ddea946797d33c1d97206c31a921",
+          "video-engine/src/Ep1118Ids.ts": "8fb8e7ce489dd7e39563ea804463a67c06471aff7318888cc4a4bf26a52df2d4",
+          "video-engine/src/Ep1119.tsx": "7b7c7c8459efc2b5834f9f863d3a9dd70375145c14381a94377b8e8cc4fe66dc",
+          "video-engine/src/Ep1119Ids.ts": "7f28752ee0a17d7cf911dbbefe66e9d1d20aad97ed50c7c1c68b7585d1517057",
+          "video-engine/src/Ep1121.tsx": "bc169b7ee637d3425282076204ed6f621e6e70d93c2b5b125faed48b760173a8",
+          "video-engine/src/Ep1121Ids.ts": "cc0bbb1b4a4c29c47789d66b52927389e5010fcef0147db8f718a298fb441aa9",
+          "video-engine/src/Ep1122.tsx": "b1f0ef8f56a7b6234a71a78751466e8944917e608e00db5a3214c57877854daa",
+          "video-engine/src/Ep1122Ids.ts": "d93c4c392996345c854fc990523b569a676fff7a527021442709f0ad9519bda7",
+          "video-engine/src/Ep1123.tsx": "3b969c0ef85367a53a73cb254cc5838f0c21a0c1ba2fb81421c51d7a2e946b2b",
+          "video-engine/src/Ep1123Ids.ts": "39bc75f9942f6e45998750b2a326037507c2af8fe69d116d953cd386d377f2ad",
+          "video-engine/src/Ep1124.tsx": "cea19efc420782288238d6b1c6513a81faee9be287a67d702faa435631bd9076",
+          "video-engine/src/Ep1124Ids.ts": "5d11eb07c4251e8a338ce3fef005eb99864abc6c89ad369c2cffa50f70f91f18",
+          "video-engine/src/Ep1125.tsx": "f63dfee399fd67992a03338ac3fbfcf9fc658cea7c751acd9094360c9d8277b8",
+          "video-engine/src/Ep1125Ids.ts": "95898dbc50b80bd911dee0472a864df4a56632fc869cbae4c3d07a77453b1cc4",
+          "video-engine/src/Ep1126.tsx": "efdd5dc7e4028a2faca9f7828529922df7401631f949d83f3722e569ae36c057",
+          "video-engine/src/Ep1126Ids.ts": "0d4624dcf10528650e76f026a0b9e61b04865ea6bc8c65211717d6114041ed74",
+          "video-engine/src/Ep1127.tsx": "0ecd05f272f32c6bbbe3da330f00945dd2e5ca49ae40454b1e0aad23e59326bc",
+          "video-engine/src/Ep1127Ids.ts": "a5d0e8a658838bd7a02dd459999c7515b9195b999a2f207b399dc3f3d3a29057",
+          "video-engine/src/Ep1128.tsx": "4f9c399e63baa0aeeb03850491a874549f8a8428642082a422a3cdbe6b2e8951",
+          "video-engine/src/Ep1128Ids.ts": "55108569c356a4b8a2ddb992b38f8747c57774d6f022971c4399993a77c25ed1",
+          "video-engine/src/Ep1129.tsx": "32130860ef0627463d081e3a0bb72e80c24dcaf2af75052cac8fbabb2b3d2f72",
+          "video-engine/src/Ep1129Ids.ts": "7305d360801073ab3d2147a79343369ac984a31e5f880fe12d09d600fd37ca87",
+          "video-engine/src/Ep1130.tsx": "8e78fd608f6cc22e2deca24b23a5ea399c5578aa3bea6e2b14ffdb272f971733",
+          "video-engine/src/Ep1130Ids.ts": "fab12606d3c6fcd89c82f199896b8db12cce2d6a745bd672e096ddd14f8173e8",
+          "video-engine/src/Ep1201.tsx": "1f3bdd14e4ba921add925817230425fb1a093ae23d3248d5834295c205884774",
+          "video-engine/src/Ep1201Ids.ts": "7e6f193ba136b16727dd74b2d1f86f1fa7218795bd0d1c7ad91138f68acb6f8c",
+          "video-engine/src/Ep1202.tsx": "1a4f0109d4c567d6e62c8c2867f14517c6515b6fdfdbe7862d442de3b906b46b",
+          "video-engine/src/Ep1202Ids.ts": "ddbb11a94a509b57a61ecfd307387bb1fe050e06f46ee313adbb02e254269b80",
+          "video-engine/src/Ep1203.tsx": "572e759b703bd5e86228e645d6d200a81b7e9e90db3b06f462fe47899afcb4bc",
+          "video-engine/src/Ep1203Ids.ts": "7940701b51c674856f742583f6ff6529f86252b080ecdd23f002b87374d329b0",
+          "video-engine/src/Ep1204.tsx": "008b53cd15c8547b780661592f25a2570c4ac1e8bf7eb744520a22565555a721",
+          "video-engine/src/Ep1204Ids.ts": "830432d84247feeb48e741e375f9b6c11601be933a8f6f8767b25174daca159f",
+          "video-engine/src/Ep1205.tsx": "2cadc4a8b72832fd957ff1821521f1640d08f4b81a4d546aabbb93c510d9a301",
+          "video-engine/src/Ep1205Ids.ts": "f06ca115cbdba00f00520cc866b3020e8ddfa0e11eaffc5e61a68a508b71da2b",
+          "video-engine/src/Ep1206.tsx": "6737d2c036cf56f4385364ef23e9883f6ed00c3145b0ca067fef600ca30dc52e",
+          "video-engine/src/Ep1206Ids.ts": "af10e996d1436ad3dc76bd90805ce5bcd1e0d406b6013a5011df3107b8d1cede",
+          "video-engine/src/Ep1207.tsx": "3bf49de2f5537d10e8b14d1c76609df4f7cc2f8212a24495994a93bce89f3317",
+          "video-engine/src/Ep1207Ids.ts": "d2b0cac27ce32a1b2067e81d69225fb3f5305f9a7998d09c512217b3ea2b6a01",
+          "video-engine/src/Ep1208.tsx": "299a14f01df39469c7ccf99ebbe104f6de2c85b3d2b114ae8f100e7b3be2fb21",
+          "video-engine/src/Ep1208Ids.ts": "e5f4ea99460cc7fc9723d73195ff331f78c24b0684f0c4289b932beedb9028c4",
+          "video-engine/src/Ep1209.tsx": "ece78592c0216f8a8f0075b7ecd400e272021fd697cc837e85e26b7117eaaf5e",
+          "video-engine/src/Ep1209Ids.ts": "e25fa58f6b9ddbe7da9cec915e002c435d21482fc1bfddf9f5aaf2e1947e8d7c",
+          "video-engine/src/Ep1211.tsx": "122263cb8dbd8340db2c9a6367d32d2b94d685609065e18919b585f9cc5f01f2",
+          "video-engine/src/Ep1211Ids.ts": "8c200566761f4dccb7a80b34b88d70ea4aa8e4b585b062e7985d526fe24a4351",
+          "video-engine/src/Ep1212.tsx": "049f97634d0b3db7d3bc8f7964133fa20d6ec8864b47e2b6d88eb5a2afd206e6",
+          "video-engine/src/Ep1212Ids.ts": "51cadf57e2ea302470630ce8e07f16d448f98a2595265af1d6aa69233bee1faf",
+          "video-engine/src/Episode.tsx": "259d7a2c6876c1a0254cab5689212cb1bd660a8d84e0bfaf113a5d2399a896bf",
+          "video-engine/src/EvidenceLook.tsx": "3a490ed9dd6329793a0d383890de79d2279b49cf438a45d7c83e7883a7d08fc2",
+          "video-engine/src/EyeLook.tsx": "a7754449190a17bce102ed593164cd774b47a8774e3fd053c0698384d0c3383f",
+          "video-engine/src/FaunaShowcase.tsx": "3eabbe52a17bd56eb41103b554ade5f47017e047e8e35b339c7da2342a423c78",
+          "video-engine/src/FaunaShowcase2.tsx": "082b6464626906b52a293a2b84df7ddde4c4bc82e54423bbd466e33a6e747377",
+          "video-engine/src/FaunaShowcase3.tsx": "b9a771432f530ebf0b08738a7c69be00cf75804e18601a70ef7f375c5c11bac6",
+          "video-engine/src/FaunaShowcase4.tsx": "2ea7b7c536c64880e889635a737dd89a626262c8d5d3644d8bcc350ee2fc32b5",
+          "video-engine/src/FaunaShowcase5.tsx": "5bdd588e87fc245b1d7f287039bb88171a603887b84d050d65c856e20b66b980",
+          "video-engine/src/FigureLook.tsx": "5b5a613540361a533ae1b73a5c070a0e2bd51b5b180a2414128e932ba57b2d66",
+          "video-engine/src/FishShowcase.tsx": "e42287bf589074b9ad2adc1972e854aad0af70ef1b2ef5234269f7b3b8e0386c",
+          "video-engine/src/FlightCrateLook.tsx": "02b50821bd414584daff2a695a8a92b8d5d249c407c6974128717b5c3ab7bf8a",
+          "video-engine/src/FolderLook.tsx": "a065366661896cb547206c53b6f61040a037429a31846e150f5f5b8fe51aae6a",
+          "video-engine/src/ForestLook.tsx": "62c1a2262353aea636cb81c469080fb3874f99f69868bd450505556a75acdeed",
+          "video-engine/src/GateLook.tsx": "403c719b1981a15c739795a0364f5a6575635a5ca797828c9578c2e856d8fc09",
+          "video-engine/src/GavelLook.tsx": "5ccf933feeb21dbb82e86e6cd89155a818ab496d6c85f1ef6746885d677a7890",
+          "video-engine/src/GrocerLook.tsx": "19d1ab3e5e0b45842a381747d021434c1626f04bb3e6eb988fc8271aca91bd65",
+          "video-engine/src/HandLook.tsx": "642933ab18e027040f4d9e5b277554a1ff1e2bba62d48462b7c8f7e21d90ae3e",
+          "video-engine/src/HeldPropLook.tsx": "6ecc3498a42493b582aed642c54a894a9a3c518bb31dbe8d2c0855d8576d6a7f",
+          "video-engine/src/HeldTravelLook.tsx": "4e6ac58c0152a228159f1784ab2a34c1d0f895ed278a3195efc539dedfbbf797",
+          "video-engine/src/IGSHook.tsx": "e4fe5c44944f066e4a001193b4fb663e765051a57a8f4292778ad2494252f9ba",
+          "video-engine/src/LegalPadLook.tsx": "fc8e582aa6b9354fe98daabf17a9ebd5c7baf625ff96acd622f49c1782bf2f50",
+          "video-engine/src/MaterialShowcase.tsx": "e19217f0dda325268264c0091ff9b6ff7ca59ddabd3e73375a2ccedddef426c3",
+          "video-engine/src/MirrorLook.tsx": "b70d5c66061f23b44a15f245b3d6303a70f9803a5a9cab14dc83a490fe28fb74",
+          "video-engine/src/MooseLook.tsx": "80a5b8124fd3ce65053ebbcb3638c43c08159c0428c23c64cf3f8d64c3d5c67a",
+          "video-engine/src/Nenana3D.tsx": "b82940a198f8b66835571772885182b3a47abb8ede57490adc4ad54bd66f6b39",
+          "video-engine/src/OperatorLook.tsx": "55c7d649b4e49642cad86d852bf902a26f07a240a4b0e6d842e9901393e5451c",
+          "video-engine/src/PlateSeqLook.tsx": "a1d7a2f3e6522932d8e2172125ad41ed407a0fdf83fb4539f95d02569d52101a",
+          "video-engine/src/PropsShowcase.tsx": "5018af91bd0034ea2a5d86a52d739a33a5cf30a9a3fe6293c7f262e80d36f908",
+          "video-engine/src/ProspectLook.tsx": "6488a2159dd6feb61f72dd1e91332155b8de53352fa82d9c744653cf8fcfde6e",
+          "video-engine/src/ResearchAssetLook0912.tsx": "b694b86a50b8bfeb13d4fb8d55e9cd173835e0381fc39cb7b4f327f88b655ddf",
+          "video-engine/src/RigLook.tsx": "14287effe552b0f435d5b4b0eb0dd475828baff32a4fc1db2eb60773149459c3",
+          "video-engine/src/Root.tsx": "53b42709b9454c95d8c9aec17f938e7971b06f66ec3bc1353a0aa8321cda77d0",
+          "video-engine/src/SafeMarkActLook.tsx": "3024a4e2eb8fb8b53fe9629a7d73b8b3750f02ce260bd30beaebc8a1de34943c",
+          "video-engine/src/SafeMarkLook.tsx": "a1c0a93b448e93bded9602de103c119b05fda89c59be440e4192dd7e49a7816f",
+          "video-engine/src/SeabirdLook.tsx": "0dac6d2bc1ca33c9ff54fbcfd4a9f843d5da58f954bb793c806d07b5bbe68a19",
+          "video-engine/src/SealLook.tsx": "53182eef9947715eeb80580e066e53c6ea6dc0a36dad675579a55072f94c9aa4",
+          "video-engine/src/Standoff.tsx": "e3ec30fb309eccc2571ec3f2c419de0e611c88dea04dad47c4987dd7f78dee2d",
+          "video-engine/src/StationLook.tsx": "1e35c67692671aec8bab76709b3902510f66dfccf752678d0e33dc046950b68e",
+          "video-engine/src/SuitHoldLook.tsx": "340ac204372ccefd4a42513697373218f252f1c5ba0f86a27b2da6b13f01813c",
+          "video-engine/src/SuitLook.tsx": "82127e93cdaebd28a966d48377fe2ee15c2ec0882566df3721e86db21a832d8b",
+          "video-engine/src/TabbyLook.tsx": "f31035abcbd5acc553506e48bb3d7a4697528baee076a9cfd0154b584f01c0ce",
+          "video-engine/src/TariffLook.tsx": "cda673158d45e0aa2f807c7f35c0da14bd168367fd4df076ad55a7e12044e08d",
+          "video-engine/src/TimerLook.tsx": "20fa1219ce0e7df8269f1d5c3c644da967a94de67efbd780ea297111084b8ec4",
+          "video-engine/src/TopFigureLook.tsx": "e1961b12c50661fba6bbc2c448372e8787e112a7656c5a54d1b7e74e432a176b",
+          "video-engine/src/TwentyFiveD.tsx": "b0b2efb063fb2274fab25d21bfa5a0c40c8e7fd476912349063e1a6fcc3a250e",
+          "video-engine/src/UnderIceLook.tsx": "308446f44f4d0f1d78f9a598e1fbcd1c6dc30171f8c882696f8596c8604e6520",
+          "video-engine/src/VoyagerLook.tsx": "52c81e3f7ad5f395927ec74232e486d52f48c3d7289cb912486d294f266338e9",
+          "video-engine/src/fixtures/LabelFootprintFixture.tsx": "f1f09436b38e6db3b51e6e629487deba96d24c812e09cdbaa4d7d671dc1b4087",
+          "video-engine/src/index.ts": "8ad7cfb50e32546485a1a2ef5e468e5b6bdee2bc5c9b92d08882f96e3750b4a3",
+          "video-engine/src/lib/Character.tsx": "598e5300ee6fac9d99badc04aeaf33f6dcbe9bf05e81086ba3902e352ce62d09",
+          "video-engine/src/lib/EndCredits.tsx": "a39e6e5d38d1229774c261b152fe0d7a5cb4864b7c42f0317e94d2b61ee151d5",
+          "video-engine/src/lib/FX.tsx": "e49a6656dda36cd59104226a1fd4a79d0ba531dd04bf61fcbfbc022eaa9b10c4",
+          "video-engine/src/lib/absence.tsx": "42383bfde2847af7b58b8972eeeb5c62cf56652b73663e25e39db21a9b4bda3f",
+          "video-engine/src/lib/akgeo.tsx": "bd040a6877b806c933e96f0a283d637dfce2613366a1c33c0975b79b9c3f833e",
+          "video-engine/src/lib/akgeo_data.ts": "11a1e9b195026f3b42591ca2a79d59512964a448e17b22c62e4647a52915b3ab",
+          "video-engine/src/lib/akmap.ts": "679ae8e41a3bc5006c7224d05d57670b9b930822d0946597e68a238ccb2f75c6",
+          "video-engine/src/lib/arcticcargo.tsx": "f2089e8e8ca9269bfd0441d952a3409143a8cb88af360d2ae1967ef825256c12",
+          "video-engine/src/lib/auction.tsx": "6a495291d26d4bbaaffa604175856b3e103302d99068c1a2f154ef0543ff70bb",
+          "video-engine/src/lib/ballot.tsx": "880b6cc457c329b694d446b88b22c5d9633f11c173c22faf008b0bf91f3beeb7",
+          "video-engine/src/lib/bench.tsx": "91056755e2871adb96a60dc106dbfd982e5fbffbc22813a03fb7ee720bc19e96",
+          "video-engine/src/lib/biomes.tsx": "558e75bb27caf80a0108a2f0f96e47646a6ed32ee299e6e83afcf9c55e33e62f",
+          "video-engine/src/lib/bioprocess.tsx": "539f32cc98360e2c4deb3c596939bc43c73ec63014d920a77d8582e3ff73de28",
+          "video-engine/src/lib/bugs.tsx": "99fd4b2303fd1338196eb31105d31c63ce49597017af62aef534da01e3ec2746",
+          "video-engine/src/lib/calf.tsx": "ee1dcc996b4675ef125af0f0fe052846b6a11d2a8df38e8cc849bb330d9abb4f",
+          "video-engine/src/lib/camera.ts": "ba1c8e867ad705b92909be81baeb274444131da7aba4994b08453e1e7732dbdb",
+          "video-engine/src/lib/canary.tsx": "472c8dfbe01e6abf036289f7bd461e0804d90b10efabbdbd51895e4f7421d759",
+          "video-engine/src/lib/canopy.tsx": "94aa80caef7b19d6f4c542e94c17783c1f2257b27940ffdb5dddd089fe03aefd",
+          "video-engine/src/lib/captionrows.ts": "b276966da7350629d53d2c294e70821b9c753173ace169c35a1940f1fff4c224",
+          "video-engine/src/lib/captions.tsx": "9ac987a4e257e369a076098201cd6968f2b831cd63fda7e5eb128cf878239ae4",
+          "video-engine/src/lib/chalkline.tsx": "67265961ac415f1076b27924455ec0877771051b7c12210f9868dfe9725dbf0a",
+          "video-engine/src/lib/civics.tsx": "f5c13c7fb097da738b6750be06d37e5ff6ef90c6d2ba047589266c658c3d7656",
+          "video-engine/src/lib/clinic.tsx": "40e054a2e8aba02a7e7ebb5d46bae4624e0df27b381324492cfdc460dec2ba3b",
+          "video-engine/src/lib/corridor.tsx": "872ab2c49f7e872e23b4f2fade3d0ad12feba975b1d854d8608c74db8128af89",
+          "video-engine/src/lib/credentials.tsx": "980908d1d94cac06a1f4c38e8b6b8036d6792a9bee95b0f50f68ffa4ed40558c",
+          "video-engine/src/lib/cropsafe.ts": "a373145ab7f23bf5c5513deb160c8faf27b0f3ae59178641f804307ebda66059",
+          "video-engine/src/lib/cryosphere.tsx": "154d006dc9e1cba9ee82b7128026bab90f9ee16be2263efffb5c4da8868d0204",
+          "video-engine/src/lib/depot.tsx": "22178647ad32994db19a6b0f3e9a664af3c4cc18cdd503c7acafc19bfb298c53",
+          "video-engine/src/lib/dotcount.tsx": "630103900ff0f06c26bcc76312f48eeb7f76e65f466df070afc297571c1291da",
+          "video-engine/src/lib/drillplan.tsx": "3656871bdda94f6ce99f4faff9f86f0690f950303d3d7ce258d1416b9e567b50",
+          "video-engine/src/lib/evidence.tsx": "8df7516bf145a5c2220ee4dc4d41d5fe1c05fa28e09a5292c9bbb64e3c550808",
+          "video-engine/src/lib/evidence_state.tsx": "f72bf9e66f1bc8b1f2b266fd6c939a20d124f68ecad1610ea02a58f819c7b247",
+          "video-engine/src/lib/fauna.tsx": "38d7934530d4f09d8ab1cad33b595447d5eef2bccad8a4d10999689558329025",
+          "video-engine/src/lib/fiber.tsx": "0dfe932fc4d66f6922277b71a4d7894bff032b8d1fb38014e9e3965eed5edf14",
+          "video-engine/src/lib/figureidle.tsx": "5cb5bee832fc5b07dbe1ba9bda48a7e985e3a9d01508b1ceb3f2b3a4bb604c12",
+          "video-engine/src/lib/firecraft.tsx": "48c1e30aa2d78982cd06d6dd66001c0f22a9616be38f03455489fc159f35bc94",
+          "video-engine/src/lib/fishcraft.tsx": "19b36ef7a5f7ae10c455b641fdb48e2af00026f7b788f4a52942f5bb280c006c",
+          "video-engine/src/lib/focus.ts": "89bf60f208fb72ce4b4d8e681e5d449f78ca0dc0e816a7f95b6373f7d54c5af7",
+          "video-engine/src/lib/folder.tsx": "770b8900aabd57e984e66c47731b04e3ad21e328feacd16e62bf871363e46796",
+          "video-engine/src/lib/folio.tsx": "f60069431b85fa890c814e04ffd23105420649604e2719d506e2abed2cb0d287",
+          "video-engine/src/lib/forecast.tsx": "7e91a88649174ec0117324b664dfec0cf980bf55a2ad3cdf55dbb90d6608dda5",
+          "video-engine/src/lib/forest.tsx": "bdbdbdf9531fea8d2941c01cf822f4ed52e7b6d63ab5c311c38602ab7ad53ecb",
+          "video-engine/src/lib/fortune.tsx": "55f588cd40c249d8bbf77e6259dee05228d3b34a0def263fb6186a5a7c32443f",
+          "video-engine/src/lib/frontdesk.tsx": "0987ae0e7333521f259bfcd6b24e6a817baa1863f6561103797c322518a0199c",
+          "video-engine/src/lib/grid.tsx": "b03bd046091af8e3794353fadfe324148afc8b5d7722333418f3c6b7fd8295c8",
+          "video-engine/src/lib/grocer.tsx": "acf6e04e70a64645cfbf32bf310e3e1c930f161b6d7fc6d79f71892ad8a503e5",
+          "video-engine/src/lib/groundstop.tsx": "02598768431cff746630418a7dc3ec70497db2e398fd86de2ba36f19a77942c6",
+          "video-engine/src/lib/hand.tsx": "7044ffb3edcb068c2c350dcabd9b2b98ba73ef85c9848fa7450863774db07883",
+          "video-engine/src/lib/heldidle.tsx": "6e4eae2c07c2f5db08dd5b38b09d3d5604f66963cd7a4862a9da181415ee6405",
+          "video-engine/src/lib/iceseal.tsx": "ab0c4c4eed87d042ac33eced02847cd427f1af9533a29adc0ccd0448c46a44a3",
+          "video-engine/src/lib/identify.tsx": "85132ac1eecc032763defc5f4e5fb66da367ddd5797154a5a10698019298b6cb",
+          "video-engine/src/lib/kit.tsx": "655e4e436c01369510f7721250fa764b2e2a2531aca49dbb3f332ff488a9c234",
+          "video-engine/src/lib/legalpad.tsx": "71bc4916a4f6616f1cb75d4298843618103ce28c61183d78aac3cf3a1e1a8da1",
+          "video-engine/src/lib/lighting.tsx": "bed24c3ad8bb49bb0ce583bb59ac99e8e2c91cb3fb278ced4a64cbdd540a2c2c",
+          "video-engine/src/lib/materials.tsx": "747cc9bf557470038bc3614fdccc8143c42a026eda0eb9b79d63ca9aedefdf44",
+          "video-engine/src/lib/motion.tsx": "3e043c34fe714c246d68f6d4b2d4c60195d87603663f35848d0a56d9b0d4a0ae",
+          "video-engine/src/lib/nameengine.tsx": "2e8c1f111bb06fa3a152a61fc019afc494fb414f0e39a1e53783571c159a1561",
+          "video-engine/src/lib/newsroom.tsx": "a84e3ff1c228844a8cd6273329c89ed2b2451beab38b3e7fe1155946e46d08ee",
+          "video-engine/src/lib/nib.tsx": "13e3b971714ce0255668b71f7cd982e79f34cf45485d224e4b3e74ac8f04fa1c",
+          "video-engine/src/lib/norm.tsx": "51995dc1123f174e06b7da54e4d1c42b68fcbe25a6513cfd4475393a7f07b9ca",
+          "video-engine/src/lib/objectact.ts": "46cd40481691bd3f96ba9926ef0eae219cf40ccf42a2f9c85f54c98dc602f004",
+          "video-engine/src/lib/odds.tsx": "fd55f1aa7a2d4df7ea66c12decf6466971ef041f0309b43ec0dbed1b139a1a7f",
+          "video-engine/src/lib/otolith.tsx": "a9748cfa84fed2d0ea40a3fea84e73b89da7db58eb00ce95789408dbf29d884f",
+          "video-engine/src/lib/paper.tsx": "95b74d849e5a9a82b2d908d7e5aa79232ff0c7dc14a6d401bb051e8cc11e1d46",
+          "video-engine/src/lib/people.tsx": "1f3a2132f1911f4e14e15a0864eefd04c7b831514a829dfd3b66a18eb09cf071",
+          "video-engine/src/lib/permit.tsx": "640c48e55cb081d0a64c49b49c294ad9a70dee9873399c9ad7c0659fa65f078d",
+          "video-engine/src/lib/pier.tsx": "78e343f2ae5fa2bd6e83e960bdd79d4d2e771bae26206d48746063e0f474dc53",
+          "video-engine/src/lib/ping.tsx": "94578e9594848e6539352ee3830a67eec2fe0576dbd8ef5996699bf408fa64c3",
+          "video-engine/src/lib/plateseq.ts": "bcf9fd60076a3bf13aecd2dd21cb0b9ff035d016d28bbde871d23404a4e69d5a",
+          "video-engine/src/lib/polecam.tsx": "dc455bbcc302a791ba354370a4ab390a8997fd7e877846f9ffc4b7777db9d562",
+          "video-engine/src/lib/props.tsx": "061920bf80ce28910d7c8bb4db6009863df44adb4b9292f73873696113ad98d8",
+          "video-engine/src/lib/prospect.tsx": "575c9c9c90a21e1dd11a79aa6d891d8676a325a6b4d6d5100403536795a7db1c",
+          "video-engine/src/lib/rail.tsx": "d37bb07a3b6c397c13349ca43d83ad87764f7268a97be1bd3bf0368b01d5abcb",
+          "video-engine/src/lib/records.tsx": "525bb3e367ea2dfdbba0070e211699a175b89a5d779b25c127c114eaa1e8556c",
+          "video-engine/src/lib/recordslot.tsx": "ce3c378417a65c2f1c61a9ba7b0343d4a5835b66626155a72f4fff20e15d8bd9",
+          "video-engine/src/lib/refinery.tsx": "eb5037467c8335d20cb1f075e11d5940eae9b3181add75fdfbfa1364a233cadd",
+          "video-engine/src/lib/research.tsx": "c39159c5431b697b32d38fbda4c7f132637ac0f5da31b478b03d10dae17fe7c3",
+          "video-engine/src/lib/runofriver.tsx": "917474cb6419257d6daff9087bd581facb6677f787dd2b02111c07abeb179c92",
+          "video-engine/src/lib/safemark.tsx": "ad1953609ca481ef46bae1c9a2b7ef560c7c694b0646d69dc9cf43c992fb1f83",
+          "video-engine/src/lib/scanline.tsx": "65f20c569c8226c7d4913220216e088cd2082696e7ba2cd31efed9872430da00",
+          "video-engine/src/lib/scope.tsx": "5368a77194e537312329669c3487220632e1df6690ea3446aed490bc010b4fca",
+          "video-engine/src/lib/screenlight.tsx": "8ee18edbc3e0b4c2495353afa7ad19c339a4b70bacffbfe3922f13ed82ee5b26",
+          "video-engine/src/lib/sensors.tsx": "5a0100e9162265c20f3d31e9758fe7559990fa6331251ffd9b06dcab177b7220",
+          "video-engine/src/lib/serum.tsx": "8bf105ab91bfe304616ebfb73697f8bbaaba38c8281fe0146ec0eaf3cf797b0b",
+          "video-engine/src/lib/sign.tsx": "fef189b7bc8496e75baf83c4fc40904f5abf11cdd48faff78493f351d555d725",
+          "video-engine/src/lib/simulation.tsx": "877d44f85b638b9612f927bb887afba41989dd180731e3aab7b063200997c351",
+          "video-engine/src/lib/snowcore.tsx": "e4978feaee623fc5ad670a3d7792b1832790a2207d3c80dea41fe6045ea22f44",
+          "video-engine/src/lib/sonar.tsx": "ba118b420f9f85459a98380eb71ec54efcbab46de20564195435692f10141c6f",
+          "video-engine/src/lib/spaceweather.tsx": "f7169e943906cc27b8de43e063d63a3388302029704c4297330055dd64849727",
+          "video-engine/src/lib/stack.tsx": "f72383ca881a452ceb0bcf0047ded679aa66fac3a1ea7f0f7ec063875e8a9d45",
+          "video-engine/src/lib/stage3d.tsx": "84541e923e398dcd8e4518dad8703aa68d60e6a3ad526d9dcbbeec5307ca351e",
+          "video-engine/src/lib/stormglass.tsx": "a470f9180b17d7cc95a2a5d5bc598daa22c31bba79c8133db255f2cee7b92564",
+          "video-engine/src/lib/strand.tsx": "4de15793a364c2c34f1869dae8ebc6fc88fa227755b6f64d97f41c26885f4857",
+          "video-engine/src/lib/subsea.tsx": "cde5add1f04c0461d51ea1910d5ec2e62df67d52a340c436ccf79adb347c6c48",
+          "video-engine/src/lib/tabby.tsx": "e9011bf390e96b7f1865397dc24a342a656a4e40fa3c8a347a7193f8789d2d01",
+          "video-engine/src/lib/tariff.tsx": "5ac72849cddf1efad35fe4e37781194aba4024d106ac99185786fe0f2e9b8271",
+          "video-engine/src/lib/thaw.tsx": "78deb13d67d6062dab4d6742c357d52dc25bba95557e9b8ee1bfadcbb5ec8656",
+          "video-engine/src/lib/threshold.tsx": "99858ca9a37e0474e52b079c645fe41eee95dbca8f7d20eb7f3a9f9fbdcb74d2",
+          "video-engine/src/lib/ticket.tsx": "7f56e205f5a092965a536fefbe5508164ab835af8ced836c4d1572562f0eca8c",
+          "video-engine/src/lib/timecard.tsx": "be46c77b3a255cfc387eb04334983e3a6fa282e1fc89d2e32abc505047957fce",
+          "video-engine/src/lib/timer.tsx": "38e367dfda39f4e0da1c73308303c2cbb501161946940d938a05dd75cce400cf",
+          "video-engine/src/lib/topfigure.tsx": "18f970a862231dd3c3b27df6810894f5f7819e3b52efa170699ff15c4fca9f8a",
+          "video-engine/src/lib/underice.tsx": "1a7784825ec9053dfeada706d598ab30db5339e55e4fb51c623329bc523b491b",
+          "video-engine/src/lib/unet.tsx": "094969274c74ff847d65d16707546d1f23f503633399cdf54c64196829f4a66f",
+          "video-engine/src/lib/vehicles.tsx": "c818214e1566adeddb5ca08b2494ed02fc701da94e7dcdccf5c0808d7347b61b",
+          "video-engine/src/lib/vision.tsx": "bf7d2569ceffb4aee5ad7a6911c8906234c1f28508dde11ba19485ac1a426a04",
+          "video-engine/src/lib/voice.tsx": "a1258ae84549ace9a592cb3afe7795f8d2610ef310217c5484bf38cd29617cc7",
+          "video-engine/src/lib/voyager.tsx": "02a26200779405908d9ff4af0c16f78d3d637081d7510a964f2654b4c0b43aee",
+          "video-engine/tsconfig.json": "590eb5b7f16d4ca29d32397a17b3d75c3c1c1e8653c63d5a6d478ad45b5f3678"
+        },
+        "props": {
+          "path": "out/dispatch/episode_props.json",
+          "sha256": "34c3e09b6409de15496bb00b6bdbde82073db58e7bbb04ae57e346bc65a0757a"
+        },
+        "composition": "Dispatch1212",
+        "total": 1744,
+        "chunks": 12,
+        "browser_override": null
+      },
+      "cache_key": "a8a15bf6db81e195affe4cd47ad393a09616d9575847c424b53e9789a852f3b8",
+      "output": {
+        "path": "out/dispatch/render_mute.mp4",
+        "sha256": "8eba28d727cc0d5b91b0fa2fabe83822b5b068f2665fbbd0628b44939f689ca1"
+      }
+    },
+    "mix": {
+      "schema": 2,
+      "kind": "mix",
+      "state": "complete",
+      "sources": {
+        "out/dispatch/episode_props.json": "34c3e09b6409de15496bb00b6bdbde82073db58e7bbb04ae57e346bc65a0757a",
+        "out/dispatch/music_credit.json": "0fd727487afe6f019f12fbd407a212f4dc79691dbaf7e70beccb9aff3c6fbd63",
+        "out/dispatch/storyboard.json": "board-audio:b70b343462dc0186ad7c26790e752d952fbf3d2036f4ef25ba9857c0e265ae6d",
+        "out/dispatch/vo_lines.json": "ee60b38aa2d3314a3b2a3eea4ae4c1cecac8f77196ac009bbd4fb8d6981f755e",
+        "scripts/dispatch_mix.py": "e4a4ad76bdf0510778ba0c2dc619a8112ed8548ca26adc78c9f33123b0940c7c",
+        "scripts/mix_aac_check.py": "c1b524ac1b38d77001754a162b9791ec9f9a91c387c50b3d00517cc71b5fdbe9",
+        "scripts/render_provenance.py": "2d8d71d1f176463ab5a6b7e70f6ea96f7d965c57b15ec1c2bfacd972a2dc8778",
+        "scripts/sfx_bank.py": "2fb66a30970e6f948b5c62c388af4e1eaa2051d1582796f093a811f08e783ea1",
+        "scripts/sfx_names.py": "910364b5a3028c087c0d01a1b032f0612c86b60e89a3630e1f5ffb0410685f58",
+        "scripts/speech_priority.py": "d09f680868ee5c6c59b2bdfdd65677bd694281bc14dd4093a715308dce4c10d2"
+      },
+      "vo": {
+        "path": "out/dispatch/audio/vo.wav",
+        "sha256": "527b7cf5bbfcae7c8d70bcf93ca5997e97239c433df65c386fc2de025269e686"
+      },
+      "inputs": [
+        {
+          "path": "assets/sfx/boom_v6.wav",
+          "sha256": "6db766ddd82e1f6ec49519ee7f52f5cb0e5b0cc3fcb9b482ce746749c49b1498"
+        },
+        {
+          "path": "assets/sfx/chain_v1.wav",
+          "sha256": "33c26d28a910a3df41c220ce549d69a4e753b49194c5d74b0749eafd78f2a827"
+        },
+        {
+          "path": "assets/sfx/chain_v2.wav",
+          "sha256": "74e140e57c910d2451d921d6126d6ee5057ffb30fa910d49195aa62b68db879b"
+        },
+        {
+          "path": "assets/sfx/chain_v5.wav",
+          "sha256": "8204cc9d6ef0bf5b964da8e28e8e37c8c07725d0a5a627ead777c9a1fc2f1e1d"
+        },
+        {
+          "path": "assets/sfx/creak_v3.wav",
+          "sha256": "a3193287a0b6e8513a1083ff1b23a00379eae6d697c2985ced77424d34e037fa"
+        },
+        {
+          "path": "assets/sfx/paper_v1.wav",
+          "sha256": "4a0874f179da3adb09208de30df4e0631fbc45769f6468ff2b7f6870099d3360"
+        },
+        {
+          "path": "assets/sfx/paper_v4.wav",
+          "sha256": "4094b8dcf77e711e3a43ebf6787260fca21c5516f28780c9782f2bdc0b118e47"
+        },
+        {
+          "path": "assets/sfx/real/chime_kenney_confirmation_002.wav",
+          "sha256": "4c94af1d712c070221a772e69b161f3b5a2a8c8b3fb49e6086ea0fa0b982dcbb"
+        },
+        {
+          "path": "assets/sfx/real/clank_kenney_impactMetal_heavy_003.wav",
+          "sha256": "80c9b141e1839da11211a3754ca3fe1ab801e3daaeafdfb4526451ac5aabf5f1"
+        },
+        {
+          "path": "assets/sfx/real/ding_kenney_impactBell_heavy_003.wav",
+          "sha256": "944bb609076e546e82ffbe08821dda55dfe3bd2ad0ea403bb734b7d39209efc1"
+        },
+        {
+          "path": "assets/sfx/real/ding_kenney_impactBell_heavy_004.wav",
+          "sha256": "5bbaa1084ccd0b668ae7e0c2e87f252fc52ebf472deb63cecb042e9cf94b9c99"
+        },
+        {
+          "path": "assets/sfx/real/pop_kenney_drop_002.wav",
+          "sha256": "15e82aed7aa290cc4fd6bf9011b4ed9fc5ef2cb562f63d687f8c06ae36c83ed9"
+        },
+        {
+          "path": "assets/sfx/riser_v6.wav",
+          "sha256": "46a936a5e1d324c545e0f5484709e955adbdf1e45db9155eb068de3645405baf"
+        },
+        {
+          "path": "assets/sfx/snap_v2.wav",
+          "sha256": "a3c08805214f6ab857bd5705497d27f68fdafa05d264ae367effdba2716276d5"
+        },
+        {
+          "path": "assets/sfx/stamp_v6.wav",
+          "sha256": "fdde9421b60602ac252ab1705c3627da5b115dda0f42a4f5e7e730955758e77e"
+        },
+        {
+          "path": "assets/sfx/tick_v1.wav",
+          "sha256": "8bf23a892cfca917749629c29dde957e8b2ddb40bbae00619c1115f1ea3bc474"
+        },
+        {
+          "path": "assets/sfx/tick_v5.wav",
+          "sha256": "a359ddce666b7f696cc5b2a5f7d6f57ba6a895863ff9375ac91ed33db62d20f7"
+        },
+        {
+          "path": "assets/sfx/tick_v6.wav",
+          "sha256": "1a3668de7f0a96d2c75946e3b87d3069b844795670748f192c6e832382d5aa25"
+        },
+        {
+          "path": "assets/sfx/whoosh_v1.wav",
+          "sha256": "5fb5852d43f7d2cc690cfbfa7ef71e3618b0500e29300ce44b8d2d218d1ed46e"
+        },
+        {
+          "path": "out/dispatch/music_bed.wav",
+          "sha256": "9daf894888aa1480882de639eee69ef37fca630277890aa922e06920a706e63f"
+        }
+      ],
+      "output": {
+        "path": "out/dispatch/audio/master.wav",
+        "sha256": "1d82fbfbb63f781c316b48ce05bb2725d8ebf43e80d72248f11e3631b1c9c1c1"
+      },
+      "speech_priority": {
+        "path": "out/dispatch/audio/speech_priority.json",
+        "sha256": "753f78763c10c1f954e276f0c00924f973382c4b02868514a35523707299bf9c"
+      }
+    },
+    "sources": {
+      "scripts/encode_deliverables.sh": "c737bf454b4c07539b291316ad19f9d813880e3808d8f21bc68a0c85e20eaddf",
+      "scripts/mux_and_verify.sh": "e79443a47798e3326d4a865ee17c8ba4409e33dc8a5b9c27f240186e378f1219",
+      "scripts/render_provenance.py": "2d8d71d1f176463ab5a6b7e70f6ea96f7d965c57b15ec1c2bfacd972a2dc8778"
+    },
+    "outputs": {
+      "dispatch_master.mp4": "e2e78486c281ceaa2d62bbe13bbe8cabf58a2d9742bf55c28c4199b89733b71d",
+      "dispatch_square.mp4": "b38c0154f59ea7ee0a6a9411aad06308e9668450a55ca12d53efc2ce19603abc",
+      "dispatch_master_720.mp4": "dd78f253b69648d9f3232a175c1261446c99a2096258abde94e16a9f272b9600",
+      "dispatch_master_hosted.mp4": "18a3c4b729fc856d777b3975c9e1d86a20f217998f5d5a06491f4c6c0b15d9ab",
+      "poster.png": "8cc9ea8a7834b431004629326afcb137a27b9fb05f5c71bbd4ff042d193b862b",
+      "poster_thumb.jpg": "25e3a483bae36b7296a594fd576c532cd0e2731de05e5c6244f58634cd271644"
+    }
+  }
+}

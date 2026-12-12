@@ -1,0 +1,43 @@
+{
+ "criteria": [
+  {
+   "name": "Hook / scroll-stop",
+   "score": 8,
+   "weight": 0.2
+  },
+  {
+   "name": "Point of view / take",
+   "score": 7.5,
+   "weight": 0.18
+  },
+  {
+   "name": "Substance & specificity",
+   "score": 8,
+   "weight": 0.16
+  },
+  {
+   "name": "Readability & restraint",
+   "score": 7.5,
+   "weight": 0.12
+  },
+  {
+   "name": "Engagement design (CTA + comment-bait)",
+   "score": 7,
+   "weight": 0.12
+  },
+  {
+   "name": "Brand voice & accuracy",
+   "score": 8,
+   "weight": 0.12
+  },
+  {
+   "name": "Hashtag craft",
+   "score": 7.5,
+   "weight": 0.1
+  }
+ ],
+ "weighted_total": 7.68,
+ "hard_fails": [],
+ "weakest_criterion": "Engagement design (CTA + comment-bait)",
+ "one_sentence_fix": "Replace the last two paragraphs with one that lands the government stake (-111 on net) and asks which number a Juneau workforce plan should start from, the 15.9 percent of work or the 1,100 jobs in shrinking occupations."
+}

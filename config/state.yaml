@@ -4839,3 +4839,53 @@ dispatch_history:
     metaphor: a document as a building, its pages as doors down a hall, a condition
       as a tag tied to the knob, the opening principles as the arch at the end, and
       the whole building revealed as a drawing
+- date: '2026-12-12'
+  topic: 'Workforce 2100 model of AI and work in Juneau to 2035 (Juneau Empire December
+    11th): AI could take over 15.9 percent of the work at Juneau workplaces, about
+    2,820 jobs'' worth, #2 of 30 Alaska areas behind Anchorage, but #17 on jobs lost
+    in shrinking occupations (about 1,100); office and admin -532, health care sector
+    +379; main case +489 total jobs, stress test (not a forecast) -173'
+  slug: the-card-stays
+  key_entities:
+  - Workforce 2100
+  - Juneau
+  - Juneau Empire
+  - Anne Arundel Community College
+  - AI job estimate
+  - office and administrative support
+  - health care
+  - Anchorage
+  archetype: ''
+  palette: 'Gastineau midday snow: snow white #EEF2F3, conifer #2E4A3E, manila card
+    #E8CF95, signal orange #FF7A2E (lifted cells only), cedar-silver floats #8C9096,
+    glacier-milk channel #7E9AA3, graphite grid #4A4E5A, office blue #4F6D8F, sea-glass
+    #3E9C86, enamel cream #F2EBDD'
+  voice: Gemini TTS Sulafat
+  stance: curious
+  angle: By Workforce 2100's model, Juneau ranks second of Alaska's 30 areas on the
+    work AI could take over by 2035 but seventeenth on jobs lost, because most of
+    that work comes off tasks inside jobs that stay; the jobs that do shrink are office
+    desks, health care grows, and total jobs still rise in the main case.
+  hero: TimeCard
+  cast:
+  - TimeCard
+  - Plug
+  - Gull
+  - HeldProp
+  - HeldTravel
+  composition:
+    pov: instrument-screen
+    motion_vector: assemble-build
+    hero_treatment: instrument-as-subject
+    layout: fullbleed-split
+    register: time-card-rack-on-a-snowy-float-dock
+    palette: 'Gastineau midday snow: snow white #EEF2F3, conifer #2E4A3E, manila card
+      #E8CF95, signal orange #FF7A2E (lifted cells only), cedar-silver floats #8C9096,
+      glacier-milk channel #7E9AA3, graphite grid #4A4E5A, office blue #4F6D8F, sea-glass
+      #3E9C86, enamel cream #F2EBDD'
+    camera_strategy: crane-down-then-locked-board
+    light_story: a bright, clear snowy midday with a low warm golden sun from frame
+      right, the bridge lights clicking on at the button
+    metaphor: a town's work as the hour cells on one time card, lifted out by a punch
+      while the card stays; two rankings as two split-flap columns tied by a line;
+      new demand as new cells poured into the holes

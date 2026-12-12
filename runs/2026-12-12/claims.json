@@ -1,0 +1,294 @@
+{
+ "run_date": "2026-12-12",
+ "fact_check_verdict": "PASS WITH REWORDS. One adversarial validator read the rendered Workforce 2100 Juneau and Alaska briefs, methods and about pages and the Juneau Empire (December 11th). Every number matches the brief. The Empire rounds 2,820 to 2,800 and 111 to 110, and its photo caption's '1,100 government jobs' is an error (1,100 is all jobs in shrinking occupations). Eleven claims reworded for scope (jobs' worth of work, 2025 wages, high-exposure scope on c9, stress test not a forecast on c14, on net on c12). Workforce 2100 is a two-person independent site, no peer-review claim; brief dated '2026 edition, data as of November 2026'.",
+ "sources": {
+  "S1": "https://workforce2100.org/brief.html?st=AK&c=Juneau (rendered text saved at out/dispatch/src/juneau.txt; data file https://workforce2100.org/data/briefs/AK.json)",
+  "S2": "https://workforce2100.org/brief.html?st=AK (rendered text out/dispatch/src/ak.txt)",
+  "S3": "https://workforce2100.org/methods.html (out/dispatch/src/methods.txt)",
+  "S4": "https://workforce2100.org/about.html (out/dispatch/src/about.txt)",
+  "S5": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/"
+ },
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "Workforce 2100, a two-person research site run by two Maryland community college deans, modeled Alaska's jobs to 2035.",
+   "on_screen": "WORKFORCE 2100 · AN INDEPENDENT MODEL, NOT A STATE FORECAST",
+   "source": "https://workforce2100.org/about.html",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "\"Two researchers at Anne Arundel Community College studying how AI changes work, and what colleges should teach because of it.\"",
+   "requires": [
+    "call it a model or an estimate, never a forecast or a prediction by the state",
+    "say 'by their model' when voicing a figure",
+    "never call it peer reviewed or the college's study"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "By their model, AI could take over about two thousand eight hundred twenty jobs' worth of work at Juneau workplaces by 2035.",
+   "on_screen": "2,820 JOBS' WORTH OF WORK",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "\"According to our model and today's data, AI could take over about 2,820 jobs' worth of work at Juneau workplaces by 2035\"",
+   "requires": [
+    "say 'jobs' worth of work', never '2,800 jobs lost' or 'jobs eliminated'",
+    "say could, never will"
+   ]
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "That's fifteen point nine percent of the work in its jobs.",
+   "on_screen": "15.9%",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "\"15.9% of its 17,800 jobs (Alaska 15.7%)\"",
+   "requires": []
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "Juneau has about seventeen thousand eight hundred jobs.",
+   "on_screen": "17,800 JOBS",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "\"15.9% of its 17,800 jobs\"",
+   "requires": []
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "That ranks Juneau second of Alaska's thirty boroughs and census areas, behind Anchorage.",
+   "on_screen": "#2 OF 30 AREAS ON WORK AI TAKES OVER · ANCHORAGE 16.2%",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://workforce2100.org/brief.html?st=AK",
+   "verbatim_source": "\"#2 of 30 counties on work AI takes over (15.9%)\"; state brief county table: \"Anchorage\t149,000\t16.2%\"",
+   "requires": [
+    "the brief calls them counties; on screen use 30 AREAS or 30 COUNTIES as the site does"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "Statewide the figure is fifteen point seven percent.",
+   "on_screen": "ALASKA 15.7%",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "\"15.9% of its 17,800 jobs (Alaska 15.7%)\"",
+   "requires": []
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "That work paid two hundred sixteen million dollars a year, at 2025 wages.",
+   "on_screen": "$216 MILLION A YEAR · 2025 WAGES",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "\"work paid $216 million a year at 2025 wages\"",
+   "requires": [
+    "at 2025 wages"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "But in the same model, Juneau's total jobs still grow, by about four hundred eighty-nine.",
+   "on_screen": "+489 JOBS · +2.8% BY 2035",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "\"Total jobs grow by about 489 (+2.8%) in the main case\"",
+   "requires": [
+    "say 'in the main case' or 'in the same model'"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "In the jobs where A.I. does the most, most aren't expected to disappear. The work inside them changes.",
+   "on_screen": "HIGH-EXPOSURE JOBS · MOST STAY · THE WORK CHANGES",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "\"Most High jobs are not expected to disappear. In most of them AI takes over part of the work, and what people do changes.\"",
+   "requires": [
+    "scope is the High occupations (43% of jobs), not all jobs"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "Where it bites is the office. Office and admin support, two thousand three hundred ninety jobs, shrinks by about five hundred thirty by 2035.",
+   "on_screen": "OFFICE AND ADMIN · 2,390 JOBS · −532 BY 2035",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "table row: \"Office and administrative support\t2,390\t30%\t93%\t−22.3%\t−532\t−589\"; largest net loss in the occupation table (next: Retail and sales −153, Education −119, Business and finance −52)",
+   "requires": [
+    "net change to 2035 in the main case"
+   ]
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "About eleven hundred people work in jobs projected to shrink, and may need to change occupation.",
+   "on_screen": "1,100 IN SHRINKING JOBS",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "\"About 1,100 jobs (6.2%) are in occupations projected to shrink, where people may need to change occupation\"",
+   "requires": [
+    "may need, never will",
+    "never pair 1,100 with government (the Empire caption's error)"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "Juneau is a government town. State and local government is two point two times its share statewide, and it's the sector projected to lose the most jobs on net, about a hundred and eleven.",
+   "on_screen": "STATE AND LOCAL GOVERNMENT · 2.2× THE STATE SHARE · −111 NET",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "\"the county leans toward state and local government (2.2 times the state share)\"; \"State and local government, educational services and finance and insurance are projected to lose the most jobs on net\"; row \"State and local government\t4,080\t17%\t−2.7%\t−111\"",
+   "requires": [
+    "on net, main case, never 1,100"
+   ]
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "Health care grows by about three hundred seventy-nine jobs, and home health aides are the county's biggest gain.",
+   "on_screen": "HEALTH CARE +379 · HOME HEALTH AIDES +161",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "verbatim_source": "row \"Health care and social assistance\t2,360\t12%\t+16.1%\t+379\"; \"Largest gains in the county by 2035 Home health and personal care aides +161\"",
+   "requires": []
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "In a stress test where new demand replaces only three quarters of that work, the same model has Juneau losing about one hundred seventy-three jobs instead.",
+   "on_screen": "STRESS TEST, NOT A FORECAST · −173",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "\"Total jobs grow by about 489 (+2.8%) in the main case, and fall by about 173 under a slow recovery.\" and \"if new demand replaces only three quarters of the work AI takes over by 2035\"; \"It is a stress test, not a forecast.\"",
+   "requires": [
+    "it is a stress test, not a forecast"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "And the authors say a place this size is best read as a range.",
+   "on_screen": "UNDER 25,000 JOBS · READ AS RANGES",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "\"With fewer than 25,000 jobs, the county's figures are best read as ranges.\"",
+   "requires": []
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary",
+   "spoken": "The model counts a task only when A.I. is cheaper than the worker, after paying for checking its work and its mistakes.",
+   "on_screen": "AI COST + CHECKING + MISTAKES < WAGE",
+   "source": "https://workforce2100.org/methods.html",
+   "second_source": null,
+   "verbatim_source": "\"AI has to cost less than the person who does the task now, once checking and mistakes are paid for.\"",
+   "requires": []
+  },
+  {
+   "id": "c17",
+   "status": "verified-secondary",
+   "spoken": "The Juneau Empire reported the Juneau numbers on December 11th.",
+   "on_screen": "JUNEAU EMPIRE · DECEMBER 11TH",
+   "source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "second_source": null,
+   "verbatim_source": "labelled non-quotation: article dated December 11th, 2026, headline 'Study predicts 15.9% of jobs in Juneau could be taken over by AI'",
+   "requires": [
+    "never echo the Empire headline verb 'predicts'"
+   ]
+  },
+  {
+   "id": "c18",
+   "status": "verified-primary",
+   "spoken": "Bookkeeping clerks and general secretaries each lose about eighty-two jobs by 2035, the biggest drops.",
+   "on_screen": "BOOKKEEPING CLERKS −82 · SECRETARIES −82",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "\"Largest losses in the county by 2035 Bookkeeping, accounting, and auditing clerks −82 Secretaries and admin assistants (general) −82\"",
+   "requires": []
+  },
+  {
+   "id": "c19",
+   "status": "verified-primary",
+   "spoken": "On jobs lost in shrinking work, Juneau ranks seventeenth of thirty.",
+   "on_screen": "#17 OF 30 ON JOBS LOST",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "\"#2 of 30 counties on work AI takes over (15.9%), #17 on jobs lost in shrinking occupations (6.2%)\"",
+   "requires": [
+    "jobs lost in shrinking occupations"
+   ]
+  },
+  {
+   "id": "c20",
+   "status": "verified-primary",
+   "spoken": "The authors put it plainly. This is work, not people.",
+   "on_screen": "\"THIS IS WORK, NOT PEOPLE\" · WORKFORCE 2100",
+   "source": "https://workforce2100.org/methods.html",
+   "second_source": null,
+   "verbatim_source": "\"This is work, not people. Most of it is spread across workers who keep their jobs and spend their time differently.\"",
+   "requires": [
+    "quote with attribution to Workforce 2100's methods page"
+   ]
+  },
+  {
+   "id": "c21",
+   "status": "verified-primary",
+   "spoken": "Health care support jobs grow by about two hundred fifty-seven.",
+   "on_screen": "HEALTHCARE SUPPORT +257",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "occupation table row: \"Healthcare support\t780\t6%\t1%\t+32.9%\t+257\t+212\"",
+   "requires": [
+    "occupation group, main case, by 2035"
+   ]
+  },
+  {
+   "id": "c22",
+   "status": "verified-primary",
+   "spoken": "Even in the stress test, office work still shrinks and health care still grows.",
+   "on_screen": "STRESS TEST · OFFICE −589 · HEALTH CARE +274",
+   "source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "second_source": null,
+   "verbatim_source": "rows: \"Office and administrative support ... −532\t−589\"; \"Health care and social assistance ... +379\t+274\"; \"Under it, health care and social assistance, accommodation and food services and construction still grow\"",
+   "requires": [
+    "stress test, not a forecast",
+    "label office as work (occupation group) and health care as a sector"
+   ]
+  },
+  {
+   "id": "c23",
+   "status": "verified-primary",
+   "spoken": "Most of that work is spread across workers who keep their jobs.",
+   "on_screen": "MOST OF IT · WORKERS WHO KEEP THEIR JOBS",
+   "source": "https://workforce2100.org/methods.html",
+   "second_source": null,
+   "verbatim_source": "\"This is work, not people. Most of it is spread across workers who keep their jobs and spend their time differently.\"",
+   "requires": [
+    "the authors' general method statement, said of the model's work measure"
+   ]
+  },
+  {
+   "id": "c24",
+   "status": "verified-primary",
+   "spoken": "In the main case, new demand replaces the work A I takes.",
+   "on_screen": "MAIN CASE · NEW DEMAND · NEW WORK",
+   "source": "https://workforce2100.org/methods.html",
+   "second_source": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "verbatim_source": "\"We keep BLS's total for US employment, so the work AI removes is replaced by new demand.\" (methods); stress test: \"What if only 75% of the work AI takes over is replaced by new demand by 2035? It is a stress test, not a forecast.\" (Juneau brief)",
+   "requires": [
+    "main case only; the stress test replaces three quarters"
+   ]
+  }
+ ],
+ "reserve": [],
+ "cut": []
+}

@@ -1,0 +1,50 @@
+{
+ "run_date": "2026-12-12",
+ "title": "The Card Stays",
+ "treatment": "Juneau's work is one manila time card, PUNCHY, its NAME line reading JUNEAU \u00b7 17,800 JOBS, its body a grid of 50 HOURS OF WORK cells. It sits in a cedar rack on a snow-dusted float dock in Gastineau Channel, seen from the water looking northeast: frame left the low girder Douglas bridge spanning toward downtown, the downtown roofline, Mount Juneau behind centre-left and Mount Roberts right. S1: a mechanical gunmetal AI punch (no face) lifts 8 of the 50 cells out as round orange plugs in two clusters; Punchy watches with curious eyes and NEVER leaves its slot all film; a WORKFORCE 2100 paper source tag is pinned to the rack post. S2: the plugs fill a glass jar whose counter locks on 2,820 as it is said; a split-flap board on the freight shed wall flaps column one, WORK AI TAKES OVER, to ANCHORAGE at row 1 and JUNEAU at row 2. S3 (signature, locked low on the board): column two slides in headed JOBS LOST IN SHRINKING OCCUPATIONS, its rows ripple, a graphite tie line draws from JUNEAU at row 2 and lands with a dot on JUNEAU at row 17. S4 (high, plain): a blue OFFICE AND ADMIN WORK rack dims 2 of 9 slots to dashed outlines with a 2035 tag; across a piling and water a sea-glass HEALTH CARE SECTOR rack's own press prints one new card into 1 new slot in 6. S5: the dock splits into a two-up, left MAIN CASE where a canvas sack fills all 8 holes of a copy of Punchy's grid with sea-glass new work and its counter opens on +489, right a dashed blueprint STRESS TEST, NOT A FORECAST panel switching on with a neutral click, its sack filling 6 of 8 holes and its counter opening on -173. S6: the S1 framing, Punchy in its slot with its 8 holes, the bridge lights clicking on warm white, 15.9% OF THE WORK, then the punch comes to rest and the quote WORK, NOT PEOPLE lands on its words.",
+ "palette": {
+  "roles": {
+   "lead_1_snow": "snow and sky white #EEF2F3 (shade #C9D4D8), the bright midday",
+   "lead_2_spruce": "spruce slopes #2E4A3E (shade #1E332B) with snow streaks, the mountains",
+   "lead_3_manila": "Punchy and the area cards, manila #E8CF95 (shade #C9AE6E, highlight #F6E6BC); grid printed in graphite #4A4E5A, IN/OUT stamp ink violet #5B4A8C",
+   "accent": "signal orange #FF7A2E for punched holes and chips ONLY",
+   "ground": "cedar-silver float planks #8C9096 (snow tops #C9CED1), glacier-milk channel #7E9AA3",
+   "data": "office rack blue #4F6D8F, health sea-glass #3E9C86, counter enamel cream #F2EBDD, rack cedar #7A5638",
+   "shadow": "cool ink #1C2530 for AO and cast shadows",
+   "punch": "gunmetal #5A6068 with highlight #9AA1A8; the die glints white, never orange",
+   "bridge_lights": "warm white #FFE9C4, never orange"
+  },
+  "mood": "a bright, snowy, working midday on the water: clear, practical, nothing panicked",
+  "divergence": "12-11 a butter-plaster interior hall with a cobalt door; 12-09 a dark walnut theatre stage in bottle green and canary; 12-08 an umber and pewter harbour at water level in rain; 12-07 a plum and apricot dusk rooftop. This film is a bright snowy MIDDAY exterior in white, spruce and manila with a single orange accent, no dusk, no rain, no umber, no cobalt; the water is glacier milk under snow light, and the card's grid is graphite, not blue."
+ },
+ "light": {
+  "time_of_day": "about 12:30 p.m. in December, the sun about 5 degrees above the southern horizon behind thin cloud; one sun held S1 to S6, no time jump",
+  "key": "low warm sun from frame right and behind camera (#FFE3B0), softened by cloud: shadows long, soft, falling left and away on every shot including the S4 overhead",
+  "fill": "snow bounce and white sky (#E6EEF2), shadows lifted to cool ink at 55 percent",
+  "rim": "thin warm edge on Punchy's right side and the rack's right posts",
+  "per_shot": {
+   "S1": "haze far 0.35 mid 0.18 near 0",
+   "S2": "haze far 0.3; the shed wall takes the raking light, flaps cast small long shadows left",
+   "S3": "locked low and close; the board's flaps throw long shadows left; no haze",
+   "S4": "high; long soft shadows down-left; haze far 0.4 mid 0.2",
+   "S5": "eye level; long shadows left across the floats; the blueprint panel lit flat and cool",
+   "S6": "as S1; the Douglas bridge lights click on warm white #FFE9C4 as a cue, no change of sun; the resting punch sits just right of Punchy's top corner so its long shadow rakes left across the card's top edge"
+  },
+  "grade": "lib/lighting GradeLayer warm #FFE3B0 / cool #CFE0EA, mix 0.18; ContactShadow under every card, rack foot, jar, sack and counter"
+ },
+ "shape_language": "ROUND plugs are work, RECTANGULAR cards and slots are jobs. Plugs leave Punchy; whole slots change only where jobs are actually lost or gained (S4's dashed office slots and the health care press). Punchy stays square, upright and seated. Secondary pair: TWO COLUMNS against ONE LINE, the two rankings tied by a single graphite line.",
+ "casting": {
+  "hero": "PUNCHY, NET-NEW reusable lib asset `TimeCard` (lib/timecard.tsx): a manila time card with thickness, a dented top corner and a rack hanger notch. Its face comes from its own anatomy: the two printed IN and OUT clock-stamp boxes at the top of the time columns are the eyes, violet time-stamp marks the pupils, the column-header rules the brows (lift and furrow), the NAME line the mouth (it carries the label, here JUNEAU \u00b7 17,800 JOBS). Body grid of hour cells as data (rows, cols, punched set, lit set), cues for objectAct, ContactShadow.",
+  "supporting": "Episode-local: the cedar card racks, the gunmetal AI punch (a StrikeProp-style mechanical strike), the glass jar and counter, the split-flap board, the dashed office slots, the health care press, the two-up panels with canvas sacks and counters, the low girder bridge and downtown roofline. Shelf: lib Gull for one crossing in empty sky. No balance, no plane, no lever drop, no brass.",
+  "reason": "A time card is the one object where the job count (cards in slots) and the work (hours on the card) are visibly two different things. Punchy is Juneau's card, so the ranking among 30 area cards is literal. No people drawn, no real person named, no Native imagery, no Capitol."
+ },
+ "motion_language": "The punch is mechanical: anticipation lift, strike, squash, a cell's orange rim snapping open, a round plug popping free with motion blur; no eyes, no gestures. Plugs fall with gravity and spin and seat in the jar. Punchy never leaves its slot; it acts on its cues (objectAct) with eyes, brows and a small lean. Split-flap rows flap with a cascade. The tie line draws on with a pencil scratch. Slots dim to dashed outlines; the press arm stamps and springs back. Sacks tip and pour cells that seat with a settle. Counters keep their windows closed while anything moves and open on the final value only. The camera pushes slowly on every hold, cranes down in S1, rises in S4 and is locked low in S3 so the tie line is the only travel.",
+ "composition": {
+  "focal_hierarchy": "S1 Punchy centre in its slot, the punch above, downtown and peaks behind; S2 the jar lower left and the board right; S3 the two columns and the tie line; S4 two racks left and right with a piling between; S5 two panels side by side with counters at the top; S6 Punchy in its slot as S1, the plate above.",
+  "safe_area": "Hero action and plates inside y 420 to 1336; peaks and sky above y 420; planks and water fill y 1480 to 1920 under the caption.",
+  "signature_shot": "S3, the tie line: column two slides in and flaps to JOBS LOST IN SHRINKING OCCUPATIONS, the rows ripple, and the graphite line draws from JUNEAU at row 2 down to JUNEAU at row 17 and lands with a dot, held. S4 is shot plainer so the two never compete."
+ },
+ "craft_advance": "TimeCard lib asset (cells as data: punched, lit; face from IN/OUT boxes), registered in ASSET_MANIFEST.md",
+ "revision": 3,
+ "gate0d": "round 2 notes applied (treatment, shape, motion, composition, light, punch material); cap reached"
+}

@@ -1,0 +1,18 @@
+{"run_date": "2026-12-12",
+ "locked_story": {"headline": "Workforce 2100's Juneau brief (data as of November 2026, reported by the Juneau Empire December 11th): AI could take over about 2,820 jobs' worth of work in Juneau by 2035, 15.9% of 17,800 jobs, #2 of 30 Alaska areas behind Anchorage, yet total jobs grow about 489 in the main case; office and admin shrinks, health care grows; slow recovery -173",
+  "found_at_rung": "outlet_index_sweep", "primary_url": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+  "second_source": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/", "beat": "economy_work"},
+ "rungs": [
+  {"rung": "in_window_sweep", "attempted": true, "candidates_found": 9, "note": "4 researchers (science, government/energy, defense/aviation/rural, wildcard/primary), 78 WebSearch calls (all budgets spent) plus about 120 uncapped fetches. All four called the week slow. agency-ai.json unreviewed empty, bills.json moved empty, coverage.json leads all older."},
+  {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 3, "note": "ADN, Alaska Public, KTUU, KTOO, Juneau Empire, News-Miner, Must Read Alaska, Peninsula Clarion, KYUK, KUCB, KBBI, KRBD, KDLG, akbizmag read; the Juneau Empire December 11th story led to the Workforce 2100 primary brief, whose rendered page and data file were fetched and read in full."}
+ ],
+ "in_window_sweep": [
+  {"headline": "Workforce 2100 Juneau AI work estimate", "date": "2026-12-11", "verdict": "LOCKED, direct AI angle, primary brief and data file read in full, story_guard clear"},
+  {"headline": "AIDEA's new chief pauses discretionary action, $200 million end-of-term surge under review", "date": "2026-12-10", "verdict": "rejected: AIDEA and Houston land told by the deck 12-10, thin AI angle, December 15th meeting not yet held"},
+  {"headline": "DNR pauses the Houston land transfer to AIDEA", "date": "2026-12-08", "verdict": "rejected: 7-day story rule (deck 12-10 told the Houston land), one outlet, no document"},
+  {"headline": "Glenn Highway moose near-miss survey, smart detection an option", "date": "2026-12-08", "verdict": "rejected: AI only an option under study, grant figures conflict"},
+  {"headline": "UAF AGU poster, foundation model reads snow cover from Arctic tower cameras", "date": "2026-12-09", "verdict": "rejected: title only, no abstract"},
+  {"headline": "Arctic Report Card", "date": "2026-12-08", "verdict": "rejected: no AI angle"},
+  {"headline": "Kodiak Golden Dome spaceport, ferry QR passes, Adak reopening", "date": "2026-12-09 to 10", "verdict": "rejected: no AI angle"},
+  {"headline": "Roger Kaye opinion, AI and data center debates", "date": "2026-12-10", "verdict": "rejected: opinion, no new facts"}
+ ]}
