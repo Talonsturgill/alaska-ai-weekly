@@ -47,7 +47,9 @@ export const TimeCard: React.FC<{
   /** 0..1 mouth smile; negative is a small frown */
   smile?: number;
   shadow?: boolean;
-}> = ({f, x, y, s = 1, label = 'NAME', punched = {}, filled = {}, blueprint = false, cues = [], toward = 1, seed = 0, look = 0, smile = 0.15, shadow = true}) => {
+  /** false holds the eyes open (a beat where a blink would read as sleep) */
+  blink?: boolean;
+}> = ({f, x, y, s = 1, label = 'NAME', punched = {}, filled = {}, blueprint = false, cues = [], toward = 1, seed = 0, look = 0, smile = 0.15, shadow = true, blink = true}) => {
   const a: ObjectAct = objectAct(f, cues, {toward: cues.map(() => toward), seed});
   const lookX = Math.max(-1, Math.min(1, look + a.lookMix * a.lookDir + a.saccade * 0.3));
   const lineCol = blueprint ? '#3E6E9A' : TC.ink;
@@ -56,26 +58,26 @@ export const TimeCard: React.FC<{
   const dash = blueprint ? '9 6' : undefined;
   const cellW = GW / TC_COLS, cellH = GH / TC_ROWS;
   const eye = (cx: number, txt: string) => {
-    const bw = 74, bh = 52;
-    const lid = a.blink && f > 30 ? 1 : 0;
+    const bw = 74, bh = 44;
+    const lid = blink && a.blink && f > 30 ? 1 : 0;
     return (
       <g>
-        <text x={cx} y={78} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={TC.grid} letterSpacing={1}>{txt}</text>
+        <text x={cx} y={70} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={TC.grid} letterSpacing={1}>{txt}</text>
         {/* the brow: the column-header rule, lifting and furrowing */}
-        <line x1={cx - bw / 2} y1={86} x2={cx + bw / 2} y2={86} stroke={lineCol} strokeWidth={4} strokeLinecap="round"
-          transform={`rotate(${(txt === 'IN' ? -1 : 1) * a.brow * 0.6} ${cx} 86) translate(0 ${-a.wide * 5})`} />
-        <rect x={cx - bw / 2} y={92} width={bw} height={bh} rx={6} fill="#FBF3DA" stroke={lineCol} strokeWidth={3.5} strokeDasharray={dash} />
+        <line x1={cx - bw / 2} y1={78} x2={cx + bw / 2} y2={78} stroke={lineCol} strokeWidth={4} strokeLinecap="round"
+          transform={`rotate(${(txt === 'IN' ? -1 : 1) * a.brow * 0.6} ${cx} 78) translate(0 ${-a.wide * 5})`} />
+        <rect x={cx - bw / 2} y={84} width={bw} height={bh} rx={6} fill="#FBF3DA" stroke={lineCol} strokeWidth={3.5} strokeDasharray={dash} />
         {lid ? (
           <g>
-            <rect x={cx - bw / 2 + 2} y={94} width={bw - 4} height={bh - 4} rx={5} fill={bodyD} />
-            <path d={`M${cx - 26} ${118} Q${cx} ${126} ${cx + 26} ${118}`} stroke={lineCol} strokeWidth={3.5} fill="none" strokeLinecap="round" />
+            <rect x={cx - bw / 2 + 2} y={86} width={bw - 4} height={bh - 4} rx={5} fill={bodyD} />
+            <path d={`M${cx - 26} ${106} Q${cx} ${114} ${cx + 26} ${106}`} stroke={lineCol} strokeWidth={3.5} fill="none" strokeLinecap="round" />
           </g>
         ) : (
           <g transform={`translate(${lookX * 14} ${-a.wide * 2})`}>
             {/* the violet time stamp as the pupil: a smudged rounded mark with a tiny printed time */}
-            <ellipse cx={cx} cy={118} rx={15 + a.wide * 3} ry={15 + a.wide * 3} fill={TC.violet} opacity={0.92} />
-            <ellipse cx={cx - 5} cy={112} rx={4.5} ry={4} fill="#FFFFFF" opacity={0.85} />
-            <path d={`M${cx - 9} ${124} h18`} stroke="#3B2E63" strokeWidth={2} opacity={0.6} />
+            <ellipse cx={cx} cy={106} rx={13 + a.wide * 2} ry={13 + a.wide * 2} fill={TC.violet} opacity={0.92} />
+            <ellipse cx={cx - 4} cy={101} rx={4} ry={4} fill="#FFFFFF" opacity={0.85} />
+            <path d={`M${cx - 8} ${116} h16`} stroke="#3B2E63" strokeWidth={2} opacity={0.6} />
           </g>
         )}
       </g>
@@ -99,9 +101,9 @@ export const TimeCard: React.FC<{
         {eye(96, 'IN')}
         {eye(204, 'OUT')}
         {/* the NAME line as the mouth */}
-        <text x={24} y={160} fontFamily={MONO} fontWeight={700} fontSize={11} fill={TC.grid}>NAME</text>
-        <path d={`M62 ${156} Q${TC_W / 2} ${156 + sm * 10} ${TC_W - 24} ${156}`} stroke={lineCol} strokeWidth={3} fill="none" strokeLinecap="round" />
-        <text x={TC_W / 2 + 18} y={150} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={TC.ink} letterSpacing={0.5}>{label}</text>
+        <text x={24} y={158} fontFamily={MONO} fontWeight={700} fontSize={11} fill={TC.grid}>NAME</text>
+        <path d={`M62 ${160} Q${TC_W / 2} ${160 + sm * 8} ${TC_W - 24} ${160}`} stroke={lineCol} strokeWidth={3} fill="none" strokeLinecap="round" />
+        <text x={TC_W / 2 + 18} y={153} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={TC.ink} letterSpacing={0.5}>{label}</text>
         {/* the grid of hour cells */}
         <rect x={GX} y={GY} width={GW} height={GH} fill="none" stroke={lineCol} strokeWidth={3} strokeDasharray={dash} />
         {Array.from({length: TC_COLS - 1}, (_, i) => (

@@ -192,7 +192,7 @@ const Backdrop: React.FC<{f: number; lift?: number; lights?: number; horizon?: n
 };
 
 /** the float dock: cedar-silver floats with snow tops, from y to the bottom of frame */
-const FloatDock: React.FC<{y: number; f: number}> = ({y, f}) => (
+const FloatDock: React.FC<{y: number; f: number; v?: number; lit?: number}> = ({y, f, v = 0, lit = 0}) => (
   <g>
     <path d={`M-20 ${y} H1100 V1940 H-20 Z`} fill={C.float} stroke={INK} strokeWidth={4} />
     <path d={`M-20 ${y} H1100 V${y + 26} H-20 Z`} fill={C.floatTop} stroke={INK} strokeWidth={3} />
@@ -209,13 +209,13 @@ const FloatDock: React.FC<{y: number; f: number}> = ({y, f}) => (
       </g>
     ))}
     <path d={`M-20 ${y + 6} H1100`} stroke={C.waterD} strokeWidth={2} opacity={0.4 + 0.1 * Math.sin(f / 15)} />
-    <DockProps y={Math.max(y + 260, 1500)} f={f} />
+    <DockProps y={Math.max(y + 260, 1500)} f={f} v={v} lit={lit} />
   </g>
 );
 
 /** the near floor under the caption band: a cleat with a rope coil, a snow drift, a bucket and a lantern */
-const DockProps: React.FC<{y: number; f: number}> = ({y, f}) => (
-  <g>
+const DockProps: React.FC<{y: number; f: number; v?: number; lit?: number}> = ({y, f, v = 0, lit = 0}) => (
+  <g transform={`translate(${v % 2 ? 1080 : 0} 0) scale(${v % 2 ? -1 : 1} 1) translate(${(v * 97) % 160 - 60} 0)`}>
     <ContactShadow cx={190} cy={y + 96} rx={150} ry={18} opacity={0.3} />
     <rect x={110} y={y + 50} width={170} height={36} rx={10} fill={C.gun} stroke={INK} strokeWidth={4} />
     <rect x={170} y={y + 20} width={50} height={36} fill={C.gunD} stroke={INK} strokeWidth={4} />
@@ -232,7 +232,8 @@ const DockProps: React.FC<{y: number; f: number}> = ({y, f}) => (
     <g transform={`translate(700 ${y + 230})`}>
       <ContactShadow cx={0} cy={70} rx={50} ry={10} opacity={0.3} />
       <rect x={-30} y={-10} width={60} height={80} rx={8} fill={C.gunD} stroke={INK} strokeWidth={4} />
-      <rect x={-20} y={4} width={40} height={50} rx={4} fill={C.lampW} opacity={0.55 + 0.1 * Math.sin(f / 7)} />
+      <rect x={-20} y={4} width={40} height={50} rx={4} fill={C.lampW} opacity={0.35 + 0.6 * lit + 0.1 * Math.sin(f / 7)} />
+      {lit > 0 && <circle cx={0} cy={30} r={70} fill={C.lampW} opacity={0.25 * lit} />}
       <path d="M-18 -10 Q0 -40 18 -10" stroke={INK} strokeWidth={4} fill="none" />
     </g>
   </g>
@@ -285,7 +286,7 @@ const CARD_S = 1.3, CARD_X = 540 - (TC_W * 1.3) / 2, CARD_Y = 600;
 const Headline: React.FC<{f: number; out: number}> = ({f, out}) => {
   const k = 1 - easeIO(f, out, 12);
   if (k <= 0.01) return null;
-  const line = '15.9% OF THE WORK, NOT THE JOBS';
+  const line = 'AI COULD TAKE 15.9% OF THE WORK';
   const size = 44;
   const w = monoW(line, size) + 60;
   return (
@@ -314,13 +315,13 @@ const SourceTag: React.FC<{f: number; x: number; y: number; at: number}> = ({f, 
 };
 
 /** S1 and S6 share this world: Punchy in the rack on the float dock, the punch and its plugs */
-const CardWorld: React.FC<{f: number; open: Record<number, number>; punchAt: {x: number; y: number; strike: number; rot: number; plug: boolean}; cues: number[]; lift: number; lights: number; flying: {x: number; y: number; rot: number}[]; tagAt?: number; look?: number}> =
-({f, open, punchAt, cues, lift, lights, flying, tagAt, look = 0}) => (
+const CardWorld: React.FC<{v?: number; lit?: number; f: number; open: Record<number, number>; punchAt: {x: number; y: number; strike: number; rot: number; plug: boolean}; cues: number[]; lift: number; lights: number; flying: {x: number; y: number; rot: number}[]; tagAt?: number; look?: number}> =
+({v = 0, lit = 0, f, open, punchAt, cues, lift, lights, flying, tagAt, look = 0}) => (
   <>
     <Backdrop f={f} lift={lift} lights={lights} />
     <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
       <g transform={`translate(0 ${lift * 0.5})`}>
-        <FloatDock y={1240} f={f} />
+        <FloatDock y={1240} f={f} v={v} lit={lit} />
         <Rack x={CARD_X - 50} y={CARD_Y - 40} w={TC_W * CARD_S + 100} h={TC_H * CARD_S + 100} />
         <HeldProp f={f} px={CARD_X + (TC_W * CARD_S) / 2} py={CARD_Y + TC_H * CARD_S} w={TC_W * CARD_S} h={TC_H * CARD_S} seed={3} kind="rest" sheen={0}>
           <TimeCard f={f} x={CARD_X} y={CARD_Y} s={CARD_S} label="JUNEAU · 17,800 JOBS" punched={open} cues={cues} toward={1} seed={5} look={look} />
@@ -395,13 +396,13 @@ const S1: React.FC<SceneProps> = ({p}) => {
 
 // ------------------------------------------------------------------ S2: the jar and column one of the board
 const Jar: React.FC<{f: number; x: number; y: number; fill: number; show: number; value: string}> = ({f, x, y, fill, show, value}) => {
-  const n = Math.round(18 * fill);
+  const n = Math.min(8, Math.round(8 * fill));
   return (
     <g transform={`translate(${x} ${y})`}>
       <ContactShadow cx={-30} cy={250} rx={150} ry={18} opacity={0.3} />
       <rect x={-110} y={0} width={220} height={250} rx={26} fill="#DDEBF0" opacity={0.55} stroke={INK} strokeWidth={5} />
       {Array.from({length: n}, (_, i) => (
-        <Plug key={i} x={-80 + (i % 6) * 32 + (Math.floor(i / 6) % 2) * 14} y={226 - Math.floor(i / 6) * 26 + 2 * Math.sin(f / 9 + i)} r={13} rot={i * 37} />
+        <Plug key={i} x={-66 + (i % 4) * 44 + (Math.floor(i / 4) % 2) * 20} y={222 - Math.floor(i / 4) * 30 + 3 * Math.exp(-Math.max(0, f - i * 6 - 20) / 8) * Math.sin(f / 2)} r={16} rot={i * 37} />
       ))}
       <path d="M-96 20 V220" stroke="#FFFFFF" strokeWidth={8} opacity={0.5} strokeLinecap="round" />
       <rect x={-124} y={-34} width={248} height={40} rx={8} fill={C.gun} stroke={INK} strokeWidth={4} />
@@ -464,7 +465,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const t4 = b(4), t5 = b(5);
   const fill = easeIO(f, 0, 40) * 0.8 + 0.2 * easeIO(f, 40, 90);
   const show = ease(f, t4 + 16, 6); // locks on 2,820 at about 8.9 s, inside the spoken number
-  const falling = Array.from({length: 6}, (_, i) => {
+  const falling = Array.from({length: 8}, (_, i) => {
     const u = f - i * 5;
     return u > 0 && u < 26 ? {x: 300 + 30 * Math.sin(i * 2), y: 560 + u * u * 0.9, rot: u * 20} : null;
   }).filter(Boolean) as {x: number; y: number; rot: number}[];
@@ -476,7 +477,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
     </>}>
       <Backdrop f={f} lift={-60} />
       <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-        <FloatDock y={1120} f={f} />
+        <FloatDock y={1120} f={f} v={1} />
         <Shed x={540} y={540} w={500} h={600} />
         <HeldTravel f={f} x={0} y={0} w={1080} h={1920} mode="cast" strength={0.3} seed={7}>
           <FlapColumn f={f} x={600} y={650} w={380} rowH={40} header={['WORK AI', 'TAKES OVER']} tabRow={2} tabAt={t5 + 10} rippleAt={t5 - 6} rows={10} />
@@ -486,6 +487,9 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <Jar f={f} x={300} y={900} fill={fill} show={show} value="2,820" />
         </HeldProp>
         {falling.map((q, i) => <Plug key={i} x={q.x} y={Math.min(q.y, 1100)} rot={q.rot} r={13} />)}
+        <HeldProp f={f} px={95} py={1100} w={150} h={220} seed={14} kind="rest" sheen={0}>
+          <TimeCard f={f} x={20} y={880} s={0.5} label="JUNEAU · 17,800 JOBS" punched={Object.fromEntries(PUNCHED.map((c) => [c, 1]))} cues={[t4 + 14, t5 + 8]} toward={1} seed={15} look={0.8} />
+        </HeldProp>
       </svg>
     </Frame>
   );
@@ -506,7 +510,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const L = (seg1 + seg2) * draw;
   const ex = L <= seg1 ? ax + L : bx, ey = L <= seg1 ? r2y : r2y + (L - seg1);
   const dot = ease(f, t9 + 1, 8);
-  const T = [t6, t8, t9], O = {end: p.dur};
+  const T = [Math.max(t6, 0) + 12, t8, t9], O = {end: p.dur};
   return (
     <Frame p={p} cam={() => ({z: 1.0 + 0.03 * easeIO(f, 0, p.dur), fx: 540, fy: 960})} bg={C.shed} overlay={<>
       <Plate x={540} y={1250} size={30} tone="plate" text="MOST OF IT · WORKERS WHO KEEP THEIR JOBS" p={plateSeq(f, T, 0, O)} />
@@ -522,7 +526,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <rect data-band="ok" x={0} y={1300} width={1080} height={620} fill={C.shedD} />
         <path d="M0 1300 H1080" stroke={INK} strokeWidth={5} />
         <rect x={0} y={1310} width={1080} height={14} fill={C.snow} opacity={0.7} />
-        <FloatDock y={1320} f={f} />
+        <FloatDock y={1320} f={f} v={2} />
         <ContactShadow cx={480} cy={COLY + AREAS * ROWH + 30} rx={480} ry={20} opacity={0.3} />
         <HeldTravel f={f} x={0} y={0} w={1080} h={1920} mode="cast" strength={0.3} seed={9}>
           <FlapColumn f={f} x={COL1X} y={COLY} w={COLW} rowH={ROWH} header={['WORK AI', 'TAKES OVER']} tabRow={2} tabAt={-100} rippleAt={-999} />
@@ -559,7 +563,9 @@ const RackTop: React.FC<{f: number; x: number; y: number; cols: number; rows: nu
     <g transform={`translate(${x} ${y})`}>
       <ContactShadow cx={w / 2 - 50} cy={h + 20} rx={w * 0.62} ry={24} opacity={0.32} />
       <path d={`M-40 ${h + 10} L${w - 40} ${h + 10} L${w} ${h - 30} L${w} -30 Z`} fill="#000" opacity={0.12} />
+      <path d={`M${w} 8 L${w + 18} 26 V${h + 18} L18 ${h + 18} L0 ${h}`} fill={INK} opacity={0.55} />
       <rect x={0} y={0} width={w} height={h} rx={8} fill={colorD} stroke={INK} strokeWidth={5} />
+      <rect x={4} y={4} width={w - 8} height={10} rx={4} fill="#FFFFFF" opacity={0.18} />
       {Array.from({length: cols * rows}, (_, i) => {
         const cx = gap + (i % cols) * (cw + gap), cy = gap + Math.floor(i / cols) * (ch + gap);
         const isDash = dashed.includes(i);
@@ -570,6 +576,7 @@ const RackTop: React.FC<{f: number; x: number; y: number; cols: number; rows: nu
         if (!present) return <rect key={i} x={cx} y={cy} width={cw} height={ch} rx={4} fill="none" stroke={INK} strokeWidth={2} opacity={0.3} />;
         return (
           <g key={i}>
+            <rect x={cx + 4} y={cy + 6} width={cw} height={ch} rx={4} fill={INK} opacity={0.35} />
             <rect x={cx} y={cy - (isNew ? (1 - nk) * 160 : 0)} width={cw} height={ch} rx={4}
               fill={isDash ? colorD : color} fillOpacity={1 - 0.8 * dk} stroke={INK} strokeWidth={3.5}
               strokeDasharray={dk > 0.5 ? '10 7' : undefined} opacity={isNew ? Math.min(1, nk * 1.5) : 1} />
@@ -594,14 +601,16 @@ const RackTop: React.FC<{f: number; x: number; y: number; cols: number; rows: nu
   );
 };
 
-const Press: React.FC<{f: number; x: number; y: number; at: number}> = ({f, x, y, at}) => {
+const Press: React.FC<{f: number; x: number; y: number; at: number; tint?: string}> = ({f, x, y, at, tint = C.gun}) => {
   const down = f >= at && f < at + 8 ? Math.sin(((f - at) / 8) * Math.PI) : 0;
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect x={-70} y={-70} width={140} height={60} rx={8} fill={C.gun} stroke={INK} strokeWidth={4} />
+      <rect x={-70} y={-70} width={140} height={60} rx={8} fill={tint} stroke={INK} strokeWidth={4} />
       <rect x={-10} y={-10} width={20} height={20 + 40 * down} fill={C.gunD} stroke={INK} strokeWidth={3} />
       <rect x={-50} y={10 + 40 * down} width={100} height={18} rx={4} fill={C.seaD} stroke={INK} strokeWidth={3} />
-      <circle cx={46} cy={-40} r={7} fill={C.seaL} stroke={INK} strokeWidth={2} />
+      <rect x={-8} y={-104} width={16} height={36} fill={C.cedar} stroke={INK} strokeWidth={3} />
+      <ellipse cx={0} cy={-108} rx={26} ry={12} fill={C.cedarL} stroke={INK} strokeWidth={3} />
+      <path d="M-60 -60 H60" stroke="#FFFFFF" strokeWidth={4} opacity={0.3} />
     </g>
   );
 };
@@ -613,11 +622,12 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const rise = easeIO(f, 0, p.dur);
   return (
     <Frame p={p} cam={() => ({z: 1.08 - 0.07 * rise, fx: 540, fy: 960 + 20 * rise})} bg={C.water} overlay={<>
-      <Plate x={540} y={1250} size={30} tone="blue" text="OFFICE AND ADMIN WORK · −532 BY 2035" p={plateSeq(f, T, 0, O)} />
+      <Plate x={540} y={1250} size={30} tone="blue" text="OFFICE AND ADMIN WORK · −532 NET BY 2035" p={plateSeq(f, T, 0, O)} />
       <Plate x={540} y={1250} size={30} tone="sea" text="HEALTH CARE SECTOR · +379 BY 2035" p={plateSeq(f, T, 1, O)} />
     </>}>
       <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
         <rect width={1080} height={1920} fill={C.water} />
+        <foreignObject x={0} y={0} width={1080} height={380}><div style={{width: 1080, height: 380, position: 'relative', overflow: 'hidden'}}><Backdrop f={f} horizon={360} /></div></foreignObject>
         {Array.from({length: 26}, (_, i) => (
           <path key={i} d={`M${(h01(i, 2) * 1100 + f * 0.8) % 1150 - 40} ${60 + i * 72} q26 -6 52 0 q26 6 52 0`} stroke={C.waterL} strokeWidth={3} fill="none" opacity={0.6} />
         ))}
@@ -639,7 +649,10 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <HeldProp f={f} px={815} py={1180} w={300} h={560} seed={6} kind="rest" sheen={0.14}>
           <RackTop f={f} x={676} y={640} cols={2} rows={3} color={C.sea} colorD={C.seaD} label={['HEALTH CARE', 'SECTOR']} newSlot={5} newAt={t11} filled={5} />
         </HeldProp>
-        <Press f={f} x={815} y={500} at={t11 + 2} />
+        <Press f={f} x={815} y={500} at={t11 + 2} tint={C.seaD} />
+        <Press f={f} x={275} y={500} at={-999} tint={C.officeD} />
+        <ContactShadow cx={540} cy={890} rx={70} ry={14} opacity={0.3} />
+        <TimeCard f={f} x={490} y={706} s={0.4} label="JUNEAU" punched={Object.fromEntries(PUNCHED.map((c) => [c, 1]))} cues={[t10 + 8, t11 + 8]} toward={1} seed={21} look={f < t11 ? -0.9 : 0.9} />
       </svg>
     </Frame>
   );
@@ -705,7 +718,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
       <Plate x={270} y={1240} size={28} tone="hot" text="+489 JOBS BY 2035" p={plateSeq(f, T, 2, O)} maxW={520} />
       <Plate x={782} y={1240} size={24} tone="blue" text="STRESS TEST, NOT A FORECAST" p={plateSeq(f, T, 3, O)} maxW={520} />
       <Plate x={782} y={1240} size={22} tone="blue" text="NEW DEMAND REPLACES ONLY 3/4" p={plateSeq(f, T, 4, O)} maxW={520} />
-      <Plate x={782} y={1240} size={26} tone="dark" text="−173 JOBS · STRESS TEST" p={plateSeq(f, T, 5, O)} maxW={520} />
+      <Plate x={782} y={1240} size={18} tone="dark" text="−173 · STRESS TEST, NOT A FORECAST" p={plateSeq(f, T, 5, O)} maxW={520} />
     </>}>
       <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
         <rect width={1080} height={1920} fill={C.float} />
@@ -713,7 +726,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         {Array.from({length: 24}, (_, i) => (
           <line key={i} x1={0} y1={420 + i * 64} x2={1080} y2={420 + i * 64} stroke={INK} strokeWidth={2} opacity={0.35} />
         ))}
-        <DockProps y={1500} f={f} />
+        <DockProps y={1500} f={f} v={3} />
         {/* the right panel: blueprint, dim until it switches on */}
         <g opacity={0.25 + 0.75 * rightOn}>
           <rect data-band="ok" x={540 + (1 - split) * 540} y={420} width={540} height={1500} fill={C.blueprint} />
@@ -724,7 +737,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <line x1={540} y1={420} x2={540} y2={1920} stroke={INK} strokeWidth={6} opacity={split} />
         {/* left: main case */}
         <HeldProp f={f} px={270} py={CY + TC_H * sc} w={TC_W * sc} h={TC_H * sc} seed={8} kind="rest" sheen={0}>
-          <TimeCard f={f} x={LX} y={CY} s={sc} label="JUNEAU · MAIN CASE" punched={open} filled={leftFill} cues={[t14]} toward={1} seed={11} shadow />
+          <TimeCard f={f} x={LX} y={CY} s={sc} label="JUNEAU · MAIN CASE" punched={open} filled={leftFill} blink={false} cues={[t14]} toward={1} seed={11} shadow />
         </HeldProp>
         <Sack f={f} x={470} y={610} tip={tipL} />
         {drops(pourL, 440, t13, 266)}
@@ -732,7 +745,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         {/* right: stress test */}
         <g opacity={0.25 + 0.75 * rightOn} transform={`translate(${(1 - split) * 540} 0)`}>
           <HeldProp f={f} px={810} py={CY + TC_H * sc} w={TC_W * sc} h={TC_H * sc} seed={12} kind="rest" sheen={0}>
-            <TimeCard f={f} x={RX} y={CY} s={sc} label="JUNEAU · STRESS TEST" punched={open} filled={rightFill} blueprint cues={[t17]} toward={-1} seed={13} shadow />
+            <TimeCard f={f} x={RX} y={CY} s={sc} label="JUNEAU · STRESS TEST" punched={open} filled={rightFill} blueprint blink={false} cues={[t17]} toward={-1} seed={13} shadow />
           </HeldProp>
           <Sack f={f} x={1010} y={610} tip={tipR} blueprint empty={easeIO(f, t16, 12) * 0.25} />
           {drops(pourR, 980, t16, 814)}
@@ -769,7 +782,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
       {/* the punch's long shadow raking left across the card's top edge */}
       <path d={`M${restX - 20} ${CARD_Y + 6} L${CARD_X + 40} ${CARD_Y + 18} L${CARD_X + 40} ${CARD_Y + 34} L${restX - 20} ${CARD_Y + 24} Z`} fill={INK} opacity={0.18 * rest} />
     </>}>
-      <CardWorld f={f} open={open} punchAt={punch} cues={[t18 + 10, t19]} lift={0} lights={lights} flying={[]} look={rest > 0.5 ? 0.6 : 0} />
+      <CardWorld v={0} lit={easeIO(f, t18 + 20, 30)} f={f} open={open} punchAt={punch} cues={[t18 + 10, t19 + 4]} lift={0} lights={lights} flying={[]} look={f > t19 + 6 ? 0 : rest > 0.5 ? 0.6 : 0} />
     </Frame>
   );
 };

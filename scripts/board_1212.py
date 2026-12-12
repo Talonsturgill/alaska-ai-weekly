@@ -143,7 +143,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
         "hook": {"pattern": "in-medias-res", "arm": "tease",
                  "frame1": "Bright snowy midday on a float dock in Gastineau Channel, downtown Juneau and the snowy peaks behind: a steel AI punch lifts the first orange plug out of Juneau's manila time card while the card watches with curious eyes and stays seated, the headline burned in",
-                 "headline": "15.9% OF THE WORK, NOT THE JOBS", "motion_by_s": 0.3,
+                 "headline": "AI COULD TAKE 15.9% OF THE WORK", "motion_by_s": 0.3,
                  "loopback": "Frame 1 is the AI punch over Punchy in its dock slot; the last shot is the same framing with Punchy still in its slot and the punch resting on the rail above it, its shadow on the card, so the cut back to frame 1 reads as the next stroke."},
         "open_loop": {"plant_t": round(b_at(1) + 0.3, 3), "pay_t": b_at(19), "plant_glow_s": 0.5, "plant_sfx": "punch",
                       "what": "If AI takes 15.9 percent of the work, does Juneau lose 15.9 percent of its jobs? Planted by the punch lifting cells from a card that stays seated; paid by the quote WORK, NOT PEOPLE over the same card, still in its slot"},
