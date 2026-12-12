@@ -1,0 +1,81 @@
+{
+ "run_date": "2026-12-12",
+ "title": "The Card Stays",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Juneau, Alaska: AI and work to 2035 (Workforce 2100 county brief, 2026 edition, data as of November 2026)",
+   "outlet": "Workforce 2100",
+   "credit": "WORKFORCE 2100 \u00b7 JUNEAU BRIEF",
+   "url": "https://workforce2100.org/brief.html?st=AK&c=Juneau",
+   "claims": [
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c18",
+    "c19",
+    "c21",
+    "c22"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "How the numbers are built (Workforce 2100 methods)",
+   "outlet": "Workforce 2100",
+   "credit": "WORKFORCE 2100 \u00b7 METHODS",
+   "url": "https://workforce2100.org/methods.html",
+   "claims": [
+    "c16",
+    "c20",
+    "c23"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The people behind Workforce 2100",
+   "outlet": "Workforce 2100",
+   "credit": "WORKFORCE 2100 \u00b7 ABOUT",
+   "url": "https://workforce2100.org/about.html",
+   "claims": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Alaska: AI and work to 2035 (Workforce 2100 state brief)",
+   "outlet": "Workforce 2100",
+   "credit": "WORKFORCE 2100 \u00b7 ALASKA BRIEF",
+   "url": "https://workforce2100.org/brief.html?st=AK",
+   "claims": [
+    "c5"
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI (Arlo Jukes, December 11th, 2026)",
+   "outlet": "Juneau Empire",
+   "credit": "JUNEAU EMPIRE",
+   "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+   "claims": [
+    "c17",
+    "c2",
+    "c3",
+    "c6",
+    "c11",
+    "c12",
+    "c13"
+   ]
+  }
+ ]
+}

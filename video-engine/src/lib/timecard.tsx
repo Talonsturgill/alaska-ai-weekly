@@ -48,7 +48,7 @@ export const TimeCard: React.FC<{
   smile?: number;
   shadow?: boolean;
 }> = ({f, x, y, s = 1, label = 'NAME', punched = {}, filled = {}, blueprint = false, cues = [], toward = 1, seed = 0, look = 0, smile = 0.15, shadow = true}) => {
-  const a: ObjectAct = objectAct(f, cues, {toward, seed});
+  const a: ObjectAct = objectAct(f, cues, {toward: cues.map(() => toward), seed});
   const lookX = Math.max(-1, Math.min(1, look + a.lookMix * a.lookDir + a.saccade * 0.3));
   const lineCol = blueprint ? '#3E6E9A' : TC.ink;
   const body = blueprint ? '#EEF4F8' : TC.manila;
@@ -57,7 +57,7 @@ export const TimeCard: React.FC<{
   const cellW = GW / TC_COLS, cellH = GH / TC_ROWS;
   const eye = (cx: number, txt: string) => {
     const bw = 74, bh = 52;
-    const lid = a.blink ? 1 : 0;
+    const lid = a.blink && f > 30 ? 1 : 0;
     return (
       <g>
         <text x={cx} y={78} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={15} fill={TC.grid} letterSpacing={1}>{txt}</text>

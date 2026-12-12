@@ -1,0 +1,11 @@
+{
+ "ship": true,
+ "round": 7,
+ "findings": [
+  {
+   "line": "line 2",
+   "risk": "unclear reference",
+   "fix": "applied verbatim"
+  }
+ ]
+}

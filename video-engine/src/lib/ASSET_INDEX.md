@@ -541,3 +541,6 @@ of each asset you pick with grep -n -A6 on its name in ASSET_MANIFEST.md.
 
 ## The modelled folder (machine pass 2026-12-11) — `lib/folder.tsx`
 - ModelledFolder (lib/folder.tsx) (lib/folder.tsx) ENGINE ADVANCE, machine pass 2026-12-11 (queue panel-art-flat-props: 12-11's S3 folder, one ...
+
+## The time card (2026-12-12, "The Card Stays") — `lib/timecard.tsx`
+- TimeCard (lib/timecard.tsx) (lib/timecard.tsx) NET-NEW 2026-12-12, HERO of "The Card Stays". A manila time card with thickness, a dented ...
