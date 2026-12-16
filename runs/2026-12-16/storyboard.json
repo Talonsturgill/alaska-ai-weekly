@@ -167,7 +167,7 @@
         "state": "T2 the rulebook lands on it and it snaps on red, held by the rule"
       },
       {
-        "at_s": 40.57,
+        "at_s": 40.25,
         "state": "T3 the HOLD lamp fills the frame, still on"
       }
     ]
@@ -1176,22 +1176,22 @@
         "reaction": "the needle trembles and stays centred",
         "ambient": "low wind, the HOLD lamp's hum"
       },
-      "t": "38.420-40.570",
+      "t": "38.420-40.250",
       "key": 20
     },
     {
       "id": 22,
       "shot": 7,
-      "at_s": 40.57,
+      "at_s": 40.25,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 2.15
+        "offset": 1.83
       },
-      "offset": 2.15,
+      "offset": 1.83,
       "vo": "The commissioner wrote it's not a decision on the merits.",
-      "phrase": "merits.",
+      "phrase": "on the merits.",
       "shows": "a STAK egg timer standing on the scroll's empty signature line starts ticking, then after the last word the camera pushes into the red HOLD lamp, the rulebook still resting on its lower edge, until the lamp fills the frame, a plate reads STAK \u00b7 30 DAYS TO RESPOND",
       "sfx": "tick",
       "means": "stak \u00b7 30 days to respond",
@@ -1211,7 +1211,7 @@
         "reaction": "the lamp pulses",
         "ambient": "low wind, the HOLD lamp's hum"
       },
-      "t": "40.570-40.880",
+      "t": "40.250-40.880",
       "key": 21
     }
   ]

@@ -84,7 +84,7 @@ B = [
  (20, 6, 0.0, "click", HOLDEN,
   "lifts his handset a crack on a spring, the rulebook still resting on his lamp, and a paper ribbon unrolls from the gap word by word with the quote, the MERITS gauge beside him still at dead centre",
   "calm", "\"NOT A DECISION ON THE MERITS\" · DNR", "the needle trembles and stays centred", ""),
- (21, 6, W("merits."), "tick", "a STAK egg timer standing on the scroll's empty signature line",
+ (21, 6, W("on"), "tick", "a STAK egg timer standing on the scroll's empty signature line",
   "starts ticking, then after the last word the camera pushes into the red HOLD lamp, the rulebook still resting on its lower edge, until the lamp fills the frame",
   "patient", "STAK · 30 DAYS TO RESPOND", "the lamp pulses", ""),
 ]

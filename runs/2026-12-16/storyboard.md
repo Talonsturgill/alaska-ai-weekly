@@ -1,5 +1,5 @@
 # On Hold (Dispatch 2026-12-16)
-<!-- rendered by scripts/board_md.py from storyboard.json sha256:d22c5bd50ff8ce68 -->
+<!-- rendered by scripts/board_md.py from storyboard.json sha256:defbd92077347644 -->
 
 Concept. On December 10th Alaska's natural resources commissioner agreed to reconsider the November 10th decision to offer STAK Energy a 50-year lease of about 715 acres, 26 miles south of Deadhorse, for a gas power plant of up to 3 gigawatts off the Railbelt; the decision's purpose clause lists artificial intelligence computing facilities among the uses beside hyperscale data centers and cloud computing. Under 11 AAC 02.060 a timely request holds the decision during review; the commissioner wrote that granting the requests is not a decision on the merits; STAK has 30 days to respond. Drawn as HOLDEN, a beige state desk phone with a red HOLD light, on a snowy pad by the Dalton: the scroll is an OFFER with an empty signature line, the plant is a dashed outline stamped NOT BUILT, the uses print on a receipt, two walking envelopes bring the requests, a faceless COMMISSIONER desk stamps RECONSIDER, and when everyone asks who pressed hold a state rulebook falls on the button with no hand in frame. The new governor arrives as a moving box after the requests (a rewind shows them filed first), and the turn is a MERITS gauge whose needle never moved. No person drawn, no map, never blocked, reversed or cancelled, never the governor's doing, never AI training or a customer.
 
@@ -44,11 +44,11 @@ Palette. Polar noon on the Slope: indigo dome #22345A, ice-aqua horizon #8FC9C3,
 - S7 38.420-40.880 **Not a decision** (subject-portrait, eye, dollyThrough). Back on Holden: he lifts his handset a crack and a ribbon unrolls NOT A DECISION ON THE MERITS beside the MERITS gauge still at dead centre, a STAK egg timer starts ticking on the empty signature line and the camera pushes into the HOLD lamp
   - ambient: low wind, the HOLD lamp's hum
   - b21 38.42s [click] HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD lamp for a nose), on a dark wind-scoured gravel pad beside the Dalton Highway on the North Slope's winter plain, a MERITS gauge on a post beside him, the pipeline zigzagging behind lifts his handset a crack on a spring, the rulebook still resting on his lamp, and a paper ribbon unrolls from the gap word by word with the quote, the MERITS gauge beside him still at dead centre. Plate: "NOT A DECISION ON THE MERITS" · DNR. Reaction: the needle trembles and stays centred
-  - b22 40.57s [tick] a STAK egg timer standing on the scroll's empty signature line starts ticking, then after the last word the camera pushes into the red HOLD lamp, the rulebook still resting on its lower edge, until the lamp fills the frame. Plate: STAK · 30 DAYS TO RESPOND. Reaction: the lamp pulses
+  - b22 40.25s [tick] a STAK egg timer standing on the scroll's empty signature line starts ticking, then after the last word the camera pushes into the red HOLD lamp, the rulebook still resting on its lower edge, until the lamp fills the frame. Plate: STAK · 30 DAYS TO RESPOND. Reaction: the lamp pulses
 
 ## Loops, reveals and throughline
 
 - Loop 1: On hold, so is it over, and who did it? Planted by the HOLD light snapping on over the lease; paid when the rule is shown to press hold and the ribbon reads NOT A DECISION ON THE MERITS over a MERITS gauge that never moved
 - Reveal 9.51s scale-pullback: the dashed plant inflates until it towers over the pipeline as the camera cranes up
-- Throughline: Holden's red HOLD light: 0s T0 the HOLD light snaps on over the lease scroll; 5.34s T1 dark grey for the past, the November offer; 29.45s T2 the rulebook lands on it and it snaps on red, held by the rule; 40.57s T3 the HOLD lamp fills the frame, still on
+- Throughline: Holden's red HOLD light: 0s T0 the HOLD light snaps on over the lease scroll; 5.34s T1 dark grey for the past, the November offer; 29.45s T2 the rulebook lands on it and it snaps on red, held by the rule; 40.25s T3 the HOLD lamp fills the frame, still on
 - Ambience: wind

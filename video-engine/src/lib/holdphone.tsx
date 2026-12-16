@@ -135,33 +135,24 @@ export const HoldPhone: React.FC<{
           <circle cx={0} cy={-H * 0.6} r={25} fill={lamp > 0.05 ? HP.red : HP.redD} stroke={ink} strokeWidth={3.5} />
           <circle cx={0} cy={-H * 0.6} r={25} fill={HP.redL} opacity={0.55 * lamp} />
           <ellipse cx={-8} cy={-H * 0.6 - 9} rx={8} ry={5} fill="#FFFFFF" opacity={0.55 + 0.35 * lamp} />
-          <text x={0} y={-H * 0.6 + 52} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} letterSpacing={2} fill={ink}>HOLD</text>
+          
         </g>
         {/* the dial pad, 3 x 4 keys */}
-        {Array.from({length: 12}, (_, i) => {
-          const c = i % 3, r = Math.floor(i / 3);
-          const kx = -54 + c * 54, ky = -H * 0.36 + r * 0;
-          return r === 0 ? (
-            <g key={i}>
-              {[0, 1, 2].map(() => null)}
-            </g>
-          ) : null;
-        })}
         {Array.from({length: 9}, (_, i) => {
           const c = i % 3, r = Math.floor(i / 3);
-          const kx = -60 + c * 60, ky = -H * 0.36 + r * 30;
+          const kx = -52 + c * 52, ky = -H * 0.34 + r * 22;
           const press = a.perform > 0 && (Math.floor(f / 4) + i) % 7 === 0 ? 2 : 0;
           return (
             <g key={`k${i}`}>
-              <rect x={kx - 22} y={ky - 11 + press} width={44} height={24} rx={6} fill={HP.keyD} stroke={ink} strokeWidth={3} transform="translate(2 3)" />
-              <rect x={kx - 22} y={ky - 13 + press} width={44} height={24} rx={6} fill={HP.key} stroke={ink} strokeWidth={3} />
-              <text x={kx} y={ky + 4 + press} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={13} fill={ink} opacity={0.75}>{i + 1}</text>
+              <rect x={kx - 20} y={ky - 8 + press} width={40} height={18} rx={6} fill={HP.keyD} stroke={ink} strokeWidth={2.6} transform="translate(2 2)" />
+              <rect x={kx - 20} y={ky - 9 + press} width={40} height={18} rx={6} fill={HP.key} stroke={ink} strokeWidth={2.6} />
+              <text x={kx} y={ky + 4 + press} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={11} fill={ink} opacity={0.75}>{i + 1}</text>
             </g>
           );
         })}
         {/* the mouth under the pad */}
-        <path d={`M-82 -22 Q0 ${-22 + mouthCurve + mouthOpen} 82 -22`} stroke={ink} strokeWidth={6} fill={mouthOpen ? HP.iris : 'none'} strokeLinecap="round" />
-        {mouthOpen > 0 && <path d={`M-82 -22 Q0 ${-22 - 6} 82 -22`} stroke={ink} strokeWidth={6} fill="none" strokeLinecap="round" />}
+        <path d={`M-70 -16 Q0 ${-16 + mouthCurve + mouthOpen} 70 -16`} stroke={ink} strokeWidth={6} fill={mouthOpen ? HP.iris : 'none'} strokeLinecap="round" />
+        {mouthOpen > 0 && <path d={`M-70 -16 Q0 ${-16 - 6} 70 -16`} stroke={ink} strokeWidth={6} fill="none" strokeLinecap="round" />}
         {slot && (
           <g>
             <rect x={W / 2 - 44} y={-H * 0.3} width={14} height={70} rx={4} fill={HP.ink} />
