@@ -262,8 +262,8 @@ const Scroll: React.FC<{x0: number; y0: number; x1: number; y1: number; k: numbe
 const WalkEnvelope: React.FC<{f: number; x: number; y: number; s?: number; walk?: number; flap?: number; tag?: string; sit?: number; seed?: number}> =
 ({f, x, y, s = 1, walk = 0, flap = 0, tag, sit = 0, seed = 0}) => {
   const ph = f / 3.2 + seed;
-  const st = walk * Math.sin(ph) * 16;
-  const bob = walk * Math.abs(Math.sin(ph)) * -8;
+  const st = walk * Math.sin(ph) * 28;
+  const bob = walk * Math.abs(Math.sin(ph)) * -16;
   const legH = lerp(70, 10, clamp01(sit));
   return (
     <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
@@ -274,6 +274,8 @@ const WalkEnvelope: React.FC<{f: number; x: number; y: number; s?: number; walk?
         <rect x={-90} y={-112} width={180} height={112} rx={5} fill={C.parch} stroke={INK} strokeWidth={5} />
         <path d={`M-90 -112 L0 ${-112 + 58 - 120 * clamp01(flap)} L90 -112 Z`} fill={C.parchD} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
         <path d="M-90 0 L-14 -52 M90 0 L14 -52" stroke={INK} strokeWidth={3} opacity={0.6} />
+        <path d="M10 -112 H90 V0 H10 Z" fill="#3A4670" opacity={0.14} />
+        <path d="M-88 -110 H60" stroke="#FFFFFF" strokeWidth={4} opacity={0.5} />
         <text x={0} y={-22} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} letterSpacing={2} fill={INK}>REQUEST</text>
         {tag && flap > 0.3 && (
           <g transform={`translate(0 ${-112 - 70 * clamp01(flap)}) rotate(${4 * Math.sin(f / 9)})`}>
@@ -287,7 +289,7 @@ const WalkEnvelope: React.FC<{f: number; x: number; y: number; s?: number; walk?
 };
 
 /** the faceless commissioner's desk: a nameplate (flip 0..1 shows SAME COMMISSIONER) and an unlit gooseneck lamp */
-const Desk: React.FC<{f: number; x: number; y: number; s?: number; nod?: number; flip?: number; stamp?: number; card?: boolean}> = ({f, x, y, s = 1, nod = 0, flip = 0, stamp = 0, card = true}) => {
+const Desk: React.FC<{f: number; x: number; y: number; s?: number; nod?: number; flip?: number; stamp?: number; card?: boolean; big?: boolean}> = ({f, x, y, s = 1, nod = 0, flip = 0, stamp = 0, card = true, big = false}) => {
   const fl = clamp01(flip);
   const plateW = 300 * Math.abs(Math.cos(fl * Math.PI));
   const plateTxt = fl < 0.5 ? 'COMMISSIONER' : 'SAME COMMISSIONER';
@@ -298,6 +300,8 @@ const Desk: React.FC<{f: number; x: number; y: number; s?: number; nod?: number;
       {[-150, 150].map((lx) => <rect key={lx} x={lx - 10} y={-130} width={20} height={130} fill={C.boxD} stroke={INK} strokeWidth={4} />)}
       <rect x={-190} y={-168} width={380} height={42} rx={4} fill={C.box} stroke={INK} strokeWidth={5} />
       <rect x={-180} y={-162} width={360} height={10} fill="#C9A675" opacity={0.7} />
+      <rect x={-190} y={-140} width={380} height={14} fill="#6E5234" opacity={0.45} />
+      {[-150, 150].map((lx) => <rect key={`s${lx}`} x={lx + 2} y={-126} width={8} height={126} fill="#5E4428" opacity={0.5} />)}
       {/* the nameplate */}
       <g transform="translate(-70 -168)">
         <rect x={-plateW / 2} y={-46} width={plateW} height={42} rx={3} fill={C.brass} stroke={INK} strokeWidth={4} />
@@ -314,10 +318,10 @@ const Desk: React.FC<{f: number; x: number; y: number; s?: number; nod?: number;
       </g>
       {/* the date card and stamp */}
       {card && (
-        <g transform="translate(40 -250)">
+        <g transform={`translate(40 ${big ? -262 : -250}) scale(${big ? 1.6 : 1})`}>
           <rect x={-122} y={-6} width={244} height={20} rx={2} fill={C.parch} stroke={INK} strokeWidth={3} />
           {st > 0.6 && <text x={0} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={12} fill={INK}>DECEMBER 10TH · RECONSIDER</text>}
-          <g transform={`translate(0 ${-130 * (1 - st) - 10 * Math.sin(st * Math.PI)})`}>
+          <g transform={`translate(0 ${-130 * (1 - st) - 10 * Math.sin(st * Math.PI)}) scale(${1 + 0.12 * Math.sin(clamp01((st - 0.85) / 0.15) * Math.PI)} ${1 - 0.12 * Math.sin(clamp01((st - 0.85) / 0.15) * Math.PI)})`}>
             <rect x={-30} y={-60} width={60} height={20} rx={3} fill={C.navy} stroke={INK} strokeWidth={3} />
             <rect x={-8} y={-110} width={16} height={52} fill={C.boxD} stroke={INK} strokeWidth={3} />
             <rect x={-40} y={-42} width={80} height={36} rx={4} fill={C.boxD} stroke={INK} strokeWidth={3.5} />
@@ -395,11 +399,13 @@ const PadWorld: React.FC<{f: number; light: number; glow?: number; lift?: number
 };
 
 /** the state rulebook resting on Holden's lamp after the fall, cream spine lettering, parchment page block */
-const BookOnLamp: React.FC<{f: number; x: number; y: number; s?: number; rot?: number; open?: number}> = ({f, x, y, s = 1, rot = -18, open = 0}) => (
+const BookOnLamp: React.FC<{f: number; x: number; y: number; s?: number; rot?: number; open?: number; label?: boolean}> = ({f, x, y, s = 1, rot = -18, open = 0, label = true}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <rect x={-80} y={-226} width={160} height={14} fill={C.parch} stroke={INK} strokeWidth={3} />
-    <Rulebook f={f} x={0} y={0} color={C.navy} deep={C.navyD} title={open > 0.05 ? '' : '11 AAC 02'} sub={undefined} w={150} h={210} />
+    <Rulebook f={f} x={0} y={0} color={C.navy} deep={C.navyD} title={''} sub={undefined} w={150} h={210} />
     <path d="M-30 -60 h26 M16 -60 h26" stroke={C.parch} strokeWidth={6} strokeLinecap="round" />
+    {label && open <= 0.05 && <text x={6} y={-130} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={C.parch}>11 AAC</text>}
+    {label && open <= 0.05 && <text x={6} y={-96} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={C.parch}>02</text>}
     {open > 0.05 && (
       <g transform={`translate(-75 -210) scale(${open} 1)`}>
         <rect x={0} y={0} width={150} height={200} fill={C.parch} stroke={INK} strokeWidth={4} />
@@ -476,12 +482,12 @@ const S2: React.FC<SceneProps> = ({p}) => {
         {fence > 0.02 && <path d={`M${posts.map(([x, y]) => `${x} ${y - 60}`).join(' L')} Z`} fill={C.ice} opacity={0.08 * fence} />}
         {lift > 0.02 && <path d={`M${posts.map(([x, y]) => `${x} ${y - 60}`).join(' L')} Z`} fill="none" stroke={C.ice} strokeWidth={5} strokeDasharray="22 14" strokeDashoffset={-f * 1.6} opacity={lift} />}
         {/* the scroll down the road */}
-        <Scroll x0={250} y0={1330} x1={lerp(250, 520, roll)} y1={lerp(1330, 760, roll)} k={1} w={44} />
+        <Scroll x0={250} y0={1260} x1={lerp(250, 520, roll)} y1={lerp(1260, 760, roll)} k={1} w={44} />
         {/* Holden small at the lower left, lamp going dark for the past */}
-        <HeldTravel f={f} x={60} y={1150} w={320} h={230} mode="shadow">
-        <HoldPhone f={f} x={210} y={1360} s={0.62} light={lamp} glow={lamp} cues={[t4, t5, t6]} toward={1} mood={f > t6 ? 'proud' : 'calm'} look={0.8} lookUp={lift * 0.6} seed={7} />
+        <HeldTravel f={f} x={60} y={1090} w={320} h={230} mode="shadow">
+        <HoldPhone f={f} x={210} y={1290} s={0.62} light={lamp} glow={lamp} cues={[t4, t5, t6]} toward={1} mood={f > t6 ? 'proud' : 'calm'} look={0.8} lookUp={lift * 0.6} seed={7} />
         </HeldTravel>
-        <CoilCord x0={210 - 110} y0={1360 - 170} x1={posts[3][0]} y1={posts[3][1] - 60} sag={40} f={f} />
+        <CoilCord x0={210 - 110} y0={1290 - 170} x1={posts[3][0]} y1={posts[3][1] - 60} sag={40} f={f} />
       </SVG>
     </Frame>
   );
@@ -497,15 +503,14 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const pointer = easeIO(f, t9 - 10, 12);
   return (
     <Frame p={p} bg="#2A2A38" cam={(fr) => ({z: 1.04, fx: 540, fy: lerp(860, 1010, easeIO(fr, 0, p.dur))})} overlay={<>
-      <Plate x={540} y={560} size={40} text="NOT BUILT" p={plateSeq(f, T, 0, O)} />
-      <Plate x={540} y={560} size={32} text="DATA CENTERS · CLOUD COMPUTING" p={plateSeq(f, T, 1, O)} />
+            <Plate x={540} y={560} size={32} text="DATA CENTERS · CLOUD COMPUTING" p={plateSeq(f, T, 1, O)} />
       <Plate x={540} y={560} size={19} text={'"ARTIFICIAL INTELLIGENCE COMPUTING FACILITIES" · DNR DECISION'} p={plateSeq(f, T, 2, O)} />
     </>}>
       <SVG>
         {/* the desk under the page, a cool table in the dim */}
         <rect x={0} y={0} width={1080} height={1920} fill="#2F3346" data-band="ok" />
         {Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={120 + i * 160} x2={1080} y2={80 + i * 160} stroke="#262A3A" strokeWidth={6} />)}
-        <HeldTravel f={f} x={110} y={640} w={860} h={1200} mode="shadow">
+        <HeldTravel f={f} x={110} y={640} w={860} h={1200} mode="sweep">
           <g>
             <rect x={124} y={660} width={860} height={1220} fill="#000" opacity={0.3} data-band="ok" />
             <rect x={110} y={640} width={860} height={1220} fill={C.parch} stroke={INK} strokeWidth={5} data-band="ok" />
@@ -518,7 +523,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
             </g>
             <text x={560} y={860} fontFamily={MONO} fontWeight={700} fontSize={18} fill="#5A5A66">UP TO 3 GIGAWATTS</text>
             <text x={560} y={890} fontFamily={MONO} fontWeight={700} fontSize={18} fill="#5A5A66">715.4 ACRES · 50 YEARS</text>
-            <text x={150} y={1060} fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>AUTHORIZED PURPOSE · TO SUPPORT</text>
+            <text x={150} y={1060} fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>INFRASTRUCTURE NECESSARY TO SUPPORT</text>
             {LIST.map((l, i) => {
               const t = t8 + i * 7;
               const k = ease(f, t, 6);
@@ -533,11 +538,12 @@ const S3: React.FC<SceneProps> = ({p}) => {
                 </g>
               );
             })}
-            {Array.from({length: 6}, (_, i) => <line key={i} x1={150} y1={1420 + i * 36} x2={150 + 640 - h01(i, 2) * 240} y2={1420 + i * 36} stroke={C.parchD} strokeWidth={10} strokeLinecap="round" />)}
+            {Array.from({length: 9}, (_, i) => <line key={i} x1={150} y1={1440 + i * 30} x2={150 + 700 - h01(i, 2) * 260} y2={1440 + i * 30} stroke="#8C8676" strokeWidth={3} strokeDasharray={`${18 + h01(i, 3) * 30} 8`} opacity={0.55} />)}
+            <line x1={560} y1={1760} x2={900} y2={1760} stroke={INK} strokeWidth={3} />
           </g>
         </HeldTravel>
         {/* the brass pointer that slides down the list and lands on the AI line */}
-        <g transform={`translate(${lerp(1120, 1050, pointer)} ${lerp(1000, 1158, pointer) + 4 * settle(f, t9 + 2, 1, 4)}) rotate(-24)`}>
+        <g transform={`translate(${lerp(-60, 118, pointer)} ${lerp(1000, 1160, pointer) + 4 * settle(f, t9 + 2, 1, 4)}) rotate(${180 + 18})`}>
           <ContactShadow cx={-40} cy={14} rx={60} ry={8} opacity={0.4} />
           <path d="M0 0 L-90 -10 L-90 10 Z" fill={C.brass} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
           <rect x={0} y={-8} width={160} height={16} rx={6} fill={C.brass} stroke={INK} strokeWidth={4} />
@@ -569,14 +575,14 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const travel = easeIO(f, t10 - 30, t22 - t10 + 26);
   const hop = ease(f, t13 + 2, 16);
   const T = [t10, t11, t22, t12, t13], O = {end: p.dur + 40};
-  const ex = lerp(120, 260, travel);
+  const ex = lerp(120, 250, travel);
   return (
     <Frame p={p} cam={(fr) => ({z: 1.38, fx: lerp(470, 600, easeIO(fr, 0, t22 + 10)), fy: lerp(1090, 1000, easeIO(fr, t13, 30))})} overlay={<>
-      <Plate x={540} y={540} size={40} text="2 REQUESTS" p={plateSeq(f, T, 0, O)} />
-      <Plate x={540} y={540} size={32} text="ONE FROM A CONSERVATION GROUP" p={plateSeq(f, T, 1, O)} />
-      <Plate x={540} y={540} size={36} text="RESOURCES COMMISSIONER" p={plateSeq(f, T, 2, O)} />
-      <Plate x={540} y={540} size={40} text="DECEMBER 10TH" p={plateSeq(f, T, 3, O)} />
-      <Plate x={540} y={540} size={36} text="AGREED TO RECONSIDER" p={plateSeq(f, T, 4, O)} />
+      <Plate x={540} y={505} size={40} text="2 REQUESTS" p={plateSeq(f, T, 0, O)} />
+      <Plate x={540} y={505} size={32} text="ONE FROM A CONSERVATION GROUP" p={plateSeq(f, T, 1, O)} />
+      <Plate x={540} y={505} size={36} text="RESOURCES COMMISSIONER" p={plateSeq(f, T, 2, O)} />
+      <Plate x={540} y={505} size={40} text="DECEMBER 10TH" p={plateSeq(f, T, 3, O)} />
+      <Plate x={540} y={505} size={36} text="AGREED TO RECONSIDER" p={plateSeq(f, T, 4, O)} />
     </>}>
       <Slope f={f} hy={760} road={false} />
       <SVG>
@@ -594,7 +600,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
           );
         })}
         {/* the rulebook lying on the berm crest, spine readable, and the top of Holden's handset under the berm edge */}
-        <g transform="translate(700 906)">
+        <g transform="translate(700 990)">
           <rect x={-58} y={-172} width={10} height={160} fill={C.parch} stroke={INK} strokeWidth={3} />
           <Rulebook f={f} x={0} y={-10} color={C.navy} deep={C.navyD} title="11 AAC 02" w={120} h={160} />
         </g>
@@ -603,7 +609,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* the desk standing on the road ahead, revealed by the truck */}
         <HeldProp f={f} px={780} py={1300} w={360} h={240} seed={4} kind="rest">
-          <Desk f={f} x={780} y={1300} s={0.9} nod={ease(f, t12 + 6, 8) * (1 - ease(f, t12 + 24, 10))} stamp={ease(f, t12 - 4, 8)} />
+          <Desk f={f} x={780 + 520 * (1 - ease(f, t22 - 10, 16))} y={1300} s={1.0} big nod={ease(f, t12 + 6, 8) * (1 - ease(f, t12 + 24, 10))} stamp={ease(f, t12 - 4, 8)} />
         </HeldProp>
         {/* the envelopes: walk, halt at the desk, hop up onto the berm and sit on the book */}
         <WalkEnvelope f={f} x={lerp(ex + 190, 650, hop)} y={lerp(1230, 860, hop) - 120 * Math.sin(hop * Math.PI)} walk={walk * (1 - hop)} flap={ease(f, t11, 10) * (1 - hop)} tag="CONSERVATION GROUP" sit={hop} seed={0} s={lerp(1, 0.5, hop)} />
@@ -622,7 +628,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const flare = landed ? 1 + 0.3 * Math.exp(-(f - t15) / 8) : 0;
   const hush = clamp01((f - t14 - 26) / 6) * (1 - clamp01((f - t16) / 10));
   const lean = clamp01((f - t14) / 10) + 0.4 * clamp01((f - t15 + 18) / 6);
-  const bookX = lerp(470, LAMP_X - 150, fall), bookY = lerp(772, LAMP_Y + 110, fall) + (landed ? 6 * settle(f, t15, 1, 4) : 0);
+  const bookX = lerp(400, 430, fall), bookY = lerp(814, LAMP_Y + 172, fall) + (landed ? 6 * settle(f, t15, 1, 4) : 0);
   const T = [t14, t15, t16], O = {end: p.dur + 40};
   // the staggered look chain: envelopes look down (t14), Holden's eyes up (t14+15), then down to his own lamp (t14+30)
   const g2 = f > t14 + 15, g3 = f > t14 + 30;
@@ -638,18 +644,22 @@ const S5: React.FC<SceneProps> = ({p}) => {
         hush={hush} cow={landed ? clamp01((f - t15 - 6) / 8) : 0} cowX={760} gaugeX={870}
         front={
           <g>
-            {/* the plowed berm, above and left of the lamp */}
-            <path d="M120 920 Q220 780 420 760 Q600 772 700 920 Z" fill={C.drift} stroke={INK} strokeWidth={4} />
-            <path d="M150 900 Q240 800 420 784 Q580 794 670 900 Z" fill={C.driftS} opacity={0.5} />
-            <path d="M200 820 Q320 772 420 768 Q520 772 600 804" stroke="#E8EEFA" strokeWidth={5} fill="none" opacity={0.8} />
-            {!landed && <BookOnLamp f={f} x={bookX} y={bookY} rot={lerp(-90, -30, fall) + (1 - fall) * 3 * Math.sin(f / 3) * clamp01((f - t15 + 20) / 8)} />}
-            {landed && <BookOnLamp f={f} x={LAMP_X - 150} y={LAMP_Y + 110 + 6 * settle(f, t15, 1, 4)} s={0.7} rot={-30} open={ease(f, t16, 12)} />}
-            {landed && <ellipse cx={LAMP_X} cy={LAMP_Y + 120} rx={140 + (f - t15) * 3} ry={24} fill="#E8EEFA" opacity={0.6 * Math.exp(-(f - t15) / 8)} />}
-            {/* the envelopes on the berm, leaning over the edge to look down; after the fall they peer after it */}
-            <g transform={`rotate(${12 * lean} 380 764)`}><WalkEnvelope f={f} x={380} y={768} sit={1} walk={0} s={0.5} /></g>
-            <g transform={`rotate(${16 * lean} 500 762)`}><WalkEnvelope f={f} x={500} y={766} sit={1} walk={0} s={0.5} seed={2} /></g>
+            {landed && <BookOnLamp f={f} x={430} y={LAMP_Y + 172 + 6 * settle(f, t15, 1, 4)} s={0.7} rot={20} open={ease(f, t16, 12)} />}
+            {landed && <ellipse cx={LAMP_X - 60} cy={LAMP_Y + 130} rx={120 + (f - t15) * 3} ry={22} fill="#E8EEFA" opacity={0.6 * Math.exp(-(f - t15) / 8)} />}
+            {!landed && fall > 0 && <BookOnLamp f={f} x={bookX} y={bookY} s={0.7} rot={lerp(-60, 20, fall)} label={false} />}
           </g>
-        } />
+        }>
+          <g>
+            {/* the plowed berm, an opaque snowbank behind Holden at frame left */}
+            <ContactShadow cx={400} cy={976} rx={260} ry={18} opacity={0.35} />
+            <path d="M130 980 Q210 830 400 808 Q570 814 670 970 Z" fill={C.drift} stroke={INK} strokeWidth={4} />
+            <path d="M160 970 Q240 860 400 842 Q550 848 640 962 Z" fill={C.driftS} opacity={0.55} />
+            <path d="M210 870 Q310 820 400 816 Q490 818 570 850" stroke="#E8EEFA" strokeWidth={5} fill="none" opacity={0.85} />
+            {!landed && fall === 0 && <BookOnLamp f={f} x={400} y={814} s={0.7} label={false} rot={-60 + 3 * Math.sin(f / 3) * clamp01((f - t15 + 20) / 8)} />}
+            <g transform={`rotate(${12 * lean} 350 770)`}><WalkEnvelope f={f} x={350} y={774} sit={1} walk={0} s={0.5} /></g>
+            <g transform={`rotate(${16 * lean} 460 760)`}><WalkEnvelope f={f} x={460} y={764} sit={1} walk={0} s={0.5} seed={2} /></g>
+          </g>
+        </PadWorld>
     </Frame>
   );
 };
@@ -658,20 +668,22 @@ const S5: React.FC<SceneProps> = ({p}) => {
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const t17 = b(17), t18 = b(18), t19 = b(19);
-  const boxIn = ease(f, t17 - 2, 18);
+  const boxIn = ease(f, -4, 14);
   const rew = clamp01((f - t18) / 10);
-  const boxX = lerp(1300, 880, boxIn) + rew * 480;
+  const boxX = lerp(1500, 860, boxIn) + rew * 480;
   const T = [t17, t18], O = {end: p.dur + 40};
   const lampX = 250, lampY = 1170 - 0.6 * HP_H * 0.78;
   return (
     <Frame p={p} cam={(fr) => ({z: 1.04, fx: 540, fy: 1000})} overlay={<>
       <Plate x={540} y={520} size={30} text="NEW GOVERNOR · DECEMBER 7TH · 3 DAYS BEFORE" p={plateSeq(f, T, 0, O)} />
-      <Plate x={540} y={520} size={38} text="REQUESTS FILED BEFORE" p={plateSeq(f, T, 1, O)} />
+      <Plate x={540} y={520} size={32} text="REQUESTS FILED BEFORE DECEMBER 7TH" p={plateSeq(f, T, 1, O)} />
       {rew > 0 && <rect x={0} y={0} width={1080} height={1920} fill={C.aqua} opacity={0.2 * rew} data-band="ok" />}
       {rew > 0 && Array.from({length: 6}, (_, i) => <rect key={i} x={0} y={(i * 340 + f * 40) % 1920} width={1080} height={8} fill="#E8FFFA" opacity={0.25 * rew * (f < t18 + 20 ? 1 : 0.4)} />)}
     </>}>
       <Slope f={f} cow={0.2} cowX={980} glint={1 - rew} />
       <SVG>
+        <HeldTravel f={f} x={0} y={880} w={1080} h={480} mode="shadow">
+          <g>
         <Pad x={260} y={1176} w={480} />
         {/* the berm behind Holden, envelopes sitting on it; in the rewound past the book is back under them */}
         <path d="M430 1010 Q540 950 660 1000 L670 1050 Q540 1040 430 1060 Z" fill={C.drift} stroke={INK} strokeWidth={4} />
@@ -682,21 +694,34 @@ const S6: React.FC<SceneProps> = ({p}) => {
         {rew < 0.5 && <BookOnLamp f={f} x={lampX - 70} y={lampY + 64} s={0.48} rot={-30} />}
         {/* the desk in the lower-centre foreground, its nameplate wide */}
         <HeldTravel f={f} x={500} y={1080} w={360} h={250} mode="sweep">
-          <Desk f={f} x={680} y={1320 - 80 * Math.sin(clamp01((f - t19 + 8) / 14) * Math.PI)} s={0.95} flip={ease(f, t19 - 4, 12)} card={false} nod={0.3 + 0.7 * Math.sin(clamp01((f - t19) / 16) * Math.PI)} />
+          <Desk f={f} x={680} y={1320} s={0.95} flip={0} card={false} nod={0.3 + 0.7 * Math.sin(clamp01((f - t19) / 16) * Math.PI)} />
         </HeldTravel>
         {/* the moving box on the far side, no arrow from it */}
         <g transform={`translate(${boxX} 1090) scale(0.85) rotate(${2 * settle(f, t17 + 14, 1, 6)})`}>
           <ContactShadow cx={0} cy={4} rx={130} ry={14} opacity={0.4} />
           <rect x={-120} y={-180} width={240} height={180} fill="#8E8676" stroke={INK} strokeWidth={5} />
           <path d="M-120 -180 L-90 -220 L90 -220 L120 -180 Z" fill="#A39C8C" stroke={INK} strokeWidth={4} />
-          <rect x={-100} y={-130} width={200} height={44} fill={C.parch} stroke={INK} strokeWidth={3} />
-          <text x={0} y={-100} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>NEW GOVERNOR</text>
-          <g transform={`translate(-96 -220) rotate(${6 * Math.sin(f / 8)})`}>
-            <line x1={0} y1={0} x2={0} y2={-120} stroke={INK} strokeWidth={4} />
-            <rect x={-136} y={-122} width={136} height={34} fill={C.navy} stroke={INK} strokeWidth={3} />
-            <text x={-68} y={-100} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={11} fill={C.parch}>CAMPAIGN PLEDGE</text>
-          </g>
+          <rect x={-112} y={-136} width={224} height={56} fill={C.parch} stroke={INK} strokeWidth={3} />
+          <text x={0} y={-99} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>NEW GOVERNOR</text>
         </g>
+          </g>
+        </HeldTravel>
+        {/* the commissioner's nameplate on a foreground pin, lower centre, spinning to SAME COMMISSIONER */}
+        {(() => {
+          const fl = ease(f, t19 - 4, 14);
+          const w = 380 * Math.max(0.06, Math.abs(Math.cos(fl * Math.PI)));
+          const txt = fl < 0.5 ? 'COMMISSIONER' : 'SAME COMMISSIONER';
+          const jump = 130 * Math.sin(clamp01((f - t19 + 8) / 14) * Math.PI);
+          return (
+            <g transform={`translate(540 ${1250 - jump})`}>
+              <ContactShadow cx={0} cy={50 + jump} rx={120} ry={10} opacity={0.4} />
+              <rect x={-6} y={0} width={12} height={50 + jump} fill={C.pipe} stroke={INK} strokeWidth={3} />
+              <rect x={-w / 2} y={-62} width={w} height={62} rx={4} fill={C.brass} stroke={INK} strokeWidth={5} />
+              <rect x={-w / 2 + 6} y={-56} width={Math.max(0, w - 12)} height={10} fill="#C9B77E" opacity={0.6} />
+              {w > 200 && <text x={0} y={-20} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK}>{txt}</text>}
+            </g>
+          );
+        })()}
       </SVG>
     </Frame>
   );
@@ -724,13 +749,13 @@ const S7: React.FC<SceneProps> = ({p}) => {
           <text x={0} y={68} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={18} fill={C.parch} opacity={ribK}>DNR LETTER · VIA ANCHORAGE PRESS</text>
         </g>
       )}
-      <Plate x={540} y={1250} size={30} text="STAK · 30 DAYS TO RESPOND" p={ease(f, t20 + 36, 8) * (1 - push)} />
+      <Plate x={700} y={1220} size={28} text="STAK · 30 DAYS TO RESPOND" p={ease(f, t20 + 30, 8) * (1 - push)} />
     </>}>
       <PadWorld f={f} light={1 + 0.35 * Math.exp(-Math.max(0, f - t21) / 6) * (f >= t21 ? 1 : 0)} lift={lift} cues={[t20, t21]} toward={1} mood="calm" needle={0.05 * Math.sin(f / 5)} scrollK={0.3} hop={48 * Math.sin(clamp01((f - t21 + 5) / 12) * Math.PI)}
         front={
           <g>
             <BookOnLamp f={f} x={LAMP_X - 150} y={LAMP_Y + 110} s={0.7} rot={-30} open={1} />
-            <g transform={`translate(${HX - 300} ${HYB + 64 - 120 * Math.sin(clamp01((f - t21 + 6) / 14) * Math.PI)}) scale(1.6) rotate(${18 * settle(f, t21 + 8, 1, 5)})`}>
+            <g transform={`translate(${HX - 250} ${HYB + 40 - 120 * Math.sin(clamp01((f - t21 + 6) / 14) * Math.PI)}) scale(1.6) rotate(${18 * settle(f, t21 + 8, 1, 5)})`}>
               <ContactShadow cx={0} cy={4} rx={48} ry={8} opacity={0.4} />
               <ellipse cx={0} cy={-40} rx={44} ry={42} fill={C.parch} stroke={INK} strokeWidth={4} />
               <ellipse cx={0} cy={-62} rx={30} ry={12} fill={C.parchD} stroke={INK} strokeWidth={3} />

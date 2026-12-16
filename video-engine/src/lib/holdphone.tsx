@@ -23,7 +23,7 @@ import {MONO} from './prospect';
 
 export const HP = {
   ink: '#1C2433', beige: '#D9C7A3', beigeD: '#B39E78', beigeDD: '#8F7C5A', beigeL: '#F0E4C8',
-  key: '#F4EEDF', keyD: '#D8CFB8', red: '#E23B2E', redD: '#A6231B', redL: '#FF8A7A', eyeW: '#FBF7EC', iris: '#2B3550',
+  key: '#F4EEDF', keyD: '#D8CFB8', red: '#D8263A', redD: '#A6231B', redL: '#FF8A7A', eyeW: '#FBF7EC', iris: '#2B3550', unlit: '#8A8F99', core: '#FFE3D6',
 };
 export const HP_W = 420, HP_H = 250;
 
@@ -132,9 +132,11 @@ export const HoldPhone: React.FC<{
             </g>
           )}
           <circle cx={0} cy={-H * 0.6} r={33} fill={HP.beigeDD} stroke={ink} strokeWidth={4.5} />
-          <circle cx={0} cy={-H * 0.6} r={25} fill={lamp > 0.05 ? HP.red : HP.redD} stroke={ink} strokeWidth={3.5} />
+          <circle cx={0} cy={-H * 0.6} r={25} fill={HP.unlit} stroke={ink} strokeWidth={3.5} />
+          <circle cx={0} cy={-H * 0.6} r={25} fill={HP.red} opacity={Math.min(1, lamp * 1.25)} />
+          <circle cx={0} cy={-H * 0.6} r={11} fill={HP.core} opacity={Math.min(1, Math.max(0, lamp - 0.3) * 1.4)} />
           <circle cx={0} cy={-H * 0.6} r={25} fill={HP.redL} opacity={0.55 * lamp} />
-          <ellipse cx={-8} cy={-H * 0.6 - 9} rx={8} ry={5} fill="#FFFFFF" opacity={0.55 + 0.35 * lamp} />
+          <ellipse cx={-8} cy={-H * 0.6 - 9} rx={8} ry={5} fill="#FFFFFF" opacity={0.35 + 0.45 * Math.min(1, lamp)} />
           
         </g>
         {/* the dial pad, 3 x 4 keys */}
