@@ -117,15 +117,27 @@ def nearest(name, n=3):
     return difflib.get_close_matches(name, sorted(set(BY_NAME) | set(CYCLE) | set(ANIMAL_NAMES)), n=n, cutoff=0.5)
 
 
-def kinds_by_beat(beats, riser_beat):
-    """(kinds, unknown): one bank kind per beat id, and [(beat id, name)] for names the table lacks."""
-    seen, kinds, used, prev_fam, unknown = {}, {}, {}, None, []
+# THE RECAST LIST (machine pass 2026-12-16, queue sfx-kind-drift). A known name whose own kind shares
+# the previous beat's family is walked to the least-used kind in another family, silently: on 12-16
+# a `slide` after a paper flap played a boom, a `thunk` a chain, a `slide` after a page a chime and
+# a `tick` after a click a clank, and the flow critic heard all four as wrong sounds. The walk is
+# unchanged here on purpose. Measured on the 62 shipped boards, letting a CYCLE name try its other
+# kinds first made 4 boards newly fail the palette floor, and a nearest-family recast 7 to 29,
+# because the floor (max(8, 30 percent) distinct kinds) is met partly BY the spread of recasts.
+# What changes is that the recast is no longer silent: _cast lists it, Gate 0A prints it while the
+# board can still rename one of the two neighbours, and the mix writes it into sfx_events.json.
+def _cast(beats, riser_beat):
+    """(kinds, unknown, recasts). `recasts` lists every KNOWN name the walk played as a kind the
+    table does not give it: {id, name, asked, played, why}."""
+    seen, kinds, used, prev_fam, unknown, recasts = {}, {}, {}, None, [], []
+    prev_id = None
     for i, b in enumerate(beats):
         nm = head(b["sfx"])
         cls = beat_class(b)
         nxt = beats[i + 1]["id"] if i + 1 < len(beats) else None
         avoid = {prev_fam} | ({FAM["riser"]} if nxt == riser_beat else set())
-        if not known(nm):
+        is_known = known(nm)
+        if not is_known:
             unknown.append((b["id"], nm))
             k = pick(avoid, cls, used)
         elif nm in ANIMAL_NAMES:
@@ -142,11 +154,36 @@ def kinds_by_beat(beats, riser_beat):
         # Walk off the previous beat's family. The riser beat is never walked; the beat BEFORE
         # it is walked off the riser's family instead, so the board's riser can't be recast away.
         if b["id"] != riser_beat and (FAM[k] in avoid or kind_class(k) != "object" and kind_class(k) != cls):
+            asked = k
             k = pick(avoid, cls, used)
+            if is_known:
+                why = (f"beat {prev_id} before it plays the same family ({FAM[asked]})" if FAM[asked] == prev_fam
+                       else f"the riser on beat {nxt} follows it ({FAM[asked]})" if FAM[asked] in avoid
+                       else "an animal kind on a beat that is not an animal")
+                recasts.append({"id": b["id"], "name": nm, "asked": asked, "played": k, "why": why})
         used[k] = used.get(k, 0) + 1
         kinds[b["id"]] = k
         prev_fam = FAM[k]
+        prev_id = b["id"]
+    return kinds, unknown, recasts
+
+
+def kinds_by_beat(beats, riser_beat):
+    """(kinds, unknown): one bank kind per beat id, and [(beat id, name)] for names the table lacks."""
+    kinds, unknown, _ = _cast(beats, riser_beat)
     return kinds, unknown
+
+
+def recasts(beats, riser_beat):
+    """Every known sfx name the mix will play as a kind the board did not ask for, with the reason."""
+    return _cast(beats, riser_beat)[2]
+
+
+def recast_report(found):
+    """One line per recast, worded for the board's author: rename one of the two neighbours."""
+    return [f"beat {r['id']} asks for '{r['name']}' ({r['asked']}) and will play {r['played']}: {r['why']}. "
+            f"To keep the sound, rename this beat or its neighbour to a name in another family."
+            for r in found]
 
 
 def unknown_report(unknown):
@@ -301,6 +338,7 @@ def board_report(board):
                                  lambda k: names_for_kind(beats, kinds, k))
     for bid, nm in class_conflicts(beats):
         notes.append(f"beat {bid} names the animal sound '{nm}' but declares sfx_class object")
+    notes += recast_report(recasts(beats, riser_beat_of(board)))
     notes += capacity_notes(beats, kinds, riser_beat_of(board))
     return {"problems": problems, "notes": notes, "kinds": kinds}
 
@@ -348,6 +386,25 @@ def self_test():
     tagged = [{"id": 1, "sfx": "caw", "sfx_class": "object"}]
     expect("a caw on a beat declared object plays an object kind and is reported",
            kind_class(kinds_by_beat(tagged, None)[0][1]) == "object" and class_conflicts(tagged) == [(1, "caw")])
+    # Recasts (2026-12-16, sfx-kind-drift): the 12-16 board's four drifted beats, by name.
+    seq = ["snap", "boing", "ping", "paper", "snap", "whoosh", "stamp", "type", "ding", "step", "flap", "slide",
+           "thunk", "stamp", "swish", "thud", "page", "slide", "whirr", "clink", "click", "tick"]
+    b16 = [{"id": i + 1, "sfx": n} for i, n in enumerate(seq)]
+    k16, _ = kinds_by_beat(b16, 15)
+    r16 = {r["id"]: r for r in recasts(b16, 15)}
+    expect("12-16: the four beats the flow critic heard are the four recasts",
+           sorted(r16) == [12, 13, 18, 22] and [(r16[i]["name"], r16[i]["played"]) for i in sorted(r16)]
+           == [("slide", "boom"), ("thunk", "chain"), ("slide", "chime"), ("tick", "clank")])
+    expect("each recast names the kind it asked for and the neighbour that took the family",
+           r16[13]["asked"] == "stamp" and "beat 12" in r16[13]["why"] and "sub" in r16[13]["why"]
+           and r16[22]["asked"] == "tick" and "beat 21" in r16[22]["why"])
+    expect("the riser beat is the board's choice, never a recast", 15 not in r16 and k16[15] == "riser")
+    expect("an unknown name is reported as unknown, not as a recast",
+           recasts([{"id": 1, "sfx": "stamp"}, {"id": 2, "sfx": "zorp"}], None) == [])
+    expect("a beat that keeps its kind is not listed", recasts([{"id": 1, "sfx": "stamp"}, {"id": 2, "sfx": "ding"}], None) == [])
+    rr = board_report({"audio_arc": {}, "beats": [{"id": 1, "at_s": 0, "sfx": "stamp"}, {"id": 2, "at_s": 3, "sfx": "thud"}]})
+    expect("Gate 0A prints a recast as a note naming both beats, never a failure",
+           rr["problems"] == [] and any("beat 2 asks for 'thud'" in n and "beat 1 before it" in n for n in rr["notes"]))
     # The board check (2026-11-12).
     import os
     import re
