@@ -14,6 +14,17 @@
     "2026-12-07 200 MW is the full build planned for the Cook Inlet power link, a direct current",
     "2026-12-07 200 MW is the full build planned for the Cook Inlet power link, and on November "
    ]
+  },
+  {
+   "at": "2026-12-16T07:15:22.277723+00:00",
+   "stage": "publish",
+   "edition": "2026-12-16",
+   "platform": "bluesky",
+   "verdict": "repeat",
+   "reason": "REPEAT: this story ran on 2026-12-10 (About 6,800 acres of state land near Houston are back in front of AIDEA. The agenda for it). no major new development is recorded for this edition",
+   "matched": [
+    "2026-12-10 About 6,800 acres of state land near Houston are back in front of AIDEA. The age"
+   ]
   }
  ]
 }
