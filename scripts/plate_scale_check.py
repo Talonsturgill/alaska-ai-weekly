@@ -13,6 +13,14 @@ WHAT IT DOES. It reads the episode's imports to find every local name bound to l
 (read from lib/sign.tsx, 0.8) unless it passes `lettered={false}`. An `s` it can't evaluate (a
 variable, a lerp) is printed as not measured, so coverage is never assumed.
 
+RULEBOOK TITLES (machine pass 2026-12-16; queue rulebook-title-size). lib/polecam's Rulebook
+fits its title on one line in a plate w - 100 wide, so at w 150 '11 AAC 02' was about 6 px and
+the 12-16 editor could not read it. The same pass reads every <Rulebook> bound to lib/polecam and
+FAILS a literal title whose size (polecam's own rulebookTitle arithmetic, times a literal `scale`)
+is under RULEBOOK_TITLE_MIN (read from lib/polecam.tsx, 14), naming the size `titleFit="wrap"`
+would give. An empty title is a blank book and passes; a title or width that is not a literal is
+printed as not measured.
+
 HONEST LIMITS: it multiplies no parent transform (a Plate at s 0.9 inside a scale(0.5) group is
 not seen), and it reads the episode only, never another file that renders a Plate.
 
@@ -116,6 +124,74 @@ def evaluate(expr):
     return ev(node)
 
 
+POLECAM_LIB = os.path.join(REPO, "video-engine", "src", "lib", "polecam.tsx")
+
+
+def rulebook_min():
+    try:
+        m = re.search(r"RULEBOOK_TITLE_MIN\s*=\s*([0-9.]+)", open(POLECAM_LIB).read())
+        return float(m.group(1)) if m else 14.0
+    except OSError:
+        return 14.0
+
+
+def rulebook_title_size(title, w=170.0, fit="line"):
+    """The font size lib/polecam rulebookTitle gives `title`, in the book's own px."""
+    if fit != "wrap":
+        return min(26.0, (w - 116) / (len(title) * 0.602 + 0.1))
+    spaces = [i for i, c in enumerate(title) if c == " "]
+    mid = (len(title) - 1) / 2
+    lines = [title]
+    if spaces:
+        cut = spaces[0]
+        for b in spaces[1:]:
+            if abs(b - mid) <= abs(cut - mid):
+                cut = b
+        lines = [title[:cut], title[cut + 1:]]
+    return min(26.0, (w - 40 - 16) / (max(1, max(len(l) for l in lines)) * 0.602 + 0.1))
+
+
+def rulebook_names(src):
+    names = []
+    for m in re.finditer(r"import\s*\{([^}]*)\}\s*from\s*['\"](?:\.\.?/)+lib/polecam['\"]", src):
+        for part in m.group(1).split(","):
+            bits = part.strip().split()
+            if bits and bits[0] == "Rulebook":
+                names.append(bits[2] if len(bits) == 3 and bits[1] == "as" else "Rulebook")
+    return names
+
+
+def _literal_text(attrs, key):
+    """The string `key=` holds when it is a quoted literal ("x", {'x'} or {"x"}), else None."""
+    m = re.search(r"(?<![\w.])" + re.escape(key) + r"\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|\{\s*(?:'([^']*)'|\"([^\"]*)\")\s*\})", attrs)
+    if not m:
+        return None
+    return next(g for g in m.groups() if g is not None)
+
+
+def check_rulebooks(src, floor):
+    """(fails, unmeasured, measured) for lib Rulebook titles; a fail is (line, title, size, wrapped size)."""
+    fails, unmeasured, measured = [], [], 0
+    for name in rulebook_names(src):
+        for line, attrs in jsx_tags(src, name):
+            title = _literal_text(attrs, "title")
+            w_raw, sc_raw, fit_raw = attr(attrs, "w"), attr(attrs, "scale"), attr(attrs, "titleFit")
+            w = 170.0 if w_raw is None else evaluate(w_raw)
+            sc = 1.0 if sc_raw is None else evaluate(sc_raw)
+            if title is None or w is None:
+                unmeasured.append((line, "title or w"))
+                continue
+            measured += 1
+            if not title.strip():
+                continue
+            fit = "wrap" if fit_raw is not None and "wrap" in fit_raw else "line"
+            k = 1.0 if sc is None else sc
+            size = rulebook_title_size(title, w, fit) * k
+            if size < floor:
+                fails.append((line, title, size, rulebook_title_size(title, w, "wrap") * k, fit))
+    return fails, unmeasured, measured
+
+
 def check_source(src, floor):
     fails, unmeasured, measured = [], [], 0
     for name in plate_names(src):
@@ -161,6 +237,24 @@ def _self_test():
     assert plate_names("import * as sk from '../lib/sign';") == ["sk.Plate"]
     assert plate_names("import {Plate} from './lib/sign';") == ["Plate"]
     assert plate_names("import {Plate} from './lib/stack';") == []
+    # Rulebook titles: the three shipped Ep1216 uses and Ep1010's two, by the lib's own arithmetic
+    rb = ("import {Rulebook} from './lib/polecam';\n"
+          "const B = () => <g>\n"
+          "  <Rulebook f={f} x={0} y={0} color={C.navy} deep={C.navyD} title={''} sub={undefined} w={150} h={210} />\n"
+          "  <Rulebook f={f} x={0} y={-10} color={C.navy} deep={C.navyD} title=\"11 AAC 02\" w={120} h={160} />\n"
+          "  <Rulebook f={f} x={0} y={0} color={C.navy} deep={C.navyD} title=\"11 AAC 02\" w={150} h={210} />\n"
+          "  <Rulebook f={f} x={0} y={0} color={C.navy} deep={C.navyD} title=\"11 AAC 02\" w={150} h={210} titleFit=\"wrap\" />\n"
+          "  <Rulebook f={f} x={1} y={2} scale={0.9} w={240} h={220} color={a} deep={b} title=\"AO 2026-108\" />\n"
+          "  <Rulebook f={f} x={1} y={2} w={lerp(100, 200, k)} color={a} deep={b} title=\"AO 108(S)\" />\n"
+          "  <Rulebook f={f} x={1} y={2} scale={0.4} w={240} color={a} deep={b} title=\"AO 108(S)\" titleFit=\"wrap\" />\n"
+          "</g>;\n")
+    rf, ru, rm = check_rulebooks(rb, 14.0)
+    assert [(x[0], round(x[2], 1)) for x in rf] == [(4, 0.7), (5, 6.2), (9, 10.4)], rf
+    assert round(rf[1][3], 1) == 25.3, rf            # what wrap would give the w 150 book
+    assert [u[0] for u in ru] == [8] and rm == 6, (ru, rm)
+    assert abs(rulebook_title_size("AO 2026-108", 240) - 18.45) < 0.05
+    assert rulebook_names("import {Rulebook as Binder} from '../lib/polecam';") == ["Binder"]
+    assert check_rulebooks("const Rulebook = () => null; const A = <Rulebook title=\"X\" w={10} />;", 14.0)[2] == 0
     print("plate_scale_check self-test: PASS")
     return 0
 
@@ -185,6 +279,19 @@ def main(argv=None):
         bad += len(fails)
         print(f"plate_scale_check: {rel}: {measured} lib Plate uses measured, {len(unmeasured)} not "
               f"measured, {len(fails)} failing")
+        rfloor = rulebook_min()
+        rf, ru, rm = check_rulebooks(src, rfloor)
+        for line, what in ru:
+            print(f"  not measured {rel}:{line}  Rulebook {what} is not a literal; keep its title at "
+                  f"{rfloor:g} px or more")
+        for line, title, size, wrapped, fit in rf:
+            fix = (f'titleFit="wrap" gives {wrapped:.0f} px' if fit == "line" and wrapped >= rfloor
+                   else "widen the book or draw the label yourself at 30 px or more")
+            print(f"FAIL {rel}:{line}  Rulebook title '{title}' lands at {size:.1f} px, under {rfloor:g}: {fix}")
+        bad += len(rf)
+        if rm or ru:
+            print(f"plate_scale_check: {rel}: {rm} lib Rulebook titles measured, {len(ru)} not measured, "
+                  f"{len(rf)} failing")
     return 1 if bad else 0
 
 

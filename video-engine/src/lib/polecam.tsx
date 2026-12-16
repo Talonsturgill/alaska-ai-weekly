@@ -374,12 +374,37 @@ export const FeedWall: React.FC<{f: number; x: number; y: number; pulse?: number
 /* ================================================================== */
 /* THE RULEBOOKS                                                      */
 /* ================================================================== */
-/** Rulebook — a ring binder standing on its spine edge, with a coloured cover, label plate and ribbon. Origin = bottom centre. */
+/** The smallest a Rulebook title may be drawn, in the book's own px (plate_scale_check reads this). */
+export const RULEBOOK_TITLE_MIN = 14;
+/**
+ * How a Rulebook prints its title (machine pass 2026-12-16, queue rulebook-title-size). 'line' is
+ * the original: one line in a plate w - 100 wide beside the ribbon, which at w 150 left '11 AAC 02'
+ * about 6 px tall. 'wrap' moves the plate under the ribbon, w - 40 wide, and breaks the title at
+ * the space nearest its middle (the later one on a tie), so the same title is about 25 px. Returns the lines, the font size
+ * and the plate's box in the book's local frame (origin bottom centre).
+ */
+export const rulebookTitle = (title: string, w = 170, h = 220, fit: 'line' | 'wrap' = 'line') => {
+  if (fit === 'line') {
+    return {lines: [title], size: Math.min(26, (w - 116) / (title.length * 0.602 + 0.1)), x: -w / 2 + 34, y: -h + 28, pw: w - 100, ph: 56};
+  }
+  const sp: number[] = [];
+  for (let i = 0; i < title.length; i++) if (title[i] === ' ') sp.push(i);
+  const mid = (title.length - 1) / 2;
+  const cut = sp.length ? sp.reduce((a, b) => (Math.abs(b - mid) <= Math.abs(a - mid) ? b : a)) : -1;
+  const lines = cut < 0 ? [title] : [title.slice(0, cut), title.slice(cut + 1)];
+  const pw = w - 40;
+  const size = Math.min(26, (pw - 16) / (Math.max(1, ...lines.map((l) => l.length)) * 0.602 + 0.1));
+  return {lines, size, x: -w / 2 + 30, y: -h + 66, pw, ph: lines.length * size * 1.18 + 14};
+};
+/** Rulebook — a ring binder standing on its spine edge, with a coloured cover, label plate and ribbon. Origin = bottom centre.
+ * A title under RULEBOOK_TITLE_MIN px on one line (a short book, a long title) takes `titleFit="wrap"`. */
 export const Rulebook: React.FC<{
   f: number; x: number; y: number; scale?: number; color: string; deep: string; title: string; sub?: string; rot?: number; open?: number; w?: number; h?: number;
-}> = ({f, x, y, scale = 1, color, deep, title, sub, rot = 0, w = 170, h = 220}) => {
+  titleFit?: 'line' | 'wrap';
+}> = ({f, x, y, scale = 1, color, deep, title, sub, rot = 0, w = 170, h = 220, titleFit = 'line'}) => {
   const uid = `rb${Math.round(x)}${Math.round(y)}`;
   const T = tones(color);
+  const tt = rulebookTitle(title, w, h, titleFit);
   return (
     <g transform={`translate(${x},${y}) rotate(${rot}) scale(${scale})`}>
       <defs><linearGradient id={uid} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={T.key} /><stop offset="0.5" stopColor={color} /><stop offset="1" stopColor={deep} /></linearGradient></defs>
@@ -387,9 +412,19 @@ export const Rulebook: React.FC<{
       <rect x={-w / 2} y={-h} width={w} height={h} rx={8} fill={`url(#${uid})`} stroke={INK} strokeWidth={5.5} />
       <rect x={-w / 2} y={-h} width={22} height={h} rx={6} fill={deep} stroke={INK} strokeWidth={4} />
       {[0.2, 0.5, 0.8].map((k) => <circle key={k} cx={-w / 2 + 11} cy={-h * k} r={5} fill="#C9D0D6" stroke={INK} strokeWidth={2.6} />)}
-      <rect x={-w / 2 + 34} y={-h + 28} width={w - 100} height={56} rx={4} fill={PC.paper} stroke={INK} strokeWidth={3.4} />
-      <text x={-w / 2 + 34 + (w - 100) / 2} y={-h + 64} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={900} fontSize={Math.min(26, (w - 116) / (title.length * 0.602 + 0.1))} letterSpacing={1} fill={INK}>{title}</text>
-      {sub && <text x={-w / 2 + 34 + (w - 100) / 2} y={-h + 118} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={800} fontSize={Math.min(18, (w - 70) / (sub.length * 0.602 + 0.1))} fill={PC.paper}>{sub}</text>}
+      {titleFit === 'wrap' ? (
+        <g>
+          <rect x={tt.x} y={tt.y} width={tt.pw} height={tt.ph} rx={4} fill={PC.paper} stroke={INK} strokeWidth={3.4} />
+          {tt.lines.map((ln, i) => <text key={i} x={tt.x + tt.pw / 2} y={tt.y + 7 + tt.size * (0.86 + 1.18 * i)} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={900} fontSize={tt.size} fill={INK}>{ln}</text>)}
+          {sub && <text x={tt.x + tt.pw / 2} y={tt.y + tt.ph + 26} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={800} fontSize={Math.min(18, (w - 70) / (sub.length * 0.602 + 0.1))} fill={PC.paper}>{sub}</text>}
+        </g>
+      ) : (
+        <g>
+          <rect x={-w / 2 + 34} y={-h + 28} width={w - 100} height={56} rx={4} fill={PC.paper} stroke={INK} strokeWidth={3.4} />
+          <text x={-w / 2 + 34 + (w - 100) / 2} y={-h + 64} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={900} fontSize={tt.size} letterSpacing={1} fill={INK}>{title}</text>
+          {sub && <text x={-w / 2 + 34 + (w - 100) / 2} y={-h + 118} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={800} fontSize={Math.min(18, (w - 70) / (sub.length * 0.602 + 0.1))} fill={PC.paper}>{sub}</text>}
+        </g>
+      )}
       <path d={`M ${w / 2 - 28} ${-h} L ${w / 2 - 28} ${-h + 56} L ${w / 2 - 38} ${-h + 46} L ${w / 2 - 48} ${-h + 56} L ${w / 2 - 48} ${-h} Z`} fill={PC.paper} stroke={INK} strokeWidth={3} />
     </g>
   );
