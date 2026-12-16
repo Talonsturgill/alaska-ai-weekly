@@ -17,103 +17,121 @@ OUT = ROOT / "out" / "dispatch"
 LINES = base.LINES
 
 W = lambda w, n=1: (w, n)
-HOLDEN = ("HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD light for a nose), "
-          "sitting on a snow-packed gravel pad beside the Dalton Highway on the North Slope's winter plain, the pipeline zigzagging on its supports behind")
-SCROLL = "the long paper scroll clamped under Holden's handset, printed 50-YEAR LEASE with an empty signature line"
+HOLDEN = ("HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD lamp for a nose), "
+          "on a dark wind-scoured gravel pad beside the Dalton Highway on the North Slope's winter plain, a MERITS gauge on a post beside him, the pipeline zigzagging behind")
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "snap", HOLDEN,
-  "flashes its red HOLD light on out of a dark blue frame with a red bloom, its eyes snapping wide as the camera pulls back off the light",
-  "startled", "50-YEAR LEASE", "snow skitters off the pad in the light's pop", ""),
- (2, 0, W("isn't"), "boing", "Holden's handset",
-  "clamps down on " + SCROLL + " and bounces once, the HOLD light breathing steady while Holden settles in to wait",
-  "patient", "ON HOLD · NOT A NO", "the coiled cord sways", ""),
- (3, 1, 0.0, "paper", "the lease scroll",
-  "unrolls out from under the handset and down the Dalton Highway's gravel past yellow reflector posts, its tag flipping up to read OFFER · STAK ENERGY · 50 YEARS beside the empty signature line",
-  "curious", "OFFER · STAK ENERGY · 50 YEARS", "a reflector post wobbles as the scroll passes", ""),
- (4, 1, W("seven"), "pin", "Holden's coiled cord",
-  "stretches out and loops around four survey stakes to fence a rectangle of snow beside the highway, a road sign DEADHORSE 26 MI on its post",
-  "proud", "715 ACRES · 26 MILES SOUTH OF DEADHORSE", "the stakes quiver as the cord snaps taut", ""),
- (5, 1, W("gas"), "whoosh", "a dashed blueprint outline of a gas power plant",
-  "inflates inside the fenced rectangle with a squash and settle until it towers over the pipeline, every line dashed and see-through",
-  "wonder", "UP TO 3 GIGAWATTS", "Holden leans back to look up at it", ""),
- (6, 2, 0.0, "stamp", "a rubber stamp",
-  "drops out of the sky and thumps NOT BUILT across the dashed plant's base, the outline staying dashed",
-  "steady", "NOT BUILT", "snow puffs from under the stamp", ""),
- (7, 2, W("lists"), "type", "a long receipt",
-  "chatters out of a slot in Holden's side and curls across the snow, its lines printing one by one",
-  "curious", "DATA CENTERS · CLOUD COMPUTING", "Holden's eyes follow the paper", ""),
- (8, 2, W("computing", 2), "ding", "one line on the receipt",
-  "lights up between the data center and cloud lines, all three now lit as one list, the receipt still printing",
-  "curious", "\"ARTIFICIAL INTELLIGENCE COMPUTING FACILITIES\" · DNR DECISION", "the receipt's curl springs", ""),
- (9, 3, 0.0, "step", "two cream envelopes on little stick legs",
-  "march up the Dalton Highway side by side, and halt at Holden's pad",
-  "determined", "2 REQUESTS", "the second envelope puffs a small frost breath", ""),
- (10, 3, W("commissioner"), "slide", "a faceless state desk with a brass nameplate COMMISSIONER and a gooseneck desk lamp",
-  "slides in across the snow from frame right and its lamp turns to look at the two envelopes",
-  "steady", "NATURAL RESOURCES COMMISSIONER", "the lamp's head bobs", ""),
- (11, 3, W("reconsider."), "thunk", "a date stamp on the commissioner's desk",
-  "lifts, winds up and lands on a card DECEMBER 10TH · RECONSIDER while the lamp nods once",
+  "flashes its red HOLD lamp on with a red bloom as the camera pulls back to reveal the lease scroll already gripped under its handset and the MERITS gauge's needle at dead centre",
+  "startled", "50-YEAR NORTH SLOPE LEASE", "snow skitters off the pad in the lamp's pop", ""),
+ (2, 0, W("hold,"), "boing", "Holden's handset",
+  "clamps down on the scroll and bounces once as the lamp pulses a second time, steady",
+  "patient", "ON HOLD", "the coiled cord sways", ""),
+ (3, 0, W("isn't"), "pop", "the MERITS gauge's needle",
+  "twitches toward NO, then springs back and settles at dead centre between YES and NO",
+  "calm", "NOT A NO", "Holden's eyes flick to the gauge and back", ""),
+ (4, 1, 0.0, "paper", "the lease scroll",
+  "unrolls from under the handset and down the Dalton Highway past yellow reflector posts, Holden's lamp dimming to dead grey plastic for the past",
+  "curious", "NOVEMBER 10TH · OFFER · STAK ENERGY", "a reflector post wobbles as the scroll passes", ""),
+ (5, 1, W("seven"), "snap", "Holden's coiled cord",
+  "stretches out and loops around four yellow reflector posts to fence a rectangle of snow, a road sign DEADHORSE 26 MI beside it",
+  "proud", "715 ACRES · 26 MILES SOUTH OF DEADHORSE", "the posts quiver as the cord snaps taut", ""),
+ (6, 1, W("gas"), "whoosh", "the same cord",
+  "lifts off the posts and draws itself up into a pale ice dashed outline of a gas power plant that towers over the pipeline and a caribou cow on the horizon",
+  "wonder", "UP TO 3 GIGAWATTS", "the caribou cow looks up at the outline", ""),
+ (7, 2, 0.0, "stamp", "a rubber stamp over the state's decision page, seen flat from above",
+  "thumps NOT BUILT in ink across a small dashed sketch of the plant on the page",
+  "steady", "NOT BUILT", "the page buckles and flattens under the stamp", ""),
+ (8, 2, W("lists"), "type", "the decision page's list of uses",
+  "prints line by line down the page like a receipt",
+  "curious", "DATA CENTERS · CLOUD COMPUTING", "the paper curls at its edge", ""),
+ (9, 2, W("A"), "ding", "one line on the list",
+  "is struck by a brass pointer that slides down the page and lands on it, the line lighting between the data center and cloud lines, all three now lit together as one list",
+  "curious", "\"ARTIFICIAL INTELLIGENCE COMPUTING FACILITIES\" · DNR DECISION", "the lit line's glow ripples down the page", ""),
+ (10, 3, 0.0, "step", "two cream envelopes on thin straight stick legs, each printed REQUEST",
+  "march along the Dalton Highway past reflector posts as the camera trucks with them",
+  "determined", "2 REQUESTS", "their legs kick up small snow puffs", ""),
+ (11, 3, W("conservation"), "pop", "the front envelope",
+  "flips its flap up to show a tag CONSERVATION GROUP and keeps walking",
+  "determined", "ONE FROM A CONSERVATION GROUP", "the flap flutters in the wind", ""),
+ (12, 3, W("December"), "thunk", "a faceless state desk with a nameplate COMMISSIONER and an unlit gooseneck lamp",
+  "slides in along the road, its date stamp winding up and landing on a card",
   "steady", "DECEMBER 10TH · RECONSIDER", "the desk jumps on its legs", ""),
- (12, 4, 0.0, "swish", "every object on the pad",
-  "turns to look at another, the envelopes at the desk, the lamp at the stakes, Holden's eyes darting, a lone caribou on the horizon raising its head",
-  "puzzled", "WHO PRESSED HOLD?", "the caribou's ears flick", "rehook: every object turns to look at another, asking who pressed hold"),
- (13, 4, W("rule,"), "thud", "a fat state-blue rulebook with sleepy eyes, spine 11 AAC 02",
-  "wobbles on the edge of a snow shelf, tips, falls corner first onto Holden's HOLD button with a squash and a snow puff, no hand anywhere in frame",
-  "sheepish", "ON HOLD DURING REVIEW · 11 AAC 02.060", "Holden's eyes cross up at the book on his nose", ""),
- (14, 5, 0.0, "creak", "a cardboard moving box labelled NEW GOVERNOR · DECEMBER 7TH with a small pennant CAMPAIGN PLEDGE · PAUSE NEW DATA CENTERS",
-  "slides into the back of the pad on the snow and stops well clear of Holden, no arrow drawn from it",
-  "neutral", "NEW GOVERNOR · DECEMBER 7TH", "the pennant flutters", ""),
- (15, 5, W("requests"), "roll", "the whole pad",
-  "rewinds one second with a film-reel flicker to show the two envelopes already sitting on the pad before the box arrives, tagged BEFORE, and the nameplate flips to SAME COMMISSIONER",
-  "steady", "REQUESTS FILED BEFORE · SAME COMMISSIONER", "the box settles back into place", ""),
- (16, 6, 0.0, "click", HOLDEN,
-  "lifts its handset a crack on a spring and a paper ribbon unrolls from the gap, while a MERITS gauge beside it shows its needle sitting dead centre between YES and NO",
+ (13, 3, W("reconsider."), "boing", "the two envelopes",
+  "hop up onto the plowed snow berm and sit down on top of a fat state rulebook lying at its edge",
+  "patient", "AGREED TO RECONSIDER", "the berm's snow crumbles under them", ""),
+ (14, 4, 0.0, "swish", "every object on the pad",
+  "turns to look: the envelopes at the desk, the desk at Holden, Holden down at his own dark HOLD lamp, blowing snow stopping dead",
+  "puzzled", "WHO PRESSED HOLD?", "the snow streaks hang in the air", "rehook: every object turns to look, asking who pressed hold, the lamp dark"),
+ (15, 4, W("rule,"), "thud", "the fat state rulebook, spine 11 AAC 02, tipped by the envelopes' weight",
+  "slides off the berm and lands corner first on the edge of Holden's HOLD lamp, no hand in frame, and the lamp snaps on bright red under it",
+  "startled", "ON HOLD DURING REVIEW · 11 AAC 02.060", "Holden's eyes cross up at the book, the caribou cow lifts its head", ""),
+ (16, 4, W("timely"), "page", "the rulebook's cover",
+  "flips open on its own to a page whose one ruled line lights",
+  "steady", "A TIMELY REQUEST HOLDS THE DECISION", "the page settles", ""),
+ (17, 5, 0.0, "slide", "a cardboard moving box labelled NEW GOVERNOR with a small pennant CAMPAIGN PLEDGE",
+  "slides into the far side of a wide two-up of the pad and stops well clear of Holden, no arrow drawn from it",
+  "neutral", "NEW GOVERNOR · DECEMBER 7TH · 3 DAYS BEFORE", "the pennant flutters", ""),
+ (18, 5, W("requests"), "whirr", "the whole pad",
+  "rewinds in an aqua-tinted flicker: the box slides back out and the two envelopes are already sitting on the rulebook",
+  "steady", "REQUESTS FILED BEFORE", "the flicker settles", ""),
+ (19, 5, W("first."), "clink", "the commissioner's nameplate",
+  "spins on its pin, overshoots and lands showing its other side",
+  "steady", "SAME COMMISSIONER", "the desk lamp's head bobs", ""),
+ (20, 6, 0.0, "click", HOLDEN,
+  "lifts his handset a crack on a spring and a paper ribbon unrolls from the gap word by word, the MERITS gauge beside him still at dead centre",
   "calm", "\"NOT A DECISION ON THE MERITS\" · DNR", "the needle trembles and stays centred", ""),
- (17, 6, W("merits."), "tick", "an egg timer on the pad labelled STAK",
-  "starts ticking beside Holden as the camera pushes into the red HOLD light until it fills the frame and blinks",
-  "patient", "30 DAYS TO RESPOND · STAK", "the HOLD light pulses", ""),
+ (21, 6, W("merits."), "tick", "a STAK egg timer",
+  "drops onto the scroll's empty signature line and starts ticking as the camera pushes into the red HOLD lamp until it fills the frame",
+  "patient", "STAK · 30 DAYS TO RESPOND", "the lamp pulses", ""),
 ]
 
 PLATE_AT = {i: "lower-third" for i in range(1, 40)}
-PLATE_AT.update({4: "on-object", 5: "on-object", 6: "on-object", 8: "on-object", 9: "on-object", 11: "on-object", 13: "on-object", 14: "on-object", 17: "on-object"})
-CLAIM_MAP = {1: ["c6"], 2: ["c5", "c3"], 3: ["c6"], 4: ["c7", "c8"], 5: ["c9"], 6: ["c9", "c16"], 7: ["c10"], 8: ["c10"],
-             9: ["c2"], 10: ["c1"], 11: ["c1"], 12: ["narration"], 13: ["c5"], 14: ["c13", "c17"], 15: ["c13", "c14"], 16: ["c3"], 17: ["c4"]}
+PLATE_AT.update({5: "on-object", 6: "on-object", 7: "on-object", 9: "on-object", 11: "on-object", 12: "on-object", 15: "on-object", 16: "on-object", 17: "on-object", 19: "on-object", 21: "on-object"})
+CLAIM_MAP = {1: ["c6"], 2: ["c5"], 3: ["c3"], 4: ["c6"], 5: ["c7", "c8"], 6: ["c9"], 7: ["c9", "c16"], 8: ["c10"], 9: ["c10"],
+             10: ["c2"], 11: ["c2"], 12: ["c1"], 13: ["c1"], 14: ["narration"], 15: ["c5"], 16: ["c5"], 17: ["c13", "c17"], 18: ["c13"], 19: ["c14"],
+             20: ["c3"], 21: ["c4"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
  (1, 0, "subject-portrait", "medium", "eye", "dalton-pad-holden", "eye-level-immersive", "centered-hero-lowerthird", "radial-emanate", "single-organic-hero", "", "", "On hold",
-  "Out of a dark blue frame Holden's red HOLD light snaps on, the camera pulls back to the beige desk phone on a snowy pad beside the Dalton Highway and the pipeline, its handset clamping a 50-YEAR LEASE scroll"),
- (2, 1, "wide-establish", "extreme-wide", "high", "dalton-highway-lease-plot", "orbital-aerial", "stacked-layers", "assemble-build", "structure-as-subject", "whip-pan", "build", "The offer",
-  "Craning up: the scroll unrolls down the Dalton as an OFFER, Holden's cord fences 715 ACRES by a DEADHORSE 26 MI sign, and a dashed blueprint gas plant inflates to UP TO 3 GIGAWATTS over the pipeline"),
- (3, 2, "macro-closeup", "close", "low", "receipt-on-snow", "instrument-screen", "centered-hero-lowerthird", "vertical-descent", "data-as-subject", "match-cut", "carry", "The list",
-  "A stamp reading NOT BUILT lands on the dashed plant, then low and close a receipt chatters out of Holden's side listing the uses, the AI computing line lit between data centers and cloud computing"),
- (4, 3, "two-up", "wide", "eye", "dalton-pad-envelopes-desk", "eye-level-immersive", "fullbleed-split", "horizontal-traverse", "multiplicity-swarm", "hard-cut", "travel", "Two requests",
-  "Two walking envelopes march up the Dalton to Holden's pad, a faceless COMMISSIONER desk slides in from the right and its stamp lands DECEMBER 10TH · RECONSIDER"),
- (5, 4, "push-detail", "medium", "low", "dalton-pad-rulebook", "cross-section-cutaway", "stacked-layers", "vertical-descent", "single-organic-hero", "push-in", "build", "Who pressed hold",
-  "The signature: every object looks at another, then a sleepy state rulebook tips off a snow shelf onto Holden's HOLD button with no hand in frame; a NEW GOVERNOR moving box slides in, the pad rewinds to show the requests were filed first and SAME COMMISSIONER"),
- (6, 6, "subject-portrait", "close", "eye", "dalton-pad-holden-gauge", "eye-level-immersive", "centered-hero-lowerthird", "push-in-only", "single-organic-hero", "match-cut", "match", "Not a decision",
-  "Back to the first framing: Holden lifts his handset a crack and a ribbon reads NOT A DECISION ON THE MERITS, a MERITS gauge sits dead centre, an egg timer 30 DAYS TO RESPOND ticks, and the camera pushes into the HOLD light"),
+  "The HOLD lamp blooms on, the camera pulls back to Holden on his dark gravel pad by the Dalton, the lease scroll in his handset and the MERITS gauge at dead centre beside him"),
+ (2, 1, "wide-establish", "extreme-wide", "high", "dalton-highway-lease-plot", "orbital-aerial", "stacked-layers", "assemble-build", "structure-as-subject", "pull-out", "build", "The offer",
+  "Craning up into the past with Holden's lamp dark: the scroll unrolls down the Dalton, the cord fences 715 ACRES around four reflector posts, then draws itself up into a pale dashed plant of UP TO 3 GIGAWATTS over the pipeline and a caribou cow"),
+ (3, 2, "macro-closeup", "close", "high", "decision-page-top-down", "top-down-map", "grid-modular", "scroll-data", "data-as-subject", "graphic-match", "carry", "The list",
+  "Flat from above on the state's decision page: a stamp reading NOT BUILT lands on a dashed sketch of the plant, then the list of uses prints down the page and the AI computing line lights between data centers and cloud computing"),
+ (4, 3, "two-up", "wide", "low", "dalton-road-envelopes", "eye-level-immersive", "stacked-layers", "horizontal-traverse", "multiplicity-swarm", "hard-cut", "travel", "Two requests",
+  "Low along the Dalton: two walking envelopes printed REQUEST march past the reflector posts, one flips a CONSERVATION GROUP tag, a faceless COMMISSIONER desk stamps DECEMBER 10TH · RECONSIDER, and the envelopes hop onto the snow berm and sit on the rulebook"),
+ (5, 4, "push-detail", "close", "low", "dalton-pad-rulebook", "macro-closeup", "centered-hero-lowerthird", "vertical-descent", "single-organic-hero", "match-action", "build", "Who pressed hold",
+  "The signature: low and close on Holden's dark lamp, every object turns to look, then the envelopes' weight tips the rulebook off the berm onto the lamp with no hand in frame and the lamp snaps on red, the rulebook opening to A TIMELY REQUEST HOLDS THE DECISION"),
+ (6, 5, "two-up", "wide", "eye", "dalton-pad-two-up", "eye-level-immersive", "fullbleed-split", "horizontal-traverse", "multiplicity-swarm", "hard-cut", "travel", "Filed first",
+  "A wide two-up of the pad: a NEW GOVERNOR moving box with a CAMPAIGN PLEDGE pennant slides in on the far side, an aqua rewind shows the envelopes were already on the rulebook, and the nameplate flips to SAME COMMISSIONER"),
+ (7, 6, "subject-portrait", "close", "eye", "dalton-pad-holden-gauge", "macro-closeup", "centered-hero-lowerthird", "push-in-only", "single-organic-hero", "push-in", "match", "Not a decision",
+  "Back on Holden: he lifts his handset a crack and a ribbon unrolls NOT A DECISION ON THE MERITS beside the MERITS gauge still at dead centre, a STAK egg timer starts ticking on the empty signature line and the camera pushes into the HOLD lamp"),
 ]
 
-AMBIENT = {1: "low wind over the plain, the pipeline's faint hum", 2: "high wind, a far truck on the Dalton", 3: "wind hiss across the snow, the receipt's paper",
-           4: "wind over the pad, boots-on-snow crunch of the envelopes", 5: "wind, a hush before the thud", 6: "low wind, the HOLD light's hum"}
-CENTER = {1: "HOLDEN at x540 y1000", 2: "the lease plot at x540 y900 and the dashed plant at x600 y760", 3: "the receipt at x540 y980",
-          4: "the envelopes at x300 y1060 and the desk at x780 y1020", 5: "HOLDEN at x540 y1040 and the rulebook above at x540 y720", 6: "HOLDEN at x540 y1000"}
+AMBIENT = {1: "low wind over the plain, the pipeline's faint hum", 2: "high wind, a far truck on the Dalton", 3: "paper hush, a faint wind",
+           4: "wind along the road, the envelopes' footsteps on snow", 5: "wind dropping to a hush before the thud", 6: "low wind, the pennant's flutter", 7: "low wind, the HOLD lamp's hum"}
+CENTER = {1: "HOLDEN at x540 y1080", 2: "Holden's coiled cord fence at x540 y1000 and the dashed plant at x600 y760", 3: "the decision page at x540 y960",
+          4: "the envelopes at x420 y1080 and the desk at x820 y1040", 5: "the HOLD lamp at x540 y900 and the rulebook above at x540 y640",
+          6: "the box at x800 y1020 and Holden at x320 y1080", 7: "HOLDEN at x540 y1060"}
 HERO = {
- 1: ("Holden + HOLD light + scroll + Dalton set", "primary Holden 55%, secondary the scroll 20%, tertiary the pipeline and highway 25%"),
- 2: ("scroll + cord fence + dashed plant + road sign", "primary the dashed plant 40%, secondary the fence and scroll 35%, tertiary the highway 25%"),
- 3: ("NOT BUILT stamp + uses receipt", "primary the receipt lines 55%, secondary Holden's side 25%, tertiary the snow 20%"),
- 4: ("two walking envelopes + commissioner desk + date stamp", "primary the envelopes and stamp 50%, secondary the desk 30%, tertiary Holden 20%"),
- 5: ("rulebook + Holden's HOLD button + moving box + rewind", "primary the rulebook on the button 50%, secondary Holden 30%, tertiary the box 20%"),
- 6: ("Holden + ribbon + MERITS gauge + egg timer", "primary Holden and the ribbon 55%, secondary the gauge 25%, tertiary the timer 20%"),
+ 1: ("Holden + HOLD lamp + scroll + MERITS gauge + Dalton set", "primary Holden 55%, secondary the gauge 20%, tertiary the pipeline and highway 25%"),
+ 2: ("scroll + cord fence + dashed plant + caribou", "primary the dashed plant 40%, secondary the fence and scroll 35%, tertiary the highway 25%"),
+ 3: ("decision page + NOT BUILT stamp + uses list", "primary the list lines 55%, secondary the stamp 25%, tertiary the page 20%"),
+ 4: ("two walking envelopes + commissioner desk + rulebook on the berm", "primary the envelopes 50%, secondary the desk and stamp 30%, tertiary the road 20%"),
+ 5: ("rulebook + Holden's HOLD lamp", "primary the rulebook on the lamp 55%, secondary Holden's face 30%, tertiary the envelopes 15%"),
+ 6: ("moving box + envelopes on the rulebook + nameplate", "primary the box and envelopes 50%, secondary the nameplate 25%, tertiary Holden 25%"),
+ 7: ("Holden + ribbon + MERITS gauge + egg timer", "primary Holden and the ribbon 55%, secondary the gauge 25%, tertiary the timer 20%"),
 }
-PARTS = {1: 46, 2: 44, 3: 42, 4: 44, 5: 46, 6: 44}
-KICKS = (13,)
-CAMERA = {1: "dollyThrough", 2: "riseWith", 3: "dollyThrough", 4: "truckAcross", 5: "static:locked low on the pad so the rulebook's fall is the only travel", 6: "dollyThrough"}
+PARTS = {1: 46, 2: 44, 3: 42, 4: 44, 5: 46, 6: 44, 7: 44}
+KICKS = (15,)
+CAMERA = {1: "dollyThrough", 2: "riseWith", 3: "static:flat top-down on the page so the printing list is the travel", 4: "truckAcross",
+          5: "static:locked low on the lamp so the rulebook's fall is the only travel", 6: "orbitReveal", 7: "dollyThrough"}
 
-PALETTE = ("Polar noon on the Slope: indigo dome #22345A, ice-aqua horizon #8FC9C3, lilac drifts #E2E6F4, beige plastic #D9C7A3 for Holden, "
-           "HOLD-lamp crimson #E23B2E alone, sodium yellow #F2B33D on reflectors, galvanized pipeline #7D8794, parchment #F4EDDC, rulebook navy #2F5C8A")
+PALETTE = ("Polar noon on the Slope: indigo dome #22345A, ice-aqua horizon #8FC9C3, twilight drifts #A9B6D6 lit #7E8BB4 deep #56628F, scoured gravel #5E5A55, "
+           "beige plastic #D9C7A3 for Holden, HOLD-lamp crimson #D8263A with a hot core #FFE3D6 alone, dull ochre reflectors #B8913A, galvanized pipeline #7D8794, "
+           "parchment #F4EDDC, pale ice dashes #DCEFF2, rulebook navy #2F5C8A")
 
 
 def BOARD_HEAD(b_at, end, ad, tr):
@@ -144,23 +162,23 @@ def BOARD_HEAD(b_at, end, ad, tr):
                  "frame1": "A dark blue frame where a red HOLD light snaps on, the camera pulling back to reveal Holden the beige desk phone on a snowy pad beside the Dalton Highway and the pipeline, its handset clamping a 50-YEAR LEASE scroll, the headline burned in",
                  "headline": "A 50-YEAR LEASE, ON HOLD", "motion_by_s": 0.2,
                  "loopback": "The last shot pushes into the red HOLD light until it fills the frame and blinks; frame 1 is that light snapping on in the dark, so the loop reads as the same light."},
-        "open_loop": {"plant_t": round(b_at(1) + 0.3, 3), "pay_t": b_at(16), "plant_glow_s": 0.5, "plant_sfx": "snap",
+        "open_loop": {"plant_t": round(b_at(1) + 0.3, 3), "pay_t": b_at(20), "plant_glow_s": 0.5, "plant_sfx": "snap",
                       "what": "On hold, so is it over, and who did it? Planted by the HOLD light snapping on over the lease; paid when the rule is shown to press hold and the ribbon reads NOT A DECISION ON THE MERITS over a MERITS gauge that never moved"},
         "throughline": {"object": "Holden's red HOLD light", "lands_in_button": "fills the frame and blinks at the button",
                         "states": [
                             {"at_s": b_at(1), "state": "T0 the HOLD light snaps on over the lease scroll"},
-                            {"at_s": b_at(13), "state": "T1 the rulebook lies on the HOLD button, the light glowing under it"},
-                            {"at_s": b_at(17), "state": "T2 the HOLD light fills the frame and blinks, still on"}]},
+                            {"at_s": b_at(4), "state": "T1 dark grey for the past, the November offer"}, {"at_s": b_at(15), "state": "T2 the rulebook lands on it and it snaps on red, held by the rule"},
+                            {"at_s": b_at(21), "state": "T3 the HOLD lamp fills the frame, still on"}]},
         "reveals": [
-            {"t": b_at(5), "type": "scale-pullback", "what": "the dashed plant inflates until it towers over the pipeline as the camera cranes up", "hold_s": 0.6}],
+            {"t": b_at(6), "type": "scale-pullback", "what": "the dashed plant inflates until it towers over the pipeline as the camera cranes up", "hold_s": 0.6}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 1, "offset": 0.0, "level": 1.05}, {"line": 2, "offset": 0.0, "level": 0.95},
             {"line": 3, "offset": 0.0, "level": 1.0}, {"line": 4, "offset": 0.0, "level": 0.9}, {"line": 5, "offset": 0.0, "level": 1.0}, {"line": 6, "offset": 0.0, "level": 0.9},
-            {"at_s": round(b_at(16) - 0.6, 3), "level": 0.35}, {"at_s": round(b_at(16) + 0.5, 3), "level": 1.0},
+            {"at_s": round(b_at(20) - 0.6, 3), "level": 0.35}, {"at_s": round(b_at(20) + 0.5, 3), "level": 1.0},
             {"from_end": 0.4, "level": 0.0}],
             "ambience": "wind",
-            "build_steps": 3, "dip_at": round(b_at(16) - 0.5, 3), "riser_at": round(b_at(12), 3), "silence_at": round(b_at(13) - 0.4, 3),
-            "payoff_at": b_at(16), "button_pattern": "callback", "interrupt_at": b_at(13), "extra_dips": []},
+            "build_steps": 3, "dip_at": round(b_at(20) - 0.5, 3), "riser_at": round(b_at(14), 3), "silence_at": round(b_at(15) - 0.4, 3),
+            "payoff_at": b_at(20), "button_pattern": "callback", "interrupt_at": b_at(15), "extra_dips": []},
     }
 
 
