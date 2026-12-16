@@ -1,0 +1,27 @@
+{
+  "run_date": "2026-12-16",
+  "locked_story": {
+    "headline": "DNR Commissioner John Crowther grants reconsideration of the 50-year STAK Energy North Slope data center lease (ADL 422741) on December 10th, three days into Governor Kreiss-Tomkins's term; the grant stays the lease, is not a decision on the merits, and gives STAK 30 days to respond. Follow-up to the 2026-11-12 film, whose reconsideration deadline was November 30th.",
+    "found_at_rung": "follow_up",
+    "primary_url": "https://anchoragepress.com/jkt-administration-says-its-reconsidering-land-lease-for-huge-north-slope-data-center-project/",
+    "second_source": "https://northern.org/news/press-release-alaska-dnr-grants-reconsideration-of-stak-energy-data-center-lease-automatically-staying-approval/",
+    "beat": "energy_data_centers"
+  },
+  "rungs": [
+    {"rung": "in_window_sweep", "attempted": true, "candidates_found": 9, "note": "4 researchers (science, government/energy/agency, defense/aviation/rural/health, wildcard/primary), 76 WebSearch calls (budgets nearly spent) plus about 200 uncapped fetches. All four called the week slow. agency-ai.json unreviewed empty, bills.json moved empty, coverage.json updates empty."},
+    {"rung": "outlet_index_sweep", "attempted": true, "candidates_found": 4, "note": "ADN, Alaska Public, Alaska's News Source, KTOO, KYUK, KUCB, KDLG, KFSK, News-Miner, Juneau Empire, Clarion, Alaska Beacon (403 on articles, read via ADN/KTOO/Chilkat Valley News republications), Anchorage Press, Mat-Su Sentinel, Must Read Alaska, Petroleum News, North of 60 Mining News read."},
+    {"rung": "primary_source_mining", "attempted": true, "candidates_found": 0, "note": "NSF awards API, arXiv API (Alaska + machine learning / deep learning / neural network), Federal Register, Alaska Online Public Notices RSS (100 notices December 7th to 15th): no in-window Alaska AI item."},
+    {"rung": "follow_up", "attempted": true, "candidates_found": 2, "note": "STAK lease stay (follow-up to 2026-11-12, LOCKED); AIDEA withdraws Houston land application (follow-up to the deck's 2026-12-10/11 telling, would need a story_guard override)."}
+  ],
+  "in_window_sweep": [
+    {"headline": "DNR stays the STAK Energy North Slope data center lease", "date": "2026-12-10", "verdict": "LOCKED, story_guard clear, dedupe FRESH on distinctive entities (the 11-12 film is 34 days back, outside the 30-day window), a decisive dated development with the stay letter quoted"},
+    {"headline": "AIDEA board withdraws the Houston land application (Resolution G26-17)", "date": "2026-12-15", "verdict": "runner-up: signed resolution read, but the deck told the Houston land 12-10 and 12-11, so a film would need a 7-day override, and the AI link is one of six use types"},
+    {"headline": "Fairbanks school district begins an AI policy", "date": "2026-12-14", "verdict": "rejected: story_guard REPEAT of the 12-10 Juneau schools AI scale story; single source, no hard numbers"},
+    {"headline": "SEAPA declines to sell hydropower to a 2 MW Petersburg data center; Petersburg moratorium passes", "date": "2026-12-15", "verdict": "rejected: Petersburg pause was the 12-08 film, no AI in the record, moratorium tally unsourced"},
+    {"headline": "State IRIS payment system offline after CGI cyberattack", "date": "2026-12-11", "verdict": "rejected: nobody attributes the attack to AI, the AI link is only an FBI warning in context"},
+    {"headline": "Former JBER soldier's AI child abuse image case sentencing set December 16th", "date": "2026-12-15", "verdict": "rejected: outcome not yet reported, single aggregator source for the date, somber subject unsuited to the format"},
+    {"headline": "GCI E-Rate school internet pricing investigation (ADN/ProPublica)", "date": "2026-12-15", "verdict": "rejected: no AI angle"},
+    {"headline": "NOAA experimental seasonal ocean forecast for the Gulf of Alaska", "date": "2026-12-07", "verdict": "rejected: physics model, no AI"},
+    {"headline": "AURORA-AI microgrid project with Cordova Electric (UAF INE)", "date": "undated", "verdict": "carried lead: genuine AI, page undated, worth a dated hook later"}
+  ]
+}
