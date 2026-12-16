@@ -4889,3 +4889,48 @@ dispatch_history:
     metaphor: a town's work as the hour cells on one time card, lifted out by a punch
       while the card stays; two rankings as two split-flap columns tied by a line;
       new demand as new cells poured into the holes
+- date: '2026-12-16'
+  topic: STAK North Slope lease offer on hold for reconsideration
+  slug: on-hold
+  key_entities:
+  - STAK Energy
+  - Alaska DNR
+  - John Crowther
+  - Northern Alaska Environmental Center
+  - Jonathan Kreiss-Tomkins
+  - North Slope
+  - Deadhorse
+  archetype: comedian
+  palette: 'Polar noon on the Slope: indigo dome #22345A, ice-aqua horizon #8FC9C3,
+    twilight drifts lit #A9B6D6 shade #7E8BB4 deep #'
+  voice: Sulafat
+  stance: curious
+  angle: On hold is not a verdict. On December 10th the state agreed to take a second
+    look at a 50-year North Slope lease offer before anything is signed or built,
+    the commissioner wrote that it decides nothing on the merits, and the decision
+    under review is the one that put artificial intelligence computing facilities
+    in writing as a use of state land.
+  hero: HoldPhone
+  cast:
+  - HoldPhone
+  - Rulebook
+  - Caribou
+  - MeritsGauge
+  - Desk
+  - Pipeline
+  composition:
+    pov: eye-level-immersive
+    motion_vector: radial-emanate
+    hero_treatment: single-organic-hero
+    layout: centered-hero-lowerthird
+    register: desk-phone-on-the-north-slope-tundra
+    palette: 'Polar noon on the Slope: indigo dome #22345A, ice-aqua horizon #8FC9C3,
+      twilight drifts lit #A9B6D6 shade #7E8BB4 deep #56628F, scoured gravel #5E5A55,
+      beige plastic #D9C7A3 for Holden, HOLD-lamp crimson #D8263A with a hot core
+      #FFE3D6 alone, dull ochre reflectors #B8913A, galvanized pipeline #7D8794, parchment
+      #F4EDDC, pale ice dashes #DCEFF2, rulebook navy #2F5C8A'
+    camera_strategy: pull-back-crane-then-locked-low
+    light_story: a blue polar-noon twilight with the sun under the horizon, one red
+      HOLD light as the only warm thing alive
+    metaphor: a lease decision as a desk phone on hold; the state rule as a rulebook
+      that falls on the HOLD button; the merits as a gauge whose needle never moved

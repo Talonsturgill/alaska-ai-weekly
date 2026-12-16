@@ -1,0 +1,12 @@
+{
+ "run_date": "2026-12-16",
+ "title": "On Hold",
+ "sources": [
+  {"id": "s1", "title": "Final Finding and Decision, ADL 422741, STAK Energy Corporation (Alaska DNR, November 10th, 2026)", "outlet": "Alaska Department of Natural Resources", "credit": "ALASKA DNR · ADL 422741 DECISION", "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165095", "claims": ["c6", "c7", "c8", "c9", "c10", "c11", "c12", "c16"]},
+  {"id": "s2", "title": "JKT administration says it's reconsidering land lease for huge North Slope data center project (December 11th, 2026)", "outlet": "Anchorage Press", "credit": "ANCHORAGE PRESS", "url": "https://anchoragepress.com/jkt-administration-says-its-reconsidering-land-lease-for-huge-north-slope-data-center-project/", "claims": ["c1", "c2", "c3", "c4", "c14", "c15", "c17"]},
+  {"id": "s3", "title": "Alaska DNR grants reconsideration of STAK Energy data center lease (press release, a requester)", "outlet": "Northern Alaska Environmental Center", "credit": "NORTHERN ALASKA ENVIRONMENTAL CENTER", "url": "https://northern.org/news/press-release-alaska-dnr-grants-reconsideration-of-stak-energy-data-center-lease-automatically-staying-approval/", "claims": ["c1", "c2", "c4", "c5"]},
+  {"id": "s4", "title": "11 AAC 02, Appeals and reconsideration (Alaska DNR)", "outlet": "Alaska Department of Natural Resources", "credit": "11 AAC 02.060", "url": "https://dnr.alaska.gov/mlw/pdf/DNR-11-AAC-02.pdf", "claims": ["c5"]},
+  {"id": "s5", "title": "Office of the Governor newsroom", "outlet": "Office of the Governor", "credit": "GOV.ALASKA.GOV", "url": "https://gov.alaska.gov/newsroom/", "claims": ["c13"]},
+  {"id": "s6", "title": "Alaska approves 50-year land lease for large natural gas-powered data center in the Arctic (November 12th, 2026)", "outlet": "Alaska Beacon via KNBA", "credit": "ALASKA BEACON", "url": "https://www.knba.org/news/2026-11-12/alaska-approves-50-year-land-lease-for-large-natural-gas-powered-data-center-in-the-arctic", "claims": ["c6", "c7", "c11", "c12"]}
+ ]
+}

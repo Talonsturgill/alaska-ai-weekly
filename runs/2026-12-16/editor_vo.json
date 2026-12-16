@@ -1,0 +1,18 @@
+{
+ "ship": true,
+ "round": 2,
+ "findings_round1": [
+  {
+   "line": 2,
+   "risk": "'The lease lists' implies an existing lease, breaks c6; the decision lists the uses (c10)",
+   "fix": "Nothing's built. The decision lists data centers, cloud computing and A I computing facilities as uses.",
+   "applied": true
+  }
+ ],
+ "findings": [],
+ "wording_waivers": {
+  "c14": "line 5 cites c14 for adjacency only; the holdover fact is on screen (SAME COMMISSIONER), nothing about it is spoken"
+ },
+ "script_sha256": "29b41b8d70aa283ee59378abe0acf4e93c25e88788b119d65d25b17ae2fe7de9",
+ "claims_sha256": "11365128a3f073de6c13487d27385201eb5140a463c338f09203f462889f1407"
+}

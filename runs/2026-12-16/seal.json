@@ -1,0 +1,16 @@
+{
+  "sealed_at": "2026-12-16T07:04:10Z",
+  "edition": "2026-12-16",
+  "median": 7.39,
+  "judges": [
+    7.39,
+    7.53,
+    7.3
+  ],
+  "released_at_cap": null,
+  "artifacts": {
+    "dispatch_master.mp4": "36dba3cac65818dafea2fd4b3dad16e5e84934bc20213425db82c91b77e0b7f3",
+    "dispatch_square.mp4": "a3dd22b7715cea6bc249da930d81d23c9e90143748861c1f26efe9baf46f561f",
+    "dispatch_master_720.mp4": "c04b89a14c9840e4f94fff3d8bd46b5ca49980b2454a75b7748bc1cfa9135078"
+  }
+}

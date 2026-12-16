@@ -1,0 +1,240 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.5,
+   "Illustration craft & detail": 7.1,
+   "Motion & animation craft": 6.9,
+   "Composition & staging": 6.7,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.3,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.3,
+   "Alaska authenticity & cultural respect": 8.2,
+   "Writing & post quality": 8.0
+  },
+  "weighted_total": 7.39,
+  "hard_blockers": [],
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "25.6",
+    "shot": 4,
+    "axis": "Composition & staging",
+    "defect": "RECONSIDER card near the right edge, crosses the lamp arm",
+    "fix": "inside a 60 px margin"
+   },
+   {
+    "t": "22.8-24.9",
+    "shot": 4,
+    "axis": "Typography & captions",
+    "defect": "RESOURCES COMMISSIONER plate over the stamp body",
+    "fix": "move the stamp clear"
+   },
+   {
+    "t": "17.7-19.0",
+    "shot": 3,
+    "axis": "Typography & captions",
+    "defect": "pointer tip over AR of ARTIFICIAL; dashed outline through NOVEMBER",
+    "fix": "tip in the margin; clip below the rule"
+   },
+   {
+    "t": "29.6-33.0",
+    "shot": 5,
+    "axis": "Motion & animation craft",
+    "defect": "book lies across the keypad; Holden doesn't recoil",
+    "fix": "land beside him; recoil and settle"
+   },
+   {
+    "t": "all",
+    "shot": 0,
+    "axis": "Composition & staging",
+    "defect": "empty top 22 percent of sky",
+    "fix": "lift the horizon about 150 px"
+   },
+   {
+    "t": "33.5-38.0",
+    "shot": 6,
+    "axis": "Composition & staging",
+    "defect": "two COMMISSIONER plates",
+    "fix": "hide the desk plate"
+   },
+   {
+    "t": "29.6",
+    "shot": 5,
+    "axis": "Illustration craft & detail",
+    "defect": "envelopes float with no contact shadow",
+    "fix": "perch with a contact shadow"
+   },
+   {
+    "t": "41.4",
+    "shot": 7,
+    "axis": "Illustration craft & detail",
+    "defect": "timer hand through the S of STAK",
+    "fix": "shorten the hand"
+   }
+  ]
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.6,
+   "Illustration craft & detail": 7.4,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 7.2,
+   "Color & grade": 7.4,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.4,
+   "VO\u2013illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.6,
+   "Alaska authenticity & cultural respect": 7.8,
+   "Writing & post quality": 8.2
+  },
+  "weighted_total": 7.53,
+  "hard_blockers": [],
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "25.0-25.9",
+    "shot": 4,
+    "axis": "Motion & animation craft",
+    "defect": "date stamp handle parked, never lands",
+    "fix": "performed stamp with anticipation and overshoot"
+   },
+   {
+    "t": "19.5-27.4",
+    "shot": 4,
+    "axis": "Motion & animation craft",
+    "defect": "no stride cycle; desk no idle life",
+    "fix": "walk cycle; lamp-neck sway"
+   },
+   {
+    "t": "12.5-19.1",
+    "shot": 3,
+    "axis": "Composition & staging",
+    "defect": "page in the lower two thirds, empty top third",
+    "fix": "push in so the page fills the upper frame"
+   },
+   {
+    "t": "25.6",
+    "shot": 4,
+    "axis": "Composition & staging",
+    "defect": "RECONSIDER card off the right edge; date twice",
+    "fix": "inside the safe area; one date"
+   },
+   {
+    "t": "21.7-27.0",
+    "shot": 4,
+    "axis": "Illustration craft & detail",
+    "defect": "fold lines strike through REQUEST; flat desk and envelopes",
+    "fix": "label patch above the folds; grain, rim, AO"
+   },
+   {
+    "t": "29.6",
+    "shot": 5,
+    "axis": "Composition & staging",
+    "defect": "book across Holden's mouth with a glare ellipse; pale dome unidentified",
+    "fix": "book on the gravel beside him; define the drift"
+   },
+   {
+    "t": "36.1-37.9",
+    "shot": 6,
+    "axis": "Color & grade",
+    "defect": "ghosted double nameplate and scan bars read as a glitch",
+    "fix": "resolve to one plate in 4 to 6 frames"
+   },
+   {
+    "t": "0-41",
+    "shot": "all",
+    "axis": "Typography & captions",
+    "defect": "no Fraunces display moment",
+    "fix": "hook title and payoff quote in Fraunces"
+   }
+  ]
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 6.8,
+   "Color & grade": 7.0,
+   "Typography & captions": 7.6,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.6,
+   "Alaska authenticity & cultural respect": 7.3,
+   "Writing & post quality": 8.0
+  },
+  "weighted_total": 7.3,
+  "hard_blockers": [],
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "33.5-37.4",
+    "shot": 6,
+    "axis": "Composition & staging",
+    "defect": "two COMMISSIONER nameplates in frame; foreground plate overlaps the phone base; book covers Holden's eye",
+    "fix": "one nameplate; desk right; book clear of the eyes"
+   },
+   {
+    "t": "all",
+    "shot": "1,4,5,6,7",
+    "axis": "Alaska authenticity & cultural respect",
+    "defect": "mid-blue ground with horizontal streaks reads as water; pipeline reads as guardrail",
+    "fix": "lighter snow ground with sastrugi; zigzag pipeline on paired VSMs"
+   },
+   {
+    "t": "19.5-21.7",
+    "shot": 4,
+    "axis": "Motion & animation craft",
+    "defect": "envelopes slide as rigid sprites",
+    "fix": "two-pose walk cycle, bob, lean"
+   },
+   {
+    "t": "25.6-26.9",
+    "shot": 4,
+    "axis": "Composition & staging",
+    "defect": "DECEMBER 10TH \u00b7 RECONSIDER card off the right edge; left envelope cut; date repeated",
+    "fix": "desk cluster left; header AGREED TO RECONSIDER"
+   },
+   {
+    "t": "all",
+    "shot": "all",
+    "axis": "Composition & staging",
+    "defect": "top 22-25 percent empty sky",
+    "fix": "raise the horizon or add faint aurora"
+   },
+   {
+    "t": "13.8-19.0",
+    "shot": 3,
+    "axis": "Illustration craft & detail",
+    "defect": "dashed sketch crosses the header date; page flat",
+    "fix": "sketch below the rule; page shadow and curl"
+   },
+   {
+    "t": "36.2-37.1",
+    "shot": 6,
+    "axis": "Color & grade",
+    "defect": "aqua rewind muddy",
+    "fix": "3 to 4 frames of tint, then the full grade"
+   },
+   {
+    "t": "41.4-42.4",
+    "shot": 7,
+    "axis": "Typography & captions",
+    "defect": "30 DAYS unvoiced",
+    "fix": "time the plate to the timer's first tick"
+   }
+  ]
+ },
+ "named_open_defects": [
+  "two commissioner nameplates in S6",
+  "S4 RECONSIDER card near the right edge and the plate over the stamp",
+  "S5 book across the keypad",
+  "empty top sky band",
+  "flat desk and envelopes",
+  "S3 pointer over AR",
+  "timer hand through STAK",
+  "ground reads as water to one seat"
+ ]
+}

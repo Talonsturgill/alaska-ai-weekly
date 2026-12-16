@@ -1,0 +1,70 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "A fifty year North Slope lease is on hold, which isn't a no.",
+   "claims": [
+    "c6",
+    "c5",
+    "c3"
+   ]
+  },
+  {
+   "idx": 1,
+   "text": "The state decided to offer STAK Energy seven hundred fifteen acres for a gas plant of up to three gigawatts.",
+   "claims": [
+    "c6",
+    "c7",
+    "c9"
+   ]
+  },
+  {
+   "idx": 2,
+   "text": "Nothing's built. The decision lists data centers, cloud computing and A I computing facilities as uses.",
+   "claims": [
+    "c16",
+    "c10"
+   ]
+  },
+  {
+   "idx": 3,
+   "text": "After two requests, one from a conservation group, Alaska's resources commissioner agreed on December tenth to reconsider.",
+   "claims": [
+    "c2",
+    "c1"
+   ]
+  },
+  {
+   "idx": 4,
+   "text": "Who pressed hold? A state rule, because a timely request holds the decision.",
+   "claims": [
+    "c5"
+   ]
+  },
+  {
+   "idx": 5,
+   "text": "A new governor took office three days earlier, but the requests came first.",
+   "claims": [
+    "c13",
+    "c14"
+   ]
+  },
+  {
+   "idx": 6,
+   "text": "The commissioner wrote it's not a decision on the merits.",
+   "claims": [
+    "c3"
+   ]
+  }
+ ],
+ "caption_fixups": {
+  "fifty year": "50-year",
+  "seven hundred fifteen": "715",
+  "three gigawatts": "3 gigawatts",
+  "A I": "AI",
+  "December tenth": "December 10th"
+ },
+ "caption_quotes": [
+  "not a decision on the merits"
+ ]
+}
