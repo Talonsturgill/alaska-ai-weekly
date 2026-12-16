@@ -112,6 +112,7 @@ _TEXTURE = {"whoosh", "paper", "chain", "creak", "riser"}
 sys.path.insert(0, HERE)
 from sfx_names import FAM as _FAM, BY_NAME as _BY_NAME, ALT as _ALT, CYCLE as _CYCLE  # noqa: E402
 from sfx_names import kinds_by_beat as _kinds_and_unknown, unknown_report, names_for_kind, class_conflicts  # noqa: E402
+from sfx_names import recasts as _recasts, recast_report  # noqa: E402
 
 
 def _beat_onset(beat):
@@ -147,6 +148,10 @@ def kinds_by_beat(beats, riser_beat):
 UNKNOWN_SFX = []
 RISER_BEAT = riser_beat_id(_board)
 _KIND_BY_BEAT = kinds_by_beat(_board["beats"], RISER_BEAT)
+# Known names the walk played as another kind (machine pass 2026-12-16, sfx-kind-drift): printed
+# with the mix and written into sfx_events.json, so a reviewer who hears a boom on a slide can see
+# it was a recast and which neighbour caused it.
+RECASTS = _recasts(_board["beats"], RISER_BEAT)
 _PERFORMANCE = [
     (_KIND_BY_BEAT[b["id"]], "hero" if _KIND_BY_BEAT[b["id"]] in _HERO else "texture" if _KIND_BY_BEAT[b["id"]] in _TEXTURE else "standard", 0.0, b["shows"][:70])  # label-only
     for b in _board["beats"]
@@ -868,6 +873,8 @@ def main():
         raise SystemExit(f"SFX SCHEDULE: {len(EVENTS)} events but {len(EVENT_LABELS)} labels")
     for line in unknown_report(UNKNOWN_SFX):
         print("dispatch_mix: NOTE " + line)
+    for line in recast_report(RECASTS):
+        print("dispatch_mix: NOTE " + line)
     for bid, nm in class_conflicts(_board["beats"]):
         print(f"dispatch_mix: NOTE beat {bid} names the animal sound '{nm}' but declares sfx_class object, "
               f"so it plays an object kind (scripts/sfx_names.py KIND_CLASS).")
@@ -901,6 +908,8 @@ def main():
             "kinds": sorted({k for _, k, _, _ in EVENTS}),
             "note": ("written by dispatch_mix.py at mix time from the schedule it performed. "
                      "One entry per motivated hit: t seconds, kind, loudness class, stereo pan."),
+            "recast": [{"beat": r["id"], "board_name": r["name"], "asked": r["asked"], "played": r["played"],
+                        "why": r["why"]} for r in RECASTS],
             "events": [{"t": t, "kind": k, "class": c, "pan": p, "label": EVENT_LABELS[i],
                         **event_timing(i, t)}
                        for i, (t, k, c, p) in enumerate(EVENTS)],

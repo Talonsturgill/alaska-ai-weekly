@@ -4274,3 +4274,10 @@ Digest: 13 films, 39 judge cards, Motion the lowest axis on 31. Shipped: Modelle
 Shipped: a follow-up on the 11-12 film. HOLDEN, a net-new faced desk phone (lib/holdphone.tsx), on hold beside the Dalton; the lamp is dark for the past and switched on by a falling rulebook (11 AAC 02.060); the decision page shows the lease's own list of uses with AI computing one line among data centers and cloud computing. Voice 40.9 s (Gemini, Sulafat). Panel round 1 j1 7.39; round 2 full panel 7.39, 7.53, 7.30, median 7.39, ship gate PASS. Caption at the 5-round cap, round 3 text 7.58 (below 8.5, no hard fails).
 In-run fixes: an invented page heading (AUTHORIZED PURPOSE) caught by the film editor as a hard blocker and replaced with source wording; the unlit lamp moved from dark red to grey; the snowbank moved behind the hero; four standard entries (unlit emissives, facsimile wording, back-slot set pieces, Rulebook title size, shadow on parchment).
 Queued: panel-art-flat-props (repeat 1), heldtravel-shadow-on-parchment, rulebook-title-size, sfx-kind-drift, documentcloud-fetch-blocked.
+
+## 2026-12-16 weekly machine pass (after "On Hold")
+Digest: 10 films, 30 judge cards, Motion the lowest axis on 22 and Composition on 11. Shipped:
+- Engine advance: lib/dialgauge.tsx DialGauge, a dial with a printed scale and one angle law for needle and scale (panel-art-flat-props, repeat 1; 12-11's "gauge has no scale" and "needle at about two thirds under 76%"). Look-dev DialGaugeLook, proof tests/dialgauge_scale.ts.
+- Rulebook titleFit="wrap" and a plate_scale_check failure for a lib Rulebook title under 14 px (rulebook-title-size; 12-16's 6 px title).
+- sfx recasts are named at Gate 0A, in the mix and in sfx_events.json (sfx-kind-drift). The walk was measured and left alone: a nearer recast fails the palette floor on 4 to 29 of 62 shipped boards.
+Left queued: the Chugach skyline per pane, a modelled desk and envelope with a finish-parity lint, the pale-page case for HeldTravel. Reported to alaskaaicarousels: the Bluesky false repeat in story_guard.py. Owner choice: whether the routine may fetch DocumentCloud's PDF host.
