@@ -10,7 +10,8 @@
    "accent": "the HOLD lamp alone as an emissive stack: hot core #FFE3D6, crimson body #D8263A, outer bloom at 1.2x Holden's width in wides; at least 4 percent of frame width in portraits",
    "secondary": "dull ochre reflectors #B8913A that glint red when the lamp flares; pipeline #7D8794; parchment #F4EDDC with ink #1C2433; rulebook navy #2F5C8A with a parchment page block on three sides and ochre spine lettering; dashed plant pale ice #DCEFF2, 5 px, 22 on 14 off, no ink, a 7 percent ice fill",
    "shadow": "ink #1C2433 lines everywhere, cast shadows indigo #3A4670 at 35 percent",
-   "plates": "one plate system: parchment card, ink type, one weight; NOT BUILT is ink on parchment, never red"
+   "plates": "one plate system: parchment card, ink type, one weight; NOT BUILT is ink on parchment, never red",
+   "props": "MERITS gauge parchment face, ink ticks, YES and NO in ink, ochre bezel; moving box cool kraft #8E8676 with ink type; pennant rulebook navy; egg timer parchment with ink; rulebook spine lettering cream with ochre rules; no red or green on any prop"
   },
   "mood": "a calm, slightly comic blue twilight: nobody is angry, everyone is waiting",
   "divergence": "12-12 was a bright snowy midday harbour in snow white, manila and signal orange; 12-11 butter plaster interior with cobalt; 11-12 (this same lease) a rose-line dusk dome with lime flagging. This film is a polar-noon indigo twilight with one red light, no rose, no orange, no manila.",
@@ -30,11 +31,13 @@
    "S5": "low close, lamp dark then flaring to 130 percent and settling, the book's underside lit red",
    "S6": "eye height two-up, lamp on, rewind desaturated aqua",
    "S7": "eye height close, lamp on, non-emissive values down 12 percent"
-  }
+  },
+  "s6_rewind": "an aqua duotone over the rewound frame; in the rewound past the lamp is dark grey and the rulebook back on the berm under the envelopes; the present returns on the hard cut to S7 with the book resting on the lit lamp"
  },
  "shape_language": {
   "contrast": "Holden soft: corner radius at least 18 percent of body height, pillow-bevelled top, round keys, coiled cord. The state hard: rulebook zero corner radius, dead-straight spine, flat slit eyes, no squash on the book (Holden and the snow squash under it); paper, nameplate and pipeline keep 90 degree corners; envelope legs thin straight sticks. The plant is the only un-inked thing: a dashed outline drawn by Holden's own cord.",
-  "why": "waiting is soft, the rule is hard, the plant is hypothetical"
+  "why": "waiting is soft, the rule is hard, the plant is hypothetical",
+  "dashed_plant_on_paper": "on the S3 page the plant sketch keeps the 22 on 14 off rhythm in rulebook navy at 2 px, no fill; NOT BUILT solid ink over it"
  },
  "casting": {
   "hero": {
@@ -54,11 +57,6 @@
     "why": "the two requests, given walking legs in the episode"
    },
    {
-    "asset": "Caribou",
-    "from": "lib/fauna.tsx",
-    "why": "one caribou on the horizon, the North Slope's witness, lifts its head at the rulebook's thud"
-   },
-   {
     "asset": "Stamp / StrikeProp",
     "from": "lib/kit.tsx, lib/figureidle.tsx",
     "why": "NOT BUILT and DECEMBER 10TH stamps that land"
@@ -71,7 +69,7 @@
    {
     "asset": "Caribou",
     "from": "lib/fauna.tsx",
-    "why": "a cow (no antlers in December) as an ink silhouette at least 70 px tall on the aqua horizon band, planted in S2 as the plant's scale, lifting its head at the S5 thud"
+    "why": "a cow with her small winter antlers (cows keep them through winter; bulls have dropped theirs), an ink silhouette at least 70 px tall on the aqua horizon band, planted in S2 as the plant's scale, head down by 12 s, on the horizon at frame right in S5 lifting her head 6 frames after the thud"
    }
   ],
   "episode_local": "the scroll, the dashed plant, the receipt, the nameplate desk and lamp, the moving box, the hard hat, the MERITS gauge, the egg timer, the road sign, the pipeline and reflector posts",
@@ -89,12 +87,14 @@
   "blur": "180-degree motion blur on the rulebook fall, the envelope walk-in and the receipt chatter"
  },
  "composition": {
-  "focal_hierarchy": "Holden first (the HOLD light is the brightest point in every frame), then the object acting on him, then the North Slope set",
+  "focal_hierarchy": "when lit (S1, S5 from 29.45 s, S6 present, S7) the lamp is the brightest point and breathes 70 to 100 percent; when dark (S2, S4, S5 before 29.45 s, the S6 rewind) it is flat grey, non-emissive, and the brightest point is the object acting",
   "negative_space": "the indigo sky above the horizon carries the headline and plates; the snow plain below the caption bar carries Holden's pad edge, the cord coils and snow lumps so the lower third is never dead",
   "safe_area": "9:16 master graded; Holden, the HOLD light and every plate inside y 420 to 1500 for the derived square; the sky above 420 holds the pipeline and the ridge, never a plate the square needs",
   "signature_shot": "S5 (27.4 to 33.5 s): the snow stops, every object looks, the envelopes' weight tips the rulebook onto the lower edge of the dark HOLD lamp leaving most of the lens visible, the lamp flares on red and lights the book's underside and Holden's crossed eyes; that frame is the poster",
-  "s5_hierarchy": "from the look-around to the thud all idle life freezes except Holden's eyes and the lamp"
+  "s5_hierarchy": "from the look-around to the thud all idle life freezes except Holden's eyes and the lamp",
+  "plates": "parchment card, ink type, plate band in the sky; in S3 the page text is diegetic and the DNR DECISION chip is ink with parchment type; S3 highlight is ice-aqua #8FC9C3 behind ink, never red; the pointer is ochre",
+  "ground_plan": "road frame left, plowed berm between road and pad above Holden's lamp side, rulebook on the berm crest; toy scale: Holden about 2x a reflector post, rulebook 0.6x Holden's width, envelopes 0.35x; the cow is true scale on the horizon"
  },
  "craft_advance": "HoldPhone as a reusable lib hero with a driven light, handset lift, cord sway, emotions and objectAct cues; nothing else this run",
- "revision": 2
+ "revision": 3
 }
