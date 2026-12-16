@@ -1,19 +1,34 @@
 {
  "last_pass": {
-  "date": "2026-12-12",
+  "date": "2026-12-16",
   "shipped": [
-   "soundcheck-heard-map-place-names: vo_soundcheck --suggest-heard proposes heard forms for the script's own proper nouns (12-12 take, Juneau->juno, WER 0.084 to 0.047), self-test extended",
-   "panel-card-shape: panel_ledger normalize() reads axis_scores as axes, derives ship from the bar when absent, and re-recording an identical card no longer refuses; hermetic --self-test",
-   "faced-prop-label-collision: label_footprint 'struck' FAIL for a label crossed by its own component's strokes (reproduces 12-12 cut 1 at 34 to 36 percent, shipped Ep1212 clean); fixture cases added"
+   "panel-art-flat-props, partly (engine advance): lib/dialgauge.tsx DialGauge with a printed scale and one angle law for needle, ticks and numerals; DialGaugeLook stand",
+   "rulebook-title-size: Rulebook titleFit wraps a title to two lines, plate_scale_check fails a Rulebook title under 14 px (Ep1216 measured at 2 hits)",
+   "sfx-kind-drift (reporting half): sfx_names names every recast at Gate 0A, in the mix and in sfx_events"
   ],
   "not_done": [
-   "vo-take-runtime-variance (measured, already in place)",
-   "per-run-tables-from-board (not reached)",
-   "other repeat offenders left open to keep the pass small"
+   "story-guard-false-repeat-bluesky (shared story_guard.py, escalated to alaskaaicarousels)",
+   "documentcloud-fetch-blocked (owner choice on the routine allowlist)",
+   "heldtravel-shadow-on-parchment (not reached)",
+   "panel-art-flat-props rest (Chugach panes, modelled desk and envelope, finish-parity lint)",
+   "sfx-kind-drift walk change (measured, would break the palette floor on 4 to 29 boards)"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-12",
+   "shipped": [
+    "soundcheck-heard-map-place-names: vo_soundcheck --suggest-heard proposes heard forms for the script's own proper nouns (12-12 take, Juneau->juno, WER 0.084 to 0.047), self-test extended",
+    "panel-card-shape: panel_ledger normalize() reads axis_scores as axes, derives ship from the bar when absent, and re-recording an identical card no longer refuses; hermetic --self-test",
+    "faced-prop-label-collision: label_footprint 'struck' FAIL for a label crossed by its own component's strokes (reproduces 12-12 cut 1 at 34 to 36 percent, shipped Ep1212 clean); fixture cases added"
+   ],
+   "left_queued": [
+    "vo-take-runtime-variance (measured, already in place)",
+    "per-run-tables-from-board (not reached)",
+    "other repeat offenders left open to keep the pass small"
+   ]
+  },
   {
    "date": "2026-12-11",
    "shipped": [
