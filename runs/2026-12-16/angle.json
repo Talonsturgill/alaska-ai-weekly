@@ -1,0 +1,19 @@
+{
+  "thesis": "On hold is not a verdict. On December 10th the state agreed to take a second look at a 50-year North Slope lease offer before anything is signed or built, the commissioner wrote that it decides nothing on the merits, and the decision under review is the one that put artificial intelligence computing facilities in writing as a use of state land.",
+  "falsifiability": "False if the December 10th letter decides the merits or orders a discretionary stay (c3, c5 say no), if the lease was already signed or anything built (c6, c16 say no), or if the decision's purpose clause does not list artificial intelligence computing facilities (c10 says it does).",
+  "one_point": "The lease is on hold under the state's own rule, and the state says in writing that this is not a decision on the merits.",
+  "proof_fact": "c3",
+  "supporting_facts": ["c1 and c2 (two requests, reconsideration granted December 10th)", "c5 (a timely request holds the decision by rule)", "c10 (the November 10th decision lists artificial intelligence computing facilities among the uses)", "c6, c7, c9 (a 50-year offer, 715 acres, up to 3 gigawatts)", "c4 (STAK has 30 days to answer)"],
+  "fair_counterpoint": "The hold came three days after a governor who pledged as a candidate to block new data centers took office (c13, c17), so it can read as politics. It isn't shown to be: the requests came first and the commissioner is a holdover (c14), the hold is by rule (c5), and STAK says it respects the process (c15). Drawn as one beat, stated once, with no causation.",
+  "valence": "curious",
+  "valence_defense": "Nothing was won or lost (c3). Local concern is legitimate (1,205 comments, c12, never called objections) and the Alaska-wins case is still open (off the Railbelt, c11; the state keeps review, c16).",
+  "who_it_serves": "Alaskans who saw on-hold headlines and need the real status; legislators about to write data center rules; North Slope residents; STAK and anyone weighing the project. It also corrects this channel's November 12th line that the state never said AI: the preliminary notice didn't, the final decision does.",
+  "peg": "December 10th grant of reconsideration (Anchorage Press, December 11th)",
+  "wording_rules": ["agreed to reconsider, never reversed, blocked, killed or cancelled", "on hold under state rules, never the commissioner ordered a stay", "the decision lists AI computing as one use beside data centers and cloud computing, never AI training or a customer", "up to 3 gigawatts, would, nothing built", "1,205 comments, never objections", "no calendar deadline for the 30 days", "never the governor ordered or caused it, never Crowther signed it"],
+  "cross_challenge": "Process lens (analyst 1) said politics turns a three-day sequence into a cause and the AI lens makes a follow-up about our own old line; AI lens (analyst 2) said process alone is generic and never says what is reviewed; stakes lens (analyst 3) said process is accurate but inert and AI overweights one phrase. Synthesis: process carries the one point (c3), the AI clause is the one fact that says what is under review (c10, one beat), stakes supply the close and the size (c6, c9), politics is the fair case stated once.",
+  "closing_question": "Before Alaska signs a fifty year lease of state land for computing, what should it ask for in return?",
+  "runner_up_angles": [
+    {"angle": "AI on the lease as the frame (analyst 2)", "lost_because": "one phrase on a list carries a whole film and pushes toward customer and training claims the fact-check cut; kept as one beat"},
+    {"angle": "The handoff and the stakes (analyst 3)", "lost_because": "it can't quantify the gain side (cost, jobs and rent were cut) and sits close to the governor-caused-it line; kept for the close"}
+  ]
+}

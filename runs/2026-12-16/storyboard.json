@@ -1,0 +1,1000 @@
+{
+  "run_date": "2026-12-16",
+  "slug": "on-hold",
+  "title": "On Hold",
+  "concept": "On December 10th Alaska's natural resources commissioner agreed to reconsider the November 10th decision to offer STAK Energy a 50-year lease of about 715 acres, 26 miles south of Deadhorse, for a gas power plant of up to 3 gigawatts off the Railbelt; the decision's purpose clause lists artificial intelligence computing facilities among the uses beside hyperscale data centers and cloud computing. Under 11 AAC 02.060 a timely request holds the decision during review; the commissioner wrote that granting the requests is not a decision on the merits; STAK has 30 days to respond. Drawn as HOLDEN, a beige state desk phone with a red HOLD light, on a snowy pad by the Dalton: the scroll is an OFFER with an empty signature line, the plant is a dashed outline stamped NOT BUILT, the uses print on a receipt, two walking envelopes bring the requests, a faceless COMMISSIONER desk stamps RECONSIDER, and when everyone asks who pressed hold a state rulebook falls on the button with no hand in frame. The new governor arrives as a moving box after the requests (a rewind shows them filed first), and the turn is a MERITS gauge whose needle never moved. No person drawn, no map, never blocked, reversed or cancelled, never the governor's doing, never AI training or a customer.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 47.25,
+  "fingerprint": {
+    "pov": "eye-level-immersive",
+    "motion_vector": "radial-emanate",
+    "hero_treatment": "single-organic-hero",
+    "layout": "centered-hero-lowerthird",
+    "register": "desk-phone-on-the-north-slope-tundra",
+    "palette": "Polar noon on the Slope: indigo dome #22345A, ice-aqua horizon #8FC9C3, lilac drifts #E2E6F4, beige plastic #D9C7A3 for Holden, HOLD-lamp crimson #E23B2E alone, sodium yellow #F2B33D on reflectors, galvanized pipeline #7D8794, parchment #F4EDDC, rulebook navy #2F5C8A",
+    "camera_strategy": "pull-back-crane-then-locked-low",
+    "light_story": "a blue polar-noon twilight with the sun under the horizon, one red HOLD light as the only warm thing alive",
+    "metaphor": "a lease decision as a desk phone on hold; the state rule as a rulebook that falls on the HOLD button; the merits as a gauge whose needle never moved"
+  },
+  "signature_shot": 5,
+  "palette": "Polar noon on the Slope: indigo dome #22345A, ice-aqua horizon #8FC9C3, lilac drifts #E2E6F4, beige plastic #D9C7A3 for Holden, HOLD-lamp crimson #E23B2E alone, sodium yellow #F2B33D on reflectors, galvanized pipeline #7D8794, parchment #F4EDDC, rulebook navy #2F5C8A",
+  "divergence_note": "Against the last films: 12-12 a bright snowy midday harbour dock in white, manila and orange with a time card; 12-11 a butter-plaster university hall with a cobalt door; 11-12 (this same lease) a rose-line dusk dome with a survey stake, a raven and a clothesline, static lock. This film is a blue polar-noon twilight on the open North Slope with one red light, a faced desk phone, a pull-back and crane camera. Honest overlap: same lease and same place as 11-12, a follow-up on a new development 34 days later.",
+  "treatment": {
+    "title": "On Hold",
+    "summary": "HOLDEN, a chunky beige state-office desk phone with a face (two round line-button eyes with lids, a dial-pad mouth, a fat red HOLD light for a nose, the handset as a flat-top hairline) sits on a snow-packed gravel pad beside the Dalton Highway on the North Slope's flat winter coastal plain, the trans-Alaska pipeline zigzagging on its supports behind, yellow highway reflector posts, a DEADHORSE 26 MI road sign. Its handset clamps a long paper scroll printed 50-YEAR LEASE \u00b7 OFFER with an empty signature line. S1: the red HOLD light snaps on in the dark, the camera pulls back, the headline lands. S2: the scroll unrolls along the Dalton, Holden's curly cord fences a staked rectangle 715 ACRES, a dashed blueprint ghost of a gas plant inflates behind it to UP TO 3 GIGAWATTS and takes a NOT BUILT stamp. S3: a receipt chatters out of Holden's side listing HYPERSCALE DATA CENTERS, CLOUD COMPUTING FACILITIES and ARTIFICIAL INTELLIGENCE COMPUTING FACILITIES, all three lit as one list. S4: two envelopes on little legs walk up the Dalton to Holden, a faceless desk with a COMMISSIONER nameplate and a nodding lamp stamps DECEMBER 10TH \u00b7 RECONSIDER; on 'who pressed hold' every object looks at the others and a fat state rulebook 11 AAC 02.060 tips off a snow shelf and lands on the HOLD button, no hand in frame. S5 (fair case): a moving box NEW GOVERNOR \u00b7 DECEMBER 7TH slides in with a CAMPAIGN PLEDGE pennant, a one second rewind shows the two envelopes already on the pad (FILED FIRST), the nameplate flips SAME COMMISSIONER, a STAK hard hat tips with WE RESPECT IT. S6 (turn and button): Holden lifts the handset a crack and a ribbon reads NOT A DECISION ON THE MERITS; beside him a MERITS gauge (YES left, NO right) whose needle has sat dead centre all film; an egg timer 30 DAYS TO RESPOND; push into the HOLD light, it blinks, loop to frame 1.",
+    "judge_reasoning": " Judge reasoning: A is the only pitch that plants the promise (on hold), times the rehook inside the window and answers it with the one point (a state rule held it), then pays off on the state's own written words. Its fair case draws the new governor as a moving box, the requests filed first and SAME COMMISSIONER, with no arrow. The hero is cheap to draw and fresh against the stake, raven, time card and door. B's switch reads as power cut and its rehook answer goes past the claims; C's rehook lands at about 21 s and its cutaway eats the day; D makes the governor the"
+  },
+  "angle": {
+    "thesis": "On hold is not a verdict. On December 10th the state agreed to take a second look at a 50-year North Slope lease offer before anything is signed or built, the commissioner wrote that it decides nothing on the merits, and the decision under review is the one that put artificial intelligence computing facilities in writing as a use of state land.",
+    "falsifiability": "False if the December 10th letter decides the merits or orders a discretionary stay (c3, c5 say no), if the lease was already signed or anything built (c6, c16 say no), or if the decision's purpose clause does not list artificial intelligence computing facilities (c10 says it does).",
+    "one_point": "The lease is on hold under the state's own rule, and the state says in writing that this is not a decision on the merits.",
+    "proof_fact": "c3",
+    "supporting_facts": [
+      "c1 and c2 (two requests, reconsideration granted December 10th)",
+      "c5 (a timely request holds the decision by rule)",
+      "c10 (the November 10th decision lists artificial intelligence computing facilities among the uses)",
+      "c6, c7, c9 (a 50-year offer, 715 acres, up to 3 gigawatts)",
+      "c4 (STAK has 30 days to answer)"
+    ],
+    "fair_counterpoint": "The hold came three days after a governor who pledged as a candidate to block new data centers took office (c13, c17), so it can read as politics. It isn't shown to be: the requests came first and the commissioner is a holdover (c14), the hold is by rule (c5), and STAK says it respects the process (c15). Drawn as one beat, stated once, with no causation.",
+    "valence": "curious",
+    "valence_defense": "Nothing was won or lost (c3). Local concern is legitimate (1,205 comments, c12, never called objections) and the Alaska-wins case is still open (off the Railbelt, c11; the state keeps review, c16).",
+    "who_it_serves": "Alaskans who saw on-hold headlines and need the real status; legislators about to write data center rules; North Slope residents; STAK and anyone weighing the project. It also corrects this channel's November 12th line that the state never said AI: the preliminary notice didn't, the final decision does.",
+    "peg": "December 10th grant of reconsideration (Anchorage Press, December 11th)",
+    "wording_rules": [
+      "agreed to reconsider, never reversed, blocked, killed or cancelled",
+      "on hold under state rules, never the commissioner ordered a stay",
+      "the decision lists AI computing as one use beside data centers and cloud computing, never AI training or a customer",
+      "up to 3 gigawatts, would, nothing built",
+      "1,205 comments, never objections",
+      "no calendar deadline for the 30 days",
+      "never the governor ordered or caused it, never Crowther signed it"
+    ],
+    "cross_challenge": "Process lens (analyst 1) said politics turns a three-day sequence into a cause and the AI lens makes a follow-up about our own old line; AI lens (analyst 2) said process alone is generic and never says what is reviewed; stakes lens (analyst 3) said process is accurate but inert and AI overweights one phrase. Synthesis: process carries the one point (c3), the AI clause is the one fact that says what is under review (c10, one beat), stakes supply the close and the size (c6, c9), politics is the fair case stated once.",
+    "closing_question": "Before Alaska signs a fifty year lease of state land for computing, what should it ask for in return?",
+    "runner_up_angles": [
+      {
+        "angle": "AI on the lease as the frame (analyst 2)",
+        "lost_because": "one phrase on a list carries a whole film and pushes toward customer and training claims the fact-check cut; kept as one beat"
+      },
+      {
+        "angle": "The handoff and the stakes (analyst 3)",
+        "lost_because": "it can't quantify the gain side (cost, jobs and rent were cut) and sits close to the governor-caused-it line; kept for the close"
+      }
+    ]
+  },
+  "claim_map": {
+    "1": [
+      "c6"
+    ],
+    "2": [
+      "c5",
+      "c3"
+    ],
+    "3": [
+      "c6"
+    ],
+    "4": [
+      "c7",
+      "c8"
+    ],
+    "5": [
+      "c9"
+    ],
+    "6": [
+      "c9",
+      "c16"
+    ],
+    "7": [
+      "c10"
+    ],
+    "8": [
+      "c10"
+    ],
+    "9": [
+      "c2"
+    ],
+    "10": [
+      "c1"
+    ],
+    "11": [
+      "c1"
+    ],
+    "12": [
+      "narration"
+    ],
+    "13": [
+      "c5"
+    ],
+    "14": [
+      "c13",
+      "c17"
+    ],
+    "15": [
+      "c13",
+      "c14"
+    ],
+    "16": [
+      "c3"
+    ],
+    "17": [
+      "c4"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "arm": "tease",
+    "frame1": "A dark blue frame where a red HOLD light snaps on, the camera pulling back to reveal Holden the beige desk phone on a snowy pad beside the Dalton Highway and the pipeline, its handset clamping a 50-YEAR LEASE scroll, the headline burned in",
+    "headline": "A 50-YEAR LEASE, ON HOLD",
+    "motion_by_s": 0.2,
+    "loopback": "The last shot pushes into the red HOLD light until it fills the frame and blinks; frame 1 is that light snapping on in the dark, so the loop reads as the same light."
+  },
+  "open_loop": {
+    "plant_t": 0.3,
+    "pay_t": 42.5,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "snap",
+    "what": "On hold, so is it over, and who did it? Planted by the HOLD light snapping on over the lease; paid when the rule is shown to press hold and the ribbon reads NOT A DECISION ON THE MERITS over a MERITS gauge that never moved"
+  },
+  "throughline": {
+    "object": "Holden's red HOLD light",
+    "lands_in_button": "fills the frame and blinks at the button",
+    "states": [
+      {
+        "at_s": 0.0,
+        "state": "T0 the HOLD light snaps on over the lease scroll"
+      },
+      {
+        "at_s": 32.519,
+        "state": "T1 the rulebook lies on the HOLD button, the light glowing under it"
+      },
+      {
+        "at_s": 46.775,
+        "state": "T2 the HOLD light fills the frame and blinks, still on"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 11.637,
+      "type": "scale-pullback",
+      "what": "the dashed plant inflates until it towers over the pipeline as the camera cranes up",
+      "hold_s": 0.6
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 1,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 0.95
+      },
+      {
+        "line": 3,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 4,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "line": 5,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 6,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "at_s": 41.9,
+        "level": 0.35
+      },
+      {
+        "at_s": 43.0,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.4,
+        "level": 0.0
+      }
+    ],
+    "ambience": "wind",
+    "build_steps": 3,
+    "dip_at": 42.0,
+    "riser_at": 30.0,
+    "silence_at": 32.119,
+    "payoff_at": 42.5,
+    "button_pattern": "callback",
+    "interrupt_at": 32.519,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "On hold",
+      "vo_line": 0,
+      "framing": "subject-portrait",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "dalton-pad-holden",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "HOLDEN at x540 y1000",
+      "means": "Out of a dark blue frame Holden's red HOLD light snaps on, the camera pulls back to the beige desk phone on a snowy pad beside the Dalton Highway and the pipeline, its handset clamping a 50-YEAR LEASE scroll",
+      "ambient": "low wind over the plain, the pipeline's faint hum",
+      "hero": {
+        "name": "Holden + HOLD light + scroll + Dalton set",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary Holden 55%, secondary the scroll 20%, tertiary the pipeline and highway 25%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-5.950"
+    },
+    {
+      "title": "The offer",
+      "vo_line": 1,
+      "framing": "wide-establish",
+      "scale": "extreme-wide",
+      "height": "high",
+      "stage": "dalton-highway-lease-plot",
+      "pov": "orbital-aerial",
+      "layout": "stacked-layers",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "structure-as-subject",
+      "camera": "riseWith",
+      "transition_in": "whip-pan",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the lease plot at x540 y900 and the dashed plant at x600 y760",
+      "means": "Craning up: the scroll unrolls down the Dalton as an OFFER, Holden's cord fences 715 ACRES by a DEADHORSE 26 MI sign, and a dashed blueprint gas plant inflates to UP TO 3 GIGAWATTS over the pipeline",
+      "ambient": "high wind, a far truck on the Dalton",
+      "hero": {
+        "name": "scroll + cord fence + dashed plant + road sign",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the dashed plant 40%, secondary the fence and scroll 35%, tertiary the highway 25%"
+      },
+      "id": 2,
+      "start_s": 5.95,
+      "t": "5.950-14.700"
+    },
+    {
+      "title": "The list",
+      "vo_line": 2,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "low",
+      "stage": "receipt-on-snow",
+      "pov": "instrument-screen",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "data-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the receipt at x540 y980",
+      "means": "A stamp reading NOT BUILT lands on the dashed plant, then low and close a receipt chatters out of Holden's side listing the uses, the AI computing line lit between data centers and cloud computing",
+      "ambient": "wind hiss across the snow, the receipt's paper",
+      "hero": {
+        "name": "NOT BUILT stamp + uses receipt",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the receipt lines 55%, secondary Holden's side 25%, tertiary the snow 20%"
+      },
+      "id": 3,
+      "start_s": 14.7,
+      "t": "14.700-22.450"
+    },
+    {
+      "title": "Two requests",
+      "vo_line": 3,
+      "framing": "two-up",
+      "scale": "wide",
+      "height": "eye",
+      "stage": "dalton-pad-envelopes-desk",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "truckAcross",
+      "transition_in": "hard-cut",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the envelopes at x300 y1060 and the desk at x780 y1020",
+      "means": "Two walking envelopes march up the Dalton to Holden's pad, a faceless COMMISSIONER desk slides in from the right and its stamp lands DECEMBER 10TH \u00b7 RECONSIDER",
+      "ambient": "wind over the pad, boots-on-snow crunch of the envelopes",
+      "hero": {
+        "name": "two walking envelopes + commissioner desk + date stamp",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the envelopes and stamp 50%, secondary the desk 30%, tertiary Holden 20%"
+      },
+      "id": 4,
+      "start_s": 22.45,
+      "t": "22.450-30.000"
+    },
+    {
+      "title": "Who pressed hold",
+      "vo_line": 4,
+      "framing": "push-detail",
+      "scale": "medium",
+      "height": "low",
+      "stage": "dalton-pad-rulebook",
+      "pov": "cross-section-cutaway",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "single-organic-hero",
+      "camera": "static:locked low on the pad so the rulebook's fall is the only travel",
+      "transition_in": "push-in",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "HOLDEN at x540 y1040 and the rulebook above at x540 y720",
+      "means": "The signature: every object looks at another, then a sleepy state rulebook tips off a snow shelf onto Holden's HOLD button with no hand in frame; a NEW GOVERNOR moving box slides in, the pad rewinds to show the requests were filed first and SAME COMMISSIONER",
+      "ambient": "wind, a hush before the thud",
+      "hero": {
+        "name": "rulebook + Holden's HOLD button + moving box + rewind",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the rulebook on the button 50%, secondary Holden 30%, tertiary the box 20%"
+      },
+      "id": 5,
+      "start_s": 30.0,
+      "t": "30.000-42.500"
+    },
+    {
+      "title": "Not a decision",
+      "vo_line": 6,
+      "framing": "subject-portrait",
+      "scale": "close",
+      "height": "eye",
+      "stage": "dalton-pad-holden-gauge",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "HOLDEN at x540 y1000",
+      "means": "Back to the first framing: Holden lifts his handset a crack and a ribbon reads NOT A DECISION ON THE MERITS, a MERITS gauge sits dead centre, an egg timer 30 DAYS TO RESPOND ticks, and the camera pushes into the HOLD light",
+      "ambient": "low wind, the HOLD light's hum",
+      "hero": {
+        "name": "Holden + ribbon + MERITS gauge + egg timer",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Holden and the ribbon 55%, secondary the gauge 25%, tertiary the timer 20%"
+      },
+      "id": 6,
+      "start_s": 42.5,
+      "t": "42.500-47.250"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A fifty year North Slope lease is on hold, which isn't a no.",
+      "phrase": "A fifty year North",
+      "shows": "HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD light for a nose), sitting on a snow-packed gravel pad beside the Dalton Highway on the North Slope's winter plain, the pipeline zigzagging on its supports behind flashes its red HOLD light on out of a dark blue frame with a red bloom, its eyes snapping wide as the camera pulls back off the light, a plate reads 50-YEAR LEASE",
+      "sfx": "snap",
+      "means": "50-year lease",
+      "rehook": "",
+      "draw": {
+        "subject": "HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD light for a nose), sitting on a snow-packed gravel pad beside the Dalton Highway on the North Slope's winter plain, the pipeline zigzagging on its supports behind",
+        "action": "flashes its red HOLD light on out of a dark blue frame with a red bloom, its eyes snapping wide as the camera pulls back off the light",
+        "emotion": "startled",
+        "annotation": "50-YEAR LEASE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD light for a nose), sitting on a snow-packed gravel pad beside the Dalton Highway on the North Slope's winter plain, the pipeline zigzagging on its supports behind flashes its red HOLD light on out of a dark blue frame with a red bloom, its eyes snapping wide as the camera pulls back off the light, a plate reads 50-YEAR LEASE",
+        "reaction": "snow skitters off the pad in the light's pop",
+        "ambient": "low wind over the plain, the pipeline's faint hum"
+      },
+      "t": "0.000-4.577",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 4.577,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 4.577
+      },
+      "offset": 4.577,
+      "vo": "A fifty year North Slope lease is on hold, which isn't a no.",
+      "phrase": "isn't a no.",
+      "shows": "Holden's handset clamps down on the long paper scroll clamped under Holden's handset, printed 50-YEAR LEASE with an empty signature line and bounces once, the HOLD light breathing steady while Holden settles in to wait, a plate reads ON HOLD \u00b7 NOT A NO",
+      "sfx": "boing",
+      "means": "on hold \u00b7 not a no",
+      "rehook": "",
+      "draw": {
+        "subject": "Holden's handset",
+        "action": "clamps down on the long paper scroll clamped under Holden's handset, printed 50-YEAR LEASE with an empty signature line and bounces once, the HOLD light breathing steady while Holden settles in to wait",
+        "emotion": "patient",
+        "annotation": "ON HOLD \u00b7 NOT A NO"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c5",
+        "c3"
+      ],
+      "choreo": {
+        "primary": "Holden's handset clamps down on the long paper scroll clamped under Holden's handset, printed 50-YEAR LEASE with an empty signature line and bounces once, the HOLD light breathing steady while Holden settles in to wait, a plate reads ON HOLD \u00b7 NOT A NO",
+        "reaction": "the coiled cord sways",
+        "ambient": "low wind over the plain, the pipeline's faint hum"
+      },
+      "t": "4.577-5.950",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 2,
+      "at_s": 5.95,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The state decided to offer STAK Energy seven hundred fifteen acres for a gas plant of up to three gigawatts.",
+      "phrase": "The state decided to",
+      "shows": "the lease scroll unrolls out from under the handset and down the Dalton Highway's gravel past yellow reflector posts, its tag flipping up to read OFFER \u00b7 STAK ENERGY \u00b7 50 YEARS beside the empty signature line, a plate reads OFFER \u00b7 STAK ENERGY \u00b7 50 YEARS",
+      "sfx": "paper",
+      "means": "offer \u00b7 stak energy \u00b7 50 years",
+      "rehook": "",
+      "draw": {
+        "subject": "the lease scroll",
+        "action": "unrolls out from under the handset and down the Dalton Highway's gravel past yellow reflector posts, its tag flipping up to read OFFER \u00b7 STAK ENERGY \u00b7 50 YEARS beside the empty signature line",
+        "emotion": "curious",
+        "annotation": "OFFER \u00b7 STAK ENERGY \u00b7 50 YEARS"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "the lease scroll unrolls out from under the handset and down the Dalton Highway's gravel past yellow reflector posts, its tag flipping up to read OFFER \u00b7 STAK ENERGY \u00b7 50 YEARS beside the empty signature line, a plate reads OFFER \u00b7 STAK ENERGY \u00b7 50 YEARS",
+        "reaction": "a reflector post wobbles as the scroll passes",
+        "ambient": "high wind, a far truck on the Dalton"
+      },
+      "t": "5.950-9.012",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 2,
+      "at_s": 9.012,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 3.062
+      },
+      "offset": 3.062,
+      "vo": "The state decided to offer STAK Energy seven hundred fifteen acres for a gas plant of up to three gigawatts.",
+      "phrase": "seven hundred fifteen acres",
+      "shows": "Holden's coiled cord stretches out and loops around four survey stakes to fence a rectangle of snow beside the highway, a road sign DEADHORSE 26 MI on its post, a plate reads 715 ACRES \u00b7 26 MILES SOUTH OF DEADHORSE",
+      "sfx": "pin",
+      "means": "715 acres \u00b7 26 miles south of deadhorse",
+      "rehook": "",
+      "draw": {
+        "subject": "Holden's coiled cord",
+        "action": "stretches out and loops around four survey stakes to fence a rectangle of snow beside the highway, a road sign DEADHORSE 26 MI on its post",
+        "emotion": "proud",
+        "annotation": "715 ACRES \u00b7 26 MILES SOUTH OF DEADHORSE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "choreo": {
+        "primary": "Holden's coiled cord stretches out and loops around four survey stakes to fence a rectangle of snow beside the highway, a road sign DEADHORSE 26 MI on its post, a plate reads 715 ACRES \u00b7 26 MILES SOUTH OF DEADHORSE",
+        "reaction": "the stakes quiver as the cord snaps taut",
+        "ambient": "high wind, a far truck on the Dalton"
+      },
+      "t": "9.012-11.637",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 11.637,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 5.687
+      },
+      "offset": 5.687,
+      "vo": "The state decided to offer STAK Energy seven hundred fifteen acres for a gas plant of up to three gigawatts.",
+      "phrase": "gas plant of up",
+      "shows": "a dashed blueprint outline of a gas power plant inflates inside the fenced rectangle with a squash and settle until it towers over the pipeline, every line dashed and see-through, a plate reads UP TO 3 GIGAWATTS",
+      "sfx": "whoosh",
+      "means": "up to 3 gigawatts",
+      "rehook": "",
+      "draw": {
+        "subject": "a dashed blueprint outline of a gas power plant",
+        "action": "inflates inside the fenced rectangle with a squash and settle until it towers over the pipeline, every line dashed and see-through",
+        "emotion": "wonder",
+        "annotation": "UP TO 3 GIGAWATTS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "a dashed blueprint outline of a gas power plant inflates inside the fenced rectangle with a squash and settle until it towers over the pipeline, every line dashed and see-through, a plate reads UP TO 3 GIGAWATTS",
+        "reaction": "Holden leans back to look up at it",
+        "ambient": "high wind, a far truck on the Dalton"
+      },
+      "t": "11.637-14.700",
+      "key": 5
+    },
+    {
+      "id": 6,
+      "shot": 3,
+      "at_s": 14.7,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Nothing's built. The decision lists data centers, cloud computing and A I computing facilities as uses.",
+      "phrase": "Nothing's built. The decision",
+      "shows": "a rubber stamp drops out of the sky and thumps NOT BUILT across the dashed plant's base, the outline staying dashed, a plate reads NOT BUILT",
+      "sfx": "stamp",
+      "means": "not built",
+      "rehook": "",
+      "draw": {
+        "subject": "a rubber stamp",
+        "action": "drops out of the sky and thumps NOT BUILT across the dashed plant's base, the outline staying dashed",
+        "emotion": "steady",
+        "annotation": "NOT BUILT"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9",
+        "c16"
+      ],
+      "choreo": {
+        "primary": "a rubber stamp drops out of the sky and thumps NOT BUILT across the dashed plant's base, the outline staying dashed, a plate reads NOT BUILT",
+        "reaction": "snow puffs from under the stamp",
+        "ambient": "wind hiss across the snow, the receipt's paper"
+      },
+      "t": "14.700-16.637",
+      "key": 6
+    },
+    {
+      "id": 7,
+      "shot": 3,
+      "at_s": 16.637,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 1.937
+      },
+      "offset": 1.937,
+      "vo": "Nothing's built. The decision lists data centers, cloud computing and A I computing facilities as uses.",
+      "phrase": "lists data centers, cloud",
+      "shows": "a long receipt chatters out of a slot in Holden's side and curls across the snow, its lines printing one by one, a plate reads DATA CENTERS \u00b7 CLOUD COMPUTING",
+      "sfx": "type",
+      "means": "data centers \u00b7 cloud computing",
+      "rehook": "",
+      "draw": {
+        "subject": "a long receipt",
+        "action": "chatters out of a slot in Holden's side and curls across the snow, its lines printing one by one",
+        "emotion": "curious",
+        "annotation": "DATA CENTERS \u00b7 CLOUD COMPUTING"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "a long receipt chatters out of a slot in Holden's side and curls across the snow, its lines printing one by one, a plate reads DATA CENTERS \u00b7 CLOUD COMPUTING",
+        "reaction": "Holden's eyes follow the paper",
+        "ambient": "wind hiss across the snow, the receipt's paper"
+      },
+      "t": "16.637-18.575",
+      "key": 7
+    },
+    {
+      "id": 8,
+      "shot": 3,
+      "at_s": 18.575,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 3.875
+      },
+      "offset": 3.875,
+      "vo": "Nothing's built. The decision lists data centers, cloud computing and A I computing facilities as uses.",
+      "phrase": "computing facilities as uses.",
+      "shows": "one line on the receipt lights up between the data center and cloud lines, all three now lit as one list, the receipt still printing, a plate reads \"ARTIFICIAL INTELLIGENCE COMPUTING FACILITIES\" \u00b7 DNR DECISION",
+      "sfx": "ding",
+      "means": "\"artificial intelligence computing facilities\" \u00b7 dnr decision",
+      "rehook": "",
+      "draw": {
+        "subject": "one line on the receipt",
+        "action": "lights up between the data center and cloud lines, all three now lit as one list, the receipt still printing",
+        "emotion": "curious",
+        "annotation": "\"ARTIFICIAL INTELLIGENCE COMPUTING FACILITIES\" \u00b7 DNR DECISION"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "one line on the receipt lights up between the data center and cloud lines, all three now lit as one list, the receipt still printing, a plate reads \"ARTIFICIAL INTELLIGENCE COMPUTING FACILITIES\" \u00b7 DNR DECISION",
+        "reaction": "the receipt's curl springs",
+        "ambient": "wind hiss across the snow, the receipt's paper"
+      },
+      "t": "18.575-22.450",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 4,
+      "at_s": 22.45,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "After two requests, one from a conservation group, Alaska's resources commissioner agreed on December tenth to reconsider.",
+      "phrase": "After two requests, one",
+      "shows": "two cream envelopes on little stick legs march up the Dalton Highway side by side, and halt at Holden's pad, a plate reads 2 REQUESTS",
+      "sfx": "step",
+      "means": "2 requests",
+      "rehook": "",
+      "draw": {
+        "subject": "two cream envelopes on little stick legs",
+        "action": "march up the Dalton Highway side by side, and halt at Holden's pad",
+        "emotion": "determined",
+        "annotation": "2 REQUESTS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c2"
+      ],
+      "choreo": {
+        "primary": "two cream envelopes on little stick legs march up the Dalton Highway side by side, and halt at Holden's pad, a plate reads 2 REQUESTS",
+        "reaction": "the second envelope puffs a small frost breath",
+        "ambient": "wind over the pad, boots-on-snow crunch of the envelopes"
+      },
+      "t": "22.450-26.891",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 4,
+      "at_s": 26.891,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 4.441
+      },
+      "offset": 4.441,
+      "vo": "After two requests, one from a conservation group, Alaska's resources commissioner agreed on December tenth to reconsider.",
+      "phrase": "commissioner agreed on December",
+      "shows": "a faceless state desk with a brass nameplate COMMISSIONER and a gooseneck desk lamp slides in across the snow from frame right and its lamp turns to look at the two envelopes, a plate reads NATURAL RESOURCES COMMISSIONER",
+      "sfx": "slide",
+      "means": "natural resources commissioner",
+      "rehook": "",
+      "draw": {
+        "subject": "a faceless state desk with a brass nameplate COMMISSIONER and a gooseneck desk lamp",
+        "action": "slides in across the snow from frame right and its lamp turns to look at the two envelopes",
+        "emotion": "steady",
+        "annotation": "NATURAL RESOURCES COMMISSIONER"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a faceless state desk with a brass nameplate COMMISSIONER and a gooseneck desk lamp slides in across the snow from frame right and its lamp turns to look at the two envelopes, a plate reads NATURAL RESOURCES COMMISSIONER",
+        "reaction": "the lamp's head bobs",
+        "ambient": "wind over the pad, boots-on-snow crunch of the envelopes"
+      },
+      "t": "26.891-29.556",
+      "key": 10
+    },
+    {
+      "id": 11,
+      "shot": 4,
+      "at_s": 29.556,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 7.106
+      },
+      "offset": 7.106,
+      "vo": "After two requests, one from a conservation group, Alaska's resources commissioner agreed on December tenth to reconsider.",
+      "phrase": "reconsider.",
+      "shows": "a date stamp on the commissioner's desk lifts, winds up and lands on a card DECEMBER 10TH \u00b7 RECONSIDER while the lamp nods once, a plate reads DECEMBER 10TH \u00b7 RECONSIDER",
+      "sfx": "thunk",
+      "means": "december 10th \u00b7 reconsider",
+      "rehook": "",
+      "draw": {
+        "subject": "a date stamp on the commissioner's desk",
+        "action": "lifts, winds up and lands on a card DECEMBER 10TH \u00b7 RECONSIDER while the lamp nods once",
+        "emotion": "steady",
+        "annotation": "DECEMBER 10TH \u00b7 RECONSIDER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a date stamp on the commissioner's desk lifts, winds up and lands on a card DECEMBER 10TH \u00b7 RECONSIDER while the lamp nods once, a plate reads DECEMBER 10TH \u00b7 RECONSIDER",
+        "reaction": "the desk jumps on its legs",
+        "ambient": "wind over the pad, boots-on-snow crunch of the envelopes"
+      },
+      "t": "29.556-30.000",
+      "key": 11
+    },
+    {
+      "id": 12,
+      "shot": 5,
+      "at_s": 30.0,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Who pressed hold? A state rule, because a timely request holds the decision.",
+      "phrase": "Who pressed hold? A",
+      "shows": "every object on the pad turns to look at another, the envelopes at the desk, the lamp at the stakes, Holden's eyes darting, a lone caribou on the horizon raising its head, a plate reads WHO PRESSED HOLD?",
+      "sfx": "swish",
+      "means": "who pressed hold?",
+      "rehook": "rehook: every object turns to look at another, asking who pressed hold",
+      "draw": {
+        "subject": "every object on the pad",
+        "action": "turns to look at another, the envelopes at the desk, the lamp at the stakes, Holden's eyes darting, a lone caribou on the horizon raising its head",
+        "emotion": "puzzled",
+        "annotation": "WHO PRESSED HOLD?"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "every object on the pad turns to look at another, the envelopes at the desk, the lamp at the stakes, Holden's eyes darting, a lone caribou on the horizon raising its head, a plate reads WHO PRESSED HOLD?",
+        "reaction": "the caribou's ears flick",
+        "ambient": "wind, a hush before the thud"
+      },
+      "t": "30.000-32.519",
+      "key": 12
+    },
+    {
+      "id": 13,
+      "shot": 5,
+      "at_s": 32.519,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 2.519
+      },
+      "offset": 2.519,
+      "vo": "Who pressed hold? A state rule, because a timely request holds the decision.",
+      "phrase": "rule, because a timely",
+      "shows": "a fat state-blue rulebook with sleepy eyes, spine 11 AAC 02 wobbles on the edge of a snow shelf, tips, falls corner first onto Holden's HOLD button with a squash and a snow puff, no hand anywhere in frame, a plate reads ON HOLD DURING REVIEW \u00b7 11 AAC 02.060",
+      "sfx": "thud",
+      "means": "on hold during review \u00b7 11 aac 02.060",
+      "rehook": "",
+      "draw": {
+        "subject": "a fat state-blue rulebook with sleepy eyes, spine 11 AAC 02",
+        "action": "wobbles on the edge of a snow shelf, tips, falls corner first onto Holden's HOLD button with a squash and a snow puff, no hand anywhere in frame",
+        "emotion": "sheepish",
+        "annotation": "ON HOLD DURING REVIEW \u00b7 11 AAC 02.060"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c5"
+      ],
+      "choreo": {
+        "primary": "a fat state-blue rulebook with sleepy eyes, spine 11 AAC 02 wobbles on the edge of a snow shelf, tips, falls corner first onto Holden's HOLD button with a squash and a snow puff, no hand anywhere in frame, a plate reads ON HOLD DURING REVIEW \u00b7 11 AAC 02.060",
+        "reaction": "Holden's eyes cross up at the book on his nose",
+        "ambient": "wind, a hush before the thud"
+      },
+      "kick": true,
+      "t": "32.519-36.550",
+      "key": 13
+    },
+    {
+      "id": 14,
+      "shot": 5,
+      "at_s": 36.55,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "A new governor took office three days earlier, but the requests came first.",
+      "phrase": "A new governor took",
+      "shows": "a cardboard moving box labelled NEW GOVERNOR \u00b7 DECEMBER 7TH with a small pennant CAMPAIGN PLEDGE \u00b7 PAUSE NEW DATA CENTERS slides into the back of the pad on the snow and stops well clear of Holden, no arrow drawn from it, a plate reads NEW GOVERNOR \u00b7 DECEMBER 7TH",
+      "sfx": "creak",
+      "means": "new governor \u00b7 december 7th",
+      "rehook": "",
+      "draw": {
+        "subject": "a cardboard moving box labelled NEW GOVERNOR \u00b7 DECEMBER 7TH with a small pennant CAMPAIGN PLEDGE \u00b7 PAUSE NEW DATA CENTERS",
+        "action": "slides into the back of the pad on the snow and stops well clear of Holden, no arrow drawn from it",
+        "emotion": "neutral",
+        "annotation": "NEW GOVERNOR \u00b7 DECEMBER 7TH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13",
+        "c17"
+      ],
+      "choreo": {
+        "primary": "a cardboard moving box labelled NEW GOVERNOR \u00b7 DECEMBER 7TH with a small pennant CAMPAIGN PLEDGE \u00b7 PAUSE NEW DATA CENTERS slides into the back of the pad on the snow and stops well clear of Holden, no arrow drawn from it, a plate reads NEW GOVERNOR \u00b7 DECEMBER 7TH",
+        "reaction": "the pennant flutters",
+        "ambient": "wind, a hush before the thud"
+      },
+      "t": "36.550-41.127",
+      "key": 14
+    },
+    {
+      "id": 15,
+      "shot": 5,
+      "at_s": 41.127,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 4.577
+      },
+      "offset": 4.577,
+      "vo": "A new governor took office three days earlier, but the requests came first.",
+      "phrase": "requests came first.",
+      "shows": "the whole pad rewinds one second with a film-reel flicker to show the two envelopes already sitting on the pad before the box arrives, tagged BEFORE, and the nameplate flips to SAME COMMISSIONER, a plate reads REQUESTS FILED BEFORE \u00b7 SAME COMMISSIONER",
+      "sfx": "roll",
+      "means": "requests filed before \u00b7 same commissioner",
+      "rehook": "",
+      "draw": {
+        "subject": "the whole pad",
+        "action": "rewinds one second with a film-reel flicker to show the two envelopes already sitting on the pad before the box arrives, tagged BEFORE, and the nameplate flips to SAME COMMISSIONER",
+        "emotion": "steady",
+        "annotation": "REQUESTS FILED BEFORE \u00b7 SAME COMMISSIONER"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c13",
+        "c14"
+      ],
+      "choreo": {
+        "primary": "the whole pad rewinds one second with a film-reel flicker to show the two envelopes already sitting on the pad before the box arrives, tagged BEFORE, and the nameplate flips to SAME COMMISSIONER, a plate reads REQUESTS FILED BEFORE \u00b7 SAME COMMISSIONER",
+        "reaction": "the box settles back into place",
+        "ambient": "wind, a hush before the thud"
+      },
+      "t": "41.127-42.500",
+      "key": 15
+    },
+    {
+      "id": 16,
+      "shot": 6,
+      "at_s": 42.5,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The commissioner wrote it's not a decision on the merits.",
+      "phrase": "The commissioner wrote it's",
+      "shows": "HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD light for a nose), sitting on a snow-packed gravel pad beside the Dalton Highway on the North Slope's winter plain, the pipeline zigzagging on its supports behind lifts its handset a crack on a spring and a paper ribbon unrolls from the gap, while a MERITS gauge beside it shows its needle sitting dead centre between YES and NO, a plate reads \"NOT A DECISION ON THE MERITS\" \u00b7 DNR",
+      "sfx": "click",
+      "means": "\"not a decision on the merits\" \u00b7 dnr",
+      "rehook": "",
+      "draw": {
+        "subject": "HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD light for a nose), sitting on a snow-packed gravel pad beside the Dalton Highway on the North Slope's winter plain, the pipeline zigzagging on its supports behind",
+        "action": "lifts its handset a crack on a spring and a paper ribbon unrolls from the gap, while a MERITS gauge beside it shows its needle sitting dead centre between YES and NO",
+        "emotion": "calm",
+        "annotation": "\"NOT A DECISION ON THE MERITS\" \u00b7 DNR"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c3"
+      ],
+      "choreo": {
+        "primary": "HOLDEN, a chunky beige state-office desk phone with a face (round line-button eyes, a dial-pad mouth, a fat red HOLD light for a nose), sitting on a snow-packed gravel pad beside the Dalton Highway on the North Slope's winter plain, the pipeline zigzagging on its supports behind lifts its handset a crack on a spring and a paper ribbon unrolls from the gap, while a MERITS gauge beside it shows its needle sitting dead centre between YES and NO, a plate reads \"NOT A DECISION ON THE MERITS\" \u00b7 DNR",
+        "reaction": "the needle trembles and stays centred",
+        "ambient": "low wind, the HOLD light's hum"
+      },
+      "t": "42.500-46.775",
+      "key": 16
+    },
+    {
+      "id": 17,
+      "shot": 6,
+      "at_s": 46.775,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 4.275
+      },
+      "offset": 4.275,
+      "vo": "The commissioner wrote it's not a decision on the merits.",
+      "phrase": "merits.",
+      "shows": "an egg timer on the pad labelled STAK starts ticking beside Holden as the camera pushes into the red HOLD light until it fills the frame and blinks, a plate reads 30 DAYS TO RESPOND \u00b7 STAK",
+      "sfx": "tick",
+      "means": "30 days to respond \u00b7 stak",
+      "rehook": "",
+      "draw": {
+        "subject": "an egg timer on the pad labelled STAK",
+        "action": "starts ticking beside Holden as the camera pushes into the red HOLD light until it fills the frame and blinks",
+        "emotion": "patient",
+        "annotation": "30 DAYS TO RESPOND \u00b7 STAK"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "an egg timer on the pad labelled STAK starts ticking beside Holden as the camera pushes into the red HOLD light until it fills the frame and blinks, a plate reads 30 DAYS TO RESPOND \u00b7 STAK",
+        "reaction": "the HOLD light pulses",
+        "ambient": "low wind, the HOLD light's hum"
+      },
+      "t": "46.775-47.250",
+      "key": 17
+    }
+  ]
+}

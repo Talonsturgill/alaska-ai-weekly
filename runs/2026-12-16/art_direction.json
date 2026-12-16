@@ -1,0 +1,53 @@
+{
+  "run_date": "2026-12-16",
+  "title": "On Hold",
+  "treatment": "HOLDEN, a chunky beige state-office desk phone with a face (two round line-button eyes with lids, a dial-pad mouth, a fat red HOLD light for a nose, the handset as a flat-top hairline) sits on a snow-packed gravel pad beside the Dalton Highway on the North Slope's flat winter coastal plain, the trans-Alaska pipeline zigzagging on its supports behind, yellow highway reflector posts, a DEADHORSE 26 MI road sign. Its handset clamps a long paper scroll printed 50-YEAR LEASE · OFFER with an empty signature line. S1: the red HOLD light snaps on in the dark, the camera pulls back, the headline lands. S2: the scroll unrolls along the Dalton, Holden's curly cord fences a staked rectangle 715 ACRES, a dashed blueprint ghost of a gas plant inflates behind it to UP TO 3 GIGAWATTS and takes a NOT BUILT stamp. S3: a receipt chatters out of Holden's side listing HYPERSCALE DATA CENTERS, CLOUD COMPUTING FACILITIES and ARTIFICIAL INTELLIGENCE COMPUTING FACILITIES, all three lit as one list. S4: two envelopes on little legs walk up the Dalton to Holden, a faceless desk with a COMMISSIONER nameplate and a nodding lamp stamps DECEMBER 10TH · RECONSIDER; on 'who pressed hold' every object looks at the others and a fat state rulebook 11 AAC 02.060 tips off a snow shelf and lands on the HOLD button, no hand in frame. S5 (fair case): a moving box NEW GOVERNOR · DECEMBER 7TH slides in with a CAMPAIGN PLEDGE pennant, a one second rewind shows the two envelopes already on the pad (FILED FIRST), the nameplate flips SAME COMMISSIONER, a STAK hard hat tips with WE RESPECT IT. S6 (turn and button): Holden lifts the handset a crack and a ribbon reads NOT A DECISION ON THE MERITS; beside him a MERITS gauge (YES left, NO right) whose needle has sat dead centre all film; an egg timer 30 DAYS TO RESPOND; push into the HOLD light, it blinks, loop to frame 1.",
+  "palette": {
+    "roles": {
+      "sky": "polar-noon indigo #22345A to a horizon band of ice aqua #8FC9C3 (December on the North Slope: the sun stays under the horizon, the light is a long blue twilight)",
+      "ground": "wind-packed snow lavender-white #E4E8F2 (shade #B9C1D6, deep shade #8D97B3), Dalton gravel showing through as warm grey #8A8178",
+      "hero": "Holden's office beige #D9C7A3 (shade #B39E78, highlight #F0E4C8), dial keys cream #F4EEDF, handset cord coiled beige",
+      "accent": "signal red #E23B2E ONLY on the HOLD light and its glow",
+      "secondary": "sodium yellow #F2B33D on highway reflector posts and the road sign only; pipeline galvanized steel #7D8794; state paper cream #F2EBDD with ink #1C2433; rulebook state blue #2F5C8A",
+      "shadow": "ink #1C2433 lines everywhere, cast shadows indigo #3A4670 at 35 percent"
+    },
+    "mood": "a calm, slightly comic blue twilight: nobody is angry, everyone is waiting",
+    "divergence": "12-12 was a bright snowy midday harbour in snow white, manila and signal orange; 12-11 butter plaster interior with cobalt; 11-12 (this same lease) a rose-line dusk dome with lime flagging. This film is a polar-noon indigo twilight with one red light, no rose, no orange, no manila.",
+    "why": "The story is a status, on hold, so the whole frame is a waiting light: the blue that never becomes day, and one red HOLD lamp that is the only warm thing alive."
+  },
+  "light": {
+    "time_of_day": "midday in mid December on the North Slope, sun below the southern horizon",
+    "direction": "a single soft key from the low aqua horizon band at frame left-back, cool fill from the sky dome above",
+    "key_fill_rim": "key aqua from the left horizon, fill indigo from above, rim from the HOLD light's red glow on Holden's face and the snow within about 120 px of it",
+    "depth": "three planes: far (sky, horizon band, a faint low ridge line, the pipeline thinning to a line), mid (the Dalton, reflector posts, the dashed plant), near (Holden on the pad, snow lumps, the rulebook shelf), lib/lighting.tsx RimLight and ContactShadow on every grounded object, a red light pool under the HOLD light"
+  },
+  "shape_language": {
+    "contrast": "Holden is soft and round (bevelled office plastic, a coiled cord, round buttons); the state is rectilinear (paper, the rulebook's hard spine, the pipeline's straight runs, the nameplate). The proposed plant is not a shape at all, only a dashed outline. The rule is the hardest-edged object in the film because it is the thing that actually acts.",
+    "why": "Waiting is soft, the rule is hard, the plant is hypothetical."
+  },
+  "casting": {
+    "hero": {"asset": "HoldPhone", "status": "NET-NEW reusable lib asset (lib/holdphone.tsx)", "why": "the story's status IS a phone on hold; the shelf has a cell phone and a flat desk phone glyph but no faced desk phone that acts, and a hold or wait state will recur in civic stories (comment periods, permits, appeals)"},
+    "supporting": [
+      {"asset": "Rulebook", "from": "lib/polecam.tsx", "why": "the state rule that presses hold"},
+      {"asset": "Envelope", "from": "lib/refinery.tsx", "why": "the two requests, given walking legs in the episode"},
+      {"asset": "Caribou", "from": "lib/fauna.tsx", "why": "one caribou on the horizon, the North Slope's witness, lifts its head at the rulebook's thud"},
+      {"asset": "Stamp / StrikeProp", "from": "lib/kit.tsx, lib/figureidle.tsx", "why": "NOT BUILT and DECEMBER 10TH stamps that land"},
+      {"asset": "HeldProp / HeldTravel", "from": "lib/heldidle.tsx", "why": "life on every held prop"}
+    ],
+    "episode_local": "the scroll, the dashed plant, the receipt, the nameplate desk and lamp, the moving box, the hard hat, the MERITS gauge, the egg timer, the road sign, the pipeline and reflector posts",
+    "no_people": "no person is drawn; the commissioner and the governor are a nameplate and a moving box"
+  },
+  "motion_language": {
+    "world": "blowing snow streaks low and left to right all film, the pipeline's heat shimmer faint, the HOLD light breathing between 70 and 100 percent, Holden's cord swaying",
+    "hero_moves": ["the HOLD light SNAP on at frame 0 with a red bloom (anticipation: a dark frame for 3 frames)", "the scroll unroll with overshoot", "the dashed plant inflating with a squash and settle", "the rulebook's fall: anticipation wobble on the shelf edge, a fall with motion blur, squash on the button, snow puff, the caribou lifts its head", "the handset lift a crack at the turn with a spring"],
+    "blur": "180-degree motion blur on the rulebook fall, the envelope walk-in and the receipt chatter"
+  },
+  "composition": {
+    "focal_hierarchy": "Holden first (the HOLD light is the brightest point in every frame), then the object acting on him, then the North Slope set",
+    "negative_space": "the indigo sky above the horizon carries the headline and plates; the snow plain below the caption bar carries Holden's pad edge, the cord coils and snow lumps so the lower third is never dead",
+    "safe_area": "9:16 master graded; Holden, the HOLD light and every plate inside y 420 to 1500 for the derived square; the sky above 420 holds the pipeline and the ridge, never a plate the square needs",
+    "signature_shot": "S4 at the rehook: every object turns to look at another, then the rulebook falls corner-first onto the HOLD button with no hand in frame, a snow puff, Holden's eyes cross to look up at it, and ON HOLD DURING REVIEW · 11 AAC 02.060 lands"
+  },
+  "craft_advance": "HoldPhone as a reusable lib hero with a driven light, handset lift, cord sway, emotions and objectAct cues; nothing else this run",
+  "revision": 1
+}
