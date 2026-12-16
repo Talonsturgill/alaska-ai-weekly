@@ -4269,3 +4269,8 @@ Digest: 13 films, 39 judge cards, Motion the lowest axis on 31. Shipped: Modelle
 - New asset: lib/timecard.tsx TimeCard (face from its own IN/OUT stamp boxes, cells as data) and Plug.
 - Queued: soundcheck-heard-map-place-names, panel-card-shape, faced-prop-label-collision.
 - 2026-12-12 weekly machine pass: soundcheck heard-map suggestions from the script's own proper nouns; panel_ledger accepts axis_scores and identical re-records; label_footprint fails a label struck by its own component's strokes. Verified by vo_soundcheck, panel_ledger and label_footprint self-tests, runbook_check, tsc, and a clean label_footprint run on Ep1212.
+
+## 2026-12-16 "On Hold" (STAK Energy North Slope lease reconsideration)
+Shipped: a follow-up on the 11-12 film. HOLDEN, a net-new faced desk phone (lib/holdphone.tsx), on hold beside the Dalton; the lamp is dark for the past and switched on by a falling rulebook (11 AAC 02.060); the decision page shows the lease's own list of uses with AI computing one line among data centers and cloud computing. Voice 40.9 s (Gemini, Sulafat). Panel round 1 j1 7.39; round 2 full panel 7.39, 7.53, 7.30, median 7.39, ship gate PASS. Caption at the 5-round cap, round 3 text 7.58 (below 8.5, no hard fails).
+In-run fixes: an invented page heading (AUTHORIZED PURPOSE) caught by the film editor as a hard blocker and replaced with source wording; the unlit lamp moved from dark red to grey; the snowbank moved behind the hero; four standard entries (unlit emissives, facsimile wording, back-slot set pieces, Rulebook title size, shadow on parchment).
+Queued: panel-art-flat-props (repeat 1), heldtravel-shadow-on-parchment, rulebook-title-size, sfx-kind-drift, documentcloud-fetch-blocked.

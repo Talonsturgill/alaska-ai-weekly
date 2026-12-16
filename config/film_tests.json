@@ -203,6 +203,16 @@
    "levers": {
     "hook_headline": "tease"
    },
+   "request_ids": {
+    "tiktok": "5e74f103b52f460484108b048963986f",
+    "instagram": "57e8f4024745498fb817b6c7776b08de"
+   },
+   "readings": {}
+  },
+  "2026-12-16": {
+   "levers": {
+    "hook_headline": "tease"
+   },
    "request_ids": {},
    "readings": {}
   }
