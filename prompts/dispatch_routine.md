@@ -1740,7 +1740,9 @@ mid-delivery change.
       python3 scripts/ship_gate.py record --judges <j1>,<j2>,<j3>   # after the FINAL render
       python3 scripts/ship_gate.py check                            # before ANY delivery
 
-  `record` refuses evidence older than the render it describes. `check` hard-fails if the median is
+  `<j1>,<j2>,<j3>` are the three judges' weighted TOTALS (e.g. `--judges 7.45,7.22,7.13`, as
+  `panel_ledger.py median --round N` prints them), never the seat numbers; `record` refuses
+  `1,2,3` (2026-12-17). `record` refuses evidence older than the render it describes. `check` hard-fails if the median is
   under the bar, fewer than three judges graded, any deliverable's sha256 differs from the graded
   one, or any contact sheet changed. It has NO override flag and adding one is a regression.
 - NEVER SHIP A FRAME YOU HAVE NOT LOOKED AT, AND NEVER ASSUME A FIX WORKED. After every fix, probe

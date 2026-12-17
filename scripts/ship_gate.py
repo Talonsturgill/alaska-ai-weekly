@@ -791,6 +791,15 @@ def judge_totals(raw):
             raise argparse.ArgumentTypeError(
                 f"{tok!r} is not a number. --judges takes the three judges' numeric TOTALS from "
                 f"their cards, comma-separated (e.g. --judges 7.13,7.20,7.13), not seat names.")
+    # 2026-12-17: `--judges 1,2,3` (the seat NUMBERS) parsed as floats and recorded a verdict
+    # with median 2.0 before the real totals were re-recorded. No panel card totals under 1.5
+    # on a 0 to 10 rubric, so a value that low is a seat number, not a score.
+    seat_ids = out and all(v == int(v) and 1 <= v <= 3 for v in out)
+    if seat_ids or any(v < 1.5 for v in out):
+        raise argparse.ArgumentTypeError(
+            f"{raw!r} reads as seat numbers, not scores (a total under 1.5, or only the "
+            f"integers 1 to 3). --judges takes each judge's weighted TOTAL from their card, e.g. "
+            f"--judges 7.45,7.22,7.13 (panel_ledger.py median --round N prints them).")
     return ",".join(str(v) for v in out)
 
 
