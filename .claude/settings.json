@@ -31,10 +31,21 @@
             "command": "pip install -q -r requirements.txt"
           }
         ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/out/dispatch/WORKLOG.md\"; if [ -f \"$f\" ]; then echo 'AFTER COMPACTION: resume from this run worklog (out/dispatch/WORKLOG.md), never redo a finished phase.'; head -c 3000 \"$f\"; fi; true",
+            "timeout": 10
+          }
+        ]
       }
     ]
   },
   "effortLevel": "medium",
+  "autoCompactWindow": 400000,
   "attribution": {
     "commit": "",
     "pr": "",
@@ -42,6 +53,7 @@
   },
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
-    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
+    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
   }
 }
