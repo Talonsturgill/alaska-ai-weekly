@@ -6,7 +6,7 @@
 # caption until this passes AND the objective linter passes.
 rubric:
   ship_threshold: 8.5            # out of 10
-  max_revision_cycles: 5
+  max_revision_cycles: 3        # owner, December 10th, 2026: "At most, you should be hitting three rounds. Ever."
   # Enforced by scripts/caption_rounds.py since the 2026-10-15 machine pass (it was read by nothing,
   # and runs went 15 and 25 rounds on a plateau). The ledger names one rewrite target per round and
   # says STOP at this cap; a hard fail is never capped. It reads these numbers and never writes them.
