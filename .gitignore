@@ -47,3 +47,5 @@ models/
 .remotion/
 video-engine/.remotion/
 out/dispatch/chunkcache/
+# Phase files, built from prompts/dispatch_routine.md at the start of each run
+prompts/run/

@@ -1,5 +1,15 @@
 # ALASKA.AI DISPATCH ROUTINE — RUNBOOK v3 (SOURCE OF TRUTH)
 
+<!-- RUN REDIRECT -->
+**STOP READING THIS FILE HERE.** It is the source of truth, but a run reads it in parts: on December
+17th the film session carried all 40K tokens of it in each of its 247 calls. From this repo's folder
+run `python3 scripts/runbook_split.py` now, then read `prompts/run/START.md` (the rules for the
+whole run, starting with WHERE THIS RUN STARTS) and execute the run from there, reading each phase
+file only when you reach that phase. That is reading this runbook in full, one part at a time. If
+the script fails or `prompts/run/START.md` is missing, read on below and execute this file as it
+stands.
+<!-- /RUN REDIRECT -->
+
 ## WHERE THIS RUN STARTS (DECEMBER 17TH, 2026)
 
 This routine checks out three repositories, so the session starts in `/home/user`, one folder
@@ -13,7 +23,8 @@ hooks into `/home/user/.claude/settings.json`. `scripts/setup_env.sh` runs it, a
    Write both printed lines into `out/dispatch/WORKLOG.md` and into the email's run note, so the
    cost report says whether this night ran with the 400K window. Neither line ever stops the run.
 2. After any compaction (a summary replaces the earlier turns), read `out/dispatch/WORKLOG.md`
-   before anything else and resume from its task table. Never redo a finished phase. The compact
+   before anything else and resume from its task table. Never redo a finished phase. Then read
+   `prompts/run/START.md` and the file of the phase you are in, never this whole runbook. The compact
    hook prints it too once the settings load.
 3. Every agent you start already runs on Opus 5.5 at medium from its own file in
    `.claude/agents`. Never pass a model or an effort to an Agent call: the model guard hook denies it.

@@ -19,6 +19,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Phase files self-test
+        run: python3 scripts/runbook_split.py --self-test
+      - name: Phase files build from the runbook
+        run: python3 scripts/runbook_split.py && python3 scripts/runbook_split.py --check
       - name: Guard self-test
         run: python3 scripts/model_guard.py --self-test
       - name: Start-folder settings self-test

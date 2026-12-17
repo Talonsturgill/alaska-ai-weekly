@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$CLAUDE_PROJECT_DIR/out/dispatch/WORKLOG.md\"; if [ -f \"$f\" ]; then echo 'AFTER COMPACTION: resume from this run worklog (out/dispatch/WORKLOG.md), never redo a finished phase.'; head -c 3000 \"$f\"; fi; true",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/out/dispatch/WORKLOG.md\"; if [ -f \"$f\" ]; then echo 'AFTER COMPACTION: resume from this run worklog (out/dispatch/WORKLOG.md), never redo a finished phase. Then read prompts/run/START.md and the file of the phase you are in, never the whole runbook.'; head -c 3000 \"$f\"; fi; true",
             "timeout": 10
           }
         ]
