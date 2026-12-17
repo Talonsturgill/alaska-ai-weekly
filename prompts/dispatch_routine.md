@@ -1000,6 +1000,21 @@ a brief or a verdict file: a number restated in a second place will be wrong in 
 
 ## PHASE 0: WORKSPACE PREFLIGHT  (`run_cost.py phase preflight`)
 
+**MODEL LOCK, BEFORE ANYTHING ELSE (owner, December 9th, 16th and 17th, 2026).** The owner: "Don't
+ever run anything on Fable unless I explicitly say so." "Everything should run on Opus 5.5 medium by
+default." And on December 17th, after a run moved agents to Fable by itself on December 12th: "There
+better not fucking be a Fable agent to burn my fucking money." The first command of every run, before
+any agent starts, is `python3 scripts/model_guard.py`. It puts every agent file and
+`.claude/settings.json` back on Opus 5.5 medium if anything moved them and prints what it put back:
+commit that and name it in the retro. Exit 2 means a prompt or a config names another Claude model:
+replace it with claude-opus-5-5, commit, run the guard again, and only then go on. No run may change
+any model setting: an agent's `model:` line, the `env` model keys or `effortLevel` in
+`.claude/settings.json`, or the routine's own model. Never pass a model to an Agent call. A run that
+thinks another model would help writes that in its retro for the owner and changes nothing.
+`.claude/settings.json` sets CLAUDE_CODE_SUBAGENT_MODEL to claude-opus-5-5 with
+CLAUDE_CODE_SUBAGENT_MODEL_FORCE on, so every subagent runs on Opus 5.5 whatever an agent file or a
+call names, and the `model-lock` CI check fails any pull request or push that breaks this.
+
 1. Check for prompts/dispatch_routine.md, video-engine/package.json,
    .claude/skills/alaska-dispatch/vo_qc.py, scripts/align_captions.py, scripts/dedupe.py. If ANY
    is missing you are on a stale checkout: `git fetch origin main && git checkout -B main

@@ -1,5 +1,13 @@
 # Alaska.Ai — Weekly Facebook Post
 
+## Model lock (owner, December 9th, 16th and 17th, 2026)
+
+Every session, agent and subagent runs on Opus 5.5 (`claude-opus-5-5`) at medium effort, never
+Fable, Sonnet or Haiku unless the owner names one himself. No run and no pull request may change a
+model setting: an agent's `model:` line, the `env` model keys or `effortLevel` in
+`.claude/settings.json`, or the routine's own model. `scripts/model_guard.py` runs first in every
+run and puts anything that moved back, and the `model-lock` workflow fails any change that breaks it.
+
 ## Seven day story rule (owner, December 7th, 2026)
 
 Owner, verbatim: "We should not be covering the same story two days in a row ever... we shouldn't even

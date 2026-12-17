@@ -1,0 +1,29 @@
+name: model-lock
+
+# The owner, December 9th, 2026: "Don't ever run anything on Fable unless I explicitly say so." and
+# "Everything should run on Opus 5.5 medium by default." On December 12th a routine run moved agents
+# to Fable by itself. This check fails any pull request or push to main that names another Claude
+# model in an agent, a setting, a prompt, a config or a workflow, or drops the subagent model pin.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  model-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Guard self-test
+        run: python3 scripts/model_guard.py --self-test
+      - name: Every agent runs on Opus 5.5 medium
+        run: python3 scripts/model_guard.py --check
+      - name: Every run starts with the guard
+        run: grep -q 'python3 scripts/model_guard.py`' ${{ env.ROUTINE }}
+    env:
+      ROUTINE: prompts/dispatch_routine.md
