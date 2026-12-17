@@ -35,5 +35,13 @@
     ]
   },
   "effortLevel": "medium",
-  "attribution": {"commit": "", "pr": "", "sessionUrl": false}
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
+    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
+  }
 }
