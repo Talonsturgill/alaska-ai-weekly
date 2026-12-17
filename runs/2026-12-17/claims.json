@@ -1,0 +1,321 @@
+{
+ "run_date": "2026-12-17",
+ "fact_check_verdict": "PASS WITH OBLIGATIONS. The op-ed (S1) loaded and supports the core story: Galvin (HD14) and Hall (HD16) say that in the coming session they will work to advance legislation on two concerns, surveillance pricing (browsing history, location, purchases, a guess about urgency) with a sale-price-without-personal-data provision, and unjustified price spikes during emergencies. It quotes Article I, Section 22 and says 'We don't see this as a partisan issue.' The op-ed gives NO bill number, NO prefile date, names NO other state, and does NOT say AI or algorithms set prices. Its body text does not name the FTC; the FTC release is reachable only as a link, so FTC facts are sourced to the FTC page itself. The first FTC URL in the brief returned 404; the correct URL (ending '-consumer') loaded and gives January 17, 2025, six intermediaries, at least 250 clients. Alaska Constitution text verified on ltgov.alaska.gov, which marks the section amended 1972. Anchorage residence and party come from Wikipedia only (akleg.gov and Ballotpedia returned 403 or empty), so they are secondary. CUT: the January 19th, 2027 convening date (AS 24.05.090 on akleg.gov and Justia both 403; Wikipedia paraphrase only) and anything about the 35th Legislature by number. Page shows 'Published: 47 minutes ago' at fetch time; the December 16th date rests on the URL path /2026/12/16/. Main session added c19 to c21 from a direct re-read of S1 on December 17th (verbatim sentences on AI's promise and the 'same technology' concern).",
+ "source_fetch_summary": {
+  "webfetch_calls": 13,
+  "distinct_urls_fetched": 13,
+  "repeat_reasons": []
+ },
+ "sources": {
+  "S1": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/ (the op-ed, Anchorage Daily News, primary for what the authors say)",
+  "S2": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer (FTC press release, January 17, 2025, primary). Note: the brief's URL ending '-consumer-prices' returned 404.",
+  "S3": "https://ltgov.alaska.gov/information/alaskas-constitution/ (Alaska Lt. Governor, constitution text, primary)",
+  "S4": "https://en.wikipedia.org/wiki/Alaska_Legislature (secondary; general January start only, no 2027 date verified)",
+  "S5a": "https://en.wikipedia.org/wiki/2026_Alaska_House_of_Representatives_election (secondary; 2026 results and party)",
+  "S5b": "https://en.wikipedia.org/wiki/Alaska_House_of_Representatives (secondary; residence Anchorage, majority caucus)"
+ },
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "Two Anchorage lawmakers, Alyse Galvin and Carolyn Hall, wrote in the Anchorage Daily News on December 16th.",
+   "on_screen": "ADN OP-ED, DEC. 16",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"By Alyse Galvin and Carolyn Hall\"",
+   "requires": [
+    "call it an op-ed or opinion piece, not a press release or announcement",
+    "date rests on the URL path /2026/12/16/; page showed only 'Published: 47 minutes ago'"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "Galvin represents House District 14.",
+   "on_screen": "REP. GALVIN, HD 14",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "https://en.wikipedia.org/wiki/Alaska_House_of_Representatives",
+   "verbatim_source": "\"Alyse Galvin represents House District 14\"",
+   "requires": []
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "Hall represents House District 16.",
+   "on_screen": "REP. HALL, HD 16",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "https://en.wikipedia.org/wiki/Alaska_House_of_Representatives",
+   "verbatim_source": "\"Carolyn Hall represents House District 16\"",
+   "requires": []
+  },
+  {
+   "id": "c4",
+   "status": "verified",
+   "spoken": "Both represent Anchorage districts.",
+   "on_screen": "ANCHORAGE",
+   "source": "https://en.wikipedia.org/wiki/Alaska_House_of_Representatives",
+   "second_source": "",
+   "verbatim_source": "\"14 | Alyse Galvin | Ind | Majority | Anchorage | 2023\" and \"16 | Carolyn Hall | Dem | Majority | Anchorage | 2025\"",
+   "requires": [
+    "the op-ed itself names no city; Anchorage is from Wikipedia only (akleg.gov 403, Ballotpedia empty)"
+   ]
+  },
+  {
+   "id": "c5",
+   "status": "verified",
+   "spoken": "Galvin is an independent and Hall is a Democrat, and both won re-election in 2026.",
+   "on_screen": "1 INDEPENDENT, 1 DEMOCRAT",
+   "source": "https://en.wikipedia.org/wiki/2026_Alaska_House_of_Representatives_election",
+   "second_source": "https://en.wikipedia.org/wiki/Alaska_House_of_Representatives",
+   "verbatim_source": "\"Incumbent independent Alyse Galvin won reelection\" and \"Incumbent Democrat Carolyn Hall won re-election.\"",
+   "requires": [
+    "secondary source only; optional line, drop if a party label is not needed",
+    "do not call the pair 'bipartisan'; the op-ed says 'not a partisan issue', not bipartisan"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "They say that in the coming session they will work to advance legislation on two concerns.",
+   "on_screen": "2 CONCERNS, NEXT SESSION",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"In the coming session, we will work to advance legislation that addresses two distinct concerns.\"",
+   "requires": [
+    "say 'plan to' or 'say they will', never 'filed', 'introduced', 'drafted', 'prefiled' or 'passed'",
+    "no bill number exists in the source; show none"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "First, they say a business should not use your browsing history, location or purchases to set your price.",
+   "on_screen": "BROWSING. LOCATION. PURCHASES.",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"A business should not use your browsing history, location, purchases\"",
+   "requires": [
+    "frame as what they say should happen, not current law"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "Or a guess about how urgently you need something.",
+   "on_screen": "OR HOW URGENTLY YOU NEED IT",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"a guess about how urgently you need something\"",
+   "requires": []
+  },
+  {
+   "id": "c9",
+   "status": "verified-primary",
+   "spoken": "The practice is known as surveillance pricing.",
+   "on_screen": "SURVEILLANCE PRICING",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer",
+   "verbatim_source": "\"Other communities are tackling this practice, known as surveillance pricing.\"",
+   "requires": [
+    "do not name any other state; the op-ed names none",
+    "never say AI or algorithms are proven to set prices in Alaska; the op-ed does not say so"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "They also say you should be able to get the sale price without handing over personal information.",
+   "on_screen": "SALE PRICE, NO DATA REQUIRED",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"you should be able to get the sale price without handing over personal information.\"",
+   "requires": []
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "Second, they want to protect against unjustified price spikes during emergencies.",
+   "on_screen": "EMERGENCY PRICE SPIKES",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"unjustified price spikes during emergencies\"",
+   "requires": [
+    "keep 'unjustified'; the authors concede 'After a storm, it may genuinely cost a merchant more to bring supplies into a community.'",
+    "do not call it a price-gouging ban or name a percentage cap"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "They point to Article 1, Section 22 of the Alaska Constitution: the right of the people to privacy is recognized and shall not be infringed.",
+   "on_screen": "ART. I, SEC. 22",
+   "source": "https://ltgov.alaska.gov/information/alaskas-constitution/",
+   "second_source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "verbatim_source": "\"The right of the people to privacy is recognized and shall not be infringed. The legislature shall implement this section.\"",
+   "requires": [
+    "quote exactly; do not paraphrase the constitutional sentence"
+   ]
+  },
+  {
+   "id": "c13",
+   "status": "labeled",
+   "spoken": "That privacy clause dates to a 1972 amendment.",
+   "on_screen": "1972",
+   "source": "https://ltgov.alaska.gov/information/alaskas-constitution/",
+   "second_source": "",
+   "verbatim_source": "Page marks Section 22 as amended in 1972 (fetch tool summary; the exact annotation string was not returned verbatim)",
+   "requires": [
+    "say 'a 1972 amendment' only; do not say 'voters added' or give a vote margin",
+    "optional line; drop if tight"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "They write that they don't see this as a partisan issue.",
+   "on_screen": "\"NOT A PARTISAN ISSUE\"",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"We don't see this as a partisan issue.\"",
+   "requires": [
+    "do not convert to 'bipartisan bill'"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "And they want to hear from people on both sides of the checkout counter.",
+   "on_screen": "BOTH SIDES OF THE COUNTER",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"we want to hear from the people on both sides of the checkout counter.\"",
+   "requires": []
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary",
+   "spoken": "A Federal Trade Commission study released January 17th, 2025 looked at six companies that sell pricing tools.",
+   "on_screen": "FTC: 6 INTERMEDIARIES",
+   "source": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer",
+   "second_source": "",
+   "verbatim_source": "\"January 17, 2025\"; initial analysis of documents from six: Mastercard, Accenture, PROS, Bloomreach, Revionics, and McKinsey & Co.",
+   "requires": [
+    "the op-ed body does not name the FTC; say 'a 2025 FTC study found', not 'the lawmakers cite the FTC' unless shown as the op-ed's link",
+    "it was a preliminary staff perspective on six of eight firms ordered; say 'six', not 'eight'"
+   ]
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary",
+   "spoken": "Those firms worked with at least 250 clients.",
+   "on_screen": "250+ CLIENTS",
+   "source": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer",
+   "second_source": "",
+   "verbatim_source": "\"at least 250 clients\"",
+   "requires": [
+    "say 'at least 250', never '250' flat"
+   ]
+  },
+  {
+   "id": "c18",
+   "status": "verified-primary",
+   "spoken": "The FTC found personal data like location, browsing patterns and even mouse movements on a webpage can be used to set individual prices.",
+   "on_screen": "EVEN MOUSE MOVEMENTS",
+   "source": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer",
+   "second_source": "",
+   "verbatim_source": "\"mouse movements on a webpage\"; headline \"FTC Surveillance Pricing Study Indicates Wide Range of Personal Data Used to Set Individualized Consumer Prices\"",
+   "requires": [
+    "keep 'can be used' / 'indicates'; the FTC findings are preliminary and national, not about Alaska",
+    "items left in an online cart is also listed, paraphrased only"
+   ]
+  },
+  {
+   "id": "c19",
+   "status": "verified-primary",
+   "spoken": "They write that they see both promise and cause for concern in artificial intelligence.",
+   "on_screen": "PROMISE AND CONCERN",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"Like many Alaskans, we see both promise and cause for concern in artificial intelligence.\"",
+   "requires": [
+    "keep both halves; never frame the lawmakers as against AI"
+   ]
+  },
+  {
+   "id": "c20",
+   "status": "verified-primary",
+   "spoken": "They say AI can help keep planes, buses and ferries running on time.",
+   "on_screen": "FERRIES ON TIME",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"It can help keep planes, buses and ferries running on time.\"",
+   "requires": []
+  },
+  {
+   "id": "c21",
+   "status": "verified-primary",
+   "spoken": "Their concern begins when a company uses the same technology to learn how much more it can charge you.",
+   "on_screen": "HOW MUCH MORE IT CAN CHARGE YOU",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"Our concern begins when a company uses the same technology to learn how much more it can charge you.\"",
+   "requires": [
+    "attribute to the lawmakers ('they write'); a concern, never a finding that it happens in Alaska"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "status": "labeled",
+   "spoken": "Alaska's legislative session begins in January.",
+   "on_screen": "SESSION OPENS IN JANUARY",
+   "source": "https://en.wikipedia.org/wiki/Alaska_Legislature",
+   "second_source": "",
+   "verbatim_source": "\"Annual sessions begin in January and are limited by statute to 90 calendar days.\"",
+   "requires": [
+    "say 'January' only; no specific date"
+   ]
+  },
+  {
+   "id": "r2",
+   "status": "verified-primary",
+   "spoken": "The authors say they see both promise and cause for concern in artificial intelligence.",
+   "on_screen": "PROMISE AND CONCERN",
+   "source": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "second_source": "",
+   "verbatim_source": "\"Like many Alaskans, we see both promise and cause for concern in artificial intelligence.\"",
+   "requires": []
+  }
+ ],
+ "cut": [
+  {
+   "claim": "The 35th Legislature convenes January 19th, 2027.",
+   "why": "AS 24.05.090 on akleg.gov and Justia both returned 403; Wikipedia gave only a paraphrase of 'third Tuesday', no verbatim 2027 date seen."
+  },
+  {
+   "claim": "Any bill number or prefile date.",
+   "why": "The op-ed gives neither; no bill exists in the sources."
+  },
+  {
+   "claim": "AI or algorithms set prices in Alaska.",
+   "why": "The op-ed does not say AI sets prices; it says a company 'uses the same technology to learn how much more it can charge you', framed hypothetically."
+  },
+  {
+   "claim": "Other states have passed surveillance pricing laws (named).",
+   "why": "The op-ed names no state, only 'Other communities'."
+  },
+  {
+   "claim": "The FTC studied eight companies.",
+   "why": "Eight received orders; the findings cover six. Using eight misstates the study."
+  },
+  {
+   "claim": "The lawmakers' plan is bipartisan.",
+   "why": "Source says 'not a partisan issue'; the authors are an independent and a Democrat, no Republican co-author."
+  },
+  {
+   "claim": "Party and Anchorage residence from akleg.gov or Ballotpedia.",
+   "why": "akleg.gov 403 and Ballotpedia returned empty pages; residence and party kept only as Wikipedia-sourced c4 and c5."
+  }
+ ]
+}
