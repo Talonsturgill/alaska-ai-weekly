@@ -130,6 +130,10 @@ for src in ("/etc/ssl/certs/ca-certificates.crt", "/root/.ccr/ca-bundle.crt"):
 print("certifi CA ok:", certifi.where())
 PY
 done
+# START FOLDER SETTINGS (2026-12-17). The Dispatch routine checks out three repositories, so the session
+# starts in /home/user and this repo's .claude/settings.json (400K compaction window, Opus lock, worklog
+# hook) never loads. Copy them into /home/user/.claude/settings.json. Cloud only; never fails setup.
+python3 "$(dirname "${BASH_SOURCE[0]}")/primary_settings.py" || true
 echo "setup_env: ready"
 
 # AUTO-PUSH GUARDRAIL (2026-07-21): the container is ephemeral and reclaimed on inactivity;

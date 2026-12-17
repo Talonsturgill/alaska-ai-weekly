@@ -3,19 +3,20 @@
 ## WHERE THIS RUN STARTS (DECEMBER 17TH, 2026)
 
 This routine checks out three repositories, so the session starts in `/home/user`, one folder
-above this repo, and Claude Code never loads this repo's `.claude/settings.json` (the 400K
-compaction window, the worklog hook and the Opus lock in `env`). The fix for the window lives in
-the routine's cloud environment, not here. Until it is in place, the run itself covers what it can.
+above this repo, and Claude Code reads settings from the folder a session starts in. This repo's
+`.claude/settings.json` (the 400K compaction window, the Opus lock in `env`, the worklog hook) does
+not load there by itself. `scripts/primary_settings.py` copies the window, the Opus pin and those
+hooks into `/home/user/.claude/settings.json`. `scripts/setup_env.sh` runs it, and so does the run.
 
-1. First command of the run, from this repo's folder:
-   `test -n "$CLAUDE_CODE_AUTO_COMPACT_WINDOW" && echo "settings window $CLAUDE_CODE_AUTO_COMPACT_WINDOW" || echo "settings window not loaded"`.
-   Write that line into `out/dispatch/WORKLOG.md` and into the email's run note, so the cost report
-   says whether this night ran with the 400K window.
+1. First command of the run, from this repo's folder, before the model guard and before any agent:
+   `python3 scripts/primary_settings.py; test -n "$CLAUDE_CODE_AUTO_COMPACT_WINDOW" && echo "settings window $CLAUDE_CODE_AUTO_COMPACT_WINDOW" || echo "settings window not loaded"`.
+   Write both printed lines into `out/dispatch/WORKLOG.md` and into the email's run note, so the
+   cost report says whether this night ran with the 400K window. Neither line ever stops the run.
 2. After any compaction (a summary replaces the earlier turns), read `out/dispatch/WORKLOG.md`
-   before anything else and resume from its task table. Never redo a finished phase. This is what the
-   repo's compact hook does when the settings load.
+   before anything else and resume from its task table. Never redo a finished phase. The compact
+   hook prints it too once the settings load.
 3. Every agent you start already runs on Opus 5.5 at medium from its own file in
-   `.claude/agents`, so the model lock holds without the settings.
+   `.claude/agents`. Never pass a model or an effort to an Agent call: the model guard hook denies it.
 
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
