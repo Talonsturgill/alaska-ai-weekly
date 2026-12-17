@@ -33,6 +33,7 @@ USAGE
   python3 scripts/model_guard.py            # at wake: put everything back, then check
   python3 scripts/model_guard.py --check    # CI: report and exit 1 on any problem, change nothing
   python3 scripts/model_guard.py --self-test
+  python3 scripts/model_guard.py --hook     # PreToolUse hook on Agent calls (scripts/primary_settings.py)
 """
 import argparse
 import json
@@ -156,6 +157,48 @@ def fix(root=REPO):
     return fixed
 
 
+# THE HOOK (December 17th, 2026). The film session starts above this repo, so the env pin and its
+# force in .claude/settings.json did not load there. scripts/primary_settings.py registers this as a
+# PreToolUse hook on Agent and Task at the folder the session starts in. It sees every Agent call
+# before it runs and denies one that names a model other than Opus 5.5 or an effort other than
+# medium, telling the run to call again without them, so the agent still runs and nothing stops.
+# A malformed payload passes unjudged, so a bug here can never stop a run.
+HOOK_MODELS = {"", "opus", OPUS, "inherit"}
+HOOK_EFFORT = {"", EFFORT}
+
+
+def verdict(payload):
+    """A denial reason for an Agent call on another model or effort, or None."""
+    if not isinstance(payload, dict) or payload.get("tool_name") not in ("Agent", "Task"):
+        return None
+    ti = payload.get("tool_input") or {}
+    if not isinstance(ti, dict):
+        return None
+    model = str(ti.get("model") or "").strip().lower()
+    effort = str(ti.get("effort") or "").strip().lower()
+    if model not in HOOK_MODELS:
+        return (f"MODEL GUARD: this Agent call asks for model {model!r}. Every agent runs on {OPUS} at "
+                f"{EFFORT} (owner, December 9th, 2026), never Fable, Sonnet or Haiku. Call the Agent tool "
+                "again with the same arguments and no `model` parameter. The agent file pins Opus 5.5.")
+    if effort not in HOOK_EFFORT:
+        return (f"MODEL GUARD: this Agent call asks for effort {effort!r}. Every agent runs at {EFFORT}. "
+                "Call the Agent tool again with no `effort` parameter.")
+    return None
+
+
+def hook():
+    try:
+        payload = json.loads(sys.stdin.read() or "{}")
+    except (ValueError, OSError):
+        return 0
+    reason = verdict(payload)
+    if reason:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
+                                                 "permissionDecision": "deny",
+                                                 "permissionDecisionReason": reason}}))
+    return 0
+
+
 def report(found):
     for where, what, _ in found:
         print(f"model_guard: {where} {what}")
@@ -196,6 +239,14 @@ def self_test():
                        "an agent file keeps its body and gains the model line"))
         checks.append((not BAD_ID.search(OPUS) and BAD_ID.search("claude-opus-5") and BAD_ID.search("claude-opus-4-8"),
                        "Opus 5.5 is the only Opus id that passes"))
+    ag = lambda **ti: {"tool_name": "Agent", "tool_input": dict(subagent_type="x", prompt="p", **ti)}
+    checks.append((verdict(ag()) is None and verdict(ag(model="opus")) is None and verdict(ag(effort="medium")) is None,
+                   "the hook lets an Agent call on Opus at medium through"))
+    checks.append((all(verdict(ag(model=m)) for m in ("fable", "sonnet", "haiku")) and verdict(ag(effort="high")),
+                   "the hook denies an Agent call on another model or effort"))
+    checks.append((verdict({"tool_name": "Task", "tool_input": {"model": "fable"}}) is not None
+                   and verdict({"tool_name": "Bash", "tool_input": {"model": "fable"}}) is None
+                   and verdict({}) is None and verdict("junk") is None, "the hook judges only Agent and Task calls"))
     bad = [m for ok, m in checks if not ok]
     for ok, m in checks:
         print(("ok   " if ok else "FAIL ") + m)
@@ -208,7 +259,10 @@ def main():
     ap = argparse.ArgumentParser(description="Every agent runs on Opus 5.5 medium.")
     ap.add_argument("--check", action="store_true", help="report and exit 1, change nothing (CI)")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--hook", action="store_true", help="PreToolUse hook on Agent calls, payload on stdin")
     a = ap.parse_args()
+    if a.hook:
+        return hook()
     if a.self_test:
         return self_test()
     if a.check:
@@ -230,4 +284,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
