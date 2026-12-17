@@ -1,0 +1,55 @@
+{
+  "total": 41.72,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "Same technology, two jobs.",
+      "start": 0.0,
+      "end": 2.4
+    },
+    {
+      "idx": 1,
+      "text": "Anchorage lawmakers Galvin and Hall write that A I can help keep ferries on time.",
+      "start": 3.14,
+      "end": 7.76
+    },
+    {
+      "idx": 2,
+      "text": "Their concern begins when a company uses the same technology to learn how much more it can charge you.",
+      "start": 8.32,
+      "end": 15.0
+    },
+    {
+      "idx": 3,
+      "text": "Your browsing, location, purchases or a guess at your urgency shouldn't set your price, they say.",
+      "start": 15.82,
+      "end": 22.24
+    },
+    {
+      "idx": 4,
+      "text": "A twenty twenty-five F T C study found even mouse movements can be used to set individual prices.",
+      "start": 23.14,
+      "end": 29.08
+    },
+    {
+      "idx": 5,
+      "text": "That study is national. Their bill is only a plan.",
+      "start": 29.95,
+      "end": 33.72
+    },
+    {
+      "idx": 6,
+      "text": "They say you should get the sale price without handing over personal information.",
+      "start": 34.58,
+      "end": 38.12
+    },
+    {
+      "idx": 7,
+      "text": "Whether their planned bill keeps that line is open.",
+      "start": 39.1,
+      "end": 41.72
+    }
+  ]
+}

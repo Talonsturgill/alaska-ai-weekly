@@ -4934,3 +4934,52 @@ dispatch_history:
       HOLD light as the only warm thing alive
     metaphor: a lease decision as a desk phone on hold; the state rule as a rulebook
       that falls on the HOLD button; the merits as a gauge whose needle never moved
+- date: '2026-12-17'
+  topic: 'Reps. Alyse Galvin (HD 14) and Carolyn Hall (HD 16) ADN op-ed December 16th:
+    AI can help keep ferries on time, their concern begins when a company uses it
+    to learn how much more it can charge you; a planned bill for the coming session
+    so browsing, location, purchases or urgency don''t set your price and the sale
+    price needs no personal information; 2025 FTC staff study of six firms with at
+    least 250 clients, national, even mouse movements'
+  slug: two-jobs
+  key_entities:
+  - Alyse Galvin
+  - Carolyn Hall
+  - surveillance pricing
+  - Anchorage Daily News
+  - Federal Trade Commission
+  - Article I Section 22
+  - sale price
+  - personal data
+  archetype: ''
+  palette: harbor teal, apricot, green-grey, kraft, violet what-if, sticky-note yellow
+  voice: Gemini Sulafat
+  stance: mixed
+  angle: 'The plan two Anchorage lawmakers describe draws its line at a use, not at
+    the technology: the same AI they credit with keeping ferries on time should not
+    be used to learn how much more it can charge you, and getting the sale price without
+    handing over your data is where that line reaches a shopper.'
+  hero: PennyTag
+  cast:
+  - PennyTag
+  - GroceryShelf
+  - ShoppingCart
+  - Character
+  composition:
+    pov: macro-closeup
+    motion_vector: vertical-descent
+    hero_treatment: single-organic-hero
+    layout: fullbleed-split
+    register: two-faced-price-tag-in-a-harbor-store-window
+    palette: 'A harbor store at December dusk: harbor teal #1F5A63 over an apricot
+      band #E9A77A, an apricot-lit mountain range #F1D3B8 shaded grey-teal #7F9A9C,
+      spruce wood #8A5A3B and floorboards #A9744A, Penny''s kraft #C89B62 with ink
+      #2A211B and a brass loupe #C9A247, a white ferry #F2EFE6 with a teal band #2E7F86,
+      harbor green-grey shelving #4F6B66, violet #7A5BC2 reserved for the hypothetical,
+      sticky-note yellow #F2E35B reserved for the turn'
+    camera_strategy: window-push-then-interior-truck-then-rise
+    light_story: warm pendant light inside a wood store at apricot dusk, a teal harbor
+      behind the glass, violet only for the what-if
+    metaphor: one tool with two jobs as a price tag with two faces on a window mullion
+      between two worlds; the company as a faceless glove that turns her; the line
+      as a twine that sorts the two jobs
