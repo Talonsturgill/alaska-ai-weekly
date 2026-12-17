@@ -22,13 +22,14 @@ import {tones, FormGradient, RimLight} from './lighting';
 //   cues/toward    objectAct beats (anticipate, lean, eyes widen, settle)
 //   mood           'calm' | 'proud' | 'curious' | 'eager' | 'guilty' | 'blind'
 //   whatIf 0..1    the '$' and chevrons go from ink to violet (violet means only the hypothetical); dashed draws the '$' as a dashed outline
+//   rim 0..1 / rimColor  the far-edge rim (teal window rim by default; 0 off the window)
 //   look -1..1     extra eye direction
 // Ink #2A211B, outline 6 px at scale 1, rim light on the key side (keySide -1 left, 1 right).
 // =============================================================================
 
 export const PT = {
-  ink: '#2A211B', kraft: '#C89B62', kraftD: '#A47A45', kraftL: '#E2BE88', paper: '#F4ECDA', navy: '#1F3A68', navyL: '#3B5C92',
-  gold: '#E3B23C', brass: '#C9A247', brassD: '#8E6E25', lens: '#DCEBEE', lensD: '#9FC1C8', note: '#F2E35B', noteD: '#C9B93A', violet: '#7A5BC2', twine: '#D8C49A',
+  ink: '#2A211B', kraft: '#C89B62', kraftD: '#A47A45', kraftL: '#E2BE88', paper: '#F4ECDA', navy: '#2E7F86', navyD: '#1F5A63',
+  brass: '#C9A247', brassD: '#8E6E25', lens: '#DCEBEE', lensD: '#9FC1C8', note: '#F2E35B', noteD: '#C9B93A', violet: '#7A5BC2', twine: '#D8C49A',
 };
 export const PT_W = 300, PT_H = 400;
 export type PennyMood = 'calm' | 'proud' | 'curious' | 'eager' | 'guilty' | 'blind';
@@ -44,9 +45,9 @@ export const PennyTag: React.FC<{
   f: number; x: number; y: number; s?: number; flip?: number; sway?: number; stringLen?: number;
   cues?: number[]; toward?: number; seed?: number; look?: number; mood?: PennyMood;
   onTime?: number; priceUp?: number; loupe?: number; wiggle?: number; note?: number; noteText?: string[]; whatIf?: number; dashed?: boolean;
-  keySide?: number; blink?: boolean; shadow?: boolean;
+  keySide?: number; blink?: boolean; shadow?: boolean; rim?: number; rimColor?: string;
 }> = ({f, x, y, s = 1, flip = 0, sway = 0, stringLen = 70, cues = [], toward = 1, seed = 0, look = 0, mood = 'calm',
-  onTime = 1, priceUp = 0, loupe = 1, wiggle = 0, note = 0, noteText = [], whatIf = 0, dashed = false, keySide = -1, blink = true, shadow = true}) => {
+  onTime = 1, priceUp = 0, loupe = 1, wiggle = 0, note = 0, noteText = [], whatIf = 0, dashed = false, keySide = -1, blink = true, shadow = true, rim = 1, rimColor = '#6FB3B8'}) => {
   const a: ObjectAct = objectAct(f, cues, {toward: cues.map(() => toward), seed});
   const ink = PT.ink;
   const W = PT_W, H = PT_H;
@@ -99,7 +100,7 @@ export const PennyTag: React.FC<{
         <rect x={-12} y={-12} width={22} height={12} rx={2} fill="#F2EFE6" stroke={ink} strokeWidth={2.5} />
         <rect x={-6} y={-19} width={5} height={8} fill="#2E7F86" stroke={ink} strokeWidth={1.8} />
       </g>
-      {[0, 1, 2].map((i) => <rect key={i} x={-W / 2 + 106 + i * 54} y={top + 78} width={40} height={10} rx={3} fill={PT.navyL} />)}
+      {[0, 1, 2].map((i) => <rect key={i} x={-W / 2 + 106 + i * 54} y={top + 78} width={40} height={10} rx={3} fill={PT.navyD} />)}
       {inkEye(-62)}
       {inkEye(62)}
       {brow(-62, -1)}
@@ -162,7 +163,7 @@ export const PennyTag: React.FC<{
         <path d={`M-58 ${-62 + (mood === 'eager' ? -8 : mood === 'curious' ? -5 : 0) + a.brow} Q-10 -76 40 -66`} stroke={ink} strokeWidth={7} fill="none" strokeLinecap="round" />
       </g>
       {/* mouth: a thin stamped line, a grin when eager, a wobble when guilty */}
-      <path d={mood === 'guilty' ? `M-30 ${top + 200} q15 -8 30 0 q15 8 30 0` : `M-46 ${top + 196} Q10 ${top + 196 + (mood === 'eager' ? 22 : mood === 'blind' ? 2 : 10)} 56 ${top + 192}`}
+      <path d={mood === 'guilty' ? `M-8 ${top + 214} q15 -8 30 0 q15 8 30 0` : `M-14 ${top + 214} Q22 ${top + 214 + (mood === 'eager' ? 14 : mood === 'blind' ? 2 : 8)} 62 ${top + 210}`}
         stroke={ink} strokeWidth={8} fill="none" strokeLinecap="round" />
       {/* the sticky note over the loupe */}
       {note > 0.01 && (() => {
@@ -171,11 +172,11 @@ export const PennyTag: React.FC<{
         const lines = noteText.length ? noteText : [''];
         return (
           <g transform={`translate(${-58 - (1 - k) * 220} ${eyeY - 4 - (1 - k) * 160}) rotate(${-8 + (1 - k) * 30}) scale(${sq} ${1 / sq})`} opacity={Math.min(1, k * 3)}>
-            <rect x={-82} y={-70} width={170} height={150} fill="#000" opacity={0.25} transform="translate(6 8)" />
-            <rect x={-82} y={-70} width={170} height={150} fill={PT.note} stroke={ink} strokeWidth={4} />
-            <rect x={-82} y={-70} width={170} height={26} fill={PT.noteD} opacity={0.6} />
+            <rect x={-82} y={-86} width={170} height={140} fill="#000" opacity={0.25} transform="translate(6 8)" />
+            <rect x={-82} y={-86} width={170} height={140} fill={PT.note} stroke={ink} strokeWidth={4} />
+            <rect x={-82} y={-86} width={170} height={26} fill={PT.noteD} opacity={0.6} />
             {lines.map((l, i) => (
-              <text key={i} x={3} y={-6 + i * 34 - (lines.length - 1) * 10} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={24} letterSpacing={1} fill={ink}>{l}</text>
+              <text key={i} x={3} y={-12 + i * 34 - (lines.length - 1) * 10} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={24} letterSpacing={1} fill={ink}>{l}</text>
             ))}
           </g>
         );
@@ -199,8 +200,8 @@ export const PennyTag: React.FC<{
             <circle key={i} cx={-W / 2 + 26 + ((i * 97) % (W - 52))} cy={top + 60 + ((i * 53) % (H - 80))} r={1.6} fill={PT.kraftD} opacity={0.6} />
           ))}
           <path d={`M${-keySide * (W / 2 - 4)} ${top + 50} L${-keySide * (W / 2 - 4)} ${top + H - 4} L${-keySide * (W / 2 - 40)} ${top + H - 4} L${-keySide * (W / 2 - 40)} ${top + 64} Z`} fill={PT.kraftD} opacity={0.35} />
-          <RimLight d={`M ${-keySide * (W / 2 - 5)} ${top + 82} L ${-keySide * (W / 2 - 5)} ${top + H - 24}`} w={6} color="#6FB3B8" opacity={0.75} />
-          <RimLight d={`M ${-W / 2 + 50} ${top + 4} L ${W / 2 - 50} ${top + 4}`} w={4} opacity={0.45} />
+          <RimLight d={`M ${-keySide * (W / 2 - 5)} ${top + 82} L ${-keySide * (W / 2 - 5)} ${top + H - 24}`} w={6} color={rimColor} opacity={0.75 * rim} />
+          <RimLight d={`M ${-W / 2 + 60} ${top + 4} L ${W / 2 - 60} ${top + 4}`} w={4} opacity={0.45 * rim} />
           {/* eyelet */}
           <circle cx={0} cy={top + 24} r={13} fill={PT.brass} stroke={ink} strokeWidth={4} />
           <circle cx={0} cy={top + 24} r={6} fill={ink} />

@@ -1,0 +1,10 @@
+{
+ "run_date": "2026-12-17",
+ "title": "Two Jobs",
+ "sources": [
+  {"id": "s1", "title": "Opinion: Alaskans deserve the benefits of new technology while upholding our right to privacy, by Reps. Alyse Galvin and Carolyn Hall (December 16th, 2026)", "outlet": "Anchorage Daily News", "credit": "ANCHORAGE DAILY NEWS · GALVIN AND HALL OP-ED", "url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/", "claims": ["c1", "c2", "c3", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c14", "c15", "c19", "c20", "c21"]},
+  {"id": "s2", "title": "FTC Surveillance Pricing Study Indicates Wide Range of Personal Data Used to Set Individualized Consumer Prices (January 17th, 2025)", "outlet": "Federal Trade Commission", "credit": "FEDERAL TRADE COMMISSION · 2025 STAFF STUDY", "url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer", "claims": ["c16", "c17", "c18"]},
+  {"id": "s3", "title": "Alaska's Constitution, Article I, Section 22", "outlet": "Office of the Lieutenant Governor", "credit": "ALASKA CONSTITUTION · ART. I, SEC. 22", "url": "https://ltgov.alaska.gov/information/alaskas-constitution/", "claims": ["c12", "c13"]},
+  {"id": "s4", "title": "2026 Alaska House of Representatives election", "outlet": "Wikipedia", "credit": "WIKIPEDIA · 2026 ALASKA HOUSE ELECTION", "url": "https://en.wikipedia.org/wiki/2026_Alaska_House_of_Representatives_election", "claims": ["c4", "c5"]}
+ ]
+}
