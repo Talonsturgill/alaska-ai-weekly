@@ -81,8 +81,8 @@ def registrations(repo: Path) -> dict:
     worklog = repo / "out" / "dispatch" / "WORKLOG.md"
     resume = ("f=%s; if [ -f \"$f\" ]; then echo 'AFTER COMPACTION: resume from this run worklog "
               "(alaska-ai-weekly/out/dispatch/WORKLOG.md), never redo a finished phase. Then read "
-              "alaska-ai-weekly/prompts/run/START.md and the file of the phase you are in, never the whole "
-              "runbook.'; "
+              "alaska-ai-weekly/prompts/run/START.md and start a film-runner at the step you are on, never "
+              "the whole runbook.'; "
               "head -c 3000 \"$f\"; fi; true") % shlex.quote(str(worklog))
     return {
         "PreToolUse": {"matcher": "Agent|Task", "hooks": [{"type": "command", "command": guard, "timeout": 10}]},

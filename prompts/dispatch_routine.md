@@ -4,8 +4,9 @@
 **STOP READING THIS FILE HERE.** It is the source of truth, but a run reads it in parts: on December
 17th the film session carried all 40K tokens of it in each of its 247 calls. From this repo's folder
 run `python3 scripts/runbook_split.py` now, then read `prompts/run/START.md` (the rules for the
-whole run, starting with WHERE THIS RUN STARTS) and execute the run from there, reading each phase
-file only when you reach that phase. That is reading this runbook in full, one part at a time. If
+whole run, starting with WHERE THIS RUN STARTS) and direct the run from there: each phase's work runs
+in a fresh `film-runner` agent that reads that phase's file (WHAT A RUN COSTS point 7), and you start
+the agents it asks for. That is this runbook in full, one part at a time. If
 the script fails or `prompts/run/START.md` is missing, read on below and execute this file as it
 stands.
 <!-- /RUN REDIRECT -->
@@ -24,7 +25,8 @@ hooks into `/home/user/.claude/settings.json`. `scripts/setup_env.sh` runs it, a
    cost report says whether this night ran with the 400K window. Neither line ever stops the run.
 2. After any compaction (a summary replaces the earlier turns), read `out/dispatch/WORKLOG.md`
    before anything else and resume from its task table. Never redo a finished phase. Then read
-   `prompts/run/START.md` and the file of the phase you are in, never this whole runbook. The compact
+   `prompts/run/START.md` and start a `film-runner` at the step you are on (WHAT A RUN COSTS point 7),
+   never this whole runbook. The compact
    hook prints it too once the settings load.
 3. Every agent you start already runs on Opus 5.5 at medium from its own file in
    `.claude/agents`. Never pass a model or an effort to an Agent call: the model guard hook denies it.
@@ -753,6 +755,30 @@ spend tokens on nothing, and each has a replacement:
    not the full manifest. Do not re-read this file; grep the phase you are in.
 6. **Machine work in the film's context.** Engine, gate and doctrine upgrades the film does not
    need are queued for the weekly machine pass (Phase 9), which runs in a fresh agent.
+7. **The main session directs, and a fresh `film-runner` does the work (owner, December 17th, 2026:
+   about $250 a night for all four runs, quality held).** On December 17th the main session made 291
+   calls while its context climbed to 763K tokens, $35.65 of a $56 night, and about four fifths of it
+   was scripts, file reads, builds and waits that need none of that history. So the main session does
+   only what needs it: it starts agents, sends the push notification and picks the next step. All
+   other work, scene authoring included, runs in a `film-runner` agent, the same work by the same
+   model under the same rules, in a context of tens of thousands of tokens.
+   - At each phase, start ONE `film-runner` in the foreground with a brief of at most five lines: the
+     run date, this repo's folder, the phase file, the step to start at, and the paths of any agent
+     results it must read. It reads START.md, `out/dispatch/WORKLOG.md` and its phase file, does
+     every step that needs no new agent (and `run_cost.py phase`), updates the worklog, and returns at
+     most ten lines: `STATUS: DONE`, `NEXT <phase> <step>` or `SPAWN`.
+   - A runner cannot start agents. When a step needs them (researchers, validators, the writer, the
+     editor, a critic, the scorer, the vo-director, a dispatch-fixer, the machine engineer), it writes
+     each brief to `out/dispatch/briefs/` and returns one `SPAWN: <agent type> <brief path>` line per
+     agent and the step to go on from. Start those agents as parallel foreground calls in one
+     message, each told to read its brief file, then start a new runner at that step with their
+     result paths.
+   - The main session does not run a phase's commands, read phase files or open an agent's results
+     itself: the runner's report is all it needs. Where a phase file says "you", the work is the
+     runner's and the spawning is the main session's.
+   - When a runner returns without a STATUS line or fails, start one new runner at the same step. If
+     the second one fails too, the main session does that step itself as the phase file says, so a
+     runner can never stop the run.
 
 **THE COST METER.** At the start of each phase run `python3 scripts/run_cost.py phase <name>` with
 one of: `preflight`, `research`, `factcheck`, `pick`, `angle`, `directors`, `gate0`, `voice`,
@@ -784,7 +810,8 @@ How to work on this model (each point written after a run that did the opposite)
 2. **Cap the fan-out.** The roster in `.claude/agents/` is the roster; do not invent agent types.
    Research round one at most 4 researchers, at most 2 validators, exactly ONE critic per named
    gate, ONE dispatch-fixer per named panel failure, at most 8 agents in flight. Never delegate what
-   you could finish in a handful of tool calls; authoring a scene is yours. Brief a subagent
+   you could finish in a handful of tool calls; authoring a scene is yours (done in a `film-runner`,
+   WHAT A RUN COSTS point 7). Brief a subagent
    precisely once, commit to its result, and launch independent agents in a SINGLE message.
 3. **Length discipline on everything that is not the film.** storyboard.md, story_pick.md,
    rationales, manifest entries, RUN_UPGRADES entries, PR bodies and run reports cover the
@@ -938,7 +965,7 @@ DEDUPE_WINDOW_DAYS in scripts/dedupe.py.
 
 1. **Fan-out is NON-RECURSIVE.** Every agent you spawn is a no-spawn type (researcher, validator,
    editor, scorer, storyboard-critic, flow-critic, dispatch-fixer, vo-director, machine-engineer,
-   Explore; NEVER general-purpose or claude). Put verbatim in every spawned prompt: "Do NOT launch
+   film-runner (WHAT A RUN COSTS point 7), Explore; NEVER general-purpose or claude). Put verbatim in every spawned prompt: "Do NOT launch
    or spawn any subagents; do the work yourself and return your result." One level deep, never
    deep. Width is capped as in MODEL AND EFFORT point 2.
 2. NEVER move video or audio bytes through the model (no base64 media in any tool call). Host files
