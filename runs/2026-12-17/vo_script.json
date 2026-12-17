@@ -1,0 +1,75 @@
+{
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Same technology, two jobs.",
+   "claims": [
+    "c19",
+    "c21"
+   ]
+  },
+  {
+   "idx": 1,
+   "text": "Anchorage lawmakers Galvin and Hall write that A I can help keep ferries on time.",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c20"
+   ]
+  },
+  {
+   "idx": 2,
+   "text": "Their concern begins when a company uses the same technology to learn how much more it can charge you.",
+   "claims": [
+    "c21"
+   ]
+  },
+  {
+   "idx": 3,
+   "text": "Your browsing, location, purchases or a guess at your urgency shouldn't set your price, they say.",
+   "claims": [
+    "c7",
+    "c8"
+   ]
+  },
+  {
+   "idx": 4,
+   "text": "A twenty twenty-five F T C study found even mouse movements can be used to set individual prices.",
+   "claims": [
+    "c16",
+    "c18"
+   ]
+  },
+  {
+   "idx": 5,
+   "text": "That study is national. Their bill is only a plan.",
+   "claims": [
+    "c18",
+    "c6"
+   ]
+  },
+  {
+   "idx": 6,
+   "text": "They say you should get the sale price without handing over personal information.",
+   "claims": [
+    "c10"
+   ]
+  },
+  {
+   "idx": 7,
+   "text": "Whether their planned bill keeps that line is open.",
+   "claims": [
+    "c6",
+    "c10"
+   ]
+  }
+ ],
+ "caption_fixups": {
+  "A I": "AI",
+  "twenty twenty-five": "2025",
+  "F T C": "FTC"
+ },
+ "caption_quotes": []
+}

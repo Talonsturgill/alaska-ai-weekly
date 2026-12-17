@@ -1,0 +1,73 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 0,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.995,
+    "heard": "Same technology? Two jobs. Anchorage lawmakers Galvin and Hall write that AI can help keep fairies on time. Their concern begins when a company uses the same technology to learn how much more it can charge you. Your browsing, location, purchases, or a guess at your urgency, shouldn't set your price, they say. A 2025 FTC study found even mouse movements can be used to set individual prices. That study is national. Their bill is only a plan. They say you should get the sale price without handing over personal information. Whether their planned bill keeps that line is open.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.01,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 8.16,
+        "voiced_frac": 0.54,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 43.04,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 43.04,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (1 entries)",
+    "the Pace line did not name the target runtime, which is the format's only reliable length control; replaced with the required 43s paragraph"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 12,
+    "seconds": 8.61,
+    "runtime_s": 41.72,
+    "share": 0.2064,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 0.98
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.985,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

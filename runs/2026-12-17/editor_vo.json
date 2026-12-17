@@ -1,0 +1,14 @@
+{
+ "ship": true,
+ "round": 2,
+ "findings": [],
+ "wording_waivers": {
+  "c6": "'Their bill is only a plan' and 'their planned bill' mean 'plan to'; nothing says filed, introduced, drafted, prefiled or passed.",
+  "c8": "'a guess at your urgency' keeps 'a guess about how urgently you need something', attributed with 'they say'.",
+  "c7": "'Your browsing, location, purchases ... shouldn't set your price, they say' is framed as what the lawmakers say should happen.",
+  "c20": "'ferries on time' trims 'planes, buses and ferries running on time'; attributed with 'write that', 'can help' kept.",
+  "c18": "keeps 'can be used'; 'That study is national' satisfies national, not about Alaska."
+ },
+ "script_sha256": "88957eb9037aab135efd91c81a107b00883a8c317de99211ee1144f818bea69b",
+ "claims_sha256": "bc871dfec875f72f17d1a2b7cac6fe51f050bec1fc79c30054bb3f3ec04052c4"
+}

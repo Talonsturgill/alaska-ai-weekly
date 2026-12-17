@@ -1,0 +1,280 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.4,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.8,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.3,
+   "VO\u2013illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.3,
+   "Alaska authenticity & cultural respect": 7.6,
+   "Writing & post quality": 7.5
+  },
+  "weighted_total": 7.45,
+  "hard_blockers": [],
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "23.1-29.9",
+    "shot": 4,
+    "axis": "Motion & animation craft",
+    "defect": "laptop shot close to frozen; the hand never moves",
+    "fix": "a real mouse cycle, tether pulses, slow push"
+   },
+   {
+    "t": "29.95-34.5",
+    "shot": 5,
+    "axis": "Composition & staging",
+    "defect": "bottom half empty plank",
+    "fix": "move the camera down or scale the cluster up"
+   },
+   {
+    "t": "36.1-39.0",
+    "shot": 6,
+    "axis": "Composition & staging",
+    "defect": "SALE PRICE slip across the shopper's hat",
+    "fix": "land it in the hand"
+   },
+   {
+    "t": "39.0-42.5",
+    "shot": 6,
+    "axis": "VO\u2013illustration sync & entertainment",
+    "defect": "shopper ends holding the dashed data slip; OPEN QUESTION over the SALE PRICE tag",
+    "fix": "keep the kraft slip in hand; park the data slip across the line; move the plate"
+   },
+   {
+    "t": "6.4-8.1",
+    "shot": 1,
+    "axis": "Composition & staging",
+    "defect": "crowded plates; FERRIES ON TIME clipped by Penny; THEY WRITE over the ferry",
+    "fix": "move the pills clear"
+   },
+   {
+    "t": "29.9-31.5",
+    "shot": 5,
+    "axis": "VO\u2013illustration sync & entertainment",
+    "defect": "FTC scale never lands",
+    "fix": "build the card line by line"
+   },
+   {
+    "t": "8.3-22.8",
+    "shot": 2,
+    "axis": "Illustration craft & detail",
+    "defect": "shopper reads plainer and melts into green shelves; repeated shelf goods",
+    "fix": "warm rim and contact shadow, vary goods"
+   },
+   {
+    "t": "32.14-33.87",
+    "shot": 5,
+    "axis": "Writing & post quality",
+    "defect": "'Their bill is only a plan' wording",
+    "fix": "re-voice"
+   }
+  ]
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 6.6,
+   "Color & grade": 7.6,
+   "Typography & captions": 7.4,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.2,
+   "Accuracy & sourcing": 8.0,
+   "Alaska authenticity & cultural respect": 7.4,
+   "Writing & post quality": 7.5
+  },
+  "weighted_total": 7.22,
+  "hard_blockers": [],
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "7.8",
+    "shot": 1,
+    "axis": "Composition & staging",
+    "defect": "FERRIES ON TIME clipped by Penny; THEY WRITE plate over the ferry",
+    "fix": "move both clear"
+   },
+   {
+    "t": "16.0-19.5",
+    "shot": 3,
+    "axis": "Motion & animation craft",
+    "defect": "price gun behind the ILLUSTRATION tag; tags appear with no readable flight",
+    "fix": "bring the gun into clear space, arc the tags"
+   },
+   {
+    "t": "18.0-22.6",
+    "shot": 3,
+    "axis": "Composition & staging",
+    "defect": "Penny over the WHAT IF tab; NO bar buries the clock; empty floor",
+    "fix": "pin the tab clear, lift the clock"
+   },
+   {
+    "t": "23.1-26.0",
+    "shot": 4,
+    "axis": "Motion & animation craft",
+    "defect": "laptop shot near frozen; static hand",
+    "fix": "animate the hand and glove"
+   },
+   {
+    "t": "26.0",
+    "shot": 4,
+    "axis": "Illustration craft & detail",
+    "defect": "plainest frame; empty slate below",
+    "fix": "materials, rim, reframe"
+   },
+   {
+    "t": "30.0-34.0",
+    "shot": 5,
+    "axis": "Composition & staging",
+    "defect": "small cards in an empty field; OPINION card has no masthead",
+    "fix": "push in; ADN plate on the op-ed"
+   },
+   {
+    "t": "38.0",
+    "shot": 6,
+    "axis": "Composition & staging",
+    "defect": "SALE PRICE slip over the shopper's face; duplicate THEY SAY",
+    "fix": "slip to the hand"
+   },
+   {
+    "t": "36.1-37.3",
+    "shot": 6,
+    "axis": "Motion & animation craft",
+    "defect": "pocketing gesture barely reads",
+    "fix": "arm arc with the phone"
+   },
+   {
+    "t": "2.0",
+    "shot": 1,
+    "axis": "Illustration craft & detail",
+    "defect": "stray white stroke in the window",
+    "fix": "make it a clear gull"
+   },
+   {
+    "t": "34.0",
+    "shot": 5,
+    "axis": "Accuracy & sourcing",
+    "defect": "ONLY A PLAN \u00b7 NO BILL YET infers no bill exists",
+    "fix": "NO BILL NUMBER"
+   }
+  ]
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 6.5,
+   "Composition & staging": 6.5,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.3,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.0,
+   "Accuracy & sourcing": 8.0,
+   "Alaska authenticity & cultural respect": 7.5,
+   "Writing & post quality": 7.5
+  },
+  "weighted_total": 7.13,
+  "hard_blockers": [],
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "23.2-25.5",
+    "shot": 4,
+    "axis": "Motion & animation craft",
+    "defect": "laptop beat near frozen; hand and cursor disagree",
+    "fix": "drive the cursor from the hand"
+   },
+   {
+    "t": "36.1-37.3",
+    "shot": 6,
+    "axis": "Motion & animation craft",
+    "defect": "phone never visible in the pocketing beat",
+    "fix": "draw the phone, full arm arc"
+   },
+   {
+    "t": "15.8-19.6",
+    "shot": 3,
+    "axis": "Composition & staging",
+    "defect": "no readable price gun; glove behind the ILLUSTRATION tag",
+    "fix": "bring the gun into frame, arc the tags"
+   },
+   {
+    "t": "38.0",
+    "shot": 6,
+    "axis": "Composition & staging",
+    "defect": "SALE PRICE slip over the shopper's face",
+    "fix": "slip to the hand"
+   },
+   {
+    "t": "26.0, 34.0",
+    "shot": 4,
+    "axis": "Composition & staging",
+    "defect": "empty lower 25 to 35 percent",
+    "fix": "lift the set or push in"
+   },
+   {
+    "t": "26.0",
+    "shot": 4,
+    "axis": "Typography & captions",
+    "defect": "tether line through the FTC plate",
+    "fix": "route around"
+   },
+   {
+    "t": "20.5-22.8, 36.1-38.9",
+    "shot": 3,
+    "axis": "Typography & captions",
+    "defect": "plates repeat the caption word for word",
+    "fix": "short keys"
+   },
+   {
+    "t": "34.0",
+    "shot": 5,
+    "axis": "Accuracy & sourcing",
+    "defect": "NO BILL YET is an inference",
+    "fix": "NO BILL NUMBER"
+   },
+   {
+    "t": "42.0",
+    "shot": 6,
+    "axis": "Writing & post quality",
+    "defect": "ONE LINE \u00b7 YOUR DATA cryptic",
+    "fix": "state the open question"
+   },
+   {
+    "t": "31.5-32.2",
+    "shot": 5,
+    "axis": "Color & grade",
+    "defect": "cast shadow blotch reads as a smudge on paper",
+    "fix": "tie the shadow to the stamp"
+   },
+   {
+    "t": "0.07-0.3",
+    "shot": 1,
+    "axis": "Hook & retention",
+    "defect": "frame 1 Penny edge-on",
+    "fix": "open face-on mid-spin"
+   },
+   {
+    "t": "2.0",
+    "shot": 1,
+    "axis": "Illustration craft & detail",
+    "defect": "stray stroke; shopper plainer than Penny",
+    "fix": "clear gull; rim the shopper"
+   }
+  ]
+ },
+ "named_open_defects": [
+  "S4 laptop shot near frozen (all seats)",
+  "S6 SALE PRICE slip over the shopper's face (all seats)",
+  "S3 price gun behind the ILLUSTRATION chip",
+  "empty 9:16 floor under the caption in S4 and S5",
+  "plate ONLY A PLAN \u00b7 NO BILL YET is an inference (seats 2, 3)",
+  "FERRIES ON TIME clipped by Penny"
+ ]
+}

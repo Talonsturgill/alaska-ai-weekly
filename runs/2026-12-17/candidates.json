@@ -1,0 +1,51 @@
+{
+ "run_date": "2026-12-17",
+ "locked_story": {
+  "headline": "Reps. Alyse Galvin (HD14) and Carolyn Hall (HD16) of Anchorage say, in a December 16th ADN op-ed, they will advance a bill next session to bar businesses from using personal data (browsing history, location, purchases, urgency) to set individual prices, and to let shoppers get advertised sale prices without giving up their data, plus protection against unjustified emergency price spikes; ties to Alaska Constitution Article I, Section 22",
+  "found_at_rung": "follow_up",
+  "primary_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+  "second_source": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer",
+  "why": "Freshest real development in the window (one day old): two sitting House members commit to a named 2027 consumer AI bill. Story guard clear; dedupe DUP on tokens, see dedupe_note. The 12-09 GAIN film listed surveillance pricing as one of five discussion areas with no bill; this is the first legislator commitment, a follow-up with new actors.",
+  "dedupe_note": "dedupe.py check DUP vs 2026-12-09 GAIN on tokens hall (Carolyn Hall vs the Loussac town hall, different referent), pricing, surveillance. GAIN listed surveillance pricing as one of five discussion areas with no bill language; this is the first named legislators' bill plan (December 16th), a new development on that open question, so it runs as a follow_up, framed as new actors and a concrete plan. story_guard.py check: clear."
+ },
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 9,
+   "note": "3 researchers (science/ocean/wildlife, government/policy/agency, energy/defense/industry), 57 WebSearch calls, all three called the week slow. agency-ai.json unreviewed empty; its three coverage leads (myAlaska agentic AI RFI, Copilot rollout, Sourcewell) are 2024-2025 records, stale. bills.json moved empty. Candidates: Galvin/Hall pricing bill op-ed (Dec 16), NOAA AFSC otolith NIR ageing page (updated Dec 8, same page as the 11-14 film, rejected), UAF foundation-model snow cover AGU poster (no abstract), Air Force data center acreage (no new development), Dept of Law CJIS AI RFI (January, stale), Alaska Peninsula ML earthquake catalog (October, near the Kodiak exclusion), UAA biomining (covered 11-22)."
+  },
+  {
+   "rung": "outlet_index_sweep",
+   "attempted": true,
+   "candidates_found": 2,
+   "note": "ADN politics/opinion/science, Alaska Public, KTOO, KTUU/KTVF, Alaska Beacon (403 on articles), Must Read Alaska, News-Miner, Petroleum News, UAF/GI/IARC/ACEP/UAA news, USGS, NOAA Fisheries Alaska read."
+  },
+  {
+   "rung": "follow_up",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "Galvin and Hall bill plan is the first legislator commitment on GAIN's surveillance pricing area (12-09 film)."
+  }
+ ],
+ "in_window_sweep": [
+  {
+   "headline": "Galvin and Hall plan surveillance pricing bill",
+   "date": "2026-12-16",
+   "url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "verdict": "locked"
+  },
+  {
+   "headline": "NOAA AFSC AI otolith ageing 30 to 50 seconds",
+   "date": "2026-12-08 (page update)",
+   "url": "https://www.fisheries.noaa.gov/alaska/sustainable-fisheries/innovative-technologies-expand-research-capabilities-alaska-marine-ecosystems",
+   "verdict": "rejected, same page as the 2026-11-14 film"
+  },
+  {
+   "headline": "UAF foundation model snow cover from tower cameras",
+   "date": "2026-12-09",
+   "url": "https://arm.gov/news-events/meetings/agu/2026",
+   "verdict": "rejected, no abstract or figures reachable"
+  }
+ ]
+}

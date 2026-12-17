@@ -1,0 +1,18 @@
+{
+ "thesis": "The plan two Anchorage lawmakers describe draws its line at a use, not at the technology: the same AI they credit with keeping ferries on time should not be used to learn how much more it can charge you, and getting the sale price without handing over your data is where that line reaches a shopper.",
+ "falsifiability": "False if the bill they bring limits AI or algorithmic tools in general (including the operations uses they praise, c20), or drops the sale-price-without-data provision (c10), or reaches pricing that follows real costs (c11 concedes storms raise costs). Checkable when text is filed; none exists yet (c6).",
+ "one_point": "Same technology, two jobs: keep the ferries on time, but don't use it to work out how much more to charge you.",
+ "proof_fact": "c21",
+ "supporting_facts": ["c19 and c20 (promise and concern; planes, buses and ferries on time)", "c7 and c8 (browsing, location, purchases, a guess at urgency)", "c10 (sale price without handing over personal information)", "c6 (planned for the coming session, no bill yet)", "c16 to c18 (2025 FTC study, six firms, at least 250 clients, even mouse movements)"],
+ "fair_counterpoint": "Nothing is filed and no source shows data-set personal prices in Alaska; the FTC findings are preliminary and national, so this is a rule written ahead of a documented local problem, and personalized deals some shoppers like could be caught by it. Drawn as one beat: an empty bill page with no number, and the FTC tag reading NATIONAL.",
+ "valence": "mixed",
+ "valence_defense": "Not a win (nothing filed) and not a warning about AI (the authors credit its promise). The line they describe is narrow and checkable; whether the bill keeps it is open.",
+ "who_it_serves": "Alaska shoppers online and in remote markets, Alaska operators using AI for logistics and transit who get a stated boundary, and legislators deciding in January how wide the bill should be.",
+ "peg": "ADN op-ed by Reps. Alyse Galvin and Carolyn Hall, December 16th",
+ "cross_challenge": "A (curious, the line) vs B (consumer, c10 as the test) vs C (AI-first, the line is right). B was challenged as too narrow: c10 is the shopper-facing proof, not the whole point. C was challenged as booster: 'the right one' prejudges a bill that doesn't exist; kept 'if the bill keeps it'. A's framing survives both and absorbs B's c10 as the concrete payoff.",
+ "runner_ups": [
+  {"angle": "B: the sale price without your data is the plan's best idea", "lost_because": "one provision of two; the film's point is the line, c10 shows it"},
+  {"angle": "C: this is the right line for an AI-first Alaska", "lost_because": "prejudges unfiled text; fair case gets waved at"}
+ ],
+ "wording_rules": ["say they plan to or say they will; never filed, introduced, drafted, prefiled or passed", "never say AI is shown to set prices in Alaska", "six firms, at least 250 clients, a 2025 FTC study found", "keep 'unjustified' on price spikes", "never bipartisan; 'not a partisan issue' in quotes only", "no other state named", "quote Art. I, Sec. 22 exactly"]
+}
