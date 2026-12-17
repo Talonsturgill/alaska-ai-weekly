@@ -1,29 +1,37 @@
 {
  "run_date": "2026-12-17",
  "title": "Two Jobs",
- "treatment": "PENNY, a two-sided kraft price tag with a face, hangs on her twine in the front window of a harbor store at a ferry dock, a lilac snow range and a dusk harbor behind the glass, a dock clock on a piling outside. Side A is a ferry card (ON TIME); side B is a price field with a brass jeweler's loupe for its eye. S1 (0 to ~3 s): Penny spins and snaps between her two faces, headline SAME TOOL. TWO JOBS. ONE LINE. S2 (~3 to ~8 s): side A, the ferry slides out ON TIME past the dock clock, the twine to the bow line tugs her proud; plates ADN OP-ED · DEC. 16, REP. GALVIN · HD 14, REP. HALL · HD 16. S3 (~8 to ~22 s): a violet dashed WHAT IF frame snaps round the store, Penny flips to side B, the loupe widens over a shopper's cart, numerals climb (HOW MUCH MORE IT CAN CHARGE YOU), three stamps land BROWSING · LOCATION · PURCHASES and a clock on the cart handle (OR HOW URGENTLY YOU NEED IT). S4 (~22 to ~29 s, rehook): a phone on the counter, a cursor wiggles and Penny's numerals wiggle in sync; the shopper freezes the mouse, the numerals freeze and look away (EVEN MOUSE MOVEMENTS · FTC 2025). S5 (~29 to ~33 s, the fair case): an empty bill page, a dry stamp prints NO. ___, the FTC card (6 FIRMS · AT LEAST 250 CLIENTS) gets NATIONAL. S6 (~33 to end): a yellow sticky note slaps over the loupe (SALE PRICE · NO DATA REQUIRED), the loupe closes like an eyelid, Penny hands over the sale price blind; her twine lays itself across the floorboards as a line between the ferry window and the checkout, the bill page settles on it, and Penny spins back to her frame-1 pose as the ferry docks ON TIME.",
+ "treatment": "PENNY, a two-sided kraft price tag with soft rounded corners and a face, hangs on her twine at the centre mullion of a harbor store window, the glass splitting two worlds: outside an apricot-lit Alaska range, the teal harbor, a white ferry with a teal band and a dock clock; inside the store. Side A is a ferry card (ON TIME); side B a price field with a brass loupe eye. S1: she spins on the mullion, lands facing out as JOB 1 and JOB 2 chalk on the glass, the op-ed opens on the sill, two name cards pop, a pull-quote THEY WRITE \u00b7 AI CAN HELP lifts, the ferry glides past the clock. S2: a violet dashed WHAT IF bracket snaps round the store half; a faceless violet glove on a chain (A COMPANY on its cuff) turns Penny to her loupe face and cranks her dollar sign up beside a shopper's cart; Penny is uneasy, never greedy. S3: inside the bracket, the glove's price gun fires dashed violet BROWSING, LOCATION, PURCHASES tags onto the cart flag, an alarm clock rattles, a violet NO bar slides across (SHOULDN'T SET YOUR PRICE, THEY SAY). S4: off the store, a laptop on a plain card table with an FTC \u00b7 NATIONAL \u00b7 2025 tab; the glove's cursor tethered to a dashed dollar sign; the hand freezes, the tether snaps taut, a personal price slip prints. S5: top-down on the card table, the FTC card (6 FIRMS \u00b7 AT LEAST 250 CLIENTS) takes a NATIONAL stamp, a dashed ghost bill outline fades up beside the op-ed and a pencil hovers over the empty number box and lifts away. S6: a blank sticky note flutters onto the loupe, half stuck, and a marker writes SALE PRICE (THEY SAY); the shopper pockets their phone and takes the slip; a spool on the window hook pays out a thick twine line diagonally across the floor, sorting the ferry card to the window side and a dashed price tag to the checkout side; Penny spins back to her ferry face; the ghost bill hovers unlanded; the WHAT IF bracket never fades.",
  "palette": {
   "roles": {
-   "sky": "December mid-afternoon dusk through the window, deep harbor teal #1F5A63 above a low apricot band #E9A77A, a lilac snow range #B9A9C9 (shade #8E7FA6)",
-   "ground": "the store interior in warm spruce wood: shelves and counter #8A5A3B (shade #6A4229, highlight #B07A52), worn floorboards #A9744A",
+   "sky": "December mid-afternoon dusk through the window, deep harbor teal #1F5A63 above a low apricot band #E9A77A; the range apricot-lit #F1D3B8 with grey-teal shade #7F9A9C (no violet family outside the what-if)",
+   "ground": "the store: shelving, counter fronts and walls in a desaturated harbor green-grey #4F6B66 (shade #36504C); raw wood only on the floorboards #A9744A and the counter top #B07A52, so the kraft hero never sits tan on tan",
    "hero": "Penny's kraft #C89B62 (shade #A47A45, highlight #E2BE88), ink #2A211B, loupe brass #C9A247",
-   "supporting": "the ferry navy #1F3A68 with white superstructure #F2EFE6 and a gold band #E3B23C; the shopper's parka moss #5E7A4A",
-   "accent": "sticky-note yellow #F2E35B ONLY for the turn's note and the SALE line; the WHAT IF frame and the hypothetical pricing in violet #7A5BC2 (dashed), nothing else violet",
+   "supporting": "the ferry white #F2EFE6 with a teal band #2E7F86 (no navy and gold livery); the shopper's plain moss puffer #5E7A4A; the off-store card table a neutral putty #CFC6B6",
+   "accent": "sticky-note yellow #F2E35B is the ONLY yellow in the film (the loupe is brass #C9A247, desaturated); violet #7A5BC2 ONLY for the hypothetical: the WHAT IF bracket, the company glove, the dashed tags, the dollar sign while inside the bracket (ink outside it)",
    "shadow": "warm umber #3B2618 inside, teal-black #12343A outside"
   },
   "mood": "a warm, lived-in harbor store at closing light, cosy and a little wry; the hypothetical half of the film is marked out in violet dashes so it never reads as real",
-  "divergence": "12-16 was a blue polar-noon tundra with one crimson lamp; 12-12 a white snowy dock with manila and orange. This is a warm wood interior at apricot dusk with kraft, navy and a yellow accent; no crimson, no white-dominant frame, no blue-only sky."
+  "divergence": "12-16 was a blue polar-noon tundra with one crimson lamp; 12-12 a white snowy dock with manila and orange. This is a warm wood interior at apricot dusk with kraft, navy and a yellow accent; no crimson, no white-dominant frame, no blue-only sky. Hero hue named: kraft #C89B62 against 12-12's manila #E8CF95 and 12-16's office beige #D9C7A3, set against green-grey shelving and a teal harbor."
  },
  "light": {
   "time_of_day": "about 3 p.m. in December, the sun low behind the range, the store lights on",
   "direction": "key from warm pendant lamps above-left inside the store; cool rim from the window behind (teal), so Penny reads warm-front, cool-edge",
-  "key_fill_rim": "key warm #FFD9A0 from upper left, fill bounced off the wood at low strength, rim teal from the window on every hero silhouette",
-  "depth": "three planes on the window shots: far range and harbor (soft, desaturated), mid ferry and dock clock, near store window frame and Penny; interior shots: back shelves dim, mid counter, near Penny and the cart. lib/lighting GradeLayer warm, a soft vignette"
+  "key_fill_rim": "key warm #FFD9A0 from the pendant upper left; fill warm bounce #E8C79A at 0.25; rim teal #6FB3B8 from the window on the FAR edge of every hero silhouette",
+  "depth": "three planes on the window shots: far range and harbor (soft, desaturated), mid ferry and dock clock, near store window frame and Penny; interior shots: back shelves dim, mid counter, near Penny and the cart. lib/lighting GradeLayer warm, a soft vignette",
+  "per_shot": {
+   "S1": "window backlight, teal rim on Penny's far edge, pendant key",
+   "S2": "pendant pool on Penny and the cart, shelves at 60 percent",
+   "S3": "low raking pendant, long shadows on the handle flag",
+   "S4": "the laptop screen as a cool practical #CFE6F2 underlighting the dollar sign and the glove, room down 15 percent",
+   "S5": "flat soft top light, no rim",
+   "S6": "window backlight and the pendant pool on the floor where the twine lands"
+  }
  },
- "shape_language": "Penny and the store are soft-cornered, hand-cut kraft and rounded wood; the hypothetical pricing machinery is hard, thin and dashed (the violet frame, the stamps' rigid edges, the cursor's arrow). Warm round = what's real; thin dashed angular = the what-if.",
+ "shape_language": "Penny and the store are soft: Penny's corners are rounded arcs with a slightly bowed hand-cut bottom edge, the wood and the shopper are round. The what-if is thin and rigid: a violet dashed bracket with sharp corners, the glove's chain, the price gun's straight barrel, the tether. Soft = real; thin and rigid = what-if. The film has ONE stamp (NATIONAL); the S3 gesture is a price gun, a labelling gesture native to a store.",
  "casting": {
   "hero": "Penny, NET-NEW reusable lib asset lib/pennytag.tsx: a two-sided faced kraft price tag (side A ferry card ON TIME, side B price field with a brass loupe eye), flip through edge-on, idle twine sway, emotions (proud, curious, greedy-wide, guilty-glance, blind, calm), `cues` and `act` for objectAct. The shelf KraftTag is faceless and one-sided; the story needs one tag with two jobs and a face on each, so it is a real gap. Never a person caricature.",
-  "supporting": "lib GroceryShelf (back shelves), lib ShoppingCart (the shopper's cart), lib Barcode, the Character rig for the plain shopper (moss parka, no name), a ferry drawn from the vessel kit if one fits else episode-local, a dock clock on a piling (episode-local), Galvin and Hall as plates only",
+  "supporting": "lib GroceryShelf (back shelves, recoloured via the set), lib ShoppingCart, the Character rig for the plain shopper (moss puffer, no name, no branding, always inside the WHAT IF bracket), a white ferry and the dock clock episode-local (the shelf's vessels are fishing boats and a research USV; a passenger ferry is drawn locally), the violet company glove episode-local, Galvin and Hall as name cards only. Barcode dropped.",
   "net_new": "Penny (lib/pennytag.tsx), registered in ASSET_MANIFEST.md with the index regenerated"
  },
  "motion_language": "the world idles warmly (twine sway, ferry bob, pendant lamps breathing); Penny's flips are springs with anticipation and an overshoot settle; stamps land with squash and a dust puff of ink; the violet WHAT IF frame snaps on with a hard click and overshoot. Hero moves that earn motion blur: Penny's frame-1 spin, the sticky note slap, the twine whipping down into the line.",
@@ -31,7 +39,10 @@
   "focal": "Penny is always the brightest-finished thing, centred in the y 420 to 1500 square band; plates on the lower third above the caption band (caption top ~1336)",
   "negative_space": "the window's dusk sky above Penny holds the range and ferry so the top of the square is never empty; the floorboards and counter edge give the master's lower band a job",
   "safe_area": "hero and plates inside y 420 to 1500 for the 1:1 crop; ground lines at or above 1280",
-  "signature_shot": "S6: the sticky note slaps over the loupe, the loupe closes, and the twine whips down and lays a straight line across the floorboards between the ferry window and the checkout, the bill page landing on it"
+  "signature_shot": "S6: the twine line rolling diagonally across the floorboards in the pendant pool, sorting the ferry card ON TIME to the window side and the dashed price tag to the checkout side, Penny on the mullion above with the sticky note on her loupe",
+  "scale_floor": "Penny is drawn at s >= 0.9 on every beat she acts (her face reads at phone size); side B's mouth is 8 px and sits clear of the price field",
+  "plates": "paper #F4ECDA card, ink #2A211B type, one weight, never violet or yellow; most annotations are painted on objects (cards, tags, the lid tab, the note)"
  },
- "craft_advance": "none beyond the net-new Penny asset"
+ "craft_advance": "none beyond the net-new Penny asset",
+ "revision": 2
 }

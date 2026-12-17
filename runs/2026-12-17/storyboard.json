@@ -7,22 +7,22 @@
   "engine": "infographic-2.5d",
   "total_seconds": 41.72,
   "fingerprint": {
-    "pov": "eye-level-immersive",
-    "motion_vector": "spin-orbit",
+    "pov": "macro-closeup",
+    "motion_vector": "vertical-descent",
     "hero_treatment": "single-organic-hero",
-    "layout": "centered-hero-lowerthird",
+    "layout": "fullbleed-split",
     "register": "two-faced-price-tag-in-a-harbor-store-window",
-    "palette": "A harbor store at December dusk: harbor teal #1F5A63 over an apricot band #E9A77A, a lilac mountain range #B9A9C9, spruce wood #8A5A3B and floorboards #A9744A, Penny's kraft #C89B62 with ink #2A211B and a brass loupe #C9A247, the ferry navy #1F3A68 with a gold band #E3B23C, violet #7A5BC2 reserved for the hypothetical, sticky-note yellow #F2E35B reserved for the turn",
+    "palette": "A harbor store at December dusk: harbor teal #1F5A63 over an apricot band #E9A77A, an apricot-lit mountain range #F1D3B8 shaded grey-teal #7F9A9C, spruce wood #8A5A3B and floorboards #A9744A, Penny's kraft #C89B62 with ink #2A211B and a brass loupe #C9A247, a white ferry #F2EFE6 with a teal band #2E7F86, harbor green-grey shelving #4F6B66, violet #7A5BC2 reserved for the hypothetical, sticky-note yellow #F2E35B reserved for the turn",
     "camera_strategy": "window-push-then-interior-truck-then-rise",
     "light_story": "warm pendant light inside a wood store at apricot dusk, a teal harbor behind the glass, violet only for the what-if",
-    "metaphor": "one tool with two jobs as a price tag with two faces; the line as the tag's own twine laid on the floor; the turn as a sticky note over the loupe"
+    "metaphor": "one tool with two jobs as a price tag with two faces on a window mullion between two worlds; the company as a faceless glove that turns her; the line as a twine that sorts the two jobs"
   },
   "signature_shot": 6,
-  "palette": "A harbor store at December dusk: harbor teal #1F5A63 over an apricot band #E9A77A, a lilac mountain range #B9A9C9, spruce wood #8A5A3B and floorboards #A9744A, Penny's kraft #C89B62 with ink #2A211B and a brass loupe #C9A247, the ferry navy #1F3A68 with a gold band #E3B23C, violet #7A5BC2 reserved for the hypothetical, sticky-note yellow #F2E35B reserved for the turn",
+  "palette": "A harbor store at December dusk: harbor teal #1F5A63 over an apricot band #E9A77A, an apricot-lit mountain range #F1D3B8 shaded grey-teal #7F9A9C, spruce wood #8A5A3B and floorboards #A9744A, Penny's kraft #C89B62 with ink #2A211B and a brass loupe #C9A247, a white ferry #F2EFE6 with a teal band #2E7F86, harbor green-grey shelving #4F6B66, violet #7A5BC2 reserved for the hypothetical, sticky-note yellow #F2E35B reserved for the turn",
   "divergence_note": "Against the last films: 12-16 a blue polar-noon North Slope tundra with one crimson lamp on a desk phone; 12-12 a white snowy harbor dock in manila and orange with a time card; 12-11 a butter-plaster university hall with a cobalt door. This film is a warm wood store interior at apricot dusk with a two-faced kraft tag, a navy ferry and a violet what-if frame, a spin-orbit open and a rising final shot. Honest overlap: 12-12 also had a harbor and a kraft-coloured card hero; this one lives indoors behind the glass and its card has two faces and a loupe.",
   "treatment": {
     "title": "Two Jobs",
-    "summary": "PENNY, a two-sided kraft price tag with a face, hangs on her twine in the front window of a harbor store at a ferry dock, a lilac snow range and a dusk harbor behind the glass, a dock clock on a piling outside. Side A is a ferry card (ON TIME); side B is a price field with a brass jeweler's loupe for its eye. S1 (0 to ~3 s): Penny spins and snaps between her two faces, headline SAME TOOL. TWO JOBS. ONE LINE. S2 (~3 to ~8 s): side A, the ferry slides out ON TIME past the dock clock, the twine to the bow line tugs her proud; plates ADN OP-ED \u00b7 DEC. 16, REP. GALVIN \u00b7 HD 14, REP. HALL \u00b7 HD 16. S3 (~8 to ~22 s): a violet dashed WHAT IF frame snaps round the store, Penny flips to side B, the loupe widens over a shopper's cart, numerals climb (HOW MUCH MORE IT CAN CHARGE YOU), three stamps land BROWSING \u00b7 LOCATION \u00b7 PURCHASES and a clock on the cart handle (OR HOW URGENTLY YOU NEED IT). S4 (~22 to ~29 s, rehook): a phone on the counter, a cursor wiggles and Penny's numerals wiggle in sync; the shopper freezes the mouse, the numerals freeze and look away (EVEN MOUSE MOVEMENTS \u00b7 FTC 2025). S5 (~29 to ~33 s, the fair case): an empty bill page, a dry stamp prints NO. ___, the FTC card (6 FIRMS \u00b7 AT LEAST 250 CLIENTS) gets NATIONAL. S6 (~33 to end): a yellow sticky note slaps over the loupe (SALE PRICE \u00b7 NO DATA REQUIRED), the loupe closes like an eyelid, Penny hands over the sale price blind; her twine lays itself across the floorboards as a line between the ferry window and the checkout, the bill page settles on it, and Penny spins back to her frame-1 pose as the ferry docks ON TIME.",
+    "summary": "PENNY, a two-sided kraft price tag with soft rounded corners and a face, hangs on her twine at the centre mullion of a harbor store window, the glass splitting two worlds: outside an apricot-lit Alaska range, the teal harbor, a white ferry with a teal band and a dock clock; inside the store. Side A is a ferry card (ON TIME); side B a price field with a brass loupe eye. S1: she spins on the mullion, lands facing out as JOB 1 and JOB 2 chalk on the glass, the op-ed opens on the sill, two name cards pop, a pull-quote THEY WRITE \u00b7 AI CAN HELP lifts, the ferry glides past the clock. S2: a violet dashed WHAT IF bracket snaps round the store half; a faceless violet glove on a chain (A COMPANY on its cuff) turns Penny to her loupe face and cranks her dollar sign up beside a shopper's cart; Penny is uneasy, never greedy. S3: inside the bracket, the glove's price gun fires dashed violet BROWSING, LOCATION, PURCHASES tags onto the cart flag, an alarm clock rattles, a violet NO bar slides across (SHOULDN'T SET YOUR PRICE, THEY SAY). S4: off the store, a laptop on a plain card table with an FTC \u00b7 NATIONAL \u00b7 2025 tab; the glove's cursor tethered to a dashed dollar sign; the hand freezes, the tether snaps taut, a personal price slip prints. S5: top-down on the card table, the FTC card (6 FIRMS \u00b7 AT LEAST 250 CLIENTS) takes a NATIONAL stamp, a dashed ghost bill outline fades up beside the op-ed and a pencil hovers over the empty number box and lifts away. S6: a blank sticky note flutters onto the loupe, half stuck, and a marker writes SALE PRICE (THEY SAY); the shopper pockets their phone and takes the slip; a spool on the window hook pays out a thick twine line diagonally across the floor, sorting the ferry card to the window side and a dashed price tag to the checkout side; Penny spins back to her ferry face; the ghost bill hovers unlanded; the WHAT IF bracket never fades.",
     "judge_reasoning": " Judge reasoning: D is the only pitch where the one point is the hero. Side A of the tag is the ferry card and side B is the price, so \"same technology, two jobs\" reads with the sound off. It is the cheapest to build (one faced two-sided tag that flips, a harbor store window, a shopper, plates). Its rehook (the cursor and the numerals wiggling together) sits inside 25 to 32 s, the fair case is one drawn beat, and the button returns to the frame-1 pose. Its VO overclaimed in three places (\"credit AI with\", \"ferries keep the tool\", an ambiguous \"line between them\") and its side B showed the loupe over a real Alaska cart without a hypothetical frame; the grafts fix both.  Logline: PENNY, a two-sided kraft price tag with a face, hangs in the window of a harbor store at a ferry dock under a snow range. Side A is a ferry card that flips to ON TIME. Side B is a price field with a jeweler's loupe for an eye that, inside a WHAT IF frame, reads a shopper. Two Anchorage lawmakers want a line between those two jobs.  Grafts:"
   },
   "angle": {
@@ -68,7 +68,7 @@
       "narration"
     ],
     "2": [
-      "c20"
+      "narration"
     ],
     "3": [
       "c1"
@@ -78,58 +78,76 @@
       "c3"
     ],
     "5": [
+      "c19",
       "c20"
     ],
     "6": [
-      "narration"
+      "c20"
     ],
     "7": [
-      "c21"
+      "narration"
     ],
     "8": [
       "c21"
     ],
     "9": [
-      "c7"
+      "c21"
     ],
     "10": [
-      "c7"
+      "c21"
     ],
     "11": [
-      "c8"
+      "c7"
     ],
     "12": [
-      "c16"
+      "c7"
     ],
     "13": [
-      "c18"
+      "c8"
     ],
     "14": [
-      "c16",
-      "c17",
-      "c18"
+      "c7"
     ],
     "15": [
-      "c6"
+      "c16"
     ],
     "16": [
-      "c10"
+      "c18"
     ],
     "17": [
-      "c10"
+      "c18"
     ],
     "18": [
-      "narration"
+      "c16",
+      "c17"
     ],
     "19": [
+      "c18"
+    ],
+    "20": [
+      "c6"
+    ],
+    "21": [
+      "c10"
+    ],
+    "22": [
+      "c10"
+    ],
+    "23": [
+      "c10"
+    ],
+    "24": [
+      "narration"
+    ],
+    "25": [
       "c6"
     ]
   },
   "hook": {
     "pattern": "in-medias-res",
     "arm": "tease",
-    "frame1": "Penny the kraft price tag already mid-spin in a harbor store window at dusk, a ferry at the dock and a lilac range behind the glass, her loupe face flashing past her ferry face, the headline burned in",
-    "headline": "SAME TOOL. TWO JOBS. ONE LINE.",
+    "frame1": "Penny the kraft price tag already mid-spin on the centre mullion of a harbor store window at dusk, the harbor and an apricot-lit range in one half and the store in the other, her loupe face flashing past her ferry face, the headline burned in",
+    "headline": "SAME TECHNOLOGY. TWO JOBS. ONE LINE.",
     "name": "Galvin and Hall",
     "motion_by_s": 0.1,
     "loopback": "The last shot ends with Penny spinning back to her ferry face in the window as the ferry docks; frame 1 is that same window pose mid-spin, so the loop reads as one motion."
@@ -150,24 +168,24 @@
         "state": "T0 the twine spins Penny in the window"
       },
       {
-        "at_s": 6.85,
-        "state": "T1 tied to the ferry's bow line, it tugs her proud"
+        "at_s": 11.37,
+        "state": "T1 the glove twists it to turn her"
       },
       {
         "at_s": 34.58,
-        "state": "T2 it jolts as the sticky note slaps on"
+        "state": "T2 it jolts as the sticky note lands"
       },
       {
         "at_s": 39.1,
-        "state": "T3 it lies across the floor as the line"
+        "state": "T3 its spool pays out the line across the floor"
       }
     ]
   },
   "reveals": [
     {
-      "t": 29.95,
+      "t": 27.75,
       "type": "build-on",
-      "what": "the FTC card builds 6 FIRMS then AT LEAST 250 CLIENTS then the NATIONAL stamp",
+      "what": "the frozen dollar sign prints a personal price slip that ratchets out, the escalation made physical",
       "hold_s": 0.6
     }
   ],
@@ -215,6 +233,14 @@
         "level": 0.9
       },
       {
+        "at_s": 25.74,
+        "level": 0.3
+      },
+      {
+        "at_s": 26.29,
+        "level": 1.0
+      },
+      {
         "at_s": 38.5,
         "level": 0.35
       },
@@ -223,7 +249,7 @@
         "level": 1.0
       },
       {
-        "from_end": 0.4,
+        "from_end": 0.25,
         "level": 0.0
       }
     ],
@@ -231,7 +257,7 @@
     "build_steps": 3,
     "dip_at": 38.6,
     "riser_at": 23.14,
-    "silence_at": 34.18,
+    "silence_at": 38.8,
     "payoff_at": 39.1,
     "button_pattern": "callback",
     "interrupt_at": 34.58,
@@ -244,23 +270,23 @@
       "framing": "subject-portrait",
       "scale": "medium",
       "height": "eye",
-      "stage": "harbor-store-window",
-      "pov": "eye-level-immersive",
-      "layout": "centered-hero-lowerthird",
-      "motion_vector": "spin-orbit",
+      "stage": "harbor-store-window-split",
+      "pov": "macro-closeup",
+      "layout": "fullbleed-split",
+      "motion_vector": "radial-emanate",
       "hero_treatment": "single-organic-hero",
       "camera": "dollyThrough",
       "transition_in": "",
       "thread": "",
       "stage3d": "planes",
-      "centered": "PENNY at x540 y860",
-      "means": "Penny spins in the store window between her two faces and lands on ON TIME; the newspaper opens on the counter, two name cards pop up, and the ferry slides out past the dock clock tugging her twine",
+      "centered": "PENNY at x540 y700 on the mullion",
+      "means": "Penny spins on the window's centre mullion between the harbor half and the store half, lands facing out as JOB 1 and JOB 2 chalk onto the glass; the op-ed opens on the sill, two name cards pop up, a pull-quote lifts, and a white ferry glides past the dock clock",
       "ambient": "store room tone, a far ferry horn, gulls",
       "hero": {
-        "name": "Penny + store window + ferry + dock clock + newspaper",
+        "name": "Penny + split window + ferry + dock clock + op-ed",
         "parts": 46,
         "zones": 3,
-        "detail_note": "primary Penny 55%, secondary the ferry and clock 25%, tertiary the counter 20%"
+        "detail_note": "primary Penny 55%, secondary the ferry and clock 25%, tertiary the sill 20%"
       },
       "id": 1,
       "start_s": 0.0,
@@ -273,22 +299,22 @@
       "scale": "wide",
       "height": "eye",
       "stage": "store-interior-whatif",
-      "pov": "over-shoulder",
-      "layout": "fullbleed-split",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
       "motion_vector": "push-in-only",
       "hero_treatment": "dual-subject",
       "camera": "truckAcross",
       "transition_in": "hard-cut",
       "thread": "build",
       "stage3d": "planes",
-      "centered": "Penny at x330 y820 and the cart at x760 y1120",
-      "means": "A violet dashed WHAT IF frame snaps round the store; Penny flips to her loupe face and leans toward a shopper's cart while her dollar sign swells and stacks chevrons",
-      "ambient": "store room tone, a cart wheel squeak",
+      "centered": "Penny at x330 y720 and the cart at x760 y1120",
+      "means": "A violet dashed WHAT IF bracket snaps round the store; a faceless violet glove on a chain turns Penny to her loupe face and cranks her dollar sign up beside a shopper's cart",
+      "ambient": "store room tone, a chain rattle",
       "hero": {
-        "name": "Penny loupe face + WHAT IF frame + shopper's cart",
+        "name": "Penny loupe face + violet glove + WHAT IF bracket + cart",
         "parts": 44,
         "zones": 3,
-        "detail_note": "primary Penny 50%, secondary the cart 30%, tertiary the frame 20%"
+        "detail_note": "primary Penny 45%, secondary the glove 30%, tertiary the cart 25%"
       },
       "id": 2,
       "start_s": 8.32,
@@ -300,23 +326,23 @@
       "framing": "macro-closeup",
       "scale": "insert",
       "height": "low",
-      "stage": "cart-handle-stamps",
+      "stage": "cart-handle-labeller",
       "pov": "macro-closeup",
       "layout": "grid-modular",
-      "motion_vector": "vertical-descent",
+      "motion_vector": "assemble-build",
       "hero_treatment": "data-as-subject",
       "camera": "craneDown",
       "transition_in": "match-action",
       "thread": "carry",
       "stage3d": "planes",
-      "centered": "the cart flag at x540 y900",
-      "means": "Low and close on the cart's handle flag: a violet stamp thumps BROWSING, LOCATION and PURCHASES tags, then a little alarm clock rattles as Penny's loupe swivels to it",
+      "centered": "the cart flag at x540 y860",
+      "means": "Low and close on the cart's handle flag inside the bracket: the glove's price gun fires dashed violet BROWSING, LOCATION and PURCHASES tags, an alarm clock rattles, then a violet NO bar slides across them",
       "ambient": "store room tone",
       "hero": {
-        "name": "cart flag + stamps + alarm clock",
+        "name": "cart flag + dashed tags + price gun + alarm clock",
         "parts": 42,
         "zones": 3,
-        "detail_note": "primary the stamped tags 55%, secondary the clock 25%, tertiary the loupe 20%"
+        "detail_note": "primary the tags 55%, secondary the clock 25%, tertiary the gun 20%"
       },
       "id": 3,
       "start_s": 15.82,
@@ -328,23 +354,23 @@
       "framing": "push-detail",
       "scale": "close",
       "height": "low",
-      "stage": "counter-phone-cursor",
-      "pov": "eye-level-immersive",
-      "layout": "centered-hero-lowerthird",
-      "motion_vector": "oscillate-jitter",
-      "hero_treatment": "single-organic-hero",
+      "stage": "card-table-laptop",
+      "pov": "instrument-screen",
+      "layout": "hud-instrument-frame",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "instrument-as-subject",
       "camera": "static:locked low on the counter so the cursor and the dollar sign's wiggle are the only travel",
       "transition_in": "hard-cut",
       "thread": "travel",
       "stage3d": "planes",
-      "centered": "the phone at x540 y1060 and Penny at x540 y560",
-      "means": "The rehook: a phone on the counter with a wiggling cursor and Penny's dollar sign wiggling in sync above it; the shopper's hand freezes on the mouse and Penny's eyes slide away",
-      "ambient": "store room tone, a mouse click",
+      "centered": "the laptop at x540 y980 and the dollar sign at x540 y560",
+      "means": "Off the store: a laptop on a plain card table with an FTC \u00b7 NATIONAL \u00b7 2025 tab, the glove on its mouse, a cursor tethered to a dashed dollar sign; the hand freezes, the tether snaps taut, and a personal price slip prints",
+      "ambient": "a quiet room, a mouse click",
       "hero": {
-        "name": "phone + cursor + Penny's dollar sign",
+        "name": "laptop + cursor tether + dashed dollar sign + glove",
         "parts": 42,
         "zones": 3,
-        "detail_note": "primary the phone 45%, secondary Penny 35%, tertiary the hand 20%"
+        "detail_note": "primary the laptop 45%, secondary the dollar sign 35%, tertiary the glove 20%"
       },
       "id": 4,
       "start_s": 23.14,
@@ -356,23 +382,23 @@
       "framing": "data-panel",
       "scale": "medium",
       "height": "overhead",
-      "stage": "counter-top-down-cards",
+      "stage": "card-table-top-down",
       "pov": "top-down-map",
-      "layout": "stacked-layers",
-      "motion_vector": "horizontal-traverse",
+      "layout": "grid-modular",
+      "motion_vector": "vertical-descent",
       "hero_treatment": "structure-as-subject",
       "camera": "static:flat top-down on the counter so the sliding cards are the travel",
       "transition_in": "graphic-match",
       "thread": "match",
       "stage3d": "planes",
-      "centered": "the cards at x540 y900",
-      "means": "Flat from above on the counter: the FTC card slides in and takes a NATIONAL stamp, then a blank bill page drops and a dry stamp leaves an empty number box",
-      "ambient": "paper hush, store room tone",
+      "centered": "the cards at x540 y880",
+      "means": "Flat from above on the card table: the FTC card slides in and takes a NATIONAL stamp, then a dashed ghost bill outline fades up beside the open op-ed and a pencil hovers over its empty number box and lifts away",
+      "ambient": "paper hush, a quiet room",
       "hero": {
-        "name": "FTC card + bill page + stamps",
+        "name": "FTC card + ghost bill outline + op-ed + pencil",
         "parts": 42,
         "zones": 3,
-        "detail_note": "primary the cards 60%, secondary the stamps 25%, tertiary the counter 15%"
+        "detail_note": "primary the cards 60%, secondary the stamp and pencil 25%, tertiary the table 15%"
       },
       "id": 5,
       "start_s": 29.95,
@@ -386,21 +412,21 @@
       "height": "eye",
       "stage": "store-floor-line",
       "pov": "eye-level-immersive",
-      "layout": "centered-hero-lowerthird",
-      "motion_vector": "radial-emanate",
+      "layout": "fullbleed-split",
+      "motion_vector": "vertical-descent",
       "hero_treatment": "single-organic-hero",
       "camera": "riseWith",
       "transition_in": "hard-cut",
       "thread": "match",
       "stage3d": "planes",
-      "centered": "PENNY at x540 y760 and the twine line at y1240",
-      "means": "The signature: a sticky note slaps over the loupe and it closes, Penny hands over the sale price blind, her twine whips down into a straight line across the floorboards between the ferry window and the checkout, and she spins back to frame 1 as the ferry docks",
+      "centered": "PENNY at x540 y640 and the twine line at y1180",
+      "means": "The signature: a blank sticky note flutters onto the loupe and SALE PRICE is written on it, the shopper pockets their phone and takes the slip, a twine line rolls diagonally across the floor sorting the ferry card from a dashed price tag, and Penny spins back to her ferry face on the mullion",
       "ambient": "store room tone, the ferry's engine at the dock",
       "hero": {
-        "name": "Penny + sticky note + twine line + ferry",
+        "name": "Penny + sticky note + shopper + twine line",
         "parts": 46,
         "zones": 3,
-        "detail_note": "primary Penny 50%, secondary the twine line 30%, tertiary the ferry 20%"
+        "detail_note": "primary Penny 45%, secondary the twine line 30%, tertiary the shopper 25%"
       },
       "id": 6,
       "start_s": 34.58,
@@ -421,22 +447,22 @@
       "offset": 0.0,
       "vo": "Same technology, two jobs.",
       "phrase": "Same technology, two jobs.",
-      "shows": "PENNY, a two-sided kraft price tag with a face hanging on twine in the front window of a harbor store at a ferry dock, side A a navy-banded ferry card with ink-dot eyes and an ON TIME stamp, side B a price field with a brass jeweler's loupe for an eye, a lilac snow range, a dusk harbor and a dock clock on a piling behind the glass spins on her twine in a blur, snapping between her ferry face and her loupe face as the camera pushes in on the window, a plate reads SAME TOOL. TWO JOBS. ONE LINE.",
+      "shows": "PENNY, a two-sided kraft price tag with a face hanging on twine at the mullion of a harbor store window at a ferry dock, side A a ferry card with ink-dot eyes and an ON TIME stamp, side B a price field with a brass jeweler's loupe for an eye, the window splitting two worlds: outside an apricot-lit Alaska mountain range, the harbor and a dock clock, inside the store spins on her twine right on the window's centre mullion, flashing her ferry face toward the harbor half and her loupe face toward the store half, a plate reads SAME TECHNOLOGY. TWO JOBS. ONE LINE.",
       "sfx": "whoosh",
-      "means": "same tool. two jobs. one line.",
+      "means": "same technology. two jobs. one line.",
       "rehook": "",
       "draw": {
-        "subject": "PENNY, a two-sided kraft price tag with a face hanging on twine in the front window of a harbor store at a ferry dock, side A a navy-banded ferry card with ink-dot eyes and an ON TIME stamp, side B a price field with a brass jeweler's loupe for an eye, a lilac snow range, a dusk harbor and a dock clock on a piling behind the glass",
-        "action": "spins on her twine in a blur, snapping between her ferry face and her loupe face as the camera pushes in on the window",
+        "subject": "PENNY, a two-sided kraft price tag with a face hanging on twine at the mullion of a harbor store window at a ferry dock, side A a ferry card with ink-dot eyes and an ON TIME stamp, side B a price field with a brass jeweler's loupe for an eye, the window splitting two worlds: outside an apricot-lit Alaska mountain range, the harbor and a dock clock, inside the store",
+        "action": "spins on her twine right on the window's centre mullion, flashing her ferry face toward the harbor half and her loupe face toward the store half",
         "emotion": "startled",
-        "annotation": "SAME TOOL. TWO JOBS. ONE LINE."
+        "annotation": "SAME TECHNOLOGY. TWO JOBS. ONE LINE."
       },
       "plate_at": "lower-third",
       "claims": [
         "narration"
       ],
       "choreo": {
-        "primary": "PENNY, a two-sided kraft price tag with a face hanging on twine in the front window of a harbor store at a ferry dock, side A a navy-banded ferry card with ink-dot eyes and an ON TIME stamp, side B a price field with a brass jeweler's loupe for an eye, a lilac snow range, a dusk harbor and a dock clock on a piling behind the glass spins on her twine in a blur, snapping between her ferry face and her loupe face as the camera pushes in on the window, a plate reads SAME TOOL. TWO JOBS. ONE LINE.",
+        "primary": "PENNY, a two-sided kraft price tag with a face hanging on twine at the mullion of a harbor store window at a ferry dock, side A a ferry card with ink-dot eyes and an ON TIME stamp, side B a price field with a brass jeweler's loupe for an eye, the window splitting two worlds: outside an apricot-lit Alaska mountain range, the harbor and a dock clock, inside the store spins on her twine right on the window's centre mullion, flashing her ferry face toward the harbor half and her loupe face toward the store half, a plate reads SAME TECHNOLOGY. TWO JOBS. ONE LINE.",
         "reaction": "the twine twangs and dust lifts off the sill",
         "ambient": "store room tone, a far ferry horn, gulls"
       },
@@ -456,22 +482,22 @@
       "offset": 1.93,
       "vo": "Same technology, two jobs.",
       "phrase": "jobs.",
-      "shows": "Penny lands on her ferry face with a springy overshoot, and her ON TIME stamp box fills navy, a plate reads ON TIME",
+      "shows": "Penny lands facing out with a springy overshoot as two chalk labels draw on the glass, JOB 1 on the harbor half and JOB 2 on the store half, a plate reads JOB 1 \u00b7 JOB 2",
       "sfx": "boing",
-      "means": "on time",
+      "means": "job 1 \u00b7 job 2",
       "rehook": "",
       "draw": {
         "subject": "Penny",
-        "action": "lands on her ferry face with a springy overshoot, and her ON TIME stamp box fills navy",
-        "emotion": "proud",
-        "annotation": "ON TIME"
+        "action": "lands facing out with a springy overshoot as two chalk labels draw on the glass, JOB 1 on the harbor half and JOB 2 on the store half",
+        "emotion": "calm",
+        "annotation": "JOB 1 \u00b7 JOB 2"
       },
-      "plate_at": "lower-third",
+      "plate_at": "on-object",
       "claims": [
-        "c20"
+        "narration"
       ],
       "choreo": {
-        "primary": "Penny lands on her ferry face with a springy overshoot, and her ON TIME stamp box fills navy, a plate reads ON TIME",
+        "primary": "Penny lands facing out with a springy overshoot as two chalk labels draw on the glass, JOB 1 on the harbor half and JOB 2 on the store half, a plate reads JOB 1 \u00b7 JOB 2",
         "reaction": "her twine sways and settles",
         "ambient": "store room tone, a far ferry horn, gulls"
       },
@@ -491,22 +517,22 @@
       "offset": 0.0,
       "vo": "Anchorage lawmakers Galvin and Hall write that A I can help keep ferries on time.",
       "phrase": "Anchorage lawmakers Galvin and",
-      "shows": "a folded Anchorage Daily News on the store counter flops open under Penny's window with its opinion page up, a plate reads ADN OP-ED \u00b7 DEC. 16",
+      "shows": "a folded Anchorage Daily News on the sill flops open with its opinion page up, a plate reads ADN OP-ED \u00b7 DEC. 16",
       "sfx": "flap",
       "means": "adn op-ed \u00b7 dec. 16",
       "rehook": "",
       "draw": {
-        "subject": "a folded Anchorage Daily News on the store counter",
-        "action": "flops open under Penny's window with its opinion page up",
+        "subject": "a folded Anchorage Daily News on the sill",
+        "action": "flops open with its opinion page up",
         "emotion": "curious",
         "annotation": "ADN OP-ED \u00b7 DEC. 16"
       },
-      "plate_at": "lower-third",
+      "plate_at": "on-object",
       "claims": [
         "c1"
       ],
       "choreo": {
-        "primary": "a folded Anchorage Daily News on the store counter flops open under Penny's window with its opinion page up, a plate reads ADN OP-ED \u00b7 DEC. 16",
+        "primary": "a folded Anchorage Daily News on the sill flops open with its opinion page up, a plate reads ADN OP-ED \u00b7 DEC. 16",
         "reaction": "Penny glances down at the paper",
         "ambient": "store room tone, a far ferry horn, gulls"
       },
@@ -526,13 +552,13 @@
       "offset": 0.61,
       "vo": "Anchorage lawmakers Galvin and Hall write that A I can help keep ferries on time.",
       "phrase": "Galvin and Hall write",
-      "shows": "two name cards on the counter pop up from the newspaper fold one after the other on little card stands, a plate reads REP. GALVIN \u00b7 HD 14 \u00b7 REP. HALL \u00b7 HD 16",
-      "sfx": "pop",
+      "shows": "two name cards on the sill pop up from the newspaper fold on little stands, GALVIN first and HALL a beat later, a plate reads REP. GALVIN \u00b7 HD 14 \u00b7 REP. HALL \u00b7 HD 16",
+      "sfx": "pin",
       "means": "rep. galvin \u00b7 hd 14 \u00b7 rep. hall \u00b7 hd 16",
       "rehook": "",
       "draw": {
-        "subject": "two name cards on the counter",
-        "action": "pop up from the newspaper fold one after the other on little card stands",
+        "subject": "two name cards on the sill",
+        "action": "pop up from the newspaper fold on little stands, GALVIN first and HALL a beat later",
         "emotion": "steady",
         "annotation": "REP. GALVIN \u00b7 HD 14 \u00b7 REP. HALL \u00b7 HD 16"
       },
@@ -542,15 +568,51 @@
         "c3"
       ],
       "choreo": {
-        "primary": "two name cards on the counter pop up from the newspaper fold one after the other on little card stands, a plate reads REP. GALVIN \u00b7 HD 14 \u00b7 REP. HALL \u00b7 HD 16",
+        "primary": "two name cards on the sill pop up from the newspaper fold on little stands, GALVIN first and HALL a beat later, a plate reads REP. GALVIN \u00b7 HD 14 \u00b7 REP. HALL \u00b7 HD 16",
         "reaction": "the cards wobble on their stands",
         "ambient": "store room tone, a far ferry horn, gulls"
       },
-      "t": "3.750-6.850",
+      "t": "3.750-5.710",
       "key": 4
     },
     {
       "id": 5,
+      "shot": 1,
+      "at_s": 5.71,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 2.57
+      },
+      "offset": 2.57,
+      "vo": "Anchorage lawmakers Galvin and Hall write that A I can help keep ferries on time.",
+      "phrase": "A I can help",
+      "shows": "the op-ed page lifts a pull-quote card off its page that reads THEY WRITE \u00b7 AI CAN HELP, a plate reads THEY WRITE \u00b7 AI CAN HELP",
+      "sfx": "blip",
+      "means": "they write \u00b7 ai can help",
+      "rehook": "",
+      "draw": {
+        "subject": "the op-ed page",
+        "action": "lifts a pull-quote card off its page that reads THEY WRITE \u00b7 AI CAN HELP",
+        "emotion": "curious",
+        "annotation": "THEY WRITE \u00b7 AI CAN HELP"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c19",
+        "c20"
+      ],
+      "choreo": {
+        "primary": "the op-ed page lifts a pull-quote card off its page that reads THEY WRITE \u00b7 AI CAN HELP, a plate reads THEY WRITE \u00b7 AI CAN HELP",
+        "reaction": "Penny's eyes follow the card up",
+        "ambient": "store room tone, a far ferry horn, gulls"
+      },
+      "t": "5.710-6.850",
+      "key": 5
+    },
+    {
+      "id": 6,
       "shot": 1,
       "at_s": 6.85,
       "vo_line": 1,
@@ -562,30 +624,30 @@
       "offset": 3.71,
       "vo": "Anchorage lawmakers Galvin and Hall write that A I can help keep ferries on time.",
       "phrase": "ferries on time.",
-      "shows": "the navy ferry outside the window slides out from the dock past the dock clock as the clock's hand lands on the hour, and Penny's twine, tied out the window to the bow line, tugs her straight and proud, a plate reads AI CAN HELP \u00b7 FERRIES ON TIME",
-      "sfx": "swish",
-      "means": "ai can help \u00b7 ferries on time",
+      "shows": "a white ferry with a teal band in the harbor half glides past the dock clock as its hand reaches the hour, and Penny's ferry face fills its ON TIME box, a plate reads FERRIES ON TIME",
+      "sfx": "bell",
+      "means": "ferries on time",
       "rehook": "",
       "draw": {
-        "subject": "the navy ferry outside the window",
-        "action": "slides out from the dock past the dock clock as the clock's hand lands on the hour, and Penny's twine, tied out the window to the bow line, tugs her straight and proud",
+        "subject": "a white ferry with a teal band in the harbor half",
+        "action": "glides past the dock clock as its hand reaches the hour, and Penny's ferry face fills its ON TIME box",
         "emotion": "proud",
-        "annotation": "AI CAN HELP \u00b7 FERRIES ON TIME"
+        "annotation": "FERRIES ON TIME"
       },
-      "plate_at": "lower-third",
+      "plate_at": "on-object",
       "claims": [
         "c20"
       ],
       "choreo": {
-        "primary": "the navy ferry outside the window slides out from the dock past the dock clock as the clock's hand lands on the hour, and Penny's twine, tied out the window to the bow line, tugs her straight and proud, a plate reads AI CAN HELP \u00b7 FERRIES ON TIME",
-        "reaction": "the gull on the piling flaps once",
+        "primary": "a white ferry with a teal band in the harbor half glides past the dock clock as its hand reaches the hour, and Penny's ferry face fills its ON TIME box, a plate reads FERRIES ON TIME",
+        "reaction": "the gull on the clock cap flaps once",
         "ambient": "store room tone, a far ferry horn, gulls"
       },
       "t": "6.850-8.320",
-      "key": 5
+      "key": 6
     },
     {
-      "id": 6,
+      "id": 7,
       "shot": 2,
       "at_s": 8.32,
       "vo_line": 2,
@@ -597,30 +659,30 @@
       "offset": 0.0,
       "vo": "Their concern begins when a company uses the same technology to learn how much more it can charge you.",
       "phrase": "Their concern begins when",
-      "shows": "a violet dashed WHAT IF frame snaps down around the store interior with a hard click and an overshoot, marking everything inside it as hypothetical while the lilac Alaska mountains and the ferry dock stay in the window behind, a plate reads WHAT IF",
+      "shows": "a violet dashed WHAT IF bracket snaps around the store half of the frame with a hard click, marking everything inside it as hypothetical, a plate reads WHAT IF",
       "sfx": "click",
       "means": "what if",
       "rehook": "",
       "draw": {
-        "subject": "a violet dashed WHAT IF frame",
-        "action": "snaps down around the store interior with a hard click and an overshoot, marking everything inside it as hypothetical while the lilac Alaska mountains and the ferry dock stay in the window behind",
+        "subject": "a violet dashed WHAT IF bracket",
+        "action": "snaps around the store half of the frame with a hard click, marking everything inside it as hypothetical",
         "emotion": "curious",
         "annotation": "WHAT IF"
       },
-      "plate_at": "lower-third",
+      "plate_at": "on-object",
       "claims": [
         "narration"
       ],
       "choreo": {
-        "primary": "a violet dashed WHAT IF frame snaps down around the store interior with a hard click and an overshoot, marking everything inside it as hypothetical while the lilac Alaska mountains and the ferry dock stay in the window behind, a plate reads WHAT IF",
-        "reaction": "the frame's corners quiver and settle",
-        "ambient": "store room tone, a cart wheel squeak"
+        "primary": "a violet dashed WHAT IF bracket snaps around the store half of the frame with a hard click, marking everything inside it as hypothetical, a plate reads WHAT IF",
+        "reaction": "the bracket's corners quiver and settle",
+        "ambient": "store room tone, a chain rattle"
       },
       "t": "8.320-10.450",
-      "key": 6
+      "key": 7
     },
     {
-      "id": 7,
+      "id": 8,
       "shot": 2,
       "at_s": 10.45,
       "vo_line": 2,
@@ -632,14 +694,49 @@
       "offset": 2.13,
       "vo": "Their concern begins when a company uses the same technology to learn how much more it can charge you.",
       "phrase": "company uses the same",
-      "shows": "Penny flips through edge-on to her loupe face and leans her brass loupe out toward a shopper's cart, a plate reads SAME TECHNOLOGY",
+      "shows": "a faceless violet work glove on a chain with an A COMPANY tag at its cuff, the hypothetical company drops into the store on its chain and hangs beside Penny, A COMPANY swinging on its cuff, a plate reads A COMPANY",
+      "sfx": "clank",
+      "means": "a company",
+      "rehook": "",
+      "draw": {
+        "subject": "a faceless violet work glove on a chain with an A COMPANY tag at its cuff, the hypothetical company",
+        "action": "drops into the store on its chain and hangs beside Penny, A COMPANY swinging on its cuff",
+        "emotion": "steady",
+        "annotation": "A COMPANY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c21"
+      ],
+      "choreo": {
+        "primary": "a faceless violet work glove on a chain with an A COMPANY tag at its cuff, the hypothetical company drops into the store on its chain and hangs beside Penny, A COMPANY swinging on its cuff, a plate reads A COMPANY",
+        "reaction": "the chain rattles",
+        "ambient": "store room tone, a chain rattle"
+      },
+      "t": "10.450-11.370",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 2,
+      "at_s": 11.37,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 3.05
+      },
+      "offset": 3.05,
+      "vo": "Their concern begins when a company uses the same technology to learn how much more it can charge you.",
+      "phrase": "same technology to learn",
+      "shows": "the violet glove turns Penny on her twine to her loupe face and points the loupe at a shopper's cart, Penny uneasy, a plate reads SAME TECHNOLOGY",
       "sfx": "flip",
       "means": "same technology",
       "rehook": "",
       "draw": {
-        "subject": "Penny",
-        "action": "flips through edge-on to her loupe face and leans her brass loupe out toward a shopper's cart",
-        "emotion": "curious",
+        "subject": "the violet glove",
+        "action": "turns Penny on her twine to her loupe face and points the loupe at a shopper's cart, Penny uneasy",
+        "emotion": "worried",
         "annotation": "SAME TECHNOLOGY"
       },
       "plate_at": "lower-third",
@@ -647,15 +744,15 @@
         "c21"
       ],
       "choreo": {
-        "primary": "Penny flips through edge-on to her loupe face and leans her brass loupe out toward a shopper's cart, a plate reads SAME TECHNOLOGY",
-        "reaction": "the loupe glints in the pendant light",
-        "ambient": "store room tone, a cart wheel squeak"
+        "primary": "the violet glove turns Penny on her twine to her loupe face and points the loupe at a shopper's cart, Penny uneasy, a plate reads SAME TECHNOLOGY",
+        "reaction": "Penny's twine twists",
+        "ambient": "store room tone, a chain rattle"
       },
-      "t": "10.450-13.670",
-      "key": 7
+      "t": "11.370-13.670",
+      "key": 9
     },
     {
-      "id": 8,
+      "id": 10,
       "shot": 2,
       "at_s": 13.67,
       "vo_line": 2,
@@ -667,14 +764,14 @@
       "offset": 5.35,
       "vo": "Their concern begins when a company uses the same technology to learn how much more it can charge you.",
       "phrase": "more it can charge",
-      "shows": "the violet dollar sign in Penny's price field swells and stacks three violet up-chevrons one by one while her loupe eye widens, a plate reads HOW MUCH MORE IT CAN CHARGE YOU",
+      "shows": "the violet glove cranks a little key on Penny's eyelet and her dollar sign swells violet and stacks three chevrons, a plate reads HOW MUCH MORE IT CAN CHARGE YOU",
       "sfx": "ratchet",
       "means": "how much more it can charge you",
       "rehook": "",
       "draw": {
-        "subject": "the violet dollar sign in Penny's price field",
-        "action": "swells and stacks three violet up-chevrons one by one while her loupe eye widens",
-        "emotion": "eager",
+        "subject": "the violet glove",
+        "action": "cranks a little key on Penny's eyelet and her dollar sign swells violet and stacks three chevrons",
+        "emotion": "worried",
         "annotation": "HOW MUCH MORE IT CAN CHARGE YOU"
       },
       "plate_at": "lower-third",
@@ -682,15 +779,15 @@
         "c21"
       ],
       "choreo": {
-        "primary": "the violet dollar sign in Penny's price field swells and stacks three violet up-chevrons one by one while her loupe eye widens, a plate reads HOW MUCH MORE IT CAN CHARGE YOU",
+        "primary": "the violet glove cranks a little key on Penny's eyelet and her dollar sign swells violet and stacks three chevrons, a plate reads HOW MUCH MORE IT CAN CHARGE YOU",
         "reaction": "the shopper's hand tightens on the cart handle",
-        "ambient": "store room tone, a cart wheel squeak"
+        "ambient": "store room tone, a chain rattle"
       },
       "t": "13.670-15.820",
-      "key": 8
+      "key": 10
     },
     {
-      "id": 9,
+      "id": 11,
       "shot": 3,
       "at_s": 15.82,
       "vo_line": 3,
@@ -702,30 +799,30 @@
       "offset": 0.0,
       "vo": "Your browsing, location, purchases or a guess at your urgency shouldn't set your price, they say.",
       "phrase": "Your browsing, location, purchases",
-      "shows": "a violet rubber stamp thumps a BROWSING tag onto the cart's handle flag, a plate reads BROWSING",
-      "sfx": "stamp",
+      "shows": "a violet price-gun labeller in the glove shoots a dashed violet BROWSING tag that flies across and slaps onto the cart's handle flag, knocking the flag back, a plate reads BROWSING",
+      "sfx": "snap",
       "means": "browsing",
       "rehook": "",
       "draw": {
-        "subject": "a violet rubber stamp",
-        "action": "thumps a BROWSING tag onto the cart's handle flag",
+        "subject": "a violet price-gun labeller in the glove",
+        "action": "shoots a dashed violet BROWSING tag that flies across and slaps onto the cart's handle flag, knocking the flag back",
         "emotion": "steady",
         "annotation": "BROWSING"
       },
-      "plate_at": "lower-third",
+      "plate_at": "on-object",
       "claims": [
         "c7"
       ],
       "choreo": {
-        "primary": "a violet rubber stamp thumps a BROWSING tag onto the cart's handle flag, a plate reads BROWSING",
-        "reaction": "the cart rolls back an inch",
+        "primary": "a violet price-gun labeller in the glove shoots a dashed violet BROWSING tag that flies across and slaps onto the cart's handle flag, knocking the flag back, a plate reads BROWSING",
+        "reaction": "the cart rolls back and its handle bar shakes",
         "ambient": "store room tone"
       },
       "t": "15.820-16.750",
-      "key": 9
+      "key": 11
     },
     {
-      "id": 10,
+      "id": 12,
       "shot": 3,
       "at_s": 16.75,
       "vo_line": 3,
@@ -737,30 +834,30 @@
       "offset": 0.93,
       "vo": "Your browsing, location, purchases or a guess at your urgency shouldn't set your price, they say.",
       "phrase": "location, purchases or a",
-      "shows": "the same stamp thumps a LOCATION tag beside it, then PURCHASES on the next, a plate reads BROWSING \u00b7 LOCATION \u00b7 PURCHASES",
-      "sfx": "punch",
-      "means": "browsing \u00b7 location \u00b7 purchases",
+      "shows": "the price gun shoots LOCATION and then PURCHASES, each dashed violet tag spinning through the air and slapping down beside the last as the cart rolls back an inch, a plate reads LOCATION \u00b7 PURCHASES",
+      "sfx": "tap",
+      "means": "location \u00b7 purchases",
       "rehook": "",
       "draw": {
-        "subject": "the same stamp",
-        "action": "thumps a LOCATION tag beside it, then PURCHASES on the next",
+        "subject": "the price gun",
+        "action": "shoots LOCATION and then PURCHASES, each dashed violet tag spinning through the air and slapping down beside the last as the cart rolls back an inch",
         "emotion": "steady",
-        "annotation": "BROWSING \u00b7 LOCATION \u00b7 PURCHASES"
+        "annotation": "LOCATION \u00b7 PURCHASES"
       },
       "plate_at": "on-object",
       "claims": [
         "c7"
       ],
       "choreo": {
-        "primary": "the same stamp thumps a LOCATION tag beside it, then PURCHASES on the next, a plate reads BROWSING \u00b7 LOCATION \u00b7 PURCHASES",
+        "primary": "the price gun shoots LOCATION and then PURCHASES, each dashed violet tag spinning through the air and slapping down beside the last as the cart rolls back an inch, a plate reads LOCATION \u00b7 PURCHASES",
         "reaction": "the tags flutter on the flag",
         "ambient": "store room tone"
       },
       "t": "16.750-19.710",
-      "key": 10
+      "key": 12
     },
     {
-      "id": 11,
+      "id": 13,
       "shot": 3,
       "at_s": 19.71,
       "vo_line": 3,
@@ -772,30 +869,65 @@
       "offset": 3.89,
       "vo": "Your browsing, location, purchases or a guess at your urgency shouldn't set your price, they say.",
       "phrase": "urgency shouldn't set your",
-      "shows": "a little alarm clock on the cart's handle rattles and ticks fast, its hand spinning, as Penny's loupe swivels to it, a plate reads OR HOW URGENTLY YOU NEED IT",
-      "sfx": "tick",
-      "means": "or how urgently you need it",
+      "shows": "a little alarm clock on the cart's handle rattles and ticks fast as the loupe is turned to it, a plate reads A GUESS AT YOUR URGENCY",
+      "sfx": "ring",
+      "means": "a guess at your urgency",
       "rehook": "",
       "draw": {
         "subject": "a little alarm clock on the cart's handle",
-        "action": "rattles and ticks fast, its hand spinning, as Penny's loupe swivels to it",
-        "emotion": "eager",
-        "annotation": "OR HOW URGENTLY YOU NEED IT"
+        "action": "rattles and ticks fast as the loupe is turned to it",
+        "emotion": "worried",
+        "annotation": "A GUESS AT YOUR URGENCY"
       },
       "plate_at": "lower-third",
       "claims": [
         "c8"
       ],
       "choreo": {
-        "primary": "a little alarm clock on the cart's handle rattles and ticks fast, its hand spinning, as Penny's loupe swivels to it, a plate reads OR HOW URGENTLY YOU NEED IT",
+        "primary": "a little alarm clock on the cart's handle rattles and ticks fast as the loupe is turned to it, a plate reads A GUESS AT YOUR URGENCY",
         "reaction": "the shopper checks the clock",
         "ambient": "store room tone"
       },
-      "t": "19.710-23.140",
-      "key": 11
+      "t": "19.710-20.310",
+      "key": 13
     },
     {
-      "id": 12,
+      "id": 14,
+      "shot": 3,
+      "at_s": 20.31,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 4.49
+      },
+      "offset": 4.49,
+      "vo": "Your browsing, location, purchases or a guess at your urgency shouldn't set your price, they say.",
+      "phrase": "shouldn't set your price,",
+      "shows": "a violet NO bar slides across the four dashed tags and the clock, and Penny's loupe recoils, a plate reads SHOULDN'T SET YOUR PRICE, THEY SAY",
+      "sfx": "buzz",
+      "means": "shouldn't set your price, they say",
+      "rehook": "",
+      "draw": {
+        "subject": "a violet NO bar",
+        "action": "slides across the four dashed tags and the clock, and Penny's loupe recoils",
+        "emotion": "relieved",
+        "annotation": "SHOULDN'T SET YOUR PRICE, THEY SAY"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "a violet NO bar slides across the four dashed tags and the clock, and Penny's loupe recoils, a plate reads SHOULDN'T SET YOUR PRICE, THEY SAY",
+        "reaction": "the tags stop fluttering",
+        "ambient": "store room tone"
+      },
+      "t": "20.310-23.140",
+      "key": 14
+    },
+    {
+      "id": 15,
       "shot": 4,
       "at_s": 23.14,
       "vo_line": 4,
@@ -807,30 +939,30 @@
       "offset": 0.0,
       "vo": "A twenty twenty-five F T C study found even mouse movements can be used to set individual prices.",
       "phrase": "A twenty twenty-five F",
-      "shows": "a phone propped on the counter showing a store page slides into the foreground as the camera cuts low on the counter under the harbor window and its Alaska mountains, its cursor wiggling across the page, a plate reads FTC STUDY \u00b7 2025",
+      "shows": "a laptop on a plain card table, no store, no window slides into frame with a tab on its lid reading FTC \u00b7 NATIONAL \u00b7 2025, the glove on its mouse and a cursor wiggling on its screen while a violet dotted tether runs from the cursor to a dashed dollar sign above it that wiggles in step, a plate reads FTC \u00b7 NATIONAL \u00b7 2025",
       "sfx": "whoosh",
-      "means": "ftc study \u00b7 2025",
+      "means": "ftc \u00b7 national \u00b7 2025",
       "rehook": "",
       "draw": {
-        "subject": "a phone propped on the counter showing a store page",
-        "action": "slides into the foreground as the camera cuts low on the counter under the harbor window and its Alaska mountains, its cursor wiggling across the page",
+        "subject": "a laptop on a plain card table, no store, no window",
+        "action": "slides into frame with a tab on its lid reading FTC \u00b7 NATIONAL \u00b7 2025, the glove on its mouse and a cursor wiggling on its screen while a violet dotted tether runs from the cursor to a dashed dollar sign above it that wiggles in step",
         "emotion": "curious",
-        "annotation": "FTC STUDY \u00b7 2025"
+        "annotation": "FTC \u00b7 NATIONAL \u00b7 2025"
       },
-      "plate_at": "lower-third",
+      "plate_at": "on-object",
       "claims": [
         "c16"
       ],
       "choreo": {
-        "primary": "a phone propped on the counter showing a store page slides into the foreground as the camera cuts low on the counter under the harbor window and its Alaska mountains, its cursor wiggling across the page, a plate reads FTC STUDY \u00b7 2025",
-        "reaction": "Penny's dollar sign wiggles in sync with the cursor",
-        "ambient": "store room tone, a mouse click"
+        "primary": "a laptop on a plain card table, no store, no window slides into frame with a tab on its lid reading FTC \u00b7 NATIONAL \u00b7 2025, the glove on its mouse and a cursor wiggling on its screen while a violet dotted tether runs from the cursor to a dashed dollar sign above it that wiggles in step, a plate reads FTC \u00b7 NATIONAL \u00b7 2025",
+        "reaction": "the tether pulses on every wiggle",
+        "ambient": "a quiet room, a mouse click"
       },
       "t": "23.140-25.790",
-      "key": 12
+      "key": 15
     },
     {
-      "id": 13,
+      "id": 16,
       "shot": 4,
       "at_s": 25.79,
       "vo_line": 4,
@@ -842,14 +974,14 @@
       "offset": 2.65,
       "vo": "A twenty twenty-five F T C study found even mouse movements can be used to set individual prices.",
       "phrase": "mouse movements can be",
-      "shows": "the shopper's hand on the mouse freezes, and Penny's wiggling dollar sign and chevrons freeze mid-jitter as her eyes slide away innocently, a plate reads EVEN MOUSE MOVEMENTS",
+      "shows": "the glove on the mouse freezes, the tether snaps taut and straight, and the dollar sign stops dead with a pop, a plate reads EVEN MOUSE MOVEMENTS",
       "sfx": "stop",
       "means": "even mouse movements",
       "rehook": "rehook: the price was moving with the mouse, and the moment the hand freezes so does the price",
       "draw": {
-        "subject": "the shopper's hand on the mouse",
-        "action": "freezes, and Penny's wiggling dollar sign and chevrons freeze mid-jitter as her eyes slide away innocently",
-        "emotion": "guilty",
+        "subject": "the glove on the mouse",
+        "action": "freezes, the tether snaps taut and straight, and the dollar sign stops dead with a pop",
+        "emotion": "startled",
         "annotation": "EVEN MOUSE MOVEMENTS"
       },
       "plate_at": "lower-third",
@@ -857,15 +989,50 @@
         "c18"
       ],
       "choreo": {
-        "primary": "the shopper's hand on the mouse freezes, and Penny's wiggling dollar sign and chevrons freeze mid-jitter as her eyes slide away innocently, a plate reads EVEN MOUSE MOVEMENTS",
+        "primary": "the glove on the mouse freezes, the tether snaps taut and straight, and the dollar sign stops dead with a pop, a plate reads EVEN MOUSE MOVEMENTS",
         "reaction": "a single chevron drops a pixel and holds",
-        "ambient": "store room tone, a mouse click"
+        "ambient": "a quiet room, a mouse click"
       },
-      "t": "25.790-29.950",
-      "key": 13
+      "t": "25.790-27.750",
+      "key": 16
     },
     {
-      "id": 14,
+      "id": 17,
+      "shot": 4,
+      "at_s": 27.75,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 4.61
+      },
+      "offset": 4.61,
+      "vo": "A twenty twenty-five F T C study found even mouse movements can be used to set individual prices.",
+      "phrase": "individual prices.",
+      "shows": "the dashed dollar sign prints a narrow personal price slip with a tiny cursor glyph on it that ratchets out toward the laptop, a plate reads INDIVIDUAL PRICES",
+      "sfx": "type",
+      "means": "individual prices",
+      "rehook": "",
+      "draw": {
+        "subject": "the dashed dollar sign",
+        "action": "prints a narrow personal price slip with a tiny cursor glyph on it that ratchets out toward the laptop",
+        "emotion": "uneasy",
+        "annotation": "INDIVIDUAL PRICES"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c18"
+      ],
+      "choreo": {
+        "primary": "the dashed dollar sign prints a narrow personal price slip with a tiny cursor glyph on it that ratchets out toward the laptop, a plate reads INDIVIDUAL PRICES",
+        "reaction": "the slip curls at its end",
+        "ambient": "a quiet room, a mouse click"
+      },
+      "t": "27.750-29.950",
+      "key": 17
+    },
+    {
+      "id": 18,
       "shot": 5,
       "at_s": 29.95,
       "vo_line": 5,
@@ -877,67 +1044,101 @@
       "offset": 0.0,
       "vo": "That study is national. Their bill is only a plan.",
       "phrase": "That study is national.",
-      "shows": "an FTC index card on the counter slides in reading 6 FIRMS and AT LEAST 250 CLIENTS and takes a NATIONAL stamp across its corner, a plate reads FTC \u00b7 6 FIRMS \u00b7 AT LEAST 250 CLIENTS \u00b7 NATIONAL",
-      "sfx": "stamp",
-      "means": "ftc \u00b7 6 firms \u00b7 at least 250 clients \u00b7 national",
+      "shows": "an FTC index card slides onto the card table already printed 6 FIRMS and AT LEAST 250 CLIENTS, a plate reads FTC \u00b7 6 FIRMS \u00b7 AT LEAST 250 CLIENTS",
+      "sfx": "slide",
+      "means": "ftc \u00b7 6 firms \u00b7 at least 250 clients",
       "rehook": "",
       "draw": {
-        "subject": "an FTC index card on the counter",
-        "action": "slides in reading 6 FIRMS and AT LEAST 250 CLIENTS and takes a NATIONAL stamp across its corner",
+        "subject": "an FTC index card",
+        "action": "slides onto the card table already printed 6 FIRMS and AT LEAST 250 CLIENTS",
         "emotion": "steady",
-        "annotation": "FTC \u00b7 6 FIRMS \u00b7 AT LEAST 250 CLIENTS \u00b7 NATIONAL"
+        "annotation": "FTC \u00b7 6 FIRMS \u00b7 AT LEAST 250 CLIENTS"
       },
       "plate_at": "on-object",
       "claims": [
         "c16",
-        "c17",
-        "c18"
+        "c17"
       ],
       "choreo": {
-        "primary": "an FTC index card on the counter slides in reading 6 FIRMS and AT LEAST 250 CLIENTS and takes a NATIONAL stamp across its corner, a plate reads FTC \u00b7 6 FIRMS \u00b7 AT LEAST 250 CLIENTS \u00b7 NATIONAL",
-        "reaction": "the card skids under the stamp",
-        "ambient": "paper hush, store room tone"
+        "primary": "an FTC index card slides onto the card table already printed 6 FIRMS and AT LEAST 250 CLIENTS, a plate reads FTC \u00b7 6 FIRMS \u00b7 AT LEAST 250 CLIENTS",
+        "reaction": "the card skids to a stop",
+        "ambient": "paper hush, a quiet room"
       },
-      "t": "29.950-33.290",
-      "key": 14
+      "t": "29.950-30.710",
+      "key": 18
     },
     {
-      "id": 15,
+      "id": 19,
       "shot": 5,
-      "at_s": 33.29,
+      "at_s": 30.71,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 3.34
+        "offset": 0.76
       },
-      "offset": 3.34,
+      "offset": 0.76,
       "vo": "That study is national. Their bill is only a plan.",
-      "phrase": "plan.",
-      "shows": "a blank bill page drops on the counter and a dry rubber stamp lands on its number box and leaves only an empty outline, a plate reads ONLY A PLAN \u00b7 NO BILL YET",
-      "sfx": "clunk",
+      "phrase": "national. Their bill is",
+      "shows": "a navy rubber stamp lands NATIONAL across the FTC card's corner, a plate reads NATIONAL",
+      "sfx": "stamp",
+      "means": "national",
+      "rehook": "",
+      "draw": {
+        "subject": "a navy rubber stamp",
+        "action": "lands NATIONAL across the FTC card's corner",
+        "emotion": "steady",
+        "annotation": "NATIONAL"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c18"
+      ],
+      "choreo": {
+        "primary": "a navy rubber stamp lands NATIONAL across the FTC card's corner, a plate reads NATIONAL",
+        "reaction": "the card jumps under the stamp",
+        "ambient": "paper hush, a quiet room"
+      },
+      "t": "30.710-32.210",
+      "key": 19
+    },
+    {
+      "id": 20,
+      "shot": 5,
+      "at_s": 32.21,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 2.26
+      },
+      "offset": 2.26,
+      "vo": "That study is national. Their bill is only a plan.",
+      "phrase": "bill is only a",
+      "shows": "a dashed ghost outline of a bill page with an empty number box beside the open op-ed fades up next to the op-ed, and a pencil hovers over its empty number box and lifts away without writing, a plate reads ONLY A PLAN \u00b7 NO BILL YET",
+      "sfx": "pencil",
       "means": "only a plan \u00b7 no bill yet",
       "rehook": "",
       "draw": {
-        "subject": "a blank bill page",
-        "action": "drops on the counter and a dry rubber stamp lands on its number box and leaves only an empty outline",
+        "subject": "a dashed ghost outline of a bill page with an empty number box beside the open op-ed",
+        "action": "fades up next to the op-ed, and a pencil hovers over its empty number box and lifts away without writing",
         "emotion": "puzzled",
         "annotation": "ONLY A PLAN \u00b7 NO BILL YET"
       },
-      "plate_at": "on-object",
+      "plate_at": "lower-third",
       "claims": [
         "c6"
       ],
       "choreo": {
-        "primary": "a blank bill page drops on the counter and a dry rubber stamp lands on its number box and leaves only an empty outline, a plate reads ONLY A PLAN \u00b7 NO BILL YET",
-        "reaction": "Penny peers down at the blank box",
-        "ambient": "paper hush, store room tone"
+        "primary": "a dashed ghost outline of a bill page with an empty number box beside the open op-ed fades up next to the op-ed, and a pencil hovers over its empty number box and lifts away without writing, a plate reads ONLY A PLAN \u00b7 NO BILL YET",
+        "reaction": "the pencil's shadow slides across the ghost page",
+        "ambient": "paper hush, a quiet room"
       },
-      "t": "33.290-34.580",
-      "key": 15
+      "t": "32.210-34.580",
+      "key": 20
     },
     {
-      "id": 16,
+      "id": 21,
       "shot": 6,
       "at_s": 34.58,
       "vo_line": 6,
@@ -949,49 +1150,84 @@
       "offset": 0.0,
       "vo": "They say you should get the sale price without handing over personal information.",
       "phrase": "They say you should",
-      "shows": "a yellow sticky note slaps over Penny's brass loupe with a squash and the loupe closes behind it like an eyelid, a plate reads SALE PRICE \u00b7 NO DATA REQUIRED",
-      "sfx": "slam",
-      "means": "sale price \u00b7 no data required",
+      "shows": "a yellow sticky note, blank, half stuck at one corner flutters onto Penny's loupe in the store, and the loupe drowses half closed behind it, a plate reads THEY SAY",
+      "sfx": "swing",
+      "means": "they say",
       "rehook": "",
       "draw": {
-        "subject": "a yellow sticky note",
-        "action": "slaps over Penny's brass loupe with a squash and the loupe closes behind it like an eyelid",
+        "subject": "a yellow sticky note, blank, half stuck at one corner",
+        "action": "flutters onto Penny's loupe in the store, and the loupe drowses half closed behind it",
         "emotion": "startled",
-        "annotation": "SALE PRICE \u00b7 NO DATA REQUIRED"
+        "annotation": "THEY SAY"
       },
-      "plate_at": "lower-third",
+      "plate_at": "on-object",
       "claims": [
         "c10"
       ],
       "choreo": {
-        "primary": "a yellow sticky note slaps over Penny's brass loupe with a squash and the loupe closes behind it like an eyelid, a plate reads SALE PRICE \u00b7 NO DATA REQUIRED",
+        "primary": "a yellow sticky note, blank, half stuck at one corner flutters onto Penny's loupe in the store, and the loupe drowses half closed behind it, a plate reads THEY SAY",
         "reaction": "Penny's twine jolts and swings",
         "ambient": "store room tone, the ferry's engine at the dock"
       },
       "kick": true,
-      "t": "34.580-36.350",
-      "key": 16
+      "t": "34.580-35.410",
+      "key": 21
     },
     {
-      "id": 17,
+      "id": 22,
       "shot": 6,
-      "at_s": 36.35,
+      "at_s": 35.41,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 1.77
+        "offset": 0.83
       },
-      "offset": 1.77,
+      "offset": 0.83,
       "vo": "They say you should get the sale price without handing over personal information.",
-      "phrase": "handing over personal information.",
-      "shows": "Penny swings down blind and hands the shopper a SALE line printed off her own card, and the violet WHAT IF frame fades away, a plate reads WITHOUT HANDING OVER PERSONAL INFORMATION",
-      "sfx": "slide",
+      "phrase": "sale price without handing",
+      "shows": "a marker swoops in and scrawls SALE PRICE across the sticky note, pressing it flat so its loose corner springs up, a plate reads SALE PRICE",
+      "sfx": "scribble",
+      "means": "sale price",
+      "rehook": "",
+      "draw": {
+        "subject": "a marker",
+        "action": "swoops in and scrawls SALE PRICE across the sticky note, pressing it flat so its loose corner springs up",
+        "emotion": "calm",
+        "annotation": "SALE PRICE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "a marker swoops in and scrawls SALE PRICE across the sticky note, pressing it flat so its loose corner springs up, a plate reads SALE PRICE",
+        "reaction": "the note's loose corner flutters",
+        "ambient": "store room tone, the ferry's engine at the dock"
+      },
+      "t": "35.410-36.070",
+      "key": 22
+    },
+    {
+      "id": 23,
+      "shot": 6,
+      "at_s": 36.07,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 1.49
+      },
+      "offset": 1.49,
+      "vo": "They say you should get the sale price without handing over personal information.",
+      "phrase": "without handing over personal",
+      "shows": "the shopper in a plain moss puffer slides their phone back into a pocket, pointedly not handing it over, as a SALE PRICE slip prints into their empty hand, a plate reads WITHOUT HANDING OVER PERSONAL INFORMATION",
+      "sfx": "swish",
       "means": "without handing over personal information",
       "rehook": "",
       "draw": {
-        "subject": "Penny",
-        "action": "swings down blind and hands the shopper a SALE line printed off her own card, and the violet WHAT IF frame fades away",
+        "subject": "the shopper in a plain moss puffer",
+        "action": "slides their phone back into a pocket, pointedly not handing it over, as a SALE PRICE slip prints into their empty hand",
         "emotion": "calm",
         "annotation": "WITHOUT HANDING OVER PERSONAL INFORMATION"
       },
@@ -1000,15 +1236,15 @@
         "c10"
       ],
       "choreo": {
-        "primary": "Penny swings down blind and hands the shopper a SALE line printed off her own card, and the violet WHAT IF frame fades away, a plate reads WITHOUT HANDING OVER PERSONAL INFORMATION",
-        "reaction": "the shopper smiles and the chevrons drain away",
+        "primary": "the shopper in a plain moss puffer slides their phone back into a pocket, pointedly not handing it over, as a SALE PRICE slip prints into their empty hand, a plate reads WITHOUT HANDING OVER PERSONAL INFORMATION",
+        "reaction": "the chevrons dim but stay",
         "ambient": "store room tone, the ferry's engine at the dock"
       },
-      "t": "36.350-39.100",
-      "key": 17
+      "t": "36.070-39.100",
+      "key": 23
     },
     {
-      "id": 18,
+      "id": 24,
       "shot": 6,
       "at_s": 39.1,
       "vo_line": 7,
@@ -1020,30 +1256,30 @@
       "offset": 0.0,
       "vo": "Whether their planned bill keeps that line is open.",
       "phrase": "Whether their planned bill",
-      "shows": "Penny's twine whips down off the window hook and lays itself straight across the floorboards, a line between the ferry window, with the Alaska mountains behind it, and the checkout, and the blank bill page settles onto it, a plate reads ONE LINE",
-      "sfx": "swoosh",
+      "shows": "a spool of Penny's twine on the window hook, the apricot Alaska mountains in the glass behind pays out a thick twine line that rolls diagonally across the floorboards in the lamp's pool, sorting the ferry card ON TIME to the window side and a dashed violet price tag to the checkout side, a plate reads ONE LINE",
+      "sfx": "roll",
       "means": "one line",
       "rehook": "",
       "draw": {
-        "subject": "Penny's twine",
-        "action": "whips down off the window hook and lays itself straight across the floorboards, a line between the ferry window, with the Alaska mountains behind it, and the checkout, and the blank bill page settles onto it",
+        "subject": "a spool of Penny's twine on the window hook, the apricot Alaska mountains in the glass behind",
+        "action": "pays out a thick twine line that rolls diagonally across the floorboards in the lamp's pool, sorting the ferry card ON TIME to the window side and a dashed violet price tag to the checkout side",
         "emotion": "steady",
         "annotation": "ONE LINE"
       },
-      "plate_at": "lower-third",
+      "plate_at": "on-object",
       "claims": [
         "narration"
       ],
       "choreo": {
-        "primary": "Penny's twine whips down off the window hook and lays itself straight across the floorboards, a line between the ferry window, with the Alaska mountains behind it, and the checkout, and the blank bill page settles onto it, a plate reads ONE LINE",
+        "primary": "a spool of Penny's twine on the window hook, the apricot Alaska mountains in the glass behind pays out a thick twine line that rolls diagonally across the floorboards in the lamp's pool, sorting the ferry card ON TIME to the window side and a dashed violet price tag to the checkout side, a plate reads ONE LINE",
         "reaction": "dust puffs where the twine lands",
         "ambient": "store room tone, the ferry's engine at the dock"
       },
       "t": "39.100-41.350",
-      "key": 18
+      "key": 24
     },
     {
-      "id": 19,
+      "id": 25,
       "shot": 6,
       "at_s": 41.35,
       "vo_line": 7,
@@ -1055,13 +1291,13 @@
       "offset": 2.25,
       "vo": "Whether their planned bill keeps that line is open.",
       "phrase": "open.",
-      "shows": "Penny spins back to her ferry face in the window, frame 1's pose, as the ferry glides back to the dock ON TIME behind her, a plate reads THE PLANNED BILL \u00b7 OPEN QUESTION",
+      "shows": "Penny spins back to her ferry face on the mullion, frame 1's pose, while the ghost bill outline hovers over the line unlanded and the WHAT IF bracket stays on the store half, a plate reads THE PLANNED BILL \u00b7 OPEN QUESTION",
       "sfx": "chime",
       "means": "the planned bill \u00b7 open question",
       "rehook": "",
       "draw": {
         "subject": "Penny",
-        "action": "spins back to her ferry face in the window, frame 1's pose, as the ferry glides back to the dock ON TIME behind her",
+        "action": "spins back to her ferry face on the mullion, frame 1's pose, while the ghost bill outline hovers over the line unlanded and the WHAT IF bracket stays on the store half",
         "emotion": "calm",
         "annotation": "THE PLANNED BILL \u00b7 OPEN QUESTION"
       },
@@ -1070,12 +1306,12 @@
         "c6"
       ],
       "choreo": {
-        "primary": "Penny spins back to her ferry face in the window, frame 1's pose, as the ferry glides back to the dock ON TIME behind her, a plate reads THE PLANNED BILL \u00b7 OPEN QUESTION",
+        "primary": "Penny spins back to her ferry face on the mullion, frame 1's pose, while the ghost bill outline hovers over the line unlanded and the WHAT IF bracket stays on the store half, a plate reads THE PLANNED BILL \u00b7 OPEN QUESTION",
         "reaction": "the dock clock's hand clicks onto the hour",
         "ambient": "store room tone, the ferry's engine at the dock"
       },
       "t": "41.350-41.720",
-      "key": 19
+      "key": 25
     }
   ]
 }

@@ -21,6 +21,7 @@ import {tones, FormGradient, RimLight} from './lighting';
 //   flip 0..1      0 = side A facing, 1 = side B, edge-on at 0.5 (scaleX = cos)
 //   cues/toward    objectAct beats (anticipate, lean, eyes widen, settle)
 //   mood           'calm' | 'proud' | 'curious' | 'eager' | 'guilty' | 'blind'
+//   whatIf 0..1    the '$' and chevrons go from ink to violet (violet means only the hypothetical); dashed draws the '$' as a dashed outline
 //   look -1..1     extra eye direction
 // Ink #2A211B, outline 6 px at scale 1, rim light on the key side (keySide -1 left, 1 right).
 // =============================================================================
@@ -33,15 +34,19 @@ export const PT_W = 300, PT_H = 400;
 export type PennyMood = 'calm' | 'proud' | 'curious' | 'eager' | 'guilty' | 'blind';
 
 const MONO = "'JetBrains Mono', monospace";
+const mixHex = (a: string, b: string, t: number) => {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(',')})`;
+};
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 export const PennyTag: React.FC<{
   f: number; x: number; y: number; s?: number; flip?: number; sway?: number; stringLen?: number;
   cues?: number[]; toward?: number; seed?: number; look?: number; mood?: PennyMood;
-  onTime?: number; priceUp?: number; loupe?: number; wiggle?: number; note?: number; noteText?: string[];
+  onTime?: number; priceUp?: number; loupe?: number; wiggle?: number; note?: number; noteText?: string[]; whatIf?: number; dashed?: boolean;
   keySide?: number; blink?: boolean; shadow?: boolean;
 }> = ({f, x, y, s = 1, flip = 0, sway = 0, stringLen = 70, cues = [], toward = 1, seed = 0, look = 0, mood = 'calm',
-  onTime = 1, priceUp = 0, loupe = 1, wiggle = 0, note = 0, noteText = [], keySide = -1, blink = true, shadow = true}) => {
+  onTime = 1, priceUp = 0, loupe = 1, wiggle = 0, note = 0, noteText = [], whatIf = 0, dashed = false, keySide = -1, blink = true, shadow = true}) => {
   const a: ObjectAct = objectAct(f, cues, {toward: cues.map(() => toward), seed});
   const ink = PT.ink;
   const W = PT_W, H = PT_H;
@@ -55,7 +60,9 @@ export const PennyTag: React.FC<{
   const T = tones(PT.kraft);
   const gid = `pt-${Math.round(x)}-${Math.round(y)}-${seed}`;
   const top = stringLen;
-  const body = `M ${-W / 2 + 46} ${top} L ${W / 2 - 46} ${top} L ${W / 2} ${top + 46} L ${W / 2} ${top + H} L ${-W / 2} ${top + H} L ${-W / 2} ${top + 46} Z`;
+  // soft hand-cut card: rounded clipped corners and a slightly bowed bottom edge
+  const body = `M ${-W / 2 + 58} ${top} L ${W / 2 - 58} ${top} Q ${W / 2 - 30} ${top} ${W / 2 - 14} ${top + 22} L ${W / 2 - 4} ${top + 46} Q ${W / 2} ${top + 60} ${W / 2} ${top + 80} L ${W / 2} ${top + H - 22} Q ${W / 2} ${top + H} ${W / 2 - 22} ${top + H + 2} Q 0 ${top + H + 12} ${-W / 2 + 22} ${top + H + 2} Q ${-W / 2} ${top + H} ${-W / 2} ${top + H - 22} L ${-W / 2} ${top + 80} Q ${-W / 2} ${top + 60} ${-W / 2 + 4} ${top + 46} L ${-W / 2 + 14} ${top + 22} Q ${-W / 2 + 30} ${top} ${-W / 2 + 58} ${top} Z`;
+  const priceInk = mixHex(ink, PT.violet, clamp01(whatIf));
   const eyeY = top + 150;
   const closed = blink && a.blink && f > 20 && mood !== 'eager';
 
@@ -90,7 +97,7 @@ export const PennyTag: React.FC<{
       <g transform={`translate(${-W / 2 + 62} ${top + 92})`}>
         <path d="M-26 0 L26 0 L18 10 L-20 10 Z" fill="#F2EFE6" stroke={ink} strokeWidth={2.5} />
         <rect x={-12} y={-12} width={22} height={12} rx={2} fill="#F2EFE6" stroke={ink} strokeWidth={2.5} />
-        <rect x={-6} y={-19} width={5} height={8} fill={PT.gold} stroke={ink} strokeWidth={1.8} />
+        <rect x={-6} y={-19} width={5} height={8} fill="#2E7F86" stroke={ink} strokeWidth={1.8} />
       </g>
       {[0, 1, 2].map((i) => <rect key={i} x={-W / 2 + 106 + i * 54} y={top + 78} width={40} height={10} rx={3} fill={PT.navyL} />)}
       {inkEye(-62)}
@@ -117,13 +124,13 @@ export const PennyTag: React.FC<{
       {/* the price field */}
       <rect x={-W / 2 + 24} y={top + 232} width={W - 48} height={140} rx={10} fill={PT.paper} stroke={ink} strokeWidth={5} />
       <g transform={`translate(${-40 + jit} ${top + 330 + jitY}) scale(${1 + 0.12 * clamp01(priceUp)})`}>
-        <text x={0} y={0} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={96} fill={PT.violet} stroke={ink} strokeWidth={2}>$</text>
+        <text x={0} y={0} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={96} fill={dashed ? 'none' : priceInk} stroke={dashed ? PT.violet : ink} strokeWidth={dashed ? 4 : 2} strokeDasharray={dashed ? '8 6' : undefined}>$</text>
       </g>
       {[0, 1, 2].map((i) => {
         const k = clamp01(up - i);
         if (k <= 0.01) return null;
         return (
-          <path key={i} d={`M${60 + jit * 0.6} ${top + 340 - i * 30 + (1 - k) * 18 + jitY} l24 -20 l24 20`} stroke={PT.violet} strokeWidth={9} fill="none"
+          <path key={i} d={`M${60 + jit * 0.6} ${top + 340 - i * 30 + (1 - k) * 18 + jitY} l24 -20 l24 20`} stroke={priceInk} strokeWidth={9} fill="none"
             strokeLinecap="round" strokeLinejoin="round" opacity={k} />
         );
       })}
@@ -155,8 +162,8 @@ export const PennyTag: React.FC<{
         <path d={`M-58 ${-62 + (mood === 'eager' ? -8 : mood === 'curious' ? -5 : 0) + a.brow} Q-10 -76 40 -66`} stroke={ink} strokeWidth={7} fill="none" strokeLinecap="round" />
       </g>
       {/* mouth: a thin stamped line, a grin when eager, a wobble when guilty */}
-      <path d={mood === 'guilty' ? `M-30 ${top + 212} q15 -8 30 0 q15 8 30 0` : `M-46 ${top + 208} Q10 ${top + 208 + (mood === 'eager' ? 22 : mood === 'blind' ? 2 : 10)} 56 ${top + 204}`}
-        stroke={ink} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <path d={mood === 'guilty' ? `M-30 ${top + 200} q15 -8 30 0 q15 8 30 0` : `M-46 ${top + 196} Q10 ${top + 196 + (mood === 'eager' ? 22 : mood === 'blind' ? 2 : 10)} 56 ${top + 192}`}
+        stroke={ink} strokeWidth={8} fill="none" strokeLinecap="round" />
       {/* the sticky note over the loupe */}
       {note > 0.01 && (() => {
         const k = clamp01(note);
@@ -192,7 +199,7 @@ export const PennyTag: React.FC<{
             <circle key={i} cx={-W / 2 + 26 + ((i * 97) % (W - 52))} cy={top + 60 + ((i * 53) % (H - 80))} r={1.6} fill={PT.kraftD} opacity={0.6} />
           ))}
           <path d={`M${-keySide * (W / 2 - 4)} ${top + 50} L${-keySide * (W / 2 - 4)} ${top + H - 4} L${-keySide * (W / 2 - 40)} ${top + H - 4} L${-keySide * (W / 2 - 40)} ${top + 64} Z`} fill={PT.kraftD} opacity={0.35} />
-          <RimLight d={`M ${keySide * (W / 2 - 4)} ${top + 52} L ${keySide * (W / 2 - 4)} ${top + H - 8}`} w={5} opacity={0.55} />
+          <RimLight d={`M ${-keySide * (W / 2 - 5)} ${top + 82} L ${-keySide * (W / 2 - 5)} ${top + H - 24}`} w={6} color="#6FB3B8" opacity={0.75} />
           <RimLight d={`M ${-W / 2 + 50} ${top + 4} L ${W / 2 - 50} ${top + 4}`} w={4} opacity={0.45} />
           {/* eyelet */}
           <circle cx={0} cy={top + 24} r={13} fill={PT.brass} stroke={ink} strokeWidth={4} />
