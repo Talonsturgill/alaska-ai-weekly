@@ -1,17 +1,17 @@
 {
  "last_pass": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "shipped": [
-   "panel-art-flat-props, partly (engine advance): lib/dialgauge.tsx DialGauge with a printed scale and one angle law for needle, ticks and numerals; DialGaugeLook stand",
-   "rulebook-title-size: Rulebook titleFit wraps a title to two lines, plate_scale_check fails a Rulebook title under 14 px (Ep1216 measured at 2 hits)",
-   "sfx-kind-drift (reporting half): sfx_names names every recast at Gate 0A, in the mix and in sfx_events"
+   "held-figure-motion, partly (engine advance): lib/mousehand.tsx MouseHand, a hand on a mouse whose travel drives the on-screen cursor through one map; MouseHandLook stand; tests/mousehand_sync.ts",
+   "local-label-name-collision and reserved-copy-component-names: text_fit_check reads a local Label without a Type as an ordinary component; tests/test_local_component_names.py",
+   "ship-gate-judges-arg-reads-as-ids: ship_gate.py record refuses seat numbers and totals under 1.5; runbook example gives totals",
+   "held-plan-cut-window: held_beat_check --source prints the shot-opening window frames under a HELD strip on a cut"
   ],
   "not_done": [
-   "story-guard-false-repeat-bluesky (shared story_guard.py, escalated to alaskaaicarousels)",
-   "documentcloud-fetch-blocked (owner choice on the routine allowlist)",
-   "heldtravel-shadow-on-parchment (not reached)",
-   "panel-art-flat-props rest (Chugach panes, modelled desk and envelope, finish-parity lint)",
-   "sfx-kind-drift walk change (measured, would break the palette floor on 4 to 29 boards)"
+   "held-figure-motion second half (arm-arc pocket gesture in the Character rig)",
+   "dedupe-surname-token",
+   "caption-first-draft-below-7",
+   "ship_gate reading totals from panel_ledger when --judges is omitted"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",

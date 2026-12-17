@@ -268,7 +268,10 @@ walk(sf,node=>{
    const binding=init&&ts.isArrowFunction(init)&&init.parameters[0]&&init.parameters[0].name;
    const param=binding&&ts.isObjectBindingPattern(binding)&&binding.elements.find(e=>e.name.getText(sf)===key);
    value=param&&param.initializer;
-   if(!value){if(['Type','Label','Plate','Scope'].includes(tag))copy_issues.push({line:copyLine(node),why:'Missing '+tag+'.'+key});return;}
+   // A LOCAL component whose own props take no `key` can't carry copy under that name: it is an
+   // ordinary drawing that shares a house name (10-02's microscope `Scope`, "Missing Scope.text").
+   const takesKey=!binding||!ts.isObjectBindingPattern(binding)||binding.elements.some(e=>e.name.getText(sf)===key);
+   if(!value){if(takesKey&&['Type','Label','Plate','Scope'].includes(tag))copy_issues.push({line:copyLine(node),why:'Missing '+tag+'.'+key});return;}
  }
  const texts=strings(value);if(texts){addCopy(node,tag+'.'+key,texts);return;}
  const expr=compact(val(value));let owner=null;
@@ -283,7 +286,11 @@ walk(sf,node=>{
 });
 const label=vars.get('Label'),type=vars.get('Type');
 const labelCalls=[];walk(sf,n=>{if((ts.isJsxSelfClosingElement(n)||ts.isJsxOpeningElement(n))&&n.tagName.getText(sf)==='Label')labelCalls.push(n);});
-if(!labelCalls.length){process.stdout.write(JSON.stringify({calls:[],scene_ids:[],issues:[],adapter:null,copy_literals,copy_issues}));process.exit(0);}
+// 2026-12-17: Ep1217's own tag component was named Label (no Type beside it, no <Type> inside)
+// and failed four gates as a broken house contract. A local Label that is not the Label/Type
+// pair is an ordinary component: its strings are read like any other episode component's.
+const ordinaryLabel=label&&!type&&!(()=>{let t=false;walk(label.initializer,n=>{if((ts.isJsxSelfClosingElement(n)||ts.isJsxOpeningElement(n))&&n.tagName.getText(sf)==='Type')t=true;});return t;})();
+if(!labelCalls.length||ordinaryLabel){process.stdout.write(JSON.stringify({calls:[],scene_ids:[],issues:[],adapter:null,copy_literals,copy_issues}));process.exit(0);}
 if(!label||!type){process.stdout.write(JSON.stringify({calls:[],scene_ids:[],issues:[{line:1,why:'Label/Type implementation is missing or imported; no local geometry contract'}],copy_literals,copy_issues}));process.exit(0);}
 const ld=defaults('Label');let font=null,inner=null,rect=null;
 walk(type.initializer,n=>{if(ts.isJsxOpeningElement(n)&&n.tagName.getText(sf)==='text')font=attrs(n).fontSize;});

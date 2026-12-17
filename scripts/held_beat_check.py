@@ -172,6 +172,32 @@ def shot_at(props, t):
     return None
 
 
+# THE STRIP ON A CUT (machine pass 2026-12-17; queue held-plan-cut-window). plan_windows slides a
+# window that would straddle a shot boundary to start one frame after the cut, so a beat that opens a
+# shot is measured on frames 1 to 8 of that shot, never before it. On 12-17 five shot-opening beats
+# stayed HELD through three source runs because their actions began at the beat minus 4 frames, before
+# the shot existed, and finished before the window closed. The HELD line now names the exact frames.
+def cut_window(props, t0, near=2):
+    """(shot, local_f0, local_f1, film_f0, film_f1) when the strip starting at t0 opens its shot
+    (within `near` frames of the cut), else None. Local frames are the shot Sequence's own clock."""
+    f0 = int(round(t0 * 30))
+    for i, sc in enumerate(props.get("scenes") or []):
+        if sc["from"] <= f0 < sc["from"] + sc["dur"]:
+            lo = f0 - sc["from"]
+            return (i + 1, lo, lo + 7, f0, f0 + 7) if sc["from"] and lo <= near else None
+    return None
+
+
+def cut_window_note(props, t0):
+    w = cut_window(props, t0)
+    if not w:
+        return ""
+    shot, l0, l1, g0, g1 = w
+    return (f"\n      ON THE CUT: this strip is S{shot}'s own frames {l0} to {l1} (film {g0} to {g1}); "
+            f"the action must START at or after shot frame {l0} and still be moving at {l1}, "
+            f"so an action keyed to the beat minus a lead is already over or not yet begun")
+
+
 def source_held(source, props_path, floor=HELD_FLOOR, out_dir=os.path.join(REPO, "out", "dispatch")):
     """Render frame 1 and frame 8 of every planned strip in Chrome and solve the camera out.
     Returns ([(name, beat_id, shot, t0, pct)] under floor, measured count, cut-straddling names)."""
@@ -251,6 +277,7 @@ def source_held(source, props_path, floor=HELD_FLOOR, out_dir=os.path.join(REPO,
                    "strips": [{"strip": n, "beat": bt, "shot": sh, "t0": t, "pct": p, "masked_pct": mp}
                               for n, bt, sh, t, p, mp in masked]}, fh, indent=1)
     source_held.masked = masked
+    source_held.props = props
     return sorted(low, key=lambda x: (x[4], x[0])), measured, straddled
 
 
@@ -824,6 +851,12 @@ def _self_test():
     assert "LARGEST object reads as camera" in BOOKEND_REMEDY and "second object" in REMEDY, \
         "the remedies lost the largest-object rule"
     assert "HeldProp kind=\"rest\" sheen={0}" in REMEDY, "held remedy still sends pale paper to a darkening travel"
+    # 12-17 (held-plan-cut-window): a strip slid to open a shot names that shot's own frames
+    cprops = {"scenes": [{"from": 0, "dur": 90}, {"from": 90, "dur": 120}]}
+    assert cut_window(cprops, 91 / 30.0) == (2, 1, 8, 91, 98), f"cut_window read {cut_window(cprops, 91 / 30.0)}"
+    assert cut_window(cprops, 120 / 30.0) is None, "a mid-shot strip is not on a cut"
+    assert cut_window(cprops, 1 / 30.0) is None, "the film's first frame is not a cut"
+    assert "shot frame 1" in cut_window_note(cprops, 91 / 30.0), "the cut note lost the frame numbers"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
@@ -976,7 +1009,8 @@ def main_source(argv):
         for name, beat, shot, t0, pct in low:
             b = beats.get(beat)
             shows = f" | {b.get('shows', '')[:80]}" if b else ""
-            print(f"  HELD {pct:4.1f}% solved  S{shot} {t0:6.2f}s beat {beat}  {name}{shows}")
+            print(f"  HELD {pct:4.1f}% solved  S{shot} {t0:6.2f}s beat {beat}  {name}{shows}"
+                  + cut_window_note(getattr(source_held, "props", {}) or {}, t0))
         if straddled:
             print(f"  (skipped {len(straddled)} window(s) on a beat-internal cut: {', '.join(straddled[:6])})")
         if not measured:
