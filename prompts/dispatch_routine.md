@@ -1,5 +1,22 @@
 # ALASKA.AI DISPATCH ROUTINE — RUNBOOK v3 (SOURCE OF TRUTH)
 
+## WHERE THIS RUN STARTS (DECEMBER 17TH, 2026)
+
+This routine checks out three repositories, so the session starts in `/home/user`, one folder
+above this repo, and Claude Code never loads this repo's `.claude/settings.json` (the 400K
+compaction window, the worklog hook and the Opus lock in `env`). The fix for the window lives in
+the routine's cloud environment, not here. Until it is in place, the run itself covers what it can.
+
+1. First command of the run, from this repo's folder:
+   `test -n "$CLAUDE_CODE_AUTO_COMPACT_WINDOW" && echo "settings window $CLAUDE_CODE_AUTO_COMPACT_WINDOW" || echo "settings window not loaded"`.
+   Write that line into `out/dispatch/WORKLOG.md` and into the email's run note, so the cost report
+   says whether this night ran with the 400K window.
+2. After any compaction (a summary replaces the earlier turns), read `out/dispatch/WORKLOG.md`
+   before anything else and resume from its task table. Never redo a finished phase. This is what the
+   repo's compact hook does when the settings load.
+3. Every agent you start already runs on Opus 5.5 at medium from its own file in
+   `.claude/agents`, so the model lock holds without the settings.
+
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
 This section replaces older human-posting/review requirements for this daily routine only.
