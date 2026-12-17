@@ -125,6 +125,18 @@ def pick_target(rounds, thr, weights):
     return max(short, key=lambda n: (short[n], weights[n]))
 
 
+def plateaued(rounds):
+    """THE ROUNDS STOP WHEN THEY STOP PAYING (owner, December 10th, 2026: "At most, you should be
+    hitting three rounds. Ever. And really only one or two." and "You can spend no more than like ten
+    percent of runs on review."). Measured December 1st to 16th: rounds 4 and 5 added 0.0 to 0.2 and the
+    12-16 caption scored 7.58, 7.58, 7.58 in rounds 3 to 5. A clean round that does not score above
+    the best clean round before it means the rewrites have run dry: ship the best round now."""
+    if len(rounds) < 2 or rounds[-1]["hard_fails"]:
+        return False
+    earlier = [r["total"] for r in rounds[:-1] if not r["hard_fails"]]
+    return bool(earlier) and rounds[-1]["total"] <= max(earlier)
+
+
 def decide(data, thr, cap, weights):
     rounds = data["rounds"]
     if not rounds:
@@ -143,6 +155,11 @@ def decide(data, thr, cap, weights):
                    f"email as below the {thr} bar. Do not start round {len(rounds) + 1}.")
     if last["hard_fails"]:
         return 3, f"GO round {len(rounds) + 1}: fix the hard fail(s) first: {last['hard_fails']}"
+    if plateaued(rounds):
+        return 0, (f"STOP on a flat round (round {len(rounds)} scored {last['total']:.2f}, not above the best "
+                   f"clean round). Ship round {rounds.index(best) + 1} ({best['total']:.2f}, zero hard fails, post "
+                   f"sha {best['sha'][:12]}); restore its text from caption_rounds.json if post.txt has moved on, "
+                   f"and put its card in the email as below the {thr} bar. Do not start round {len(rounds) + 1}.")
     t = last.get("target")
     return 3, (f"GO round {len(rounds) + 1} of {cap}: rewrite for ONE target, {t!r} "
                f"(scored {last['scores'][t]:.2f}, weight {weights[t]}). Leave the other lines alone.")
@@ -253,9 +270,9 @@ def verify(card_path=CARD, ledger=LEDGER, rubric=RUBRIC, post=POST, claims=CLAIM
     if not seen:
         problems.append(f"the final card ({tot:.2f}) is not any round in the ledger ({len(rounds)} recorded); "
                         f"run `caption_rounds.py record --card <card>` after EVERY scorer card")
-    if tot < thr and not card.get("hard_fails") and len(rounds) < cap:
+    if tot < thr and not card.get("hard_fails") and len(rounds) < cap and not plateaued(rounds):
         problems.append(f"the card ships below the {thr} bar but the ledger recorded {len(rounds)} of the "
-                        f"{cap} rounds the STOP rule needs; record each round, then follow status's target")
+                        f"{cap} rounds the STOP rule needs and no round came in flat; record each round, then follow status's target")
     if os.path.exists(post) and not editor_read(data, open(post).read(), claims):
         problems.append("the editor has not read the final post.txt against claims.json (an edit after the last "
                         f"stamped round counts); {EDITOR_REMEDY}")
@@ -398,13 +415,31 @@ def _self_test():
         d = rnd({hook: 7.5, tags: 7.4, pov: 8.0}, "v4")
         assert d["rounds"][-1]["target"] != hook, d["rounds"][-1]["target"]
         code, msg = decide(d, thr, cap, weights)
-        assert code == 3 and "GO" in msg
-        while len(d["rounds"]) < cap:
-            d = rnd({hook: 7.9, tags: 8.2}, f"v{len(d['rounds']) + 1}")
-        code, msg = decide(d, thr, cap, weights)
         assert code == 0 and msg.startswith("STOP"), msg
         best = max(d["rounds"], key=lambda r: r["total"])
         assert f"round {d['rounds'].index(best) + 1}" in msg
+        # the owner's cap is three rounds (December 10th, 2026: "three rounds. Ever.")
+        assert cap == 3, cap
+        os.remove(ledger)
+        d = rnd({hook: 7.5}, "r1")
+        d = rnd({hook: 7.8}, "r2")
+        code, msg = decide(d, thr, cap, weights)
+        assert code == 3 and "GO" in msg, msg
+        d = rnd({hook: 7.9}, "r3")
+        code, msg = decide(d, thr, cap, weights)
+        assert code == 0 and msg.startswith("STOP at the cap") and "round 3" in msg, msg
+        # 12-16: a round that does not beat the best clean round stops the loop and ships the best
+        os.remove(ledger)
+        d = rnd({hook: 7.8}, "f1")
+        d = rnd({hook: 7.8, tags: 8.5}, "f2")
+        code, msg = decide(d, thr, cap, weights)
+        assert code == 0 and "flat round" in msg and "round 1" in msg, msg
+        assert verify(card, ledger, post=post, claims=claims)[0] == 0, verify(card, ledger, post=post, claims=claims)
+        # a clean round after hard-failed ones is not flat
+        os.remove(ledger)
+        d = rnd({hook: 9.0}, "x1", hard=["colon"])
+        d = rnd({hook: 7.6}, "x2")
+        assert decide(d, thr, cap, weights)[0] == 3
         # a hard fail is never capped
         os.remove(ledger)
         for i in range(cap):
@@ -429,7 +464,7 @@ def _self_test():
         assert code == 1 and "not any round" in msg, msg
         assert verify(os.path.join(tmp, "absent.json"), ledger, post=post, claims=claims)[0] == 0
         print("caption_rounds self-test: PASS (target = largest weighted shortfall, held until it stalls twice; "
-              f"STOP at the rubric's {cap} cycles with the best clean round; hard fails never capped; "
+              f"STOP at the rubric's {cap} cycles or on a flat round with the best clean round; hard fails never capped; "
               "a duplicate card on unchanged text refused; no round on text the editor has not read; brief names the Hook pattern and the shipped cards' lowest criteria; verify refuses an unrecorded final card)")
         return 0
     finally:

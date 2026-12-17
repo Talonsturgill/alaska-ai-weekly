@@ -734,14 +734,15 @@ estimates nothing, and it says what it leaves out.
 
 ## MODEL AND EFFORT
 
-The routine runs on Claude Fable 5.2 (`claude-fable-5-2`, set on the trigger) at medium effort, and every
+The routine runs on Claude Opus 5.5 (`claude-opus-5-5`, set on the trigger) at medium effort, and every
 agent in `.claude/agents/` names that exact id, because a model alias resolved to different models
-on different CLI versions. Owner rule, 2026-12-12 ("Just turn my automations ... on Fable"): everything
-runs on Fable 5.2 at medium effort. It replaces the 2026-12-09 Opus 5.5 default, which let the owner
-name another model. Never Opus or Sonnet unless the owner names one. `.claude/settings.json` holds
-`effortLevel: medium` to match. Never launch a subagent with a model override, and never raise the
-level unless the owner asks. Record `$CLAUDE_EFFORT` in the run log at wake so every run says which
-level it ran at.
+on different CLI versions. Owner rule, 2026-12-09 ("Don't ever run anything on Fable unless I explicitly
+say so" and "Everything should run on Opus 5.5 medium by default"), restated 2026-12-16 when a 12-12
+switch to Fable was found still in force here: every session, agent and subagent runs Opus 5.5 at medium
+effort. Never Fable or Sonnet unless the owner names one. `tests/test_agent_models.py` fails any agent
+file that names another model. `.claude/settings.json` holds `effortLevel: medium` to match. Never
+launch a subagent with a model override, and never raise the level unless the owner asks. Record
+`$CLAUDE_EFFORT` in the run log at wake so every run says which level it ran at.
 
 How to work on this model (each point written after a run that did the opposite):
 
@@ -1796,7 +1797,9 @@ Each round: save the scorer's JSON card, run `python3 scripts/caption_rounds.py 
 and rewrite for the ONE target it names (largest weighted shortfall, held until it stalls twice),
 handing the next scorer the previous scores and diff it prints. At the rubric's
 `max_revision_cycles` with zero hard fails it prints STOP and the best round: ship that text and put
-its card in the email as below the bar. A hard fail is never capped. Before archiving the final
+its card in the email as below the bar. Three rounds at most (owner, 2026-12-10: "At most, you should be
+hitting three rounds. Ever."), and a clean round that scores no higher than the best clean round before
+it prints STOP the same way: the rewrites have run dry, so ship the best round. A hard fail is never capped. Before archiving the final
 card, `python3 scripts/caption_rounds.py verify` exits 0 (the card is a recorded round; preflight
 runs it too, advisory).
 dispatch_email.py also lints the exact string it embeds and exits 2 rather than build a draft that
