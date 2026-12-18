@@ -198,13 +198,20 @@ const DottyLit: React.FC<{x: number; y: number; f: number; scale?: number; mood?
       {cursor && blink && <rect x={-110} y={-214} width={24} height={28} fill={C.cursor} opacity={0.18} />}
       {magRow > 0 && (
         <g opacity={Math.min(1, magRow * 1.4)}>
-          <defs><clipPath id={`${id}mg`}><circle cx={40} cy={-210} r={36} /></clipPath></defs>
+          {/* round 2 (j1, j2, j3): clear glass, not a dark disc. The lens magnifies the empty recessed field (its bevel and the
+              cursor drawn 1.6x) with a cool rim glow, and sits up on the field so row 4's label stays clear. */}
+          <defs><clipPath id={`${id}mg`}><circle cx={44} cy={-214} r={32} /></clipPath></defs>
           <g clipPath={`url(#${id}mg)`}>
-            <rect x={-10} y={-250} width={100} height={80} fill={C.field} />
-            {blink && <rect x={24} y={-228} width={14} height={32} fill={C.cursor} />}
-            {blink && <circle cx={31} cy={-212} r={30} fill={C.cursor} opacity={0.2} />}
+            <rect x={0} y={-250} width={90} height={80} fill={C.field} />
+            <rect x={0} y={-250} width={90} height={80} fill="#FFFFFF" opacity={0.1} />
+            <rect x={0} y={-234} width={90} height={8} fill="#000" opacity={0.5} />
+            <line x1={0} y1={-190} x2={90} y2={-190} stroke={C.slate} strokeWidth={3} opacity={0.8} />
+            {blink && <rect x={30} y={-232} width={16} height={34} fill={C.cursor} />}
+            <circle cx={38} cy={-214} r={30} fill={C.cursor} opacity={blink ? 0.22 : 0.1} />
+            <path d="M22 -236 Q40 -244 60 -238" fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0.55} strokeLinecap="round" />
           </g>
-          <Mag x={40} y={-210} s={0.55} rot={-82} glint={blink ? 0.8 : 0} />
+          <circle cx={44} cy={-214} r={35} fill="none" stroke={C.cursor} strokeWidth={3} opacity={0.5} />
+          <Mag x={44} y={-214} s={0.49} rot={-82} glint={blink ? 0.8 : 0.3} />
         </g>
       )}
       {faceLight > 0 && (
@@ -757,11 +764,15 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const m1 = ease(f, t0 + 1, 12), m2 = ease(f, t0 + 12, 12);
   const rack = easeIO(f, t0 + 28, 30);
   const creep = easeIO(f, t0 + 60, Math.max(20, p.dur - t0 - 60));
-  const cam = (fr: number): Cam => ({z: 1.0 + 0.14 * creep, fx: lerp(540, 680, creep), fy: lerp(960, 880, creep)});
+  // round 2 (j1, j2, j3): the penalty stick stays tack sharp; only the bare stick comes up out of soft focus. The creep stays centred
+  // so the AUTOMATIC FAIL tag keeps 48 px inside the frame, and each tag hangs on a leader line to its mark.
+  const cam = (fr: number): Cam => ({z: 1.0 + 0.08 * creep, fx: 540, fy: lerp(960, 900, creep)});
   const tag = (y: number, text: string, k: number) => (
     <g opacity={Math.min(1, k * 1.5)} transform={`translate(${-60 - 160 * (1 - k)} ${y})`}>
       <rect x={-monoW(text, 26) - 30} y={-26} width={monoW(text, 26) + 24} height={44} rx={5} fill={C.ivory} stroke={INK} strokeWidth={4} />
       <text x={-18} y={6} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.tomato}>{text}</text>
+      <line x1={-6} y1={-4} x2={44} y2={-4} stroke={INK} strokeWidth={4} strokeLinecap="round" />
+      <circle cx={46} cy={-4} r={5} fill={C.tomato} stroke={INK} strokeWidth={2} />
     </g>
   );
   return (
@@ -772,11 +783,11 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <Room f={f} id="r5" />
         <NearTable f={f} v={2} />
         <Cast f={f} seed={5}>
-        <g style={{filter: `blur(${lerp(0, 5, rack)}px)`}}>
+        <g transform={`rotate(${0.8 * Math.sin(f / 9) * Math.exp(-Math.max(0, f - t0 - 14) / 30)} 420 1180)`}>
           <Stick x={420} y={1180} s={1.0} marks={m1 + m2} f={f} />
         </g>
         <g transform="translate(420 1180)">{tag(-462, 'WARNING', m1)}{tag(-582, 'AUTOMATIC FAIL', m2)}</g>
-        <g style={{filter: `blur(${lerp(5, 0, rack)}px)`}}>
+        <g style={{filter: `blur(${lerp(4, 0, rack)}px)`}}>
           <Stick x={740} y={1040} s={0.92} bare f={f} />
           <rect x={704} y={1040 - 0.92 * 636} width={3} height={0.92 * 630} fill={C.cursor} opacity={0.9 * rack} />
         </g>
@@ -806,9 +817,9 @@ const S6: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={cam} overlay={<>
       <NearTable f={f} v={3} />
-      <Plate x={540} y={1240} size={40} text="35 PAGES" p={plateSeq(f, T, 0)} />
-      <Plate x={540} y={1240} size={30} dark text="NO ACCURACY STANDARD IN THE BID" maxW={1040} p={plateSeq(f, T, 1)} />
-      <Plate x={540} y={1240} size={28} dark text="PERSON REVIEWS A FLAG · THE BID DOESN'T SAY" maxW={1040} p={plateSeq(f, T, 2)} />
+      <Plate x={540} y={1240} size={40} text="35 PAGES" p={plateSeq(f, T, 0, {around: true})} />
+      <Plate x={540} y={1240} size={30} dark text="35 PAGES · NO ACCURACY STANDARD IN THE BID" maxW={1040} p={plateSeq(f, T, 1, {around: true})} />
+      <Plate x={540} y={1240} size={28} dark text="PERSON REVIEWS A FLAG · THE BID DOESN'T SAY" maxW={1040} p={plateSeq(f, T, 2, {around: true})} />
     </>}>
       <SVG>
         <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.dark} />
@@ -842,7 +853,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         {move > 0 && (
           <g opacity={Math.min(1, move * 1.6)} transform={`translate(0 ${lerp(140, 0, move)})`}>
             <DottyLit cues={[b(18), b(19)]} x={540} y={1180} f={f} scale={1.55} mood={f >= b(19) ? 'wary' : 'read'} dark={1 - 0.55 * row4} lean={-3 * bend} sq={0.35 * bend + 0.4 * p.acc}
-              look={look} magRow={bend} faceLight={bend} armR={lerp(30, 6, bend)} armL={12} id="d6" />
+              look={look} magRow={bend} faceLight={bend} armR={lerp(30, 6, bend)} armL={12 + 4 * Math.sin(f / 17)} id="d6" gain={1.8} />
           </g>
         )}
       </SVG>

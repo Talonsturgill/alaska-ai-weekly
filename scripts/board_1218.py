@@ -29,7 +29,7 @@ B = [
  (2, 0, W("bid"), "snap", "the camera",
   "pushes through the magnifier so its gunmetal ring becomes the frame, landing on the bid's header line on a cover sheet lying inside the lamp's pool, the ring's lower arc resting on the pool's dark edge",
   "proud", "ALASKA DMV BID · ISSUED DECEMBER 11TH", "the lens ring settles round the frame with a soft overshoot", ""),
- (3, 1, 0.0, "ratchet", "the bid's own tally printed on the cover sheet as a row of digit wheels, inside " + LENS,
+ (3, 1, 0.0, "click", "the bid's own tally printed on the cover sheet as a row of digit wheels, inside " + LENS,
   "drop in already reading 8,939, the bid's figure, and lock with an overshoot and a settle as it's spoken, while the ring's lower arc keeps the pool's dark edge in frame",
   "proud", "8,939 ONLINE TESTS IN 2025 · PER THE STATE'S BID", "a puff of paper dust lifts off the wheels as they lock", ""),
  (4, 1, W("online"), "ding", "the digit wheels inside the lens",
@@ -47,7 +47,7 @@ B = [
  (8, 3, W("random"), "pop", "the sketched laptop on the bid's page",
   "pops small drawn photo cards up out of its top like toast, one after another, and they flutter down the page",
   "busy", "RANDOM PHOTOS DURING THE TEST", "the sketched applicant's pencil eyebrows lift at each pop", ""),
- (9, 3, W("automatically"), "clink", "a two-pan scale drawn in the page's line-art",
+ (9, 3, W("automatically"), "chime", "a two-pan scale drawn in the page's line-art",
   "takes the first photo in one pan and the random cards in the other, the pans clacking and settling level",
   "officious", "AUTOMATED FACE MATCHING · VENDOR NOT YET CHOSEN", "the drawn pans sway once and come to rest", ""),
  (10, 3, W("change"), "swing", "one random card in the drawn scale's pan",
@@ -65,20 +65,20 @@ B = [
  (14, 6, W("automatic"), "slam", "the heavy tomato ink drop",
   "slams down as a solid bar across the sketched test sheet, AUTOMATIC FAIL in bold type, and the sketched applicant leans in and reads the bar",
   "stern", "YOU'RE TOLD · 2ND INFRACTION = AUTOMATIC FAIL", "an ink ring splashes out across the page", ""),
- (15, 7, 0.0, "tock", "two measuring sticks staged on a low diagonal across the table",
-  "with the camera locked, two dry ink taps at +0.15 s and +0.45 s light the near stick's two tomato marks, WARNING and AUTOMATIC FAIL, in the lamp's pool, focus racks from +0.95 s to +1.95 s back past the pool's edge to the bare slate stick standing in the penumbra tail with a 2 px silver edge kick and nothing on it, and the tock lands on 'matching'; then a slow creep toward the bare stick carries the held question to the cut",
-  "puzzled", "PENALTY · EVERY STEP MARKED / ACCURACY · ?", "two dry ink taps as the marks catch the light, then a hollow wooden tock as the bare stick comes into focus",
+ (15, 7, 0.0, "pop", "two measuring sticks staged on a low diagonal across the table",
+  "with the camera locked, two dry ink taps at +0.15 s and +0.45 s light the near stick's two tomato marks, WARNING and AUTOMATIC FAIL, in the lamp's pool, focus racks from +0.95 s to +1.95 s back past the pool's edge to the bare slate stick standing in the penumbra tail with a 2 px silver edge kick and nothing on it, and a hollow pop lands on 'matching'; then a slow creep toward the bare stick carries the held question to the cut",
+  "puzzled", "PENALTY · EVERY STEP MARKED / ACCURACY · ?", "two dry ink taps as the marks catch the light, then a hollow pop as the bare stick comes into focus",
   "rehook: silence, then the question over a rack from the inked stick in the light to the bare stick in the dark"),
  (17, 8, 0.0, "flutter", "the bid's 35 pages",
   "fan out in a tight radial arc inside the lamp's pool as the camera rises up and back overhead, Dotty standing at the fan's head just past the pool's edge, and her magnifier focuses the lamp into a hot caustic spot that travels page to page while a counter on the folder tab ticks to 35, and no page lights an accuracy row",
   "deadpan", "35 PAGES", "the riffle slows to a stop as the pages settle flat, a soft tab tick on each counter step", ""),
  (18, 8, W("accuracy"), "tick", "Dotty",
   "bends her top edge down over the magnifier as it comes to rest on her own third row, ACCURACY, a recessed dark field with nothing after it but a silver cursor, and the cursor lights her face from below through the glass, the camera still overhead",
-  "plain", "NO ACCURACY STANDARD IN THE BID", "the magnifier rim drags off the pool's felt edge, then one dry cursor tick in the silence, the same tick as the plant, and its glow is the only light on her cheek", ""),
+  "plain", "35 PAGES · NO ACCURACY STANDARD IN THE BID", "the magnifier rim drags off the pool's felt edge, then one dry cursor tick in the silence, the same tick as the plant, and its glow is the only light on her cheek", ""),
  (19, 9, W("person"), "knock", "Dotty's fourth row",
   "lifts out of the penumbra into the cursor's faint glow, its YES and NO drawn as two recessed #1C2127 wells with no tick, and Dotty looks from YES to NO and back, still",
   "open", "PERSON REVIEWS A FLAG · THE BID DOESN'T SAY", "a soft hollow knock on each well", ""),
- (20, 10, 0.0, "swell", "Dotty's two inked rows",
+ (20, 10, 0.0, "hum", "Dotty's two inked rows",
   "glow bold as the camera pulls back out to the lamp and the pendant's filament swells, brightening the pool on them",
   "proud", "WARNING · AUTOMATIC FAIL", "Dotty's paper straightens with pride", ""),
  (21, 11, 0.0, "shimmer", DOTTY,
@@ -202,7 +202,7 @@ def main():
     for bt in board["beats"]:
         if bt["id"] == ids.get(15, 15):
             bt["sfx_offset_frames"] = 56
-            bt["sfx_offset_reason"] = "the hollow tock lands as the focus rack settles on the bare slate stick, 1.87 s after the cut"
+            bt["sfx_offset_reason"] = "the hollow pop lands as the focus rack settles on the bare slate stick, 1.87 s after the cut"
     
     (ROOT / "video-engine" / "src" / "Ep1218Ids.ts").write_text(
         "// GENERATED by scripts/board_1218.py. Authoring beat key -> storyboard beat id (time order).\nexport const IDS: Record<number, number> = "
