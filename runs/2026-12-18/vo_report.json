@@ -1,0 +1,70 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 1,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.995,
+    "heard": "Alaska's DMV put out a bid for its at-home driver knowledge test. It counts 8,939 online tests in 2025. Under this bid, no cost to the state. The bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test. First flag, a warning. That's fair, room for error. Second, you're told automatic failure. How accurate does that matching have to be? In 35 pages, the bid sets no accuracy standard. Nor does it say whether a person reviews a flag. Clear on the penalty. Silent on accuracy.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.009,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 4.42,
+        "voiced_frac": 0.52,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 42.2,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 42.2,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 16,
+    "seconds": 9.18,
+    "runtime_s": 41.7,
+    "share": 0.2201,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 0.78
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.964,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

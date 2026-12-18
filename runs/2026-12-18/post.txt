@@ -1,0 +1,22 @@
+8,939 online tests in 2025, per the State's bid. Penalty spelled out. Accuracy line left blank.
+A rule that tells an applicant a second flag means automatic failure should say how accurate that flag has to be.
+
+Alaska's Division of Motor Vehicles put out a bid on December 11th for its at-home driver knowledge test. It covers the non-commercial driver test, the motorcycle test and the alcohol awareness test. Bids are due December 29th.
+
+Under this bid, the vendor has to photograph the applicant's face before the test starts. It has to take random photos during the test. Then it has to compare them automatically with that first photo to detect a change in who's taking the test.
+
+The first flag brings a warning. That's a fair cushion and it leaves room for error. The applicant is told a second infraction means automatic failure.
+
+That half is precise. The other half is missing. In 35 pages the bid sets no accuracy standard for the automated face matching. It doesn't say whether a person reviews a flag either.
+
+The bid gets real things right. It asks for a way to test at home, and the State would pay nothing for it. Applicants pay the vendor directly. The fee is $10 today, per the State's bid, and can go up to $15 under this bid.
+
+The December version cut the minimum time the vendor has to keep the photos from five years in the September version to one.
+
+A warning followed by a failure is only as fair as the flag behind it.
+
+The State expects to sign a contract around January 15th, 2027. Until bids close December 29th, the accuracy line can be written as plainly as the penalty line. A bidder can name a number and the State can ask for one.
+
+If you were told a second flag means automatic failure, what accuracy number would you want written into the bid?
+
+#Alaska #DMV #Privacy #GovTech

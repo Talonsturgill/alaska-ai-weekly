@@ -1,0 +1,132 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: warm, natural public-radio storytelling with a deadpan half-smile, dry and wry, never a scold and never sarcastic. Credit the at-home test and the warning plainly and sincerely. The turn is curious, not accusatory, the absence lands quietly, and the last two short lines are a plain, dry summary of the bid. Pace: brisk and clear, about forty-three seconds, short breaths at periods, real rests only at the two marked short pauses.",
+ "style_prompt": "Style: Warm, natural and conversational, a public-radio host with a deadpan half-smile. Dry and wry where the facts earn it, never a scold and never sarcastic. The opening is a knowing, lightly amused setup. Credit the at-home test and the no-cost point with genuine warmth, and say \"That's fair, room for error\" sincerely, as a real compliment, not irony. The second penalty is firmer and crisper. Ask the accuracy question like you honestly want the answer, a little lift and curiosity, not an accusation. Then drop quieter and plainer for the thirty-five pages line and let the missing standard land softly on its own. The last two short lines are a dry, even summary of the bid, two plain beats, the second one lower and settled, no big flourish.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land. Lean on \"bid\", the full test count, \"no cost\", \"warning\", \"fair\", \"automatic\", \"accurate\", \"no\", \"person\", \"penalty\" and \"Silent\".",
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Alaska's DMV put out a bid for its at-home driver knowledge test.",
+   "intent": "hook",
+   "emphasis": "bid",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "A knowing, half-smiling setup that names the bid plainly so a cold viewer knows what document this is; brighter so the open pulls."
+  },
+  {
+   "idx": 1,
+   "text": "It counts eight thousand nine hundred thirty-nine online tests in twenty twenty-five.",
+   "intent": "stat",
+   "emphasis": "eight thousand nine hundred thirty-nine",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The credit-up-front figure; settle a notch below the hook and slow slightly so the full count lands cleanly."
+  },
+  {
+   "idx": 2,
+   "text": "Under this bid, no cost to the State.",
+   "intent": "setup",
+   "emphasis": "cost",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Plain, warm credit for a real convenience; a lift so the good news sounds like good news, not a windup."
+  },
+  {
+   "idx": 3,
+   "text": "The bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test.",
+   "intent": "setup",
+   "emphasis": "change",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The longest line and pure mechanism; even and informative, moving steadily so it reads as what the bid requires, not a running system."
+  },
+  {
+   "idx": 4,
+   "text": "First flag, a warning.",
+   "intent": "stat",
+   "emphasis": "warning",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "A crisp, light beat after the long setup; the first step of the penalty ladder, matter of fact."
+  },
+  {
+   "idx": 5,
+   "text": "That's fair, room for error.",
+   "intent": "stakes",
+   "emphasis": "fair",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The sincere credit before any absence; warmer and softer, a genuine nod, never ironic."
+  },
+  {
+   "idx": 6,
+   "text": "Second, you're told, automatic failure. [short pause]",
+   "intent": "reveal",
+   "emphasis": "automatic",
+   "energy": 4,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The firm turn in the ladder, crisper and higher than the warm credit; the trailing short pause is the silence drop before the rehook question."
+  },
+  {
+   "idx": 7,
+   "text": "How accurate does that matching have to be?",
+   "intent": "hook",
+   "emphasis": "accurate",
+   "energy": 3,
+   "tags": [],
+   "pause_before": true,
+   "why": "The rehook, asked out loud with honest curiosity and a rising lift, not an accusation."
+  },
+  {
+   "idx": 8,
+   "text": "In thirty-five pages, the bid sets no [short pause] accuracy standard.",
+   "intent": "reveal",
+   "emphasis": "no",
+   "energy": 1,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The proof fact; drop quiet and plain, a little slower, with the one held beat just before the missing thing so the absence lands by itself."
+  },
+  {
+   "idx": 9,
+   "text": "Nor does it say whether a person reviews a flag.",
+   "intent": "stakes",
+   "emphasis": "person",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The second open question, stated evenly as unanswered, not as absent; lifts a notch off the quiet reveal to keep it moving."
+  },
+  {
+   "idx": 10,
+   "text": "Clear on the penalty.",
+   "intent": "button",
+   "emphasis": "penalty",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "First beat of the closing summary of the bid; dry and even, a slight lift to set up the pair."
+  },
+  {
+   "idx": 11,
+   "text": "Silent on accuracy.",
+   "intent": "button",
+   "emphasis": "Silent",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The line to land: the second beat of the summary, lower and settled, a deadpan half-smile, no flourish."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, a public-radio host with a deadpan half-smile. Dry and wry where the facts earn it, never a scold and never sarcastic. The opening is a knowing, lightly amused setup. Credit the at-home test and the no-cost point with genuine warmth, and say \"That's fair, room for error\" sincerely, as a real compliment, not irony. The second penalty is firmer and crisper. Ask the accuracy question like you honestly want the answer, a little lift and curiosity, not an accusation. Then drop quieter and plainer for the thirty-five pages line and let the missing standard land softly on its own. The last two short lines are a dry, even summary of the bid, two plain beats, the second one lower and settled, no big flourish.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land. Lean on \"bid\", the full test count, \"no cost\", \"warning\", \"fair\", \"automatic\", \"accurate\", \"no\", \"person\", \"penalty\" and \"Silent\".\nTranscript:\nAlaska's DMV put out a bid for its at-home driver knowledge test.\nIt counts eight thousand nine hundred thirty-nine online tests in twenty twenty-five.\nUnder this bid, no cost to the State.\nThe bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test.\nFirst flag, a warning.\nThat's fair, room for error.\nSecond, you're told, automatic failure. [short pause]\nHow accurate does that matching have to be?\nIn thirty-five pages, the bid sets no [short pause] accuracy standard.\nNor does it say whether a person reviews a flag.\nClear on the penalty.\nSilent on accuracy."
+}

@@ -1,0 +1,80 @@
+{
+ "run_date": "2026-12-18",
+ "title": "The Blank Row",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Invitation to Bid ITB 2027-0200-0183, Online Driver Knowledge Testing Platform (issued December 11th, 2026, 35 pages)",
+   "outlet": "State of Alaska, Division of Motor Vehicles",
+   "credit": "ALASKA DMV \u00b7 ITB 2027-0200-0183",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22",
+    "c23",
+    "c24",
+    "c25",
+    "c26",
+    "c27",
+    "c28",
+    "c29",
+    "c30",
+    "c31",
+    "c32",
+    "c33",
+    "c34",
+    "c35",
+    "c36",
+    "c37",
+    "c38",
+    "c39",
+    "c40",
+    "c42"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Online Public Notice 226186, ITB 2027-0200-0183",
+   "outlet": "State of Alaska Online Public Notices",
+   "credit": "ALASKA ONLINE PUBLIC NOTICE 226186",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226186",
+   "claims": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Attachment 6, cancelled ITB 2027-0200-0100 and Amendment One (September 2026)",
+   "outlet": "State of Alaska, Division of Motor Vehicles",
+   "credit": "ALASKA DMV \u00b7 ITB 2027-0200-0100",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165738",
+   "claims": [
+    "c9",
+    "c28",
+    "c29",
+    "c41"
+   ]
+  }
+ ]
+}

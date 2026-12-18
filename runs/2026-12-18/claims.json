@@ -1,0 +1,759 @@
+{
+ "run_date": "2026-12-18",
+ "story": "Alaska DMV ITB 2027-0200-0183 (December 11th): online home knowledge test with automated face matching",
+ "fact_check_verdict": "PASS WITH OBLIGATIONS. Two validators read the December ITB (35 pages); v2 also read the cancelled September ITB 2027-0200-0100 with Amendment One and 2 AAC 90.420 on Cornell LII. Every figure checks out. RECONCILED: v1 d17 attributed the one-year photo retention 'under 2 AAC 90.420(o)', but v2 read (o) and it says only that test results are valid for one year and never mentions photographs, so the bid cites it 'to maintain consistency' and the film never says a regulation requires keeping photos (c25, c26). From v2: retention fell from a five-year minimum (September) to one year (December), no reason given (c28, c29), and face matching is never called new (the September bid had the same requirements, today's online process is unseen). Language: 'automated face matching', never AI. It's a bid, not an award. Test counts and the $10 fee are labeled per the State's bid (same procurement, DMV pages 403). No press coverage found.",
+ "language_rules": [
+  "say 'automated face matching' or 'automatic comparison', never 'AI', 'facial recognition', 'machine learning', 'algorithm' or 'biometric' (the December bid uses none of them)",
+  "never call the face capture or face matching 'new', 'added' or 'for the first time' (the September bid had the same language and today's online process is unseen)",
+  "it's a bid requirement, not a system that's running, and no vendor has been chosen",
+  "never say a regulation requires keeping the photos",
+  "the first bid was not cancelled over face matching"
+ ],
+ "source_fetch_summary": {
+  "validators": 2,
+  "distinct_urls_fetched": 18,
+  "resolved_primary": [
+   "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226186",
+   "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165738",
+   "https://www.law.cornell.edu/regulations/alaska/2-AAC-90.420"
+  ],
+  "unreachable": [
+   "doa.alaska.gov/dmv (403)",
+   "akleg.gov AAC (403)",
+   "law.justia.com AS 18.14 (403)",
+   "alaskabeacon 2023 facial recognition article (403)"
+  ]
+ },
+ "sources": {
+  "S1": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732 (December ITB 2027-0200-0183, 35 pp, primary)",
+  "S2": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226186 (Online Public Notice 226186, primary)",
+  "S3": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165738 (Att 6, cancelled September ITB 2027-0200-0100 plus Amendment One, primary)",
+  "S4": "https://www.law.cornell.edu/regulations/alaska/2-AAC-90.420 (2 AAC 90.420 text, Cornell LII, secondary mirror of the regulation)"
+ },
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-primary",
+   "spoken": "On December 11th, Alaska's Division of Motor Vehicles put out a bid for an online driver knowledge testing platform.",
+   "on_screen": "ITB 2027-0200-0183 / ISSUED DEC 11",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226186",
+   "verbatim_source": "\"ISSUED DECEMBER 11, 2026\" and \"THE STATE OF ALASKA, DIVISION OF MOTOR VEHICLES, IS SEEKING BIDS TO PROCURE A COMPREHENSIVE SOLUTION THAT INCLUDES BOTH A SECURE ONLINE DRIVER KNOWLEDGE TESTING PLATFORM AND PROFESSIONAL SERVICES FOR THE DEVELOPMENT, VALIDATION, MAINTENANCE, REVISION, AND ONGOING SUPPORT OF DMV KNOWLEDGE EXAMINATIONS.\"",
+   "page_or_section": "cover page, p.1",
+   "from": "d1",
+   "requires": [
+    "it is an invitation to bid, not an award or a contract",
+    "the issuer is the Department of Administration, Division of Motor Vehicles",
+    "no vendor has been chosen"
+   ]
+  },
+  {
+   "id": "c2",
+   "status": "verified-primary",
+   "spoken": "Bids are due December 29th at 2 PM Alaska time.",
+   "on_screen": "BIDS DUE DEC 29, 2 PM",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226186",
+   "verbatim_source": "\"Bids must be received no later than 2:00:00 PM Alaska Time on December 29, 2026.\"",
+   "page_or_section": "Sec. 1.03, p.4",
+   "from": "d2",
+   "requires": [
+    "the Sec. 1.11 schedule calls it the State's 'best estimate' and says later dates may shift if the deadline moves"
+   ]
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "The State expects a notice of intent to award around the week of January 4th, 2027.",
+   "on_screen": "AWARD NOTICE ~WEEK OF JAN 4",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Notice of Intent to Award (Approximately week of) | January 4, 2027\" and \"Contract Issued | January 15, 2027\" and \"The ITB schedule below represents the State of Alaska's best estimate of the schedule that will be followed.\"",
+   "page_or_section": "Sec. 1.11 ITB Schedule table, p.6",
+   "from": "d3",
+   "requires": [
+    "say 'around' or 'expected', it's the State's best estimate",
+    "January 2027 is a different calendar year, so keep 2027 if the year is spoken"
+   ]
+  },
+  {
+   "id": "c4",
+   "status": "verified-primary",
+   "spoken": "It expects to sign a contract around January 15th, 2027.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Contract Issued | January 15, 2027\" and \"The ITB schedule below represents the State of Alaska's best estimate of the schedule that will be followed.\"",
+   "page_or_section": "Sec. 1.11 ITB Schedule table, p.6",
+   "from": "d3",
+   "requires": [
+    "say 'around' or 'expected', it's an estimate"
+   ]
+  },
+  {
+   "id": "c5",
+   "status": "verified-primary",
+   "spoken": "The target go-live is March 29th, 2027.",
+   "on_screen": "GO-LIVE TARGET MARCH 29, 2027",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Production Deployment / Go-Live | March 29, 2027\"",
+   "page_or_section": "Estimated Implementation Timeline, pp.15-16",
+   "from": "d4",
+   "requires": [
+    "it is a target in an 'Estimated Implementation Timeline', not a fixed date"
+   ]
+  },
+  {
+   "id": "c6",
+   "status": "verified-primary",
+   "spoken": "User acceptance testing is set to start March 1st, 2027.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"User Acceptance Testing (UAT) Begins | March 1, 2027\"",
+   "page_or_section": "Estimated Implementation Timeline, pp.15-16",
+   "from": "d4",
+   "requires": [
+    "it's an estimated date"
+   ]
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "The contract would run through the end of 2027.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The length of the contract will be from the date of award, approximately January 15, 2027, through December 31, 2027, with the option to renew for four additional one-year terms under the same terms and conditions as the original contract.\"",
+   "page_or_section": "Sec. 2.02 Contract Term, p.19",
+   "from": "d5",
+   "requires": [
+    "renewals are at the State's sole discretion"
+   ]
+  },
+  {
+   "id": "c8",
+   "status": "verified-primary",
+   "spoken": "The State can renew it for four more one-year terms.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The length of the contract will be from the date of award, approximately January 15, 2027, through December 31, 2027, with the option to renew for four additional one-year terms under the same terms and conditions as the original contract.\"",
+   "page_or_section": "Sec. 2.02 Contract Term, p.19",
+   "from": "d5",
+   "requires": [
+    "renewals are at the State's sole discretion"
+   ]
+  },
+  {
+   "id": "c9",
+   "status": "labeled",
+   "spoken": "The State's bid says Alaskans took 8,939 driver knowledge tests online in 2025.",
+   "on_screen": "8,939 ONLINE TESTS IN 2025",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165738",
+   "verbatim_source": "\"Online Knowledge Tests Conducted in 2024 and 2025:\" table row \"2025 | 6,473 | 1,297 | 1,169 | 8,939\"",
+   "page_or_section": "Sec. 2.01 Price-Per-Test Fees table, p.18",
+   "from": "d6",
+   "label": "PER THE STATE'S BID",
+   "requires": [
+    "these are tests, not people (retakes count separately)",
+    "the table covers online tests only, not in-office tests",
+    "attribute it to the State's bid documents (v2 labeled it, both sources are the same procurement)"
+   ]
+  },
+  {
+   "id": "c10",
+   "status": "labeled",
+   "spoken": "That's up from 7,191 online tests in 2024.",
+   "on_screen": "7,191 IN 2024",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"2024 | 5,141 | 1,299 | 751 | 7,191\"",
+   "page_or_section": "Sec. 2.01 Price-Per-Test Fees table, p.18",
+   "from": "d7",
+   "label": "PER THE STATE'S BID",
+   "requires": [
+    "the increase is 1,748 tests, about 24 percent, our arithmetic not a document figure",
+    "the 2024 split is 5,141 non-commercial, 1,299 alcohol awareness, 751 motorcycle, and both rows add up exactly"
+   ]
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "In 2025, 6,473 of those were non-commercial driver tests.",
+   "on_screen": "6,473 DRIVER TESTS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Year | Non-Commercial | Alcohol Awareness | Motorcycle | Total\" / \"2025 | 6,473 | 1,297 | 1,169 | 8,939\"",
+   "page_or_section": "Sec. 2.01 Price-Per-Test Fees table, p.18",
+   "from": "d8",
+   "requires": [
+    "the column is 'Non-Commercial', so don't call it all driver's license tests"
+   ]
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "1,297 were alcohol awareness tests.",
+   "on_screen": "1,297 ALCOHOL AWARENESS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Year | Non-Commercial | Alcohol Awareness | Motorcycle | Total\" / \"2025 | 6,473 | 1,297 | 1,169 | 8,939\"",
+   "page_or_section": "Sec. 2.01 Price-Per-Test Fees table, p.18",
+   "from": "d8",
+   "requires": []
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "And 1,169 were motorcycle tests.",
+   "on_screen": "1,169 MOTORCYCLE",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Year | Non-Commercial | Alcohol Awareness | Motorcycle | Total\" / \"2025 | 6,473 | 1,297 | 1,169 | 8,939\"",
+   "page_or_section": "Sec. 2.01 Price-Per-Test Fees table, p.18",
+   "from": "d8",
+   "requires": [
+    "6,473 + 1,297 + 1,169 = 8,939, checked"
+   ]
+  },
+  {
+   "id": "c14",
+   "status": "verified-primary",
+   "spoken": "The tests covered are the non-commercial driver test, the motorcycle test and the alcohol awareness test.",
+   "on_screen": "DRIVER / MOTORCYCLE / ALCOHOL AWARENESS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Services include creating and maintaining examination questions for non-commercial driver licensing, motorcycle endorsements, and alcohol awareness examinations.\"",
+   "page_or_section": "Sec. 1.01, p.4, and Sec. 2.01 table, p.9",
+   "from": "d9",
+   "requires": [
+    "CDL is not in scope, the document says non-commercial",
+    "Sec. 2.01 says the exams 'include but are not limited to' these three, and Sec. 1.04 names REAL ID knowledge modules only as an example of configurability, so don't claim it's limited to three forever"
+   ]
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "Once an at-home applicant passes the identity checks, the vendor has to photograph their face for future auditing by the DMV.",
+   "on_screen": "FACE PHOTO 'FOR FUTURE AUDITING'",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"If all requirements are successfully met in the KBA and RQA, the Home Applicant shall be required to have an image of the Home Applicant's face captured for the purpose of future auditing by DMV.\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(i), p.13",
+   "from": "d10",
+   "requires": [
+    "this applies to Home Applicants taking the test online, not in-office testers",
+    "it is a bid requirement, not a system that's running yet",
+    "never call the face capture or face matching 'new', 'added' or 'for the first time' (the September bid had the same language and today's online process is unseen)"
+   ]
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary",
+   "spoken": "The bid calls that first photo the Control Image Capture.",
+   "on_screen": "CONTROL IMAGE CAPTURE (CIC)",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor must provide an image capture process that will capture the Home Applicant's face by analyzing the applicant image to ensure a full face and head are detected before capturing the image. This image capture will be considered the Control Image Capture (CIC).\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(ii), p.13",
+   "from": "d11",
+   "requires": [
+    "the document's term is 'Control Image Capture', not 'Control Image' alone"
+   ]
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary",
+   "spoken": "The system has to detect a full face and head before it takes that photo.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor must provide an image capture process that will capture the Home Applicant's face by analyzing the applicant image to ensure a full face and head are detected before capturing the image. This image capture will be considered the Control Image Capture (CIC).\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(ii), p.13",
+   "from": "d11",
+   "requires": [
+    "it's a bid requirement, not a system that's running, and no vendor has been chosen"
+   ]
+  },
+  {
+   "id": "c18",
+   "status": "verified-primary",
+   "spoken": "During the test, the system has to take photos of the applicant at random to make sure they're the only person taking it.",
+   "on_screen": "RANDOM PHOTOS DURING THE TEST",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's solution must provide random image capture of the Home Applicant during the Knowledge Test to ensure the Home Applicant is the only person taking the test throughout the entire testing process.\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(v), p.13",
+   "from": "d12",
+   "requires": [
+    "never give a number or schedule for the random photos, the document sets none",
+    "never call the face capture or face matching 'new', 'added' or 'for the first time' (the September bid had the same language and today's online process is unseen)"
+   ]
+  },
+  {
+   "id": "c19",
+   "status": "verified-primary",
+   "spoken": "Then it has to compare those random photos with the first one automatically and catch any change in who's taking the test.",
+   "on_screen": "AUTOMATED FACE MATCHING",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's solution must automatically compare random image captures to the CIC and be able to detect a change in the individual taking the test.\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(vi), p.13",
+   "from": "d13",
+   "requires": [
+    "say 'automated face matching' or 'automatic comparison', never 'AI', 'machine learning', 'algorithm' or 'biometric', because the document uses none of those words",
+    "the document doesn't say how the comparison is done",
+    "never call the face capture or face matching 'new', 'added' or 'for the first time' (the September bid had the same language and today's online process is unseen)",
+    "it's a bid requirement, not a system that's running, and no vendor has been chosen"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_none": [
+     "FACIAL RECOGNITION",
+     "BIOMETRIC",
+     "ARTIFICIAL INTELLIGENCE",
+     "MACHINE LEARNING"
+    ]
+   }
+  },
+  {
+   "id": "c20",
+   "status": "verified-primary",
+   "spoken": "The first time it detects a change, the applicant gets a warning.",
+   "on_screen": "1ST FLAG = WARNING",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's solution shall provide a warning to the Home Applicant if a change is detected, and must inform the Home Applicant that a second infraction will result in automatic failure of the test.\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(vii), p.13",
+   "from": "d14",
+   "requires": [
+    "the first detection is a warning, not a failure"
+   ]
+  },
+  {
+   "id": "c21",
+   "status": "verified-primary",
+   "spoken": "The applicant is told a second infraction means automatic failure.",
+   "on_screen": "2ND INFRACTION = AUTOMATIC FAIL",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's solution shall provide a warning to the Home Applicant if a change is detected, and must inform the Home Applicant that a second infraction will result in automatic failure of the test.\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(vii), p.13",
+   "from": "d14",
+   "requires": [
+    "the literal requirement is to tell the applicant a second infraction fails the test, keep that framing",
+    "this is the face-change rule, separate from the navigate-away rule in c38"
+   ]
+  },
+  {
+   "id": "c22",
+   "status": "verified-primary",
+   "spoken": "The bid sets no accuracy standard for the face matching.",
+   "on_screen": "NO ACCURACY STANDARD IN THE BID",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's solution must automatically compare random image captures to the CIC and be able to detect a change in the individual taking the test.\" (J(vi), the only matching requirement; no accuracy, false-match, error-rate, bias or human-review requirement appears anywhere in the 35 pages)",
+   "page_or_section": "full document, pp.1-35 (absence); the face-capture requirements are all of J(i) to J(viii), p.13",
+   "from": "d15",
+   "requires": [
+    "this is an absence claim, so say 'the bid doesn't set' or 'the bid sets no', never 'there is no oversight'"
+   ]
+  },
+  {
+   "id": "c23",
+   "status": "verified-primary",
+   "spoken": "The bid doesn't say whether a person reviews a flag.",
+   "on_screen": "NO HUMAN REVIEW STEP IN THE BID",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's solution must automatically compare random image captures to the CIC and be able to detect a change in the individual taking the test.\" (J(vi), the only matching requirement; no accuracy, false-match, error-rate, bias or human-review requirement appears anywhere in the 35 pages)",
+   "page_or_section": "full document, pp.1-35 (absence); the face-capture requirements are all of J(i) to J(viii), p.13",
+   "from": "d15",
+   "requires": [
+    "absence claim, say 'the bid doesn't say', never that no human ever reviews",
+    "the only stated purpose of the CIC is 'future auditing by DMV' (J(i))"
+   ]
+  },
+  {
+   "id": "c24",
+   "status": "verified-primary",
+   "spoken": "The vendor can only capture the applicant's face, with no full-body photos.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's system shall not allow image capture of more than the Home Applicant's facial features (e.g. no full body image captures) to prevent inappropriate image submissions.\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(iii), p.13",
+   "from": "d16",
+   "requires": []
+  },
+  {
+   "id": "c25",
+   "status": "verified-primary",
+   "spoken": "The vendor has to keep the face photos for at least a year from the day the applicant passes.",
+   "on_screen": "PHOTOS KEPT AT LEAST 1 YEAR",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "https://www.law.cornell.edu/regulations/alaska/2-AAC-90.420",
+   "verbatim_source": "\"The contractor's system must store photographs for a minimum of one year from the date the applicant successfully passes the knowledge test to maintain consistency with 2 AAC 90.420(o).\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(iv), p.13",
+   "from": "d17",
+   "requires": [
+    "never say a regulation or law requires keeping photos. The bid cites 2 AAC 90.420(o) only 'to maintain consistency', and (o) says test results are valid for one year and never mentions photographs (v2 read it on Cornell LII)",
+    "never cite 2 AAC 90.420(o) on screen or in the VO as the reason for the retention",
+    "the clock starts on the date the applicant passes",
+    "the vendor stores them, not the DMV",
+    "it's a minimum, no maximum is set"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_none": [
+     "2 AAC",
+     "90.420",
+     "REQUIRED BY LAW",
+     "STATE LAW REQUIRES"
+    ]
+   }
+  },
+  {
+   "id": "c26",
+   "status": "verified-primary",
+   "spoken": "The random photos taken during the test are kept for a year too.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's solution shall store all random image captures in accordance with 2 AAC 90.420(o), one year from the date the applicant successfully passes the knowledge test..\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(viii), p.13",
+   "from": "d18",
+   "requires": [
+    "don't name the regulation as requiring it, same as c25"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_none": [
+     "2 AAC",
+     "90.420",
+     "REQUIRED BY LAW",
+     "STATE LAW REQUIRES"
+    ]
+   }
+  },
+  {
+   "id": "c27",
+   "status": "verified-primary",
+   "spoken": "The photos have to be deleted automatically when the DMV says so.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor must ensure photos are automatically deleted from the KTS as instructed by DMV.\"",
+   "page_or_section": "Sec. 2.01 Project Requirements J(iv), p.13",
+   "from": "d19",
+   "requires": [
+    "no maximum retention period is set, only the one-year minimum and deletion 'as instructed by DMV'",
+    "don't claim who owns the photos, since the document doesn't say (Sec. 5.11 'All Records belong to the State' covers bid records, not applicant photos)"
+   ]
+  },
+  {
+   "id": "c28",
+   "status": "verified-primary",
+   "spoken": "The September version of the bid wanted the photos kept at least five years.",
+   "on_screen": "SEPTEMBER BID 5 YEARS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165738",
+   "second_source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "verbatim_source": "\"The contractor's system must store photographs for a minimum of five years.\"",
+   "page_or_section": "September ITB 2027-0200-0100 Sec. 2.01 J(iv) and J(viii), p.12",
+   "from": "x6",
+   "requires": [
+    "don't give a reason for the change, the December bid's Sec 1.16 lists only two material changes and neither is retention",
+    "it's a minimum in both versions"
+   ]
+  },
+  {
+   "id": "c29",
+   "status": "verified-primary",
+   "spoken": "The December rewrite cut that minimum to one year.",
+   "on_screen": "SEPTEMBER 5 YEARS / DECEMBER 1 YEAR",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165738",
+   "verbatim_source": "December ITB J(iv) \"store photographs for a minimum of one year\" against September ITB J(iv) \"store photographs for a minimum of five years.\"",
+   "page_or_section": "December ITB Sec. 2.01 J(iv), p.13",
+   "from": "x6",
+   "requires": [
+    "don't give a reason for the change",
+    "say 'minimum', not that photos are deleted after a year"
+   ]
+  },
+  {
+   "id": "c30",
+   "status": "verified-primary",
+   "spoken": "Before the face photo, applicants answer up to three identity questions.",
+   "on_screen": "3 ID QUESTIONS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"If two of the three questions have been answered incorrectly, the registration process must end and the screen must indicate that the applicant must visit a DMV location to conduct their test; or\"",
+   "page_or_section": "Sec. 2.01 Project Requirements I(ii) to I(v), pp.12-13",
+   "from": "d20",
+   "requires": [
+    "each question has three possible answers",
+    "it comes after a separate KBA database identity check"
+   ]
+  },
+  {
+   "id": "c31",
+   "status": "verified-primary",
+   "spoken": "Two wrong answers send them to a DMV office to take the test.",
+   "on_screen": "2 OF 3 WRONG = GO TO THE DMV",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"If two of the three questions have been answered incorrectly, the registration process must end and the screen must indicate that the applicant must visit a DMV location to conduct their test; or\"",
+   "page_or_section": "Sec. 2.01 Project Requirements I(ii) to I(v), pp.12-13",
+   "from": "d20",
+   "requires": [
+    "one wrong answer lets them continue but may mean a retest at a DMV location",
+    "the document says 'DMV location', 'office' is a fair gloss"
+   ]
+  },
+  {
+   "id": "c32",
+   "status": "verified-primary",
+   "spoken": "Applicants under 18 need a parent or guardian to take part in registration, and the identity check runs on the parent.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor's registration system must perform a contractor-provided Knowledge Base Authentication (KBA) evaluation on the parent or legal guardian of applicants under the age of 18, and on applicants 18 years of age or older (Identified Candidate).\"",
+   "page_or_section": "Sec. 2.01 Project Requirements E and H, p.12",
+   "from": "d21",
+   "requires": [
+    "don't say the face photos are of the parent, since J(i) says the Home Applicant's face"
+   ]
+  },
+  {
+   "id": "c33",
+   "status": "labeled",
+   "spoken": "Today the home test costs $10.",
+   "on_screen": "$10 NOW",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Current Knowledge Test Fee: $10.00\" and \"Maximum Allowable Knowledge Test Fee under this ITB: $15.00\"",
+   "page_or_section": "Sec. 2.01 Price-Per-Test Fees, p.18",
+   "from": "d22",
+   "label": "PER THE STATE'S BID",
+   "requires": [
+    "label it per the State's bid documents, the DMV fee page returned 403",
+    "a fee is charged for every retake"
+   ]
+  },
+  {
+   "id": "c34",
+   "status": "verified-primary",
+   "spoken": "This bid lets the vendor charge up to $15.",
+   "on_screen": "UP TO $15",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Current Knowledge Test Fee: $10.00\" and \"Maximum Allowable Knowledge Test Fee under this ITB: $15.00\"",
+   "page_or_section": "Sec. 2.01 Price-Per-Test Fees, p.18",
+   "from": "d22",
+   "requires": [
+    "$15 is a ceiling, not the set price, because bidders compete on price (Sec. 4.10 lowest responsive bidder)"
+   ]
+  },
+  {
+   "id": "c35",
+   "status": "verified-primary",
+   "spoken": "The card processing fee is $1.50 now and can go up to $3.",
+   "on_screen": "CARD FEE $1.50, CAP $3",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Current Credit Card Processing Fee: $1.50\" and \"Maximum Allowable Credit Card Processing Fee under this ITB: $3.00\"",
+   "page_or_section": "Sec. 2.01 Price-Per-Test Fees, p.18",
+   "from": "d23",
+   "requires": [
+    "the card fee isn't evaluated in the award (Sec. 4.10)"
+   ]
+  },
+  {
+   "id": "c36",
+   "status": "verified-primary",
+   "spoken": "Applicants pay the vendor directly.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor shall provide all software solutions and services described in this ITB at no cost to the State.\" and \"Home Applicants are responsible for paying directly to the contractor the PPT fee and credit card processing fee for each Knowledge Test type they take.\"",
+   "page_or_section": "Sec. 1.02 Budget, p.4, and Price-Per-Test Fees, p.18",
+   "from": "d24",
+   "requires": []
+  },
+  {
+   "id": "c37",
+   "status": "verified-primary",
+   "spoken": "The State pays nothing for the system.",
+   "on_screen": "$0 FROM THE STATE",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"The contractor shall provide all software solutions and services described in this ITB at no cost to the State.\" and \"Home Applicants are responsible for paying directly to the contractor the PPT fee and credit card processing fee for each Knowledge Test type they take.\"",
+   "page_or_section": "Sec. 1.02 Budget, p.4, and Price-Per-Test Fees, p.18",
+   "from": "d24",
+   "requires": [
+    "the document says 'no cost to the State', and '$0' is our paraphrase"
+   ]
+  },
+  {
+   "id": "c38",
+   "status": "verified-primary",
+   "spoken": "If the applicant navigates away from the test, a third infraction fails them with no refund.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Third infraction shall result in test failure with no refund of paid testing fees.\"",
+   "page_or_section": "Sec. 2.01 Project Requirements P(i) to P(iii), p.14",
+   "from": "d28",
+   "requires": [
+    "this is the navigate-away rule, separate from the face-change rule (two strikes) in d14, so don't merge them"
+   ]
+  },
+  {
+   "id": "c39",
+   "status": "verified-primary",
+   "spoken": "An earlier version of this bid, issued September 17th, was cancelled and all its bids were rejected.",
+   "on_screen": "FIRST BID CANCELLED",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"On September 17, 2026, the State issued ITB 2027-0200-0100 / 02-100-27. That ITB was substantially identical to this ITB, except for the following material aspects:\" and \"Consequently, the State cancelled ITB 2027-0200-0100 / 02-100-27 under the provisions of 2 AAC 12.860 and rejected all bids received, with the intent of reversing the guidance provided in Amendment 1.\"",
+   "page_or_section": "Sec. 1.16 Previous Procurement Actions, p.7",
+   "from": "d25",
+   "requires": [
+    "the stated reason is to reverse one Amendment One answer, see d26"
+   ]
+  },
+  {
+   "id": "c40",
+   "status": "verified-primary",
+   "spoken": "The State said it had wrongly answered a question about whether outside software, facial-comparison tools among it, counts as subcontracted work.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"For purposes of the 15% subcontracting limitation, will commercial cloud hosting, payment processing, KBA data services, email delivery, and facial-comparison [Application Programming Interface] APIs be considered subcontracted work,\" \"Answer: Yes.\" \"The State subsequently determined, after internal deliberation, that the response provided was in error. Since the intent of the project is to provide an online Knowledge Testing solution at no cost to the State, the State realized that the additional requirement to include commercially available software as subcontracted work did not support the State's objective for this ITB.\"",
+   "page_or_section": "Sec. 1.16(A), p.7",
+   "from": "d26",
+   "requires": [
+    "facial-comparison APIs were ONE of FIVE services named, so never say the bid was cancelled over face matching or privacy",
+    "the reason given is cost to the State",
+    "never say '15 percent' as the current rule, the December bid allows up to 30% and excludes commercially available software"
+   ]
+  },
+  {
+   "id": "c41",
+   "status": "verified-primary",
+   "spoken": "The State says its in-person office test doesn't use cameras or facial recognition at all.",
+   "on_screen": "",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165738",
+   "second_source": "",
+   "verbatim_source": "\"The current in-person testing process does not use cameras, facial recognition, or other biometric technology to verify the identity of the applicant taking the examination.\"",
+   "page_or_section": "Amendment One to ITB 2027-0200-0100, Q9, September 30th, 2026",
+   "from": "x10",
+   "requires": [
+    "applies to in-person testing only, don't stretch it to the current online test",
+    "it comes from Amendment One to the cancelled September bid"
+   ]
+  },
+  {
+   "id": "c42",
+   "status": "verified-primary",
+   "spoken": "The December bid never uses the words artificial intelligence or facial recognition.",
+   "on_screen": "NO 'AI' IN THE BID",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "word_presence over all 35 pages (v1): 'artificial intelligence' false, 'AI' false, 'machine learning' false, 'algorithm' false, 'biometric' false; 'facial' appears only in J(iii) 'facial features' and Sec. 1.16 'facial-comparison' APIs. v2 concurs for both ITBs on the home test.",
+   "page_or_section": "full document, pp.1-35 (absence)",
+   "from": "v1 word_presence, v2 cut list",
+   "requires": [
+    "absence claim about the December ITB only. Amendment One to the September bid does use 'facial recognition', about in-person testing (c41)",
+    "say 'the bid never says', never 'it isn't AI'"
+   ]
+  }
+ ],
+ "reserve": [
+  {
+   "id": "r1",
+   "status": "verified-primary",
+   "spoken": "The bid also has to work with the DMV's current network, which runs at 3 megabits in Homer and 1 gigabit in Palmer.",
+   "on_screen": "HOMER 3 MBPS / PALMER 1 GBPS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732",
+   "second_source": "",
+   "verbatim_source": "\"Compatibility with current DMV bandwidth and infrastructure:\" table rows \"Homer | Customer Only | 3 Mbps\", \"Bethel | Customer Only | 6 Mbps / 2 Mbps\", \"Palmer | CORE | 1 Gbps\"",
+   "page_or_section": "Sec. 2.01 scope list, bandwidth table, p.10",
+   "from": "d27",
+   "requires": [
+    "the table is DMV network sites (15 cities, typed CORE, HUB, DIST or Customer Only), not home applicants' internet",
+    "Bethel is 6 Mbps / 2 Mbps (the document doesn't label which is down and which is up)",
+    "other rows include Anchorage HUB 100 Mbps, Sitka Customer Only 400 Mbps / 20 Mbps, Tok HUB 5 Mbps, Valdez DIST 5 Mbps",
+    "it's a compatibility requirement, and the document doesn't link it to face matching",
+    "held in reserve, it doesn't connect to face matching"
+   ]
+  }
+ ],
+ "cut": [
+  {
+   "claim": "a specific number or timing of random captures during the test",
+   "why": "J(v) says only 'random image capture ... throughout the entire testing process', with no count or interval"
+  },
+  {
+   "claim": "a human reviews a flagged face change",
+   "why": "no review step, reviewer or appeal for a face-match flag appears anywhere in the document (only 'future auditing by DMV' in J(i))"
+  },
+  {
+   "claim": "the first ITB was cancelled over facial-comparison APIs",
+   "why": "overstated. Sec. 1.16 reverses an answer covering five commercial services (cloud hosting, payment processing, KBA data, email, facial-comparison APIs), and the reason given is cost to the State"
+  },
+  {
+   "claim": "the 15 percent subcontracting limit as a current rule",
+   "why": "15% appears only in the quoted question about the cancelled ITB. The current ITB's Sec. 2.08 says 'up to 30%' and excludes commercially available software"
+  },
+  {
+   "claim": "automated face matching is new, or the current vendor doesn't do it",
+   "why": "the document names no incumbent and doesn't describe the current system. It only shows a current $10 fee, so a home test already exists"
+  },
+  {
+   "claim": "the DMV or State stores or owns the photos",
+   "why": "J(iv) puts storage on the contractor's system, and no ownership clause covers applicant photos"
+  },
+  {
+   "claim": "any use of the words AI, artificial intelligence, machine learning, algorithm or biometric",
+   "why": "none appear in the 35 pages. 'facial' appears twice, in J(iii) 'facial features' and the Sec. 1.16 'facial-comparison' APIs"
+  },
+  {
+   "claim": "CDL knowledge tests are in scope",
+   "why": "the document says non-commercial driver, motorcycle and alcohol awareness"
+  },
+  {
+   "claim": "2 AAC 90.420(o) requires photos be kept a year",
+   "why": "The regulation text (Cornell LII) only says test results are valid for one year and never mentions photographs. The ITB cites (o) for consistency, and that's all."
+  },
+  {
+   "claim": "Face matching is new or added to Alaska's home test",
+   "why": "Unknown. DMV pages returned 403, the incumbent isn't named, and the same requirement was already in the September ITB."
+  },
+  {
+   "claim": "Name of the current online test vendor",
+   "why": "No resolved state page names it."
+  },
+  {
+   "claim": "19,152 average annual knowledge tests",
+   "why": "From the September ITB; the State later explained it as the peak online year and removed it in the December ITB (Sec 1.16 B). Superseded."
+  },
+  {
+   "claim": "Alaska has no facial recognition or biometric privacy law, or an Alaska biometric bill or AS 18.14",
+   "why": "Every source reachable returned 403. Nothing verified."
+  },
+  {
+   "claim": "The system uses AI",
+   "why": "Neither ITB says AI, artificial intelligence, machine learning, biometric or facial recognition for the home test."
+  },
+  {
+   "claim": "Any public comment, legislator remark or advocate statement",
+   "why": "None found."
+  }
+ ]
+}

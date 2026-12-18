@@ -1,0 +1,1217 @@
+{
+  "run_date": "2026-12-18",
+  "slug": "the-blank-row",
+  "title": "The Blank Row",
+  "concept": "On December 11th Alaska's Division of Motor Vehicles issued an invitation to bid (ITB 2027-0200-0183) for an online driver knowledge testing platform. The State's bid counts 8,939 online tests in 2025, up from 7,191 in 2024, and the system comes at no cost to the State. The bid requires home applicants' Control Image Capture, then random photos during the test, compared automatically to catch a change in who's taking the test. The first change is a warning and the applicant is told a second infraction means automatic failure. In its 35 pages the bid sets no accuracy standard for the face matching and doesn't say whether a person reviews a flag. Bids are due December 29th and no vendor has been chosen. Drawn as DOTTY, the shelf's paper form with a face, standing in one hard pendant cone: the light reaches her two penalty rows and stops short of the rows below, and the camera reads the bid through her own magnifier, row by row, until the lens slides past the light onto an ACCURACY row lit only by a blinking cursor. The requirements are drawn on the bid's page as line-art, what the bid requires, never a running system. Says automated face matching only, never AI or facial recognition, never new, never inaccurate, never that nobody reviews, and the dark row is absence, never concealment.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 41.7,
+  "fingerprint": {
+    "pov": "eye-level-immersive",
+    "motion_vector": "push-in-only",
+    "hero_treatment": "single-organic-hero",
+    "layout": "single-object-void",
+    "register": "reading-a-paper-form-through-its-own-magnifier-in-one-lamp-cone",
+    "palette": "One hard pendant cone in a dark room: umber dark #2A1E16 past the pool, a drawn linen blind #8A7A62, a walnut table #6B4A30, mustard check on ivory oilcloth #C99A2E on #EDE6D3, Dotty's cream paper #FFFDF4, a gunmetal magnifier #5B6168, tomato type #D9482B only on the penalty, slate #3E4A57 only on the blank, a silver cursor #E8ECF0 in a recessed field #1C2127",
+    "camera_strategy": "high-crane-into-a-hand-lens-then-the-lens-as-the-frame-then-table-height-rack-then-overhead-rise",
+    "light_story": "one hard pendant cone that lights only what the bid spells out; everything the bid leaves blank sits past the pool's edge, lit only by a cursor",
+    "metaphor": "the bid as a paper form whose penalty rows sit in the lamp's light and whose accuracy row sits past the light's edge, read through her own magnifier"
+  },
+  "signature_shot": 6,
+  "palette": "One hard pendant cone in a dark room: umber dark #2A1E16 past the pool, a drawn linen blind #8A7A62, a walnut table #6B4A30, mustard check on ivory oilcloth #C99A2E on #EDE6D3, Dotty's cream paper #FFFDF4, a gunmetal magnifier #5B6168, tomato type #D9482B only on the penalty, slate #3E4A57 only on the blank, a silver cursor #E8ECF0 in a recessed field #1C2127",
+  "divergence_note": "Against the last films: 12-17 a kraft two-faced price tag in a harbor store window at apricot dusk with violet what-if machinery and a window rim; 12-16 a blue polar-noon North Slope tundra with one crimson lamp on a desk phone; 12-12 a white snowy harbor dock in manila and orange. This film drops the stamp, the dashed tag, the pencil that won't write and the centre seam those films leaned on. The camera is the hero's own magnifier: most of the film is read through a circular lens ring, the requirements are pencil line-art on the bid's page, and one hard pendant cone in an otherwise dark room carries the thesis (lit means spelled out, dark means left blank). Mustard and ivory oilcloth, umber dark, gunmetal, slate and a silver cursor; no indigo, no aqua, no window light, no daylight.",
+  "treatment": {
+    "title": "The Blank Row",
+    "summary": "DOTTY, the shelf's paper form with a face and a paperclip arm, stands in for Alaska's at-home driver test bid (ITB 2027-0200-0183) alone in one hard pendant cone on a mustard and ivory oilcloth in an otherwise dark room, the blind drawn. Her rows read 1ST FLAG \u00b7 WARNING, 2ND INFRACTION \u00b7 AUTOMATIC FAIL, ACCURACY, PERSON REVIEWS A FLAG. The lamp lights only her two penalty rows; rows 3 and 4 sit past the pool's edge in the dark from frame 1 (absence, never concealment, no arm hiding anything). The camera is her own Magnifier: S1 cranes down from above, she raises the glass and the camera pushes through it, so the lens ring becomes the frame; inside it the bid's header, its printed tally rolling on digit wheels through 7,191 to 8,939, and a STATE CashBlock keeping its drawer shut while test sheets stack against it; the lens drifts past the pool's edge and a silver cursor blinks once in the dark beside a bare slate stick. S2: the lens travels down the page to the requirements, drawn in pencil line-art as what the bid requires: a sketched applicant at a laptop, a face frame clicking shut, photo cards popping out like toast, a drawn two-pan scale, VENDOR NOT YET CHOSEN. S3: the sketched applicant is carried into row 1's world, a folded warning note and a cushion of softened ink (THAT'S FAIR), then row 2's ink gathers into a heavy drop and slams AUTOMATIC FAIL across the sketched test sheet. S4: silence, out of the lens to table height, a low diagonal: an inked measuring stick in the pool, focus racking back to a bare slate stick in the dark, ACCURACY \u00b7 ?. S5: the 35 pages fan across the whole table as the camera rises, the lens sweeps them under the lamp and finds no accuracy row, then slides off the light onto row 3 in the dark, ACCURACY lit only by its cursor; row 4 fades up with YES and NO as two empty recessed wells. S6: the lens pulls back, the pool brightens on the inked rows, row 3 stays dark and blinking with the stick beside it, and Dotty raises the Magnifier back to her top rows in the frame-1 pose.",
+    "judge_reasoning": "Judge reasoning: p1 wins because it is the only plan whose promise survives the middle. Dotty's arm hides the ACCURACY row from frame 0 until the reveal, the question is asked out loud inside the window, and 'Clear on the penalty. Silent on the error.' pays the hook's 'very clear on one thing' exactly. Its wry stance also rotates away from the recent curious run. It overclaimed in four places. 'The winning vendor must photograph your face' treats a bid as an award. The cushion sat at 33.8s, after the absence, against credit_up_front. 'THE ACCURACY ISN'T' reads cold as 'the matching is inaccurate'. And it stacked four absence symbols (blank dial, blank Ruler, blank row, dashed row) using a Ruler that is not on the indexed shelf. The grafts fix each one. From p4 comes the plain spoken credit 'That's fair.' and the cushion moved to before the second stamp, so the fair upside lands before any absence, plus the silence drop under the rehook and CashBlock for the no-cost beat. From p3 comes the inked-versus-bare vs-split as the rehook picture, built from two HeightCharts, which replaces both the blank dial and the unindexed Ruler and gives the recurring bare-stick gag its payoff. From p2 come the 35-page riffle with the Magnifier showing its empty glass, which proves the absence across the whole document, the dashed VENDOR NOT YET CHOSEN tag, and the review row drawn as unticked YES and NO boxes instead of a question mark. The rehook moves off the 25.0s edge to 26.2s, and the headline is recast so it names a blank line, not an inaccurate tool. "
+  },
+  "angle": {
+    "thesis": "Alaska's bid for an at-home driver knowledge test spells out exactly what a face-match flag costs an applicant, a warning and then automatic failure, but it sets no standard for how accurate the automated face matching has to be and doesn't say whether a person reviews a flag. Precise about the penalty, silent about the error.",
+    "falsifiability": "False if anywhere in the December bid's 35 pages there's an accuracy, false-match or error-rate standard for the automatic comparison, or a step where a person reviews a flag before the automatic fail. Validator 1 searched all 35 pages and J(i) to J(viii) on p.13 and found neither (c22, c23). Also false if an amendment adds either before bids close December 29th (c2), which is checkable and forces a re-read.",
+    "one_point": "The bid says to the step what a flag costs you, and never says how often a flag has to be right.",
+    "proof_fact": "c22",
+    "supporting_facts": [
+      "c20 and c21 (first detected change brings a warning, and the applicant is told a second infraction means automatic failure, J(vii) p.13)",
+      "c19 (the vendor must automatically compare the random photos to the Control Image Capture and detect a change in the individual taking the test, J(vi), the only matching requirement)",
+      "c23 (the bid doesn't say whether a person reviews a flag, and the only stated purpose of the first photo is future auditing by DMV, J(i))"
+    ],
+    "credit_up_front": "Open by crediting the convenience plainly, one beat, before the penalty. The State's bid counts 8,939 online tests in 2025, up from 7,191 in 2024 (c9, c10, per the State's bid, tests not people), a way to take the test at home, and applicants pay the vendor directly at no cost to the State (c36, c37). Then credit the warning-first cushion (c20) as a real allowance for error before the absence lands. One credit beat, never a second movement.",
+    "fair_counterpoint": "One flag only brings a warning, and the bid doesn't say the matching is inaccurate. The home test it buys gave 8,939 online tests in 2025 (per the State's bid) a way to skip the trip to a DMV office at no cost to the State, so it built in some room for error and is solving something real.",
+    "valence": "mixed",
+    "valence_defense": "Good on access, open on error. The convenience is real and growing per the State's own count, and the warning-first rule is a fair cushion. What the bid leaves open is narrow and checkable in the document itself (how accurate the matching has to be, and whether a person reviews a flag), and bidders and DMV can still answer it before December 29th. Not a scare story, since nothing is running and no vendor has been chosen (c1).",
+    "who_it_serves": "Applicants behind the 8,939 online tests (6,473 non-commercial driver, 1,297 alcohol awareness, 1,169 motorcycle, c11 to c13) including teens registered by a parent (c32), bidders writing responses due December 29th, and DMV staff and legislators deciding what the contract holds the vendor to before the March 29th, 2027 go-live target.",
+    "peg": "State of Alaska DMV Invitation to Bid 2027-0200-0183, issued December 11th, bids due December 29th at 2 PM Alaska time (c1, c2)",
+    "hero_image": "A government form with two fields side by side. One reads 1ST CHANGE \u00b7 WARNING and 2ND \u00b7 AUTOMATIC FAIL, filled in and stamped. The other reads ACCURACY and sits empty with a blinking cursor. A phone propped by a frosted kitchen window shows a face-outline frame (a3's kitchen table gives the form a home). No camera drawn as the matcher, no running system.",
+    "cross_challenge": "All three cross-challenge votes went to a1. a1 was challenged as possible ordinary procurement drafting and as a scold that implies errors, and survived because the absence is checked across all 35 pages, the falsifier is live (an amendment before December 29th), and the claim is only about where the bid puts its precision, as long as the film never says the matching is wrong or unchecked and credits the warning. a2 (retention floor cut from five years to one) was found accurate but a reduction that runs in the applicant's favor, needs two bid versions explained, and is loosely tied to the face matching, so it moves to the post copy as a credited improvement. a3 is a1's point with the convenience as a co-thesis, which is two movements under one minute, so its convenience facts become the opening credit and the counterpoint.",
+    "runner_ups": [
+      {
+        "angle": "a2: the required hold on face photos was cut from five years to one with no reason given and no ceiling",
+        "lost_because": "a privacy-positive change that may not affect real retention, so as the one point it either undersells an improvement or manufactures a suspicion, and it needs the September bid as backstory. Post copy credits it as a reduction."
+      },
+      {
+        "angle": "a3: a real, growing convenience at no cost to the State, with a penalty and no accuracy standard",
+        "lost_because": "two movements in a film under one minute. Its convenience facts open the film as credit and serve as the counterpoint."
+      }
+    ],
+    "wording_rules": [
+      "say automated face matching only, never AI, facial recognition, machine learning, algorithm or biometric, in VO, captions or on-screen text including the hero image (c19, c42); c41's 'facial recognition' only as the State's own description of in-person testing, post copy only",
+      "never call the face matching new (c15, c18, c19)",
+      "it's a bid with no vendor chosen, never a running system (c1); say the bid requires, never 'when the camera flags'",
+      "the matching detects a change in the individual taking the test; don't make the camera the matcher (c19)",
+      "the bid sets no accuracy standard; never that the matching is wrong, inaccurate, or how often it will be wrong; say how accurate it has to be (c22)",
+      "the bid doesn't say whether a person reviews a flag; never 'no human review' or 'nobody checks' (c23); never 'appeal'",
+      "never 'the error lands on the applicant'; say the bid doesn't say how a wrong flag is caught, never that it isn't caught",
+      "the applicant is told a second infraction means automatic failure (c21); never a flat 'a flag fails you'",
+      "8,939 online tests in 2025, per the State's bid, tests not people (c9); never 'about 9,000'; up from 7,191 in 2024 (c10); any percent is our arithmetic and labeled so",
+      "never claim who uses the home test or where they live; 'a way to test at home' only",
+      "fee $10 now per the State's bid, up to $15 under this bid, a ceiling not the price (c33, c34); keep 'up to'",
+      "retention: at least one year, a minimum, never that photos are deleted after a year (c25, c29); the vendor stores them; deleted automatically as instructed by DMV, no ownership claim (c27); never 'under 2 AAC 90.420'",
+      "the September bid was cancelled over a subcontracting answer and cost to the State, not over face matching (c39, c40)"
+    ],
+    "post_copy_facts": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c24",
+      "c25",
+      "c27",
+      "c28",
+      "c29",
+      "c30",
+      "c31",
+      "c32",
+      "c33",
+      "c34",
+      "c35",
+      "c36",
+      "c37",
+      "c38",
+      "c39",
+      "c40",
+      "c41"
+    ]
+  },
+  "claim_map": {
+    "1": [
+      "c20",
+      "c21",
+      "c22"
+    ],
+    "2": [
+      "c1"
+    ],
+    "3": [
+      "c10"
+    ],
+    "4": [
+      "c9"
+    ],
+    "5": [
+      "c36",
+      "c37"
+    ],
+    "6": [
+      "narration"
+    ],
+    "7": [
+      "c15",
+      "c16"
+    ],
+    "8": [
+      "c18"
+    ],
+    "9": [
+      "c19",
+      "c1"
+    ],
+    "10": [
+      "c19"
+    ],
+    "11": [
+      "c20"
+    ],
+    "12": [
+      "c20"
+    ],
+    "13": [
+      "c21"
+    ],
+    "14": [
+      "c21"
+    ],
+    "15": [
+      "c20",
+      "c21"
+    ],
+    "17": [
+      "c22",
+      "c42"
+    ],
+    "18": [
+      "c22"
+    ],
+    "19": [
+      "c23"
+    ],
+    "20": [
+      "c20",
+      "c21"
+    ],
+    "21": [
+      "c22",
+      "c2"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "arm": "tease",
+    "frame1": "From above, Dotty the paper form alone in a pendant lamp's hard cone on a mustard and ivory oilcloth, already raising a gunmetal magnifier to her two lit tomato rows while her two lower rows sit past the pool's edge in the dark, the headline burned in",
+    "headline": "YOUR PENALTY IS SPELLED OUT. ONE ROW ISN'T.",
+    "name": "Alaska DMV",
+    "motion_by_s": 0.2,
+    "loopback": "The last beat ends with Dotty raising the magnifier back to her top rows in the frame-1 pose, so the loop reads as one motion."
+  },
+  "open_loop": {
+    "plant_t": 11.772,
+    "pay_t": 34.01,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "tick",
+    "what": "The hook says one row isn't spelled out; the lens slips off the cover sheet for one cursor blink in the dark past the pool's edge, reads the penalty rows in the light, and finally slides into the dark onto the ACCURACY row, which the button names as silent on accuracy"
+  },
+  "throughline": {
+    "object": "the bare slate measuring stick",
+    "lands_in_button": "stands in the dark beside the dark ACCURACY row as Dotty returns to the frame-1 pose",
+    "states": [
+      {
+        "at_s": 11.772,
+        "state": "T0 leans unnoticed in the dark past the pool's edge"
+      },
+      {
+        "at_s": 27.82,
+        "state": "T1 the focus racks to it standing in the dark behind its inked twin"
+      },
+      {
+        "at_s": 40.52,
+        "state": "T2 still in the dark beside the blank row while the lit rows glow"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 31.3,
+      "type": "scale-pullback",
+      "what": "the camera rises as the bid's 35 pages fan across the whole table and the lens sweeps every one without finding an accuracy row",
+      "hold_s": 0.6
+    },
+    {
+      "t": 34.01,
+      "type": "build-on",
+      "what": "the lens slides off the light into the dark and the ACCURACY row, lit only by its cursor, is the reveal",
+      "hold_s": 0.8
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 1,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 0.95
+      },
+      {
+        "line": 3,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 4,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 5,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "line": 6,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "at_s": 27.42,
+        "level": 0.0
+      },
+      {
+        "at_s": 31.3,
+        "level": 0.8
+      },
+      {
+        "at_s": 33.51,
+        "level": 0.8
+      },
+      {
+        "at_s": 33.66,
+        "level": 0.0
+      },
+      {
+        "line": 9,
+        "offset": 0.0,
+        "level": 0.6
+      },
+      {
+        "line": 10,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 11,
+        "offset": 0.0,
+        "level": 0.9
+      },
+      {
+        "from_end": 0.25,
+        "level": 0.0
+      }
+    ],
+    "ambience": "room",
+    "build_steps": 3,
+    "dip_at": 27.22,
+    "riser_at": 25.02,
+    "silence_at": 33.66,
+    "payoff_at": 34.01,
+    "button_pattern": "callback",
+    "interrupt_at": 27.82,
+    "extra_dips": []
+  },
+  "shots": [
+    {
+      "title": "Very clear",
+      "vo_line": 0,
+      "framing": "wide-establish",
+      "scale": "medium",
+      "height": "high",
+      "stage": "pendant-cone-table-dotty",
+      "pov": "eye-level-immersive",
+      "layout": "single-object-void",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "single-organic-hero",
+      "camera": "craneDown+dollyThrough",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "DOTTY at x540 y860 in the lamp's cone",
+      "means": "From above, Dotty stands alone in the pendant's hard cone with her two inked rows lit, her third row a dark bar past the pool's edge and her fourth dim in the penumbra, raises her magnifier, and the camera cranes down and pushes through the glass",
+      "ambient": "kitchen room tone and the pendant's faint electrical hum",
+      "hero": {
+        "name": "Dotty + magnifier + lamp cone + dark rows",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary Dotty 65%, secondary the magnifier 25%, tertiary the dark rows 10%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-4.920"
+    },
+    {
+      "title": "The count",
+      "vo_line": 1,
+      "framing": "data-panel",
+      "scale": "close",
+      "height": "overhead",
+      "stage": "inside-lens-cover-sheet",
+      "pov": "macro-closeup",
+      "layout": "hud-instrument-frame",
+      "motion_vector": "scroll-data",
+      "hero_treatment": "data-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "push-in",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the digit wheels and STATE brick at x540 y880 inside the lens ring",
+      "means": "Inside the lens on the bid's cover sheet in the pool, the ring's lower arc resting on the dark edge: the tally rolls through 7,191 to 8,939 and a steady STATE brick keeps its drawer shut beside a growing stack of at-home sheets, then the lens slips sideways onto Dotty's dark rows for one cursor blink and snaps back",
+      "ambient": "room tone and a paper hush",
+      "hero": {
+        "name": "lens ring + cover sheet + digit wheels + STATE brick + sheet stack + cursor blink",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the wheels and brick 55%, secondary the lens ring 30%, tertiary the dark edge and cursor 15%"
+      },
+      "id": 2,
+      "start_s": 4.92,
+      "t": "4.920-13.020"
+    },
+    {
+      "title": "The photos",
+      "vo_line": 3,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "high",
+      "stage": "inside-lens-requirements-page",
+      "pov": "exploded-diagram",
+      "layout": "grid-modular",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "structure-as-subject",
+      "camera": "craneDown",
+      "transition_in": "mask-wipe",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the drawn scale and laptop at x540 y880 inside the lens ring",
+      "means": "Hard page turn: page 13, a graph-ruled sheet in pencil line-art, snaps up through the lens over the cover sheet. What the bid requires is drawn as a diagram: a sketched applicant at a laptop, a face frame clicking shut, photo cards popping out like toast, a drawn two-pan scale, then one card's face redrawn as a different face and the pans tilting off level, VENDOR NOT YET CHOSEN",
+      "ambient": "room tone and a pencil-page hush",
+      "hero": {
+        "name": "lens ring + graph-ruled page + line-art applicant + laptop + photo cards + drawn scale",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the drawn scale and cards 50%, secondary the sketched applicant 35%, tertiary the lens ring 15%"
+      },
+      "id": 3,
+      "start_s": 13.02,
+      "t": "13.020-20.700"
+    },
+    {
+      "title": "The penalty",
+      "vo_line": 4,
+      "framing": "push-detail",
+      "scale": "insert",
+      "height": "low",
+      "stage": "inside-lens-penalty-rows",
+      "pov": "cross-section-cutaway",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "Dotty's lit rows at x540 y840 inside the lens ring",
+      "means": "The sketched applicant is carried from the requirements diagram into the world of Dotty's first lit row: a folded warning note, a cushion of softened ink under the applicant, then down to row two where the ink gathers into a heavy drop and slams AUTOMATIC FAIL across the sketched test sheet, YOU'RE TOLD, and the applicant reads it",
+      "ambient": "room tone",
+      "hero": {
+        "name": "Dotty's lit rows + warning note + ink cushion + ink drop + sketched applicant",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the rows and the ink 55%, secondary the sketched applicant 30%, tertiary the lens ring 15%"
+      },
+      "id": 4,
+      "start_s": 20.7,
+      "t": "20.700-27.820"
+    },
+    {
+      "title": "How accurate",
+      "vo_line": 7,
+      "framing": "two-up",
+      "scale": "wide",
+      "height": "ground",
+      "stage": "tabletop-diagonal-sticks-pool-edge",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "graphic-match",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the near stick at x420 y980 and the dark stick at x640 y760 on the diagonal",
+      "means": "Silence, then from table height a low diagonal with the camera locked: the tomato AUTOMATIC FAIL bar rhymes with the top inked mark on a measuring stick in the lamp's pool, and focus racks back past the pool's edge to a bare slate stick in the penumbra, then a slow creep toward it",
+      "ambient": "silence, then a held room tone",
+      "hero": {
+        "name": "inked measuring stick + bare slate stick + lamp pool edge",
+        "parts": 36,
+        "zones": 3,
+        "detail_note": "primary the bare stick in the dark 45%, secondary the inked stick 45%, tertiary the pool edge 10%"
+      },
+      "id": 5,
+      "start_s": 27.82,
+      "t": "27.820-31.300"
+    },
+    {
+      "title": "The blank row",
+      "vo_line": 8,
+      "framing": "map-territory",
+      "scale": "extreme-wide",
+      "height": "overhead",
+      "stage": "fanned-bid-pages-table",
+      "pov": "top-down-map",
+      "layout": "grid-modular",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "riseWith",
+      "transition_in": "assemble",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the fanned pages at x540 y900, then Dotty's third row at x540 y860",
+      "means": "The signature, camera overhead the whole shot: the bid's 35 pages fan in a tight arc inside the pool as the camera rises, the magnifier's caustic spot travels page to page without finding an accuracy row, the rim drags off the pool into the dark, and Dotty, standing at the fan's head, bends into the ring over her own third row, ACCURACY, the cursor lighting her face from below; her fourth row lifts out of the penumbra with YES and NO as two empty wells",
+      "ambient": "room tone and a paper hush",
+      "hero": {
+        "name": "35 fanned pages + magnifier caustic + Dotty bent into the ring + dark ACCURACY row + cursor + review wells",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary the dark ACCURACY row and Dotty's lit face 55%, secondary the fanned pages 30%, tertiary the review row 15%"
+      },
+      "id": 6,
+      "start_s": 31.3,
+      "t": "31.300-38.900"
+    },
+    {
+      "title": "Clear and silent",
+      "vo_line": 10,
+      "framing": "alt-vantage",
+      "scale": "medium",
+      "height": "high",
+      "stage": "pendant-cone-button",
+      "pov": "eye-level-immersive",
+      "layout": "single-object-void",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "single-organic-hero",
+      "camera": "riseWith",
+      "transition_in": "match-action",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "DOTTY at x540 y860 in the lamp's cone",
+      "means": "The pull-back completes as Dotty's magnifier coming back up: the filament swells and the pool brightens on her two inked rows, the ACCURACY row stays dark with the date beside its cursor and the bare stick beside it, and she raises the glass to her top rows in the frame-1 pose",
+      "ambient": "kitchen room tone and the pendant's hum",
+      "hero": {
+        "name": "Dotty + inked rows + dark row + bare stick + magnifier",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Dotty 60%, secondary the dark row 25%, tertiary the stick 15%"
+      },
+      "id": 7,
+      "start_s": 38.9,
+      "t": "38.900-41.700"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Alaska's DMV put out a bid for its at-home driver knowledge test.",
+      "phrase": "Alaska's DMV put out",
+      "shows": "DOTTY, a proud ivory paper form with a face, a paperclip arm and four rows, standing in for Alaska's at-home driver test bid in the one hard cone of a pendant lamp on a mustard and ivory oilcloth, her two top rows lit and her two lower rows past the pool's edge in the dark raises a gunmetal magnifier to her top rows, the glass swelling the bold tomato type of her two lit rows, while her third row sits past the pool's edge as a dark bar with no readable type and her fourth row sits dimly in the cone's penumbra tail, its type too faint to read, a plate reads YOUR PENALTY IS SPELLED OUT. ONE ROW ISN'T.",
+      "sfx": "rustle",
+      "means": "your penalty is spelled out. one row isn't.",
+      "rehook": "",
+      "draw": {
+        "subject": "DOTTY, a proud ivory paper form with a face, a paperclip arm and four rows, standing in for Alaska's at-home driver test bid in the one hard cone of a pendant lamp on a mustard and ivory oilcloth, her two top rows lit and her two lower rows past the pool's edge in the dark",
+        "action": "raises a gunmetal magnifier to her top rows, the glass swelling the bold tomato type of her two lit rows, while her third row sits past the pool's edge as a dark bar with no readable type and her fourth row sits dimly in the cone's penumbra tail, its type too faint to read",
+        "emotion": "proud",
+        "annotation": "YOUR PENALTY IS SPELLED OUT. ONE ROW ISN'T."
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c20",
+        "c21",
+        "c22"
+      ],
+      "choreo": {
+        "primary": "DOTTY, a proud ivory paper form with a face, a paperclip arm and four rows, standing in for Alaska's at-home driver test bid in the one hard cone of a pendant lamp on a mustard and ivory oilcloth, her two top rows lit and her two lower rows past the pool's edge in the dark raises a gunmetal magnifier to her top rows, the glass swelling the bold tomato type of her two lit rows, while her third row sits past the pool's edge as a dark bar with no readable type and her fourth row sits dimly in the cone's penumbra tail, its type too faint to read, a plate reads YOUR PENALTY IS SPELLED OUT. ONE ROW ISN'T.",
+        "reaction": "her paper creases as she leans into the glass and the lens swells the inked type",
+        "ambient": "kitchen room tone and the pendant's faint electrical hum"
+      },
+      "t": "0.000-1.990",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 1.99,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 1.99
+      },
+      "offset": 1.99,
+      "vo": "Alaska's DMV put out a bid for its at-home driver knowledge test.",
+      "phrase": "bid for its at-home",
+      "shows": "the camera pushes through the magnifier so its gunmetal ring becomes the frame, landing on the bid's header line on a cover sheet lying inside the lamp's pool, the ring's lower arc resting on the pool's dark edge, a plate reads ALASKA DMV BID \u00b7 ISSUED DECEMBER 11TH",
+      "sfx": "snap",
+      "means": "alaska dmv bid \u00b7 issued december 11th",
+      "rehook": "",
+      "draw": {
+        "subject": "the camera",
+        "action": "pushes through the magnifier so its gunmetal ring becomes the frame, landing on the bid's header line on a cover sheet lying inside the lamp's pool, the ring's lower arc resting on the pool's dark edge",
+        "emotion": "proud",
+        "annotation": "ALASKA DMV BID \u00b7 ISSUED DECEMBER 11TH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "the camera pushes through the magnifier so its gunmetal ring becomes the frame, landing on the bid's header line on a cover sheet lying inside the lamp's pool, the ring's lower arc resting on the pool's dark edge, a plate reads ALASKA DMV BID \u00b7 ISSUED DECEMBER 11TH",
+        "reaction": "the lens ring settles round the frame with a soft overshoot",
+        "ambient": "kitchen room tone and the pendant's faint electrical hum"
+      },
+      "t": "1.990-4.920",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 2,
+      "at_s": 4.92,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "It counts eight thousand nine hundred thirty-nine online tests in twenty twenty-five.",
+      "phrase": "It counts eight thousand",
+      "shows": "the bid's own tally printed on the cover sheet as a row of digit wheels, inside the gunmetal magnifier's lens, which is now the frame drop in already reading 8,939, the bid's figure, and lock with an overshoot and a settle as it's spoken, while the ring's lower arc keeps the pool's dark edge in frame, a plate reads 8,939 ONLINE TESTS IN 2025 \u00b7 PER THE STATE'S BID",
+      "sfx": "click",
+      "means": "8,939 online tests in 2025 \u00b7 per the state's bid",
+      "rehook": "",
+      "draw": {
+        "subject": "the bid's own tally printed on the cover sheet as a row of digit wheels, inside the gunmetal magnifier's lens, which is now the frame",
+        "action": "drop in already reading 8,939, the bid's figure, and lock with an overshoot and a settle as it's spoken, while the ring's lower arc keeps the pool's dark edge in frame",
+        "emotion": "proud",
+        "annotation": "8,939 ONLINE TESTS IN 2025 \u00b7 PER THE STATE'S BID"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "the bid's own tally printed on the cover sheet as a row of digit wheels, inside the gunmetal magnifier's lens, which is now the frame drop in already reading 8,939, the bid's figure, and lock with an overshoot and a settle as it's spoken, while the ring's lower arc keeps the pool's dark edge in frame, a plate reads 8,939 ONLINE TESTS IN 2025 \u00b7 PER THE STATE'S BID",
+        "reaction": "a puff of paper dust lifts off the wheels as they lock",
+        "ambient": "room tone and a paper hush"
+      },
+      "t": "4.920-7.430",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 2,
+      "at_s": 7.43,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 2.51
+      },
+      "offset": 2.51,
+      "vo": "It counts eight thousand nine hundred thirty-nine online tests in twenty twenty-five.",
+      "phrase": "online tests in twenty",
+      "shows": "the digit wheels inside the lens take a mustard IN 2025 tab that snaps up under them, and the bid's 2024 figure arrives as a labelled second line, a plate reads UP FROM 7,191 IN 2024 \u00b7 PER THE STATE'S BID",
+      "sfx": "ding",
+      "means": "up from 7,191 in 2024 \u00b7 per the state's bid",
+      "rehook": "",
+      "draw": {
+        "subject": "the digit wheels inside the lens",
+        "action": "take a mustard IN 2025 tab that snaps up under them, and the bid's 2024 figure arrives as a labelled second line",
+        "emotion": "proud",
+        "annotation": "UP FROM 7,191 IN 2024 \u00b7 PER THE STATE'S BID"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c9"
+      ],
+      "choreo": {
+        "primary": "the digit wheels inside the lens take a mustard IN 2025 tab that snaps up under them, and the bid's 2024 figure arrives as a labelled second line, a plate reads UP FROM 7,191 IN 2024 \u00b7 PER THE STATE'S BID",
+        "reaction": "the wheels bob once as the tab lands",
+        "ambient": "room tone and a paper hush"
+      },
+      "t": "7.430-9.900",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 9.9,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Under this bid, no cost to the State.",
+      "phrase": "Under this bid, no",
+      "shows": "a squat banknote brick printed with a STATE band, inside the lens on the cover sheet keeps its drawer slot shut while a stack of at-home test sheets grows against its side, a plate reads A WAY TO TEST AT HOME \u00b7 NO COST TO THE STATE",
+      "sfx": "thump",
+      "means": "a way to test at home \u00b7 no cost to the state",
+      "rehook": "",
+      "draw": {
+        "subject": "a squat banknote brick printed with a STATE band, inside the lens on the cover sheet",
+        "action": "keeps its drawer slot shut while a stack of at-home test sheets grows against its side",
+        "emotion": "steady",
+        "annotation": "A WAY TO TEST AT HOME \u00b7 NO COST TO THE STATE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c36",
+        "c37"
+      ],
+      "choreo": {
+        "primary": "a squat banknote brick printed with a STATE band, inside the lens on the cover sheet keeps its drawer slot shut while a stack of at-home test sheets grows against its side, a plate reads A WAY TO TEST AT HOME \u00b7 NO COST TO THE STATE",
+        "reaction": "the stack leans on the brick and the brick doesn't budge",
+        "ambient": "room tone and a paper hush"
+      },
+      "t": "9.900-11.772",
+      "key": 5
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 11.772,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.6,
+        "offset": 1.872
+      },
+      "offset": 1.872,
+      "vo": "Under this bid, no cost to the State.",
+      "phrase": "Under this bid, no",
+      "shows": "the gunmetal magnifier's lens, which is now the frame slips sideways off the cover sheet's edge onto Dotty's dark lower rows for one blink, where a silver cursor blinks once in the black beside a bare slate stick leaning in the dark, then snaps back into the light, a plate reads PAST THE LAMP'S EDGE",
+      "sfx": "tick",
+      "means": "past the lamp's edge",
+      "rehook": "",
+      "draw": {
+        "subject": "the gunmetal magnifier's lens, which is now the frame",
+        "action": "slips sideways off the cover sheet's edge onto Dotty's dark lower rows for one blink, where a silver cursor blinks once in the black beside a bare slate stick leaning in the dark, then snaps back into the light",
+        "emotion": "curious",
+        "annotation": "PAST THE LAMP'S EDGE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the gunmetal magnifier's lens, which is now the frame slips sideways off the cover sheet's edge onto Dotty's dark lower rows for one blink, where a silver cursor blinks once in the black beside a bare slate stick leaning in the dark, then snaps back into the light, a plate reads PAST THE LAMP'S EDGE",
+        "reaction": "one faint dry cursor tick on the blink, and the lens rim catches it as a single cold glint",
+        "ambient": "room tone and a paper hush"
+      },
+      "t": "11.772-13.020",
+      "key": 6
+    },
+    {
+      "id": 7,
+      "shot": 3,
+      "at_s": 13.02,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test.",
+      "phrase": "The bid requires a",
+      "shows": "page 13 of the bid, a graph-ruled sheet in pencil line-art that snaps up through the lens over the cover sheet, a sketched applicant at a laptop gets a dotted face-outline frame that clicks shut on the drawing's face, the diagram of what the bid requires, a plate reads THE BID REQUIRES \u00b7 CONTROL IMAGE CAPTURE",
+      "sfx": "clip",
+      "means": "the bid requires \u00b7 control image capture",
+      "rehook": "",
+      "draw": {
+        "subject": "page 13 of the bid, a graph-ruled sheet in pencil line-art that snaps up through the lens over the cover sheet, a sketched applicant at a laptop",
+        "action": "gets a dotted face-outline frame that clicks shut on the drawing's face, the diagram of what the bid requires",
+        "emotion": "focused",
+        "annotation": "THE BID REQUIRES \u00b7 CONTROL IMAGE CAPTURE"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c15",
+        "c16"
+      ],
+      "choreo": {
+        "primary": "page 13 of the bid, a graph-ruled sheet in pencil line-art that snaps up through the lens over the cover sheet, a sketched applicant at a laptop gets a dotted face-outline frame that clicks shut on the drawing's face, the diagram of what the bid requires, a plate reads THE BID REQUIRES \u00b7 CONTROL IMAGE CAPTURE",
+        "reaction": "the sketched laptop's screen line brightens on the drawn face",
+        "ambient": "room tone and a pencil-page hush"
+      },
+      "t": "13.020-15.430",
+      "key": 7
+    },
+    {
+      "id": 8,
+      "shot": 3,
+      "at_s": 15.43,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 2.41
+      },
+      "offset": 2.41,
+      "vo": "The bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test.",
+      "phrase": "random ones mid-test, compared",
+      "shows": "the sketched laptop on the bid's page pops small drawn photo cards up out of its top like toast, one after another, and they flutter down the page, a plate reads RANDOM PHOTOS DURING THE TEST",
+      "sfx": "pop",
+      "means": "random photos during the test",
+      "rehook": "",
+      "draw": {
+        "subject": "the sketched laptop on the bid's page",
+        "action": "pops small drawn photo cards up out of its top like toast, one after another, and they flutter down the page",
+        "emotion": "busy",
+        "annotation": "RANDOM PHOTOS DURING THE TEST"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c18"
+      ],
+      "choreo": {
+        "primary": "the sketched laptop on the bid's page pops small drawn photo cards up out of its top like toast, one after another, and they flutter down the page, a plate reads RANDOM PHOTOS DURING THE TEST",
+        "reaction": "the sketched applicant's pencil eyebrows lift at each pop",
+        "ambient": "room tone and a pencil-page hush"
+      },
+      "t": "15.430-17.430",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 17.43,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 4.41
+      },
+      "offset": 4.41,
+      "vo": "The bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test.",
+      "phrase": "automatically for a change",
+      "shows": "a two-pan scale drawn in the page's line-art takes the first photo in one pan and the random cards in the other, the pans clacking and settling level, a plate reads AUTOMATED FACE MATCHING \u00b7 VENDOR NOT YET CHOSEN",
+      "sfx": "chime",
+      "means": "automated face matching \u00b7 vendor not yet chosen",
+      "rehook": "",
+      "draw": {
+        "subject": "a two-pan scale drawn in the page's line-art",
+        "action": "takes the first photo in one pan and the random cards in the other, the pans clacking and settling level",
+        "emotion": "officious",
+        "annotation": "AUTOMATED FACE MATCHING \u00b7 VENDOR NOT YET CHOSEN"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c19",
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a two-pan scale drawn in the page's line-art takes the first photo in one pan and the random cards in the other, the pans clacking and settling level, a plate reads AUTOMATED FACE MATCHING \u00b7 VENDOR NOT YET CHOSEN",
+        "reaction": "the drawn pans sway once and come to rest",
+        "ambient": "room tone and a pencil-page hush"
+      },
+      "t": "17.430-18.710",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 3,
+      "at_s": 18.71,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 5.69
+      },
+      "offset": 5.69,
+      "vo": "The bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test.",
+      "phrase": "change in who's taking",
+      "shows": "one random card in the drawn scale's pan redraws its sketched face line by line as a different sketched face, and its pan dips so the pans tilt off level, the bid's own requirement drawn as line-art, a plate reads A CHANGE IN WHO'S TAKING THE TEST",
+      "sfx": "swing",
+      "means": "a change in who's taking the test",
+      "rehook": "",
+      "draw": {
+        "subject": "one random card in the drawn scale's pan",
+        "action": "redraws its sketched face line by line as a different sketched face, and its pan dips so the pans tilt off level, the bid's own requirement drawn as line-art",
+        "emotion": "alert",
+        "annotation": "A CHANGE IN WHO'S TAKING THE TEST"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c19"
+      ],
+      "choreo": {
+        "primary": "one random card in the drawn scale's pan redraws its sketched face line by line as a different sketched face, and its pan dips so the pans tilt off level, the bid's own requirement drawn as line-art, a plate reads A CHANGE IN WHO'S TAKING THE TEST",
+        "reaction": "the drawn beam swings off level with a soft swish and the pencil lines settle",
+        "ambient": "room tone and a pencil-page hush"
+      },
+      "t": "18.710-20.700",
+      "key": 10
+    },
+    {
+      "id": 11,
+      "shot": 4,
+      "at_s": 20.7,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "First flag, a warning.",
+      "phrase": "First flag, a warning.",
+      "shows": "Dotty's first row, 1ST FLAG \u00b7 WARNING, lit in the lamp's pool and opened up inside the lens folds a small paper warning note out of its tomato type that lands softly in front of the sketched applicant, a plate reads 1ST FLAG \u00b7 WARNING",
+      "sfx": "pop",
+      "means": "1st flag \u00b7 warning",
+      "rehook": "",
+      "draw": {
+        "subject": "Dotty's first row, 1ST FLAG \u00b7 WARNING, lit in the lamp's pool and opened up inside the lens",
+        "action": "folds a small paper warning note out of its tomato type that lands softly in front of the sketched applicant",
+        "emotion": "polite",
+        "annotation": "1ST FLAG \u00b7 WARNING"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c20"
+      ],
+      "choreo": {
+        "primary": "Dotty's first row, 1ST FLAG \u00b7 WARNING, lit in the lamp's pool and opened up inside the lens folds a small paper warning note out of its tomato type that lands softly in front of the sketched applicant, a plate reads 1ST FLAG \u00b7 WARNING",
+        "reaction": "the sketched applicant reads the note and nods",
+        "ambient": "room tone"
+      },
+      "t": "20.700-23.130",
+      "key": 11
+    },
+    {
+      "id": 12,
+      "shot": 4,
+      "at_s": 23.13,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.21
+      },
+      "offset": 0.21,
+      "vo": "That's fair, room for error.",
+      "phrase": "fair, room for error.",
+      "shows": "the warning row's ink softens and puffs up into a cushion under the sketched applicant, who exhales and sinks into it as the row's tomato ink dips in a small approving nod, a plate reads 1ST FLAG = WARNING",
+      "sfx": "hush",
+      "means": "1st flag = warning",
+      "rehook": "",
+      "draw": {
+        "subject": "the warning row's ink",
+        "action": "softens and puffs up into a cushion under the sketched applicant, who exhales and sinks into it as the row's tomato ink dips in a small approving nod",
+        "emotion": "relieved",
+        "annotation": "1ST FLAG = WARNING"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c20"
+      ],
+      "choreo": {
+        "primary": "the warning row's ink softens and puffs up into a cushion under the sketched applicant, who exhales and sinks into it as the row's tomato ink dips in a small approving nod, a plate reads 1ST FLAG = WARNING",
+        "reaction": "the cushion settles with a sigh of air",
+        "ambient": "room tone"
+      },
+      "t": "23.130-25.020",
+      "key": 12
+    },
+    {
+      "id": 13,
+      "shot": 4,
+      "at_s": 25.02,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Second, you're told, automatic failure.",
+      "phrase": "Second, you're told, automatic",
+      "shows": "Dotty's second row, 2ND INFRACTION \u00b7 AUTOMATIC FAIL, inside the lens gathers its tomato ink into a heavy swelling drop that hangs over the sketched test sheet as the row's ink tightens, a plate reads 2ND INFRACTION",
+      "sfx": "swell",
+      "means": "2nd infraction",
+      "rehook": "",
+      "draw": {
+        "subject": "Dotty's second row, 2ND INFRACTION \u00b7 AUTOMATIC FAIL, inside the lens",
+        "action": "gathers its tomato ink into a heavy swelling drop that hangs over the sketched test sheet as the row's ink tightens",
+        "emotion": "tense",
+        "annotation": "2ND INFRACTION"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c21"
+      ],
+      "choreo": {
+        "primary": "Dotty's second row, 2ND INFRACTION \u00b7 AUTOMATIC FAIL, inside the lens gathers its tomato ink into a heavy swelling drop that hangs over the sketched test sheet as the row's ink tightens, a plate reads 2ND INFRACTION",
+        "reaction": "the drop wobbles and stretches as it gains weight",
+        "ambient": "room tone"
+      },
+      "t": "25.020-26.230",
+      "key": 13
+    },
+    {
+      "id": 14,
+      "shot": 4,
+      "at_s": 26.23,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 1.21
+      },
+      "offset": 1.21,
+      "vo": "Second, you're told, automatic failure.",
+      "phrase": "automatic failure.",
+      "shows": "the heavy tomato ink drop slams down as a solid bar across the sketched test sheet, AUTOMATIC FAIL in bold type, and the sketched applicant leans in and reads the bar, a plate reads YOU'RE TOLD \u00b7 2ND INFRACTION = AUTOMATIC FAIL",
+      "sfx": "slam",
+      "means": "you're told \u00b7 2nd infraction = automatic fail",
+      "rehook": "",
+      "draw": {
+        "subject": "the heavy tomato ink drop",
+        "action": "slams down as a solid bar across the sketched test sheet, AUTOMATIC FAIL in bold type, and the sketched applicant leans in and reads the bar",
+        "emotion": "stern",
+        "annotation": "YOU'RE TOLD \u00b7 2ND INFRACTION = AUTOMATIC FAIL"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c21"
+      ],
+      "choreo": {
+        "primary": "the heavy tomato ink drop slams down as a solid bar across the sketched test sheet, AUTOMATIC FAIL in bold type, and the sketched applicant leans in and reads the bar, a plate reads YOU'RE TOLD \u00b7 2ND INFRACTION = AUTOMATIC FAIL",
+        "reaction": "an ink ring splashes out across the page",
+        "ambient": "room tone"
+      },
+      "kick": true,
+      "t": "26.230-27.820",
+      "key": 14
+    },
+    {
+      "id": 15,
+      "shot": 5,
+      "at_s": 27.82,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "How accurate does that matching have to be?",
+      "phrase": "How accurate does that",
+      "shows": "two measuring sticks staged on a low diagonal across the table with the camera locked, two dry ink taps at +0.15 s and +0.45 s light the near stick's two tomato marks, WARNING and AUTOMATIC FAIL, in the lamp's pool, focus racks from +0.95 s to +1.95 s back past the pool's edge to the bare slate stick standing in the penumbra tail with a 2 px silver edge kick and nothing on it, and a hollow pop lands on 'matching'; then a slow creep toward the bare stick carries the held question to the cut, a plate reads PENALTY \u00b7 EVERY STEP MARKED / ACCURACY \u00b7 ?",
+      "sfx": "pop",
+      "means": "penalty \u00b7 every step marked / accuracy \u00b7 ?",
+      "rehook": "rehook: silence, then the question over a rack from the inked stick in the light to the bare stick in the dark",
+      "draw": {
+        "subject": "two measuring sticks staged on a low diagonal across the table",
+        "action": "with the camera locked, two dry ink taps at +0.15 s and +0.45 s light the near stick's two tomato marks, WARNING and AUTOMATIC FAIL, in the lamp's pool, focus racks from +0.95 s to +1.95 s back past the pool's edge to the bare slate stick standing in the penumbra tail with a 2 px silver edge kick and nothing on it, and a hollow pop lands on 'matching'; then a slow creep toward the bare stick carries the held question to the cut",
+        "emotion": "puzzled",
+        "annotation": "PENALTY \u00b7 EVERY STEP MARKED / ACCURACY \u00b7 ?"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c20",
+        "c21"
+      ],
+      "choreo": {
+        "primary": "two measuring sticks staged on a low diagonal across the table with the camera locked, two dry ink taps at +0.15 s and +0.45 s light the near stick's two tomato marks, WARNING and AUTOMATIC FAIL, in the lamp's pool, focus racks from +0.95 s to +1.95 s back past the pool's edge to the bare slate stick standing in the penumbra tail with a 2 px silver edge kick and nothing on it, and a hollow pop lands on 'matching'; then a slow creep toward the bare stick carries the held question to the cut, a plate reads PENALTY \u00b7 EVERY STEP MARKED / ACCURACY \u00b7 ?",
+        "reaction": "two dry ink taps as the marks catch the light, then a hollow pop as the bare stick comes into focus",
+        "ambient": "silence, then a held room tone"
+      },
+      "t": "27.820-31.300",
+      "key": 15,
+      "sfx_offset_frames": 56,
+      "sfx_offset_reason": "the hollow pop lands as the focus rack settles on the bare slate stick, 1.87 s after the cut"
+    },
+    {
+      "id": 16,
+      "shot": 6,
+      "at_s": 31.3,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "In thirty-five pages, the bid sets no accuracy standard.",
+      "phrase": "In thirty-five pages, the",
+      "shows": "the bid's 35 pages fan out in a tight radial arc inside the lamp's pool as the camera rises up and back overhead, Dotty standing at the fan's head just past the pool's edge, and her magnifier focuses the lamp into a hot caustic spot that travels page to page while a counter on the folder tab ticks to 35, and no page lights an accuracy row, a plate reads 35 PAGES",
+      "sfx": "flutter",
+      "means": "35 pages",
+      "rehook": "",
+      "draw": {
+        "subject": "the bid's 35 pages",
+        "action": "fan out in a tight radial arc inside the lamp's pool as the camera rises up and back overhead, Dotty standing at the fan's head just past the pool's edge, and her magnifier focuses the lamp into a hot caustic spot that travels page to page while a counter on the folder tab ticks to 35, and no page lights an accuracy row",
+        "emotion": "deadpan",
+        "annotation": "35 PAGES"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c22",
+        "c42"
+      ],
+      "choreo": {
+        "primary": "the bid's 35 pages fan out in a tight radial arc inside the lamp's pool as the camera rises up and back overhead, Dotty standing at the fan's head just past the pool's edge, and her magnifier focuses the lamp into a hot caustic spot that travels page to page while a counter on the folder tab ticks to 35, and no page lights an accuracy row, a plate reads 35 PAGES",
+        "reaction": "the riffle slows to a stop as the pages settle flat, a soft tab tick on each counter step",
+        "ambient": "room tone and a paper hush"
+      },
+      "t": "31.300-34.010",
+      "key": 17
+    },
+    {
+      "id": 17,
+      "shot": 6,
+      "at_s": 34.01,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 2.71
+      },
+      "offset": 2.71,
+      "vo": "In thirty-five pages, the bid sets no accuracy standard.",
+      "phrase": "accuracy standard.",
+      "shows": "Dotty bends her top edge down over the magnifier as it comes to rest on her own third row, ACCURACY, a recessed dark field with nothing after it but a silver cursor, and the cursor lights her face from below through the glass, the camera still overhead, a plate reads 35 PAGES \u00b7 NO ACCURACY STANDARD IN THE BID",
+      "sfx": "tick",
+      "means": "35 pages \u00b7 no accuracy standard in the bid",
+      "rehook": "",
+      "draw": {
+        "subject": "Dotty",
+        "action": "bends her top edge down over the magnifier as it comes to rest on her own third row, ACCURACY, a recessed dark field with nothing after it but a silver cursor, and the cursor lights her face from below through the glass, the camera still overhead",
+        "emotion": "plain",
+        "annotation": "35 PAGES \u00b7 NO ACCURACY STANDARD IN THE BID"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c22"
+      ],
+      "choreo": {
+        "primary": "Dotty bends her top edge down over the magnifier as it comes to rest on her own third row, ACCURACY, a recessed dark field with nothing after it but a silver cursor, and the cursor lights her face from below through the glass, the camera still overhead, a plate reads 35 PAGES \u00b7 NO ACCURACY STANDARD IN THE BID",
+        "reaction": "the magnifier rim drags off the pool's felt edge, then one dry cursor tick in the silence, the same tick as the plant, and its glow is the only light on her cheek",
+        "ambient": "room tone and a paper hush"
+      },
+      "t": "34.010-36.830",
+      "key": 18
+    },
+    {
+      "id": 18,
+      "shot": 6,
+      "at_s": 36.83,
+      "vo_line": 9,
+      "anchor": {
+        "vo_line": 9,
+        "fraction": 0.0,
+        "offset": 1.25
+      },
+      "offset": 1.25,
+      "vo": "Nor does it say whether a person reviews a flag.",
+      "phrase": "person reviews a flag.",
+      "shows": "Dotty's fourth row lifts out of the penumbra into the cursor's faint glow, its YES and NO drawn as two recessed #1C2127 wells with no tick, and Dotty looks from YES to NO and back, still, a plate reads PERSON REVIEWS A FLAG \u00b7 THE BID DOESN'T SAY",
+      "sfx": "knock",
+      "means": "person reviews a flag \u00b7 the bid doesn't say",
+      "rehook": "",
+      "draw": {
+        "subject": "Dotty's fourth row",
+        "action": "lifts out of the penumbra into the cursor's faint glow, its YES and NO drawn as two recessed #1C2127 wells with no tick, and Dotty looks from YES to NO and back, still",
+        "emotion": "open",
+        "annotation": "PERSON REVIEWS A FLAG \u00b7 THE BID DOESN'T SAY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c23"
+      ],
+      "choreo": {
+        "primary": "Dotty's fourth row lifts out of the penumbra into the cursor's faint glow, its YES and NO drawn as two recessed #1C2127 wells with no tick, and Dotty looks from YES to NO and back, still, a plate reads PERSON REVIEWS A FLAG \u00b7 THE BID DOESN'T SAY",
+        "reaction": "a soft hollow knock on each well",
+        "ambient": "room tone and a paper hush"
+      },
+      "t": "36.830-38.900",
+      "key": 19
+    },
+    {
+      "id": 19,
+      "shot": 7,
+      "at_s": 38.9,
+      "vo_line": 10,
+      "anchor": {
+        "vo_line": 10,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Clear on the penalty.",
+      "phrase": "Clear on the penalty.",
+      "shows": "Dotty's two inked rows glow bold as the camera pulls back out to the lamp and the pendant's filament swells, brightening the pool on them, a plate reads WARNING \u00b7 AUTOMATIC FAIL",
+      "sfx": "hum",
+      "means": "warning \u00b7 automatic fail",
+      "rehook": "",
+      "draw": {
+        "subject": "Dotty's two inked rows",
+        "action": "glow bold as the camera pulls back out to the lamp and the pendant's filament swells, brightening the pool on them",
+        "emotion": "proud",
+        "annotation": "WARNING \u00b7 AUTOMATIC FAIL"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c20",
+        "c21"
+      ],
+      "choreo": {
+        "primary": "Dotty's two inked rows glow bold as the camera pulls back out to the lamp and the pendant's filament swells, brightening the pool on them, a plate reads WARNING \u00b7 AUTOMATIC FAIL",
+        "reaction": "Dotty's paper straightens with pride",
+        "ambient": "kitchen room tone and the pendant's hum"
+      },
+      "t": "38.900-40.520",
+      "key": 20
+    },
+    {
+      "id": 20,
+      "shot": 7,
+      "at_s": 40.52,
+      "vo_line": 11,
+      "anchor": {
+        "vo_line": 11,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Silent on accuracy.",
+      "phrase": "Silent on accuracy.",
+      "shows": "DOTTY, a proud ivory paper form with a face, a paperclip arm and four rows, standing in for Alaska's at-home driver test bid in the one hard cone of a pendant lamp on a mustard and ivory oilcloth, her two top rows lit and her two lower rows past the pool's edge in the dark stands with her ACCURACY row still dark below the pool's edge, the bare stick beside it, the date set on the blank row beside the cursor, and raises the magnifier back to her top rows in the exact frame-1 pose, the cursor's blink the last event before the tail, a plate reads BIDS DUE DECEMBER 29TH",
+      "sfx": "shimmer",
+      "means": "bids due december 29th",
+      "rehook": "",
+      "draw": {
+        "subject": "DOTTY, a proud ivory paper form with a face, a paperclip arm and four rows, standing in for Alaska's at-home driver test bid in the one hard cone of a pendant lamp on a mustard and ivory oilcloth, her two top rows lit and her two lower rows past the pool's edge in the dark",
+        "action": "stands with her ACCURACY row still dark below the pool's edge, the bare stick beside it, the date set on the blank row beside the cursor, and raises the magnifier back to her top rows in the exact frame-1 pose, the cursor's blink the last event before the tail",
+        "emotion": "wry",
+        "annotation": "BIDS DUE DECEMBER 29TH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c22",
+        "c2"
+      ],
+      "choreo": {
+        "primary": "DOTTY, a proud ivory paper form with a face, a paperclip arm and four rows, standing in for Alaska's at-home driver test bid in the one hard cone of a pendant lamp on a mustard and ivory oilcloth, her two top rows lit and her two lower rows past the pool's edge in the dark stands with her ACCURACY row still dark below the pool's edge, the bare stick beside it, the date set on the blank row beside the cursor, and raises the magnifier back to her top rows in the exact frame-1 pose, the cursor's blink the last event before the tail, a plate reads BIDS DUE DECEMBER 29TH",
+        "reaction": "the cursor's blink glints in the magnifier glass as it comes up",
+        "ambient": "kitchen room tone and the pendant's hum"
+      },
+      "t": "40.520-41.700",
+      "key": 21
+    }
+  ]
+}

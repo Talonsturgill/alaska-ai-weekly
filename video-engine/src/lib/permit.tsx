@@ -61,7 +61,9 @@ export const Dotty: React.FC<{
   x: number; y: number; f: number; scale?: number; facing?: 1 | -1; mood?: DottyMood; look?: number;
   fill?: number; armL?: number; armR?: number; walk?: number; lean?: number;
   sticker?: number; sq?: number; shadow?: boolean; ph?: number; id?: string; holdR?: React.ReactNode; tack?: number; mouthOpen?: number; labels?: string[];
-}> = ({x, y, f, scale = 1, facing = 1, mood = 'proud', look = 0, fill = 0, armL = 12, armR = 12, walk = 0, lean = 0, sticker = 0, sq = 0, shadow = true, ph = 0, id = 'dt', holdR, tack = 0, mouthOpen = 0, labels = DOTTY_ROWS}) => {
+  /** 2026-12-18: the header band's fill (default the borough emerald) and art drawn in the form's own frame over her rows (sways and breathes with her) */
+  band?: string; art?: React.ReactNode;
+}> = ({x, y, f, scale = 1, facing = 1, mood = 'proud', look = 0, fill = 0, armL = 12, armR = 12, walk = 0, lean = 0, sticker = 0, sq = 0, shadow = true, ph = 0, id = 'dt', holdR, tack = 0, mouthOpen = 0, labels = DOTTY_ROWS, band, art}) => {
   const gid = `${id}${Math.round(x)}${Math.round(y)}`;
   const t = tones(PM.paper);
   const breath = 1 + 0.012 * Math.sin(f / 22 + ph);
@@ -98,7 +100,7 @@ export const Dotty: React.FC<{
         <path d="M-132,-60 Q-134,-200 -130,-420" fill="none" stroke="#FFFFFF" strokeWidth={6} opacity={0.5} strokeLinecap="round" />
         <RimLight d="M-136,-456 Q-136,-478 -110,-478 L100,-478" w={3} color="#FFFFFF" opacity={0.6} />
         {/* the marigold header band, the borough's one accent */}
-        <path d="M-134,-452 Q-134,-476 -108,-476 L108,-476 Q134,-476 134,-452 L134,-462 L-134,-462 Z" fill={PM.marigold} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        <path d="M-134,-452 Q-134,-476 -108,-476 L108,-476 Q134,-476 134,-452 L134,-462 L-134,-462 Z" fill={band ?? PM.marigold} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
         {/* the face: two checkbox eyes, brows, cheeks and a mouth */}
         {[-1, 1].map((s) => (
           <g key={s}>
@@ -134,6 +136,7 @@ export const Dotty: React.FC<{
             )}
           </g>
         ))}
+        {art}
         {sticker > 0.02 && (
           <g transform={`translate(-96,-76) rotate(-12) scale(${snap(f, 0, 1) * clamp01(sticker)})`} opacity={clamp01(sticker * 2)}>
             <circle r={26} fill={PM.marigoldHi} stroke={INK} strokeWidth={4} />

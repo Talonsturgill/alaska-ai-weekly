@@ -4983,3 +4983,56 @@ dispatch_history:
     metaphor: one tool with two jobs as a price tag with two faces on a window mullion
       between two worlds; the company as a faceless glove that turns her; the line
       as a twine that sorts the two jobs
+- date: '2026-12-18'
+  topic: 'Alaska DMV invitation to bid ITB 2027-0200-0183 (December 11th) for an at-home
+    online driver knowledge test platform: the vendor has to photograph the applicant,
+    take random photos and compare them automatically to detect a change in test taker;
+    first flag a warning, second infraction automatic failure; 35 pages set no accuracy
+    standard and don''t say whether a person reviews a flag; 8,939 online tests in
+    2025 per the bid; fee $10 today up to $15; no cost to the State; photo minimum
+    cut from five years to one'
+  slug: the-blank-row
+  key_entities:
+  - Alaska DMV
+  - Division of Motor Vehicles
+  - ITB 2027-0200-0183
+  - at-home knowledge test
+  - automated face matching
+  - online driver test
+  - 8939 tests
+  - photo retention
+  - accuracy standard
+  archetype: ''
+  palette: umber, walnut, mustard on ivory oilcloth, gunmetal, tomato penalty, slate
+    blank, silver cursor
+  voice: Gemini Sulafat
+  stance: cautionary
+  angle: Alaska's bid for an at-home driver knowledge test spells out exactly what
+    a face-match flag costs an applicant, a warning and then automatic failure, but
+    it sets no standard for how accurate the automated face matching has to be and
+    doesn't say whether a person reviews a flag. Precise about the penalty, silent
+    about the error.
+  hero: Dotty
+  cast:
+  - Dotty
+  - ScalePans
+  - Odometer
+  - CashBlock
+  - IdleFigure
+  - EndCredits
+  composition:
+    pov: eye-level-immersive
+    motion_vector: push-in-only
+    hero_treatment: single-organic-hero
+    layout: single-object-void
+    register: reading-a-paper-form-through-its-own-magnifier-in-one-lamp-cone
+    palette: 'One hard pendant cone in a dark room: umber dark #2A1E16 past the pool,
+      a drawn linen blind #8A7A62, a walnut table #6B4A30, mustard check on ivory
+      oilcloth #C99A2E on #EDE6D3, Dotty''s cream paper #FFFDF4, a gunmetal magnifier
+      #5B6168, tomato type #D9482B only on the penalty, slate #3E4A57 only on the
+      blank, a silver cursor #E8ECF0 in a recessed field #1C2127'
+    camera_strategy: high-crane-into-a-hand-lens-then-the-lens-as-the-frame-then-table-height-rack-then-overhead-rise
+    light_story: one hard pendant cone that lights only what the bid spells out; everything
+      the bid leaves blank sits past the pool's edge, lit only by a cursor
+    metaphor: the bid as a paper form whose penalty rows sit in the lamp's light and
+      whose accuracy row sits past the light's edge, read through her own magnifier
