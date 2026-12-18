@@ -173,8 +173,8 @@ const ROWS = ['1ST FLAG', '2ND INFRACTION', 'ACCURACY', 'PERSON REVIEWS A FLAG']
 /** Dotty with her penalty rows inked tomato and the rows past the pool's edge in the dark. `dark` 0..1 is how far the pool's edge
  * has fallen across rows 3-4; the cursor in the recessed ACCURACY field is the only light there. Drawn in her own frame so it sways with her. */
 const DottyLit: React.FC<{x: number; y: number; f: number; scale?: number; mood?: React.ComponentProps<typeof Dotty>['mood']; armR?: number; armL?: number; lean?: number; dark?: number;
-  cursor?: boolean; mag?: React.ReactNode; look?: number; glow?: number; id?: string; sq?: number; magRow?: number; faceLight?: number; cues?: number[]}> =
-({x, y, f, scale = 1, mood = 'proud', armR = 12, armL = 12, lean = 0, dark = 1, cursor = true, mag, look = 0, glow = 0, id = 'dl', sq = 0, magRow = 0, faceLight = 0, cues = []}) => {
+  cursor?: boolean; mag?: React.ReactNode; look?: number; glow?: number; id?: string; sq?: number; magRow?: number; faceLight?: number; cues?: number[]; gain?: number}> =
+({x, y, f, scale = 1, mood = 'proud', armR = 12, armL = 12, lean = 0, dark = 1, cursor = true, mag, look = 0, glow = 0, id = 'dl', sq = 0, magRow = 0, faceLight = 0, cues = [], gain = 1}) => {
   const blink = Math.floor(f / 15) % 2 === 0;
   const inner = (
     <g data-overlap="ok">
@@ -189,11 +189,11 @@ const DottyLit: React.FC<{x: number; y: number; f: number; scale?: number; mood?
       {glow > 0 && <rect x={-120} y={-346} width={240} height={124} rx={8} fill={C.lamp} opacity={0.3 * glow} />}
       <rect x={-116} y={-216} width={232} height={30} rx={5} fill={C.field} stroke={INK} strokeWidth={3.4} />
       <rect x={-112} y={-212} width={224} height={5} rx={2} fill="#000" opacity={0.45} />
-      {[-60, 40].map((wx, i) => <rect key={i} x={wx} y={-152} width={50} height={22} rx={4} fill={C.field} stroke={C.slate} strokeWidth={3} />)}
+      {[-96, 16].map((wx, i) => <rect key={i} x={wx} y={-153} width={80} height={24} rx={5} fill={C.field} stroke={dark < 0.6 ? C.cursor : C.slate} strokeWidth={3} />)}
       <rect x={-118} y={-238} width={236} height={198} fill={`url(#${id}edge)`} pointerEvents="none" />
       <rect x={-146} y={-206} width={292} height={166} fill={C.dark} opacity={0.6 * dark} />
-      <text x={-60 + 25} y={-136} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={13} fill={C.slate} opacity={0.4 + 0.6 * (1 - dark)}>YES</text>
-      <text x={40 + 25} y={-136} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={13} fill={C.slate} opacity={0.4 + 0.6 * (1 - dark)}>NO</text>
+      <text x={-56} y={-135} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={dark < 0.6 ? C.cursor : C.slate} opacity={0.4 + 0.6 * (1 - dark)}>YES</text>
+      <text x={56} y={-135} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={dark < 0.6 ? C.cursor : C.slate} opacity={0.4 + 0.6 * (1 - dark)}>NO</text>
       {cursor && blink && <rect x={-104} y={-210} width={12} height={20} fill={C.cursor} />}
       {cursor && blink && <rect x={-110} y={-214} width={24} height={28} fill={C.cursor} opacity={0.18} />}
       {magRow > 0 && (
@@ -211,18 +211,19 @@ const DottyLit: React.FC<{x: number; y: number; f: number; scale?: number; mood?
         <g>
           <defs>
             <linearGradient id={`${id}fl`} gradientUnits="userSpaceOnUse" x1="0" y1="-360" x2="0" y2="-470">
-              <stop offset="0" stopColor={C.cursor} stopOpacity={0.5 * faceLight * (blink ? 1 : 0.55)} />
+              <stop offset="0" stopColor={C.cursor} stopOpacity={0.85 * faceLight * (blink ? 1 : 0.6)} />
               <stop offset="1" stopColor={C.cursor} stopOpacity={0} />
             </linearGradient>
           </defs>
           <rect x={-134} y={-478} width={268} height={130} fill={`url(#${id}fl)`} pointerEvents="none" />
           <rect x={-140} y={-482} width={280} height={60} fill={C.dark} opacity={0.35 * faceLight} pointerEvents="none" />
+          {[-46, 46].map((cx, i) => <ellipse key={i} cx={cx} cy={-388} rx={34} ry={16} fill={C.cursor} opacity={0.35 * faceLight * (blink ? 1 : 0.6)} pointerEvents="none" />)}
         </g>
       )}
     </g>
   );
   return (
-    <IdleFigure f={f} x={x} footY={y} h={482 * scale} seed={id.length + Math.round(x)} cues={cues}>
+    <IdleFigure f={f} x={x} footY={y} h={482 * scale} seed={id.length + Math.round(x)} cues={cues} gain={gain}>
       <g data-overlap="ok" data-hidden={dark > 0.5 ? 'ok' : undefined}>
         <Dotty x={x} y={y} f={f} scale={scale} mood={mood} armR={armR} armL={armL} lean={lean} look={look} labels={ROWS} holdR={mag} id={id} band={C.mustard} art={inner} sq={sq} />
       </g>
@@ -294,7 +295,13 @@ const Sheet: React.FC<{x: number; y: number; w?: number; h?: number; rot?: numbe
 
 /** a sketched applicant at a laptop, pencil line-art. */
 const Sketch: React.FC<{x: number; y: number; s?: number; face?: number; brow?: number; sink?: number}> = ({x, y, s = 1, face = 0, brow = 0, sink = 0}) => (
-  <g transform={`translate(${x} ${y + sink * 20}) scale(${s})`} fill="none" stroke={C.graphite} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round">
+  <g transform={`translate(${x} ${y + sink * 20}) scale(${s})`} fill="none" stroke={C.graphite} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round">
+    {/* graphite tone pass (round 1, j1): soft tone in the body and under the laptop, a hatched cast shadow on the page */}
+    <path d="M-70 40 Q-70 -80 0 -92 Q70 -80 70 40 Z" fill={C.graphite} opacity={0.16} stroke="none" />
+    <circle cx={8} cy={-144} r={50} fill={C.graphite} opacity={0.1} stroke="none" />
+    <path d="M-110 40 L-80 -40 L80 -40 L110 40 Z" fill={C.graphite} opacity={0.2} stroke="none" />
+    <ellipse cx={20} cy={58} rx={190} ry={20} fill={C.graphite} opacity={0.18} stroke="none" />
+    {Array.from({length: 11}).map((_, i) => <path key={i} d={`M${-150 + i * 32} 74 L${-128 + i * 32} 46`} strokeWidth={2.6} opacity={0.45} />)}
     <circle cx={0} cy={-150} r={52} />
     {face === 0 ? <path d="M-18 -158 L-18 -150 M18 -158 L18 -150 M-16 -126 Q0 -116 16 -126" /> : <path d="M-22 -160 L-10 -156 M10 -156 L22 -160 M-14 -122 L14 -128 M-30 -186 Q0 -214 30 -186" />}
     <path d={`M-30 ${-180 - brow * 10} L-8 ${-184 - brow * 14} M8 ${-184 - brow * 14} L30 ${-180 - brow * 10}`} />
@@ -353,7 +360,7 @@ const NearTable: React.FC<{f: number; v: number}> = ({f, v}) => {
       <rect x={-20} y={top + 14} width={1120} height={6} fill={C.walnutD} opacity={0.7} />
       {grain.map((d, i) => <path key={i} d={d} fill="none" stroke={C.walnutD} strokeWidth={i % 2 ? 3 : 5} opacity={0.55} />)}
       <ellipse cx={540} cy={top + 60} rx={520} ry={70} fill={C.lamp} opacity={0.1} />
-      {v === 1 && (
+      {(v === 1 || v === 5 || v === 6) && (
         <g>
           <rect x={496} y={1360} width={88} height={64} rx={8} fill={C.gunD} stroke={INK} strokeWidth={6} />
           <rect x={502} y={1416} width={76} height={540} rx={30} fill={C.walnut} stroke={INK} strokeWidth={6} />
@@ -379,6 +386,40 @@ const NearTable: React.FC<{f: number; v: number}> = ({f, v}) => {
           <path d="M-290 -110 L-290 -150 Q-290 -160 -280 -160 L-110 -160 L-80 -110 Z" fill={C.mustard} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
           <rect x={-270} y={-96} width={540} height={10} fill="#FFFFFF" opacity={0.4} />
           {v === 3 && Array.from({length: 5}).map((_, i) => <rect key={i} x={-280 + i * 4} y={-104 - i * 6} width={560} height={14} rx={2} fill={C.paper} stroke={INK} strokeWidth={2.5} />)}
+        </g>
+      )}
+      {v === 5 && (
+        <g>
+          <g transform="translate(250 1700) rotate(-12)">
+            <ContactShadow cx={0} cy={36} rx={110} ry={12} opacity={0.45} blur={6} />
+            <rect x={-90} y={-30} width={180} height={60} rx={10} fill="#E9A6A0" stroke={INK} strokeWidth={5} />
+            <rect x={-90} y={-30} width={60} height={60} rx={10} fill={C.paperS} stroke={INK} strokeWidth={5} />
+          </g>
+          {Array.from({length: 7}).map((_, i) => <path key={i} d={`M${700 + i * 34} ${1640 + (i % 3) * 26} q 12 -14 24 0 q -12 8 -24 0`} fill={C.birch} stroke={INK} strokeWidth={2.5} />)}
+          <g transform={`translate(850 1780) rotate(${8 + 1.5 * Math.sin(f / 40)})`}>
+            <ContactShadow cx={0} cy={60} rx={70} ry={10} opacity={0.4} blur={5} />
+            <rect x={-50} y={-60} width={100} height={120} rx={5} fill={C.paper} stroke={INK} strokeWidth={4} />
+            <circle cx={0} cy={-14} r={22} fill="none" stroke={C.graphite} strokeWidth={4} />
+            <path d="M-32 50 Q0 10 32 50" fill="none" stroke={C.graphite} strokeWidth={4} />
+          </g>
+        </g>
+      )}
+      {v === 6 && (
+        <g>
+          <g transform="translate(250 1690)">
+            <ContactShadow cx={0} cy={72} rx={110} ry={14} opacity={0.5} />
+            <path d="M-70 70 L-80 -10 Q-80 -40 -40 -46 L40 -46 Q80 -40 80 -10 L70 70 Z" fill={C.gunD} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            <rect x={-34} y={-80} width={68} height={38} rx={6} fill={C.gun} stroke={INK} strokeWidth={5} />
+            <path d="M-60 40 L60 40" stroke={C.tomato} strokeWidth={22} opacity={0.9} />
+            <path d="M-62 -20 Q-66 10 -58 34" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" opacity={0.3} fill="none" />
+          </g>
+          <g transform="translate(780 1700) rotate(-22)">
+            <ContactShadow cx={0} cy={22} rx={240} ry={12} opacity={0.4} blur={6} />
+            <rect x={-220} y={-12} width={360} height={24} rx={10} fill={C.walnutD} stroke={INK} strokeWidth={5} />
+            <rect x={140} y={-10} width={60} height={20} fill={C.gunL} stroke={INK} strokeWidth={4} />
+            <path d="M200 -8 L250 0 L200 8 Z" fill={C.tomato} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          </g>
+          {[0, 1, 2].map((i) => <circle key={i} cx={560 + i * 46} cy={1610 + (i % 2) * 22} r={8 - i * 2} fill={C.tomato} opacity={0.85} />)}
         </g>
       )}
       {v === 2 && (
@@ -420,14 +461,22 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const push = easeIO(f, t2 - 12, 16);
   const iris = easeIO(f, t2 - 4, 16);
   const ring = settle(f, t2 + 12, 1, 5);
-  const cam = (fr: number): Cam => ({z: lerp(1.0, 1.08, easeIO(fr, 0, t2)) * lerp(1, 1.9, push), fx: lerp(540, MAGX, push), fy: lerp(980, MAGY, push)});
+  // round 1 (j1, flow): the push no longer drops into a void. The camera only leans in (1.3x), the iris opens out of the glass
+  // where it sits on screen and lands centred, and the lit room (cone, oilcloth pool, table) stays in frame round the ring,
+  // the ring's lower arc resting on the pool's dark edge.
+  // as the iris opens the camera settles back, so the finished ring sits over the pool with its lower arc on the pool's edge
+  const pk = (fr: number) => { const pu = easeIO(fr, t2 - 12, 16), ir = easeIO(fr, t2 - 4, 16); return pu * (1 - 0.9 * ir); };
+  const cam = (fr: number): Cam => ({z: lerp(1.0, 1.08, easeIO(fr, 0, t2)) * lerp(1, 1.3, pk(fr)), fx: lerp(540, MAGX, pk(fr)), fy: lerp(980, MAGY, pk(fr))});
   const mag = <Mag x={-10} y={-60} s={1.1} rot={-40 + 10 * lift} glint={lift} />;
-  const gcx = lerp(MAGX, LENS.cx, iris), gcy = lerp(MAGY, LENS.cy, iris);
-  const gr = lerp(150, LENS.r, iris) * (1 + 0.02 * ring);
+  const c0 = cam(f), z0 = Math.max(1, c0.z);
+  const fxc = Math.max(540 / z0, Math.min(1080 - 540 / z0, c0.fx)), fyc = Math.max(960 / z0, Math.min(1920 - 960 / z0, c0.fy));
+  const msx = 540 + (MAGX - fxc) * z0, msy = 960 + (MAGY - fyc) * z0;
+  const gcx = lerp(msx, LENS.cx, iris), gcy = lerp(msy, LENS.cy, iris);
+  const gr = lerp(96 * z0, LENS.r, iris) * (1 + 0.02 * ring);
   return (
     <Frame p={p} cam={cam} overlay={<>
       {push > 0.4 && (
-        <LensView id="l1" cx={gcx} cy={gcy} r={gr} out={clamp01((push - 0.4) * 2)}>
+        <LensView id="l1" cx={gcx} cy={gcy} r={gr} out={0.42 * clamp01((push - 0.4) * 2)}>
           <g transform={`translate(${gcx} ${gcy}) scale(${gr / LENS.r}) translate(${-LENS.cx} ${-LENS.cy})`}>
             <CoverSheet f={f} type={clamp01((f - t2 - 6) / 40)} />
           </g>
@@ -437,7 +486,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
       <Plate x={540} y={1240} size={32} text="ALASKA DMV BID · ISSUED DECEMBER 11TH" p={plateSeq(f, [b(1), b(2) + 8], 1)} />
     </>}>
       <SVG>
-        {iris < 0.98 && <Room f={f} id="r1" />}
+        <Room f={f} id="r1" />
         {iris < 0.98 && <DottyLit cues={[b(1), b(2) - 12]} x={540} y={1240} f={f} scale={1.15} armR={lerp(12, 120, lift) + 4 * Math.sin(f / 19)} mag={mag} mood={push > 0.2 ? 'read' : 'proud'}
           lean={-3 * push} sq={0.5 * p.acc - 0.3 * settle(f, 10, 1, 4)} id="d1" />}
         <NearTable f={f} v={0} />
@@ -449,12 +498,14 @@ const S1: React.FC<SceneProps> = ({p}) => {
 // ------------------------------------------------------------------ S2: inside the lens, the count, the brick, a blink in the dark
 const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const roll = 1 - Math.pow(1 - clamp01((f - 1) / Math.max(10, b(4) - 1)), 2.2);
-  const rise = entrance(f, 30, 1, {drop: 260, preset: SNAP});
-  const v = f < b(4) ? Math.round(lerp(7191, 8939, roll)) : 8939;
+  // round 1 (editor c9): the wheels never show a figure the bid doesn't print. They drop in already reading 8,939 and lock
+  // on the spoken number; the 2024 figure is a labelled second line, never a wheel reading.
+  const rise = entrance(f, 30, Math.max(1, b(3) - 2), {drop: 260, preset: SNAP});
+  const v = 8939;
+  const yr = ease(f, b(4), 14);
   const up = easeIO(f, b(5) - 8, 14);
   const slip = clamp01((f - b(6)) / 6) * (1 - clamp01((f - b(6) - 26) / 6));
-  const lock = settle(f, b(4), 1, 6);
+  const lock = settle(f, Math.max(1, b(3) + 8), 1, 6) + 0.6 * settle(f, b(4), 1, 5);
   const T = [b(3), b(4), b(5), b(6)];
   const sheets = 9;
   const land = (i: number) => b(5) + 4 + i * 5;
@@ -465,17 +516,24 @@ const S2: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} z0={1.0} z1={1.03} grade={{vignette: 0.25}} overlay={<>
       <NearTable f={f} v={1} />
-      <Plate x={540} y={1240} size={34} text="UP FROM 7,191 IN 2024" p={plateSeq(f, T, 0)} />
-      <Plate x={540} y={1240} size={28} text="8,939 ONLINE TESTS IN 2025 · PER THE STATE'S BID" maxW={1040} p={plateSeq(f, T, 1)} />
+      <Plate x={540} y={1240} size={28} text="8,939 ONLINE TESTS IN 2025 · PER THE STATE'S BID" maxW={1040} p={plateSeq(f, T, 0)} />
+      <Plate x={540} y={1240} size={28} text="UP FROM 7,191 IN 2024 · PER THE STATE'S BID" maxW={1040} p={plateSeq(f, T, 1)} />
       <Plate x={540} y={1240} size={30} text="A WAY TO TEST AT HOME · NO COST TO THE STATE" maxW={1040} p={plateSeq(f, T, 2)} />
       <Plate x={540} y={1240} size={30} dark text="PAST THE LAMP'S EDGE" p={plateSeq(f, T, 3)} />
     </>}>
       <SVG>
-        <LensView id="l2"><Cast f={f} seed={2}>
+        <Room f={f + p.from} id="r2" lamp={0.8} />
+        <LensView id="l2" out={0.5}><Cast f={f} seed={2}>
           <g transform={`translate(${-slip * 760} 0)`}>
             <CoverSheet f={f + p.from} titleK={1 - easeIO(f, 0, 10)} />
             <g transform={`translate(${540} ${lerp(820, 700, up) - 14 * lock + rise.dy}) scale(${lerp(1, 0.62, up) * (1 + 0.05 * lock)}) translate(-240 0)`}>
-              <Odometer x={0} y={0} value={v} digits={4} size={130} fg={C.ink} bg={C.ivory} id="od2" />
+              {rise.on && <Odometer x={0} y={0} value={v} digits={4} size={130} fg={C.ink} bg={C.ivory} id="od2" />}
+              {yr > 0 && (
+                <g data-overlap="ok" transform={`translate(240 ${350 + 30 * (1 - yr)})`} opacity={Math.min(1, yr * 1.6) * (1 - easeIO(f, b(5) - 12, 6))}>
+                  <rect x={-150} y={-36} width={300} height={72} rx={8} fill={C.mustard} stroke={INK} strokeWidth={5} />
+                  <text x={0} y={18} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={50} fill={INK}>IN 2025</text>
+                </g>
+              )}
             </g>
             {lock > 0.05 && Array.from({length: 6}).map((_, i) => (
               <circle key={i} cx={540 + Math.cos(i) * (120 + 260 * (1 - Math.abs(lock)))} cy={760 + Math.sin(i * 2) * 60 - 40 * (1 - Math.abs(lock))} r={8} fill={C.paperD} opacity={0.5 * Math.abs(lock)} />
@@ -504,6 +562,9 @@ const S2: React.FC<SceneProps> = ({p}) => {
             <g transform={`translate(${(1 - slip) * 760} 0)`}>
               <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.dark} />
               <rect x={60} y={560} width={760} height={700} rx={14} fill={C.darkL} stroke={INK} strokeWidth={6} />
+              <defs><linearGradient id="s2sl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={C.lamp} stopOpacity={0.55} /><stop offset="0.45" stopColor={C.lamp} stopOpacity={0} /></linearGradient></defs>
+              <rect x={60} y={560} width={760} height={700} rx={14} fill="url(#s2sl)" />
+              <text x={130} y={752} fontFamily={MONO} fontWeight={800} fontSize={54} letterSpacing={2} fill={C.paperS} opacity={0.85}>ACCURACY</text>
               <rect x={130} y={780} width={600} height={96} rx={10} fill={C.field} stroke={INK} strokeWidth={6} />
               <rect x={136} y={786} width={588} height={10} rx={4} fill="#000" opacity={0.5} />
               {Math.floor((f - b(6)) / 9) % 2 === 0 && <rect x={170} y={800} width={30} height={60} fill={C.cursor} />}
@@ -535,19 +596,28 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const landX = [640, 740, 840], landY = [600, 580, 610];
   return (
     <Frame p={p} z0={1.0} z1={1.04} overlay={<>
-      <NearTable f={f} v={1} />
+      <NearTable f={f} v={5} />
       <Plate x={540} y={1240} size={32} text="THE BID REQUIRES · CONTROL IMAGE CAPTURE" maxW={1040} p={plateSeq(f, T, 0)} />
       <Plate x={540} y={1240} size={34} text="RANDOM PHOTOS DURING THE TEST" p={plateSeq(f, T, 1)} />
       <Plate x={540} y={1240} size={27} text="AUTOMATED FACE MATCHING · VENDOR NOT YET CHOSEN" maxW={1040} p={plateSeq(f, T, 2)} />
       <Plate x={540} y={1240} size={32} text="A CHANGE IN WHO'S TAKING THE TEST" p={plateSeq(f, T, 3)} />
     </>}>
       <SVG>
-        <LensView id="l3"><Cast f={f} seed={3}>
+        <Room f={f + p.from} id="r3" lamp={0.8} />
+        <LensView id="l3" out={0.5}><Cast f={f} seed={3}>
           {wipe < 0.999 && <CoverSheet f={f + p.from} />}
           <g transform={`translate(0 ${(1 - wipe) * 1100}) rotate(${-3 * (1 - wipe)} 540 900)`}>
             <Sheet x={540} y={900} w={980} h={1200} graph rot={1}>
               <text x={-200} y={-350} fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>PAGE 13</text>
             </Sheet>
+            {/* a pencil window behind the applicant: a mountain line under snow, the home in Alaska */}
+            <g transform="translate(78 600) scale(0.9)" fill="none" stroke={C.graphite} strokeLinecap="round" strokeLinejoin="round">
+              <rect x={0} y={0} width={230} height={170} fill={C.paper} strokeWidth={6} />
+              <path d="M115 0 L115 170 M0 85 L230 85" strokeWidth={4} />
+              <path d="M6 150 L60 70 L92 112 L140 46 L224 150" strokeWidth={4.5} />
+              <path d="M46 92 L60 70 L72 86 M128 62 L140 46 L154 66" strokeWidth={3} />
+              {Array.from({length: 9}).map((_, i) => <circle key={i} cx={14 + i * 25 + 4 * Math.sin(f / 20 + i)} cy={(14 + i * 37 + f * (1 + (i % 3) * 0.4)) % 160 + 6} r={3.5} fill={C.graphite} stroke="none" opacity={0.6} />)}
+            </g>
             {/* the applicant at a laptop */}
             <g transform="translate(380 840) scale(1.1)">
               <Sketch x={0} y={0} brow={brow} face={0} />
@@ -569,6 +639,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
             })}
             {scaleE.on && f >= b(9) && (
               <g transform={`translate(600 ${1190 - 6 * clack}) scale(${0.62 * scaleE.scale})`}>
+                <ellipse cx={0} cy={30} rx={300} ry={34} fill={C.graphite} opacity={0.2} />
+                {Array.from({length: 14}).map((_, i) => <path key={i} d={`M${-260 + i * 38} 58 L${-236 + i * 38} 22`} stroke={C.graphite} strokeWidth={3} opacity={0.4} />)}
                 <ScalePans x={0} y={0} s={1} tilt={tilt} f={f}
                   left={<PhotoCard x={0} y={-60} s={1.2} />} right={<PhotoCard x={0} y={-60} s={1.2} alt={swap} />} />
               </g>
@@ -612,14 +684,15 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const dy = -700 * descend;
   return (
     <Frame p={p} z0={1.0} z1={1.03} overlay={<>
-      <NearTable f={f} v={1} />
+      <NearTable f={f} v={6} />
       <Plate x={540} y={1240} size={36} text="1ST FLAG · WARNING" p={plateSeq(f, T, 0)} />
       <Plate x={540} y={1240} size={36} text="1ST FLAG = WARNING" p={plateSeq(f, T, 1)} />
       <Plate x={540} y={1240} size={36} text="2ND INFRACTION" p={plateSeq(f, T, 2)} />
       <Plate x={540} y={1240} size={28} text="YOU'RE TOLD · 2ND INFRACTION = AUTOMATIC FAIL" maxW={1040} p={plateSeq(f, T, 3)} />
     </>}>
       <SVG>
-        <LensView id="l4"><Cast f={f} seed={4}>
+        <Room f={f + p.from} id="r4" lamp={0.8} />
+        <LensView id="l4" out={0.5}><Cast f={f} seed={4}>
           <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.paper} />
           <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.lamp} opacity={0.16} />
           <g transform={`translate(0 ${dy})`}>
@@ -701,8 +774,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <Cast f={f} seed={5}>
         <g style={{filter: `blur(${lerp(0, 5, rack)}px)`}}>
           <Stick x={420} y={1180} s={1.0} marks={m1 + m2} f={f} />
-          <g transform="translate(420 1180)">{tag(-462, 'WARNING', m1)}{tag(-582, 'AUTOMATIC FAIL', m2)}</g>
         </g>
+        <g transform="translate(420 1180)">{tag(-462, 'WARNING', m1)}{tag(-582, 'AUTOMATIC FAIL', m2)}</g>
         <g style={{filter: `blur(${lerp(5, 0, rack)}px)`}}>
           <Stick x={740} y={1040} s={0.92} bare f={f} />
           <rect x={704} y={1040 - 0.92 * 636} width={3} height={0.92 * 630} fill={C.cursor} opacity={0.9 * rack} />
@@ -717,8 +790,10 @@ const S5: React.FC<SceneProps> = ({p}) => {
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const fan = ease(f, b(17), 30);
-  const count = Math.min(35, Math.floor(1 + 34 * easeIO(f, b(17), Math.max(10, b(18) - b(17) - 10))));
-  const sweep = easeIO(f, b(17) + 4, Math.max(10, b(18) - b(17) - 8));
+  const span = Math.max(10, b(18) - b(17) - 24);
+  const count = Math.min(35, Math.floor(1 + 34 * clamp01((f - b(17) - 2) / span)));
+  const sweep = clamp01((f - b(17) - 2) / span);
+  const tickPop = settle(f, b(17) + 2 + Math.floor(((count - 1) / 34) * span), 1, 2);
   const move = easeIO(f, b(18) - 14, 22);
   const bend = easeIO(f, b(18) - 2, 14);
   const row4 = ease(f, b(19), 16);
@@ -745,17 +820,21 @@ const S6: React.FC<SceneProps> = ({p}) => {
             const near = Math.abs(a - ang) < 5 && move < 0.5 && sweep > 0 && sweep < 1;
             return (
               <g key={i} transform={`translate(${pivot.x} ${pivot.y}) rotate(${a}) translate(0 -380)`}>
-                <rect x={-92} y={-150} width={184} height={250} rx={5} fill={near ? '#FFFFFF' : C.paper} stroke={INK} strokeWidth={3} />
+                <rect x={-86} y={-144} width={184} height={250} rx={5} fill="#000" opacity={0.22} />
+                <rect x={-92} y={-150} width={184} height={250} rx={5} fill={near ? '#FFFFFF' : i % 2 ? C.paper : C.paperS} stroke={INK} strokeWidth={3} />
+                <rect x={-92} y={60} width={184} height={40} fill={C.paperD} opacity={0.35} />
+                <rect x={-92} y={-150} width={10} height={250} fill="#FFFFFF" opacity={0.35} />
                 {[0, 1, 2, 3, 4].map((j) => <line key={j} x1={-62} x2={62 - (j % 2) * 30} y1={-110 + j * 36} y2={-110 + j * 36} stroke={C.graphite} strokeWidth={3} opacity={0.45} />)}
               </g>
             );
           })}
         </g>
         {/* the caustic spot travels page to page and finds no accuracy row */}
-        {sweep > 0 && move < 1 && <circle cx={tx} cy={ty} r={64} fill="#FFFFFF" opacity={0.45 * (1 - move)} />}
-        {sweep > 0 && move < 1 && <circle cx={tx} cy={ty} r={110} fill={C.lamp} opacity={0.22 * (1 - move)} />}
+        {sweep > 0 && sweep < 1 && move < 1 && <circle cx={tx} cy={ty} r={150} fill={C.lamp} opacity={0.35 * (1 - move)} />}
+        {sweep > 0 && sweep < 1 && move < 1 && <circle cx={tx} cy={ty} r={70} fill="#FFFFFF" opacity={0.75 * (1 - move)} />}
+        {sweep > 0 && sweep < 1 && move < 1 && <circle cx={tx} cy={ty} r={28} fill="#FFFFFF" opacity={0.95 * (1 - move)} />}
         {/* the folder tab counter */}
-        <g opacity={fan * (1 - move)} transform="translate(540 520)">
+        <g opacity={fan * (1 - move)} transform={`translate(540 520) scale(${1 + 0.12 * tickPop})`}>
           <path d="M-120 30 L-100 -34 L100 -34 L120 30 Z" fill={C.mustard} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
           <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={40} fill={INK}>{`${count} / 35`}</text>
         </g>
@@ -787,7 +866,8 @@ const S7: React.FC<SceneProps> = ({p}) => {
         <Room f={f} lamp={1 + 0.35 * swell} id="r7" />
         <NearTable f={f} v={4} />
         <Stick x={860} y={1160} s={0.7} bare f={f} />
-        <DottyLit cues={[b(20), b(21)]} x={540} y={1240} f={f} scale={1.15} armR={lerp(40, 120, lift)} glow={swell} mag={mag} mood="curious" id="d7" />
+        <DottyLit cues={[b(20), b(20) + 22, b(21)]} x={540} y={1240} f={f} scale={1.15} armR={lerp(40, 120, lift) + 5 * Math.sin(f / 13)} armL={12 + 6 * Math.sin(f / 17 + 1)} glow={swell} mag={mag} mood="curious" id="d7"
+          gain={1.8} lean={2.2 * Math.sin(f / 21)} sq={0.3 * Math.sin(f / 16) + 0.3 * settle(f, b(20) + 4, 1, 5)} look={f > b(20) + 18 && f < b(21) ? 1 : 0} />
       </SVG>
     </Frame>
   );

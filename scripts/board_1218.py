@@ -29,12 +29,12 @@ B = [
  (2, 0, W("bid"), "snap", "the camera",
   "pushes through the magnifier so its gunmetal ring becomes the frame, landing on the bid's header line on a cover sheet lying inside the lamp's pool, the ring's lower arc resting on the pool's dark edge",
   "proud", "ALASKA DMV BID · ISSUED DECEMBER 11TH", "the lens ring settles round the frame with a soft overshoot", ""),
- (3, 1, 0.0, "roll", "the bid's own tally printed on the cover sheet as a row of digit wheels, inside " + LENS,
-  "rolls up through 7,191 and keeps climbing while the ring's lower arc keeps the pool's dark edge in frame",
-  "proud", "UP FROM 7,191 IN 2024", "Dotty's edge lifts a little as the wheels spin", ""),
- (4, 1, W("online"), "ding", "the digit wheels inside the lens",
-  "land on 8,939 with an overshoot and a settle",
+ (3, 1, 0.0, "ratchet", "the bid's own tally printed on the cover sheet as a row of digit wheels, inside " + LENS,
+  "drop in already reading 8,939, the bid's figure, and lock with an overshoot and a settle as it's spoken, while the ring's lower arc keeps the pool's dark edge in frame",
   "proud", "8,939 ONLINE TESTS IN 2025 · PER THE STATE'S BID", "a puff of paper dust lifts off the wheels as they lock", ""),
+ (4, 1, W("online"), "ding", "the digit wheels inside the lens",
+  "take a mustard IN 2025 tab that snaps up under them, and the bid's 2024 figure arrives as a labelled second line",
+  "proud", "UP FROM 7,191 IN 2024 · PER THE STATE'S BID", "the wheels bob once as the tab lands", ""),
  (5, 2, 0.0, "thump", "a squat banknote brick printed with a STATE band, inside the lens on the cover sheet",
   "keeps its drawer slot shut while a stack of at-home test sheets grows against its side",
   "steady", "A WAY TO TEST AT HOME · NO COST TO THE STATE", "the stack leans on the brick and the brick doesn't budge", ""),
@@ -47,16 +47,16 @@ B = [
  (8, 3, W("random"), "pop", "the sketched laptop on the bid's page",
   "pops small drawn photo cards up out of its top like toast, one after another, and they flutter down the page",
   "busy", "RANDOM PHOTOS DURING THE TEST", "the sketched applicant's pencil eyebrows lift at each pop", ""),
- (9, 3, W("automatically"), "rattle", "a two-pan scale drawn in the page's line-art",
+ (9, 3, W("automatically"), "clink", "a two-pan scale drawn in the page's line-art",
   "takes the first photo in one pan and the random cards in the other, the pans clacking and settling level",
   "officious", "AUTOMATED FACE MATCHING · VENDOR NOT YET CHOSEN", "the drawn pans sway once and come to rest", ""),
  (10, 3, W("change"), "swing", "one random card in the drawn scale's pan",
   "redraws its sketched face line by line as a different sketched face, and its pan dips so the pans tilt off level, the bid's own requirement drawn as line-art",
   "alert", "A CHANGE IN WHO'S TAKING THE TEST", "the drawn beam swings off level with a soft swish and the pencil lines settle", ""),
- (11, 4, 0.0, "fold", "Dotty's first row, 1ST FLAG · WARNING, lit in the lamp's pool and opened up inside the lens",
+ (11, 4, 0.0, "pop", "Dotty's first row, 1ST FLAG · WARNING, lit in the lamp's pool and opened up inside the lens",
   "folds a small paper warning note out of its tomato type that lands softly in front of the sketched applicant",
   "polite", "1ST FLAG · WARNING", "the sketched applicant reads the note and nods", ""),
- (12, 5, W("fair"), "bloom", "the warning row's ink",
+ (12, 5, W("fair"), "hush", "the warning row's ink",
   "softens and puffs up into a cushion under the sketched applicant, who exhales and sinks into it as the row's tomato ink dips in a small approving nod",
   "relieved", "1ST FLAG = WARNING", "the cushion settles with a sigh of air", ""),
  (13, 6, 0.0, "swell", "Dotty's second row, 2ND INFRACTION · AUTOMATIC FAIL, inside the lens",
@@ -78,10 +78,10 @@ B = [
  (19, 9, W("person"), "knock", "Dotty's fourth row",
   "lifts out of the penumbra into the cursor's faint glow, its YES and NO drawn as two recessed #1C2127 wells with no tick, and Dotty looks from YES to NO and back, still",
   "open", "PERSON REVIEWS A FLAG · THE BID DOESN'T SAY", "a soft hollow knock on each well", ""),
- (20, 10, 0.0, "hum", "Dotty's two inked rows",
+ (20, 10, 0.0, "swell", "Dotty's two inked rows",
   "glow bold as the camera pulls back out to the lamp and the pendant's filament swells, brightening the pool on them",
   "proud", "WARNING · AUTOMATIC FAIL", "Dotty's paper straightens with pride", ""),
- (21, 11, 0.0, "glass", DOTTY,
+ (21, 11, 0.0, "shimmer", DOTTY,
   "stands with her ACCURACY row still dark below the pool's edge, the bare stick beside it, the date set on the blank row beside the cursor, and raises the magnifier back to her top rows in the exact frame-1 pose, the cursor's blink the last event before the tail",
   "wry", "BIDS DUE DECEMBER 29TH", "the cursor's blink glints in the magnifier glass as it comes up", ""),
 ]
@@ -198,6 +198,12 @@ def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "gen"
     board, real = prev.build()
     ids = board.pop("_ids")
+    # round 1 flow: the rehook's tock lands where the rack to the bare stick ends (S5 rack = t0+28 to t0+58 frames)
+    for bt in board["beats"]:
+        if bt["id"] == ids.get(15, 15):
+            bt["sfx_offset_frames"] = 56
+            bt["sfx_offset_reason"] = "the hollow tock lands as the focus rack settles on the bare slate stick, 1.87 s after the cut"
+    
     (ROOT / "video-engine" / "src" / "Ep1218Ids.ts").write_text(
         "// GENERATED by scripts/board_1218.py. Authoring beat key -> storyboard beat id (time order).\nexport const IDS: Record<number, number> = "
         + json.dumps({str(k): v for k, v in sorted(ids.items())}) + ";\n")
