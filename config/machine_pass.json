@@ -1,21 +1,36 @@
 {
  "last_pass": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "shipped": [
-   "held-figure-motion, partly (engine advance): lib/mousehand.tsx MouseHand, a hand on a mouse whose travel drives the on-screen cursor through one map; MouseHandLook stand; tests/mousehand_sync.ts",
-   "local-label-name-collision and reserved-copy-component-names: text_fit_check reads a local Label without a Type as an ordinary component; tests/test_local_component_names.py",
-   "ship-gate-judges-arg-reads-as-ids: ship_gate.py record refuses seat numbers and totals under 1.5; runbook example gives totals",
-   "held-plan-cut-window: held_beat_check --source prints the shot-opening window frames under a HELD strip on a cut"
+   "eased-readout-wrong-value (repeat 1): readout_check.py rule 2 fails a shown counter rolled by lerp or interpolate between two nonzero sourced figures more than 1 apart; catches Ep1218 cut 1, shipped Ep1218 clean (f01f3c8)",
+   "held-figure-motion (repeat 6), measurement groundwork only: IdleFigure data-pose, held_beat_probe maps it with the camera cancelled, figure_plan.json keeps hero box and head_travel_px per strip; diagnostic, no floor (8f6c736)",
+   "caption-first-draft-below-7 and caption-draft-bid-tense, partly: caption_rounds.py brief prints THE TAKE and, on a bid or proposal, NOT IN FORCE with the has-to tense rule (d0c780c)"
   ],
   "not_done": [
-   "held-figure-motion second half (arm-arc pocket gesture in the Character rig)",
-   "dedupe-surname-token",
-   "caption-first-draft-below-7",
-   "ship_gate reading totals from panel_ledger when --judges is omitted"
+   "held-figure-motion idle floor (neither hero measure predicted the panel on Ep1218) and the arm-arc pocket gesture",
+   "credits-plate-ghost (root cause traced to EndCredits running the last shot's overlay), rehook-camera-move-unread, hook-caption-over-hero-label, sfx-one-event-per-beat",
+   "dedupe-surname-token (the queued fix doesn't change the 12-17 verdict)",
+   "caption_check present-tense vendor verb warning (second half of caption-draft-bid-tense)",
+   "no engine system advance this pass"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-17",
+   "shipped": [
+    "held-figure-motion, partly (engine advance): lib/mousehand.tsx MouseHand, a hand on a mouse whose travel drives the on-screen cursor through one map; MouseHandLook stand; tests/mousehand_sync.ts",
+    "local-label-name-collision and reserved-copy-component-names: text_fit_check reads a local Label without a Type as an ordinary component; tests/test_local_component_names.py",
+    "ship-gate-judges-arg-reads-as-ids: ship_gate.py record refuses seat numbers and totals under 1.5; runbook example gives totals",
+    "held-plan-cut-window: held_beat_check --source prints the shot-opening window frames under a HELD strip on a cut"
+   ],
+   "not_done": [
+    "held-figure-motion second half (arm-arc pocket gesture in the Character rig)",
+    "dedupe-surname-token",
+    "caption-first-draft-below-7",
+    "ship_gate reading totals from panel_ledger when --judges is omitted"
+   ]
+  },
   {
    "date": "2026-12-12",
    "shipped": [
