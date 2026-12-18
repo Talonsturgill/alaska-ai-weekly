@@ -198,6 +198,16 @@ def cut_window_note(props, t0):
             f"so an action keyed to the beat minus a lead is already over or not yet begun")
 
 
+def hero_travel(fig0, figs1):
+    """Screen px the figure's head travels from frame 1 to frame 8 of a strip, camera out: the change in the
+    probe's posed-minus-rest head offset (lib IdleFigure data-pose). None when either frame lacks the pose."""
+    p0 = fig0.get("pose")
+    p1 = next((g.get("pose") for g in figs1 if g.get("id") == fig0.get("id") and g.get("pose")), None)
+    if not p0 or not p1:
+        return None
+    return round(((p1["ox"] - p0["ox"]) ** 2 + (p1["oy"] - p0["oy"]) ** 2) ** 0.5, 1)
+
+
 def source_held(source, props_path, floor=HELD_FLOOR, out_dir=os.path.join(REPO, "out", "dispatch")):
     """Render frame 1 and frame 8 of every planned strip in Chrome and solve the camera out.
     Returns ([(name, beat_id, shot, t0, pct)] under floor, measured count, cut-straddling names)."""
@@ -247,6 +257,13 @@ def source_held(source, props_path, floor=HELD_FLOOR, out_dir=os.path.join(REPO,
                 masked.append((name, beat, shot_at(props, t0), t0, round(pct, 1), round(mpct, 1)))
         # HERO SCALE (machine pass 2026-11-19; queue: composition, small heroes, repeat 3). The probe
         # records every <IdleFigure>'s projected box; keep the tallest visible figure on each strip.
+        # HERO TRAVEL (machine pass 2026-12-18; queue held-figure-motion, repeat 6). Each row also keeps the
+        # figure's box and head_travel_px, the head's own screen travel from frame 1 to frame 8 with the camera
+        # cancelled (IdleFigure data-pose). DIAGNOSTIC ONLY: on Ep1218 the three strips every seat called held
+        # (0.07 s, 36.9 s, 38.97 s) travelled 6.1, 19.5 and 12.2 px, against 14.9 and 13.7 on Dotty strips no
+        # seat named, and a box-cropped pixel measure with flicker and the rigid move solved out read 15.7, 33.1
+        # and 18.0 percent against 34.1 and 31.5. Neither separates the judges' call, so neither is a floor yet:
+        # what the seats call held is a figure that leans as one rigid sprite with no arm, face or blink acting.
         try:
             with open(os.path.join(frames_dir, "figures.json")) as fh:
                 boxes = json.load(fh)
@@ -254,13 +271,17 @@ def source_held(source, props_path, floor=HELD_FLOOR, out_dir=os.path.join(REPO,
             boxes = None
         if boxes is not None:
             rows = []
-            for name, beat, t0, f0, _f1 in pairs:
+            for name, beat, t0, f0, f1 in pairs:
                 figs = boxes.get(str(f0)) or []
                 if figs:
                     top = max(figs, key=lambda b: b["h"])
-                    rows.append({"strip": name, "beat": beat, "shot": shot_at(props, t0), "t0": t0,
-                                 "figures": len(figs), "tallest_px": top["h"], "tallest_id": top["id"],
-                                 "foot_y": top["y"] + top["h"]})
+                    row = {"strip": name, "beat": beat, "shot": shot_at(props, t0), "t0": t0,
+                           "figures": len(figs), "tallest_px": top["h"], "tallest_id": top["id"],
+                           "foot_y": top["y"] + top["h"], "box": [top["x"], top["y"], top["w"], top["h"]]}
+                    travel = hero_travel(top, boxes.get(str(f1)) or [])
+                    if travel is not None:
+                        row["head_travel_px"] = travel
+                    rows.append(row)
             with open(os.path.join(out_dir, "figure_plan.json"), "w") as fh:
                 json.dump({"source": os.path.relpath(os.path.abspath(source), REPO),
                            "measure": "getBoundingClientRect of each visible [data-figure] (lib IdleFigure) on Chrome "
@@ -857,6 +878,11 @@ def _self_test():
     assert cut_window(cprops, 120 / 30.0) is None, "a mid-shot strip is not on a cut"
     assert cut_window(cprops, 1 / 30.0) is None, "the film's first frame is not a cut"
     assert "shot frame 1" in cut_window_note(cprops, 91 / 30.0), "the cut note lost the frame numbers"
+    # hero travel (2026-12-18): the head offset's change, camera already cancelled by the probe
+    f0 = {"id": "idle-7", "pose": {"ox": 0.0, "oy": -600.0}}
+    assert hero_travel(f0, [{"id": "idle-7", "pose": {"ox": 3.0, "oy": -596.0}}]) == 5.0
+    assert hero_travel(f0, [{"id": "idle-8", "pose": {"ox": 3.0, "oy": -596.0}}]) is None
+    assert hero_travel({"id": "idle-7"}, [{"id": "idle-7", "pose": {"ox": 1, "oy": 1}}]) is None
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
