@@ -305,7 +305,27 @@ def archived_cards(root=REPO):
     return out
 
 
-def brief(cards=None, rubric=RUBRIC, last=6):
+# A STORY THAT IS NOT IN FORCE (machine pass 2026-12-18; queue caption-draft-bid-tense). The 12-18 caption's
+# first editor read returned ship false with nine findings, five of them present tense describing a bid's
+# requirements as a running system ("the vendor photographs", "it takes random photos"). The claims file
+# already said "it's a bid", so brief reads it and puts the tense rule in front of the first draft.
+NOT_IN_FORCE = re.compile(r"(?i)\b(invitation to bid|bids? (?:are )?due|ITB|RFP|RFQ|request for proposals?|"
+                          r"proposed (?:rule|regulation|bill)|planned bill|draft (?:rule|regulation|bill)|"
+                          r"not an award|not a contract)\b")
+
+
+def not_in_force(claims=CLAIMS):
+    """The phrases in claims.json (story, verdict, language rules) that mark the story as a bid or a proposal."""
+    try:
+        c = json.load(open(claims))
+    except (OSError, ValueError):
+        return []
+    text = " ".join([str(c.get("story", "")), str(c.get("fact_check_verdict", "")),
+                     " ".join(map(str, c.get("language_rules") or []))])
+    return sorted({m.group(1).lower() for m in NOT_IN_FORCE.finditer(text)})
+
+
+def brief(cards=None, rubric=RUBRIC, last=6, claims=CLAIMS):
     """THE LEVERS BEFORE ROUND 1 (machine pass 2026-11-06; queue: caption-scorer-hair-under-bar,
     10-31, 11-01, 11-02, repeat 2). Three runs in a row took four to seven rounds to clear 8.5 by a
     few hundredths, and the round that cleared was a hashtag swap or a readability trim, levers a
@@ -318,6 +338,17 @@ def brief(cards=None, rubric=RUBRIC, last=6):
     recent = cards[-last:]
     print(f"BEFORE THE FIRST SCORER, the levers (bar {thr}, cap {cap} rounds):")
     print(f"  HOOK PATTERN, from the first draft: {pattern}")
+    # THE TAKE IS THE POST'S OWN (machine pass 2026-12-18; queue caption-first-draft-below-7). On 12-17 the first
+    # draft scored 6.98 and the cap ended at 7.55 with hook and take lowest, because the editor's attribution
+    # fixes moved the post's position onto a source. Facts carry attribution; the take does not.
+    print("  THE TAKE, from the first draft: line 2 states the post's own position as its own claim, written "
+          "as the post's view and never attributed to a source, so an editor's attribution fix lands on the facts "
+          "and the take survives")
+    hits = not_in_force(claims)
+    if hits:
+        print(f"  NOT IN FORCE (claims.json: {', '.join(hits)}): every requirement is what the document asks for, "
+              "never a running system. Write \"the vendor has to\", \"the bid asks for\", \"would\", never "
+              "\"the vendor photographs\" or \"it takes\" (12-18: five of the editor's nine round 1 findings)")
     if not recent:
         print("  no shipped card kept per-criterion scores yet; target the Hook and the hashtags anyway")
         return 0
@@ -345,7 +376,26 @@ def _self_test():
     with contextlib.redirect_stdout(buf):
         brief(fake)
     lines = buf.getvalue().splitlines()
-    assert "HOOK PATTERN" in lines[1] and nm[-1] in lines[3], lines
+    assert "HOOK PATTERN" in lines[1] and "THE TAKE" in lines[2], lines
+    assert any(nm[-1] in ln for ln in lines[3:6]), lines
+    tmp = tempfile.mkdtemp()
+    try:
+        bid = os.path.join(tmp, "bid.json")
+        json.dump({"story": "Alaska DMV ITB 2027-0200-0183", "language_rules": ["it's a bid, not an award"]}, open(bid, "w"))
+        news = os.path.join(tmp, "news.json")
+        json.dump({"story": "a lease decision was reconsidered", "language_rules": []}, open(news, "w"))
+        assert not_in_force(bid) == ["itb", "not an award"], not_in_force(bid)
+        assert not_in_force(news) == [] and not_in_force(os.path.join(tmp, "absent.json")) == []
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            brief(fake, claims=bid)
+        assert "NOT IN FORCE" in buf.getvalue() and "has to" in buf.getvalue(), buf.getvalue()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            brief(fake, claims=news)
+        assert "NOT IN FORCE" not in buf.getvalue()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     tmp = tempfile.mkdtemp()
     try:
         post, ledger, card, editor, claims = (os.path.join(tmp, n) for n in
@@ -465,7 +515,7 @@ def _self_test():
         assert verify(os.path.join(tmp, "absent.json"), ledger, post=post, claims=claims)[0] == 0
         print("caption_rounds self-test: PASS (target = largest weighted shortfall, held until it stalls twice; "
               f"STOP at the rubric's {cap} cycles or on a flat round with the best clean round; hard fails never capped; "
-              "a duplicate card on unchanged text refused; no round on text the editor has not read; brief names the Hook pattern and the shipped cards' lowest criteria; verify refuses an unrecorded final card)")
+              "a duplicate card on unchanged text refused; no round on text the editor has not read; brief names the Hook pattern, the take rule, the shipped cards' lowest criteria and the not-in-force tense rule on a bid; verify refuses an unrecorded final card)")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
