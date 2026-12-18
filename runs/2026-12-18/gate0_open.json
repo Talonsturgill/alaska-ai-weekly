@@ -1,0 +1,21 @@
+{
+ "0B": [
+  "Round 2 ship:false, fixes applied, no third read (cap). Check on the cut: S1 ends at the push-through and the inside-lens credit is its own shot (S2); S2 to S3 is a hard page-turn (mask-wipe) onto graph-ruled page 13, never a pan down the same page.",
+  "b6 now has ~1.5 s and its own plate PAST THE LAMP'S EDGE (A WAY TO TEST AT HOME moved to b5); confirm the cursor blink reads muted.",
+  "S6 camera regime: overhead the whole shot, Dotty at the fan's head, magnifier rests on row 3 and she bends into the ring, cursor lights her face from below. No hard-cut into the lens. Confirm her face is in the signature frame.",
+  "S4 penalty shot: Dotty's nod and wince moved to the row ink (only her rows are inside the lens). Confirm no floating face.",
+  "S5 camera: locked through the rack (rack is the only move), then a slow creep after the tock (0C asked for the creep). Judge whether the creep reads as a second regime.",
+  "Performances: b5 brick steady (not smug), b14 applicant reads the AUTOMATIC FAIL bar (no flinch), b18 Dotty plain (not sheepish), b19 she looks YES to NO and back, still (no shrug). Row 4 YES/NO are recessed wells, no dashes anywhere.",
+  "Headline ONE ROW ISN'T vs two dark rows: row 3 dark bar with no type, row 4 dim in the penumbra with unreadable type until b19."
+ ],
+ "0C": [
+  "Round 2 ship:false, fixes applied, no third read (cap).",
+  "b6 plant and b18 payoff now share the same 'tick' sfx so the ear closes the loop; the rim drag before the payoff tick is in b18's reaction only (a separate drag beat broke the sfx ceilings), so the mix casts only the tick. Check the payoff sound on the cut.",
+  "b10 added at 'a change in who's': one card's face redraws as a different face and the pans tilt off level (swing sfx), so the clause is drawn and S4 has a cause.",
+  "b15 rehook internal events pinned in the beat action (ink taps +0.15/+0.45 s, rack +0.95 to +1.95 s, tock on 'matching', creep to the cut). Verify no still silent frame.",
+  "b17 sfx is a riffle ('flutter') with tab ticks in the reaction; b20 sfx is the pendant filament 'hum', not clunk.",
+  "Rows 3 and 4 carry no readable type before 39.8 s / 41.3 s; only the cursor shows. Verify in b1 and b6 frames.",
+  "Button plate is BIDS DUE DECEMBER 29TH on the blank row beside the cursor; cursor blink is the last event before the tail.",
+  "VO changed after 0C r2 (editor 0F fixes: 'It also counts ... in 2025', 'Nor does it say whether', outro 'Silent on accuracy.'; runner dropped 'very' and 'So'). Re-check say-it-show-it on lines 2, 10 and 12 on the cut."
+ ]
+}

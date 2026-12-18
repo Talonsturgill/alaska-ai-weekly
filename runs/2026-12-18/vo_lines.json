@@ -1,0 +1,79 @@
+{
+  "total": 41.7,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "Alaska's DMV put out a bid for its at-home driver knowledge test.",
+      "start": 0.0,
+      "end": 4.42
+    },
+    {
+      "idx": 1,
+      "text": "It counts eight thousand nine hundred thirty-nine online tests in twenty twenty-five.",
+      "start": 4.92,
+      "end": 9.26
+    },
+    {
+      "idx": 2,
+      "text": "Under this bid, no cost to the State.",
+      "start": 9.9,
+      "end": 12.34
+    },
+    {
+      "idx": 3,
+      "text": "The bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test.",
+      "start": 13.02,
+      "end": 20.2
+    },
+    {
+      "idx": 4,
+      "text": "First flag, a warning.",
+      "start": 20.7,
+      "end": 22.16
+    },
+    {
+      "idx": 5,
+      "text": "That's fair, room for error.",
+      "start": 22.92,
+      "end": 24.34
+    },
+    {
+      "idx": 6,
+      "text": "Second, you're told, automatic failure.",
+      "start": 25.02,
+      "end": 27.82
+    },
+    {
+      "idx": 7,
+      "text": "How accurate does that matching have to be?",
+      "start": 27.82,
+      "end": 30.6
+    },
+    {
+      "idx": 8,
+      "text": "In thirty-five pages, the bid sets no accuracy standard.",
+      "start": 31.3,
+      "end": 35.16
+    },
+    {
+      "idx": 9,
+      "text": "Nor does it say whether a person reviews a flag.",
+      "start": 35.58,
+      "end": 38.12
+    },
+    {
+      "idx": 10,
+      "text": "Clear on the penalty.",
+      "start": 38.9,
+      "end": 39.84
+    },
+    {
+      "idx": 11,
+      "text": "Silent on accuracy.",
+      "start": 40.52,
+      "end": 41.7
+    }
+  ]
+}

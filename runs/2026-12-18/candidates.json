@@ -1,0 +1,94 @@
+{
+ "run_date": "2026-12-18",
+ "window_days": 10,
+ "locked_story": {
+  "headline": "Alaska DMV's new at-home driver knowledge test bid requires automated face matching to catch a test-taker swap",
+  "found_at_rung": "primary_source_mining",
+  "date": "2026-12-11",
+  "primary_urls": [
+   "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226186",
+   "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165732"
+  ],
+  "research_file": "out/dispatch/research/r7.json",
+  "story_guard": "clear",
+  "dedupe": "FRESH",
+  "language_rule": "say automated face matching, never AI",
+  "why": "Only in-window primary-source Alaska record with a machine-vision system in it; number first; touches about nine thousand Alaskans a year; nobody has reported it. FNSBSD was thinner, single outlet and adjacent to the 12-11 film."
+ },
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 2,
+   "note": "Round one, 4 researchers (science/fisheries/wildlife, energy/grid/business, defense/drones/rural/Native/health/education, agency leads/policy/wildcard), 65 WebSearch calls, all four beats thin. bills.json moved empty (last_success 2026-12-17T23:38Z). agency-ai.json unreviewed empty; coverage leads (myAlaska agentic AI RFI 2025, Sourcewell 2024, Copilot rollout 2025) are stale records, not news. Only real in-window AI candidate is the Fairbanks school district AI policy (3 of 4 beats found it), single outlet, no primary. AIDEA/Alaska Data Corp review has no AI system and no primary, adjacent to the 12-16 AIDEA Houston post. Round two briefed for firm-up, outlet index sweep, 30-day widening and primary-source mining."
+  },
+  {
+   "rung": "outlet_index_sweep",
+   "attempted": true,
+   "candidates_found": 3,
+   "note": "r6 WebFetch sweep of Alaska outlet indexes Nov 18 to Dec 18. Only new AI item is the FNSBSD policy rewrite (firmed by DEED primary listing BP/AR 6161.3). Held no AI: KFSK 12-15 SEAPA declined power sale to a planned 2 MW Petersburg data center (Petersburg cluster covered 12-08), ANS 12-17 AIDEA economic report drafts. Dropped unverifiable: Walter, AEVEX Chaser, ANTHC ML medevac."
+  },
+  {
+   "rung": "widened_window",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "r6 re-swept at 30 days. DeepGreen Cook Inlet nothing after late October, DOT&PF ARROW/SOAR only 2023-24. No new story beyond FNSBSD."
+  },
+  {
+   "rung": "carried_leads",
+   "attempted": true,
+   "candidates_found": 0,
+   "note": "runs/2026-12-1x candidates and archive story_pick carried leads read in round one, none current or unreported."
+  },
+  {
+   "rung": "primary_source_mining",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "r7 mined NSF API, UAF/UAA/GI feeds, USGS, NOAA, arXiv, Federal Register, SAM.gov, FERC, Alaska Online Public Notices. Found DMV ITB 2027-0200-0183 (December 11th) requiring automated face comparison during at-home driver knowledge tests. LOCKED."
+  }
+ ],
+ "in_window_sweep": [
+  {
+   "headline": "Fairbanks North Star Borough School District begins a classroom AI policy with a parents' community conversation",
+   "date": "2026-12-14",
+   "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+   "verdict": "leading, not locked. Single outlet (KTVF/KTUU), no district document, figure is only 'about two dozen' parents. story_guard check clear; dedupe DUP on generic tokens borough/star vs 11-18 data center moratorium (different subject), FRESH on a distinctive set. Topic-adjacency risk with the 12-11 UAA Faculty Senate AI principles film (who decides whether AI is allowed in class); a K-12 district rewrite is a different subject and audience, but the angle must not restate 12-11. Needs a second source or district/board record in round two."
+  },
+  {
+   "headline": "New AIDEA director and the Attorney General's Office review Alaska Data Corporation investments and paused Plural work",
+   "date": "2026-12-16",
+   "url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+   "verdict": "held. story_guard check clear in code, but no AI system involved, single outlet for the AG and Alaska Data Corp detail, no primary, and the same agency cluster as the 12-16 AIDEA Houston post. Revisit only if round two finds a primary record."
+  }
+ ],
+ "candidates": [
+  {
+   "headline": "Alaska DMV bid requires automated face matching during at-home driver knowledge tests (ITB 2027-0200-0183)",
+   "rung": "primary_source_mining",
+   "date": "2026-12-11",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226186",
+   "verdict": "LOCKED. Primary procurement record, number first (8,939 online tests in 2025), uncovered by any outlet or by Alaska AI. story_guard clear, dedupe FRESH. Say 'automated face matching', never 'AI' (the ITB never says AI). Validators must establish whether face capture already exists under the current vendor (2 AAC 90.420(o) already sets photo retention), and frame the first ITB's cancellation accurately."
+  },
+  {
+   "headline": "Fairbanks school district rewrites its AI classroom policy BP/AR 6161.3 with parents",
+   "rung": "in_window_sweep",
+   "date": "2026-12-14",
+   "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+   "verdict": "runner-up, not picked. Firmed as a rewrite (DEED lists it as the only AI-titled district policy), but still single outlet for the event, only figure 'about two dozen', and adjacent to the 12-11 UAA AI principles film. story_guard clear."
+  },
+  {
+   "headline": "AIDEA director and AG review Alaska Data Corp investments",
+   "rung": "in_window_sweep",
+   "date": "2026-12-16",
+   "url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+   "verdict": "held, no AI system, same cluster as 12-16 AIDEA Houston post."
+  },
+  {
+   "headline": "SEAPA declines power sale to planned 2 MW Petersburg data center",
+   "rung": "outlet_index_sweep",
+   "date": "2026-12-15",
+   "url": "KFSK 2026-12-15",
+   "verdict": "held, no AI system named, Petersburg cluster covered 12-08, REPEAT risk."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "thesis": "Alaska's bid for an at-home driver knowledge test spells out exactly what a face-match flag costs an applicant, a warning and then automatic failure, but it sets no standard for how accurate the automated face matching has to be and doesn't say whether a person reviews a flag. Precise about the penalty, silent about the error.",
+ "falsifiability": "False if anywhere in the December bid's 35 pages there's an accuracy, false-match or error-rate standard for the automatic comparison, or a step where a person reviews a flag before the automatic fail. Validator 1 searched all 35 pages and J(i) to J(viii) on p.13 and found neither (c22, c23). Also false if an amendment adds either before bids close December 29th (c2), which is checkable and forces a re-read.",
+ "one_point": "The bid says to the step what a flag costs you, and never says how often a flag has to be right.",
+ "proof_fact": "c22",
+ "supporting_facts": [
+  "c20 and c21 (first detected change brings a warning, and the applicant is told a second infraction means automatic failure, J(vii) p.13)",
+  "c19 (the vendor must automatically compare the random photos to the Control Image Capture and detect a change in the individual taking the test, J(vi), the only matching requirement)",
+  "c23 (the bid doesn't say whether a person reviews a flag, and the only stated purpose of the first photo is future auditing by DMV, J(i))"
+ ],
+ "credit_up_front": "Open by crediting the convenience plainly, one beat, before the penalty. The State's bid counts 8,939 online tests in 2025, up from 7,191 in 2024 (c9, c10, per the State's bid, tests not people), a way to take the test at home, and applicants pay the vendor directly at no cost to the State (c36, c37). Then credit the warning-first cushion (c20) as a real allowance for error before the absence lands. One credit beat, never a second movement.",
+ "fair_counterpoint": "One flag only brings a warning, and the bid doesn't say the matching is inaccurate. The home test it buys gave 8,939 online tests in 2025 (per the State's bid) a way to skip the trip to a DMV office at no cost to the State, so it built in some room for error and is solving something real.",
+ "valence": "mixed",
+ "valence_defense": "Good on access, open on error. The convenience is real and growing per the State's own count, and the warning-first rule is a fair cushion. What the bid leaves open is narrow and checkable in the document itself (how accurate the matching has to be, and whether a person reviews a flag), and bidders and DMV can still answer it before December 29th. Not a scare story, since nothing is running and no vendor has been chosen (c1).",
+ "who_it_serves": "Applicants behind the 8,939 online tests (6,473 non-commercial driver, 1,297 alcohol awareness, 1,169 motorcycle, c11 to c13) including teens registered by a parent (c32), bidders writing responses due December 29th, and DMV staff and legislators deciding what the contract holds the vendor to before the March 29th, 2027 go-live target.",
+ "peg": "State of Alaska DMV Invitation to Bid 2027-0200-0183, issued December 11th, bids due December 29th at 2 PM Alaska time (c1, c2)",
+ "hero_image": "A government form with two fields side by side. One reads 1ST CHANGE · WARNING and 2ND · AUTOMATIC FAIL, filled in and stamped. The other reads ACCURACY and sits empty with a blinking cursor. A phone propped by a frosted kitchen window shows a face-outline frame (a3's kitchen table gives the form a home). No camera drawn as the matcher, no running system.",
+ "cross_challenge": "All three cross-challenge votes went to a1. a1 was challenged as possible ordinary procurement drafting and as a scold that implies errors, and survived because the absence is checked across all 35 pages, the falsifier is live (an amendment before December 29th), and the claim is only about where the bid puts its precision, as long as the film never says the matching is wrong or unchecked and credits the warning. a2 (retention floor cut from five years to one) was found accurate but a reduction that runs in the applicant's favor, needs two bid versions explained, and is loosely tied to the face matching, so it moves to the post copy as a credited improvement. a3 is a1's point with the convenience as a co-thesis, which is two movements under one minute, so its convenience facts become the opening credit and the counterpoint.",
+ "runner_ups": [
+  {"angle": "a2: the required hold on face photos was cut from five years to one with no reason given and no ceiling", "lost_because": "a privacy-positive change that may not affect real retention, so as the one point it either undersells an improvement or manufactures a suspicion, and it needs the September bid as backstory. Post copy credits it as a reduction."},
+  {"angle": "a3: a real, growing convenience at no cost to the State, with a penalty and no accuracy standard", "lost_because": "two movements in a film under one minute. Its convenience facts open the film as credit and serve as the counterpoint."}
+ ],
+ "wording_rules": [
+  "say automated face matching only, never AI, facial recognition, machine learning, algorithm or biometric, in VO, captions or on-screen text including the hero image (c19, c42); c41's 'facial recognition' only as the State's own description of in-person testing, post copy only",
+  "never call the face matching new (c15, c18, c19)",
+  "it's a bid with no vendor chosen, never a running system (c1); say the bid requires, never 'when the camera flags'",
+  "the matching detects a change in the individual taking the test; don't make the camera the matcher (c19)",
+  "the bid sets no accuracy standard; never that the matching is wrong, inaccurate, or how often it will be wrong; say how accurate it has to be (c22)",
+  "the bid doesn't say whether a person reviews a flag; never 'no human review' or 'nobody checks' (c23); never 'appeal'",
+  "never 'the error lands on the applicant'; say the bid doesn't say how a wrong flag is caught, never that it isn't caught",
+  "the applicant is told a second infraction means automatic failure (c21); never a flat 'a flag fails you'",
+  "8,939 online tests in 2025, per the State's bid, tests not people (c9); never 'about 9,000'; up from 7,191 in 2024 (c10); any percent is our arithmetic and labeled so",
+  "never claim who uses the home test or where they live; 'a way to test at home' only",
+  "fee $10 now per the State's bid, up to $15 under this bid, a ceiling not the price (c33, c34); keep 'up to'",
+  "retention: at least one year, a minimum, never that photos are deleted after a year (c25, c29); the vendor stores them; deleted automatically as instructed by DMV, no ownership claim (c27); never 'under 2 AAC 90.420'",
+  "the September bid was cancelled over a subcontracting answer and cost to the State, not over face matching (c39, c40)"
+ ],
+ "post_copy_facts": ["c1", "c2", "c3", "c4", "c5", "c9", "c10", "c11", "c12", "c13", "c14", "c24", "c25", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41"]
+}

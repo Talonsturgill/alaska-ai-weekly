@@ -1,0 +1,103 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "Alaska's DMV put out a bid for its at-home driver knowledge test.",
+      "claims": [
+        "c1",
+        "c14"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "It counts eight thousand nine hundred thirty-nine online tests in twenty twenty-five.",
+      "claims": [
+        "c9",
+        "c10"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "Under this bid, no cost to the State.",
+      "claims": [
+        "c36",
+        "c37"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "The bid requires a photo of your face, then random ones mid-test, compared automatically for a change in who's taking the test.",
+      "claims": [
+        "c1",
+        "c15",
+        "c16",
+        "c18",
+        "c19"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "First flag, a warning.",
+      "claims": [
+        "c20"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "That's fair, room for error.",
+      "claims": [
+        "c20"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "Second, you're told, automatic failure.",
+      "claims": [
+        "c21"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "How accurate does that matching have to be?",
+      "claims": [
+        "c22"
+      ]
+    },
+    {
+      "idx": 8,
+      "text": "In thirty-five pages, the bid sets no accuracy standard.",
+      "claims": [
+        "c22",
+        "c42"
+      ]
+    },
+    {
+      "idx": 9,
+      "text": "Nor does it say whether a person reviews a flag.",
+      "claims": [
+        "c23"
+      ]
+    },
+    {
+      "idx": 10,
+      "text": "Clear on the penalty.",
+      "claims": [
+        "c20",
+        "c21"
+      ]
+    },
+    {
+      "idx": 11,
+      "text": "Silent on accuracy.",
+      "claims": [
+        "c22"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "eight thousand nine hundred thirty-nine": "8,939",
+    "thirty-five": "35",
+    "twenty twenty-five": "2025"
+  },
+  "caption_quotes": []
+}
