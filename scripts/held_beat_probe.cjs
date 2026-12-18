@@ -117,7 +117,17 @@ registerRoot(()=> <Composition id="HeldBeat" component={Probed} width={1080} hei
           if (cs.display === 'none' || cs.visibility === 'hidden') op = 0;
           op *= parseFloat(cs.opacity || '1');
         }
-        return {id: el.getAttribute('data-figure'), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), opacity: Math.round(op * 100) / 100};
+        // data-pose (2026-12-18): the head's rest and posed points in the parent's px, mapped to frame px through
+        // the parent's screen matrix (camera included), kept as the posed-minus-rest offset so the camera cancels.
+        let pose = null;
+        const pa = (el.getAttribute('data-pose') || '').split(' ').map(Number);
+        const m = el.parentElement && el.parentElement.getScreenCTM ? el.parentElement.getScreenCTM() : null;
+        if (pa.length === 4 && pa.every(Number.isFinite) && m) {
+          const at = (x, y) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f];
+          const [rx, ry] = at(pa[0], pa[1]), [hx, hy] = at(pa[2], pa[3]);
+          pose = {ox: Math.round((hx - rx) * 100) / 100, oy: Math.round((hy - ry) * 100) / 100, sx: Math.round((hx) * 10) / 10, sy: Math.round(hy * 10) / 10};
+        }
+        return {id: el.getAttribute('data-figure'), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), opacity: Math.round(op * 100) / 100, pose};
       }).filter((b) => b.w > 2 && b.h > 2 && b.opacity > 0.05 && b.x < 1080 && b.x + b.w > 0 && b.y < 1920 && b.y + b.h > 0));
       if (++n % 40 === 0) process.stderr.write(`held beat probe ${n}/${frames.length} frames\n`);
     }

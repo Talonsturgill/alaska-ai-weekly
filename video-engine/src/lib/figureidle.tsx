@@ -173,7 +173,17 @@ export const IdleFigure: React.FC<{
   const tf = `translate(${x} ${footY}) skewX(${skew}) scale(1 ${pose.breath}) translate(0 ${pose.dip * k}) translate(${-x} ${-footY})`;
   // data-figure marks the held figure for the browser probes (held_beat_probe.cjs records its box on every
   // strip frame, held_beat_check --source reports the figure's height). An attribute, so no pixel changes.
-  return <g transform={tf} data-figure={`idle-${seed}`}>{typeof children === 'function' ? (children as (p: FigurePose) => React.ReactNode)(pose) : children}</g>;
+  // data-pose (machine pass 2026-12-18, queue held-figure-motion repeat 6): the rest point of the figure's
+  // head and where the pose puts it this frame, both in the parent's px, "restX restY headX headY". The probe
+  // maps both through the parent's screen matrix, so held_beat_check reads the hero's OWN travel across a
+  // strip with the camera already out, which a lamp flicker or a plate fade around the hero can't fake.
+  const Y = pose.breath * (-h + pose.dip * k);
+  const tan = Math.tan((skew * Math.PI) / 180);
+  const fn = typeof children === 'function';
+  const hx = x + tan * Y + (fn ? pose.headX * k : 0);
+  const hy = footY + Y + (fn ? pose.headY * k : 0);
+  const poseAttr = `${x.toFixed(2)} ${(footY - h).toFixed(2)} ${hx.toFixed(2)} ${hy.toFixed(2)}`;
+  return <g transform={tf} data-figure={`idle-${seed}`} data-pose={poseAttr}>{typeof children === 'function' ? (children as (p: FigurePose) => React.ReactNode)(pose) : children}</g>;
 };
 
 export interface StrikeState {
