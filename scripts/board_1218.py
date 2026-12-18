@@ -18,108 +18,115 @@ LINES = base.LINES
 
 W = lambda w, n=1: (w, n)
 DOTTY = ("DOTTY, a proud ivory paper form with a face, a paperclip arm and four rows, standing in for Alaska's at-home driver test bid "
-         "on the indigo and ivory oilcloth of a night kitchen table, snow falling past the window behind her")
-STICK = "a bare birch measuring stick with a pink-blushed face and no marks on it"
+         "in the one hard cone of a pendant lamp on a mustard and ivory oilcloth, her two top rows lit and her two lower rows past the pool's edge in the dark")
+LENS = "the gunmetal magnifier's lens, which is now the frame"
+STICK = "a bare slate measuring stick with a small face and no marks on it"
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "rustle", DOTTY,
-  "peers at her own fine print through a brass magnifier, the glass swelling her rows as she reads",
-  "smug", "PENALTY SPELLED OUT. ACCURACY LINE LEFT BLANK.", "the pendant lamp sways and snow drifts past the window", ""),
- (2, 0, W("clear"), "snap", "Dotty",
-  "snap-turns to camera and slides her paperclip arm across her third row so it's hidden",
-  "shifty", "ITB 2027-0200-0183 · ISSUED DECEMBER 11TH", "her paper corner flutters as the arm settles", ""),
- (3, 1, 0.0, "roll", "a brass odometer on the table beside a phone propped against the window frame",
-  "rolls its digit wheels up and lands on 8,939 with an overshoot and a settle",
-  "proud", "8,939 ONLINE TESTS IN 2025 · PER THE STATE'S BID", "Dotty beams down at the count", ""),
- (4, 1, W("online"), "swish", "the propped phone",
-  "flutters tiny test sheets out of its screen that drift down and stack beside the odometer",
-  "busy", "UP FROM 7,191 IN 2024", "the stack wobbles and squares itself", ""),
- (5, 2, 0.0, "thump", "a squat banknote brick with a face and a STATE band",
-  "sits snug by the test-sheet stack and yawns as Dotty gives the stack a paperclip thumbs-up, its drawer slot staying shut",
-  "cozy", "NO COST TO THE STATE", "the brick's band creaks as it settles", ""),
- (7, 3, 0.0, "click", "a plain applicant in a moss parka at the propped phone",
-  "leans in as a face-outline frame on the screen clicks shut on the first photo",
-  "focused", "CONTROL IMAGE CAPTURE", "the phone's glow brightens on the applicant's face", ""),
- (8, 3, W("random"), "pop", "the propped phone",
-  "pops random photo snapshots up out of its top like toast, one after another, and they drop and land on the table",
-  "busy", "RANDOM PHOTOS DURING THE TEST", "the applicant blinks at each pop", ""),
- (9, 3, W("compared"), "clink", "a brass two-pan scale with a small dashed outline tag on its stage",
-  "takes the first photo in one pan and the random ones in the other, the pans clacking and settling level",
-  "officious", "AUTOMATED FACE MATCHING · VENDOR NOT YET CHOSEN", "the dashed tag flutters on its string", ""),
- (11, 3, W("taking"), "boing", STICK,
-  "slides in eagerly beside the scale to help, and a rubber-stamp robot bumps it back out of frame with its hip",
-  "keen", "NO MARKS", "the stick wobbles on its way out", ""),
- (12, 4, 0.0, "stamp", "the rubber-stamp robot on Dotty's top row",
-  "stamps the row briskly in tomato ink, polite and neat",
-  "polite", "1ST CHANGE · WARNING", "a small ink ring puffs off the paper", ""),
- (13, 5, 0.0, "bloom", "Dotty's stamped WARNING row",
-  "puffs up into a soft cushion that slides under the applicant's chair, and the applicant exhales and sinks into it as Dotty nods",
+  "raises a gunmetal magnifier to her top rows, the glass swelling the bold tomato type of her two lit rows while the lamp's pool stops short of the two rows below",
+  "proud", "YOUR PENALTY IS SPELLED OUT. ONE ROW ISN'T.", "her paper creases as she leans into the glass and the lens swells the inked type", ""),
+ (2, 0, W("clear"), "snap", "the camera",
+  "pushes through the magnifier so its gunmetal ring becomes the frame, landing on the bid's header line in the lamp's light",
+  "proud", "ALASKA DMV BID · ISSUED DECEMBER 11TH", "the lens ring settles round the frame with a soft overshoot", ""),
+ (3, 1, 0.0, "roll", "the bid's own tally printed on the page as a row of digit wheels, inside " + LENS,
+  "rolls up through 7,191 and keeps climbing",
+  "proud", "UP FROM 7,191 IN 2024", "Dotty's edge lifts a little as the wheels spin", ""),
+ (4, 1, W("online"), "ding", "the digit wheels inside the lens",
+  "land on 8,939 with an overshoot and a settle",
+  "proud", "8,939 ONLINE TESTS IN 2025 · PER THE STATE'S BID", "a puff of paper dust lifts off the wheels as they lock", ""),
+ (5, 2, 0.0, "thump", "a squat banknote brick printed with a STATE band, inside the lens on the page",
+  "keeps its drawer slot clamped shut while a stack of at-home test sheets grows against its side",
+  "smug", "NO COST TO THE STATE", "the stack leans on the brick and the brick doesn't budge", ""),
+ (6, 2, 0.75, "swoosh", LENS,
+  "drifts down the page past the edge of the lamp's pool, and for a breath a silver cursor blinks once in the black where a third row sits, beside a bare stick leaning in the dark, before the lens travels on down the page",
+  "curious", "A WAY TO TEST AT HOME", "the lens rim catches the cursor's blink as a single cold glint", ""),
+ (7, 3, 0.0, "clip", "the bid's requirements page drawn in pencil line-art inside the lens, a sketched applicant at a laptop",
+  "gets a dotted face-outline frame that clicks shut on the drawing's face, the diagram of what the bid requires",
+  "focused", "THE BID REQUIRES · CONTROL IMAGE CAPTURE", "the sketched laptop's screen line brightens on the drawn face", ""),
+ (8, 3, W("random"), "pop", "the sketched laptop on the bid's page",
+  "pops small drawn photo cards up out of its top like toast, one after another, and they flutter down the page",
+  "busy", "RANDOM PHOTOS DURING THE TEST", "the sketched applicant's pencil eyebrows lift at each pop", ""),
+ (9, 3, W("compared"), "rattle", "a two-pan scale drawn in the page's line-art",
+  "takes the first photo in one pan and the random cards in the other, the pans clacking and settling level",
+  "officious", "AUTOMATED FACE MATCHING · VENDOR NOT YET CHOSEN", "the drawn pans sway once and come to rest", ""),
+ (11, 4, 0.0, "fold", "Dotty's first row, 1ST CHANGE · WARNING, lit in the lamp's pool and opened up inside the lens",
+  "folds a small paper warning note out of its tomato type that lands softly in front of the sketched applicant",
+  "polite", "1ST CHANGE · WARNING", "the sketched applicant reads the note and nods", ""),
+ (12, 5, 0.0, "bloom", "the warning row's ink",
+  "softens and puffs up into a cushion under the sketched applicant, who exhales and sinks into it as Dotty gives a small approving nod",
   "relieved", "1ST FLAG = WARNING", "the cushion settles with a sigh of air", ""),
- (15, 6, W("automatic"), "slam", "the rubber-stamp robot over Dotty's second row",
-  "winds up like a pitcher, slams the row, recoils and blows on its stamp",
-  "gleeful", "2ND INFRACTION = AUTOMATIC FAIL", "a tomato ink puff and a dust ring burst off the paper and Dotty's corner jumps", ""),
- (16, 7, 0.0, "stop", "two wooden growth sticks side by side split by a hard centre seam",
-  "the left stick's pencil inks WARNING and AUTOMATIC FAIL tick by tick while the bare stick lands beside its twin and looks down at its own empty face",
-  "puzzled", "PENALTY · EVERY STEP MARKED / ACCURACY · NO MARKS", "the pencil hovers over the bare stick and doesn't write",
-  "rehook: silence, then the question over a snap-zoom onto an inked stick beside a bare one"),
- (18, 8, 0.0, "page", "a modelled folder under the brass magnifier",
-  "riffles open page after page as a page counter on its tab ticks to 35, and the magnifier turns sheepishly to show its empty glass",
+ (13, 6, 0.0, "swell", "Dotty's second row, 2ND INFRACTION · AUTOMATIC FAIL, inside the lens",
+  "gathers its tomato ink into a heavy swelling drop that hangs over the sketched test sheet as Dotty winces",
+  "tense", "2ND INFRACTION", "the drop wobbles and stretches as it gains weight", ""),
+ (14, 6, W("automatic"), "slam", "the heavy tomato ink drop",
+  "slams down as a solid bar across the sketched test sheet, AUTOMATIC FAIL in bold type, and the sketched applicant flinches back from the page",
+  "stern", "2ND INFRACTION = AUTOMATIC FAIL", "an ink ring splashes out across the page and Dotty's corner jumps", ""),
+ (15, 7, 0.0, "tock", "two measuring sticks staged on a low diagonal across the table",
+  "the near stick in the lamp's pool catches the light on its two inked tomato marks, WARNING and AUTOMATIC FAIL, while focus racks back past the pool's edge to the bare slate stick standing in the dark with nothing on it",
+  "puzzled", "PENALTY · EVERY STEP MARKED / ACCURACY · ?", "two dry ink taps as the marks catch the light, then a hollow wooden tock as the dark stick comes into focus, then nothing",
+  "rehook: silence, then the question over a rack from the inked stick in the light to the bare stick in the dark"),
+ (17, 8, 0.0, "page", "the bid's 35 pages",
+  "fan out across the whole table as the camera rises up and back, and the magnifier's lens sweeps page after page under the lamp while a counter on the folder tab ticks to 35, and no page lights an accuracy row",
   "deadpan", "35 PAGES", "the pages settle flat with a breath of air", ""),
- (20, 8, W("accuracy"), "tick", "Dotty",
-  "lifts her paperclip arm off her third row, which reads ACCURACY with nothing after it but a blinking cyan cursor",
-  "sheepish", "NO ACCURACY STANDARD IN THE BID", "the cursor blinks and Dotty's cheeks colour", ""),
- (21, 9, 0.0, "pencil", "Dotty's fourth row",
-  "slides into view with its YES and NO boxes both drawn dashed and unticked, and Dotty glances at it and shrugs",
-  "open", "PERSON REVIEWS A FLAG · THE BID DOESN'T SAY", "the dashed boxes shimmer faintly", ""),
- (23, 10, 0.0, "clunk", "Dotty's two stamped rows",
-  "glow bold as the rubber-stamp robot gives them a final proud pat",
-  "proud", "WARNING · AUTOMATIC FAIL", "the robot's antenna bobs", ""),
- (24, 11, 0.0, "chime", STICK,
-  "stands upright beside the blank ACCURACY row and shrugs while the cursor blinks, and Dotty raises the magnifier back to her fine print in the exact frame-1 pose",
-  "wry", "ACCURACY · BIDS DUE DECEMBER 29TH", "snow drifts past the window as at the open", ""),
+ (18, 8, W("accuracy"), "shimmer", LENS,
+  "slides off the lamp's pool and down into the dark onto Dotty's third row, ACCURACY, set in a recessed dark field with nothing after it but a silver cursor, the cursor the only light on Dotty's face",
+  "sheepish", "NO ACCURACY STANDARD IN THE BID", "the cursor blinks and its glow is the only thing lighting Dotty's cheek", ""),
+ (19, 9, W("whether"), "tap", "Dotty's fourth row",
+  "fades up in the cursor's faint glow, its YES and NO boxes drawn dashed and unticked, and Dotty glances down at it and shrugs",
+  "open", "PERSON REVIEWS A FLAG · THE BID DOESN'T SAY", "a soft empty tap sounds on each dashed box", ""),
+ (20, 10, 0.0, "clunk", "Dotty's two inked rows",
+  "glow bold as the lens pulls back out to the lamp and the pool brightens on them",
+  "proud", "WARNING · AUTOMATIC FAIL", "Dotty's paper straightens with pride", ""),
+ (21, 11, 0.0, "glass", DOTTY,
+  "stands with her ACCURACY row still dark and blinking below the pool's edge, the bare stick in the dark beside it, and raises the magnifier back to her top rows in the exact frame-1 pose",
+  "wry", "ACCURACY · BIDS DUE DECEMBER 29TH", "the cursor's blink glints in the magnifier glass as it comes up", ""),
 ]
 
 PLATE_AT = {i: "lower-third" for i in range(1, 40)}
-PLATE_AT.update({11: "on-object", 3: "on-object", 5: "on-object", 12: "on-object", 15: "on-object", 16: "on-object", 18: "on-object",
-                 20: "on-object", 21: "on-object", 23: "on-object"})
-CLAIM_MAP = {1: ["c20", "c21", "c22"], 2: ["c1"], 3: ["c9"], 4: ["c10"], 5: ["c37"], 7: ["c15", "c16"], 8: ["c18"], 9: ["c19", "c1"],
-             11: ["c22"], 12: ["c20"], 13: ["c20"], 15: ["c21"], 16: ["c20", "c21", "c22"], 18: ["c22", "c42"], 20: ["c22"],
-             21: ["c23"], 23: ["c20", "c21"], 24: ["c22", "c2"]}
+PLATE_AT.update({2: "on-object", 3: "on-object", 4: "on-object", 5: "on-object", 11: "on-object", 14: "on-object", 15: "on-object",
+                 17: "on-object", 18: "on-object", 19: "on-object", 20: "on-object"})
+CLAIM_MAP = {1: ["c20", "c21", "c22"], 2: ["c1"], 3: ["c10"], 4: ["c9"], 5: ["c37"], 6: ["c1", "c22"], 7: ["c15", "c16"], 8: ["c18"], 9: ["c19", "c1"],
+             11: ["c20"], 12: ["c20"], 13: ["c21"], 14: ["c21"], 15: ["c20", "c21"], 17: ["c22", "c42"], 18: ["c22"],
+             19: ["c23"], 20: ["c20", "c21"], 21: ["c22", "c2"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
- (1, 0, "macro-closeup", "close", "eye", "night-kitchen-table-dotty", "low-angle-heroic", "centered-hero-lowerthird", "push-in-only", "single-organic-hero", "", "", "Very clear",
-  "Dotty peers at her fine print through a brass magnifier on a night kitchen table, snaps to camera and hides her third row under her paperclip arm; an odometer rolls to 8,939 as test sheets flutter from a propped phone, and a STATE banknote brick yawns, snug"),
- (2, 3, "two-up", "wide", "eye", "kitchen-table-phone-and-scale", "eye-level-immersive", "fullbleed-split", "horizontal-traverse", "dual-subject", "match-action", "build", "The photos",
-  "An applicant at the propped phone, a face frame clicking shut, random photo cards popping out like toast and dropping into a brass two-pan scale with a dashed VENDOR NOT YET CHOSEN tag, while a bare measuring stick slides in to help and gets bumped out"),
- (3, 4, "push-detail", "insert", "low", "dotty-rows-stamp-robot", "macro-closeup", "centered-hero-lowerthird", "vertical-descent", "single-organic-hero", "hard-cut", "carry", "The penalty",
-  "Low and close on Dotty's rows: the stamp robot stamps WARNING, the row puffs into a cushion under the applicant's chair, then the robot winds up and slams AUTOMATIC FAIL"),
- (4, 7, "data-panel", "medium", "eye", "growth-stick-vs-split", "eye-level-immersive", "fullbleed-split", "push-in-only", "dual-subject", "graphic-match", "match", "How accurate",
-  "Silence and a snap-zoom onto two growth sticks split by a hard seam, one inked WARNING and AUTOMATIC FAIL, the bare one beside it with no marks"),
- (5, 8, "subject-portrait", "close", "high", "kitchen-table-folder-reveal", "top-down-map", "stacked-layers", "vertical-rise", "structure-as-subject", "hard-cut", "travel", "The blank row",
-  "The signature: a folder riffles to 35 pages under the magnifier, which shows its empty glass, then Dotty lifts her arm off her third row, ACCURACY with only a blinking cursor, and her fourth row slides in with YES and NO dashed and unticked"),
- (6, 10, "alt-vantage", "medium", "low", "night-kitchen-button", "low-angle-heroic", "stacked-layers", "radial-emanate", "single-organic-hero", "match-action", "match", "Clear and silent",
-  "The stamped rows glow under the robot's pat, the bare stick stands beside the blank row and shrugs, and Dotty raises the magnifier back to her fine print in the frame-1 pose"),
+ (1, 0, "wide-establish", "medium", "high", "pendant-cone-table-dotty", "eye-level-immersive", "single-object-void", "push-in-only", "single-organic-hero", "", "", "Very clear",
+  "From above, Dotty stands alone in the pendant's hard cone with her two inked rows lit and two rows past the pool's edge in the dark, raises her magnifier, and the camera pushes through it; inside the lens the bid's header, its tally rolling through 7,191 to 8,939 and a STATE brick keeping its drawer shut, then the lens drifts past the pool's edge and a cursor blinks once in the dark"),
+ (2, 3, "macro-closeup", "close", "overhead", "inside-lens-requirements-page", "macro-closeup", "hud-instrument-frame", "scroll-data", "structure-as-subject", "map-travel", "travel", "The photos",
+  "The lens travels on down the same page to the bid's requirements, drawn in pencil line-art as what the bid requires: a sketched applicant at a laptop, a face frame clicking shut, photo cards popping out like toast and a drawn two-pan scale weighing them, VENDOR NOT YET CHOSEN"),
+ (3, 4, "push-detail", "insert", "low", "inside-lens-penalty-rows", "cross-section-cutaway", "stacked-layers", "vertical-descent", "single-organic-hero", "carried-element", "carry", "The penalty",
+  "The sketched applicant is carried from the requirements diagram into the world of Dotty's first lit row: a folded warning note, a cushion of softened ink under the applicant, then down to row two where the ink gathers into a heavy drop and slams AUTOMATIC FAIL across the sketched test sheet"),
+ (4, 7, "two-up", "wide", "ground", "tabletop-diagonal-sticks-pool-edge", "eye-level-immersive", "stacked-layers", "push-in-only", "instrument-as-subject", "graphic-match", "match",
+  "How accurate",
+  "Silence, then from table height a low diagonal: the tomato AUTOMATIC FAIL bar rhymes with the top inked mark on a measuring stick in the lamp's pool, and focus racks back past the pool's edge to a bare slate stick standing in the dark"),
+ (5, 8, "map-territory", "extreme-wide", "overhead", "fanned-bid-pages-table", "top-down-map", "grid-modular", "vertical-rise", "multiplicity-swarm", "assemble", "build", "The blank row",
+  "The signature: the bid's 35 pages fan out across the whole table as the camera rises, the lens sweeping every page under the lamp without finding an accuracy row, then sliding off the pool into the dark onto Dotty's third row, ACCURACY with only a silver cursor lighting her face, and her fourth row fading up with YES and NO dashed and unticked"),
+ (6, 10, "alt-vantage", "medium", "high", "pendant-cone-button", "eye-level-immersive", "single-object-void", "radial-emanate", "single-organic-hero", "match-action", "match", "Clear and silent",
+  "The lens pull-back from the dark row completes as Dotty's magnifier coming back up: the pool brightens on her two inked rows, the ACCURACY row stays dark and blinking with the bare stick beside it, and she raises the glass to her top rows in the frame-1 pose"),
 ]
 
-AMBIENT = {1: "kitchen room tone, a fridge hum, snow ticking on the glass", 2: "kitchen room tone, the phone's faint hum", 3: "kitchen room tone",
-           4: "silence, then a held room tone", 5: "kitchen room tone, paper hush", 6: "kitchen room tone, snow ticking on the glass"}
-CENTER = {1: "DOTTY at x600 y860 on the table", 2: "the applicant at x330 y860 and the scale at x760 y980", 3: "Dotty's rows at x540 y820",
-          4: "the seam at x540, the sticks at x330 and x750 y860", 5: "Dotty's third row at x540 y820 and the folder at x330 y1100", 6: "DOTTY at x600 y860 and the stick at x330 y900"}
+AMBIENT = {1: "kitchen room tone and the pendant's faint electrical hum", 2: "room tone and a pencil-page hush", 3: "room tone",
+           4: "silence, then a held room tone", 5: "room tone and a paper hush", 6: "kitchen room tone and the pendant's hum"}
+CENTER = {1: "DOTTY at x540 y860 in the lamp's cone", 2: "the drawn scale and laptop at x540 y880 inside the lens ring", 3: "Dotty's lit rows at x540 y840 inside the lens ring",
+          4: "the near stick at x420 y980 and the dark stick at x640 y760 on the diagonal", 5: "the fanned pages at x540 y900, then Dotty's third row at x540 y860",
+          6: "DOTTY at x540 y860 in the lamp's cone"}
 HERO = {
- 1: ("Dotty + magnifier + odometer + phone + STATE brick + kitchen window", "primary Dotty 55%, secondary the odometer and phone 25%, tertiary the window 20%"),
- 2: ("applicant + phone + photo cards + brass scale + dashed tag + bare stick", "primary the scale and cards 45%, secondary the applicant 35%, tertiary the stick 20%"),
- 3: ("Dotty's rows + stamp robot + cushion + applicant", "primary the rows 50%, secondary the robot 30%, tertiary the cushion 20%"),
- 4: ("inked growth stick + bare growth stick + pencil + seam", "primary the bare stick 45%, secondary the inked stick 40%, tertiary the pencil 15%"),
- 5: ("Dotty + blank ACCURACY row + cursor + folder + magnifier + review row", "primary Dotty's blank row 55%, secondary the folder 25%, tertiary the review row 20%"),
- 6: ("Dotty + stamped rows + stamp robot + bare stick + magnifier", "primary Dotty 50%, secondary the stick 30%, tertiary the robot 20%"),
+ 1: ("Dotty + magnifier + lamp cone + digit wheels + STATE brick", "primary Dotty 60%, secondary the lens and its contents 30%, tertiary the dark rows 10%"),
+ 2: ("lens ring + line-art applicant + laptop + photo cards + drawn scale", "primary the drawn scale and cards 50%, secondary the sketched applicant 35%, tertiary the lens ring 15%"),
+ 3: ("Dotty's lit rows + warning note + ink cushion + ink drop + sketched applicant", "primary the rows and the ink 55%, secondary the sketched applicant 30%, tertiary the lens ring 15%"),
+ 4: ("inked measuring stick + bare slate stick + lamp pool edge", "primary the bare stick in the dark 45%, secondary the inked stick 45%, tertiary the pool edge 10%"),
+ 5: ("35 fanned pages + lens + Dotty's dark ACCURACY row + cursor + review row", "primary the dark ACCURACY row 55%, secondary the fanned pages 30%, tertiary the review row 15%"),
+ 6: ("Dotty + inked rows + dark row + bare stick + magnifier", "primary Dotty 60%, secondary the dark row 25%, tertiary the stick 15%"),
 }
-PARTS = {1: 48, 2: 44, 3: 42, 4: 36, 5: 46, 6: 46}
-KICKS = (15,)
-CAMERA = {1: "craneDown+dollyThrough", 2: "truckAcross", 3: "riseWith", 4: "dollyThrough", 5: "orbitReveal", 6: "dollyThrough"}
+PARTS = {1: 46, 2: 44, 3: 44, 4: 36, 5: 48, 6: 44}
+KICKS = (14,)
+CAMERA = {1: "craneDown+dollyThrough", 2: "craneDown", 3: "dollyThrough", 4: "dollyThrough", 5: "riseWith+dollyThrough", 6: "riseWith"}
 
-PALETTE = ("Night indoors: a black pane #0B1914 with moonlit flakes #DCE3EA, birch planks #A68C68, a navy checked oilcloth #2B3170 on ivory #EDE6D3, "
-           "Dotty's cream paper #FFFDF4, polished gold-metal instruments #C9A04A, tomato color #D9482B only on the penalty, cyan #6FE3D2 only on the blank")
+PALETTE = ("One hard pendant cone in a dark room: umber dark #2A1E16 past the pool, a drawn linen blind #8A7A62, a walnut table #6B4A30, "
+           "mustard check on ivory oilcloth #C99A2E on #EDE6D3, Dotty's cream paper #FFFDF4, a gunmetal magnifier #5B6168, tomato type #D9482B only on the penalty, "
+           "slate #3E4A57 only on the blank, a silver cursor #E8ECF0 in a recessed field #1C2127")
 
 
 def BOARD_HEAD(b_at, end, ad, tr):
@@ -129,46 +136,52 @@ def BOARD_HEAD(b_at, end, ad, tr):
                     "The State's bid counts 8,939 online tests in 2025, up from 7,191 in 2024, and the system comes at no cost to the State. The bid requires home applicants' "
                     "Control Image Capture, then random photos during the test, compared automatically to catch a change in who's taking the test. The first change is a warning "
                     "and the applicant is told a second infraction means automatic failure. In its 35 pages the bid sets no accuracy standard for the face matching and doesn't say "
-                    "whether a person reviews a flag. Bids are due December 29th and no vendor has been chosen. Drawn as DOTTY, the shelf's paper form with a face, on a night "
-                    "kitchen table: her penalty rows get stamped, her ACCURACY row is hidden under her arm until it's revealed blank. Says automated face matching only, "
-                    "never AI or facial recognition, never new, never inaccurate, never that nobody reviews."),
+                    "whether a person reviews a flag. Bids are due December 29th and no vendor has been chosen. Drawn as DOTTY, the shelf's paper form with a face, standing in "
+                    "one hard pendant cone: the light reaches her two penalty rows and stops short of the rows below, and the camera reads the bid through her own magnifier, "
+                    "row by row, until the lens slides past the light onto an ACCURACY row lit only by a blinking cursor. The requirements are drawn on the bid's page as line-art, "
+                    "what the bid requires, never a running system. Says automated face matching only, never AI or facial recognition, never new, never inaccurate, "
+                    "never that nobody reviews, and the dark row is absence, never concealment."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end, 2),
-        "fingerprint": {"pov": "low-angle-heroic", "motion_vector": "push-in-only", "hero_treatment": "single-organic-hero", "layout": "centered-hero-lowerthird",
-                        "register": "a-paper-form-hiding-one-row-on-a-night-kitchen-table", "palette": PALETTE, "camera_strategy": "window-crane-to-table-then-truck-then-snap-push-then-orbit",
-                        "light_story": "a warm pendant pool on a night kitchen table, moonlit snow behind the glass, tomato ink for the penalty and one cyan blink for the blank",
-                        "metaphor": "the bid as a paper form that is proud of its stamped penalty rows and hides its blank accuracy row; the missing standard as a bare measuring stick beside an inked one"},
+        "fingerprint": {"pov": "eye-level-immersive", "motion_vector": "push-in-only", "hero_treatment": "single-organic-hero", "layout": "single-object-void",
+                        "register": "reading-a-paper-form-through-its-own-magnifier-in-one-lamp-cone", "palette": PALETTE,
+                        "camera_strategy": "high-crane-into-a-hand-lens-then-the-lens-as-the-frame-then-table-height-rack-then-overhead-rise",
+                        "light_story": "one hard pendant cone that lights only what the bid spells out; everything the bid leaves blank sits past the pool's edge, lit only by a cursor",
+                        "metaphor": "the bid as a paper form whose penalty rows sit in the lamp's light and whose accuracy row sits past the light's edge, read through her own magnifier"},
         "signature_shot": 5,
         "palette": PALETTE,
-        "divergence_note": ("Against the last films: 12-17 a kraft two-faced price tag in a harbor store window at apricot dusk with violet what-if machinery; 12-16 a blue polar-noon "
-                            "North Slope tundra with one crimson lamp on a desk phone; 12-12 a white snowy harbor dock in manila and orange. This film is full night indoors at a "
-                            "kitchen table, ivory paper on indigo oilcloth, brass instruments, tomato ink and one cyan cursor, a low heroic open and an overhead reveal. Honest overlap: "
-                            "12-17 also lived under a warm pendant indoors; this one is night with no daylight in the window and a paper hero, not kraft."),
+        "divergence_note": ("Against the last films: 12-17 a kraft two-faced price tag in a harbor store window at apricot dusk with violet what-if machinery and a window rim; "
+                            "12-16 a blue polar-noon North Slope tundra with one crimson lamp on a desk phone; 12-12 a white snowy harbor dock in manila and orange. "
+                            "This film drops the stamp, the dashed tag, the pencil that won't write and the centre seam those films leaned on. The camera is the hero's own "
+                            "magnifier: most of the film is read through a circular lens ring, the requirements are pencil line-art on the bid's page, and one hard pendant "
+                            "cone in an otherwise dark room carries the thesis (lit means spelled out, dark means left blank). Mustard and ivory oilcloth, umber dark, "
+                            "gunmetal, slate and a silver cursor; no indigo, no aqua, no window light, no daylight."),
         "treatment": {"title": "The Blank Row", "summary": ad["treatment"], "judge_reasoning": " ".join(tr[4:6])},
         "angle": json.loads((OUT / "angle.json").read_text()),
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
         "hook": {"pattern": "in-medias-res", "arm": "tease",
-                 "frame1": "Dotty the paper form already peering through a brass magnifier at her own fine print on a night kitchen table, snow at the window, her paperclip arm hovering near her third row, the headline burned in",
-                 "headline": "PENALTY SPELLED OUT. ACCURACY LINE LEFT BLANK.", "name": "Alaska DMV", "motion_by_s": 0.2,
-                 "loopback": "The last beat ends with Dotty raising the magnifier back to her fine print in the frame-1 pose, so the loop reads as one motion."},
-        "open_loop": {"plant_t": round(b_at(2) + 0.2, 3), "pay_t": b_at(24), "plant_glow_s": 0.5, "plant_sfx": "snap",
-                      "what": "The hook says the bid is very clear on one thing while Dotty's arm hides a row; the penalty half is stamped in the middle, the hidden row is revealed blank at the reveal, and the button says clear on the penalty, silent on the error over the frame-1 pose"},
-        "throughline": {"object": "the bare measuring stick", "lands_in_button": "stands beside the blank ACCURACY row and shrugs",
+                 "frame1": "From above, Dotty the paper form alone in a pendant lamp's hard cone on a mustard and ivory oilcloth, already raising a gunmetal magnifier to her two lit tomato rows while her two lower rows sit past the pool's edge in the dark, the headline burned in",
+                 "headline": "YOUR PENALTY IS SPELLED OUT. ONE ROW ISN'T.", "name": "Alaska DMV", "motion_by_s": 0.2,
+                 "loopback": "The last beat ends with Dotty raising the magnifier back to her top rows in the frame-1 pose, so the loop reads as one motion."},
+        "open_loop": {"plant_t": b_at(6), "pay_t": b_at(18), "plant_glow_s": 0.5, "plant_sfx": "swoosh",
+                      "what": "The hook says one row isn't spelled out; the lens passes a cursor blinking once in the dark at the pool's edge, reads the penalty rows in the light, and finally slides into the dark onto the ACCURACY row, which the button names as silent on the error"},
+        "throughline": {"object": "the bare slate measuring stick", "lands_in_button": "stands in the dark beside the dark ACCURACY row as Dotty returns to the frame-1 pose",
                         "states": [
-                            {"at_s": b_at(11), "state": "T0 slides in to help and gets bumped out"},
-                            {"at_s": b_at(16), "state": "T1 lands beside its inked twin with nothing on its face"},
-                            {"at_s": b_at(24), "state": "T2 stands beside the blank row and shrugs"}]},
+                            {"at_s": b_at(6), "state": "T0 leans unnoticed in the dark past the pool's edge"},
+                            {"at_s": b_at(15), "state": "T1 the focus racks to it standing in the dark behind its inked twin"},
+                            {"at_s": b_at(21), "state": "T2 still in the dark beside the blank row while the lit rows glow"}]},
         "reveals": [
-            {"t": b_at(16), "type": "build-on", "what": "the pencil inks the penalty onto one stick tick by tick while the bare twin stays empty, the comparison made physical", "hold_s": 0.6},
-            {"t": b_at(20), "type": "build-on", "what": "Dotty's arm lifts off the hidden row and the blank ACCURACY row with its cursor is the reveal", "hold_s": 0.7}],
+            {"t": b_at(17), "type": "scale-pullback", "what": "the camera rises as the bid's 35 pages fan across the whole table and the lens sweeps every one without finding an accuracy row", "hold_s": 0.6},
+            {"t": b_at(18), "type": "build-on", "what": "the lens slides off the light into the dark and the ACCURACY row, lit only by its cursor, is the reveal", "hold_s": 0.8}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 1, "offset": 0.0, "level": 1.05}, {"line": 2, "offset": 0.0, "level": 0.95},
             {"line": 3, "offset": 0.0, "level": 1.0}, {"line": 4, "offset": 0.0, "level": 1.0}, {"line": 5, "offset": 0.0, "level": 0.9}, {"line": 6, "offset": 0.0, "level": 1.05},
-            {"at_s": round(b_at(16) - 0.4, 3), "level": 0.0}, {"at_s": round(b_at(18), 3), "level": 0.8},
-            {"line": 9, "offset": 0.0, "level": 0.85}, {"line": 10, "offset": 0.0, "level": 1.0}, {"line": 11, "offset": 0.0, "level": 0.9},
+            {"at_s": round(b_at(15) - 0.4, 3), "level": 0.0}, {"at_s": round(b_at(17), 3), "level": 0.8},
+            {"at_s": round(b_at(18) - 0.5, 3), "level": 0.8}, {"at_s": round(b_at(18) - 0.35, 3), "level": 0.0},
+            {"line": 9, "offset": 0.0, "level": 0.6}, {"line": 10, "offset": 0.0, "level": 1.0}, {"line": 11, "offset": 0.0, "level": 0.9},
             {"from_end": 0.25, "level": 0.0}],
             "ambience": "room",
-            "build_steps": 3, "dip_at": round(b_at(16) - 0.6, 3), "riser_at": round(b_at(15), 3), "silence_at": round(b_at(16) - 0.4, 3),
-            "payoff_at": b_at(20), "button_pattern": "callback", "interrupt_at": b_at(16), "extra_dips": []},
+            "build_steps": 3, "dip_at": round(b_at(15) - 0.6, 3), "riser_at": round(b_at(13), 3), "silence_at": round(b_at(18) - 0.35, 3),
+            "payoff_at": b_at(18), "button_pattern": "callback", "interrupt_at": b_at(15), "extra_dips": []},
     }
 
 
