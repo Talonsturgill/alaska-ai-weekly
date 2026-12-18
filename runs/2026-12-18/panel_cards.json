@@ -1,0 +1,187 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.2,
+   "Color & grade": 7.6,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 7.0,
+   "Writing & post quality": 8.0
+  },
+  "weighted_total": 7.4,
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "0.0-2.0s",
+    "axis": "Motion & animation craft",
+    "element": "Dotty is held almost still under the opening plate 'YOUR PENALTY IS SPELLED OUT. ONE ROW ISN'T.' (strip dotty_a_proud_ivory_paper_form_with_1, 9.7% changed, most of it the lamp flicker). The hero gets no breath or weight shift in the hook second.",
+    "fix": "Give Dotty a breath and lean cycle from frame 0, and have her raise the magnifier into frame before the 1.99s push, so the hook opens on a performance instead of a pose."
+   },
+   {
+    "t": "28.0-30.7s",
+    "axis": "Motion & animation craft",
+    "element": "Measuring-sticks shot: the only movement for about 2.7s is the PENALTY plate fading in and the AUTOMATIC FAIL tag appearing (7.3% and 11.3% changed). The dark blank stick never moves. The 0.70s VO gap at 30.6 sits on this static frame.",
+    "fix": "Make the blank stick do something: rise into the pool, or let a cursor blink along its empty face. Ease the tags onto the tan stick with overshoot instead of popping them in."
+   },
+   {
+    "t": "2.0s",
+    "axis": "Composition & staging",
+    "element": "The caption box covers Dotty's lower body and cuts through her fourth-row label 'PERSON REVIEWS A FLAG', which shows as a clipped fragment above the box.",
+    "fix": "Lift Dotty and the magnifier about 120px in the opening shot, or drop that row label out of the hook frames, so no half-drawn type sits on the caption box's edge."
+   },
+   {
+    "t": "42.0-54.0s (credits)",
+    "axis": "Typography & captions",
+    "element": "The 'BIDS DUE DECEMBER 29TH' plate ghosts through the bottom of the credits panel, under the LICENSED UNDER CC BY 4.0 line. The credits stay readable and complete, but faint type sits under type.",
+    "fix": "Fade the deadline plate out before the credits panel lands, or make the panel fully opaque."
+   },
+   {
+    "t": "12.5s",
+    "axis": "Illustration craft & detail",
+    "element": "The 'PAST THE LAMP'S EDGE' frame is a mostly flat dark-brown sheet with one ACCURACY bar inside the lens. It carries less form shading and material than the cover-sheet and page-13 frames around it.",
+    "fix": "Add the paper's edge curl, a faint ruled texture and a rim of lamp spill on the sheet, so the dark stays designed and doesn't read as an empty fill."
+   },
+   {
+    "t": "whole film",
+    "axis": "Alaska authenticity & cultural respect",
+    "element": "Outside the 'STATE OF ALASKA \u00b7 DMV' header the world is a generic office desk. Nothing places it in Alaska.",
+    "fix": "Add one quiet Alaskan cue to the desk set, like a frosted window or an AK plate-shaped paperweight, with no Native iconography."
+   }
+  ],
+  "hard_blockers": [],
+  "best_frame": "f027.3.jpg: the AUTOMATIC FAIL bar slams across the sketched applicant's sheet inside the gunmetal lens, with tomato ink spatter on the desk below. One read gives the whole penalty, it's the most kinetic and best-lit frame in the film, and a stranger scrolling past sees a verdict being stamped.",
+  "one_sentence_fix": "Put real performance on the held beats: give Dotty a breath and lean idle in the 0-2s hook and the 34-41s close, and animate the blank measuring stick at 28-30.7s. That would lift Motion, Hook and Sync together, and the rest of the film already clears the bar."
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.6,
+   "Motion & animation craft": 7.1,
+   "Composition & staging": 7.4,
+   "Color & grade": 7.8,
+   "Typography & captions": 7.6,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.6,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 7.0,
+   "Writing & post quality": 8.0
+  },
+  "weighted_total": 7.51,
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "26.0s",
+    "axis": "Typography & captions",
+    "element": "the tomato ink drop hangs over the 'IL' of the AUTOMATIC FAIL plate in f026.0.jpg, so the hero word reads 'FA_L' for a few frames before the slam",
+    "fix": "start the drop below the plate's bottom edge, or hold it behind the plate until it clears the type"
+   },
+   {
+    "t": "28.0-30.2s",
+    "axis": "Motion & animation craft",
+    "element": "the two measuring sticks: once the AUTOMATIC FAIL tab lands (frame 3 of the action strip) the ruler and the dark blank stick hold still for about 1.5 s (11.3% change over the whole beat, 7.3% in the centred strip)",
+    "fix": "give the blank stick a slow rise or tilt toward the ruler under 'How accurate does that matching have to be?', or put a breathing glow on its empty face so the question beat stays alive"
+   },
+   {
+    "t": "36.9-38.8s",
+    "axis": "Motion & animation craft",
+    "element": "Dotty is held during the fourth-row beat. Across filmstrip_dotty_s_fourth_row_18.jpg her arms, face and stance barely move, and only the magnifier and the YES/NO row change (10.9%)",
+    "fix": "add a weight shift and a blink, plus a small arm gesture toward the YES/NO row, so the character performs instead of sitting under a camera move"
+   },
+   {
+    "t": "42.0-54.0s",
+    "axis": "Typography & captions",
+    "element": "credits card: the 'BIDS DUE DECEMBER 29TH' plate shows through the translucent credits band behind the MacLeod 'LICENSED UNDER CC BY 4.0' line (f050.0.jpg), which gives a faint type-on-type ghost. The credits are otherwise readable and complete: brand, URL, three sources and the composer credit",
+    "fix": "fade the deadline plate out before the credits band comes up, or make the band fully opaque"
+   },
+   {
+    "t": "0.0-2.0s",
+    "axis": "Hook & retention",
+    "element": "the open is a held character with a mostly blank lens, and the first hard number (8,939) doesn't arrive until 4.9 s",
+    "fix": "push into the lens by about 1.0 s, or let the digit wheels tick in the lens on frame 0 so a number lands inside the first two seconds"
+   },
+   {
+    "t": "22.9s",
+    "axis": "Writing & post quality",
+    "element": "VO/caption 'That's fair, room for error.' is the film's own opinion inside a factual sequence, and 'Second, you're told, automatic failure.' reads awkwardly with its two commas",
+    "fix": "attribute or soften it ('A warning leaves room for error.') and tighten the next line to 'A second means automatic failure, you're told.'"
+   }
+  ],
+  "hard_blockers": [],
+  "best_frame": "f012.5.jpg: the magnifier ring fills the frame and holds an ACCURACY bar with one lonely cursor, out past the lamp's edge. A stranger gets the whole story (a blank where a standard should be) from one image with no words needed, and the dark row reads as absence, not concealment.",
+  "one_sentence_fix": "Bring the first number into the opening two seconds (digit wheels already turning in the lens as Dotty raises the magnifier), since the hook is the axis where a scroll-past costs the most."
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 8,
+   "Illustration craft & detail": 7.5,
+   "Motion & animation craft": 7,
+   "Composition & staging": 8,
+   "Color & grade": 8,
+   "Typography & captions": 8,
+   "Sound design & mix": 7.5,
+   "VO\u2013illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.8,
+   "Alaska authenticity & cultural respect": 7.5,
+   "Writing & post quality": 8
+  },
+  "weighted_total": 7.76,
+  "ship": true,
+  "concrete_defects": [
+   {
+    "t": "39.1s",
+    "axis": "Motion & animation craft",
+    "element": "Dotty in the closing pull-back (filmstrip_dotty_s_two_inked_rows_19, 6.2% changed). Across all 8 frames she holds the same pose with no breath or weight shift. Only the lamp cone and the camera move.",
+    "fix": "Give Dotty a 2-3 px breath scale and a slow paperclip-arm settle on the magnifier through 38.9-41.8s, so the held figure in the payoff shot is alive."
+   },
+   {
+    "t": "28.0-30.2s",
+    "axis": "Motion & animation craft",
+    "element": "Two measuring sticks (action strip 11.3% changed). The AUTOMATIC FAIL and WARNING tags and the PENALTY plate slide in, but the dark ACCURACY stick never moves. It stays an inert slab, so the beat reads as labels arriving on a still.",
+    "fix": "Make the blank stick do the comparison: for example, a slow empty rise or a tick-mark search that finds nothing, eased with a settle, landing on 'have to be?'."
+   },
+   {
+    "t": "30.0s",
+    "axis": "Illustration craft & detail",
+    "element": "Right-hand dark measuring stick. A thin detached white vertical line runs beside its left edge (x\u2248705, y 450-1030), and the slab is a flat unshaded fill with no rim, wood or metal cue, next to a shaded, ticked ruler.",
+    "fix": "Remove the stray line, or attach it as a true rim light on the stick's edge. Add a key/fill gradient and a contact shadow so the stick matches the finish of the ruler beside it."
+   },
+   {
+    "t": "38.0s",
+    "axis": "Composition & staging",
+    "element": "The plate 'PERSON REVIEWS A FLAG \u00b7 THE BID DOESN'T SAY' sits over Dotty's lower body and feet, and the open caption sits directly under it. That puts two dark bands stacked on the hero, and her feet are covered.",
+    "fix": "Move the plate up into the empty top third, or shrink Dotty about 8% and raise her so both feet clear the plate and caption band."
+   },
+   {
+    "t": "2.0s",
+    "axis": "Composition & staging",
+    "element": "Opening still. The caption box overlaps Dotty's fourth row. The fragment 'PERSON REVIEWS A FLAG' peeks out as a half-cut line above the caption.",
+    "fix": "Lift Dotty about 60 px, or let the fourth row sit fully past the pool's edge in darkness above the caption band, so no half-cut label shows."
+   },
+   {
+    "t": "12.5s",
+    "axis": "VO\u2013illustration sync & entertainment",
+    "element": "The 'PAST THE LAMP'S EDGE' lens beat plays under a 0.68 s VO gap at 12.34s. The empty ACCURACY slot is a strong idea, but it passes with no line on it.",
+    "fix": "Hold the dark ACCURACY slot 0.3 s longer, with a tick SFX on the cursor blink, so the setup registers before page 13 snaps up."
+   }
+  ],
+  "hard_blockers": [],
+  "best_frame": "f038.0.jpg. Dotty fills the frame with a worried brow over the radial fan of the bid's 35 pages. The magnifier rests on the empty ACCURACY bar, and the PERSON REVIEWS A FLAG YES/NO toggle has neither option chosen. A stranger reads the whole story in one image: the penalties are filled in in red, and the safeguards are blank.",
+  "one_sentence_fix": "Give the held figures in the closing beats real idle life (Dotty's breath and arm settle at 38.9-41.8s) and make the blank ACCURACY stick at 28-30s perform its empty measurement, since the static payoff is now the main thing holding Motion and Entertainment at 7-7.5."
+ },
+ "named_open_defects": [
+  "S5 28.0-30.7s measuring sticks hold, rack and creep onto the bare ACCURACY stick don't read (all three seats, flow-critic)",
+  "Credits card 42-54s, BIDS DUE DECEMBER 29TH plate ghosts through the translucent band (j1, j2)",
+  "Hook 2.0s caption box clips Dotty's fourth-row label (j1, j3)",
+  "Dotty held with little idle life at 0-2s and 36.9-41.8s (j1, j2, j3)",
+  "Two ink taps at 27.97 and 28.27s have no sfx event (flow-critic)",
+  "S2 12.5s ACCURACY label legible early in the lens plant (flow-critic, j3 VO gap)",
+  "No Alaska cue in the set beyond the DMV header (j1)"
+ ],
+ "round": 3,
+ "median": 7.51
+}
