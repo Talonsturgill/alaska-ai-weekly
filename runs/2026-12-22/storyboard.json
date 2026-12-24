@@ -1075,15 +1075,15 @@
       "offset": 0.0,
       "vo": "Neither trial was run in Alaska, so this practice's number isn't measured yet.",
       "phrase": "Neither trial was run",
-      "shows": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers) fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left, a plate reads NEITHER TRIAL RAN IN ALASKA",
+      "shows": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers) fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left, a plate reads TRIALS \u00b7 WI \u00b7 IL",
       "sfx": "swoosh",
-      "means": "neither trial ran in alaska",
+      "means": "trials \u00b7 wi \u00b7 il",
       "rehook": "",
       "draw": {
         "subject": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers)",
         "action": "fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left",
         "emotion": "awed",
-        "annotation": "NEITHER TRIAL RAN IN ALASKA"
+        "annotation": "TRIALS \u00b7 WI \u00b7 IL"
       },
       "plate_at": "lower-third",
       "claims": [
@@ -1091,7 +1091,7 @@
         "e4"
       ],
       "choreo": {
-        "primary": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers) fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left, a plate reads NEITHER TRIAL RAN IN ALASKA",
+        "primary": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers) fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left, a plate reads TRIALS \u00b7 WI \u00b7 IL",
         "reaction": "two small blank trial pins thump into the snow far outside the outline's edge, neither inside Alaska, and Hark, tiny and passive at the foot of the stick, only looks up",
         "ambient": "late-morning December wind over open snow"
       },
@@ -1111,13 +1111,13 @@
       "offset": 0.91,
       "vo": "Neither trial was run in Alaska, so this practice's number isn't measured yet.",
       "phrase": "run in Alaska, so",
-      "shows": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds, a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
+      "shows": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, alone in its pocket (panel round 2 cut the NEITHER TRIAL plate, the caption carries those words), a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
       "sfx": "ping",
       "means": "limited broadband and satellite capacity \u00b7 per the state",
       "rehook": "",
       "draw": {
         "subject": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them",
-        "action": "turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds",
+        "action": "turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, alone in its pocket (panel round 2 cut the NEITHER TRIAL plate, the caption carries those words)",
         "emotion": "uneasy",
         "annotation": "LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE"
       },
@@ -1126,7 +1126,7 @@
         "e15"
       ],
       "choreo": {
-        "primary": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds, a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
+        "primary": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, alone in its pocket (panel round 2 cut the NEITHER TRIAL plate, the caption carries those words), a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
         "reaction": "the card swings once and is off the pole by the comma after Alaska, before this practice is named",
         "ambient": "late-morning December wind over open snow"
       },

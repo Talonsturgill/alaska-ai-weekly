@@ -55,10 +55,11 @@ const SVG: React.FC<{children: React.ReactNode}> = ({children}) => (
 );
 
 /** THE PLATE: pale lilac card, plum-black type, one weight, sized to its string by arithmetic. rule = a magenta or lime underline. */
-const Plate: React.FC<{text?: string; displayLines?: string[]; x?: number; y: number; size?: number; p?: number; maxW?: number; rule?: string; small?: string}> =
-({text, displayLines, x = 540, y, size = 34, p = 1, maxW = 1020, rule, small}) => {
+const Plate: React.FC<{text?: string; displayLines?: string[]; x?: number; y: number; size?: number; p?: number; maxW?: number; rule?: string; small?: string; smallPx?: number}> =
+({text, displayLines, x = 540, y, size = 34, p = 1, maxW = 1020, rule, small, smallPx}) => {
   const ls = displayLines ?? [text ?? ''];
-  const smallSize = Math.round(size * 0.62);
+  // round 2: the sub-credits at 0.62x read as texture at phone size, so a load-bearing subline sets its own px (22 or more)
+  const smallSize = smallPx ?? Math.round(size * 0.62);
   const w = Math.min(maxW, Math.max(...ls.map((l) => monoW(l, size)), small ? monoW(small, smallSize) : 0) + 56);
   const h = ls.length * (size + 16) + 14 + (small ? smallSize + 12 : 0);
   const yy = Math.min(y, CAP_GUARD - h / 2);
@@ -581,21 +582,29 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const k3 = b(3), k4 = b(4), k5 = b(5);
   // the tallest rockets up: already in flight on frame 0, lands with a squash
-  const rise = interpolate(f, [0, 9, 13, 18], [0.55, 1.06, 0.97, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
+  // round 2 (hook): the rise has to BE the first second, not a few pixels. It starts low on frame 0, stretches up through
+  // frame 10, overshoots, squashes on landing and the short ranks lean back from it
+  const rise = interpolate(f, [0, 10, 14, 19], [0.36, 1.1, 0.95, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
   const tallH = 420 * rise;
-  const blur = f < 10 ? 1 - f / 10 : 0;
-  const sq = Math.max(0, settle(f, 9, 1, 4));
+  const blur = f < 11 ? 1 - f / 11 : 0;
+  const sq = f < 10 ? -0.9 * Math.sin((f / 10) * Math.PI) : Math.max(0, settle(f, 10, 1.2, 4));
+  // the ear tips peek over the top edge for half a second around 1.5 s and duck back: the gag is planted inside 2 s
+  const peek = interpolate(f, [38, 44, 54, 60], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)}) * (f < k3 ? 1 : 0);
   // the ears pop on 'comes' with a boing; never above y575 at max overshoot
   const pop = ease(f, k3, 14);
-  const stalk = 266 * pop + 10 * settle(f, k3 + 8, 1, 5);
+  const stalk = 266 * pop + 10 * settle(f, k3 + 8, 1, 5) + 250 * peek + 6 * peek * Math.sin(f / 2.5);
   // the stamp (panel round 1: the old ease-in-out kept it above the frame until about 7.5 s, so the whoosh played over
   // nothing): it DROPS into frame on the whoosh, in view by k4 + 6, hangs swaying and sinking over the tall check while
   // the ears track it, then slams on 'preliminary'
+  // round 2: no constant slow float. It drops in on the whoosh and HOLDS high, swaying, then winds up (a small lift) and
+  // comes down fast on 'preliminary'
   const enter = interpolate(f, [k4, k4 + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.4))});
-  const desc = easeIO(f, k4 + 10, Math.max(8, k5 - k4 - 16));
-  const drop = interpolate(f, [k5 - 6, k5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
-  const stampY = f < k4 ? -260 : lerp(lerp(lerp(-260, 330, enter), 440, desc), 660, drop);
-  const sway = f < k5 - 6 ? 7 * Math.sin((f - k4) / 6) * (1 - 0.6 * desc) : 0;
+  const desc = easeIO(f, k4 + 10, Math.max(8, k5 - k4 - 24));
+  const windup = easeIO(f, k5 - 15, 8);
+  const drop = interpolate(f, [k5 - 7, k5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  const stampY = f < k4 ? -260 : lerp(lerp(lerp(-260, 300, enter), 330, desc) - 55 * windup, 660, drop);
+  const sway = f < k5 - 7 ? 7 * Math.sin((f - k4) / 6) * (1 - 0.7 * windup) : 0;
+  const near = interpolate(f, [k5 - 4, k5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const landed = f >= k5;
   const stampSq = landed ? Math.max(0, settle(f, k5, 1, 4)) : 0;
   const print = easeIO(f, k5 + 10, 14);
@@ -616,13 +625,16 @@ const S1: React.FC<SceneProps> = ({p}) => {
       <SVG>
         <ExamRoomBG f={f} window="side" counterY={1080} id="s1room" />
         <LedgerFloor f={f} hi={ease(f, k5, 12)} tick={ease(f, k5 + 10, 10)} />
-        <Ranks f={f} riffle={clamp01(f / 26)} lean={-6 * ease(f, 12, 14) + 4 * ease(f, k3 + 4, 10)} look={f > k3 ? 0.6 : 0} lookY={f > k3 ? -0.8 : -0.4} />
+        <Ranks f={f} riffle={clamp01(f / 26)} lean={-9 * ease(f, 9, 8) + 3 * ease(f, 24, 20) + 4 * ease(f, k3 + 4, 10)} look={f > k3 ? 0.6 : 0} lookY={f > k3 ? -0.8 : -0.4} />
         <Hark f={f} x={540} y={1080} s={1} stalk={stalk * (1 - 0.45 * duck)} perk={0.5 + 0.5 * pop} droop={flatten} earYawL={yaw} earYawR={yaw} id="s1h" mood="curious" />
         <ContactShadow cx={540} cy={1084} rx={120} ry={10} opacity={0.4} />
-        <Check f={f} x={540} y={1080} w={200} h={tallH} sq={Math.min(1, sq + 0.7 * stampSq)} blur={blur} print={print} name stamp={ink} lookX={f > k3 && f < k4 ? -0.6 : f > k4 ? 0 : 0.2}
+        <Check f={f} x={540} y={1080} w={200} h={tallH} sq={Math.max(-1, Math.min(1, sq + 0.7 * stampSq - 0.25 * near))} blur={blur} print={print} name stamp={ink} lookX={f > k3 && f < k4 ? -0.6 : f > k4 ? 0 : 0.2}
           lookY={f > k3 && f < k4 ? -1 : f > k4 ? -1 : 0} lean={f > k3 && f < k3 + 20 ? -3 * Math.sin((f - k3) / 2) : 0} />
-        {f >= k4 && f < k5 + 40 && <ellipse cx={540} cy={790} rx={lerp(30, 110, desc)} ry={lerp(10, 30, desc)} fill={INK} opacity={0.22 * desc * (1 - ease(f, k5 + 8, 20))} />}
-        {f >= k4 && <g opacity={1 - ease(f, k5 + 12, 10)} transform={`rotate(${sway} 540 ${stampY - 160})`}><Stamp x={540} y={stampY} s={1} sq={stampSq} tag={false} /></g>}
+        {/* a soft contact shadow that only sharpens in the last 4 frames of the drop (round 2: a grey smudge over the eyes) */}
+        {f >= k4 && f < k5 + 40 && <ellipse cx={540} cy={1080 - tallH + 70} rx={lerp(60, 104, near)} ry={lerp(16, 22, near)} fill={INK}
+          opacity={(0.06 * enter + 0.22 * near) * (1 - ease(f, k5 + 8, 20))} style={{filter: `blur(${lerp(6, 1, near)}px)`}} />}
+        {/* the STATE HEALTH DEPT tag rides the stamp's handle and swings with it (round 2: the board's 'handle tagged') */}
+        {f >= k4 && <g opacity={1 - ease(f, k5 + 12, 10)} transform={`rotate(${sway} 540 ${stampY - 160})`}><Stamp x={540} y={stampY} s={1} sq={stampSq} tag /></g>}
         {blur > 0 && [0, 1, 2, 3].map((i) => <line key={i} x1={455 + i * 30} y1={1080 - tallH + 40} x2={455 + i * 30} y2={1080 - tallH + 160} stroke="#FFFFFF" strokeWidth={4} opacity={0.6 * blur} />)}
       </SVG>
     </Frame>
@@ -640,7 +652,9 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const pan = -260 * whip + 720 * truck;
   // Hark: on the counter at world 640, hops onto the exam table at world 1330 during the truck
   const hop = easeIO(f, k9 - 22, 24);
-  const hx = lerp(720, 1330, hop), hy = lerp(1080, 1000, hop) - 160 * Math.sin(hop * Math.PI);
+  const hx = lerp(720, 1330, hop), hy = lerp(1080, 1030, hop) - 190 * Math.sin(hop * Math.PI);
+  // round 2: the hop stretches on the rise and squashes on landing on the pad
+  const hopSq = hop > 0.02 && hop < 0.98 ? -0.7 * Math.sin(hop * Math.PI) : f >= k9 + 2 ? 0.9 * Math.max(0, settle(f, k9 + 2, 1, 4)) : 0;
   const jam = f > k7 - 6 && f < k7 + 26 ? 1 : 0;
   const cobweb = ease(f, k7 - 4, 12);
   const files = [0, 1, 2, 3].map((i) => lin(f, k7 - 3 + i * 8, 14));
@@ -658,7 +672,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={() => ({z: 1.0, fx: 540, fy: 960})} bg={C.wall} overlay={<>
         {/* the staff line in the file's own wording (hard rule), held about 2.7 s, top band, while the records plate lands low */}
-        <Plate x={540} y={520} size={30} text="NEARLY 600 MEDICAL AND SUPPORT STAFF STATEWIDE" displayLines={['NEARLY 600 MEDICAL AND', 'SUPPORT STAFF STATEWIDE']} small="THE PRACTICE SAYS"
+        <Plate x={540} y={520} size={30} text="NEARLY 600 MEDICAL AND SUPPORT STAFF STATEWIDE" displayLines={['NEARLY 600 MEDICAL AND', 'SUPPORT STAFF STATEWIDE']} small="THE PRACTICE SAYS" smallPx={24}
           p={ease(f, 2, 8) * (1 - ease(f, k7 + 30, 8))} /> {/* plate-overlap-ok: top band vs the low records plate, different bands */}
         <Plate x={540} y={1240} size={32} text="LEGACY RECORDS · CLOUD RECORD SYSTEM" p={plateSeq(f, T, 1)} />
         {/* the c4 plate clears before the exam table so LISTENS · DRAFTS THE NOTE is the only primary plate there */}
@@ -694,32 +708,51 @@ const S2: React.FC<SceneProps> = ({p}) => {
             </g>
           )}
           {/* the exam table set: patient seated in a knee brace, clinician beside her */}
-          <IdleFigure f={f} x={TABLE_X + 210} footY={1300} h={420} seed={3} cues={[k9, k9 + 20, k12 + 6]}>
-            <g transform={`rotate(${-5 * ease(f, k12 + 4, 6) * (1 - ease(f, k12 + 26, 16))} ${TABLE_X + 210} 1300)`}>
-            <Character frame={f} x={TABLE_X + 210} y={1300} scale={1.25} facing={-1} outfit="scrubs" pose={f > k9 - 4 && f < k10 + 10 ? 'point' : 'stand'} gesture={ease(f, k9 - 4, 10)} hair="#2E2420" skin={C.skin2}
+          <IdleFigure f={f} x={TABLE_X + 305} footY={1300} h={420} seed={3} cues={[k9, k9 + 20, k12 + 6]}>
+            <g transform={`rotate(${-5 * ease(f, k12 + 4, 6) * (1 - ease(f, k12 + 26, 16))} ${TABLE_X + 305} 1300)`}>
+            <Character frame={f} x={TABLE_X + 305} y={1300} scale={1.25} facing={-1} outfit="scrubs" pose={f > k9 - 4 && f < k10 + 10 ? 'point' : 'stand'} gesture={ease(f, k9 - 4, 10)} hair="#2E2420" skin={C.skin2}
               look={f > k12 + 2 ? 14 : 0} emotion={f > k12 + 2 ? 'worried' : 'neutral'} />
             </g>
           </IdleFigure>
-          <IdleFigure f={f} x={TABLE_X - 120} footY={1180} h={400} seed={7} cues={[k9, k9 + 14, k10]}>
-          <g transform={`rotate(${3 * nod + 4 * turn} ${TABLE_X - 120} 1180) translate(0 ${6 * nod})`}>
-            <Character frame={f} x={TABLE_X - 120} y={1180} scale={1.15} facing={1} outfit="flannel" pose="stand" hair="#5a3a22" hairStyle="long" skin={C.skin} look={-14 + 22 * turn + 6 * nod} talking={f > k9 + 12 ? voice.opennessAt(p.from + f) : 0} />
+          <IdleFigure f={f} x={TABLE_X - 150} footY={1180} h={400} seed={7} cues={[k9, k9 + 14, k10]}>
+          <g transform={`rotate(${3 * nod + 4 * turn} ${TABLE_X - 150} 1180) translate(0 ${6 * nod})`}>
+            <Character frame={f} x={TABLE_X - 150} y={1180} scale={1.15} facing={1} outfit="flannel" pose="stand" hair="#5a3a22" hairStyle="long" skin={C.skin} look={-14 + 22 * turn + 6 * nod} talking={f > k9 + 12 ? voice.opennessAt(p.from + f) : 0} />
           </g>
           </IdleFigure>
-          {/* the table front hides her hips, her shins dangle with the brace */}
+          {/* the exam table (round 2: a bare slab with no base, and her torso stood behind it with loose legs in front). Now a
+              padded top she sits ON, a cabinet apron that hides her standing figure's legs, a pedestal and a foot plate with a
+              contact shadow, and her thighs drawn on the pad, foreshortened toward camera, knees bending over the front edge */}
+          <ContactShadow cx={TABLE_X} cy={1300} rx={250} ry={16} opacity={0.45} blur={8} />
+          <rect x={TABLE_X - 170} y={1284} width={340} height={18} rx={6} fill="#4A4F66" stroke={INK} strokeWidth={3} />
+          <rect x={TABLE_X - 56} y={1180} width={112} height={108} fill="#5A607A" stroke={INK} strokeWidth={3.5} />
+          <rect x={TABLE_X - 40} y={1184} width={18} height={100} fill="#7A80A0" opacity={0.6} />
+          <rect x={TABLE_X - 240} y={1096} width={480} height={96} rx={8} fill="#6E7698" stroke={INK} strokeWidth={4} />
+          <rect x={TABLE_X - 228} y={1110} width={210} height={66} rx={5} fill="none" stroke={INK} strokeWidth={2} opacity={0.45} />
+          <rect x={TABLE_X + 18} y={1110} width={210} height={66} rx={5} fill="none" stroke={INK} strokeWidth={2} opacity={0.45} />
           <rect x={TABLE_X - 260} y={1040} width={520} height={70} rx={18} fill={EXAM.table} stroke={INK} strokeWidth={4} />
           <rect x={TABLE_X - 250} y={1036} width={500} height={14} fill={EXAM.paper} stroke={INK} strokeWidth={2} />
-          {[-150, -96].map((dx, i) => (
-            <g key={i} transform={`rotate(${i === 0 ? 4 * Math.sin(f / 12) : 0} ${TABLE_X + dx} 1090)`}>
-              <rect x={TABLE_X + dx - 20} y={1090} width={40} height={170} rx={14} fill="#3A4A5C" stroke={INK} strokeWidth={3} />
-              <rect x={TABLE_X + dx - 24} y={1252} width={52} height={24} rx={10} fill="#2B2F3A" stroke={INK} strokeWidth={3} />
-            </g>
-          ))}
-          <KneeBrace x={TABLE_X - 150} y={1110} s={0.7} flex={f > k9 - 2 ? ease(f, k9 - 2, 8) * (0.5 + 0.5 * Math.sin((f - k9 + 2) / 5)) : 0} />
-          {f > k9 - 2 && <Bubbles f={f} x0={TABLE_X - 80} y0={760} x1={hx - 60} y1={hy - 200} on={ease(f, k9 - 2, 6)} />}
+          <ContactShadow cx={TABLE_X - 152} cy={1044} rx={78} ry={9} opacity={0.4} blur={4} />
+          {[-180, -126].map((dx, i) => {
+            const sw = i === 0 ? 4 * Math.sin(f / 12) : 1.5 * Math.sin(f / 15 + 1);
+            return (
+              <g key={i}>
+                {/* the thigh on the pad, foreshortened toward camera, and the knee over the front edge */}
+                <rect x={TABLE_X + dx - 25} y={1016} width={50} height={52} rx={22} fill="#3A4A5C" stroke={INK} strokeWidth={3} />
+                <path d={`M ${TABLE_X + dx - 16} 1024 q 8 -5 18 0`} stroke="#6A7C92" strokeWidth={4} fill="none" strokeLinecap="round" />
+                <g transform={`rotate(${sw} ${TABLE_X + dx} 1062)`}>
+                  <rect x={TABLE_X + dx - 20} y={1056} width={40} height={180} rx={14} fill="#3A4A5C" stroke={INK} strokeWidth={3} />
+                  <rect x={TABLE_X + dx - 24} y={1228} width={52} height={24} rx={10} fill="#2B2F3A" stroke={INK} strokeWidth={3} />
+                </g>
+                <ellipse cx={TABLE_X + dx} cy={1060} rx={23} ry={13} fill="#44566B" stroke={INK} strokeWidth={3} />
+              </g>
+            );
+          })}
+          <KneeBrace x={TABLE_X - 180} y={1088} s={0.7} flex={f > k9 - 2 ? ease(f, k9 - 2, 8) * (0.5 + 0.5 * Math.sin((f - k9 + 2) / 5)) : 0} />
+          {f > k9 - 2 && <Bubbles f={f} x0={TABLE_X - 64} y0={905} x1={hx - 72} y1={hy - 175} n={3} on={ease(f, k9 - 2, 6)} />}
           {ribbon > 0 && <NoteRibbon f={f} x={hx + 30} y={hy - 34} s={0.5} w={520} progress={ribbon} id="s2nr" curl={0.8} />}
           <Hark f={f} x={hx} y={hy} s={0.95} id="s2h" sticker={peel > 0.5 ? 1 : 0} perk={0.6 + 0.4 * ease(f, k8 + 40, 10) + 0.2 * accent} slot={ribbon > 0 ? 1 : 0}
             mood={f > k12 + 4 ? 'gulp' : ribbon > 0 ? 'beam' : f > k8 ? 'curious' : 'idle'} lookY={f > k12 ? -1 : 0} look={f > k12 ? 0.8 : f < k9 ? -0.6 : -0.4}
-            listen={f > k9 ? 1 : 0.3} earYawL={f > k9 ? -24 : 0} earYawR={f > k9 + 20 ? -30 : 0} squash={hop > 0.95 && hop < 1 ? 0.6 : 0} />
+            listen={f > k9 ? 1 : 0.3} earYawL={f > k9 ? -24 : 0} earYawR={f > k9 + 20 ? -42 : 0} squash={hopSq} />
           {peel > 0.02 && peel < 0.98 && (
             <g transform={`translate(${lerp(550, hx + 50, peel)} ${lerp(910, hy - 80, peel) - 80 * Math.sin(peel * Math.PI)}) rotate(${peel * 360})`}>
               <rect x={-38} y={-20} width={76} height={40} rx={6} fill={C.amber} stroke={INK} strokeWidth={3} />
@@ -758,6 +791,10 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const lift = ease(f, k14 + 2, 9);
   const stretch = ease(f, k15 + 22, 14);
   const notesFall = lin(f, 0, 26);
+  // the typing: two shaded hands at the ends of his arms, an alternating tap every 4 frames until the slice, then a lift
+  // with a small overshoot (EZ) as he sits up, the whole body rising with them so the hands stay on the arms
+  const liftK = interpolate(f, [k14 + 2, k14 + 11], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EZ});
+  const s3BodyY = 1280 - 30 * liftK + (f < k14 ? 4 * Math.abs(Math.sin(f / 2.6)) : 0) - 8 * Math.max(0, settle(f, k15 + 24, 1, 5));
   const wedgePath = (r: number, a0: number, a1: number) => {
     const P = (a: number) => [r * Math.sin((a * Math.PI) / 180), -r * Math.cos((a * Math.PI) / 180)];
     const [x0, y0] = P(a0), [x1, y1] = P(a1);
@@ -770,7 +807,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={(fr) => ({z: lerp(1.0, 1.02, easeIO(fr, 0, p.dur)), fx: 560, fy: 900})} bg={C.wall} overlay={<>
         {/* the trial plate carries the trial's consent line (moved here from the exam room, round 1 editor: in the room it read as
             the practice's or Alaska's rule), and holds low until the slice result replaces it, TIME ON NOTES sits in the top band */}
-        <Plate x={540} y={1236} size={30} text="RANDOMIZED TRIAL · WISCONSIN + ILLINOIS" small="IN A TRIAL · PATIENTS TOLD · COULD DECLINE" p={plateSeq(f, TL, 0)} />
+        <Plate x={540} y={1236} size={30} text="RANDOMIZED TRIAL · WISCONSIN + ILLINOIS" small="IN A TRIAL · PATIENTS TOLD · COULD DECLINE" smallPx={26} p={plateSeq(f, TL, 0)} />
         <Plate x={590} y={500} size={32} text="TIME ON NOTES" p={plateSeq(f, T, 1)} />
         <Plate x={480} y={1200} size={24} text="ABOUT 22 MIN A DAY LESS ON NOTES · 8-HOUR WORKDAY" displayLines={['RANDOMIZED TRIAL · WISCONSIN + ILLINOIS', 'ABOUT 22 MIN A DAY LESS ON NOTES', '8-HOUR WORKDAY']} p={plateSeq(f, TL, 1)} rule={C.lime} />
       </>}>
@@ -800,10 +837,12 @@ const S3: React.FC<SceneProps> = ({p}) => {
           <path d={`M ${-CLK.r * 0.6} ${-CLK.r * 0.55} q ${CLK.r * 0.3} ${-CLK.r * 0.3} ${CLK.r * 0.7} ${-CLK.r * 0.32}`} stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.5} />
         </g>
         </HeldTravel>
-        {/* the clinician, hunched over the desk, hands lifting off the keys, then the stretch */}
+        {/* the clinician, hunched over the desk typing, sits up as his hands come off the keys on the slice, then points at the
+            stick as the 22 minutes land on it (round 2: the 'raise' stretch read as scratching his head, and the arms ended in
+            no hands at all) */}
         <IdleFigure f={f} x={S3X.who} footY={1310} h={480} seed={5} cues={[k14 + 4, k15 + 22]}>
-          <Character frame={f} x={S3X.who + (f < k14 ? 3 * Math.sin(f / 2.2) : 0)} y={1310 - 30 * (1 - lift) - 10 * Math.max(0, settle(f, k15 + 24, 1, 5)) + (f < k14 ? 5 * Math.abs(Math.sin(f / 2.6)) : 0)} scale={1.4} facing={1} outfit="scrubs" pose={stretch > 0.3 ? 'raise' : lift > 0.5 ? 'raise' : 'stand'}
-            gesture={stretch > 0.3 ? stretch : lift * 0.45} emotion={f < k14 ? 'worried' : 'neutral'} hair="#2E2420" skin={C.skin2} />
+          <Character frame={f} x={S3X.who + (f < k14 ? 3 * Math.sin(f / 2.2) : 0)} y={s3BodyY} scale={1.4} facing={1} outfit="scrubs" pose={stretch > 0.3 ? 'point' : 'stand'}
+            gesture={stretch > 0.3 ? stretch : 0} emotion={f < k14 ? 'worried' : 'neutral'} hair="#2E2420" skin={C.skin2} />
         </IdleFigure>
         {/* the desk */}
         <BinFloor f={f} fill={0.3 + 0.5 * clamp01((notesFall - 0.7) / 0.3)} />
@@ -811,6 +850,19 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <rect x={20} y={1060} width={820} height={36} fill={C.maple} stroke={INK} strokeWidth={4} />
         <rect x={150} y={1030} width={240} height={30} rx={6} fill="#3A3F52" stroke={INK} strokeWidth={3} />
         {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={162 + i * 44} y={1036 + (f < k14 && (f + i * 3) % 6 < 2 ? 3 : 0)} width={36} height={14} rx={3} fill="#C9CED8" />)}
+        {[{x: 217, sd: -1 as const, ph: 0}, {x: 375, sd: 1 as const, ph: 4}].map((hd) => {
+          const typing = f < k14 + 2;
+          const tap = typing && (f + hd.ph) % 8 < 3 ? 1 : 0;
+          const gone = hd.sd === 1 ? ease(f, k15 + 20, 6) : 0;
+          if (gone >= 0.99) return null;
+          const hy = s3BodyY - 1280 + 1056 + (typing ? -6 + 6 * tap : 0);
+          return (
+            <g key={hd.x} opacity={1 - gone}>
+              <Hand f={f} x={hd.x + (typing ? 3 * Math.sin((f + hd.ph) / 3) : 0)} y={hy} s={0.27} angle={hd.sd * 8} grip="point" press={tap} gain={0.4} seed={hd.ph}
+                skin={C.skin2} sleeve={C.scrubs} cuff="#465390" arm={0} side={hd.sd} shadow={false} />
+            </g>
+          );
+        })}
         {/* the unfinished notes slide off the edge and flop */}
         <g transform={`translate(${lerp(520, 900, 1 - (1 - notesFall) ** 2)} ${lerp(1036, 1530, notesFall * notesFall)}) rotate(${lerp(0, 160, notesFall)})`} opacity={notesFall < 0.97 ? 1 : 0}>
           {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-70 + i * 7 + 60 * i * notesFall} y={-24 - i * 8 - 30 * i * notesFall} width={140} height={38} transform={`rotate(${i * 14 * notesFall})`} fill="#FBF8F1" stroke={INK} strokeWidth={2.5} />)}
@@ -843,10 +895,14 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const slamT = ease(f, k17 - 3, 3);
   // the match cut (round 1: only a pencil tip showed until about 31 s): the cuff, hand and pencil are IN FRAME on frame 0 at the
   // top edge where S3's lifted hand was, then the pencil reads along the sliding ribbon, hovering and bobbing word to word
-  const handY = f < k17 - 3 ? lerp(150, 262, interpolate(f, [0, 40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)})) + 12 * Math.abs(Math.sin(f / 7)) : lerp(270, 880, slamT);
+  // round 2: the hover parked for about a second and the hand sat high over empty wood. It now comes in lower and the tip
+  // creeps along the ribbon toward HE, sinking as it takes aim, with a slow bob and a pencil twirl, then rises a touch to wind up
+  const read = interpolate(f, [8, Math.max(20, k17 - 10)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
+  const windS = easeIO(f, k17 - 12, 8);
+  const handY = f < k17 - 3 ? lerp(300, 560, read) + 6 * Math.sin(f / 9) - 70 * windS : lerp(490, 880, slamT);
+  const twirl = f < k17 - 3 ? 9 * Math.sin(f / 6) * (1 - windS) - 10 * windS : 0;
   const strike = lin(f, k17, 6);
   const write = lin(f, k17 + 6, 18);
-  const read = interpolate(f, [8, Math.max(20, k17 - 8)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
   const handX = f < k17 ? lerp(330, 500, read) + 14 * Math.sin(f / 5) * (1 - read) : lerp(500, 640, strike) + (write > 0 ? 60 * write : 0);
   const handGone = ease(f, k18 + 16, 14);
   const away = easeIO(f, k17 + 25, 12);
@@ -862,7 +918,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={() => ({z: snap, fx: 650, fy: 1000})} bg={C.maple} overlay={<>
         <Plate x={540} y={1240} size={28} text="NOTES OCCASIONALLY WRONG · UCLA TRIAL" displayLines={['NOTES OCCASIONALLY WRONG · 1 MILD SAFETY EVENT', 'UCLA TRIAL']} p={plateSeq(f, T, 0)} />
-        <Plate x={540} y={520} size={34} text="A CLINICIAN HAS TO REVIEW EVERY NOTE" p={plateSeq(f, T, 1)} rule={C.magenta} />
+        {/* round 2: the slamming sleeve crossed this plate's type in the top band, so it takes the low slot from the UCLA plate */}
+        <Plate x={540} y={1240} size={34} text="A CLINICIAN HAS TO REVIEW EVERY NOTE" p={plateSeq(f, T, 1)} rule={C.magenta} />
       </>}>
       <SVG>
         {/* looking down on the maple counter */}
@@ -882,16 +939,16 @@ const S4: React.FC<SceneProps> = ({p}) => {
           flush={hide} perk={0.4 + 0.4 * offer} droop={hide * 0.6} listen={0.6} earYawL={f < k17 ? 6 * Math.sin(f / 6) : 0} earYawR={f < k17 ? -6 * Math.sin(f / 6) : 0} />
         {handGone < 1 && (
           <g opacity={1 - handGone}>
-            <Hand f={f} x={handX + 240 * away} y={handY - 320 * away} s={1.1} angle={-12} cues={[k17]} sleeve={C.scrubs} cuff="#465390" skin={C.skin2} arm={420}>
+            <Hand f={f} x={handX + 240 * away} y={handY - 320 * away} s={1.1} angle={-12 + twirl} cues={[k17]} sleeve={C.scrubs} cuff="#465390" skin={C.skin2} arm={420}>
               <HandPencil color={C.magenta} colorL="#F07AA0" ink={INK} />
             </Hand>
           </g>
         )}
-        {f < k17 - 3 && <ellipse cx={handX + 20} cy={940} rx={60} ry={18} fill={INK} opacity={0.12 + 0.1 * easeIO(f, 0, 40)} />}
+        {f < k17 - 3 && <ellipse cx={handX + 20} cy={940} rx={lerp(70, 44, read)} ry={lerp(20, 13, read)} fill={INK} opacity={0.1 + 0.14 * read} />}
         <KeysFloor f={f} />
         {/* the engraved plate and its credit are ONE object, landing together before 33.0 s (round 1 editor and judge) */}
         <g transform={`translate(0 ${lerp(-420, 0, interpolate(f, [k18 - 3, k18 + 5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)}))})`}>
-          <EngravedPlate x={470} y={1210} size={32} w={640} lines={['ACTIVE PHYSICIAN OVERSIGHT', 'NOT PASSIVE ACCEPTANCE']} credit="DR. JOHN MAFI, UCLA HEALTH INTERNIST" on={ease(f, k18 - 3, 3)} sq={Math.max(0, settle(f, k18 + 5, 1, 4))} />
+          <EngravedPlate x={470} y={610} size={32} w={640} lines={['ACTIVE PHYSICIAN OVERSIGHT', 'NOT PASSIVE ACCEPTANCE']} credit="DR. JOHN MAFI, UCLA HEALTH INTERNIST" on={ease(f, k18 - 3, 3)} sq={Math.max(0, settle(f, k18 + 5, 1, 4))} />
         </g>
       </SVG>
     </Frame>
@@ -902,23 +959,29 @@ const S4: React.FC<SceneProps> = ({p}) => {
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const k20 = b(20), k21 = b(21);
-  const cam = (fr: number): Cam => ({z: lerp(3.2, 1.0, easeIO(fr, 0, 34)), fx: 540, fy: lerp(760, 960, easeIO(fr, 0, 34))});
-  const pins = [lin(f, 14, 6), lin(f, 22, 6)];
-  // the broadband card reads about 1.7 s (round 1: about 1 s): it drops on the reveal settle and is off the pole before 'this'
-  const card = ease(f, 14, 8) * (1 - ease(f, k21 - 7, 6));
+  // round 2: the card drops from frame 6 so it holds about 1.8 s alone (the pull-back stays 34 frames, held_plan needs its travel)
+  const SX = 620; // the stick stands 80 px right of the outline's centroid so the outline's west coast and body read
+  const cam = (fr: number): Cam => ({z: lerp(3.2, 1.0, easeIO(fr, 0, 34)), fx: lerp(SX, 540, easeIO(fr, 0, 34)), fy: lerp(760, 960, easeIO(fr, 0, 34))});
+  const pins = [lin(f, 12, 6), lin(f, 18, 6)];
+  // the broadband card hangs from the DISH's own pole on a short cord (round 2: it hung from the trial stick), alone in its
+  // pocket (the NEITHER TRIAL plate is cut, the caption carries those words), up from about frame 6 and off before 'this'
+  const card = ease(f, 6, 8) * (1 - ease(f, k21 - 6, 5));
+  const cardSwing = 7 * Math.sin((f - 6) / 6) * Math.exp(-Math.max(0, f - 6) / 45);
   const frost = ease(f, k21, 18);
   const cloud = lin(f, k21, 80);
   const dim = cloud > 0 ? Math.sin(Math.min(1, cloud) * Math.PI) * 0.2 : 0;
-  const dishTurn = ease(f, 14, 12) * 8 + 4 * ease(f, k20, 8);
-  const arc = lin(f, k20 - 2, 16);
+  // round 2: the dish SEARCHES (a slow sweep across the sky) and fires two weak arcs that fizzle, so the beat moves
+  const dishTurn = ease(f, 14, 12) * 8 + 26 * Math.sin(Math.max(0, f - 10) / 9) * (1 - ease(f, k21 - 4, 8));
+  const arc = Math.max(lin(f, k20 - 2, 14) % 1, f > k20 + 14 ? lin(f, k20 + 14, 14) : 0);
   const T = [0, k21];
   return (
     <Frame p={p} cam={cam} bg={C.snow} overlay={<>
         <Snowfall f={f} gust={lin(f, 0, 22)} />
-        <Plate x={300} y={1030} size={28} text="NEITHER TRIAL RAN IN ALASKA" displayLines={['NEITHER TRIAL', 'RAN IN ALASKA']} p={plateSeq(f, T, 0) * ease(f, 8, 8)} />
         {card > 0.01 && (
-          <g transform={`translate(0 ${-30 * (1 - card)})`}>
-            <Plate x={330} y={540} size={26} text="LIMITED BROADBAND AND SATELLITE CAPACITY" displayLines={['LIMITED BROADBAND AND', 'SATELLITE CAPACITY']} small="PER THE STATE" p={card} />
+          <g transform={`translate(0 ${-30 * (1 - card)}) rotate(${cardSwing} 246 640)`}>
+            <path d="M 246 640 L 300 610" stroke={INK} strokeWidth={3} opacity={Math.min(1, card * 1.7)} />
+            <circle cx={246} cy={640} r={5} fill={INK} opacity={Math.min(1, card * 1.7)} />
+            <Plate x={356} y={548} size={25} text="LIMITED BROADBAND AND SATELLITE CAPACITY" displayLines={['LIMITED BROADBAND AND', 'SATELLITE CAPACITY']} small="PER THE STATE" smallPx={22} p={card} />
           </g>
         )}
         <Plate x={300} y={1040} size={28} text="THIS PRACTICE · NOT YET MEASURED" displayLines={['THIS PRACTICE', 'NOT YET MEASURED']} p={plateSeq(f, T, 1)} />
@@ -934,14 +997,17 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill="url(#s5sky)" />
         {/* the far ridge, upper left, with the dish */}
         <path d="M -20 820 Q 200 640 420 700 Q 620 760 820 720 Q 980 690 1100 740 L 1100 1000 L -20 1000 Z" fill="#DCE3F2" stroke={INK} strokeWidth={3} />
+        {/* a frost glint sweeping the dish while it searches (held_plan: the dish beat is the held strip in S5) */}
+        <HeldTravel f={f} x={170} y={560} w={150} h={190} rx={30} mode="sweep" seed={18} period={1.4}>
         <g transform="translate(240 660)">
           <rect x={-5} y={-10} width={10} height={90} fill="#5A5F72" stroke={INK} strokeWidth={2.5} />
           <g transform={`rotate(${-30 + dishTurn})`}>
             <path d="M -46 -20 Q 0 30 46 -20 Z" fill="#E6E9F0" stroke={INK} strokeWidth={3} />
             <line x1={0} y1={4} x2={0} y2={-34} stroke={INK} strokeWidth={3} />
           </g>
-          {arc > 0 && arc < 1 && <path d={`M -20 -60 Q 0 ${-80 - 30 * arc} 20 -60`} stroke={C.ashD} strokeWidth={4} fill="none" opacity={1 - arc} transform={`translate(0 ${-40 * arc})`} />}
+          {arc > 0 && arc < 1 && [0, 1].map((r) => <path key={r} d={`M ${-24 - 22 * r} -60 Q 0 ${-90 - 40 * arc - 18 * r} ${24 + 22 * r} -60`} stroke={C.limeD} strokeWidth={5} fill="none" opacity={(1 - arc) * (1 - 0.4 * r)} transform={`translate(0 ${-60 * arc - 16 * r})`} />)}
         </g>
+        </HeldTravel>
         {[80, 170, 330, 700, 860, 990].map((x, i) => <Spruce key={i} x={x} y={i % 2 ? 840 : 870} h={180 + (i % 3) * 40} seed={i} tone={C.spruce} />)}
         {/* the snowfield */}
         <path d="M -20 960 Q 300 920 600 950 Q 860 975 1100 940 L 1100 1920 L -20 1920 Z" fill={C.snow} stroke={INK} strokeWidth={3} />
@@ -958,20 +1024,23 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <defs>
           <filter id="s5ao" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7" /></filter>
         </defs>
-        <g transform="translate(540 1225) scale(1 0.42) translate(-540 -1225)">
-          <path d={AK_GEO_PATH} transform={`translate(${120 + 4} ${900 + 16}) scale(${840 / AK_GEO_BOX.w})`} fill="#8E9AC0" opacity={0.6} filter="url(#s5ao)" />
-          <path d={AK_GEO_PATH} transform={`translate(120 900) scale(${840 / AK_GEO_BOX.w})`} fill="#D2DBF0" stroke="#3B2340" strokeWidth={3.2} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        <g transform="translate(540 1225) scale(1 0.5) translate(-540 -1225)">
+          <path d={AK_GEO_PATH} transform={`translate(${-10 + 4} ${860 + 16}) scale(${1000 / AK_GEO_BOX.w})`} fill="#8E9AC0" opacity={0.6} filter="url(#s5ao)" />
+          <path d={AK_GEO_PATH} transform={`translate(-10 860) scale(${1000 / AK_GEO_BOX.w})`} fill="#BCC7E8" stroke="#3B2340" strokeWidth={4.6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
         </g>
         {/* two blank trial pins far outside the edge */}
-        {[{x: 1010, y: 1180}, {x: 60, y: 1210}].map((pn, i) => pins[i] > 0 && (
+        {[{x: 1010, y: 1180, t: 'WI'}, {x: 70, y: 1210, t: 'IL'}].map((pn, i) => pins[i] > 0 && (
           <g key={i} transform={`translate(${pn.x} ${lerp(pn.y - 300, pn.y, pins[i])})`}>
             <line x1={0} y1={0} x2={0} y2={-70} stroke={INK} strokeWidth={4} />
-            <circle cx={0} cy={-80} r={16} fill="#FBF8F1" stroke={INK} strokeWidth={3.5} />
+            {/* round 2: blank posts read as lamp posts, so each trial pin flies its state (the trial ran in Wisconsin and Illinois) */}
+            <rect x={pn.x > 540 ? -52 : 0} y={-110} width={52} height={34} rx={4} fill={C.card} stroke={INK} strokeWidth={3} />
+            <text x={pn.x > 540 ? -26 : 26} y={-85} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>{pn.t}</text>
+            <circle cx={0} cy={-76} r={9} fill="#FBF8F1" stroke={INK} strokeWidth={3} />
             {pins[i] >= 1 && <ellipse cx={0} cy={2} rx={24} ry={6} fill={C.snowS} />}
           </g>
         ))}
-        <Yardstick x={540} top={470} bot={1260} id="s5y" tick={1} tickY={760} frost={frost} shimmer={f / 6} glow={0.5} column tickTag="TRIALS" tagOn={ease(f, 20, 8)} />
-        <Hark f={f} x={610} y={1262} s={0.42} id="s5h" mood={frost > 0.5 ? 'squint' : 'curious'} lookY={-1} look={-0.4} earYawL={frost * 30} earYawR={-frost * 30} perk={0.7} />
+        <Yardstick x={SX} top={470} bot={1260} id="s5y" tick={1} tickY={760} frost={frost} shimmer={f / 6} glow={0.5} column tickTag="TRIALS" tagOn={ease(f, 20, 8)} />
+        <Hark f={f} x={SX + 72} y={1262} s={0.42} id="s5h" mood={frost > 0.5 ? 'squint' : 'curious'} lookY={-1} look={-0.4} earYawL={frost * 30} earYawR={-frost * 30} perk={0.7} />
         {/* the cloud shadow sliding across the snow */}
         {cloud > 0 && cloud < 1 && <ellipse cx={lerp(-300, 1400, cloud)} cy={1150} rx={420} ry={120} fill="#3B2340" opacity={0.12} />}
         <TracksFloor f={f} walk={1} />
@@ -986,7 +1055,17 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const k23 = b(23);
   const rise = ease(f, 0, 16);
+  // round 2: Hark's body never appeared, only cups on long stalks. Now the cream puck RISES over the tall check's top edge
+  // (eyes clear by about 60 px) with an overshoot and settle, the cups wind the other way for 2 frames and swivel to the lit
+  // TRIALS tick on 'bar', he blinks as it glows, then turns to the empty ALASKA column, which sparkles once: the button
+  const up = interpolate(f, [4, 16, 21, 27], [0, 1.12, 0.96, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
+  const harkY = lerp(1080, 770, up);
+  const harkSq = f < 16 && f > 4 ? -0.5 * Math.sin(((f - 4) / 12) * Math.PI) : Math.max(0, settle(f, 16, 0.8, 4));
+  const wind = ease(f, k23 - 3, 3) * (1 - ease(f, k23, 3));
   const swivel = ease(f, k23, 14);
+  const toCol = ease(f, k23 + 26, 10);
+  const sparkle = lin(f, k23 + 34, 16);
+  const blinkHark = f > k23 + 10 && f < k23 + 14;
   // the button as a performance: the tall check dips in anticipation just before 'bar', then leans toward the stick with the ears
   const antic = ease(f, k23 - 10, 6) * (1 - ease(f, k23, 5));
   const leanTo = 7 * ease(f, k23, 10) + 1.5 * Math.sin(f / 13) * ease(f, k23 + 10, 20);
@@ -1003,11 +1082,17 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <TileFloor f={f} x0={-80} x1={1160} tone="#3E2A55" toneB="#2F1F44" stoolX={230} pencilX={720} spin={0.9} />
         <Ranks f={f} blank lean={-4 + 12 * ease(f, 0, 16)} look={0.9} lookY={-0.4} skipX={[300, 540]} wave={{at: 14, x: 860, amp: 6}} />
         <g transform={`rotate(${leanTo} 420 1080)`}>
-          <Hark f={f} x={420} y={1080 + 14 * antic} s={1} id="s6h" stalk={lerp(0, 230, rise) + 8 * settle(f, 16, 1, 6) - 30 * antic + 14 * Math.max(0, settle(f, k23 + 2, 1, 5)) + 6 * Math.sin(f / 9)}
-            perk={0.9} earYawL={lerp(-40, 0, rise) + lerp(0, 50, swivel) + 6 * Math.sin(f / 8)} earYawR={lerp(40, 0, rise) + lerp(0, 50, swivel) - 6 * Math.sin(f / 8 + 1)} listen={0.4} mood="curious" />
+          <Hark f={f} x={420} y={harkY + 14 * antic} s={1} id="s6h" stalk={10 * Math.max(0, settle(f, k23 + 2, 1, 5)) + 3 + 3 * Math.sin(f / 9)} squash={harkSq}
+            perk={0.9} earYawL={lerp(-40, 0, rise) - 22 * wind + lerp(0, 50, swivel) + 6 * Math.sin(f / 8)} earYawR={lerp(40, 0, rise) - 22 * wind + lerp(0, 50, swivel) - 6 * Math.sin(f / 8 + 1)}
+            listen={0.4} mood={blinkHark ? 'squint' : swivel > 0.5 ? 'beam' : 'curious'} look={lerp(lerp(0.2, 0.9, rise), 1, toCol)} lookY={lerp(-0.2, -0.6, swivel) + 0.4 * toCol} />
           <Check f={f} x={420} y={1080} w={200} h={340} blank lookX={lerp(0.8, 1, swivel)} lookY={lerp(-0.6, -1, swivel)} sq={0.8 * antic + Math.max(0, settle(f, k23 + 2, 0.6, 4))} />
         </g>
-        <Yardstick x={860} top={470} bot={1080} id="s6y" tick={1} tickY={700} frost={1} shimmer={f / 10} glow={swivel > 0 ? 0.5 + 0.5 * Math.sin((f - k23) / 5) : 0.3} column tickTag="TRIALS" />
+        <Yardstick x={860} top={470} bot={1080} id="s6y" tick={1} tickY={700} frost={1} shimmer={f / 10 + 6 * sparkle} glow={swivel > 0 ? 0.5 + 0.5 * Math.sin((f - k23) / 5) : 0.3} column tickTag="TRIALS" />
+        {/* the frost sparkle on the ALASKA column's ? (column centre x 941), once, then stillness before the credits */}
+        {sparkle > 0 && sparkle < 1 && [[-30, -70, 1], [34, -20, 0.8], [-22, 60, 0.7], [28, 96, 0.9]].map(([dx, dy, k], i) => {
+          const t = clamp01(sparkle * 1.6 - i * 0.18), r = 16 * k * Math.sin(t * Math.PI);
+          return r > 0.5 ? <path key={i} d={`M ${941 + dx} ${700 + dy - r} L ${941 + dx + r * 0.25} ${700 + dy - r * 0.25} L ${941 + dx + r} ${700 + dy} L ${941 + dx + r * 0.25} ${700 + dy + r * 0.25} L ${941 + dx} ${700 + dy + r} L ${941 + dx - r * 0.25} ${700 + dy + r * 0.25} L ${941 + dx - r} ${700 + dy} L ${941 + dx - r * 0.25} ${700 + dy - r * 0.25} Z`} fill="#FFFFFF" stroke={INK} strokeWidth={2} /> : null;
+        })}
       </SVG>
     </Frame>
   );
