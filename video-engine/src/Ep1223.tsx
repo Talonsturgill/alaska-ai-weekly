@@ -381,10 +381,10 @@ const S1: React.FC<SceneProps> = ({p}) => {
     </>}>
       <SVG>
         <Cast f={f} seed={1}><Poster f={f} id="p1" land={b(20) + 30} puff={b(2) - 4} write={write} rise={rise} glow={glow} ledge={ledge} brow={ease(f, b(4) + 14, 8) * (1 - ease(f, b(4) + 40, 20))} marker={1 - ease(f, 36, 16)} ledgeS={1.55} hop={b(3) + 2} /></Cast>
-        <Chip x={800} y={860} label="SAND AND MUD" num="94%" color={C.sand} k={chipA} />
-        <Chip x={800} y={940} label="BEDROCK" num="78%" color={C.rockChart} k={chipB} />
+        <Chip x={800} y={830} label="SAND AND MUD" num="94%" color={C.sand} k={chipA} />
+        <Chip x={800} y={905} label="BEDROCK" num="78%" color={C.rockChart} k={chipB} />
         {card > 0.01 && (
-          <g transform={`translate(${lerp(1300, 250, card)} 720) rotate(${lerp(14, -3, card) + 3 * settle(f, b(4) + 18)})`}>
+          <g transform={`translate(${lerp(1300, 830, card)} ${1028 + 8 * settle(f, b(4) + 16, 1, 6)}) rotate(${lerp(14, -4, card) + 3 * settle(f, b(4) + 18)})`}>
             <rect x={-150} y={-50} width={300} height={100} rx={8} fill={C.card} stroke={INK} strokeWidth={4} />
             <text x={0} y={-8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>NOAA FISHERIES</text>
             <text x={0} y={26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>DECEMBER 22ND</text>
@@ -498,6 +498,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const tag = ease(f, b(22), 16);
   const roll = interpolate(f, [b(13) - 4, b(13) + 56], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
   const bx = lerp(680, 960, roll);
+  const mbOp = Math.max(0, 1 - roll * 2);
   const T = [0, b(22), b(13)];
   return (
     <Frame p={p} z0={1.0} z1={1.04} overlay={<>
@@ -521,7 +522,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
           })}
         </g>
         <g opacity={roll > 0 ? Math.max(0.25, 1 - roll * 2) : 1}><FishingBoat x={300} y={742} scale={0.85} f={f} heave={0.6} hull="#7C8A96" /></g>
-        <text x={300} y={800} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={C.card} stroke={INK} strokeWidth={6} paintOrder="stroke" opacity={roll > 0 ? 1 - roll * 2 : 1}>MULTIBEAM</text>
+        <text x={300} y={800} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={C.card} stroke={INK} strokeWidth={6} paintOrder="stroke" opacity={mbOp}>MULTIBEAM</text>
         {/* the single beam */}
         <g>
           <FishingBoat x={bx} y={742} scale={0.55} f={f} heave={0.8} hull="#C9B26A" />
@@ -561,7 +562,7 @@ const Chart: React.FC<{f: number; bleed: number; stitches: number; runner?: numb
     {runner >= 0 && runner < 1 && (() => { const t = runner * (TRACK.length - 1), i = Math.min(TRACK.length - 2, Math.floor(t)), u = t - i; const x = lerp(TRACK[i].x, TRACK[i + 1].x, u), y = lerp(TRACK[i].y, TRACK[i + 1].y, u); return <g><circle cx={x} cy={y} r={40} fill={C.gold} opacity={0.25} /><circle cx={x} cy={y} r={14} fill={C.gold} stroke={INK} strokeWidth={3} /></g>; })()}
     <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.chart} />
     <defs><radialGradient id="chb" cx="0.5" cy="0.46" r="0.42"><stop offset="0" stopColor="#24585A" /><stop offset="0.6" stopColor="#17403F" /><stop offset="1" stopColor={C.chart} stopOpacity={0} /></radialGradient></defs>
-    <rect x={-100} y={420} width={1280} height={980} fill="url(#chb)" />
+    <rect x={-100} y={420} width={1280} height={900} fill="url(#chb)" />
     {[0, 1, 2, 3].map((i) => <ellipse key={i} cx={560 + 30 * i} cy={880} rx={500 - i * 110} ry={300 - i * 66} fill="none" stroke={C.contour} strokeWidth={2.5} opacity={0.35 + 0.1 * i} />)}
     {Array.from({length: 9}).map((_, i) => (
       <path key={i} d={`M -20 ${700 + i * 70} C 300 ${660 + i * 70 + 40 * Math.sin(i)}, 700 ${760 + i * 70}, 1100 ${700 + i * 72}`} stroke={C.contour} strokeWidth={2} fill="none" opacity={0.6} />

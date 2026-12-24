@@ -186,7 +186,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
             {"line": 7, "offset": 0.0, "level": 1.0}, {"at_s": round(b_at(14) - 0.3, 3), "level": 0.5}, {"at_s": round(b_at(15), 3), "level": 1.1},
             {"line": 10, "offset": 0.0, "level": 0.8}, {"line": 11, "offset": 0.0, "level": 1.0}, {"from_end": 0.25, "level": 0.0}],
             "build_steps": 3, "dip_at": round(b_at(14) - 0.3, 3), "riser_at": round(b_at(14), 3), "silence_at": round(b_at(15) - 0.25, 3),
-            "payoff_at": b_at(15), "button_pattern": "callback", "extra_dips": []},
+            "payoff_at": b_at(15), "button_pattern": "callback", "extra_dips": [], "ambience": ["room"]},
     }
 
 
