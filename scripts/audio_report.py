@@ -128,6 +128,58 @@ def gap_beds(samples, sr, gaps, words, min_len=0.50):
     return rows, summary
 
 
+DUCK_REF_S = 1.0         # the reference window a duck is read against ends at the duck's start
+DUCK_EDGE_S = 0.03       # trimmed off each side of a duck window, so the gain ramp stays out
+
+
+def duck_rows(samples, sr, ducks, words=None):
+    """Each authored music duck (audio_arc.music_ducks [[t0, t1, gain], ...]) MEASURED (machine pass
+    2026-12-22; queue: audio-report-music-ducks). On 12-22 two seats could not credit the hush before the
+    pencil slam (31.30 to 31.63 s) because the pack gave only the overall gap level. One row per duck:
+    its window and gain, the level inside it and in the DUCK_REF_S before it, the drop between them,
+    and how many VO words fall inside, so a judge can tell a music hush from a line that kept talking.
+    `samples` is mono float at `sr`: the delivered mix in audio_report, the music stem in dispatch_mix."""
+    import math
+    import numpy as np
+
+    def rms_db(a, b):
+        seg = samples[max(0, int(a * sr)):max(0, int(b * sr))]
+        if len(seg) < max(1, int(sr * 0.05)):
+            return None
+        r = float(np.sqrt(np.mean(np.square(seg, dtype=np.float64))))
+        return round(20 * math.log10(max(r, 1e-9)), 1)
+
+    rows = []
+    for t0, t1, g in ducks:
+        t0, t1, g = float(t0), float(t1), float(g)
+        a, b = t0 + DUCK_EDGE_S, t1 - DUCK_EDGE_S
+        if b - a < 0.05:
+            a, b = t0, t1
+        inside = rms_db(a, b)
+        before = rms_db(max(0.0, t0 - DUCK_REF_S), t0)
+        rows.append({
+            "t0": round(t0, 3), "t1": round(t1, 3), "gain": g,
+            "gain_db": round(20 * math.log10(g), 1) if g > 0 else None,
+            "dbfs_inside": inside, "dbfs_before": before,
+            "drop_db": round(before - inside, 1) if inside is not None and before is not None else None,
+            "vo_words_inside": sum(1 for w in (words or []) if w["s"] < t1 and w["e"] > t0),
+        })
+    return rows
+
+
+def duck_note(rows):
+    """One sentence per duck for the pack, derived from the rows, never typed."""
+    out = []
+    for r in rows:
+        stem = (f" The music stem alone drops {r['music_stem_drop_db']} dB there."
+                if r.get("music_stem_drop_db") is not None else "")
+        out.append(f"music duck {r['t0']:.2f} to {r['t1']:.2f} s at gain {r['gain']:g}: the delivered mix "
+                   f"measures {r['dbfs_inside']} dBFS inside against {r['dbfs_before']} dBFS in the "
+                   f"{DUCK_REF_S:g} s before ({r['drop_db']} dB drop), {r['vo_words_inside']} VO word(s) "
+                   f"inside.{stem} Room ambience and effects keep their authored arc in a music duck.")
+    return " ".join(out)
+
+
 MASKED_DB = 15.0         # an ambience this far under the gap level is masked by what else plays
 
 
@@ -276,6 +328,13 @@ def _self_test():
     ok_mask = (m_hi[0] == 25.5 and "masked" in m_hi[1] and "masked" not in m_lo[1]
                and masking_note({"gap_median_dbfs": -16.0}, None) is None)
     checks.append((ok_mask, "an ambience 15 dB or more under the gap level is called masked, a close one is not"))
+    # music ducks: a -20 dBFS bed that falls 20 dB inside 2.0 to 2.4 s, with one word overlapping it
+    bed = (np.sin(np.arange(sr * 4) * 0.05) * 0.1414).astype(np.float32)   # about -20 dBFS
+    bed[int(sr * 2.0): int(sr * 2.4)] *= 0.1
+    drows = duck_rows(bed, sr, [[2.0, 2.4, 0.1]], [{"s": 2.3, "e": 2.6}, {"s": 0.1, "e": 0.5}])
+    ok_duck = (len(drows) == 1 and drows[0]["gain_db"] == -20.0 and 19.0 < drows[0]["drop_db"] < 21.0
+               and drows[0]["vo_words_inside"] == 1 and "dB drop" in duck_note(drows))
+    checks.append((ok_duck, "a music duck reports its window, gain, the level inside and before it, and VO words inside"))
     for ok, what in checks:
         print(f"  [{'x' if ok else ' '}] {what}")
     ok = all(c for c, _ in checks)
@@ -288,6 +347,7 @@ def main():
     ap.add_argument("--delivered", default=os.path.join(OUT, "dispatch_square.mp4"))
     ap.add_argument("--words", default=os.path.join(OUT, "audio", "words.json"))
     ap.add_argument("--out", default=os.path.join(EV, "audio_report.json"))
+    ap.add_argument("--board", default=os.path.join(OUT, "storyboard.json"))
     a = ap.parse_args()
 
     m = loudnorm(a.delivered)
@@ -406,10 +466,35 @@ def main():
             summ["ambience_note"] = mk[1]
         rep["gap_beds_summary"] = summ
         rep["gap_beds"] = rows
+    # THE AUTHORED DUCKS RIDE IN THE PACK (machine pass 2026-12-22). Measured on the delivered file at the
+    # board's own windows, joined by the music stem's own drop when dispatch_mix measured this master.
+    try:
+        ducks = (json.load(open(a.board)).get("audio_arc") or {}).get("music_ducks") or []
+    except (OSError, ValueError):
+        ducks = []
+    if ducks and samples is not None:
+        drows = duck_rows(samples, 16000, ducks, json.load(open(a.words))["words"])
+        try:
+            stem = json.load(open(os.path.join(OUT, "audio", "music_ducks.json")))
+            if stem.get("master_sha256") != sha(os.path.join(OUT, "audio", "master.wav")):
+                raise ValueError("stale")
+            by_win = {(r["t0"], r["t1"]): r for r in stem.get("rows", [])}
+            for r in drows:
+                s = by_win.get((r["t0"], r["t1"]))
+                if s:
+                    r["music_stem_dbfs_inside"] = s["dbfs_inside"]
+                    r["music_stem_dbfs_before"] = s["dbfs_before"]
+                    r["music_stem_drop_db"] = s["drop_db"]
+        except (OSError, ValueError):
+            pass
+        rep["music_ducks"] = drows
+        rep["music_ducks_note"] = duck_note(drows)
     os.makedirs(EV, exist_ok=True)
     json.dump(rep, open(a.out, "w"), indent=1)
     print(f"audio_report: I={rep['delivered_i']} TP={rep['delivered_tp']} LRA={lra}")
     print(f"  {len(gaps)} gaps >=0.35s, {len(long_gaps)} >=0.50s, {silence}s of silence")
+    if rep.get("music_ducks_note"):
+        print(f"  ducks: {rep['music_ducks_note']}")
     if rep.get("gap_beds_summary"):
         print(f"  gap beds: {rep['gap_beds_summary']['note']}")
         if rep["gap_beds_summary"].get("ambience_note"):

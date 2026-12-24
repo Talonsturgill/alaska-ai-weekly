@@ -1110,3 +1110,8 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **A prop's printed word clipped by a later prop reads as a new word.** A partial DRAFT ribbon behind the yardstick read "RAF" at phone size (S3, two seats). Keep a diegetic word whole or hide it entirely while it is partly covered.
 - **An unspoken claim card sits a weight below the spoken plate.** The e15 broadband card held at headline weight beside the spoken TRIALS plate (one seat). Set an unspoken must-ship card in the small credit register and keep three type layers or fewer on a frame.
 - **The close frame acts on the last word and settles before the ding.** S6 held 1.5 s of tail after 43.76 s with the tall check still leaning (two seats). Put a beat on the last word, centre the hero group on the safe box and end every lean by the final sfx.
+
+### 2026-12-22 weekly machine pass (after "The Bar for These Ears")
+
+- **A hand that writes holds its pen in grip 'pinch'.** S4's clinician gripped the magenta pencil in lib Hand's 'tool' fist, four fingers wrapped the same way, and j2 and j3 called it a mitten with no thumb-index pinch and a rigid wrist. `<Hand grip="pinch" write={1}>` with the pen as its child puts the thumb pad and the index pad on opposite sides of the barrel, the middle finger behind it and the pen in the web, and the writing cycle flexes the pen and rolls the wrist (tests/hand_pinch.tsx, look-dev GripLook). Keep 'tool' for stamp handles, gavels and levers.
+- **A claimed fix names its moment in changes.md.** build_evidence now photographs every "at 39.5 s" or "from 31.30 to 31.63 s" in the newest out/panel/round<n>/changes.md with a still and a strip (filmstrip_change_at_<t>s.jpg), so write the time of each visible change that way; `--also-at` adds more.

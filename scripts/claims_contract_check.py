@@ -566,7 +566,18 @@ def main():
                 problems.append(f"{cid}: requires must_ship, but its approved string "
                                 f"{on!r} appears nowhere in {os.path.basename(eng_path)}.")
 
-        if req.get("on_screen_verbatim") and on:
+        # VERBATIM BINDS A CLAIM THE CUT CARRIES (machine pass 2026-12-22; queue: contract-verbatim-undrawn-
+        # claims). On 12-22 the rule failed c17, a claim the cut neither drew nor spoke, and the run relaxed
+        # the flag with a contract_note to pass, which also drops the guard for any later cut that does
+        # draw it. A claim is in the cut when it is must_ship, drawn, spoken in the VO, or named by id in
+        # the episode source (a paraphrased card tagged with its claim id is exactly what this catches).
+        in_cut = bool(req.get("must_ship") or is_drawn
+                      or (c.get("spoken") and _norm(c["spoken"]) in _norm(vo))
+                      or re.search(rf"(?<![\w-]){re.escape(cid)}(?![\w-])", engine))
+        if req.get("on_screen_verbatim") and on and not in_cut:
+            print(f"NOTE {cid}: on_screen_verbatim not applied, the claim is not drawn, spoken, must_ship "
+                  f"or named in {os.path.basename(eng_path)}")
+        elif req.get("on_screen_verbatim") and on:
             checked += 1
             if not is_drawn:
                 near = [ln.strip() for ln in engine.split("\n")

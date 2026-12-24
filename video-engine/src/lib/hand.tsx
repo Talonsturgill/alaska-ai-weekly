@@ -27,6 +27,18 @@ import {tones, Tones, ContactShadow} from './lighting';
  * is a true statue and a held hand is never one frozen pose across a judge's eight-frame strip.
  * `handAction` is exported so a caller can sync a stamp mark, a tick or a recoil to the same envelope.
  *
+ * GRIP 'pinch' (machine pass 2026-12-22, queue panel-art-flat-props repeat 3): the writing grip. On 12-22
+ * j2 and j3 read the S4 clinician's 'tool' fist round the magenta pencil as "a clenched mitten ... stacked
+ * bands wrapped round the pencil, no thumb-index pinch, and the wrist stays rigid through the strike".
+ * A 'tool' grip wraps all four fingers the same way round the shaft, which is right for a stamp handle and
+ * wrong for a pen. 'pinch' holds the tool as a hand holds a pencil: the shaft rests in the web and leans
+ * back over the hand, the thumb pad presses it from the far side, the index curls over the top with its
+ * pad on the barrel, the middle finger supports it from below and behind, and the ring and pinky tuck into
+ * the palm. Each digit reaches its contact on the shaft by two-bone IK (`pinchPose`), so the grip closes
+ * on the pencil wherever the writing cycle carries it. `write` 0..1 runs that cycle: the fingers flex and
+ * extend the pencil along its own axis while the wrist rolls, so a held pen is never a statue. The work
+ * point is still the tool tip at rest, so a caller places the pen's tip on its mark.
+ *
  * Measured by scripts/hand_check.py on HandLook (src/HandLook.tsx).
  */
 
@@ -141,8 +153,11 @@ export interface HandProps {
   fps?: number;
   /** strike size, 1 = a firm stamp, 0.4 = a light tap */
   strength?: number;
-  /** 'tool' closes around children drawn tip-down at 0,0; 'point' extends the index to 0,0 */
-  grip?: 'tool' | 'point';
+  /** 'tool' closes around children drawn tip-down at 0,0; 'point' extends the index to 0,0;
+   *  'pinch' holds children (a pen, drawn tip-down at 0,0) in a thumb-index writing grip */
+  grip?: 'tool' | 'point' | 'pinch';
+  /** grip 'pinch' only: writing cycle gain 0..1 (finger flex along the pen and a wrist roll) */
+  write?: number;
   /** resting finger curl 0..1 (tool grip default 0.8, point grip default 0.9 for the folded fingers) */
   curl?: number;
   /** extra press 0..1 a caller can drive directly (added to the cue envelope) */
@@ -172,10 +187,49 @@ const FW = [21, 21, 20, 17];
 /** the extended index of grip 'point': its knuckle angle and its length against a curled finger */
 const POINT_DEG = 132, POINT_LEN = 1.25;
 
+// grip 'pinch' rest geometry: the thumb-index contact on the shaft, the shaft's lean (degrees the tool's
+// up axis turns toward the wrist, so the pen rests in the web), the tip's distance below the contact,
+// the thumb's longer reach, and the writing cycle's rate (Hz), flex (px along the pen) and roll (deg).
+export const PINCH = {contact: [6, -103] as V, lean: -15, tipBelow: 75, thumbLen: [40, 33], hz: 2.1, flex: 5, roll: 4};
+
+/** two-bone IK: from base `b` with segment lengths l1, l2 toward target `t`; `bend` +1 or -1 picks the
+ *  elbow side. Returns the proximal and distal angles in degrees (same convention as `dir`). */
+export function ik2(b: V, l1: number, l2: number, t: V, bend = 1): [number, number] {
+  const dx = t[0] - b[0], dy = t[1] - b[1];
+  const d = Math.max(Math.abs(l1 - l2) + 0.01, Math.min(l1 + l2 - 0.01, Math.hypot(dx, dy)));
+  const th = Math.atan2(dy, dx);
+  const al = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+  const a1 = th + bend * al;
+  const j: V = [b[0] + Math.cos(a1) * l1, b[1] + Math.sin(a1) * l1];
+  const a2 = Math.atan2(t[1] - j[1], t[0] - j[0]);
+  return [(a1 * 180) / Math.PI, (a2 * 180) / Math.PI];
+}
+
+/** where grip 'pinch' puts the pen and each digit's contact at frame f, in the hand's rest frame */
+export function pinchPose(f: number, write = 0, seed = 0, fps = 30) {
+  const t = f / fps;
+  const ph = t * Math.PI * 2 * PINCH.hz + seed * 1.7;
+  const flex = write * PINCH.flex * Math.sin(ph);
+  const roll = write * PINCH.roll * Math.sin(ph + 0.9);
+  const tilt = write * 2.5 * Math.sin(ph - 0.6);
+  const lean = PINCH.lean + tilt;
+  const u: V = [-Math.sin(rad(lean)), Math.cos(rad(lean))];      // down the shaft, toward the tip
+  const n: V = [-u[1], u[0]];                                      // across the shaft, toward the far side
+  const c: V = [PINCH.contact[0] + u[0] * flex, PINCH.contact[1] + u[1] * flex];
+  const at = (along: number, across: number): V => [c[0] + u[0] * along + n[0] * across, c[1] + u[1] * along + n[1] * across];
+  return {
+    lean, roll, flex,
+    tip: at(PINCH.tipBelow, 0),
+    index: at(-2, -6),           // pad on the top of the barrel
+    thumb: at(-12, 9),           // pad on the far side, a little above the index
+    middle: at(17, -9),          // supports from below and behind
+  };
+}
+
 export const Hand: React.FC<HandProps> = ({
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, grip = 'tool', curl, press = 0,
   gain = 1, seed = 0, skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300,
-  side = 1, shadow = true, children,
+  side = 1, shadow = true, children, write = 0,
 }) => {
   const act = handAction(f, cues, fps, strength);
   const hold = handHold(f, seed, act.phase >= 0 && act.phase <= 1 ? gain * 0.3 : gain, fps);
@@ -203,14 +257,17 @@ export const Hand: React.FC<HandProps> = ({
   // grip 'point' puts the index fingertip on the work point
   // taken from the REST pose, so the wrist and the strike move the fingertip rather than being cancelled
   const restTip = add(add(KNUCKLES[0], dir(POINT_DEG, L1[0] * POINT_LEN)), dir(POINT_DEG - 10 - 25 * 0.05, L2[0] * POINT_LEN));
-  const shift: V = point ? [-restTip[0], -restTip[1]] : [0, 0];
+  const pinch = grip === 'pinch';
+  const pin = pinch ? pinchPose(f, write, seed, fps) : null;
+  const pinRest = pinch ? pinchPose(0, 0) : null;
+  const shift: V = point ? [-restTip[0], -restTip[1]] : pinRest ? [-pinRest.tip[0], -pinRest.tip[1]] : [0, 0];
   const thumbC = clamp01(baseCurl * 0.8 + act.curl * 0.8);
   const tb: V = [12, -176];
   const ta1 = 168 - 24 * thumbC;
   const tj = add(tb, dir(ta1, 30));
   const ta2 = ta1 - 20 - 40 * thumbC;
 
-  const wristDeg = act.wrist + hold.wrist;
+  const wristDeg = act.wrist + hold.wrist + (pin ? pin.roll : 0);
   const lift = act.lift + hold.lift;
   const sq = pr * 0.05;
 
@@ -250,6 +307,58 @@ export const Hand: React.FC<HandProps> = ({
         })()}
         {/* everything below turns about the wrist */}
         <g transform={`rotate(${wristDeg.toFixed(2)} ${WRIST[0]} ${WRIST[1]})`}>
+          {pin ? (() => {
+            // GRIP 'pinch': tucked ring and pinky, the supporting middle finger, the palm, the pen in the
+            // web, then the thumb and the index over the barrel. Each reaching digit closes on its
+            // contact by IK, so the grip follows the pen through the writing cycle and the strike.
+            const tight = clamp01(0.5 + act.curl);
+            const tuck = (i: number) => {
+              const c = clamp01(0.95 + act.curl * 0.3 + hold.ripple(i) * 0.5);
+              const a1 = 186 - 34 * c, a2 = a1 - (30 + 95 * c);
+              const j = add(KNUCKLES[i], dir(a1, L1[i]));
+              return {i, k: KNUCKLES[i], a1, a2, j, l1: L1[i], l2: L2[i]};
+            };
+            const reach = (i: number, target: V) => {
+              const [a1, a2] = ik2(KNUCKLES[i], L1[i], L2[i], target, -1);
+              return {i, k: KNUCKLES[i], a1, a2, j: add(KNUCKLES[i], dir(a1, L1[i])), l1: L1[i], l2: L2[i]};
+            };
+            const squeeze = (p: V, toward: V, by: number): V => [p[0] + (toward[0] - p[0]) * by, p[1] + (toward[1] - p[1]) * by];
+            const idx = reach(0, squeeze(pin.index, pin.thumb, 0.08 * tight));
+            const mid = reach(1, pin.middle);
+            const [t1, t2] = ik2(tb, PINCH.thumbLen[0], PINCH.thumbLen[1], squeeze(pin.thumb, pin.index, 0.08 * tight), 1);
+            const tJ = add(tb, dir(t1, PINCH.thumbLen[0]));
+            const digit = (g: {i: number; k: V; a1: number; a2: number; j: V; l1: number; l2: number}) => (
+              <g key={`p${g.i}`}>
+                <Segment p={g.k} deg={g.a1} len={g.l1} w={FW[g.i]} t={tk} ink={ink} inkW={inkW} crease={false} />
+                <Segment p={g.j} deg={g.a2} len={g.l2} w={FW[g.i] - 2} t={tk} ink={ink} inkW={inkW} nail />
+                <circle cx={g.k[0]} cy={g.k[1]} r={FW[g.i] * 0.32} fill={tk.key} opacity={0.75} />
+              </g>
+            );
+            return (
+              <g data-grip="pinch">
+                {[3, 2, 1].map((i) => (
+                  <g key={`b${i}`} opacity={0.95}>
+                    <Segment p={add(KNUCKLES[i], [4, 3])} deg={tuck(i).a1} len={L1[i] * 0.6} w={FW[i]} t={back} ink={ink} inkW={inkW - 1} crease={false} />
+                  </g>
+                ))}
+                <g transform={`translate(${WRIST[0]} ${WRIST[1]}) scale(${1 + sq} ${1 - sq}) translate(${-WRIST[0]} ${-WRIST[1]})`}>
+                  <path d={palm} fill={tk.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
+                  <path d={`M ${WRIST[0] + 30} ${WRIST[1] + 28} C ${WRIST[0] + 38} -140 ${WRIST[0] + 34} -104 ${KNUCKLES[3][0] + 8} -84`} stroke={tk.core} strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.85} />
+                  <path d={`M ${tb[0] + 6} ${tb[1] - 4} C ${WRIST[0] + 4} ${WRIST[1] + 4} ${WRIST[0] + 22} ${WRIST[1] + 8} ${WRIST[0] + 28} ${WRIST[1] + 30}`} stroke={tk.key} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.9} />
+                  {KNUCKLES.map((k, i) => <path key={`t${i}`} d={`M ${WRIST[0] + 10 + i * 4} ${WRIST[1] + 18 + i * 2} L ${k[0] + 4} ${k[1] - 4}`} stroke={tk.core} strokeWidth={2.5} opacity={0.55} fill="none" />)}
+                </g>
+                {digit(tuck(3))}
+                {digit(tuck(2))}
+                {digit(mid)}
+                <g data-pen-tip={`${pin.tip[0].toFixed(2)} ${(pin.tip[1] + pr * 2).toFixed(2)}`}
+                  transform={`translate(${pin.tip[0].toFixed(2)} ${(pin.tip[1] + pr * 2).toFixed(2)}) rotate(${pin.lean.toFixed(2)})`}>{children}</g>
+                {/* the thumb pad presses the barrel from the far side, with its pad shade where it meets the pen */}
+                <Segment p={tb} deg={t1} len={PINCH.thumbLen[0]} w={24} t={tk} ink={ink} inkW={inkW} crease={false} />
+                <Segment p={tJ} deg={t2} len={PINCH.thumbLen[1]} w={21} t={tk} ink={ink} inkW={inkW} nail />
+                {digit(idx)}
+              </g>
+            );
+          })() : (
           <g>
             {!point && <g transform={`translate(0 ${(pr * 2).toFixed(2)})`}>{children}</g>}
             {/* the far fingers' backs, seen past the palm */}
@@ -278,6 +387,7 @@ export const Hand: React.FC<HandProps> = ({
               </g>
             ))}
           </g>
+          )}
         </g>
       </g>
     </g>

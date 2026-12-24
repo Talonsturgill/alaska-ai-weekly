@@ -219,13 +219,71 @@ def action_windows(board, film_end):
     return out
 
 
+# THE CLAIMED FIX GETS ITS OWN FRAMES (machine pass 2026-12-22; queue: action-outside-strip-window,
+# repeat 1). On 12-22 j1 and j3 could not verify round 4's change 8, the ? frost sparkle "at about
+# 39.5 s", because no still or strip covered 39.5 s: the strips follow the board's beats, not the
+# round's change list. So every moment changes.md names ("at 39.5 s", "at about 39.5 s", "from 31.30
+# to 31.63 s", a range read at its middle) and every --also-at time gets a still and an 8-frame strip
+# centred on it, named filmstrip_change_at_<t>s.jpg. A duration ("for about 0.37 s") is not a moment.
+PANEL = os.path.join(REPO, "out", "panel")
+_MOMENT = re.compile(r"\b(?:at|from)\s+(?:about\s+|around\s+|roughly\s+)?(\d{1,3}(?:\.\d{1,2})?)"
+                     r"(?:\s*(?:to|-)\s*(\d{1,3}(?:\.\d{1,2})?))?\s*s\b")
+
+
+def changed_moments(text):
+    """Seconds from frame 0 for every moment a round's changes.md names, sorted and de-duplicated."""
+    out = []
+    for m in _MOMENT.finditer(text or ""):
+        t = float(m.group(1)) if not m.group(2) else (float(m.group(1)) + float(m.group(2))) / 2
+        if all(abs(t - u) > 0.15 for u in out):
+            out.append(round(t, 2))
+    return sorted(out)
+
+
+def latest_changes(panel=PANEL):
+    """(path, text) of the highest-numbered out/panel/round<n>/changes.md, or (None, '')."""
+    best = None
+    for p in glob.glob(os.path.join(panel, "round*", "changes.md")):
+        m = re.search(r"round(\d+)", p)
+        if m and (best is None or int(m.group(1)) > best[0]):
+            best = (int(m.group(1)), p)
+    if not best:
+        return None, ""
+    return best[1], open(best[1]).read()
+
+
+def change_moves(times, start, film_end):
+    """[(name, line, offset)] strip entries for changed moments, on the VO clock like every other move."""
+    out = []
+    for t in times:
+        if not 0 < t < film_end:
+            continue
+        line = max((i for i, s in start.items() if s <= t), key=lambda i: start[i], default=None)
+        if line is None:
+            line = min(start, key=lambda i: start[i])
+        out.append((f"change_at_{t:.2f}".replace(".", "p") + "s", line, round(t - start[line], 3)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", default=os.path.join(OUT, "dispatch_master.mp4"))
     ap.add_argument("--frames", type=int, default=14)
     ap.add_argument("--check-plan", action="store_true",
                     help="resolve every motion strip against the board and VO clock, write nothing")
+    ap.add_argument("--also-at", default="",
+                    help="comma-separated seconds to photograph with a still and a strip, beside the "
+                         "moments the newest out/panel/round<n>/changes.md names")
+    ap.add_argument("--changes-plan", action="store_true",
+                    help="print the changed moments this pack would photograph, write nothing")
     a = ap.parse_args()
+    _cpath, _ctext = latest_changes()
+    _also = [float(x) for x in a.also_at.split(",") if x.strip()]
+    _moments = sorted(set(changed_moments(_ctext)) | {round(x, 2) for x in _also})
+    if a.changes_plan:
+        print(f"build_evidence --changes-plan: {os.path.relpath(_cpath, REPO) if _cpath else 'no changes.md'}"
+              f"{', --also-at' if _also else ''}: " + (", ".join(f"{t:.2f}s" for t in _moments) or "none"))
+        return
 
     lines = json.load(open(os.path.join(OUT, "vo_lines.json")))["lines"]
     start = {L["idx"]: L["start"] for L in lines}
@@ -250,6 +308,11 @@ def main():
     import json as _j
     _props = _j.load(open(os.path.join(OUT, "episode_props.json")))
     end = max(max(L["end"] for L in lines), _props["total"] / 30.0)
+    _cm = change_moves(_moments, start, end)
+    if _cm:
+        moves = list(moves) + _cm
+        print(f"changed moments ({os.path.relpath(_cpath, REPO) if _cpath else 'none'}"
+              f"{', --also-at' if _also else ''}): " + ", ".join(f"{t:.2f}s" for t in _moments))
 
     os.makedirs(EV, exist_ok=True)
     for f in glob.glob(os.path.join(EV, "*.jpg")):
@@ -306,7 +369,8 @@ def main():
         if _t > 0.2:
             _settle.append(_t)
     # dedupe against the sweep, since a sweep sample that already sits in a settled tail is fine
-    times = sorted(set(_sweep) | {t for t in _settle if all(abs(t - s) > 0.6 for s in _sweep)})
+    times = sorted(set(_sweep) | {t for t in _settle if all(abs(t - s) > 0.6 for s in _sweep)}
+                   | {round(t, 1) for t in _moments if 0 < t < end})
     print(f"contact sampling: {len(_sweep)} even + "
           f"{len(times) - len(_sweep)} scene-settle = {len(times)} frames")
     paths = []
@@ -621,8 +685,10 @@ def write_index(ev, board, film_end):
             sh, _ = where(c) if c is not None else ("shot ?", "")
             pct = f"  changed {row['changed_pct']}%" if "changed_pct" in row else ""
             cs = f"centre {c:6.2f}s" if c is not None else "centre ?"
+            what = (f"beat {bid} ({subj.get(bid, '')})" if bid is not None or not name.startswith("change_at_")
+                    else "a moment the round's changes.md names")
             strips.append((c if c is not None else 1e9,
-                           f"{f:<44} strip  {cs}  {sh}  beat {bid} ({subj.get(bid, '')}){pct}"))
+                           f"{f:<44} strip  {cs}  {sh}  {what}{pct}"))
             continue
         notes.append(f"{f:<44} {NOTES.get(f, 'pack file')}")
     lines = ["# out/evidence/INDEX.txt, written by scripts/build_evidence.py from the files on disk.",
@@ -670,6 +736,25 @@ def _self_test():
          "an action window spans its beat, inset two frames"),
         (len(aw) == 2 and abs(aw[1][3] - (6.0 + ACTION_MAX_S)) < 1e-3, "a long beat's window stops at ACTION_MAX_S"),
     ]
+    ch = ("1. S2: the sticker touches the cabinet for about 0.37 s (peel starts k8+3).\n"
+          "8. S5: the ? frost-sparkles once at about 39.5 s on 'isn't measured yet'.\n"
+          "9. Audio: the bed takes a 0.1 gain from 31.30 to 31.63 s (the 0.35 s before the slam), "
+          "the dip at 40.22 s is untouched; swing cut to 3.5 degrees.")
+    cm = changed_moments(ch)
+    cmv = change_moves(cm, {0: 0.0, 1: 30.0, 2: 39.0}, 45.0)
+    checks += [
+        (cm == [31.46, 39.5, 40.22], "changes.md moments: 'at about', a range at its middle, 'at'; never a duration"),
+        ([m[0] for m in cmv] == ["change_at_31p46s", "change_at_39p50s", "change_at_40p22s"]
+         and cmv[1][1:] == (2, 0.5), "a changed moment becomes a strip on the VO clock, named by its time"),
+        (change_moves([50.0], {0: 0.0}, 45.0) == [], "a moment past the film is dropped"),
+    ]
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "filmstrip_change_at_39p50s.jpg"), "w").close()
+        json.dump({"strips": {"change_at_39p50s": {"centre_s": 39.5, "changed_pct": 2.0}}},
+                  open(os.path.join(d, "motion.json"), "w"))
+        write_index(d, {"shots": [{"id": 1, "t": "0.000-45.000"}], "beats": [{"id": 1, "t": "0.000-45.000"}]}, 45.0)
+        checks.append(("a moment the round's changes.md names" in open(os.path.join(d, "INDEX.txt")).read(),
+                       "the index names a change strip as a changed moment, not a beat"))
     for ok, what in checks:
         print(f"  [{'x' if ok else ' '}] {what}")
     ok = all(c for c, _ in checks)

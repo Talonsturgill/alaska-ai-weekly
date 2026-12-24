@@ -17,6 +17,19 @@
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
   {
+   "date": "2026-12-22",
+   "shipped": [
+    "audio-report-music-ducks: audio_report measures every authored audio_arc.music_ducks window (level inside vs the second before, drop, VO words inside), dispatch_mix writes audio/music_ducks.json; 12-22 pencil hush 21.8 dB drop (cbc70bdc)",
+    "action-outside-strip-window: build_evidence adds a still and an 8-frame strip at each moment the newest round's changes.md names; 12-22 adds 31.46, 39.50, 40.22 s (4908a7de)",
+    "contract-verbatim-undrawn-claims: claims_contract_check binds on_screen_verbatim only to claims the cut ships, draws, speaks or tags by id, NOTE otherwise; tests/test_claims_contract_verbatim.py (e30a1272)",
+    "panel-art-flat-props (repeat 3), engine advance: lib Hand grip 'pinch', thumb-index writing grip with a write cycle, tool and point byte-identical, GripLook, tests/hand_pinch.tsx (71eb7f83)"
+   ],
+   "not_done": [
+    "held-figure-motion (repeat 8), escalated a second time: the next film with a human two-shot passes act on both figures and its held strips are read against figure_plan.json head_travel_px; KneeBrace strap and padding detail open"
+   ],
+   "note": "Dated by the 12-22 edition (owner re-dated the extra December 24th run); ran after the 12-23 pass, so last_pass stays 2026-12-23."
+  },
+  {
    "date": "2026-12-18",
    "shipped": [
     "eased-readout-wrong-value (repeat 1): readout_check.py rule 2 fails a shown counter rolled by lerp or interpolate between two nonzero sourced figures more than 1 apart; catches Ep1218 cut 1, shipped Ep1218 clean (f01f3c8)",
