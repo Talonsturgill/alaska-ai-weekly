@@ -5095,3 +5095,69 @@ dispatch_history:
       the ribbon the brightest, most saturated frame
     metaphor: a hand-written label rides up a sonar beam into the echo, so the echo
       learns to name the bottom where no camera looked
+- date: '2026-12-22'
+  topic: Alaska Department of Health Year 2 Rural Health Transformation Program awards
+    (notified December 22nd, per the awards file). OrthoAlaska's preliminary $1,606,300
+    award, the largest of the first 34 (about $12.2 million), moves the practice to
+    a cloud record system that comes with an ambient AI scribe. Yardstick is a randomized
+    trial's about 22 minutes a day less on notes, with a clinician reviewing every
+    note.
+  slug: the-bar-for-these-ears
+  key_entities:
+  - RHTP
+  - Rural Health Transformation Program
+  - OrthoAlaska
+  - ambient AI scribe
+  - EMR
+  - Alaska Department of Health
+  archetype: ''
+  palette: periwinkle clinic wall, aubergine floor, maple counter, pale ash yardstick,
+    window snowfield, copper ear cups, amber draft, magenta pencil, electric lime
+    minutes, frost-hatched Alaska band
+  voice: Gemini Sulafat
+  stance: mixed
+  angle: The biggest check so far buys a record system with an AI scribe, and the
+    fair way to judge it is about 22 minutes a day less on notes, with a clinician
+    reviewing every note.
+  hero: Hark
+  cast:
+  - Hark
+  - NoteRibbon
+  - CloudCabinet
+  - HopFile
+  - KneeBrace
+  - ExamRoomBG
+  - Character
+  - SusitnaBG
+  - SnowBank
+  - Spruce
+  - AlaskaOutline
+  composition:
+    pov: eye-level-immersive
+    motion_vector: horizontal-traverse
+    hero_treatment: instrument-as-subject
+    layout: fullbleed-split
+    register: a listening puck with copper ears in a periwinkle exam room, a wall
+      clock's slice inked onto a yardstick that is then carried out into an Alaska
+      snowfield
+    palette: 'December late-morning orthopedic exam suite and the snowfield outside
+      it: periwinkle clinic wall #9AA6D6, chair rail #6F7DB8, aubergine vinyl floor
+      #3B2340, maple counter #C9A27E with a #8E6A4C edge, pale ash yardstick #E9E1D2,
+      window snowfield #EAF1FA under low sun blush #F7C8B0 with spruce #4B5A6E, HARK
+      enamel #F3E9D2 with polished copper ear cups #C8743A, amber #FFB000 reserved
+      for the AI draft''s attention (sticker, HE block), magenta ink #D6336C reserved
+      for the clinician''s pencil, electric lime #B7E34A reserved for measured minutes,
+      frost-hatched periwinkle-white #DDE3F7 for the unmeasured Alaska band, ivory-rose
+      checks #F3E1DC with bank-green ink #2F7A54 on the hook alone, plum-black #1C1022
+      contact shade'
+    camera_strategy: eye-level on the exam-room counter, a truck along the records
+      wall to the exam table, one locked frame holding the clock and the yardstick,
+      a high close on the chart drawer, a pull back out through the window into the
+      snowfield, a rise back on the counter
+    light_story: low December late-morning sun through an exam-room window from screen
+      left, a cool periwinkle bounce, a self-lit lime tick and an amber word as the
+      only glowing marks, then the same low sun outside over snow, dimmed by a passing
+      cloud while the Alaska band frosts in and back for the button
+    metaphor: a listening puck with ears is the AI part of a record system, and the
+      bar for it is a wall clock's 22-minute slice inked onto a yardstick that stands
+      unmeasured in Alaska snow
