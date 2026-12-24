@@ -1,0 +1,56 @@
+{
+  "criteria": [
+    {
+      "name": "Hook / scroll-stop",
+      "score": 8.0,
+      "weight": 0.2,
+      "reason": "This round fixed the main round 1 problem. Line 1 now names the cheaper sonar and the Gulf of Alaska, and all of the two-line take 'Teach the cheaper sensor.' lands inside the first 140 characters (114 + 1 + 25 = 140). But line 1 runs about 114 characters, well past the pattern's 95. It also opens on two numbers a cold reader can't place yet and puts 'per NOAA Fisheries' in the middle. It still has no stall and no stake: nothing before 'see more' says why 94% versus 78% should worry anyone.",
+      "raise_it": "Cut line 1 to about 95 characters built as number, then stall, then stake, with the weak class first. For example: 'Cheap sonar now reads the Gulf of Alaska seafloor: 94% on mud, 78% on bedrock, the hard ground trawl surveys need (per NOAA Fisheries).' Trim to fit, keep the label, and keep the take as line 2."
+    },
+    {
+      "name": "Point of view / take",
+      "score": 7.8,
+      "weight": 0.18,
+      "reason": "Held from round 1. Splitting the position into 'Teach the cheaper sensor. Don't buy a better one.' makes it punchier, but the argument is the same. The body still explains the pipeline and treats bedrock as a caveat instead of putting that tension into the take.",
+      "raise_it": "Bring skeptic note 1 into the argument, stated flat. The cheap sensor is weakest on bedrock, which is exactly the hard-to-survey ground c18 says trawl surveys need to spot, so the next human labels belong on rock."
+    },
+    {
+      "name": "Substance & specificity",
+      "score": 8.3,
+      "weight": 0.16,
+      "reason": "Held from round 1. It is dense with traced specifics: the towed stereo camera, the single beam echosounder, Williams and AFSC, 12% error, 95% agreement across survey years, the habitat and trawlability match, and real time as a capability. The 94/78 pair now appears twice, in line 1 and again in the limits paragraph.",
+      "raise_it": "Drop the repeated 94/78 sentence in the limits paragraph. Spend that space on c10: the model worked nearly as well with just two frequencies, 38 and 120 kHz, so the cheap sensor can get cheaper still."
+    },
+    {
+      "name": "Readability & restraint",
+      "score": 7.8,
+      "weight": 0.12,
+      "reason": "Held from round 1. The new staccato pair reads cleanly, but the paragraph that starts 'That's the whole trick' and the limits paragraph are still dense. 'Per NOAA Fisheries' and 'NOAA says' still appear about seven times and read like a citation log.",
+      "raise_it": "Attribute once ('Figures per NOAA Fisheries unless noted'), label only the paper's 12% and 95%, and give the Williams sentence its own paragraph."
+    },
+    {
+      "name": "Engagement design (CTA + comment-bait)",
+      "score": 8.3,
+      "weight": 0.12,
+      "reason": "Held from round 1. 'What sensor already running in Alaska would be worth teaching this way next?' is specific and tied to the take, but readers outside ocean science have no obvious way in.",
+      "raise_it": "Seed the question with one or two concrete Alaska examples so non-specialists can answer it."
+    },
+    {
+      "name": "Brand voice & accuracy",
+      "score": 8.5,
+      "weight": 0.12,
+      "reason": "Held from round 1. Every number traces to the claims: 94 (c8) and 78 (c9), both labeled per NOAA Fisheries in the new line 1, 12 (c7), 95 (c15) and December 22nd (c1). 'Cheaper' traces to c6, real time and trawl use stay at can and could, and there is no first person. The new imperatives speak in the brand's voice without first person. 'That's the whole trick' is still a little breezy, and 'a model sorted the rest' still glosses over skeptic note 8.",
+      "raise_it": "Replace 'That's the whole trick' with a plain sentence. Say once that the camera ground truth is itself partly model-classified, so the 12% error is read honestly."
+    },
+    {
+      "name": "Hashtag craft",
+      "score": 7.5,
+      "weight": 0.1,
+      "reason": "Held from round 1. Five tags at the end, all on topic, but the mix is lopsided: #AI and #MachineLearning are both broad and there is no niche tag under 50K.",
+      "raise_it": "Replace #MachineLearning with a niche tag true to this post, such as #SeafloorMapping or #Hydroacoustics."
+    }
+  ],
+  "hard_fails": [],
+  "total": 8.03,
+  "summary": "Total: (8.0x0.20)+(7.8x0.18)+(8.3x0.16)+(7.8x0.12)+(8.3x0.12)+(8.5x0.12)+(7.5x0.10) = 1.600+1.404+1.328+0.936+0.996+1.020+0.750 = 8.03. That is below the 8.5 ship_threshold in config/linkedin_caption_rubric.yaml and up from 7.93 in round 1. No hard fails. GATE A passed. There is no first person in the caption's own voice. Every number in the post (94, 78, 12, 95, December 22nd) is in out/dispatch/claims.json (c8, c9, c7, c15, c1), and the NOAA-only figures keep their label. There is no clickbait, savior framing or AI-tell. I didn't check the apostrophes in 'Don't' and 'That's' by codepoint and am relying on GATE A's straight-quote pass. Only the Hook moved, from 7.5 to 8.0: the stakes are now partly visible and the take sits fully inside the fold. All unchanged lines keep their round 1 scores. Calibration: the post is clearly above the 2026-10-15 anchor (7.8 to 8.1) on sourcing, but still short of the 9.2 Hive anchor. That post opens with a short flat position and closes on an argument, and this one opens with a 114-character line of numbers and closes on a description. Highest-leverage fix: rebuild line 1 at about 95 characters as number, then stall, then stake, leading with the 78% on bedrock as the hard-to-survey ground trawl surveys need (c9, c18). Let that same bedrock tension carry the take, which lifts Hook and Point of view together. Note: max_revision_cycles is 3, so check scripts/caption_rounds.py for whether another rewrite is allowed before ordering one."
+}
