@@ -27,7 +27,7 @@ B = [
   "riffle in a row and the tallest one rockets up above the rest on a rising whoosh with a squash and settle as the headline plate sits burned in and a floor plate slides in under the ranks",
   "proud", "34 AWARDS · $12,151,966.91",
   "the shorter checks lean back to look up at the tall one", ""),
- (3, 0, W("awards"), "boing", "two copper ear cups (" + HARK + ")",
+ (3, 0, W("comes"), "boing", "two copper ear cups (" + HARK + ")",
   "pop up from behind the tallest check on springy stalks, clearing its top edge (y660) by about 80 px, the cup tops never above y575 even at full overshoot so they stay clear of the headline, while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears",
   "curious", "COMES WITH EARS", "the tallest check shivers and glances back at the ears", ""),
  (4, 1, 0.0, "whoosh", "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp)",

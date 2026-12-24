@@ -5,7 +5,7 @@
   "concept": "Per the state's awards file, Alaska's health department notified 34 Year 2 Rural Health Transformation awards worth $12,151,966.91 on December 15th and 22nd, and the largest so far, a preliminary $1,606,300, went to OrthoAlaska LLC to move the practice off a legacy record system to a cloud-based one with an ambient scribe. The AI part is the scribe, not the record system. One randomized trial (Wisconsin and Illinois) found clinicians spent about 22 minutes a day less on notes. A UCLA trial found AI notes occasionally wrong, and its senior author said the technology requires active physician oversight, not passive acceptance, so a clinician reviewing every note is the condition. Neither trial was run in Alaska, so this practice's number isn't measured yet, and the state itself listed limited broadband and satellite capacity as a challenge. Drawn as HARK, a cream listening puck with copper ear cups, a faceless CloudCabinet, a wall clock whose 22-minute slice becomes one inked tick on a yardstick, a clinician's magenta pencil, and the same yardstick carried out into an Alaska snowfield where a frost band straddles the tick. Names no vendor, never shows the practice's website, never dollars per minute.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
-  "total_seconds": 51.95,
+  "total_seconds": 45.76,
   "fingerprint": {
     "pov": "eye-level-immersive",
     "motion_vector": "horizontal-traverse",
@@ -187,8 +187,8 @@
     "loopback": "The last shot returns to the frame-one counter with every check turned blank and Hark rising from behind the tallest one, his copper ear cups level with the lit 22 tick on the yardstick, so the loop lands on the same check and the same ears."
   },
   "open_loop": {
-    "plant_t": 4.95,
-    "pay_t": 48.1,
+    "plant_t": 4.17,
+    "pay_t": 42.73,
     "plant_glow_s": 0.5,
     "plant_sfx": "boing",
     "what": "What are these ears worth? Planted as copper ear cups pop up behind the biggest check, asked aloud and on a plate as the blank yardstick clacks up, and paid by 'the bar for these ears' as the ears swivel to the lit 22 tick"
@@ -198,36 +198,36 @@
     "lands_in_button": "the ear cups level with the lit 22 tick over the blank tallest check, swivelled to it and holding",
     "states": [
       {
-        "at_s": 4.95,
+        "at_s": 4.17,
         "state": "T0 pop up behind the biggest check and swivel to the lens"
       },
       {
-        "at_s": 17.05,
+        "at_s": 15.52,
         "state": "T1 wear the AI sticker peeled off the record system"
       },
       {
-        "at_s": 34.428,
+        "at_s": 31.65,
         "state": "T2 flush copper-rose as the clinician's pencil strikes the scribe's wrong word"
       },
       {
-        "at_s": 41.654,
+        "at_s": 37.79,
         "state": "T3 tilt one up and one down at the frost band in the snowfield"
       },
       {
-        "at_s": 48.1,
+        "at_s": 42.73,
         "state": "T4 swivel to the bar and hold over the tallest check"
       }
     ]
   },
   "reveals": [
     {
-      "t": 27.7,
+      "t": 25.07,
       "type": "build-on",
       "what": "the clock's lime 22-minute wedge peels off the dial and builds onto the yardstick as one inked tick",
       "hold_s": 0.7
     },
     {
-      "t": 38.45,
+      "t": 35.56,
       "type": "scale-pullback",
       "what": "S5 opens close on the lit tick outside and the camera pulls back to the yardstick planted at the centroid of an Alaska outline in a December snowfield, the clinic a small window behind at lower right",
       "hold_s": 0.8
@@ -247,7 +247,7 @@
         "level": 0.95
       },
       {
-        "at_s": 22.2,
+        "at_s": 20.32,
         "level": 0.4
       },
       {
@@ -266,23 +266,23 @@
         "level": 0.9
       },
       {
-        "at_s": 27.7,
+        "at_s": 25.07,
         "level": 1.1
       },
       {
-        "at_s": 33.958,
+        "at_s": 31.18,
         "level": 1.0
       },
       {
-        "at_s": 34.078,
+        "at_s": 31.3,
         "level": 0.05
       },
       {
-        "at_s": 34.408,
+        "at_s": 31.63,
         "level": 0.05
       },
       {
-        "at_s": 34.428,
+        "at_s": 31.65,
         "level": 1.0
       },
       {
@@ -291,7 +291,7 @@
         "level": 0.85
       },
       {
-        "at_s": 41.654,
+        "at_s": 37.79,
         "level": 0.6
       },
       {
@@ -315,10 +315,10 @@
       }
     ],
     "build_steps": 3,
-    "dip_at": 22.2,
-    "riser_at": 24.55,
-    "silence_at": 34.078,
-    "payoff_at": 27.7,
+    "dip_at": 20.32,
+    "riser_at": 22.46,
+    "silence_at": 31.3,
+    "payoff_at": 25.07,
     "button_pattern": "callback",
     "extra_dips": [],
     "ambience": [
@@ -353,7 +353,7 @@
       },
       "id": 1,
       "start_s": 0.0,
-      "t": "0.000-12.700"
+      "t": "0.000-12.040"
     },
     {
       "title": "Record system, AI part",
@@ -380,8 +380,8 @@
         "detail_note": "primary Hark 45%, secondary the cabinets 35%, tertiary the patient and table 20%"
       },
       "id": 2,
-      "start_s": 12.7,
-      "t": "12.700-24.550"
+      "start_s": 12.04,
+      "t": "12.040-22.460"
     },
     {
       "title": "The 22-minute slice",
@@ -408,8 +408,8 @@
         "detail_note": "primary the wedge and clock 55%, secondary the yardstick 25%, tertiary the clinician and Hark 20%"
       },
       "id": 3,
-      "start_s": 24.55,
-      "t": "24.550-31.300"
+      "start_s": 22.46,
+      "t": "22.460-27.500"
     },
     {
       "title": "The pencil has the last word",
@@ -436,8 +436,8 @@
         "detail_note": "primary the word and pencil 55%, secondary Hark 30%, tertiary the plate 15%"
       },
       "id": 4,
-      "start_s": 31.3,
-      "t": "31.300-38.450"
+      "start_s": 27.5,
+      "t": "27.500-35.560"
     },
     {
       "title": "Not yet measured",
@@ -464,8 +464,8 @@
         "detail_note": "primary the yardstick and band 50%, secondary the snowfield and outline 30%, tertiary the far dish and tiny passive Hark 20%"
       },
       "id": 5,
-      "start_s": 38.45,
-      "t": "38.450-44.400"
+      "start_s": 35.56,
+      "t": "35.560-40.780"
     },
     {
       "title": "The bar for these ears",
@@ -492,8 +492,8 @@
         "detail_note": "primary the ears 45%, secondary the yardstick 35%, tertiary the checks 20%"
       },
       "id": 6,
-      "start_s": 44.4,
-      "t": "44.400-51.950"
+      "start_s": 40.78,
+      "t": "40.780-45.760"
     }
   ],
   "beats": [
@@ -531,22 +531,22 @@
         "reaction": "the shorter checks lean back to look up at the tall one",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
-      "t": "0.000-4.950",
+      "t": "0.000-4.170",
       "key": 1
     },
     {
       "id": 2,
       "shot": 1,
-      "at_s": 4.95,
+      "at_s": 4.17,
       "vo_line": 0,
       "anchor": {
         "vo_line": 0,
         "fraction": 0.0,
-        "offset": 4.95
+        "offset": 4.17
       },
-      "offset": 4.95,
+      "offset": 4.17,
       "vo": "The biggest check so far in Alaska's Year two rural health awards comes with ears.",
-      "phrase": "awards comes with ears.",
+      "phrase": "comes with ears.",
       "shows": "two copper ear cups (HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe)) pop up from behind the tallest check on springy stalks, clearing its top edge (y660) by about 80 px, the cup tops never above y575 even at full overshoot so they stay clear of the headline, while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears, a plate reads COMES WITH EARS",
       "sfx": "boing",
       "means": "comes with ears",
@@ -566,13 +566,13 @@
         "reaction": "the tallest check shivers and glances back at the ears",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
-      "t": "4.950-6.750",
+      "t": "4.170-6.200",
       "key": 3
     },
     {
       "id": 3,
       "shot": 1,
-      "at_s": 6.75,
+      "at_s": 6.2,
       "vo_line": 1,
       "anchor": {
         "vo_line": 1,
@@ -601,20 +601,20 @@
         "reaction": "Hark's ear cups flatten and track the stamp down",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
-      "t": "6.750-9.954",
+      "t": "6.200-8.930",
       "key": 4
     },
     {
       "id": 4,
       "shot": 1,
-      "at_s": 9.954,
+      "at_s": 8.93,
       "vo_line": 1,
       "anchor": {
         "vo_line": 1,
         "fraction": 0.0,
-        "offset": 3.204
+        "offset": 2.73
       },
-      "offset": 3.204,
+      "offset": 2.73,
       "vo": "The state health department awarded OrthoAlaska a preliminary one point six million dollars.",
       "phrase": "preliminary one point six",
       "shows": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp) finishes its descent and lands on the tallest check with the word preliminary in bank-green ink as the check flips edge-on to show its name plate, a plate reads $1,606,300 \u00b7 ORTHOALASKA LLC \u00b7 PRELIMINARY \u00b7 PER THE STATE'S AWARDS FILE",
@@ -637,13 +637,13 @@
         "reaction": "Hark ducks behind the check at the thunk and his ear cups flatten",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
-      "t": "9.954-12.700",
+      "t": "8.930-12.040",
       "key": 5
     },
     {
       "id": 5,
       "shot": 2,
-      "at_s": 12.7,
+      "at_s": 12.04,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -672,20 +672,20 @@
         "reaction": "a dented legacy cabinet behind it gives a tired wheeze",
         "ambient": "a quiet clinic room, exam paper rustle"
       },
-      "t": "12.700-15.600",
+      "t": "12.040-13.650",
       "key": 6
     },
     {
       "id": 6,
       "shot": 2,
-      "at_s": 15.6,
+      "at_s": 13.65,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
         "fraction": 0.0,
-        "offset": 2.9
+        "offset": 1.61
       },
-      "offset": 2.9,
+      "offset": 1.61,
       "vo": "It moves the practice to a cloud record system.",
       "phrase": "cloud record system.",
       "shows": "a dented olive-grey legacy records cabinet (CloudCabinet variant legacy) beside a clean white-lilac CloudCabinet, stencilled LEGACY RECORDS and CLOUD RECORD SYSTEM jams a drawer and coughs a cobweb, then its files hop across into the CloudCabinet in springy arcs like kids off a bus, a plate reads LEGACY RECORDS \u00b7 CLOUD RECORD SYSTEM",
@@ -707,13 +707,13 @@
         "reaction": "the last file wobbles on the CloudCabinet lip and drops in with a chime",
         "ambient": "a quiet clinic room, exam paper rustle"
       },
-      "t": "15.600-17.050",
+      "t": "13.650-15.520",
       "key": 7
     },
     {
       "id": 7,
       "shot": 2,
-      "at_s": 17.05,
+      "at_s": 15.52,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
@@ -742,20 +742,20 @@
         "reaction": "a small arrow stencilled record system stays pointing at the cabinet and Hark's ear cups perk",
         "ambient": "a quiet clinic room, exam paper rustle"
       },
-      "t": "17.050-19.859",
+      "t": "15.520-18.010",
       "key": 8
     },
     {
       "id": 8,
       "shot": 2,
-      "at_s": 19.859,
+      "at_s": 18.01,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
         "fraction": 0.0,
-        "offset": 2.809
+        "offset": 2.49
       },
-      "offset": 2.809,
+      "offset": 2.49,
       "vo": "The ears are its AI scribe, listening and drafting the note.",
       "phrase": "listening and drafting the",
       "shows": "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them, the trial's consent line on a small wall tag at the frame edge, secondary to the patient's nod and held through key 10 as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups, the readable picture being her nod at his cups while the small wall tag stays secondary at the frame edge, a plate reads IN A TRIAL \u00b7 PATIENTS TOLD \u00b7 COULD DECLINE",
@@ -777,20 +777,20 @@
         "reaction": "one of Hark's cups swivels to the squeaky brace",
         "ambient": "a quiet clinic room, exam paper rustle"
       },
-      "t": "19.859-20.795",
+      "t": "18.010-18.810",
       "key": 9
     },
     {
       "id": 9,
       "shot": 2,
-      "at_s": 20.795,
+      "at_s": 18.81,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
         "fraction": 0.0,
-        "offset": 3.745
+        "offset": 3.29
       },
-      "offset": 3.745,
+      "offset": 3.29,
       "vo": "The ears are its AI scribe, listening and drafting the note.",
       "phrase": "drafting the note.",
       "shows": "a draft ribbon (NoteRibbon) prints out of Hark's mouth slot under a DRAFT watermark, ruled lines typing in left to right as the bubbles keep landing in his cups, a plate reads LISTENS \u00b7 DRAFTS THE NOTE",
@@ -813,20 +813,20 @@
         "reaction": "Hark beams as the ribbon curls out across the exam table",
         "ambient": "a quiet clinic room, exam paper rustle"
       },
-      "t": "20.795-22.200",
+      "t": "18.810-20.320",
       "key": 10
     },
     {
       "id": 10,
       "shot": 2,
-      "at_s": 22.2,
+      "at_s": 20.32,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 0.0
       },
-      "offset": -0.0,
+      "offset": 0.0,
       "vo": "So what's that worth?",
       "phrase": "So what's that worth?",
       "shows": "the pale ash yardstick (HeightChart standing vertical, no printed numbers) slides in blank beside Hark and knocks upright against the periwinkle wall, then holds dead still through half a second of silence, a plate reads SO WHAT'S IT WORTH?",
@@ -848,20 +848,20 @@
         "reaction": "Hark looks all the way up the stick and gulps in the silence",
         "ambient": "a quiet clinic room, exam paper rustle"
       },
-      "t": "22.200-24.550",
+      "t": "20.320-22.460",
       "key": 12
     },
     {
       "id": 11,
       "shot": 3,
-      "at_s": 24.55,
+      "at_s": 22.46,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 0.0
       },
-      "offset": -0.0,
+      "offset": 0.0,
       "vo": "One randomized trial found clinicians spent about twenty two minutes a day less on notes.",
       "phrase": "One randomized trial found",
       "shows": "a big WallClock over a hunched generic clinician typing at a desk, Hark sitting on the desk corner listening, the pale ash yardstick (HeightChart standing vertical, no printed numbers) standing in the same locked frame on the right, in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce ticks loudly as the clinician types, shoulders up to the ears, and a stack of unfinished notes slides off the desk edge and flops to the floor, a plate reads RANDOMIZED TRIAL \u00b7 WISCONSIN + ILLINOIS",
@@ -883,20 +883,20 @@
         "reaction": "the clinician rubs one eye without stopping typing",
         "ambient": "a quiet clinic room, keyboard clatter"
       },
-      "t": "24.550-25.900",
+      "t": "22.460-23.630",
       "key": 13
     },
     {
       "id": 12,
       "shot": 3,
-      "at_s": 25.9,
+      "at_s": 23.63,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 1.35
+        "offset": 1.17
       },
-      "offset": 1.35,
+      "offset": 1.17,
       "vo": "One randomized trial found clinicians spent about twenty two minutes a day less on notes.",
       "phrase": "found clinicians spent about",
       "shows": "Hark's draft ribbon and the WallClock's minute hand come alive together, the ribbon typing as the clinician's hands lift off the keyboard and the minute hand unwinding backwards in a motion-blurred sweep, the swept wedge lighting electric lime, a plate reads TIME ON NOTES",
@@ -918,20 +918,20 @@
         "reaction": "the clinician stares at her lifted hands",
         "ambient": "a quiet clinic room, keyboard clatter"
       },
-      "t": "25.900-27.700",
+      "t": "23.630-25.070",
       "key": 14
     },
     {
       "id": 13,
       "shot": 3,
-      "at_s": 27.7,
+      "at_s": 25.07,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 3.15
+        "offset": 2.61
       },
-      "offset": 3.15,
+      "offset": 2.61,
       "vo": "One randomized trial found clinicians spent about twenty two minutes a day less on notes.",
       "phrase": "twenty two minutes a",
       "shows": "the electric lime 22-minute wedge peels off the dial with a thwip, crosses mid-frame motion-blurred and slams onto the pale ash yardstick (HeightChart standing vertical, no printed numbers) as one inked lime tick with a dark keyline, and the clinician leans back and stretches, a plate reads ABOUT 22 MIN A DAY LESS ON NOTES \u00b7 8-HOUR WORKDAY",
@@ -953,20 +953,20 @@
         "reaction": "the yardstick wobbles once on its base and Hark's ear cups perk at the tick",
         "ambient": "a quiet clinic room, keyboard clatter"
       },
-      "t": "27.700-31.300",
+      "t": "25.070-27.500",
       "key": 15
     },
     {
       "id": 14,
       "shot": 4,
-      "at_s": 31.3,
+      "at_s": 27.5,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 0.0
       },
-      "offset": -0.0,
+      "offset": 0.0,
       "vo": "Another trial found AI notes occasionally wrong, so a clinician must review every note before charting.",
       "phrase": "Another trial found AI",
       "shows": "the draft note ribbon (NoteRibbon) slides along the counter toward the chart drawer (ModelledFolder) as the clinician's hand with the magenta pencil (scrubs cuff #5C6AA8) hovers at the top edge of the high frame in the lifted pose S3 ended on, its shadow lying across the ribbon, and one word on it, HE, lights up as plum-black type on an amber highlighter block, a plate reads NOTES OCCASIONALLY WRONG \u00b7 UCLA TRIAL",
@@ -988,20 +988,20 @@
         "reaction": "Hark hums along, eyes half shut, not noticing the glow",
         "ambient": "a quiet clinic room, paper hush"
       },
-      "t": "31.300-34.428",
+      "t": "27.500-31.650",
       "key": 16
     },
     {
       "id": 15,
       "shot": 4,
-      "at_s": 34.428,
+      "at_s": 31.65,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 3.128
+        "offset": 4.15
       },
-      "offset": 3.128,
+      "offset": 4.15,
       "vo": "Another trial found AI notes occasionally wrong, so a clinician must review every note before charting.",
       "phrase": "so a clinician must",
       "shows": "a clinician's hand with a magenta pencil (Hand + HandPencil), the same hand that lifted off the keyboard slams down an inch before the drawer after a held hush, strikes HE and writes SHE, the camera snapping in to 1.2x centred near x650 y1000 so SHE, the pencil tip and Hark all stay inside x120 to 960, easing back to 1.0x before the brass plate lands, a plate reads A CLINICIAN REVIEWS EVERY NOTE",
@@ -1024,20 +1024,20 @@
         "ambient": "a quiet clinic room, paper hush"
       },
       "kick": true,
-      "t": "34.428-36.216",
+      "t": "31.650-32.810",
       "key": 17
     },
     {
       "id": 16,
       "shot": 4,
-      "at_s": 36.216,
+      "at_s": 32.81,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 4.916
+        "offset": 5.31
       },
-      "offset": 4.916,
+      "offset": 5.31,
       "vo": "Another trial found AI notes occasionally wrong, so a clinician must review every note before charting.",
       "phrase": "review every note before",
       "shows": "a brass attribution plate (BrassPlate) drops onto the counter beside the drawer at x300 to 700, engraved large with the six-word quote and a smaller credit line underneath for the internist's name, and holds while the corrected note slides in, the drawer shutting on the word charting as the lit lime 22 tick on the yardstick standing by the window glows at the upper frame edge, a plate reads ACTIVE PHYSICIAN OVERSIGHT \u00b7 NOT PASSIVE ACCEPTANCE \u00b7 DR. JOHN MAFI, UCLA HEALTH INTERNIST",
@@ -1059,13 +1059,13 @@
         "reaction": "the drawer settles, Hark straightens up and offers his pencil",
         "ambient": "a quiet clinic room, paper hush"
       },
-      "t": "36.216-38.450",
+      "t": "32.810-35.560",
       "key": 18
     },
     {
       "id": 17,
       "shot": 5,
-      "at_s": 38.45,
+      "at_s": 35.56,
       "vo_line": 7,
       "anchor": {
         "vo_line": 7,
@@ -1095,20 +1095,20 @@
         "reaction": "two small blank trial pins thump into the snow far outside the outline's edge, neither inside Alaska, and Hark, tiny and passive at the foot of the stick, only looks up",
         "ambient": "late-morning December wind over open snow"
       },
-      "t": "38.450-39.823",
+      "t": "35.560-36.470",
       "key": 19
     },
     {
       "id": 18,
       "shot": 5,
-      "at_s": 39.823,
+      "at_s": 36.47,
       "vo_line": 7,
       "anchor": {
         "vo_line": 7,
         "fraction": 0.0,
-        "offset": 1.373
+        "offset": 0.91
       },
-      "offset": 1.373,
+      "offset": 0.91,
       "vo": "Neither trial was run in Alaska, so this practice's number isn't measured yet.",
       "phrase": "run in Alaska, so",
       "shows": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds, a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
@@ -1130,20 +1130,20 @@
         "reaction": "the card swings once and is off the pole by the comma after Alaska, before this practice is named",
         "ambient": "late-morning December wind over open snow"
       },
-      "t": "39.823-41.654",
+      "t": "36.470-37.790",
       "key": 20
     },
     {
       "id": 19,
       "shot": 5,
-      "at_s": 41.654,
+      "at_s": 37.79,
       "vo_line": 7,
       "anchor": {
         "vo_line": 7,
         "fraction": 0.0,
-        "offset": 3.204
+        "offset": 2.23
       },
-      "offset": 3.204,
+      "offset": 2.23,
       "vo": "Neither trial was run in Alaska, so this practice's number isn't measured yet.",
       "phrase": "this practice's number isn't",
       "shows": "a frost-hatched ALASKA band on the yardstick frosts in around the lime tick, straddling it above and below with a clear 6 px margin either side of the tick and no edge marked inside it, as a cloud shadow slides left to right across the snow and dims the key about 20 percent, the plate holding at least 3 s, a plate reads THIS PRACTICE \u00b7 NOT YET MEASURED",
@@ -1166,20 +1166,20 @@
         "reaction": "Hark's ear cups tilt one up and one down as he squints at the band",
         "ambient": "late-morning December wind over open snow"
       },
-      "t": "41.654-44.400",
+      "t": "37.790-40.780",
       "key": 21
     },
     {
       "id": 20,
       "shot": 6,
-      "at_s": 44.4,
+      "at_s": 40.78,
       "vo_line": 8,
       "anchor": {
         "vo_line": 8,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 0.0
       },
-      "offset": -0.0,
+      "offset": 0.0,
       "vo": "About twenty two minutes a day is the bar for these ears.",
       "phrase": "About twenty two minutes",
       "shows": "HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe) in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, the stick back indoors still wearing the frost band around the tick, half-cocked, a plate reads ABOUT 22 MIN \u00b7 A DAY LESS ON NOTES",
@@ -1201,20 +1201,20 @@
         "reaction": "the shorter checks lean in to look at the yardstick too",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
-      "t": "44.400-48.100",
+      "t": "40.780-42.730",
       "key": 22
     },
     {
       "id": 21,
       "shot": 6,
-      "at_s": 48.1,
+      "at_s": 42.73,
       "vo_line": 8,
       "anchor": {
         "vo_line": 8,
         "fraction": 0.0,
-        "offset": 3.7
+        "offset": 1.95
       },
-      "offset": 3.7,
+      "offset": 1.95,
       "vo": "About twenty two minutes a day is the bar for these ears.",
       "phrase": "bar for these ears.",
       "shows": "the lime 22 tick on the yardstick glows once as both copper ear cups swivel fully to it and hold, a plate reads THE BAR FOR THESE EARS",
@@ -1236,7 +1236,7 @@
         "reaction": "the frost band around it gives one slow shimmer",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
-      "t": "48.100-51.950",
+      "t": "42.730-45.760",
       "key": 23
     }
   ]
