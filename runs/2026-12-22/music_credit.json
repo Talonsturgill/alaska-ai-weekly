@@ -1,0 +1,13 @@
+{
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+  "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0/incompetech-Carefree.mp3",
+  "size_bytes": 6566713,
+  "title": "Carefree",
+  "composer": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "incompetech.com",
+  "credit": "\"Carefree\" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
+  "fetched_from": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+  "wav": "out/dispatch/music_bed.wav",
+  "duration": 180.0
+}
