@@ -215,7 +215,10 @@ export const NoteRibbon: React.FC<{
   f: number; x: number; y: number; s?: number; w?: number; h?: number; progress?: number; rot?: number;
   word?: string; wordAt?: number; wordSize?: number; glow?: number; strike?: number; replaceText?: string; write?: number;
   watermark?: boolean; curl?: number; id?: string;
-}> = ({f, x, y, s = 1, w = 520, h = 150, progress = 1, rot = 0, word, wordAt = 0.55, wordSize = 90, glow = 0, strike = 0, replaceText, write = 0, watermark = true, curl = 0.6, id = 'nr'}) => {
+  /** where the DRAFT watermark sits (fraction of w) and its opacity; move it off the word slot so a strike never reads as 'D HE T' */
+  watermarkAt?: number; watermarkOpacity?: number;
+}> = ({f, x, y, s = 1, w = 520, h = 150, progress = 1, rot = 0, word, wordAt = 0.55, wordSize = 90, glow = 0, strike = 0, replaceText, write = 0, watermark = true, curl = 0.6, id = 'nr',
+  watermarkAt = 0.5, watermarkOpacity = 0.35}) => {
   const p = clamp01(progress);
   const L = Math.max(6, w * p);
   const lines = 3;
@@ -237,9 +240,9 @@ export const NoteRibbon: React.FC<{
             <circle cx={14 + i * 34} cy={h / 2 - 10} r={3.2} fill="#D9D2C2" />
           </g>
         ))}
-        {watermark && (
-          <text x={w * 0.5} y={12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={h * 0.5} letterSpacing={8}
-            fill={SCRIBE.rule} opacity={0.35} transform={`rotate(-12 ${w * 0.5} 0)`}>DRAFT</text>
+        {watermark && watermarkOpacity > 0.01 && (
+          <text x={w * watermarkAt} y={12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={h * 0.5} letterSpacing={8}
+            fill={SCRIBE.rule} opacity={watermarkOpacity} transform={`rotate(-12 ${w * watermarkAt} 0)`}>DRAFT</text>
         )}
         {Array.from({length: lines}).map((_, i) => {
           const ly = -h / 2 + 30 + i * ((h - 52) / (lines - 1));

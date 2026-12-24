@@ -344,7 +344,7 @@ AMB_DIP_GAIN = 1.0
 #      missing ends the mix, because a bed the board promised and the mix dropped is the defect.
 # A board with neither (every board from 10-20 to 10-25) mixes exactly as before. The mix
 # writes what it performed into sfx_events.json under "ambience", so a judge can see the bed.
-AMBIENCE_KINDS = ("rain", "room", "wind", "storm")
+AMBIENCE_KINDS = ("rain", "room", "wind", "storm", "snow")
 RAIN_LEVEL = 0.28      # about -36 dBFS RMS: 18 to 20 dB under the VO, 12 under the music bed
 
 # ROOM TONE AND DUSK WIND (machine pass 2026-10-28, queue "No room-tone stems", repeat 2). The mix
@@ -374,6 +374,13 @@ AMBIENCE_SPEC = {
              "drift": "0.55+0.35*sin(2*PI*t/13.1)+0.10*sin(2*PI*t/4.3)",
              "chain": "highpass=f=180,lowpass=f=2200,equalizer=f=410:t=q:w=12:g=9,equalizer=f=3000:t=q:w=1:g=-4",
              "note": "dusk wind and wire hum (synthesised brown noise, 180 Hz to 2.2 kHz, gusting, audio_arc.ambience)"},
+    # snow: the wind layer WITHOUT its 410 Hz line resonance (2026-12-22 panel round 1: the editor and
+    # the flow-critic read "wire hum" in layers_played on a film whose Gate 0B had removed every wire,
+    # so nothing could tie the state's broadband line to the clinic). Open-snow air, no singing line.
+    "snow": {"color": "brown", "seed": 1222, "level": 0.56,
+             "drift": "0.55+0.35*sin(2*PI*t/13.1)+0.10*sin(2*PI*t/4.3)",
+             "chain": "highpass=f=180,lowpass=f=2200,equalizer=f=3000:t=q:w=1:g=-4",
+             "note": "open-snow wind, no wire (synthesised brown noise, 180 Hz to 2.2 kHz, gusting, audio_arc.ambience)"},
     "storm": {"color": "brown", "seed": 1127, "level": 0.32, "floor": 0.15,
               "chain": "highpass=f=38,lowpass=f=900,equalizer=f=85:t=q:w=1.2:g=6,equalizer=f=420:t=q:w=1.5:g=3",
               "note": "storm, distant thunder rolls placed in VO gaps over a low rumble (synthesised brown noise, 38 to 900 Hz, audio_arc.ambience)"},
@@ -777,7 +784,7 @@ def ambience_self_test():
     import tempfile
     # storm is measured across its two preview rolls, so its band is the thunder's, not a bed's
     band = {"rain": (-42.0, -37.0), "room": (-33.5, -28.0), "wind": (-33.5, -28.0),
-            "storm": (-33.5, -28.0)}
+            "storm": (-33.5, -28.0), "snow": (-33.5, -28.0)}
     bad = []
     saved = dict(AMB_LAYERS)
     with tempfile.TemporaryDirectory() as td:

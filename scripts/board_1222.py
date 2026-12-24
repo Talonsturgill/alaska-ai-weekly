@@ -31,16 +31,16 @@ B = [
   "pop up from behind the tallest check on springy stalks, clearing its top edge (y660) by about 80 px, the cup tops never above y575 even at full overshoot so they stay clear of the headline, while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears",
   "curious", "COMES WITH EARS", "the tallest check shivers and glances back at the ears", ""),
  (4, 1, 0.0, "whoosh", "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp)",
-  "descends slowly into frame from the top edge above the tallest check on a low falling whoosh, its shadow growing across the check face",
+  "drops into frame from the top edge on the low falling whoosh and hangs swaying above the tallest check, in frame the whole time from the whoosh, its shadow growing across the check face, while the headline swaps to STATE HEALTH DEPT",
   "looming", "STATE HEALTH DEPT",
   "Hark's ear cups flatten and track the stamp down", ""),
  (5, 1, W("preliminary"), "stamp", "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp)",
-  "finishes its descent and lands on the tallest check with the word preliminary in bank-green ink as the check flips edge-on to show its name plate",
+  "finishes its descent and lands on the tallest check with the word preliminary in bank-green ink, the check squashing on the contact as its name plate prints onto its face, never leaving the frame",
   "startled", "$1,606,300 · ORTHOALASKA LLC · PRELIMINARY · PER THE STATE'S AWARDS FILE",
   "Hark ducks behind the check at the thunk and his ear cups flatten", ""),
  (6, 2, 0.0, "rattle", "a small blank brushed-metal tag on the exam-room door beside the records wall, no logo, no wordmark and no URL, " + ROOM,
-  "rattles on its hook as the camera whips in, small and quiet at the frame edge, and is gone within two seconds as the camera settles on the cabinets",
-  "steady", "NEARLY 600 STAFF · STATEWIDE · THE PRACTICE SAYS",
+  "rattles on its hook as the camera whips in, small and quiet at the frame edge, while the staff plate holds about 2.7 s in the file's own wording",
+  "steady", "NEARLY 600 MEDICAL AND SUPPORT STAFF STATEWIDE · THE PRACTICE SAYS",
   "a dented legacy cabinet behind it gives a tired wheeze", ""),
  (7, 2, W("cloud"), "creak", "a dented olive-grey legacy records cabinet (CloudCabinet variant legacy) beside a clean white-lilac CloudCabinet, stencilled LEGACY RECORDS and CLOUD RECORD SYSTEM",
   "jams a drawer and coughs a cobweb, then its files hop across into the CloudCabinet in springy arcs like kids off a bus",
@@ -50,20 +50,20 @@ B = [
   "slaps an AI sticker onto the whole CloudCabinet, and within 0.3 s Hark hops up and, on the words AI scribe, peels it off and sticks it on his own ear band",
   "smug", "AMBIENT SCRIBE · THE AI PART",
   "a small arrow stencilled record system stays pointing at the cabinet and Hark's ear cups perk", ""),
- (9, 3, W("listening"), "squeak", "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them, the trial's consent line on a small wall tag at the frame edge, secondary to the patient's nod and held through key 10",
-  "as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups, the readable picture being her nod at his cups while the small wall tag stays secondary at the frame edge",
-  "attentive", "IN A TRIAL · PATIENTS TOLD · COULD DECLINE",
+ (9, 3, W("listening"), "squeak", "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them, no text in the room but the scribe plate (the trial's consent line moved to the trial plate in S3, round 1 editor)",
+  "as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups, the readable picture being her nod at his cups, a visible head dip and blink",
+  "attentive", "LISTENS · DRAFTS THE NOTE",
   "one of Hark's cups swivels to the squeaky brace", ""),
  (10, 3, W("drafting"), "type", "a draft ribbon (NoteRibbon)",
   "prints out of Hark's mouth slot under a DRAFT watermark, ruled lines typing in left to right as the bubbles keep landing in his cups",
   "eager", "LISTENS · DRAFTS THE NOTE",
   "Hark beams as the ribbon curls out across the exam table", ""),
  (12, 4, 0.0, "knock", YARD,
-  "slides in blank beside Hark and knocks upright against the periwinkle wall, then holds dead still through half a second of silence",
-  "anxious", "SO WHAT'S IT WORTH?", "Hark looks all the way up the stick and gulps in the silence", ""),
+  "slides in blank at the right frame edge beside the window, clear of the clinician, who leans back as it knocks upright against the periwinkle wall, then holds dead still through half a second of silence",
+  "anxious", "SO WHAT'S THAT WORTH?", "Hark looks all the way up the stick and gulps in the silence", ""),
  (13, 5, 0.0, "tick", "a big WallClock over a hunched generic clinician typing at a desk, Hark sitting on the desk corner listening, " + YARD + " standing in the same locked frame on the right, " + ROOM,
   "ticks loudly as the clinician types, shoulders up to the ears, and a stack of unfinished notes slides off the desk edge and flops to the floor",
-  "tired", "RANDOMIZED TRIAL · WISCONSIN + ILLINOIS", "the clinician rubs one eye without stopping typing", ""),
+  "tired", "RANDOMIZED TRIAL · WISCONSIN + ILLINOIS · IN A TRIAL · PATIENTS TOLD · COULD DECLINE", "the clinician rubs one eye without stopping typing", ""),
  (14, 5, W("found"), "ratchet", "Hark's draft ribbon and the WallClock's minute hand",
   "come alive together, the ribbon typing as the clinician's hands lift off the keyboard and the minute hand unwinding backwards in a motion-blurred sweep, the swept wedge lighting electric lime",
   "surprised", "TIME ON NOTES", "the clinician stares at her lifted hands", ""),
@@ -77,11 +77,11 @@ B = [
   "Hark hums along, eyes half shut, not noticing the glow", ""),
  (17, 6, W("so"), "hit", "a clinician's hand with a magenta pencil (Hand + HandPencil), the same hand that lifted off the keyboard",
   "slams down an inch before the drawer after a held hush, strikes HE and writes SHE, the camera snapping in to 1.2x centred near x650 y1000 so SHE, the pencil tip and Hark all stay inside x120 to 960, easing back to 1.0x before the brass plate lands",
-  "embarrassed", "A CLINICIAN REVIEWS EVERY NOTE",
+  "embarrassed", "A CLINICIAN HAS TO REVIEW EVERY NOTE",
   "Hark hides his eyes behind his pencil arm and his inner ear bells flush a hot copper-rose glow",
   "rehook: the clinician's pencil strikes the scribe's wrong word before it reaches the chart"),
  (18, 6, W("review"), "clank", "a brass attribution plate (BrassPlate)",
-  "drops onto the counter beside the drawer at x300 to 700, engraved large with the six-word quote and a smaller credit line underneath for the internist's name, and holds while the corrected note slides in, the drawer shutting on the word charting as the lit lime 22 tick on the yardstick standing by the window glows at the upper frame edge",
+  "drops onto the counter beside the drawer at x300 to 700, engraved large in Fraunces with all six words of the quote at one size and the internist's credit engraved smaller on the same plate, landing together before 33.0 s and holding while the corrected note stays clear and opaque above the open drawer as the lit lime 22 tick on the yardstick standing by the window glows at the upper frame edge",
   "firm", "ACTIVE PHYSICIAN OVERSIGHT · NOT PASSIVE ACCEPTANCE · DR. JOHN MAFI, UCLA HEALTH INTERNIST",
   "the drawer settles, Hark straightens up and offers his pencil", ""),
  (19, 7, 0.0, "swoosh", "the lit lime 22 tick on " + YARD,
@@ -92,23 +92,23 @@ B = [
   "turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds",
   "uneasy", "LIMITED BROADBAND AND SATELLITE CAPACITY · PER THE STATE",
   "the card swings once and is off the pole by the comma after Alaska, before this practice is named", ""),
- (21, 7, W("this"), "hiss", "a frost-hatched ALASKA band on the yardstick",
-  "frosts in around the lime tick, straddling it above and below with a clear 6 px margin either side of the tick and no edge marked inside it, as a cloud shadow slides left to right across the snow and dims the key about 20 percent, the plate holding at least 3 s",
+ (21, 7, W("this"), "hiss", "a frost-hatched ALASKA column beside the yardstick",
+  "frosts in as an empty hatched column standing beside the stick, level with the lime tick and carrying one ? notch, the tick itself tagged TRIALS so the trial's bar and the unmeasured practice never share a band, as a cloud shadow slides left to right across the snow and dims the key about 20 percent, the plate holding at least 3 s",
   "uncertain", "THIS PRACTICE · NOT YET MEASURED",
   "Hark's ear cups tilt one up and one down as he squints at the band", ""),
  (22, 8, 0.0, "boing", HARK + " " + ROOM,
-  "rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, the stick back indoors still wearing the frost band around the tick, half-cocked",
+  "rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, the stick back indoors, its tick tagged TRIALS and the hatched ALASKA column with its ? still standing beside it, half-cocked",
   "hopeful", "ABOUT 22 MIN · A DAY LESS ON NOTES",
-  "the shorter checks lean in to look at the yardstick too", ""),
+  "the shorter checks lean in toward the yardstick in a staggered wave, blinking", ""),
  (23, 8, W("bar"), "ding", "the lime 22 tick on the yardstick",
-  "glows once as both copper ear cups swivel fully to it and hold",
-  "expectant", "THE BAR FOR THESE EARS", "the frost band around it gives one slow shimmer", ""),
+  "glows once as the tallest check dips in anticipation and both copper ear cups swivel fully to it and hold",
+  "expectant", "THE BAR FOR THESE EARS", "the frost-hatched ALASKA column beside it gives one slow shimmer", ""),
 ]
 
 PLATE_AT = {i: "on-object" for i in range(1, 40)}
 PLATE_AT.update({1: "lower-third", 7: "lower-third", 8: "lower-third", 13: "lower-third", 16: "lower-third", 19: "lower-third", 21: "lower-third"})
-CLAIM_MAP = {1: ["c2", "c1", "c13"], 3: ["narration"], 4: ["c1"], 5: ["c2", "c1"], 6: ["c5"], 7: ["c4"], 8: ["c4"], 9: ["e3"], 10: ["c4", "e3"], 12: ["narration"],
-             13: ["e1"], 14: ["e1"], 15: ["e1"], 16: ["e5"], 17: ["e8"], 18: ["e6"], 19: ["e1", "e4"], 20: ["e15"], 21: ["e1", "e4"], 22: ["e1"], 23: ["e1"]}
+CLAIM_MAP = {1: ["c2", "c1", "c13"], 3: ["narration"], 4: ["c1"], 5: ["c2", "c1"], 6: ["c5"], 7: ["c4"], 8: ["c4"], 9: ["c4"], 10: ["c4"], 12: ["narration"],
+             13: ["e1", "e3"], 14: ["e1"], 15: ["e1"], 16: ["e5"], 17: ["e8"], 18: ["e6"], 19: ["e1", "e4"], 20: ["e15"], 21: ["e1", "e4"], 22: ["e1"], 23: ["e1"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
@@ -121,7 +121,7 @@ S = [
  (4, 6, "macro-closeup", "close", "high", "chart-drawer-counter", "macro-closeup", "centered-hero-lowerthird", "vertical-descent", "data-as-subject", "match-cut", "match", "The pencil has the last word",
   "Match-action from the clinician's lifted hand, which opens the shot hovering at the top edge with the pencil. Looking down on the counter, the draft ribbon's amber HE slides toward the chart drawer, the magenta pencil slams down, strikes HE and writes SHE while Hark hides, and the Mafi brass plate lands and holds as the lit tick glows at the upper frame edge"),
  (5, 7, "wide-establish", "extreme-wide", "eye", "snowfield-yardstick", "eye-level-immersive", "stacked-layers", "pull-out", "landscape-as-subject", "carried-element", "carry", "Not yet measured",
-  "Cut on the lit lime tick: S5 opens close on it outside, the yardstick already planted in snow, and pulls back to reveal an Alaska outline pressed into the drift with two trial pins far outside its edge, the clinic window small at lower right, a far dish on the ridge upper left whose broadband card clears before the practice is named, and a frost band straddling the tick"),
+  "Cut on the lit lime tick: S5 opens close on it outside, the yardstick already planted in snow, and pulls back to reveal an Alaska outline pressed into the drift with two trial pins far outside its edge, the clinic window small at lower right, a far dish on the ridge upper left whose broadband card clears before the practice is named, and a frost-hatched ALASKA column beside the stick, level with the TRIALS tick, holding a ?"),
  (6, 8, "data-panel", "medium", "eye", "exam-counter-checks", "eye-level-immersive", "grid-modular", "vertical-rise", "multiplicity-swarm", "graphic-match", "match", "The bar for these ears",
   "Back inside on the frame-one counter, every check turned blank: Hark rises from behind the tallest check, his copper ears level with the lit 22 tick on the yardstick, and they swivel to it and hold"),
 ]
@@ -129,10 +129,10 @@ S = [
 AMBIENT = {1: "a quiet clinic room, a far hallway murmur", 2: "a quiet clinic room, exam paper rustle", 3: "a quiet clinic room, keyboard clatter",
            4: "a quiet clinic room, paper hush", 5: "late-morning December wind over open snow", 6: "a quiet clinic room, a far hallway murmur"}
 CENTER = {1: "the tallest check 200 by 420 px at x540 on the counter line y1080, the other 33 in two staggered receding ranks x180 to 900, headline y440 to 540, ear cup tops never above y575, floor plate y1100 to 1170, window on the left side wall x0 to 260 y440 to 820",
-          2: "the cabinets at x300 and Hark at x640 on the counter line y1080, then the exam table at x540 y980, Hark at x600 when the blank yardstick knocks up at x760",
+          2: "the cabinets at x300 and Hark at x640 on the counter line y1080, then the exam table at x540 y980, Hark at x600 when the blank yardstick knocks up at x950 clear of the clinician",
           3: "the clock at x380 y700, the clinician at x380 y1050, Hark 140 px wide on the desk corner a plane forward at x620 (x550 to 690) y1020, clear of the clinician and under the wedge's path at y720, the yardstick on x780 from y470 to y1300, all in one locked frame",
           4: "the ribbon and drawer at x540 y1000, the HE word at x540 y900 at least 64 px cap height after the 1.2x snap, Hark at x760 y1100, the brass plate x300 to 700 y1180 to 1300, the lit tick at the upper frame edge for the carry",
-          5: "the yardstick on x540 from y470 to y1300 planted in snow, the 22 tick at y760, the frost band y700 to 830, the Alaska outline foreshortened flat on the snow x120 to 960 y1150 to 1300 with the stick at its centroid, the dish on the far ridge upper left with its card x120 to 520 y470 to 600, the clinic window small lower right, plates at x120 to 470 y960 to 1100",
+          5: "the yardstick on x540 from y470 to y1300 planted in snow, the 22 tick at y760 tagged TRIALS on its left, the hatched ALASKA column beside the stick x590 to 650 y630 to 890 with its ? level with the tick, the Alaska outline foreshortened flat on the snow x120 to 960 y1150 to 1300 with the stick at its centroid, the dish on the far ridge upper left with its card x120 to 520 y470 to 600, the clinic window small lower right, plates at x120 to 470 y960 to 1100",
           6: "the tallest check at x420 on the counter line y1080, Hark's ears level with the tick behind it, the yardstick at x860 at least 280 px right of the tallest check"}
 HERO = {
  1: ("34 award checks + tallest check + copper ear cups + PRELIMINARY stamp + floor plate", "primary the tallest check 50%, secondary the ears 30%, tertiary the ranks 20%"),
@@ -140,7 +140,7 @@ HERO = {
  3: ("WallClock + lime wedge + yardstick + clinician + Hark listening", "primary the wedge and clock 55%, secondary the yardstick 25%, tertiary the clinician and Hark 20%"),
  4: ("NoteRibbon + amber HE + magenta pencil + chart drawer + Hark hiding + brass plate", "primary the word and pencil 55%, secondary Hark 30%, tertiary the plate 15%"),
  5: ("snowfield + yardstick + lime tick + frost ALASKA band + Alaska outline + two trial pins outside it + satellite dish + Hark", "primary the yardstick and band 50%, secondary the snowfield and outline 30%, tertiary the far dish and tiny passive Hark 20%"),
- 6: ("blank checks + Hark rising + yardstick + lime tick + frost band", "primary the ears 45%, secondary the yardstick 35%, tertiary the checks 20%"),
+ 6: ("blank checks + Hark rising + yardstick + lime tick + frost column", "primary the ears 45%, secondary the yardstick 35%, tertiary the checks 20%"),
 }
 PARTS = {1: 46, 2: 52, 3: 46, 4: 46, 5: 48, 6: 44}
 KICKS = (17,)
@@ -161,7 +161,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
                     "A UCLA trial found AI notes occasionally wrong, and its senior author said the technology requires active physician oversight, not passive acceptance, so a clinician reviewing "
                     "every note is the condition. Neither trial was run in Alaska, so this practice's number isn't measured yet, and the state itself listed limited broadband and satellite capacity "
                     "as a challenge. Drawn as HARK, a cream listening puck with copper ear cups, a faceless CloudCabinet, a wall clock whose 22-minute slice becomes one inked tick on a yardstick, "
-                    "a clinician's magenta pencil, and the same yardstick carried out into an Alaska snowfield where a frost band straddles the tick. Names no vendor, never shows the practice's website, never dollars per minute."),
+                    "a clinician's magenta pencil, and the same yardstick carried out into an Alaska snowfield where a frost-hatched ALASKA column with a ? stands beside the trials' tick. Names no vendor, never shows the practice's website, never dollars per minute."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end + 2.0, 2),
         "fingerprint": {"pov": "eye-level-immersive", "motion_vector": "horizontal-traverse", "hero_treatment": "instrument-as-subject", "layout": "fullbleed-split",
                         "register": "a listening puck with copper ears in a periwinkle exam room, a wall clock's slice inked onto a yardstick that is then carried out into an Alaska snowfield", "palette": PALETTE,
@@ -174,7 +174,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
                             "12-18 an umber room with ivory oilcloth under a warm pendant, mustard, tomato and a slate accent, hero Dotty. 12-17 a kraft and apricot paper table with violet machinery. "
                             "This film is an indoor orthopedic exam room at December late morning, a periwinkle wall over an aubergine floor with low window light, a pink maple counter and ivory-rose checks, a cream and copper listening puck, "
                             "magenta for the clinician's pencil, electric lime for the measured minutes and amber only for the AI's draft, and one exterior: the snowfield outside the window. No water, no teal, no umber, no pendant lamp, no paper table, no buff and no mint. "
-                            "The unknown is a frost-hatched band that straddles the bar, not a dashed mark below it, and no PendingMark is cast. "
+                            "The unknown is a frost-hatched ALASKA column standing beside the bar, level with it and holding a ?, never a band the tick sits inside (round 1 judge: that read as Alaska equals 22) and never a mark below it, and no PendingMark is cast. "
                             "Honest overlaps: 12-18 also carried a cream-ivory, here confined to the hero's body and never a ground, and the 08-08 rural health film also had a clinic counter, here maple, never birch."),
         "treatment": {"title": "The Bar for These Ears", "summary": ad["treatment"],
                       "judge_reasoning": " ".join(l for l in tr if l.startswith("Pitch 3 is the spine") or l.startswith("I put p1 above p2"))},
@@ -191,7 +191,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
                             {"at_s": b_at(3), "state": "T0 pop up behind the biggest check and swivel to the lens"},
                             {"at_s": b_at(8), "state": "T1 wear the AI sticker peeled off the record system"},
                             {"at_s": b_at(17), "state": "T2 flush copper-rose as the clinician's pencil strikes the scribe's wrong word"},
-                            {"at_s": b_at(21), "state": "T3 tilt one up and one down at the frost band in the snowfield"},
+                            {"at_s": b_at(21), "state": "T3 tilt one up and one down at the frost column in the snowfield"},
                             {"at_s": b_at(23), "state": "T4 swivel to the bar and hold over the tallest check"}]},
         "reveals": [
             {"t": b_at(15), "type": "build-on", "what": "the clock's lime 22-minute wedge peels off the dial and builds onto the yardstick as one inked tick", "hold_s": 0.7},
@@ -203,7 +203,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
             {"at_s": round(b_at(17), 3), "level": 1.0}, {"line": 7, "offset": 0.0, "level": 0.85}, {"at_s": round(b_at(21), 3), "level": 0.6},
             {"line": 8, "offset": -0.5, "level": 0.0}, {"line": 8, "offset": -0.05, "level": 0.0}, {"line": 8, "offset": 0.0, "level": 1.05}, {"from_end": 0.25, "level": 0.0}],
             "build_steps": 3, "dip_at": round(b_at(12), 3), "riser_at": round(b_at(13), 3), "silence_at": round(b_at(17) - 0.35, 3),
-            "payoff_at": b_at(15), "button_pattern": "callback", "extra_dips": [], "ambience": ["room", "wind"]},
+            "payoff_at": b_at(15), "button_pattern": "callback", "extra_dips": [], "ambience": ["room", "snow"]},
     }
 
 

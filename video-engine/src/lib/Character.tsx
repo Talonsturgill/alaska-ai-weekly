@@ -890,9 +890,16 @@ export const Character: React.FC<CharacterProps> = ({
                   reads as a tube laid over the jacket rather than an arm coming out of it.
                   A judge described exactly that on the mayor. */}
               <circle cx={46} cy={258} r={19} fill={c.main} stroke={INK} strokeWidth={5} />
-              <path d={`M46,258 q26,-70 ${12 + 2 * Math.sin(f / 10)},-140`} fill="none" stroke={INK} strokeWidth={34} strokeLinecap="round" />
-              <path d={`M46,258 q26,-70 ${12 + 2 * Math.sin(f / 10)},-140`} fill="none" stroke={c.main} strokeWidth={22} strokeLinecap="round" />
-              {hand(58 + 2 * Math.sin(f / 10), 118, 180)}
+              {/* TWO BONES, NOT ONE TUBE (2026-12-22 panel round 1: "a single tube ending in a mitten
+                  stump, no shoulder joint"). The raised arm is now solved by armChain like every other
+                  gesture arm: upper arm out and up from the shoulder, a real elbow, forearm back over
+                  the head, drawn by sleeve() with its lit edge, core shadow and elbow crease, and the
+                  hand placed ON the solved wrist. The wrist lands at about (58, 128), so the published
+                  prop anchor near (58, 118) holds. */}
+              {(() => {
+                const rc = armChain(46, 258, 150 + 1.5 * Math.sin(f / 10), 53, 78, 68);
+                return <g>{sleeve(rc, c.main)}{hand(rc.wx, rc.wy, -rc.wristDeg, 15.5)}</g>;
+              })()}
             </g>
           </g>
         );

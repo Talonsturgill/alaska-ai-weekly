@@ -1045,6 +1045,12 @@ def main():
              "d": round(float(c["end"]) - float(c["start"]), 3),
              "text": c["text"]}
             for c in caps]
+    # NO TWO CUES ON ONE FRAME (2026-12-22 panel round 1, editor): alignment can end a cue a few
+    # hundredths after the next one starts (8.68 to 12.08 against 12.04). Starts stay exactly as
+    # aligned; only the overlapping tail is trimmed to the next start.
+    for _a, _b in zip(caps, caps[1:]):
+        if _a["t"] + _a["d"] > _b["t"]:
+            _a["d"] = round(_b["t"] - _a["t"], 3)
     bad = [c for c in caps if c["d"] <= 0]
     if bad:
         raise SystemExit(f"build_scenes: {len(bad)} caption cue(s) have a non-positive duration "
