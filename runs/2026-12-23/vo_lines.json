@@ -1,0 +1,79 @@
+{
+  "total": 39.82,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "Gulf of Alaska seafloor maps, about ninety four percent precision on sand and mud.",
+      "start": 0.0,
+      "end": 5.04
+    },
+    {
+      "idx": 1,
+      "text": "Seventy eight percent on bedrock, per NOAA Fisheries.",
+      "start": 5.5,
+      "end": 8.32
+    },
+    {
+      "idx": 2,
+      "text": "On December twenty second, NOAA explained how.",
+      "start": 9.08,
+      "end": 11.84
+    },
+    {
+      "idx": 3,
+      "text": "Experts labeled towed camera photos.",
+      "start": 12.64,
+      "end": 14.68
+    },
+    {
+      "idx": 4,
+      "text": "A model sorted the rest.",
+      "start": 15.3,
+      "end": 16.6
+    },
+    {
+      "idx": 5,
+      "text": "Those labels met sonar pings from the same spots.",
+      "start": 17.34,
+      "end": 20.32
+    },
+    {
+      "idx": 6,
+      "text": "So a neural network learned the bottom by its echo.",
+      "start": 20.68,
+      "end": 23.52
+    },
+    {
+      "idx": 7,
+      "text": "Per NOAA Fisheries, single beam sonar is cheaper than multibeam,",
+      "start": 24.26,
+      "end": 27.8
+    },
+    {
+      "idx": 8,
+      "text": "and pings the whole survey long.",
+      "start": 27.8,
+      "end": 29.52
+    },
+    {
+      "idx": 9,
+      "text": "From where the camera has seen, sonar can read the rest of the track.",
+      "start": 30.28,
+      "end": 33.98
+    },
+    {
+      "idx": 10,
+      "text": "Bedrock is the harder call.",
+      "start": 34.82,
+      "end": 36.08
+    },
+    {
+      "idx": 11,
+      "text": "These maps could help trawl surveys spot hard to survey ground.",
+      "start": 36.82,
+      "end": 39.82
+    }
+  ]
+}

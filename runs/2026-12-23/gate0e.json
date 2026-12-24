@@ -1,0 +1,25 @@
+{
+  "ship": true,
+  "retelling": "NOAA Fisheries has seafloor maps that are about 94 percent precise on sand and mud but only 78 on bedrock, because of how they were built: experts labeled photos from a towed camera, and a model sorted the rest of the photos. Those labels were then matched to sonar pings from the same spots, therefore a neural network learned to tell what the bottom is from its echo alone. Single beam sonar is cheaper than multibeam and pings for the whole survey, therefore wherever the camera has seen, the sonar can read the bottom along the rest of the track. But bedrock is the harder call, which is why it scores lower. Even so, NOAA says these maps could help trawl surveys spot ground that is hard to survey.",
+  "actors": [
+    {
+      "name": "NOAA Fisheries (also 'NOAA')",
+      "established_as": "The organization that showed the method on December 22nd, is the source of the precision figures and the cost claim about sonar, and says the maps could help trawl surveys. The text treats 'NOAA' in the last line as the same body."
+    },
+    {
+      "name": "Experts",
+      "established_as": "Unnamed people who labeled the towed camera photos by hand."
+    },
+    {
+      "name": "A model",
+      "established_as": "An automated system that labeled ('sorted') the photos the experts did not label."
+    },
+    {
+      "name": "A neural network",
+      "established_as": "The system trained on the labels paired with sonar pings, which learned to tell the seafloor type from the echo."
+    }
+  ],
+  "question": "How can NOAA Fisheries map what the seafloor is made of along a whole survey track using cheap sonar, and how accurate is it?",
+  "lost_at": "",
+  "why": "The chain holds without guessing. Two small points that did not stop me: line 2 leaves out 'percent' after 'Seventy eight', but line 1 makes the unit clear. 'A model sorted the rest' reads as the rest of the photos. Neither one breaks the read."
+}

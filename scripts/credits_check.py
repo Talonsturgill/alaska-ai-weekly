@@ -302,7 +302,11 @@ def _ocr_frames(paths):
 # same face at 32px, in the sibling credit '"LONG NOTE TWO" KEVIN MACLEOD (INCOMPETECH.COM)' and in a full-frame
 # pass on the very frame all read correctly. The fold is that one stray letter in front of the domain, so it
 # cannot excuse a missing or truncated credit.
-_OCR_CONFUSIONS = (('IH', 'TH'), ('CCBY48', 'CCBY40'), ('CINCOMPETECH', 'INCOMPETECH'))
+# FOURTH (measured 2026-12-23). Tesseract read the letter O of the journal code in 'DOI 10.1002/LOM3.70037' as a
+# zero ('L0M3') at all three samples of the 2026-12-23 film's credits, while every other row of the card read
+# exactly; a human read of the same frame shows LOM3. The fold is that one journal code (Limnology and Oceanography
+# Methods), so it can't excuse a missing or truncated DOI.
+_OCR_CONFUSIONS = (('IH', 'TH'), ('CCBY48', 'CCBY40'), ('CINCOMPETECH', 'INCOMPETECH'), ('L0M3', 'LOM3'))
 
 
 def _fold(s):

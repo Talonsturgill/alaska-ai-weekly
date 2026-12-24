@@ -1,0 +1,73 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 1,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.971,
+    "heard": "Gulf of Alaska seafloor maps, about 94% precision on sand and mud, 78% on bedrock, Pernoa fisheries. On December 22nd, NOAA explained how. Experts labeled toad camera photos, a model sorted the rest. Those labels met sonar pings from the same spots, so a neural network learned the bottom by its echo. Pernoa fisheries, single beam sonar is cheaper than multi-beam and pings the whole survey long. From where the camera has seen, sonar can read the rest of the track. Bedrock is the harder call. These maps could help troll surveys spot hard to survey ground.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.058,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 5.08,
+        "voiced_frac": 0.46,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 40.32,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 40.32,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (1 entries)",
+    "the Pace line did not name the target runtime, which is the format's only reliable length control; replaced with the required 43s paragraph"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 16,
+    "seconds": 9.5,
+    "runtime_s": 39.82,
+    "share": 0.2386,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 0.84
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.962,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.971,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": false,
+      "score": 0.947,
+      "diagnosis": "WORDS: WER 0.106 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are names (directed or any capitalized script word), run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

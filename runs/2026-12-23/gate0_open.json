@@ -1,0 +1,23 @@
+{
+  "0B": [
+    "78 chip beside 94 from the VO's 'seventy' (key 3 on line 2 start, now ~6.4 s on the estimate since the hook line grew to name the Gulf of Alaska). Check on the cut: the first frame showing 78 also shows 94, both reading precision.",
+    "S1 never holds with a single mover for more than 2 s: the NOAA card now lands on 'NOAA' in line 2 and its skid bumps the ledge into its brow raise, the towed pod drops in on line 3 start already swinging.",
+    "b19 has no separate survey course: the PendingMark ring flags the slate stretch of the ribbon itself and only Wedge's glance moves besides it.",
+    "No horizontal gold stroke anywhere (b8 riffle tabs, b12 Wedge's SAND tab, b16): machine labels are small rounded tabs or bare text, the only gold stroke is the vertical CenterLine.",
+    "b20 freezes as b1: bedrock photo at the seabed end, gold CenterLine rising, empty echo trace at the surface end, marker poised on the blank label. Only sand to bedrock and written to blank differ."
+  ],
+  "0C": [
+    "Button holds: board total_seconds is VO end + 2.0 tail, key 19 lands 0.4 s after the last word. Check on the cut: the bedrock poster with blank label is fully on screen at least 1.5 s after 'ground' and before the from_end fade.",
+    "Key 12 split: spokes fan and the beam rules in at line 8 start (swish), the price tag swings on at key 22 on 'cheaper' (clink). Check the tag lands within 0.3 s of 'cheaper'.",
+    "Key 16 is a soft servo slide with a skid tick, the lock at key 17 is the only heavy hit (thunk).",
+    "Optional from round 2 not built on the board: a faint dashed arc of the PendingMark on 'could help' before key 18 on 'trawl'. Line 12 lost 'NOAA says', so 'trawl' now lands about 1 s into the line."
+  ],
+  "0D": [
+    "Chart bedrock legibility: ribbon bedrock #6E7A86 with #8A6E52 hatch and a 2 px #DDEBE6 edge, BEDROCK chip #6E7A86 in S1 and S6. Freeze S6 on b17: the slate stretch reads as its own band at thumbnail size.",
+    "Wedge's inset is a pale mote card #DDEBE6 with #7E9A98 grid and #0F2E30 border, never cream. No warm-paper surface in any frame.",
+    "Chart plates filled #061517 at 90 percent with a 1.5 px #7E9A98 border, kept out of Wedge's inset (x 700 to 1000, y 1080 to 1300) and the pinned chips.",
+    "God-rays and the beam pool are scene-local SVG layers (art_direction light.executors). In S3 and S4 the patch under the beam is visibly warmer than beside it.",
+    "S1 echo trace spans x 240 to 840, clear of the dated card (x 860 to 1040, y 440 to 520).",
+    "Stitches carry a 1.5 px #061517 outline at 1.2x ribbon thickness. On the last S5 frame at 1:1 every stitch can be counted."
+  ]
+}

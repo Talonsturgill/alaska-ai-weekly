@@ -1,0 +1,45 @@
+{
+ "run_date": "2026-12-23",
+ "title": "A Photo Teaches the Echo",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Using Deep Learning to Determine Substrate Types in the Gulf of Alaska (feature story, December 22nd, 2026)",
+   "outlet": "NOAA Fisheries",
+   "credit": "NOAA FISHERIES",
+   "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+   "claims": [
+    "c1",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c8",
+    "c9",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c16",
+    "c17",
+    "c18",
+    "c19"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s2",
+   "title": "Peer reviewed paper, Limnology and Oceanography: Methods, DOI 10.1002/lom3.70037 (Crossref record)",
+   "outlet": "Limnology and Oceanography: Methods (Wiley)",
+   "credit": "LIMNOLOGY AND OCEANOGRAPHY METHODS",
+   "url": "https://doi.org/10.1002/lom3.70037",
+   "claims": [
+    "c2",
+    "c7",
+    "c10",
+    "c15"
+   ],
+   "used_in_film": true
+  }
+ ]
+}
