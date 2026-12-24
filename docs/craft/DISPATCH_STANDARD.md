@@ -1097,3 +1097,7 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **The shaded lib Hand still reads as a mitten at film scale.** S2 and S6's labelling hand was named a paddle or mitten on both rounds by every seat (no wrist, no knuckle shading, bead fingers). Show a sleeve and wrist, keep the hand at 180 px or more, and put the marker in the fingers, not on the palm.
 - **The AI character keeps a 160 px floor inside an inset.** Wedge rendered at 60 to 110 px under the sonar card in S3 (two seats), so its face and tally didn't read. Give the hero its own slot beside the card instead of under it.
 - **A fading chart label clears the caption band.** S5's GULF OF ALASKA label ghosted under the top edge of the caption box at 32.9 s. End a chart label above y 1380 or fade it out before the caption starts.
+
+### 2026-12-23 weekly machine pass (after "A Photo Teaches the Echo")
+
+- **A plain-child IdleFigure around an act-aware character passes `act`.** The plain child is skewed as one rigid sprite, so Dotty's arms (12-18) and Wedge's eyes and blink (12-23) never acted and the seats called both held. `<IdleFigure ... cues={beats} act>` hands the pose to the character's arms, eyes, face tilt and blink (lib/figureidle.tsx, look-dev FigureActLook); figure_rig_check FAILS the plain child without it.

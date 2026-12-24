@@ -1,6 +1,7 @@
 import React from 'react';
 import {INK, tones, FormGradient, ContactShadow} from './lighting';
 import {rnd, MONO} from './prospect';
+import {useFigureAct} from './figureidle';
 
 // =============================================================================
 // SONAR — the COUNTING FAN family (2026-10-28, "The River It Never Saw").
@@ -260,10 +261,14 @@ export const Wedge: React.FC<{
   /** engraved text on the base front, e.g. THE MODEL or ADF&G SONAR */
   plaque?: string;
 }> = ({x, y, s = 1, f, id = 'wd', R = 620, mood = 'idle', look = 0, lit = 1, dark = 0, darkFrom = 10, darkQ = 0, tallyL = 0, tallyR = 0, blobs = 80, speed = 1.6, seed = 0, dirRight = 0.78, boxes = 0, boxDash = false, line = 'bare', lean = 0, dashFrom = 1, lineDraw = 1, hook = 0, rings = true, inFan, base = true, ghost = 0, faceless = false, plaque}) => {
-  const blink = (f % 150) > 144 ? 0.15 : 1;
+  // machine pass 2026-12-23: inside <IdleFigure act> the pose drives the face on the base (eyes answer the
+  // head turn, the base tilts and lifts on a cue, the blink comes from the pose). Without act, unchanged.
+  const act = useFigureAct();
+  const blink = (act ? act.blink : (f % 150) > 144) ? 0.15 : 1;
   const breathe = 1 + 0.022 * Math.sin(f / 17);
   const eyeY = 74;
-  const lookX = look * 18 + 8 * Math.sin(f / 21);
+  const lookX = (look + (act ? act.look : 0)) * 18 + 8 * Math.sin(f / 21);
+  const baseTf = act ? `translate(0,${(-act.lift * 2).toFixed(2)}) rotate(${(act.tilt * 1.5).toFixed(2)} 0 196) scale(${breathe})` : `scale(${breathe})`;
   const mouth = ({idle: 'M -22,128 L 22,128', reading: 'M -22,128 L 22,128', unsure: 'M -22,132 Q 0,120 22,132', proud: 'M -26,122 Q 0,146 26,122', squint: 'M -18,130 L 18,130', wide: 'M -16,122 Q 0,148 16,122 Z'} as Record<WedgeMood, string>)[mood];
   const lidH = mood === 'squint' ? 0.78 : mood === 'unsure' ? 0.3 : 0;
   const bright = clamp01(lit);
@@ -312,7 +317,7 @@ export const Wedge: React.FC<{
         <path d={fanPath(R)} fill="none" stroke={SON.mint} strokeWidth={4} opacity={0.5 * bright} strokeLinejoin="round" />
         {/* the base */}
         {base && (
-          <g transform={`scale(${breathe})`}>
+          <g transform={baseTf}>
             <ContactShadow cx={0} cy={198} rx={230} ry={20} opacity={0.4} blur={10} />
             <path d="M -170,40 Q -176,10 -120,6 L 120,6 Q 176,10 170,40 L 150,176 Q 146,196 120,196 L -120,196 Q -146,196 -150,176 Z" fill={`url(#${id}_sl)`} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
             <path d="M -150,16 Q 0,-4 150,16" fill="none" stroke={SON.mint} strokeWidth={4} opacity={0.35} />

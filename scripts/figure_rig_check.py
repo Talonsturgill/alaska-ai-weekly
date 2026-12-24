@@ -33,6 +33,12 @@ So this reads the episode source and FAILS when
     COMMISSION" on screen, J1's and the editor's hard blocker, and text_fit and label_footprint
     both passed it because they measure the text, not the filter region it is painted through.
     Draw the tag after </FigureFinish>, as the shipped Parka does.
+  * (machine pass 2026-12-23, held-figure-motion repeat 7) an ACT-AWARE lib character (a lib export whose
+    body calls useFigureAct(: Dotty, Wedge) is drawn inside a plain-child <IdleFigure> that does not pass
+    `act`. The plain child is skewed as one rigid sprite, so the character's arms, eyes and blink never
+    act: Ep1218's Dotty (all three seats, "held" at 0 to 2 s and 36.9 to 41.8 s after an idle gain of
+    1.8) and Ep1223's Wedge in S3 (j3, "doesn't blink, tilt or breathe"). Pass `act` on the IdleFigure,
+    or use the render-prop child and drive the pose yourself; gain={0} is a decision and counts.
 It NOTES (does not fail) a file that uses IdleFigure or figureIdle without passing any `cues`: the
 weight shift still happens on humanIdle's schedule, but only cues put it inside the strip a judge
 reads, which is built on the beat. `gain={0}` on a rig is an explicit decision and counts.
@@ -146,6 +152,74 @@ def unrigged_lib_draws(src, cast):
     return out
 
 
+ACT_HOOK = "useFigureAct("
+IDLE_OPEN = re.compile(r"<IdleFigure\b")
+IDLE_CLOSE = "</IdleFigure>"
+
+
+def act_aware_exports(lib_src):
+    """Names of the lib file's exported components whose own body calls useFigureAct(."""
+    starts = list(re.finditer(r"^export const (\w+)\s*:\s*React\.FC\b", lib_src, re.M))
+    out = set()
+    for i, m in enumerate(starts):
+        end = starts[i + 1].start() if i + 1 < len(starts) else len(lib_src)
+        if ACT_HOOK in lib_src[m.start():end]:
+            out.add(m.group(1))
+    return out
+
+
+def act_cast(src, ep_dir, reader=None):
+    """{local name: lib file} for every act-aware lib character the episode imports."""
+    reader = reader or (lambda path: open(path).read())
+    cast = {}
+    for m in LIB_IMPORT.finditer(src):
+        rel = m.group(2)
+        path = os.path.normpath(os.path.join(ep_dir, rel + ("" if rel.endswith(".tsx") else ".tsx")))
+        try:
+            aware = act_aware_exports(reader(path))
+        except OSError:
+            continue
+        for item in m.group(1).split(","):
+            parts = item.replace("type ", "").split(" as ")
+            name = parts[0].strip()
+            local = (parts[1] if len(parts) > 1 else parts[0]).strip()
+            if name in aware:
+                cast[local] = os.path.basename(path)
+    return cast
+
+
+def plain_idle_without_act(src, cast):
+    """[(name, line)]: an act-aware character inside a plain-child <IdleFigure> that passes no `act`."""
+    out = []
+    if not cast:
+        return out
+    for m in IDLE_OPEN.finditer(src):
+        tag = tag_text(src, m.start())
+        if tag.endswith("/>") or re.search(r"\bact\b", tag) or re.search(r"\bgain=\{0\}", tag):
+            continue
+        body_start = m.start() + len(tag)
+        depth, i, end = 1, body_start, len(src)
+        while depth:
+            o = IDLE_OPEN.search(src, i)
+            c = src.find(IDLE_CLOSE, i)
+            if c < 0:
+                break
+            if o and o.start() < c:
+                depth += 1
+                i = o.end()
+            else:
+                depth -= 1
+                i = c + len(IDLE_CLOSE)
+                end = c
+        body = src[body_start:end]
+        if re.match(r"\s*\{\s*\(", body):
+            continue  # a render-prop child receives the pose and drives its own arms
+        for name in sorted(cast):
+            if re.search(r"<" + re.escape(name) + r"\b", body):
+                out.append((name, src.count("\n", 0, m.start()) + 1))
+    return out
+
+
 FINISH_OPEN = re.compile(r"<FigureFinish\b")
 FINISH_CLOSE = "</FigureFinish>"
 COPY_TAG = re.compile(r"<(text|tspan|Lab|Plate|Label|Note|Type|\w*(?:Tag|Label|Plate))\b")
@@ -247,6 +321,11 @@ def analyze(src, hero=None, ep_dir=None, reader=None):
             what = "the hero" if name == hero else "a faced lib character (takes `emotion`)"
             problems.append(f"{name} ({cast[name]}) is {what} drawn with no beat rig at line(s) {', '.join(lines)}: "
                             f"pass cues={{[p.b(id), ...]}} where it takes them, or wrap it in <IdleFigure cues>")
+    if ep_dir is not None or reader is not None:
+        for name, line in plain_idle_without_act(src, act_cast(src, ep_dir or ".", reader)):
+            problems.append(f"{name} at line {line} is an act-aware lib character inside a plain-child <IdleFigure> with no "
+                            f"`act`: the wrapper skews it as one rigid sprite and its arms, eyes and blink never act "
+                            f"(Ep1218 Dotty, Ep1223 Wedge). Pass `act` on that IdleFigure (lib/figureidle.tsx, FigureActLook)")
     for name, props, body in components(src):
         if re.match(r"S\d+$", name):
             continue
@@ -339,6 +418,18 @@ def _self_test():
         ("a Lab inside FigureFinish fails", analyze(fin)[0], 1),
         ("the same Lab after </FigureFinish> passes", analyze(fin_ok)[0], 0),
         ("a local component that draws <text> inside FigureFinish fails", analyze(badge)[0], 1),
+    ]
+    alib = {"lib/permit.tsx": "export const Dotty: React.FC<{x: number; armL?: number}> = ({x}) => {\n  const act = useFigureAct();\n  return null;\n};\n"
+                              "export const Stamp: React.FC<{x: number}> = () => null;\n"}
+    ard = lambda path: alib[os.path.relpath(path, "ep").replace(os.sep, "/")] if os.path.relpath(path, "ep").replace(os.sep, "/") in alib else (_ for _ in ()).throw(OSError(path))
+    aimp = "import {Dotty, Stamp} from './lib/permit';\n"
+    plain = aimp + "const S1: React.FC<SceneProps> = ({p}) => <svg><IdleFigure f={p.f} x={1} footY={2} cues={[p.b(1)]}><g data-overlap=\"ok\"><Dotty x={1} /></g></IdleFigure></svg>;\n"
+    cases += [
+        ("an act-aware character in a plain-child IdleFigure fails", analyze(plain, None, "ep", ard)[0], 1),
+        ("the same with `act` passes", analyze(plain.replace("cues={[p.b(1)]}>", "cues={[p.b(1)]} act>"), None, "ep", ard)[0], 0),
+        ("a render-prop child passes", analyze(plain.replace("<g data-overlap=\"ok\"><Dotty x={1} /></g>", "{(pose) => <Dotty x={1} armL={pose.armL} />}"), None, "ep", ard)[0], 0),
+        ("gain={0} is a decision", analyze(plain.replace("cues={[p.b(1)]}>", "cues={[p.b(1)]} gain={0}>"), None, "ep", ard)[0], 0),
+        ("a non-act lib prop in a plain child passes", analyze(plain.replace("<Dotty x={1} />", "<Stamp x={1} />"), None, "ep", ard)[0], 0),
     ]
     bad = [n for n, got, want in cases if len(got) != want]
     no_cues = analyze(wrapped.replace("cues={[p.b(3)]}", ""))[1]

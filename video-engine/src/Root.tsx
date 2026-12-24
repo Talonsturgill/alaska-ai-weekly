@@ -133,6 +133,7 @@ import {TopFigureLook} from './TopFigureLook';
 import {FolderLook} from './FolderLook';
 import {DialGaugeLook} from './DialGaugeLook';
 import {MouseHandLook} from './MouseHandLook';
+import {FigureActLook} from './FigureActLook';
 import {FigureLook} from './FigureLook';
 import {ForestLook} from './ForestLook';
 import {TimerLook} from './TimerLook';
@@ -177,6 +178,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FolderLook" component={FolderLook} durationInFrames={150} fps={30} width={1080} height={1920}/>
       <Composition id="DialGaugeLook" component={DialGaugeLook} durationInFrames={150} fps={30} width={1080} height={1920}/>
       <Composition id="MouseHandLook" component={MouseHandLook} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="FigureActLook" component={FigureActLook} durationInFrames={150} fps={30} width={1080} height={1920}/>
       <Composition id="HeldTravelLook" component={HeldTravelLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'sweep' as const}}/>
       <Composition id="FigureLook" component={FigureLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'rig' as const}}/>
       <Composition id="TimerLook" component={TimerLook} durationInFrames={60} fps={30} width={1080} height={1920}/>

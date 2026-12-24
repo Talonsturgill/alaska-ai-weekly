@@ -1,6 +1,7 @@
 import React from 'react';
 import {ContactShadow, FormGradient, INK, RimLight, tones} from './lighting';
 import {MONO, monoW, rnd, snap} from './prospect';
+import {useFigureAct} from './figureidle';
 
 // THE PERMIT KIT, 2026-10-23 ("The Rule That Stops at the Fence"). One idea drawn as paper. A borough application form with a face
 // (Dotty) is the throughline: blank, then its four boxes filled, then pinned to the borough's own ground, then a fifth dashed teal box
@@ -63,14 +64,20 @@ export const Dotty: React.FC<{
   sticker?: number; sq?: number; shadow?: boolean; ph?: number; id?: string; holdR?: React.ReactNode; tack?: number; mouthOpen?: number; labels?: string[];
   /** 2026-12-18: the header band's fill (default the borough emerald) and art drawn in the form's own frame over her rows (sways and breathes with her) */
   band?: string; art?: React.ReactNode;
-}> = ({x, y, f, scale = 1, facing = 1, mood = 'proud', look = 0, fill = 0, armL = 12, armR = 12, walk = 0, lean = 0, sticker = 0, sq = 0, shadow = true, ph = 0, id = 'dt', holdR, tack = 0, mouthOpen = 0, labels = DOTTY_ROWS, band, art}) => {
+}> = ({x, y, f, scale = 1, facing = 1, mood = 'proud', look: look0 = 0, fill = 0, armL: armL0 = 12, armR: armR0 = 12, walk = 0, lean = 0, sticker = 0, sq = 0, shadow = true, ph = 0, id = 'dt', holdR, tack = 0, mouthOpen = 0, labels = DOTTY_ROWS, band, art}) => {
+  // machine pass 2026-12-23: inside <IdleFigure act> the pose drives her arms, eyes and blink (the 12-18
+  // panel named her held because the plain child never got pose.armL/armR). Without act, unchanged.
+  const act = useFigureAct();
+  const armL = armL0 + (act ? act.armL : 0);
+  const armR = armR0 + (act ? act.armR : 0);
+  const look = look0 + (act ? act.look : 0);
   const gid = `${id}${Math.round(x)}${Math.round(y)}`;
   const t = tones(PM.paper);
   const breath = 1 + 0.012 * Math.sin(f / 22 + ph);
   const sway = lean + 1.4 * Math.sin(f / 41 + ph) + 0.8 * Math.sin(f / 23 + ph * 2);
-  const blink = Math.sin(f / 51 + ph * 3) > 0.975 ? 0.15 : 1;
+  const blink = (act ? act.blink : Math.sin(f / 51 + ph * 3) > 0.975) ? 0.15 : 1;
   const eyeH = 50 * blink * (mood === 'wobble' ? 1.12 : mood === 'cross' ? 0.82 : mood === 'read' ? 0.72 : 1);
-  const px = look * 7, py = mood === 'read' ? 8 : mood === 'wobble' ? -2 : 0;
+  const px = look * 7, py = (mood === 'read' ? 8 : mood === 'wobble' ? -2 : 0) - (act ? act.lift : 0);
   const inner = mood === 'cross' ? -9 : mood === 'wobble' ? 12 : mood === 'wary' ? 8 : mood === 'read' ? 3 : 0;
   const outer = mood === 'cross' ? 12 : mood === 'wobble' ? -8 : mood === 'wary' ? -2 : mood === 'beam' ? -8 : mood === 'curious' ? -6 : -3;
   const stepA = walk ? Math.sin(walk) : 0;
