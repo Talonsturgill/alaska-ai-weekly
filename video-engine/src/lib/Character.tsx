@@ -148,6 +148,10 @@ export interface CharacterProps {
    *  for 6.6s, which is a pose wearing a gesture's clothes. Defaults to 1 so every
    *  existing call site keeps the pose it was composed with. */
   gesture?: number;
+  /** 'point' only: degrees the pointing arm's aim is raised at full reach (default 0, every existing call keeps its
+      shape). Added 2026-12-24 (Ep1222 S3): the fixed downward aim ended on a prop beside the figure, not the target
+      above and to the right of it. Scales with the reach, so the wind-up still starts tucked. */
+  aim?: number;
   /** per-figure multiplier on the idle weight-shift/sway amplitude (default 1). Lets a specific
       scene widen ONLY that figure's sway when a large camera move (e.g. S5's truck-pan) visually
       dominates the default-amplitude idle, without touching the shared idle system for every other
@@ -210,6 +214,7 @@ export const Character: React.FC<CharacterProps> = ({
   glasses = false,
   idleGain = 1,
   gesture = 1,
+  aim = 0,
   trim,
   lightWrap = 1,
   look = 0,
@@ -746,7 +751,7 @@ export const Character: React.FC<CharacterProps> = ({
           // held gesture actually adjusts: the shoulder holds the aim and the forearm and
           // hand make the small corrections, so putting the fast motion here buys visible
           // fingertip travel without the whole arm swinging.
-          const upDeg = 14 + 52 * ext;
+          const upDeg = 14 + 52 * ext + aim * Math.max(0, Math.min(1.2, ext));
           const foreDeg = 64 - 51 * ext
             + live * (1.6 * Math.sin(T * RATE(2.6) + ph * 2.4)
                       + 1.0 * Math.sin(T * RATE(1.15) + ph * 4.7));

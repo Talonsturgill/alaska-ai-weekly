@@ -504,6 +504,15 @@ def stem_filter(idx, out_label, level, secs, amb_in, amb_out):
 
 
 AMB_LAYERS = ambience_layers(_board)
+
+# MUSIC-ONLY DUCKS (2026-12-24, Ep1222 round 3 panel: "duck the bed in the hush before the slam"). A board may set
+# audio_arc.music_ducks to [[t0, t1, gain], ...]: the music bed alone takes that gain inside each window while the
+# room ambience and the effects keep the authored arc, so a hush is the music stopping and the room going on (the
+# DIP FLOOR reasoning above). Absent, the filtergraph is the one it always was.
+MUSIC_DUCKS = [(float(t0), float(t1), float(g)) for t0, t1, g in ((_board.get("audio_arc") or {}).get("music_ducks") or [])]
+for _t0, _t1, _g in MUSIC_DUCKS:
+    if not (0 <= _t0 < _t1 <= VIDEO_SECS and 0 <= _g <= 1):
+        raise SystemExit(f"dispatch_mix: audio_arc.music_ducks entry {(_t0, _t1, _g)!r} is out of range")
 AMB_STEM, AMB_STEM_LEVEL = ambience_stem(_board)
 print(f"dispatch_mix: ambience air" + "".join(f", {w} (audio_arc.ambience)" for w in AMB_LAYERS)
       + (f", stem {os.path.relpath(AMB_STEM, REPO)} at {AMB_STEM_LEVEL}" if AMB_STEM else ""))
@@ -1099,7 +1108,8 @@ def main():
 
     # Output separate music and effects stems for score-specific recovery.
     # The downstream combined speech margin still covers every non-voice layer.
-    fc.append(f"[bed]volume=volume={mix_arc}:eval=frame,"
+    ducks = "".join(f"volume=enable='between(t,{t0:.3f},{t1:.3f})':volume={g:g}," for t0, t1, g in MUSIC_DUCKS)
+    fc.append(f"[bed]volume=volume={mix_arc}:eval=frame,{ducks}"
               f"volume=enable='between(t,{dip0},{dip1})':volume=0.15,apad=whole_dur={VIDEO_SECS}[musicmeter]")
     # THE BREATH KEEPS ITS AIR (machine pass 2026-11-23; queue: pre-payoff-silence-reads-dead-air).
     # The dip used to pull the whole background bus to 0.15 with the music already at 0.015, so

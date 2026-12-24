@@ -203,7 +203,8 @@ def BOARD_HEAD(b_at, end, ad, tr):
             {"at_s": round(b_at(17), 3), "level": 1.0}, {"line": 7, "offset": 0.0, "level": 0.85}, {"at_s": round(b_at(21), 3), "level": 0.6},
             {"line": 8, "offset": -0.5, "level": 0.0}, {"line": 8, "offset": -0.05, "level": 0.0}, {"line": 8, "offset": 0.0, "level": 1.05}, {"from_end": 0.25, "level": 0.0}],
             "build_steps": 3, "dip_at": round(b_at(12), 3), "riser_at": round(b_at(13), 3), "silence_at": round(b_at(17) - 0.35, 3),
-            "payoff_at": b_at(15), "button_pattern": "callback", "extra_dips": [], "ambience": ["room", "snow"]},
+            "payoff_at": b_at(15), "button_pattern": "callback", "extra_dips": [], "ambience": ["room", "snow"],
+            "music_ducks": [[round(b_at(17) - 0.35, 3), round(b_at(17) - 0.02, 3), 0.1]]},
     }
 
 
