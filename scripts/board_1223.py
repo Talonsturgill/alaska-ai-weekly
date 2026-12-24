@@ -17,116 +17,121 @@ OUT = ROOT / "out" / "dispatch"
 LINES = base.LINES
 
 W = lambda w, n=1: (w, n)
-WEDGE = ("WEDGE, the shelf's slate sonar model with ivory eyes and a pale gold fan for a body, standing in for the neural network, "
-         "sitting at a chart table and reading recorded echo traces, never aboard a ship")
-BEAM = "one narrow ruled pale gold sonar beam (the CenterLine), dropping straight from the surface to the seabed"
+WEDGE_SET = ("in its bordered chart-paper reading-table inset with its own warm desk practical (Wedge's one set, side view, never standing on an "
+             "overhead chart, never in the water, never aboard a ship)")
+WEDGE = ("WEDGE, the shelf's sonar model with a slate base #56646F, ivory eyes and a sea-glass fan for a body, standing in for the neural network, "
+         + WEDGE_SET)
+BEAM = "one narrow ruled lamp-white gold sonar beam (the CenterLine), running straight between the surface and the seabed"
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
- (1, 0, 0.0, "whoosh", "a towed camera photo of rippled sand in a white border, with " + BEAM + " below it and a teal echo trace at the bottom",
-  "gets SAND written on it by a coral marker, then the coral SAND label peels off, opens a tiny canopy and parachutes down the gold beam into the echo trace, landing with a dust puff while an Odometer above it starts rolling",
-  "eager", "A PHOTO TEACHES THE ECHO · SAND AND MUD · ABOUT 94% PRECISION · PER NOAA FISHERIES",
-  "the echo trace wobbles and glows where the label lands", ""),
- (3, 1, 0.0, "clink", "a second badge, a slate bedrock ledge in the echo below it",
-  "drops in beside the sand badge and its digit wheels lock, while the faceted ledge in the echo raises one heavy brow",
-  "sly", "BEDROCK · 78% PRECISION · PER NOAA FISHERIES", "the badge bounces once and settles beside the first", ""),
+ (1, 0, 0.0, "squeak", "a towed camera photo of rippled sand in a white border at the seabed end of a vertical poster, with " + BEAM + " above it and a teal echo trace at the surface end",
+  "gets SAND finished on it in quick wobbly strokes by a salmon-pink marker while the headline plate sits burned in",
+  "eager", "A PHOTO TEACHES THE ECHO · ABOUT 94% · PER NOAA FISHERIES",
+  "the marker's last stroke flicks and the label's corner lifts", ""),
+ (20, 0, W("ninety"), "whoosh", "the salmon-pink SAND label",
+  "peels off the photo, clips to a little float and rises up the gold beam, popping into the echo trace at the surface end as a dune-buff SAND AND MUD legend chip snaps on beside the trace",
+  "proud", "SAND AND MUD · ABOUT 94% PRECISION", "the echo trace wobbles and glows smooth where the label lands", ""),
+ (2, 0, W("sand"), "thump", "the echo trace at the surface end",
+  "takes the label in with a soft bump, its smooth ripples matching the rippled sand photo below, and a little puff of silt drifts off the photo",
+  "pleased", "SAND · A SMOOTH ECHO", "the float bobs once on the trace and settles", ""),
+ (3, 1, 0.0, "clack", "a slate BEDROCK legend chip",
+  "drops in beside the dune-buff chip, while a faceted slate ledge pokes up at the seabed end beside the sand photo and raises one heavy brow",
+  "sly", "BEDROCK · 78% PRECISION · PER NOAA FISHERIES", "the chip bounces once and settles beside the first", ""),
  (4, 2, 0.0, "rustle", "a NOAA FISHERIES dated card",
-  "slides onto a chart of the Gulf of Alaska as the camera pulls back out of the echo to the chart table, the poster shrinking into a corner of the chart",
-  "bright", "NOAA FISHERIES · DECEMBER 22ND · GULF OF ALASKA", "the card skids and squares itself on the chart", ""),
- (2, 0, W("sand"), "thump", "the coral SAND label in the echo trace",
-  "settles into the trace and the Odometer above it locks with an overshoot and a settle",
-  "proud", "SAND AND MUD · ABOUT 94% PRECISION", "a little puff of silt drifts off the trace", ""),
- (5, 2, W("showed"), "whirr", "a generic survey vessel icon drawn on the chart",
-  "draws a straight survey track along the shelf and lowers an enamel towed camera pod on a cable toward the drawn seabed",
-  "busy", "TOWED CAMERA · SURVEY VESSEL · ILLUSTRATION", "the cable pays out with a little swing and the pod's two lenses blink", ""),
- (6, 3, 0.0, "clip", "a coral hand holding a marker, inside the towed camera's flash-lit view of a row of seabed photos",
-  "labels one rippled sand photo SAND in quick wobbly strokes, while the halibut in the next photo holds up its own SAND card, volunteering",
-  "keen", "TOWED CAMERA PHOTOS · HUMAN LABELS", "the halibut's two stacked eyes look hopefully at the marker", ""),
- (8, 4, 0.0, "flutter", "a riffle of hundreds more seabed photos",
-  "flips past under the camera, each taking a clean pale gold label as it goes, SAND, GRAVEL, BEDROCK, while the coral hand sets the marker down",
+  "skids onto the poster's top corner and squares itself beside the two legend chips",
+  "bright", "NOAA FISHERIES · DECEMBER 22ND · GULF OF ALASKA", "the legend chips nudge aside to make room", ""),
+ (5, 2, W("NOAA"), "whirr", "an enamel towed camera pod with two matched lenses",
+  "drops into the poster from the top edge on its tow cable, swings once past the echo trace and settles over the sand photo, its two lenses opening wide toward the viewer",
+  "busy", "TOWED CAMERA · ILLUSTRATION", "the cable pays out with a little swing and the two lenses blink", ""),
+ (6, 3, 0.0, "squeak", "a salmon-pink hand holding a marker, inside the towed camera's flash-lit view of a row of seabed photos",
+  "labels one rippled sand photo SAND in quick wobbly strokes, while the halibut in the next photo holds up a BLANK card and looks up at the hand, which writes SAND on the halibut's card too",
+  "keen", "TOWED CAMERA PHOTOS · HUMAN LABELS", "the halibut's two stacked eyes follow the marker and it beams at its labelled card", ""),
+ (8, 4, 0.0, "rattle", "a riffle of hundreds more seabed photos",
+  "flips past under the camera, each taking a clean lamp-white gold label as it goes, SAND, GRAVEL, BEDROCK, while the salmon-pink hand sets the marker down",
   "pleased", "THE REST, SORTED · BY A MODEL", "the photos settle into a neat stack with gold tabs", ""),
  (9, 5, 0.0, "ping", "a side-on water column cutaway, one sand photo lying on the seabed under " + BEAM,
-  "sends its coral SAND label rising up the same gold beam to the ping trace taken from that same spot, where it clicks into place on the trace",
+  "sends its salmon-pink SAND label rising on its float up the same gold beam to the ping trace at the surface taken from that same spot, where it clicks into place, the same upward move as frame 1",
   "curious", "SAME SPOT · PHOTO AND PING", "a ripple ring spreads from the spot on the seabed", ""),
- (10, 5, W("same"), "tick", "a second spot further along the seabed, a gravel photo",
-  "sends a GRAVEL label up the beam into a jagged echo trace, the jagged peaks matching the rough bottom",
+ (10, 5, W("pings"), "crunch", "a second spot further along the seabed, a gravel photo",
+  "sends a GRAVEL label rising up the beam into a jagged echo trace at the surface, the jagged peaks matching the rough bottom, with a gritty double ping",
   "focused", "GRAVEL · A ROUGHER ECHO", "the jagged trace flickers and holds", ""),
  (11, 6, 0.0, "chime", WEDGE,
-  "reads the stacked labelled traces one after another, eyes tracking each trace as its fan brightens a notch per trace learned",
-  "reading", "NEURAL NETWORK · LEARNS THE BOTTOM BY ITS ECHO", "Wedge's tally wheels click forward as its fan warms", ""),
- (12, 7, 0.0, "swish", "a ghosted ice-grey dashed MULTIBEAM fan on the left and " + BEAM + " on the right, split side-on in one water column",
-  "stand side by side as a small price tag swings onto the single beam, the dashed fan staying unlit",
+  "receives the clicked-in traces as they slide out of the cutaway's top edge onto a chart-paper strip in its inset in the upper third, and reads them one after another, eyes tracking each trace while its sea-glass fan warms a notch per trace learned",
+  "reading", "NEURAL NETWORK · LEARNS THE BOTTOM BY ITS ECHO", "Wedge's tally wheels click forward one notch per trace", ""),
+ (21, 6, W("bottom"), "tick", "Wedge in its inset",
+  "locks its tally wheels with a final tick as its fan reaches full warmth, and a new unlabelled trace slides in and Wedge names it SAND in gold on its own",
+  "proud", "NAMED FROM THE ECHO ALONE", "Wedge's ivory eyes crinkle", ""),
+ (12, 7, 0.0, "swish", "a small hull glyph at the surface on the left trailing a wide swath of 15 thin dashed ice-grey spokes fanning about 65 degrees each side (the MULTIBEAM, plainly not Wedge's shape), and " + BEAM + " on the right, split side-on in one water column",
+  "stand side by side as a small price tag swings onto the single beam, the dashed spokes staying unlit",
   "matter-of-fact", "SINGLE BEAM · CHEAPER THAN MULTIBEAM · PER NOAA FISHERIES", "the price tag sways and settles on the gold line", ""),
- (13, 8, 0.0, "clack", "a KingCrab",
-  "tightrope walks the unbroken gold ping line as it streams along the survey, big claw waving for balance, while camera photos drop only at a few spots like stepping stones and a background SeaOtter cracks its shell on each ping",
-  "wobbly", "SONAR PINGS ALL SURVEY LONG", "the crab wobbles, steadies, and keeps walking", ""),
- (14, 9, 0.0, "knock", "the survey track seen from overhead on the chart",
-  "lies ice-grey and dashed between coral camera stitches, the stretches between the stitches dark and unread",
-  "hushed", "CAMERA SPOTS · THE REST OF THE TRACK", "the dashes shimmer faintly, waiting",
-  "rehook: the unread grey track between the camera spots, about to be read"),
- (15, 9, W("rest"), "bloom", "colour from every coral stitch",
-  "bleeds outward both ways and floods the grey dashes into one continuous ribbon of buff sand, kelp gravel and slate bedrock across the Gulf of Alaska, then the camera snaps in on Wedge beaming at the chart table",
-  "proud", "SAND · GRAVEL · BEDROCK · READ FROM THE ECHO", "Wedge's fan flares and its eyes crinkle", ""),
- (16, 10, 0.0, "clank", "a SearchReticle over the faceted slate bedrock ledge on the seabed",
-  "hunts visibly longer than it did over sand, sliding past the ledge and overshooting, while the ledge raises one heavy brow",
-  "uneasy", "BEDROCK · THE HARDER CALL", "Wedge squints at the trace on the chart", ""),
- (17, 10, W("call"), "thunk", "the SearchReticle",
-  "locks the BEDROCK tag with a heavier thunk, and both badges slide in side by side in NOAA's order with an ABOUT 12% ERROR chip under them",
-  "relieved", "SAND AND MUD · ABOUT 94% PRECISION · BEDROCK · 78% PRECISION · ABOUT 12% ERROR", "the ledge sighs and Wedge relaxes", ""),
- (18, 11, 0.0, "slide", "a dashed, unlit PendingMark course on the chart",
-  "bends around the slate stretch of the ribbon while a reticle glides to it and locks",
-  "hopeful", "COULD HELP · TRAWL SURVEYS · PER NOAA", "the dashed course settles into its bend", ""),
- (19, 11, W("spot"), "pop", "the reticle",
-  "irises into a fresh towed camera photo with a blank label and a poised coral marker, the frame-1 poster again",
+ (13, 8, 0.0, "pulse", "the vertical gold beam",
+  "trucks along the seabed leaving a horizontal trail of ice-grey ping ticks at seabed height (recorded, unread), while a KingCrab tightrope walks that grey tick line, big claw waving for balance, and salmon-pink photo markers land on it at only a few points",
+  "wobbly", "SONAR PINGS ALL SURVEY LONG", "the crab wobbles at each photo marker, steadies, and keeps walking", ""),
+ (14, 9, 0.0, "tick", "one tight stretch of the survey track seen from overhead on the dark bathymetric chart, ice-grey dashes between two salmon-pink camera stitches",
+  "takes new salmon-pink stitches tapping in one by one down the track as a tick runs along it, each stretch between them left grey and unread",
+  "hushed", "CAMERA SPOTS · THE REST OF THE TRACK", "the grey dashes shimmer faintly between the stitches, waiting", ""),
+ (15, 9, W("sonar"), "bloom", "colour from every salmon-pink stitch",
+  "bleeds outward both ways and floods the grey dashes into one continuous ribbon of buff sand, kelp gravel and slate bedrock while the camera rises to show the whole Gulf-long ribbon, ending on the widest frame with Wedge small in its inset at the chart edge",
+  "proud", "SAND · GRAVEL · BEDROCK · READ FROM THE ECHO", "Wedge's fan flares in its inset and its eyes crinkle",
+  "rehook: the grey track floods with colour as the VO says sonar can read the rest of the track"),
+ (16, 10, 0.0, "clank", "a SearchReticle over the slate bedrock stretch of the ribbon on the chart",
+  "hunts visibly longer than it did over sand, sliding past the slate stretch and overshooting back",
+  "uneasy", "BEDROCK · THE HARDER CALL", "the slate BEDROCK legend chip pinned in the chart corner gives one heavy wobble, and Wedge squints in its inset", ""),
+ (17, 10, W("harder"), "thunk", "the SearchReticle",
+  "locks the slate stretch with a heavier thunk, and the two legend chips from frame 1 slide into the chart corner side by side with an ABOUT 12% ERROR chip under them, pinned there to the end",
+  "relieved", "94 · 78 · ABOUT 12% ERROR", "the BEDROCK chip settles and Wedge relaxes", ""),
+ (18, 11, W("trawl"), "pencil", "a dashed salmon-pink PendingMark ring",
+  "circles and flags the slate stretch on the ribbon with a pencil scratch, while the dashed survey course beside it stays straight and unlit",
+  "hopeful", "HARD TO SURVEY GROUND · COULD HELP TRAWL SURVEYS · PER NOAA", "the ring's dashes settle and the flag stands up", ""),
+ (19, 11, 0.97, "pop", "the dashed ring",
+  "irises into a fresh towed camera photo of slate bedrock with a blank label and a poised salmon-pink marker, the frame-1 poster again",
   "eager", "A PHOTO TEACHES THE ECHO", "the marker's tip touches the blank label", ""),
 ]
 
 PLATE_AT = {i: "lower-third" for i in range(1, 40)}
-PLATE_AT.update({1: "on-object", 3: "on-object", 10: "on-object", 15: "on-object", 17: "on-object", 18: "on-object", 19: "on-object"})
-CLAIM_MAP = {1: ["c8"], 2: ["c8"], 3: ["c9", "c8"], 4: ["c1"], 5: ["c4"], 6: ["c4"], 8: ["c4"], 9: ["c5"], 10: ["c5"], 11: ["c5"], 12: ["c6"],
-             13: ["c19"], 14: ["c5", "c19"], 15: ["c5", "c19"], 16: ["c9"], 17: ["c8", "c9", "c7"], 18: ["c18"], 19: ["narration"]}
+PLATE_AT.update({1: "on-object", 3: "on-object", 10: "on-object", 15: "on-object", 17: "on-object", 18: "on-object", 19: "on-object", 20: "on-object"})
+CLAIM_MAP = {1: ["c8"], 20: ["c8"], 2: ["c8", "c5"], 3: ["c9", "c8"], 4: ["c1"], 5: ["c4"], 6: ["c4"], 8: ["c4"], 9: ["c5"], 10: ["c5"], 11: ["c5"],
+             21: ["c5"], 12: ["c6"], 13: ["c19"], 14: ["c5", "c19"], 15: ["c5", "c19"], 16: ["c9"], 17: ["c8", "c9", "c7"], 18: ["c18"],
+             19: ["narration"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
- (1, 0, "data-panel", "medium", "eye", "poster-photo-beam-echo", "exploded-diagram", "stacked-layers", "vertical-descent", "data-as-subject", "", "", "Photo teaches echo",
-  "A towed camera photo of sand gets a coral SAND label that parachutes down one narrow gold beam into the echo, an Odometer locks 94, and a bedrock badge locks 78 beside it"),
- (2, 2, "map-territory", "extreme-wide", "overhead", "gulf-chart-table", "top-down-map", "map-territory", "horizontal-traverse", "landscape-as-subject", "pull-out", "travel", "NOAA shows how",
-  "Pull back to a chart of the Gulf of Alaska: the dated NOAA Fisheries card lands, and a generic survey vessel icon draws a track and lowers a towed camera pod"),
- (3, 3, "macro-closeup", "close", "high", "towed-camera-view-photos", "macro-closeup", "grid-modular", "scroll-data", "multiplicity-swarm", "push-in", "carry", "Human labels",
-  "Inside the towed camera's view: a coral hand labels a sand photo, a halibut volunteers its own SAND card, then hundreds of photos riffle past taking pale gold labels"),
- (4, 5, "wide-establish", "wide", "eye", "water-column-cutaway", "cross-section-cutaway", "stacked-layers", "vertical-rise", "structure-as-subject", "match-cut", "match", "Same spot",
-  "Side-on water column: labels rise from photos on the seabed up the same gold beam into the pings from those spots, sand smooth and gravel jagged, and Wedge reads the labelled traces at the chart table"),
- (5, 7, "two-up", "medium", "low", "split-water-column-beams", "cross-section-cutaway", "fullbleed-split", "horizontal-traverse", "instrument-as-subject", "whip-pan", "travel", "Single beam",
-  "A ghosted dashed multibeam fan beside one ruled gold single beam with a price tag on it, then a KingCrab tightrope walks the gold ping line streaming the whole survey while photos drop only at a few spots"),
- (6, 9, "alt-vantage", "extreme-wide", "overhead", "survey-track-ribbon", "top-down-map", "map-territory", "radial-emanate", "landscape-as-subject", "graphic-match", "build", "Read the rest",
-  "The signature: overhead, the survey track is ice-grey and dashed between coral camera stitches, then colour bleeds out of every stitch into one continuous sand, gravel and bedrock ribbon, and a snap zoom lands on Wedge beaming"),
- (7, 10, "push-detail", "insert", "ground", "seabed-bedrock-ledge", "eye-level-immersive", "single-object-void", "push-in-only", "single-organic-hero", "hard-cut", "carry", "Harder call",
-  "At the seabed a reticle hunts longer over the slate bedrock ledge, overshoots and finally locks, and both precision badges sit side by side with the 12 percent error chip"),
- (8, 11, "subject-portrait", "wide", "high", "gulf-chart-button", "top-down-map", "centered-hero-lowerthird", "push-in-only", "landscape-as-subject", "match-action", "match", "Could help",
-  "Back on the chart a dashed course bends around the slate stretch, COULD HELP · TRAWL SURVEYS, and the reticle irises into a fresh photo with a blank label and a poised marker, the frame-1 poster"),
+ (1, 0, "data-panel", "medium", "eye", "poster-photo-beam-echo", "exploded-diagram", "stacked-layers", "vertical-rise", "data-as-subject", "", "", "Photo teaches echo",
+  "A towed camera photo of sand at the seabed end gets a salmon-pink SAND label that rises on a float up one narrow gold beam into the echo at the surface end, a dune-buff 94 chip and a slate 78 chip snap on, the dated NOAA card lands and the towed pod drops in"),
+ (2, 3, "macro-closeup", "close", "high", "towed-camera-view-photos", "macro-closeup", "grid-modular", "scroll-data", "multiplicity-swarm", "push-in", "travel", "Human labels",
+  "Through the towed pod's two lenses: a salmon-pink hand labels a sand photo and the halibut's blank card, then hundreds of photos riffle past taking gold labels"),
+ (3, 5, "wide-establish", "wide", "eye", "water-column-cutaway", "cross-section-cutaway", "stacked-layers", "vertical-rise", "structure-as-subject", "match-cut", "match", "Same spot",
+  "Side-on water column: labels rise from photos on the seabed up the same gold beam into the pings at the surface, sand smooth and gravel jagged, and the traces slide up into Wedge's reading-table inset where it learns them"),
+ (4, 7, "two-up", "medium", "low", "split-water-column-beams", "cross-section-cutaway", "fullbleed-split", "horizontal-traverse", "instrument-as-subject", "whip-pan", "travel", "Single beam",
+  "A wide dashed multibeam spoke swath beside one ruled gold single beam with a price tag on it, then the beam trucks along leaving grey ping ticks that a KingCrab tightrope walks while photo markers land at only a few points"),
+ (5, 9, "alt-vantage", "extreme-wide", "overhead", "survey-track-ribbon", "top-down-map", "map-territory", "radial-emanate", "landscape-as-subject", "graphic-match", "build", "Read the rest",
+  "The signature: tight overhead on grey dashes between salmon-pink stitches, stitches tap in, then colour bleeds out of every stitch as the camera rises to the whole Gulf-long sand, gravel and bedrock ribbon, Wedge small in its inset at the edge"),
+ (6, 10, "push-detail", "insert", "high", "chart-slate-stretch", "top-down-map", "centered-hero-lowerthird", "push-in-only", "data-as-subject", "hard-cut", "carry", "Harder call, could help",
+  "Pushed in on the slate stretch: a reticle hunts longer and locks, the 94 and 78 chips pin beside the 12 percent error chip, a dashed ring flags HARD TO SURVEY GROUND for trawl surveys, and the ring irises into a fresh bedrock photo with a blank label, the frame-1 poster"),
 ]
 
-AMBIENT = {1: "deep water hush and a faint sonar hum", 2: "chart-room quiet and a paper hush", 3: "a camera shutter whir under water",
-           4: "deep water hush and soft pings", 5: "deep water hush and soft pings", 6: "chart-room quiet",
-           7: "deep water hush, low and close", 8: "chart-room quiet and a paper hush"}
-CENTER = {1: "the photo, beam and echo stacked on x540, the badges at y 900", 2: "the Gulf chart at x540 y880 with the card and the vessel track",
-          3: "the labelled photo at x540 y860", 4: "the gold beam on x540, the seabed at y1250, Wedge low centre", 5: "the two beams at x400 and x680 y880",
-          6: "the ribbon across x540 y900", 7: "the ledge and reticle at x540 y960", 8: "the bent course at x540 y880, then the photo at x540 y860"}
+AMBIENT = {1: "deep water hush and a faint sonar hum", 2: "a camera shutter whir under water", 3: "deep water hush and soft pings",
+           4: "deep water hush and soft pings", 5: "chart-room quiet", 6: "chart-room quiet and a paper hush"}
+CENTER = {1: "echo trace y 440 to 600, beam y 600 to 900, photo y 900 to 1180 on x540, legend chips side by side at x360 and x720 y1250",
+          2: "the labelled photo at x540 y860", 3: "the gold beam on x540, the seabed at y1250, Wedge's inset upper right x600 to 1000 y440 to 700",
+          4: "the two beams at x400 and x680 y880, the ping tick line at y1150", 5: "the ribbon across x540 y900, Wedge's inset lower right x700 to 1000 y1080 to 1300",
+          6: "the slate stretch and reticle at x540 y880, chips pinned top left, Wedge's inset lower right, then the photo at x540 y860"}
 HERO = {
- 1: ("photo + coral label + gold beam + echo trace + Odometer badges", "primary the label and beam 55%, secondary the badges 30%, tertiary the bedrock brow 15%"),
- 2: ("Gulf of Alaska chart + NOAA card + survey vessel icon + towed pod", "primary the chart 55%, secondary the card 25%, tertiary the vessel and pod 20%"),
- 3: ("coral hand + marker + photo row + halibut + gold-labelled riffle", "primary the hand and photo 50%, secondary the halibut 25%, tertiary the riffle 25%"),
- 4: ("water column + gold beam + rising labels + ping traces + Wedge", "primary the beam and labels 50%, secondary Wedge 30%, tertiary the traces 20%"),
- 5: ("ghost multibeam fan + single beam + price tag + KingCrab + SeaOtter", "primary the single beam and crab 55%, secondary the ghost fan 30%, tertiary the otter 15%"),
- 6: ("survey track + coral stitches + colour ribbon + Wedge", "primary the ribbon 65%, secondary the stitches 20%, tertiary Wedge 15%"),
- 7: ("bedrock ledge + SearchReticle + badges + error chip", "primary the ledge and reticle 60%, secondary the badges 30%, tertiary Wedge's squint 10%"),
- 8: ("chart + PendingMark course + reticle + fresh photo + marker", "primary the bent course 50%, secondary the reticle 25%, tertiary the photo 25%"),
+ 1: ("photo + salmon-pink label on a float + gold beam + echo trace + legend chips + card + towed pod", "primary the label and beam 55%, secondary the chips 30%, tertiary the ledge brow and pod 15%"),
+ 2: ("salmon-pink hand + marker + photo row + halibut with blank card + gold-labelled riffle", "primary the hand and photo 50%, secondary the halibut 25%, tertiary the riffle 25%"),
+ 3: ("water column + gold beam + rising labels + ping traces + Wedge's inset", "primary the beam and labels 50%, secondary Wedge 30%, tertiary the traces 20%"),
+ 4: ("multibeam spoke swath + single beam + price tag + grey ping ticks + KingCrab", "primary the single beam and crab 55%, secondary the spoke swath 30%, tertiary the photo markers 15%"),
+ 5: ("survey track + salmon-pink stitches + colour ribbon + Wedge's inset", "primary the ribbon 65%, secondary the stitches 20%, tertiary Wedge 15%"),
+ 6: ("slate stretch + SearchReticle + legend chips + error chip + PendingMark ring + fresh photo", "primary the reticle and ring 55%, secondary the chips 30%, tertiary Wedge's squint 15%"),
 }
-PARTS = {1: 40, 2: 40, 3: 44, 4: 48, 5: 44, 6: 48, 7: 40, 8: 40}
+PARTS = {1: 44, 2: 44, 3: 48, 4: 44, 5: 48, 6: 44}
 KICKS = (15,)
-CAMERA = {1: "craneDown", 2: "riseWith", 3: "dollyThrough", 4: "truckAcross", 5: "truckAcross", 6: "riseWith", 7: "dollyThrough", 8: "craneDown"}
+CAMERA = {1: "craneDown", 2: "dollyThrough", 3: "truckAcross", 4: "truckAcross", 5: "riseWith", 6: "dollyThrough"}
 
-PALETTE = ("Sunlit Gulf water from #17423F to #0B2427, chart paper #E9E2CF, a seabed legend of dune buff #D9B77A, kelp #5E8C3A and bedrock #4A5560, "
-           "coral #F2665A on human labels, golden #F3DA8C on the beam, pale dashes #A9B4BC on the unread track")
+PALETTE = ("Sunlit Gulf water from jade #2E6E66 near the surface to #0B2427 only in the far haze, a bathymetric chart of deep lagoon #0F2E30 "
+           "with contours #7E9A98 and a Gulf outline in pale motes #9FC2BC, a seabed legend of dune buff #D9B77A, kelp #5E8C3A and bedrock #343C45 "
+           "with warm strata, salmon-pink #F58B7C on human labels, lamp gold #F4ECC2 on the beam, sea-glass #BFE0D6 on Wedge's fan, "
+           "pale dashes #A9B4BC on the unread track")
 
 
 def BOARD_HEAD(b_at, end, ad, tr):
@@ -137,39 +142,41 @@ def BOARD_HEAD(b_at, end, ad, tr):
                     "beam echosounder returns taken at the same spots. Per NOAA Fisheries single beam is cheaper than multibeam, and Williams says the acoustic "
                     "data is collected continuously during the survey, so where the camera has seen, the sonar can read the rest of the track. Per NOAA Fisheries "
                     "precision was about 94 percent for sand and mud and 78 percent for bedrock, with about 12 percent error in composition, and NOAA says the maps "
-                    "could help trawl surveys spot hard to survey ground. Drawn as WEDGE, the shelf's sonar model, reading recorded traces on a chart, never aboard "
+                    "could help trawl surveys spot hard to survey ground. Drawn as WEDGE, the shelf's sonar model, reading recorded traces at its reading table, never aboard "
                     "a ship. The beam is always one narrow ruled gold line, never Wedge's fan. Says precision, never accuracy; could, never does; never new study."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end, 2),
-        "fingerprint": {"pov": "cross-section-cutaway", "motion_vector": "vertical-descent", "hero_treatment": "data-as-subject", "layout": "stacked-layers",
-                        "register": "a camera photo teaching a sonar ping, drawn as a label falling down one beam, then a survey track coloured in", "palette": PALETTE,
-                        "camera_strategy": "vertical poster stack, then overhead chart, then side-on water column cutaways, then an overhead colour flood",
-                        "light_story": "sunlit shafts and caustics through teal water, a warm golden beam lighting the patch of bottom it touches, a warm bright chart, and the ribbon the brightest, most saturated frame",
-                        "metaphor": "a hand-written label rides down a sonar beam into the echo, so the echo learns to name the bottom where no camera looked"},
-        "signature_shot": 6,
+        "fingerprint": {"pov": "cross-section-cutaway", "motion_vector": "vertical-rise", "hero_treatment": "data-as-subject", "layout": "stacked-layers",
+                        "register": "a camera photo teaching a sonar ping, drawn as a label rising up one beam into the echo, then a survey track coloured in", "palette": PALETTE,
+                        "camera_strategy": "vertical poster stack, then through the towed camera lenses, then side-on water column cutaways, then an overhead colour flood that rises to the whole Gulf, then a push in on the slate stretch",
+                        "light_story": "sunlit god-rays and caustics through teal water, a lamp-white gold beam warming the patch of bottom it touches, a glowing bathymetric chart, and the ribbon the brightest, most saturated frame",
+                        "metaphor": "a hand-written label rides up a sonar beam into the echo, so the echo learns to name the bottom where no camera looked"},
+        "signature_shot": 5,
         "palette": PALETTE,
-        "divergence_note": ("Against the last films: 12-18 a paper form in one pendant cone in an umber room with mustard oilcloth, tomato and a silver cursor; "
-                            "12-17 a kraft price tag in an apricot harbor window with violet machinery; 12-16 a blue polar-noon tundra with a crimson lamp. This film "
-                            "is underwater and on a chart: teal-black water, earth-class colours that are the map legend, coral for people and pale gold for the "
-                            "machine. No room, no lamp, no lens ring, no paper form. Against Wedge's own 10-28 film: no river, no orange fish echoes, no violet dashes, "
-                            "and the fan is never the beam."),
+        "divergence_note": ("Against the last films: 12-18 a paper form in one pendant cone in an umber room with ivory oilcloth #EDE6D3 under a warm key, "
+                            "tomato and a slate accent #3E4A57; 12-17 a kraft price tag on a top-down paper table in an apricot harbor window with violet machinery; "
+                            "12-16 a blue polar-noon tundra with a crimson lamp. This film is underwater and on a glowing teal bathymetric chart #0F2E30, never cream "
+                            "paper: sunlit teal water, earth-class colours that are the map legend, a deeper bedrock #343C45 with warm strata, salmon-pink #F58B7C for "
+                            "people (out of the tomato family) and lamp-white gold #F4ECC2 for the beam. No room, no lamp, no paper table, no umber anywhere. Against "
+                            "Wedge's own 10-28 film: no river, no orange fish echoes, no violet dashes, no Odometer, the fan is sea-glass and never the beam, and the "
+                            "hook is legend chips, not digit wheels."),
         "treatment": {"title": "A Photo Teaches the Echo", "summary": ad["treatment"], "judge_reasoning": " ".join(tr[4:6])},
         "angle": json.loads((OUT / "angle.json").read_text()),
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
         "hook": {"pattern": "in-medias-res", "arm": "tease",
-                 "frame1": "A fully exposed vertical poster: a towed camera photo of rippled sand in a white border with a coral marker half-writing SAND, a narrow ruled gold beam dropping to a teal echo trace, an Odometer already rolling toward 94, headline burned in",
+                 "frame1": "A fully exposed vertical poster: a towed camera photo of rippled sand in a white border at the seabed end with a salmon-pink marker half-writing SAND, a narrow ruled gold beam rising to a teal echo trace at the surface end, the headline and ABOUT 94% burned in with a small PER NOAA FISHERIES credit chip",
                  "headline": "A PHOTO TEACHES THE ECHO", "name": "NOAA Fisheries", "motion_by_s": 0.3,
-                 "loopback": "The last beat irises into a fresh towed camera photo with a blank label and a poised coral marker, the frame-1 poster, so the loop reads as one motion."},
+                 "loopback": "The last beat irises the ring around the hard-to-survey slate stretch into a fresh towed camera photo of bedrock with a blank label and a poised salmon-pink marker, the frame-1 poster, so the loop reads as one motion and lands on the hard ground."},
         "open_loop": {"plant_t": b_at(1), "pay_t": b_at(18), "plant_glow_s": 0.5, "plant_sfx": "whoosh",
-                      "what": "The hook says a photo teaches the echo; the middle shows how the label meets the ping, the rehook shows what the echo learned across the track, and the button names what it could buy, then loops to a fresh blank label"},
-        "throughline": {"object": "the coral hand-written label", "lands_in_button": "a fresh blank label under the poised coral marker, the frame-1 poster",
+                      "what": "The hook says a photo teaches the echo, the middle shows how the label meets the ping, the rehook shows what the echo learned across the track, and the button flags the hard to survey ground it could help with, then loops to a fresh blank label on bedrock"},
+        "throughline": {"object": "the salmon-pink hand-written label", "lands_in_button": "a fresh blank label on a bedrock photo under the poised salmon-pink marker, the frame-1 poster",
                         "states": [
-                            {"at_s": b_at(1), "state": "T0 written SAND and parachuted down the beam into the echo"},
-                            {"at_s": b_at(9), "state": "T1 rises up the same beam from the seabed photo into the ping from that spot"},
-                            {"at_s": b_at(14), "state": "T2 coral stitches on the survey track, the only places a camera looked"},
+                            {"at_s": b_at(1), "state": "T0 written SAND and rising on a float up the beam into the echo"},
+                            {"at_s": b_at(9), "state": "T1 rises up the same beam from the seabed photo into the ping from that spot, the same upward move"},
+                            {"at_s": b_at(14), "state": "T2 salmon-pink stitches on the survey track, the only places a camera looked"},
                             {"at_s": b_at(19), "state": "T3 a fresh blank label waiting for the marker"}]},
         "reveals": [
-            {"t": b_at(15), "type": "scale-pullback", "what": "colour bleeds out of every camera stitch and floods the grey track into one continuous ribbon of bottom type across the Gulf", "hold_s": 0.8},
-            {"t": b_at(17), "type": "build-on", "what": "the reticle locks bedrock and both precision badges and the error chip build in side by side", "hold_s": 0.6}],
+            {"t": b_at(15), "type": "scale-pullback", "what": "colour bleeds out of every camera stitch as the camera rises from one stretch to the whole Gulf, flooding the grey track into one continuous ribbon of bottom type", "hold_s": 0.8},
+            {"t": b_at(17), "type": "build-on", "what": "the reticle locks bedrock and both legend chips and the error chip build in side by side, pinned to the end", "hold_s": 0.6}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 2, "offset": 0.0, "level": 0.95}, {"line": 5, "offset": 0.0, "level": 1.0},
             {"line": 7, "offset": 0.0, "level": 1.0}, {"at_s": round(b_at(14) - 0.3, 3), "level": 0.5}, {"at_s": round(b_at(15), 3), "level": 1.1},
