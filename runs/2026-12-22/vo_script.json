@@ -2,17 +2,18 @@
   "lines": [
     {
       "idx": 0,
-      "text": "Alaska's biggest rural health check so far comes with ears.",
+      "text": "The biggest check so far in Alaska's rural health awards comes with ears.",
       "claims": [
-        "c2",
         "c1",
+        "c2",
         "c13"
       ]
     },
     {
       "idx": 1,
-      "text": "A preliminary one point six million dollars to OrthoAlaska.",
+      "text": "The state health department awarded OrthoAlaska a preliminary one point six million dollars.",
       "claims": [
+        "c1",
         "c2"
       ]
     },
@@ -25,7 +26,7 @@
     },
     {
       "idx": 3,
-      "text": "The ears are the AI scribe that comes with it, listening in and drafting the note.",
+      "text": "The ears are its AI scribe, listening in and drafting the note.",
       "claims": [
         "c4",
         "e3"
@@ -41,7 +42,8 @@
       "text": "One randomized trial found clinicians spent about twenty two minutes a day less on notes.",
       "claims": [
         "e1"
-      ]
+      ],
+      "pause_before": 0.5
     },
     {
       "idx": 6,
@@ -50,11 +52,17 @@
         "e5",
         "e8",
         "e6"
+      ],
+      "pause_marks": [
+        {
+          "after": "wrong,",
+          "s": 0.3
+        }
       ]
     },
     {
       "idx": 7,
-      "text": "But no trial tested orthopedics or Alaska, so this practice's number isn't measured yet.",
+      "text": "No trial tested orthopedics or Alaska, so this practice's number isn't measured yet.",
       "claims": [
         "e1",
         "e4"
@@ -65,7 +73,8 @@
       "text": "About twenty two minutes. That's the bar for these ears.",
       "claims": [
         "e1"
-      ]
+      ],
+      "pause_before": 0.35
     }
   ],
   "caption_fixups": {
@@ -73,5 +82,6 @@
     "twenty two minutes": "22 minutes",
     "twenty two": "22"
   },
-  "caption_quotes": []
+  "caption_quotes": [],
+  "pause_note": "Gate 0B/0C round 1: hold about 0.5 s of silence after 'So what's that worth?', about 0.3 s at the comma after 'wrong,' (the pencil hush, audio_arc silence_at), and 0.3 to 0.4 s before 'About twenty two minutes'. The vo plan marks these as [short pause] tags mid-line, never line-initial."
 }
