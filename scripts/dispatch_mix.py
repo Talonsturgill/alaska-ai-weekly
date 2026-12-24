@@ -1198,6 +1198,21 @@ def main():
                                  f"audio_arc.ambience / ambience_level so the room plays through it")
     priority["master_sha256"] = audio_sha(master)
     json.dump(priority, open(report_path, "w"), indent=2, allow_nan=False)
+    # THE DUCKS ARE MEASURED ON THE MUSIC ITSELF (machine pass 2026-12-22; queue: audio-report-music-ducks).
+    # The music stem exists only here, so its level inside each audio_arc.music_ducks window and in the
+    # second before goes into audio/music_ducks.json, bound to this master; audio_report joins it to the
+    # delivered-mix rows so a judge sees the music drop, not just the overall level.
+    _ducks_path = os.path.join(AUD, "music_ducks.json")
+    if MUSIC_DUCKS:
+        from audio_report import decode_mono as _dm, duck_rows as _duck_rows
+        _stem = _dm(music_stem)
+        _rows = _duck_rows(_stem, 16000, MUSIC_DUCKS) if _stem is not None else []
+        json.dump({"master_sha256": priority["master_sha256"], "rows": _rows}, open(_ducks_path, "w"), indent=1)
+        for _r in _rows:
+            print(f"dispatch_mix: music duck {_r['t0']:.2f}-{_r['t1']:.2f}s gain {_r['gain']:g}, music stem "
+                  f"{_r['dbfs_inside']} dBFS inside vs {_r['dbfs_before']} before ({_r['drop_db']} dB drop)")
+    elif os.path.exists(_ducks_path):
+        os.remove(_ducks_path)
     pinterest_audio(voice_stem, background_stem)
     os.remove(premix)
     os.remove(voice_stem)
