@@ -1,0 +1,896 @@
+{
+ "run_date": "2026-12-24",
+ "story_id": "rhtp-y2-orthoalaska-ambient-scribe",
+ "fact_check_verdict": "PASS_WITH_LABELS. The spine holds on two sources: the DOH awards file (I fetched it but couldn't parse it, so figures come from the runner's transcription) and ADN. ADN independently gives 34 projects, $12 million, an average of about $357,000 (12,151,966.91 / 34 = 357,410.79) and $1.6 million to an Anchorage orthopedic provider. The OrthoAlaska name, the summary wording and the exact cents must be attributed to the state's awards file. Evidence: The evidence and the Alaska context hold up after I re-fetched every source, but the NEJM DOI pages returned 403 (so the studies are cited from PMC and institutional releases), SEARHC has no primary page, and several figures need labels. Framing: the AI is the ambient scribe inside a record migration, never the whole system.",
+ "validator": [
+  "out/dispatch/research/validator-1.json",
+  "out/dispatch/research/validator-2.json"
+ ],
+ "framing": "Validator 1 note 6: the AI part is the ambient scribe, not the whole record system. Never call the EMR or the whole project AI; say a new record system with an AI scribe",
+ "hard_rules": [
+  "NEVER show, name as a URL or link orthoalaska.com: it redirected to an unrelated login domain",
+  "Name NO EMR or scribe vendor for OrthoAlaska (not public). The akortho.com Athena portal link is unconfirmed",
+  "Staff and service area in the spreadsheet's own words only ('nearly 600 medical and support staff statewide'; service area list). Built In says 251 employees, which conflicts, so neither a headcount nor clinic list beyond the sheet",
+  "ADN does not name OrthoAlaska; it says 'an Anchorage-based orthopedic provider'. The name comes from the DOH file",
+  "Amounts are the file's 'Award Amount (Preliminary)': label them preliminary where it matters",
+  "The 5% EMR replacement cap comes from a West Virginia governor's NOFO summary, not the CMS NOFO itself, and whether it applies to OrthoAlaska (NextGen certified?) is unverified: never say OrthoAlaska breaks or meets the cap",
+  "The 11-26 film covered the Year 1 Alaska Stroke Coalition RapidAI network: at most one passing mention",
+  "Providence 'Alaska is already live' was about AMiON scheduling, not DAX: never use it",
+  "Maine AG OrthoAlaska data notice was 403: never cite it"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-two-source",
+   "spoken": "Alaska's health department has handed out its first 34 Year 2 rural health awards, worth about $12.2 million.",
+   "on_screen": "34 AWARDS · $12,151,966.91",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "label": "per the state's awards file",
+   "requires": [
+    "exact cents only on screen, attributed to the state's awards file",
+    "ADN says 34 projects and $12 million",
+    "amounts are the file's preliminary figures"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": true
+   }
+  },
+  {
+   "id": "c2",
+   "status": "verified-two-source",
+   "spoken": "The largest, $1,606,300, went to OrthoAlaska, a private practice.",
+   "on_screen": "$1,606,300 · ORTHOALASKA LLC",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "label": "per the state's awards file",
+   "requires": [
+    "the name comes from the DOH file only, since ADN says 'an Anchorage-based orthopedic provider'",
+    "amount is the file's preliminary figure",
+    "never show orthoalaska.com",
+    "Validator 1 note 6: the AI part is the ambient scribe, not the whole record system. Never call the EMR or the whole project AI; say a new record system with an AI scribe",
+    "label the amount preliminary where it matters ('per the state's awards file')"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": true
+   }
+  },
+  {
+   "id": "c3",
+   "status": "verified-primary",
+   "spoken": "That one award is about 13 percent of the round.",
+   "on_screen": "ABOUT 13% OF THE ROUND",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "arithmetic on the state's awards file (13.2%)",
+   "requires": [
+    "say 'about'"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c4",
+   "status": "labeled",
+   "spoken": "The state's file says it moves the practice off a legacy record system to a cloud-based one with an ambient scribe.",
+   "on_screen": "LEGACY RECORDS · CLOUD · AMBIENT SCRIBE",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "label": "per the state's awards file (runner transcription)",
+   "requires": [
+    "name NO vendor for OrthoAlaska, old or new (research hard rule), so the file's legacy vendor name stays off screen and out of the VO",
+    "Validator 1 note 6: the AI part is the ambient scribe, not the whole record system. Never call the EMR or the whole project AI; say a new record system with an AI scribe"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c5",
+   "status": "labeled",
+   "spoken": "The practice says it serves nearly 600 medical and support staff statewide.",
+   "on_screen": "NEARLY 600 STAFF · STATEWIDE",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "the applicant's own words in the state's awards file",
+   "requires": [
+    "use the file's wording only, because Built In says 251 employees",
+    "no clinic list",
+    "never a headcount, and never 'employees'; Built In's 251 conflicts"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c6",
+   "status": "labeled",
+   "spoken": "It adds tracking for patient referrals and authorizations.",
+   "on_screen": "REFERRAL · AUTHORIZATION TRACKING",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "per the state's awards file",
+   "requires": [
+    "the file says 'patient referral and authorization tracking', so 'insurance' is dropped"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c7",
+   "status": "labeled",
+   "spoken": "The money covers software, staff training and migration project management.",
+   "on_screen": "SOFTWARE · TRAINING · MIGRATION",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "per the state's awards file",
+   "requires": [],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c8",
+   "status": "labeled",
+   "spoken": "The practice projects the change will pay for itself within 2027.",
+   "on_screen": "SELF-SUSTAINING · CY2027 (ITS PROJECTION)",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "the practice's own projection",
+   "requires": [
+    "attribute it as the practice's projection, never as fact",
+    "keep the year, because it's 2027"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c9",
+   "status": "labeled",
+   "spoken": "The state notified it on December 22nd.",
+   "on_screen": "NOTIFIED · DECEMBER 22ND",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "per the state's awards file",
+   "requires": [
+    "the round as a whole was notified December 15th and 22nd"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c10",
+   "status": "verified-primary",
+   "spoken": "The Anchorage Daily News called it an artificial intelligence-driven medical records system.",
+   "on_screen": "ADN · AI-DRIVEN MEDICAL RECORDS",
+   "source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "second_source": null,
+   "label": "Anchorage Daily News, December 23rd",
+   "requires": [
+    "ADN doesn't name OrthoAlaska, so don't imply it does",
+    "Validator 1 note 6: the AI part is the ambient scribe, not the whole record system. Never call the EMR or the whole project AI; say a new record system with an AI scribe",
+    "if ADN's phrase is used, it's ADN's characterization, attributed on screen, and the film corrects the scope to the scribe"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c11",
+   "status": "verified-two-source",
+   "spoken": "Alaska's Year 2 share of the federal program is about $272.6 million.",
+   "on_screen": "YEAR 2 · $272.6M",
+   "source": "https://health.alaska.gov/en/education/rural-health-transformation-program/",
+   "second_source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "label": null,
+   "requires": [
+    "the DOH page gives $272,653,149.35"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c12",
+   "status": "labeled",
+   "spoken": "The state got 384 ideas from 217 organizations asking for $252 million, against about $75 million this cycle.",
+   "on_screen": "$252M ASKED · ~$75M THIS CYCLE",
+   "source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "second_source": null,
+   "label": "the health department, as reported by ADN",
+   "requires": [
+    "attribute it to ADN or the department"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c13",
+   "status": "verified-two-source",
+   "spoken": "More awards are due in the coming weeks, with another round in the spring.",
+   "on_screen": "MORE AWARDS · SPRING ROUND",
+   "source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "second_source": "https://health.alaska.gov/en/education/rural-health-transformation-program/",
+   "label": null,
+   "requires": [
+    "give no spring dates, since none are published"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c14",
+   "status": "labeled",
+   "spoken": "A second award, $267,600 to Alaska Oncology and Hematology, also names ambient AI scribes.",
+   "on_screen": "$267,600 · AMBIENT AI SCRIBES",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "per the state's awards file",
+   "requires": [
+    "the scribes are one interface in an EHR upgrade, not the whole project"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c15",
+   "status": "labeled",
+   "spoken": "The second-largest award, $1,054,947, went to Tanana Chiefs Conference for provider triage and clinical consultation.",
+   "on_screen": "#2 · TANANA CHIEFS · $1,054,947",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "per the state's awards file",
+   "requires": [
+    "context only",
+    "name Tanana Chiefs Conference as a tribal health organization",
+    "never frame it as a bloc voice or as a rival to OrthoAlaska"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c16",
+   "status": "verified-primary",
+   "spoken": "In March the state listed AI clinical tools like ambient documentation among the technology it wants.",
+   "on_screen": "AI-POWERED CLINICAL TOOLS · AMBIENT DOCUMENTATION",
+   "source": "https://health.alaska.gov/media/n5bfbqt2/260331-ak-rhtp-webinar-recap-rhtp-impacts-spark-technology-and-innovation-kickoff-session.pdf",
+   "second_source": null,
+   "label": "DOH session recap, March 31st",
+   "requires": [
+    "the recap lists these as 'Key Technology Areas Discussed', not as funding decisions, so don't say 'wants' if that reads as a commitment",
+    "The session was 'not project promotion or funding decisions'. Don't say DOH endorsed scribes"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary",
+   "spoken": "The same session warned that technology can either enhance care or add burden.",
+   "on_screen": "ENHANCE CARE · OR ADD BURDEN",
+   "source": "https://health.alaska.gov/media/n5bfbqt2/260331-ak-rhtp-webinar-recap-rhtp-impacts-spark-technology-and-innovation-kickoff-session.pdf",
+   "second_source": null,
+   "label": "DOH session recap",
+   "requires": [],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": true
+   }
+  },
+  {
+   "id": "c19",
+   "status": "verified-primary",
+   "spoken": "Federal rules don't restrict which providers can deliver impact on rural communities.",
+   "on_screen": "CMS · NO RESTRICTION ON WHICH PROVIDERS",
+   "source": "https://www.cms.gov/files/document/rural-health-transformation-frequently-asked-questions.pdf",
+   "second_source": null,
+   "label": "CMS FAQ, October 31st, 2025, Eligibility Q11",
+   "requires": [
+    "cite Section II (Eligibility) Q11, because General Q11 is a different question",
+    "keep the year because it's 2025"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c20",
+   "status": "labeled",
+   "spoken": "A state summary of the federal rules caps replacing certified record systems at 5 percent of the money, while training and optimization aren't capped.",
+   "on_screen": "EMR REPLACEMENT · 5% CAP",
+   "source": "https://governor.wv.gov/sites/default/files/2025-12/Key%20Elements%20of%20NOFO.pdf",
+   "second_source": null,
+   "label": "per a state summary of the federal rules",
+   "requires": [
+    "NEVER say OrthoAlaska breaks, meets or is subject to the cap",
+    "the cap applies only to replacing existing certified HITECH EMRs",
+    "the CMS NOFO text itself wasn't reached",
+    "never apply the cap to OrthoAlaska in any line or frame; the legacy system's certification status is unverified"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c21",
+   "status": "labeled",
+   "spoken": "That works out to roughly $2,700 for each of those nearly 600 staff, on average.",
+   "on_screen": "~$2,677 PER STAFF · AVERAGE",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "arithmetic average on the state's awards file",
+   "requires": [
+    "say 'average' and 'roughly'",
+    "'nearly 600' means the true average is a bit higher",
+    "cut it if it reads as spend per person"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e1",
+   "status": "verified-primary",
+   "spoken": "In a randomized trial at clinics in Wisconsin and Illinois, an ambient AI scribe cut time on notes by about 22 minutes a day.",
+   "on_screen": "RANDOMIZED TRIAL · WISCONSIN + ILLINOIS · ABOUT 22 MIN A DAY LESS ON NOTES",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858090",
+   "second_source": null,
+   "label": "Afshar et al., NEJM AI, November 26th, 2025",
+   "background": true,
+   "requires": [
+    "The paper reports 0.36 hours, which rounds to about 22 minutes. Always say 'about'",
+    "The measure is normalized to an 8-hour workday. Never say 'per shift'",
+    "Never imply these are Alaska results",
+    "66 practitioners, voluntary enrollment, mostly younger, white and female"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e2",
+   "status": "verified-primary",
+   "spoken": "Those 66 clinicians reported less work exhaustion, but the gain in professional fulfillment wasn't significant.",
+   "on_screen": "66 CLINICIANS · LESS EXHAUSTION · FULFILLMENT NOT SIGNIFICANT",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858090",
+   "second_source": null,
+   "label": "Afshar et al., NEJM AI 2025",
+   "background": true,
+   "requires": [
+    "The exhaustion drop is 0.44 points on a five-point scale. Don't call it a percent",
+    "Open-label design, so the authors say expectancy effects are possible. Don't call it proof"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e3",
+   "status": "verified-primary",
+   "spoken": "Patients in that trial were told about the recording and could say no, and 22 did.",
+   "on_screen": "PATIENTS TOLD · COULD DECLINE · 22 DECLINED",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858090",
+   "second_source": null,
+   "label": "Afshar et al., NEJM AI 2025",
+   "background": true,
+   "requires": [
+    "99.92% is the paper's consent rate, but the paper gives no denominator. Don't make up a patient count",
+    "This is what the trial did, not an Alaska rule or law"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e4",
+   "status": "verified-primary",
+   "spoken": "A UCLA Health trial of 238 physicians found one scribe, Nabla, cut time per note 9.5% more than no scribe, while Microsoft DAX made no significant difference.",
+   "on_screen": "UCLA · 238 PHYSICIANS · NABLA 9.5% · DAX NOT SIGNIFICANT",
+   "source": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time",
+   "second_source": null,
+   "label": "UCLA Health release, November 26th, 2025, on its NEJM AI trial",
+   "background": true,
+   "requires": [
+    "9.5% is a relative difference against control, not a 9.5% cut in total time",
+    "Name these vendors only as study arms. Never link them to OrthoAlaska",
+    "Never imply Alaska results",
+    "vendor names appear only as study arms or the applicant's own words, never beside OrthoAlaska"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e5",
+   "status": "verified-primary",
+   "spoken": "Doctors in that trial said the AI notes occasionally had clinically significant errors, and one mild patient safety event was reported.",
+   "on_screen": "NOTES OCCASIONALLY WRONG · 1 MILD SAFETY EVENT",
+   "source": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time",
+   "second_source": null,
+   "label": "UCLA Health release",
+   "background": true,
+   "requires": [
+    "Keep 'occasionally'. The errors were mostly omissions and pronoun mistakes"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e6",
+   "status": "verified-primary",
+   "spoken": "The study's senior author put it plainly, saying the technology requires active physician oversight, not passive acceptance.",
+   "on_screen": "ACTIVE PHYSICIAN OVERSIGHT · NOT PASSIVE ACCEPTANCE",
+   "source": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time",
+   "second_source": null,
+   "label": "Dr. John Mafi, UCLA Health internist",
+   "background": true,
+   "requires": [
+    "Use his words exactly. The release calls him 'a UCLA Health internist'"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": true
+   }
+  },
+  {
+   "id": "e7",
+   "status": "verified-primary",
+   "spoken": "In Northern California, 7,260 Kaiser Permanente doctors used an AI scribe across more than 2.5 million visits and saved nearly 16,000 hours.",
+   "on_screen": "KAISER · NORTHERN CALIFORNIA · 7,260 DOCTORS · ~16,000 HOURS",
+   "source": "https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/",
+   "second_source": null,
+   "label": "Kaiser Permanente Division of Research, April 1st, 2025, on its NEJM Catalyst paper",
+   "background": true,
+   "requires": [
+    "Period is October 2023 to December 2024",
+    "This is an observational rollout, not a trial",
+    "The page says patients 'are informed' and doctors 'have the opportunity to review and edit'. Never say review was required or that patients consented"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e8",
+   "status": "verified-two-source",
+   "spoken": "What has to be true starts here, a clinician reviews what the AI writes before it goes in the chart.",
+   "on_screen": "A CLINICIAN REVIEWS EVERY NOTE",
+   "source": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time",
+   "second_source": "https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/",
+   "label": "Condition drawn from UCLA ('Physicians must remain vigilant in reviewing AI-generated documentation') and Kaiser's workflow",
+   "background": true,
+   "requires": [
+    "Frame it as a condition for success, never as something OrthoAlaska has promised"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e9",
+   "status": "labeled",
+   "spoken": "Alaska has tried this before, back in 2021 SEARHC was using Nuance DAX at clinics in Juneau and Sitka.",
+   "on_screen": "2021 · SEARHC · JUNEAU + SITKA",
+   "source": "https://idtechwire.com/nuance-provides-dax-coverage-alaskan-healthcare-consortium-061007/",
+   "second_source": null,
+   "label": "IDTechWire, June 10th, 2021 (trade press, vendor announcement)",
+   "background": true,
+   "requires": [
+    "I found no SEARHC primary page (site searches for 'DAX' and 'Nuance' returned nothing). Attribute to IDTechWire",
+    "Don't say SEARHC still uses it"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e10",
+   "status": "labeled",
+   "spoken": "SEARHC said then that the tool would let its doctors see as many as 14 patients a day, up from 10.",
+   "on_screen": "PROJECTED · 10 TO 14 PATIENTS A DAY",
+   "source": "https://idtechwire.com/nuance-provides-dax-coverage-alaskan-healthcare-consortium-061007/",
+   "second_source": null,
+   "label": "A 2021 projection SEARHC gave in a vendor announcement. Not a measured result",
+   "background": true,
+   "requires": [
+    "Always say 'projected' or 'said'. Never state it as an outcome"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e11",
+   "status": "verified-primary",
+   "spoken": "At an AI conference in Anchorage, Providence Medical Group's chief medical officer Serene Perkins described her own doctor using an AI note taker.",
+   "on_screen": "SERENE PERKINS · CMO · PROVIDENCE MEDICAL GROUP",
+   "source": "https://alaskapublic.org/news/health/2025-03-06/providence-medical-group-addresses-role-of-artificial-intelligence-in-healthcare",
+   "second_source": null,
+   "label": "Alaska Public Media, March 6th, 2025",
+   "background": true,
+   "requires": [
+    "She spoke February 28th, 2025, and the article ran March 6th, 2025",
+    "She was describing her experience as a patient. Never say Providence Alaska runs an ambient scribe"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e12",
+   "status": "verified-primary",
+   "spoken": "In Year 1, the tribal health organization Maniilaq Association won $430,000 for AI behavioral health documentation, noting that paperwork has been cited as a driver of therapist turnover.",
+   "on_screen": "YEAR 1 · MANIILAQ ASSOCIATION · $430,000",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "DOH awards file, Year 1 sheet (applicant summary)",
+   "background": true,
+   "requires": [
+    "Name it a tribal health organization serving the Northwest Arctic and North Slope boroughs. Never present it as the voice of Native Alaskans",
+    "The turnover line is the applicant's own wording",
+    "The amount is preliminary"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e13",
+   "status": "labeled",
+   "spoken": "Ptarmigan Pediatrics in the Mat-Su won $190,556 for Nuance DAX and claims it will cut charting time in half.",
+   "on_screen": "PTARMIGAN PEDIATRICS · $190,556 · CLAIMS 50% LESS CHARTING",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "Applicant claim in the DOH Year 1 file",
+   "background": true,
+   "requires": [
+    "Always say 'claims'. 50% is far above any trial result above, so never present it as evidence",
+    "vendor names appear only as study arms or the applicant's own words, never beside OrthoAlaska"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e14",
+   "status": "verified-primary",
+   "spoken": "Kodiak Community Health Center got $25,492.50 to expand AI-supported clinical documentation.",
+   "on_screen": "KODIAK CHC · $25,492.50",
+   "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "second_source": null,
+   "label": "DOH Year 1 file",
+   "background": true,
+   "requires": [
+    "The amount is preliminary"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e15",
+   "status": "verified-primary",
+   "spoken": "The state's own technology session listed limited broadband and satellite capacity as a key challenge.",
+   "on_screen": "LIMITED BROADBAND AND SATELLITE CAPACITY",
+   "source": "https://health.alaska.gov/media/n5bfbqt2/260331-ak-rhtp-webinar-recap-rhtp-impacts-spark-technology-and-innovation-kickoff-session.pdf",
+   "second_source": null,
+   "label": "Alaska DOH recap of its March 31st session",
+   "background": true,
+   "requires": [
+    "It's a general challenge DOH listed, not a finding about scribes or OrthoAlaska. Frame it as something that has to be true for a cloud scribe to work",
+    "never tie it to OrthoAlaska's system specifically"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": true
+   }
+  },
+  {
+   "id": "e18",
+   "status": "labeled",
+   "spoken": "In non-randomized pilots at Mass General Brigham, burnout among the clinicians who answered fell from 52.6% to 30.7%.",
+   "on_screen": "NON-RANDOMIZED · MGB · 52.6% TO 30.7%",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12371510",
+   "second_source": null,
+   "label": "You et al., JAMA Network Open, August 21st, 2025. Non-randomized survey study",
+   "background": true,
+   "requires": [
+    "Always say non-randomized",
+    "The response rate was 22%, and the authors say the results may reflect 'more enthusiastic users'",
+    "The site is in Massachusetts, not Alaska"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e19",
+   "status": "labeled",
+   "spoken": "Providence's own system-wide study of more than 1,500 clinicians found modest cuts in note time and no rise in daily appointments.",
+   "on_screen": "PROVIDENCE · MODEST · NO MORE DAILY APPOINTMENTS",
+   "source": "https://blog.providence.org/news/providence-study-finds-ai-ambient-listening-tool-modestly-reduces-documentation-burden-improves-provider-efficiency",
+   "second_source": null,
+   "label": "Providence blog, May 29th, 2026, on its JAMA Network Open study",
+   "background": true,
+   "requires": [
+    "Results are system-wide. The page body never mentions Alaska, so never tie it to Providence Alaska",
+    "This is an institutional self-report"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "e20",
+   "status": "verified-primary",
+   "spoken": "At UCLA, fewer than one in ten patients turned the scribe down.",
+   "on_screen": "UCLA · UNDER 10% OF PATIENTS DECLINED",
+   "source": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time",
+   "second_source": null,
+   "label": "UCLA Health release",
+   "background": true,
+   "requires": [
+    "The release doesn't describe a consent process, so don't claim one"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  }
+ ],
+ "quotes": [
+  {
+   "text": "I think the biggest challenge I've recognized is, how do you pick who gets what?",
+   "speaker": "Jared Kosin, president, Alaska Hospital and Healthcare Association",
+   "url": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/"
+  },
+  {
+   "text": "It's so hard when you're given a blank slate like that and told to go, and you really, truly, design it as you go",
+   "speaker": "Jared Kosin, president, Alaska Hospital and Healthcare Association",
+   "url": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/"
+  },
+  {
+   "text": "It's the lowest cost, highest impact investment our state can make.",
+   "speaker": "Nancy Merriman, chief executive, Alaska Primary Care Association (about primary care)",
+   "url": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/"
+  },
+  {
+   "text": "Now that we have made it through that initial year, we really want to make sure that we are thoughtful and strategic about what our target and focus areas are",
+   "speaker": "Emily Ricci, Health Commissioner, Alaska Department of Health",
+   "url": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/"
+  },
+  {
+   "text": "This technology requires active physician oversight, not passive acceptance.",
+   "speaker": "Dr. John Mafi, internist and senior author, UCLA Health",
+   "url": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time"
+  },
+  {
+   "text": "Physicians must remain vigilant in reviewing AI-generated documentation.",
+   "speaker": "Dr. John Mafi, UCLA Health",
+   "url": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time"
+  },
+  {
+   "text": "I experienced it myself, the transformation",
+   "speaker": "Serene Perkins, chief medical officer, Providence Medical Group (Anchorage, February 28th, 2025)",
+   "url": "https://alaskapublic.org/news/health/2025-03-06/providence-medical-group-addresses-role-of-artificial-intelligence-in-healthcare"
+  },
+  {
+   "text": "We have to be in charge of it.",
+   "speaker": "Serene Perkins, chief medical officer, Providence Medical Group",
+   "url": "https://alaskapublic.org/news/health/2025-03-06/providence-medical-group-addresses-role-of-artificial-intelligence-in-healthcare"
+  },
+  {
+   "text": "Nuance DAX empowers our providers to focus on patients instead of paperwork.",
+   "speaker": "Cate Buley, Primary Care Clinics Medical Director, SEARHC (2021, in a vendor announcement)",
+   "url": "https://idtechwire.com/nuance-provides-dax-coverage-alaskan-healthcare-consortium-061007/"
+  }
+ ],
+ "cut": [
+  {
+   "claim": "The amounts are called 'preliminary' on the DOH RHTP page",
+   "reason": "The page never says preliminary. 'Award Amount (Preliminary)' is the xlsx column header per the runner's transcription only, so label it 'per the state's awards file'."
+  },
+  {
+   "claim": "The CMS NOFO (CMS-RHT-26-001) states the 5% cap",
+   "reason": "The grants.gov page 360442 returned only a page shell. The cap rests on the WV summary only."
+  },
+  {
+   "claim": "Any OrthoAlaska vendor, headcount or clinic list",
+   "reason": "Nothing fetched names a vendor. orthoalaska.com was not fetched, per the hard rules."
+  },
+  {
+   "claim": "Any second outlet on the Year 2 awards",
+   "reason": "The Alaska Beacon homepage and the Alaska Public Media health page show no Year 2 RHTP story. ADN is the only outlet."
+  },
+  {
+   "claim": "Any claim that Providence Alaska runs an ambient scribe, or the 'Alaska is already live' line",
+   "reason": "The Providence page body never mentions Alaska or AMiON. Alaska appears only in its site navigation menu, and nothing ties a scribe to Providence Alaska"
+  },
+  {
+   "claim": "Providence 'runs Alaska hospitals' as a spoken fact",
+   "reason": "No page I fetched says so"
+  },
+  {
+   "claim": "Kaiser 'doctors edit before finalizing' as a requirement",
+   "reason": "The page says doctors 'have the opportunity to review and edit'. It's softened in e7"
+  },
+  {
+   "claim": "Afshar 99.92% consent shown as a share of a patient count",
+   "reason": "The paper gives no denominator"
+  },
+  {
+   "claim": "You et al. 21.2-point burnout drop",
+   "reason": "That figure matches the 42-day comparison, not the 84-day 52.6% to 30.7%"
+  },
+  {
+   "claim": "NEJM AI and NEJM Catalyst DOI pages as sources",
+   "reason": "Both returned 403. The studies are cited from PMC and institutional releases only"
+  },
+  {
+   "claim": "A SEARHC primary source",
+   "reason": "None found. Site searches for 'DAX' and 'Nuance' came back empty"
+  },
+  {
+   "claim": "AS 42.20.310 recording-consent law",
+   "reason": "No primary source explains how it applies to scribes"
+  },
+  {
+   "claim": "Alaska Stroke Coalition RapidAI and any OrthoAlaska vendor",
+   "reason": "Hard rules"
+  },
+  {
+   "claim": "c18, e16, e17",
+   "reason": "duplicates of e15, c17, c16, merged with their requires"
+  },
+  {
+   "claim": "The legacy EMR vendor name in c4",
+   "reason": "research hard rule, name no vendor for OrthoAlaska"
+  },
+  {
+   "claim": "'AI-driven medical records system' as the film's own framing",
+   "reason": "validator 1 note 6, the AI part is the ambient scribe"
+  }
+ ],
+ "story_fuel_verified": [
+  "DOH recap bullet list: 'AI-Powered Clinical Tools (e.g., ambient documentation, diagnostics)' next to Telehealth, RPM, HIE and drones",
+  "DOH recap two-way fork: 'Technology can either: Enhance care, or Add burden'",
+  "DOH recap: 'Technology enhances, not replaces, human relationships'",
+  "WV slide 3 table row: 'EMR Replacement ≤ 5%' with 'Cap only applies if replacing existing certified HITECH EMR systems; optimization/training not capped.'",
+  "ADN: requests of $252 million, 'more than three times' the $75 million this cycle",
+  "One file, 34 rows, a $1,606,300 top bar about 1.5 times the $1,054,947 second bar",
+  "DOH page: two funding cycles a year, fall and spring",
+  "Perkins' 'a 20-minute face-to-face conversation' in which her doctor wasn't typing with her back turned (Alaska Public Media)",
+  "Afshar trial: patients were told at check-in and again by the clinician, recording ran only with consent, and no recording complaints were documented",
+  "UCLA errors were mostly omissions and pronoun mistakes",
+  "Nabla saved about 41 seconds per note at UCLA, a small human-scale number",
+  "DOH recap lists 'Satellite-enabled connectivity (e.g., Starlink)' among its emerging solutions, next to the broadband limit",
+  "SEARHC serves 27 Southeast communities (IDTechWire)"
+ ],
+ "skeptic_notes": "VALIDATOR 1. 1. I fetched the xlsx (HTTP ok, 109.7 KB, close to the runner's 112,303 bytes) but couldn't parse it. Every cents figure, the OrthoAlaska name and the summary text rest on the runner's openpyxl transcription, though ADN's 34 projects, $12 million, $357,000 average and $1.6 million match it. 2. ADN shows only 'Published: 15 hours ago'. The December 23rd date comes from the URL, and the relative timestamp agrees. 3. Only one news outlet covers the round. 4. 'Nearly 600 staff statewide' is the applicant's own claim and conflicts with Built In's 251. 5. 'Self-sustaining within CY2027' is a projection by the recipient. 6. ADN says 'launch an AI-driven medical records system', but the file says an EMR migration with an ambient scribe. The AI part is the scribe, so don't call the whole EMR AI. 7. Whether the cap applies depends on NextGen's certification status, which is unverified. 8. The fund is a rural fund, and the largest check went to an Anchorage-based private practice. CMS FAQ Eligibility Q11 allows that, so frame it as a question, never a violation. 9. The DOH recap footer calls Year 1's $272,174,855.72 'pending approval of revised budget', a further sign that the amounts may still move. VALIDATOR 2. 1. Every study is from outside Alaska. Only two are randomized (Afshar, UCLA), and their effects are modest. 2. Ptarmigan's 50% claim and SEARHC's 10-to-14 projection are applicant and vendor numbers far above the trial results, so the script must never put them side by side as equivalent evidence. 3. In UCLA, DAX (the vendor Alaska applicants name) was not significant. 4. I couldn't parse the DOH xlsx through WebFetch (it's binary). The URL resolves at 109.7 KiB, which matches the runner's 112,303 bytes, so the Year 1 rows (e12 to e14) rest on the runner's parse. Validator 1 should cross-check. 5. Afshar's 'per day' is normalized to an 8-hour workday. 6. The Afshar professional fulfillment result had P=0.04, but the paper calls it nonsignificant against its prespecified 0.025 threshold. Keep 'not significant'. 7. The SEARHC Alaska history is 2021 trade press only.",
+ "urls_checked": [
+  {
+   "url": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "status": "ok (binary, unparsed by WebFetch)"
+  },
+  {
+   "url": "https://health.alaska.gov/en/education/rural-health-transformation-program/",
+   "status": "ok"
+  },
+  {
+   "url": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "status": "ok (not paywalled)"
+  },
+  {
+   "url": "https://www.cms.gov/files/document/rural-health-transformation-frequently-asked-questions.pdf",
+   "status": "ok (read via saved PDF)"
+  },
+  {
+   "url": "https://governor.wv.gov/sites/default/files/2025-12/Key%20Elements%20of%20NOFO.pdf",
+   "status": "ok (read via saved PDF, slide 3)"
+  },
+  {
+   "url": "https://health.alaska.gov/media/n5bfbqt2/260331-ak-rhtp-webinar-recap-rhtp-impacts-spark-technology-and-innovation-kickoff-session.pdf",
+   "status": "ok (read via saved PDF)"
+  },
+  {
+   "url": "https://www.grants.gov/search-results-detail/360442",
+   "status": "ok but empty shell, no NOFO text"
+  },
+  {
+   "url": "https://alaskabeacon.com/",
+   "status": "ok, no Year 2 RHTP story"
+  },
+  {
+   "url": "https://alaskapublic.org/news/health",
+   "status": "ok, no Year 2 RHTP story"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858090",
+   "status": "ok"
+  },
+  {
+   "url": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time",
+   "status": "ok"
+  },
+  {
+   "url": "https://ai.nejm.org/doi/full/10.1056/AIoa2501000",
+   "status": "403"
+  },
+  {
+   "url": "https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/",
+   "status": "ok"
+  },
+  {
+   "url": "https://catalyst.nejm.org/doi/full/10.1056/CAT.25.0040",
+   "status": "403"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12371510",
+   "status": "ok"
+  },
+  {
+   "url": "https://blog.providence.org/news/providence-study-finds-ai-ambient-listening-tool-modestly-reduces-documentation-burden-improves-provider-efficiency",
+   "status": "ok"
+  },
+  {
+   "url": "https://idtechwire.com/nuance-provides-dax-coverage-alaskan-healthcare-consortium-061007/",
+   "status": "ok"
+  },
+  {
+   "url": "https://www.searhc.org/?s=DAX",
+   "status": "ok (0 results)"
+  },
+  {
+   "url": "https://searhc.org/?s=Nuance",
+   "status": "ok (no relevant results)"
+  },
+  {
+   "url": "https://alaskapublic.org/news/health/2025-03-06/providence-medical-group-addresses-role-of-artificial-intelligence-in-healthcare",
+   "status": "ok"
+  }
+ ]
+}
