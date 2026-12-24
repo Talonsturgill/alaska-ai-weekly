@@ -1578,23 +1578,67 @@ export const Ptarmigan: React.FC<{
 // spiky carmine carapace, one oversized right claw, six walking legs that
 // scuttle. `scuttle` 0..1 walks it sideways (legs ripple in wave phase);
 // `clawSnap` 0..1 snaps the big claw open-shut. Eyestalks with googly reach.
+/** KingCrab's gait (machine pass 2026-12-23, queue held-figure-motion repeat 7). Two alternating tripods
+ *  (legs 0, 2, 4 and 1, 3, 5) step half a cycle apart. A cycle is one stride of 4 * CRAB_REACH local units:
+ *  in the stance half a foot slides back LINEARLY at exactly the body's speed, so it stays planted on the
+ *  ground in world space; in the swing half it lifts CRAB_LIFT and returns forward. `travel` is the px the
+ *  crab has moved in the parent's x (its x minus the start x), so the legs step only when it moves, and
+ *  backwards when it backs up. Exported for tests/kingcrab_gait.tsx. */
+export const CRAB_REACH = 16;
+export const CRAB_LIFT = 18;
+export function crabGait(travel: number, scale = 1, facing: 1 | -1 = 1) {
+  const stride = 4 * CRAB_REACH * scale;
+  const cyc = (facing * travel) / stride;
+  return [0, 1, 2, 3, 4, 5].map((i) => {
+    const u = ((cyc + (i % 2) * 0.5) % 1 + 1) % 1;
+    if (u < 0.5) return {dx: CRAB_REACH * (1 - 4 * u), lift: 0, stance: true};
+    const w = (u - 0.5) * 2;
+    const e = w * w * (3 - 2 * w);
+    return {dx: -CRAB_REACH + 2 * CRAB_REACH * e, lift: CRAB_LIFT * Math.sin(Math.PI * w), stance: false};
+  });
+}
+
 export const KingCrab: React.FC<{
   x: number; y: number; scale?: number; f: number; facing?: 1 | -1;
   scuttle?: number; clawSnap?: number;
-}> = ({x, y, scale = 1, f, facing = 1, scuttle = 0, clawSnap = 0}) => {
+  /** machine pass 2026-12-23: px walked in the parent's x (x minus the start x). When set, the legs step in a
+   *  planted alternating gait driven by the travel, the body bobs on each step and the claws swing; `scuttle`
+   *  is then ignored. Unset, the crab renders exactly as before. */
+  travel?: number;
+}> = ({x, y, scale = 1, f, facing = 1, scuttle = 0, clawSnap = 0, travel}) => {
   const id = uid(`crab${x}${y}`);
   const t = tones('#c23a28');            // carmine
-  const sc = Math.max(0, Math.min(1, scuttle));
+  const walking = travel !== undefined && Number.isFinite(travel);
+  const sc = walking ? 0 : Math.max(0, Math.min(1, scuttle));
   const snap = Math.max(0, Math.min(1, clawSnap)) * (0.5 + 0.5 * Math.sin(f / 4));
-  const bob = 2 * Math.sin(f / 12) + sc * 2 * Math.sin(f / 3);
+  const gait = walking ? crabGait(travel as number, scale, facing) : null;
+  // the body rides up as each tripod pushes off (twice a stride)
+  const stepBob = gait ? -3 * (gait[0].lift + gait[1].lift) / CRAB_LIFT : 0;
+  const clawSwing = gait ? 5 * (gait[0].dx / CRAB_REACH) : 0;
+  const bob = 2 * Math.sin(f / 12) + sc * 2 * Math.sin(f / 3) + stepBob;
   return (
     <g transform={`translate(${x + sc * 3 * Math.sin(f / 3)},${y + bob}) scale(${scale * facing},${scale})`}>
       <FormGradient id={id} t={t} />
       <ContactShadow cx={0} cy={4} rx={92} ry={14} opacity={0.3} blur={10} />
       {/* six walking legs, wave-phase scuttle, spiky joints */}
       {[[-70, 0], [-46, 1], [-22, 2], [26, 2.4], [50, 1.2], [74, 0.2]].map(([lx, ph], i) => {
-        const lift = sc * 8 * Math.max(0, Math.sin(f / 3 + (ph as number) * 2));
         const spread = i < 3 ? -1 : 1;
+        if (gait) {
+          // hip fixed, knee follows half the foot's slide, foot at the gait's offset; the foot lands at y -bob
+          // relative to the body (the whole bob, in local units) so it stays on the ground line while the body rides up
+          const g = gait[i];
+          const ground = bob / scale;
+          const kx = spread * 10 + g.dx * 0.5, ky = 34 - g.lift * 0.6 - ground * 0.5;
+          const fx = spread * 22 + g.dx, fy = 44 - g.lift - ground;
+          const d = `M0,0 Q${spread * 12 + g.dx * 0.3},14 ${kx.toFixed(2)},${ky.toFixed(2)} Q${(kx + spread * 2).toFixed(2)},${(ky + 8).toFixed(2)} ${fx.toFixed(2)},${fy.toFixed(2)}`;
+          return (
+            <g key={i} transform={`translate(${lx},-40)`} data-foot={`${(lx + fx).toFixed(2)} ${(fy - 40).toFixed(2)}`}>
+              <path d={d} fill="none" stroke={INK} strokeWidth={10} strokeLinecap="round" />
+              <path d={d} fill="none" stroke={i % 2 ? t.core : t.base} strokeWidth={5.5} strokeLinecap="round" />
+            </g>
+          );
+        }
+        const lift = sc * 8 * Math.max(0, Math.sin(f / 3 + (ph as number) * 2));
         return (
           <g key={i} transform={`translate(${lx},-40)`}>
             <path d={`M0,0 q${spread * 12},14 ${spread * 10},${34 - lift} q${spread * 2},8 ${spread * 12},${10 - lift * 0.4}`}
@@ -1617,7 +1661,7 @@ export const KingCrab: React.FC<{
       ))}
       <RimLight d="M-78,-56 q-8,-34 24,-46 q34,-14 74,-10" w={3.5} opacity={0.55} />
       {/* the OVERSIZED right claw, snapping */}
-      <g transform="translate(96,-64) rotate(-8)">
+      <g transform={clawSwing ? `translate(96,-64) rotate(${(-8 + clawSwing).toFixed(2)})` : 'translate(96,-64) rotate(-8)'}>
         <path d="M-10,10 q-4,-18 12,-24 q20,-6 34,4 q12,10 10,26 q-4,18 -24,20 q-22,2 -32,-26 Z" fill={t.base} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
         {/* fixed finger */}
         <path d="M28,10 q22,2 34,12 q-4,10 -16,10 q-16,-2 -24,-12 Z" fill={t.core} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
@@ -1627,7 +1671,7 @@ export const KingCrab: React.FC<{
         </g>
       </g>
       {/* smaller left claw */}
-      <g transform="translate(-92,-58) rotate(14)">
+      <g transform={clawSwing ? `translate(-92,-58) rotate(${(14 - clawSwing).toFixed(2)})` : 'translate(-92,-58) rotate(14)'}>
         <path d="M0,0 q-16,-4 -22,6 q2,10 14,10 q12,-2 8,-16 Z" fill={t.core} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
       </g>
       {/* eyestalks */}
