@@ -39,6 +39,13 @@ So this reads the episode source and FAILS when
     act: Ep1218's Dotty (all three seats, "held" at 0 to 2 s and 36.9 to 41.8 s after an idle gain of
     1.8) and Ep1223's Wedge in S3 (j3, "doesn't blink, tilt or breathe"). Pass `act` on the IdleFigure,
     or use the render-prop child and drive the pose yourself; gain={0} is a decision and counts.
+  * (machine pass 2026-12-23, panel-art-flat-props repeat 2) an episode-local HAND component (named Hand,
+    Hands, *Hand, *Hands or Hand*, like PencilHand or HandStamp) draws no lib hand: neither <Hand from
+    lib/hand.tsx, <MouseHand nor <CheckHand. Ep1223 drew its own fist blob with ellipse knuckles round a
+    marker, every round-2 seat called it a mitten or paddle, and the queue blamed the lib Hand, which
+    already has the sleeve, forearm, jointed fingers, thumb, knuckle shading and held-tool slot it asked
+    for. Ep1205's PencilHand was the other one since the lib Hand landed (11-28). A clock or gauge hand
+    opts out with the comment `hand-rig: not a human hand` in its body.
 It NOTES (does not fail) a file that uses IdleFigure or figureIdle without passing any `cues`: the
 weight shift still happens on humanIdle's schedule, but only cues put it inside the strip a judge
 reads, which is built on the beat. `gain={0}` on a rig is an explicit decision and counts.
@@ -149,6 +156,38 @@ def unrigged_lib_draws(src, cast):
             if re.search(r"\bcues=", tag) or re.search(r"\bidleGain=\{0\}", tag):
                 continue
             out.append((name, before.count("\n") + 1))
+    return out
+
+
+HAND_NAME = re.compile(r"^(?:\w*[a-z])?Hands?$|^Hands?[A-Z]\w*$")
+LIB_HANDS = {"Hand": "lib/hand", "MouseHand": "lib/mousehand", "CheckHand": "lib/nib"}
+HAND_OPT_OUT = "hand-rig: not a human hand"
+
+
+def lib_hand_locals(src):
+    """Local names the episode imports for the lib's articulated hands."""
+    out = set()
+    for m in LIB_IMPORT.finditer(src):
+        for name, mod in LIB_HANDS.items():
+            if not m.group(2).startswith("./" + mod):
+                continue
+            for item in m.group(1).split(","):
+                parts = item.replace("type ", "").split(" as ")
+                if parts[0].strip() == name:
+                    out.add((parts[1] if len(parts) > 1 else parts[0]).strip())
+    return out
+
+
+def hand_rolled_hands(src):
+    """[(name, line)] for each episode-local hand component that draws no lib hand."""
+    libs = lib_hand_locals(src)
+    out = []
+    for name, _props, body in components(src):
+        if not HAND_NAME.match(name) or name in libs or HAND_OPT_OUT in body:
+            continue
+        if any(re.search(r"<" + re.escape(l) + r"\b", body) for l in libs):
+            continue
+        out.append((name, src.count("\n", 0, src.find(body)) + 1))
     return out
 
 
@@ -326,6 +365,11 @@ def analyze(src, hero=None, ep_dir=None, reader=None):
             problems.append(f"{name} at line {line} is an act-aware lib character inside a plain-child <IdleFigure> with no "
                             f"`act`: the wrapper skews it as one rigid sprite and its arms, eyes and blink never act "
                             f"(Ep1218 Dotty, Ep1223 Wedge). Pass `act` on that IdleFigure (lib/figureidle.tsx, FigureActLook)")
+    for name, line in hand_rolled_hands(src):
+        problems.append(f"{name} at line {line} is an episode-local hand that draws no lib hand, so it ships as a mitten "
+                        f"(Ep1223 S2 and S6, every round-2 seat): draw it through lib/hand.tsx <Hand grip=\"tool\"> with the "
+                        f"marker or pen as its child (sleeve, forearm, jointed fingers, thumb, knuckle shading), <MouseHand> "
+                        f"or <CheckHand>; a clock or gauge hand carries the comment '{HAND_OPT_OUT}'")
     for name, props, body in components(src):
         if re.match(r"S\d+$", name):
             continue
@@ -431,6 +475,16 @@ def _self_test():
         ("gain={0} is a decision", analyze(plain.replace("cues={[p.b(1)]}>", "cues={[p.b(1)]} gain={0}>"), None, "ep", ard)[0], 0),
         ("a non-act lib prop in a plain child passes", analyze(plain.replace("<Dotty x={1} />", "<Stamp x={1} />"), None, "ep", ard)[0], 0),
     ]
+    mitten = "const Hand: React.FC<{x: number; y: number}> = ({x, y}) => (\n  <g><path d=\"M0 0\" /></g>\n);\n"
+    via_lib = ("import {Hand as LibHand, HandPencil} from './lib/hand';\n"
+               "const PenHand: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => (\n  <LibHand f={f} x={x} y={y} s={0.5}><HandPencil /></LibHand>\n);\n")
+    cases += [
+        ("an episode-local mitten Hand fails", analyze(mitten)[0], 1),
+        ("a PencilHand that draws no lib hand fails", analyze(mitten.replace("const Hand:", "const PencilHand:"))[0], 1),
+        ("a hand component drawn through lib Hand passes", analyze(via_lib)[0], 0),
+        ("a clock hand with the opt-out passes", analyze(mitten.replace("<g>", "<g>{/* hand-rig: not a human hand */}"))[0], 0),
+        ("Handset is not a hand", analyze(mitten.replace("const Hand:", "const Handset:"))[0], 0),
+    ]
     bad = [n for n, got, want in cases if len(got) != want]
     no_cues = analyze(wrapped.replace("cues={[p.b(3)]}", ""))[1]
     if not no_cues:
@@ -479,12 +533,16 @@ def main(argv=None):
         if problems:
             for p in problems:
                 print(f"  FAIL  {rel}: {p}")
-            rigless = [p for p in problems if "inside <FigureFinish>" not in p]
+            hands = [p for p in problems if "episode-local hand" in p]
+            rigless = [p for p in problems if "inside <FigureFinish>" not in p and p not in hands]
             if rigless:
                 print(f"figure_rig_check: {len(rigless)} held figure(s) without a rig in {rel}: "
                       + ", ".join(p.split(' ')[0] for p in rigless) + f". {REMEDY}")
-            if len(rigless) < len(problems):
-                print(f"figure_rig_check: {len(problems) - len(rigless)} label(s) painted through a FigureFinish "
+            if hands:
+                print(f"figure_rig_check: {len(hands)} hand-rolled hand(s) in {rel}: "
+                      + ", ".join(p.split(' ')[0] for p in hands) + "; draw each through lib/hand.tsx <Hand>")
+            if len(rigless) + len(hands) < len(problems):
+                print(f"figure_rig_check: {len(problems) - len(rigless) - len(hands)} label(s) painted through a FigureFinish "
                       f"filter in {rel}; move each after </FigureFinish>")
             worst = 1
         else:
