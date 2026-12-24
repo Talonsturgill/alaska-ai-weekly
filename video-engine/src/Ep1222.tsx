@@ -262,8 +262,8 @@ const Stamp: React.FC<{x: number; y: number; s?: number; sq?: number; tag?: bool
     {tag && (
       <g transform="translate(50 -128) rotate(8)">
         <line x1={-22} y1={0} x2={0} y2={10} stroke={INK} strokeWidth={3} />
-        <rect x={0} y={-4} width={206} height={44} rx={6} fill={C.card} stroke={INK} strokeWidth={3} />
-        <text x={103} y={26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={21} fill={INK}>STATE HEALTH DEPT</text>
+        <rect x={0} y={-4} width={252} height={44} rx={6} fill={C.card} stroke={INK} strokeWidth={3} />
+        <text x={126} y={26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={21} fill={INK}>STATE HEALTH DEPT</text>
       </g>
     )}
   </g>
@@ -312,7 +312,12 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const cam = (fr: number): Cam => ({z: lerp(1.0, 1.08, easeIO(fr, 0, p.dur)), fx: 540, fy: lerp(960, 900, easeIO(fr, 0, p.dur))});
   const T = [0, k3, k5];
   return (
-    <Frame p={p} cam={cam} bg={C.wall}>
+    <Frame p={p} cam={cam} bg={C.wall} overlay={<>
+        <Plate x={540} y={525} size={36} text="THE BIGGEST CHECK SO FAR HAS EARS" p={plateSeq(f, T, 0)} />
+        <Plate x={540} y={525} size={36} text="COMES WITH EARS" p={plateSeq(f, T, 1)} />
+        <Plate x={540} y={545} size={30} text="$1,606,300 · ORTHOALASKA LLC" displayLines={['$1,606,300 · ORTHOALASKA LLC', "PRELIMINARY · PER THE STATE'S AWARDS FILE"]} p={plateSeq(f, T, 2)} />
+        <Plate x={540} y={1150} size={34} text="34 AWARDS · $12,151,966.91" p={ease(f, 2, 10) * (1 - ease(f, k5 - 4, 8))} />
+      </>}>
       <SVG>
         <ExamRoomBG f={f} window="side" counterY={1080} id="s1room" />
         <Ranks f={f} riffle={clamp01(f / 26)} lean={-6 * ease(f, 12, 14) + 4 * ease(f, k3 + 4, 10)} look={f > k3 ? 0.6 : 0} lookY={f > k3 ? -0.8 : -0.4} />
@@ -323,12 +328,6 @@ const S1: React.FC<SceneProps> = ({p}) => {
         {f >= k4 && f < k5 + 40 && <ellipse cx={540} cy={790} rx={lerp(30, 110, desc)} ry={lerp(10, 30, desc)} fill={INK} opacity={0.22 * desc * (1 - ease(f, k5 + 8, 20))} />}
         {f >= k4 && <g opacity={1 - ease(f, k5 + 12, 10)}><Stamp x={540} y={stampY} s={1} sq={stampSq} /></g>}
         {blur > 0 && [0, 1, 2, 3].map((i) => <line key={i} x1={455 + i * 30} y1={1080 - tallH + 40} x2={455 + i * 30} y2={1080 - tallH + 160} stroke="#FFFFFF" strokeWidth={4} opacity={0.6 * blur} />)}
-      </SVG>
-      <SVG>
-        <Plate x={540} y={490} size={36} text="THE BIGGEST CHECK SO FAR HAS EARS" p={plateSeq(f, T, 0)} />
-        <Plate x={540} y={490} size={36} text="COMES WITH EARS" p={plateSeq(f, T, 1)} />
-        <Plate x={540} y={500} size={30} text="$1,606,300 · ORTHOALASKA LLC" displayLines={['$1,606,300 · ORTHOALASKA LLC', "PRELIMINARY · PER THE STATE'S AWARDS FILE"]} p={plateSeq(f, T, 2)} />
-        <Plate x={540} y={1150} size={34} text="34 AWARDS · $12,151,966.91" p={ease(f, 2, 10) * (1 - ease(f, k5 - 4, 8))} />
       </SVG>
     </Frame>
   );
@@ -345,13 +344,14 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const pan = -260 * whip + 720 * truck;
   // Hark: on the counter at world 640, hops onto the exam table at world 1330 during the truck
   const hop = easeIO(f, k9 - 22, 24);
-  const hx = lerp(640, 1330, hop), hy = lerp(1080, 1000, hop) - 160 * Math.sin(hop * Math.PI);
+  const hx = lerp(720, 1330, hop), hy = lerp(1080, 1000, hop) - 160 * Math.sin(hop * Math.PI);
   const jam = f > k7 && f < k7 + 26 ? 1 : 0;
   const cobweb = ease(f, k7 + 10, 16);
   const files = [0, 1, 2, 3].map((i) => lin(f, k7 + 18 + i * 7, 16));
   const stickOn = ease(f, k8, 7);
   const peel = easeIO(f, k8 + 34, 14);
-  const accent = useVoice().accentAt(p.from + f);
+  const voice = useVoice();
+  const accent = voice.accentAt(p.from + f);
   const nod = f > k9 ? Math.max(0, Math.sin((f - k9) / 4)) * (f < k9 + 40 ? 1 : 0.3) : 0;
   const ribbon = lin(f, k10, 40);
   const stick = ease(f, k12, 10);
@@ -359,7 +359,16 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const T = [0, k7, k8, k10, k12];
   const handLift = clamp01(1 - Math.abs(f - (k8 - 2)) / 8);
   return (
-    <Frame p={p} cam={() => ({z: 1.0, fx: 540, fy: 960})} bg={C.wall}>
+    <Frame p={p} cam={() => ({z: 1.0, fx: 540, fy: 960})} bg={C.wall} overlay={<>
+        <Plate x={540} y={520} size={30} text="NEARLY 600 STAFF · STATEWIDE · THE PRACTICE SAYS" displayLines={['NEARLY 600 STAFF · STATEWIDE', 'THE PRACTICE SAYS']} p={plateSeq(f, T, 0)} />
+        <Plate x={540} y={1240} size={32} text="LEGACY RECORDS · CLOUD RECORD SYSTEM" p={plateSeq(f, T, 1)} />
+        <Plate x={540} y={1240} size={32} text="AMBIENT SCRIBE · THE AI PART" displayLines={['LEGACY RECORDS · CLOUD · AMBIENT SCRIBE', 'THE SCRIBE IS THE AI PART']} p={plateSeq(f, T, 2)} rule={C.amber} />
+        <g opacity={ease(f, k9, 8) * (1 - ease(f, k10 + 20, 10))}>
+          <Plate x={790} y={780} size={20} text="IN A TRIAL · PATIENTS TOLD · COULD DECLINE" displayLines={['IN A TRIAL · PATIENTS TOLD', 'COULD DECLINE · 22 DECLINED']} p={1} />
+        </g>
+        <Plate x={420} y={560} size={32} text="LISTENS · DRAFTS THE NOTE" p={plateSeq(f, T, 3)} />
+        <Plate x={380} y={600} size={34} text="SO WHAT'S IT WORTH?" p={plateSeq(f, T, 4)} />
+      </>}>
       <SVG>
         <ExamRoomBG f={f} pan={pan} window="back" windowX={1500} windowY={560} windowW={300} windowH={360} counterY={1080} lightboxX={1060} doorX={-40} id="s2room" />
         <g transform={`translate(${-pan} 0)`}>
@@ -376,7 +385,8 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <g opacity={ease(f, k8 + 30, 10)}>
             <path d="M 420 640 L 470 700" stroke={INK} strokeWidth={5} />
             <path d="M 470 700 l -22 -4 l 10 -16 Z" fill={INK} />
-            <text x={300} y={630} fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>RECORD SYSTEM</text>
+            <rect x={282} y={604} width={212} height={36} rx={5} fill={C.card} stroke={INK} strokeWidth={2.5} />
+            <text x={388} y={630} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>RECORD SYSTEM</text>
           </g>
           {/* the label maker swoops in and slaps the sticker */}
           {f > k8 - 14 && f < k8 + 20 && (
@@ -389,9 +399,11 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <IdleFigure f={f} x={TABLE_X + 210} footY={1300} h={420} seed={3} cues={[k9, k9 + 20]}>
             <Character frame={f} x={TABLE_X + 210} y={1300} scale={1.25} facing={-1} outfit="scrubs" pose={f > k9 - 4 && f < k10 + 10 ? 'point' : 'stand'} gesture={ease(f, k9 - 4, 10)} hair="#2E2420" skin={C.skin2} />
           </IdleFigure>
+          <IdleFigure f={f} x={TABLE_X - 120} footY={1180} h={400} seed={7} cues={[k9, k9 + 14, k10]}>
           <g transform={`rotate(${3 * nod} ${TABLE_X - 120} 900)`}>
-            <Character frame={f} x={TABLE_X - 120} y={1180} scale={1.15} facing={1} outfit="flannel" pose="stand" hair="#5a3a22" hairStyle="long" skin={C.skin} look={-8 + 10 * nod} talking={f > k9 + 12 ? 0.5 : 0} />
+            <Character frame={f} x={TABLE_X - 120} y={1180} scale={1.15} facing={1} outfit="flannel" pose="stand" hair="#5a3a22" hairStyle="long" skin={C.skin} look={-8 + 10 * nod} talking={f > k9 + 12 ? voice.opennessAt(p.from + f) : 0} />
           </g>
+          </IdleFigure>
           {/* the table front hides her hips, her shins dangle with the brace */}
           <rect x={TABLE_X - 260} y={1040} width={520} height={70} rx={18} fill={EXAM.table} stroke={INK} strokeWidth={4} />
           <rect x={TABLE_X - 250} y={1036} width={500} height={14} fill={EXAM.paper} stroke={INK} strokeWidth={2} />
@@ -409,7 +421,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
             listen={f > k9 ? 1 : 0.3} earYawL={f > k9 ? -24 : 0} earYawR={f > k9 + 20 ? -30 : 0} squash={hop > 0.95 && hop < 1 ? 0.6 : 0} />
           {peel > 0.02 && peel < 0.98 && (
             <g transform={`translate(${lerp(550, hx + 50, peel)} ${lerp(910, hy - 80, peel) - 80 * Math.sin(peel * Math.PI)}) rotate(${peel * 360})`}>
-              <rect x={-30} y={-18} width={60} height={36} rx={6} fill={C.amber} stroke={INK} strokeWidth={3} />
+              <rect x={-38} y={-20} width={76} height={40} rx={6} fill={C.amber} stroke={INK} strokeWidth={3} />
               <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>AI</text>
             </g>
           )}
@@ -420,16 +432,6 @@ const S2: React.FC<SceneProps> = ({p}) => {
             <Yardstick x={760} top={470} bot={1000} id="s2y" wobble={2.5 * knock} />
           </g>
         )}
-      </SVG>
-      <SVG>
-        <Plate x={540} y={520} size={30} text="NEARLY 600 STAFF · STATEWIDE · THE PRACTICE SAYS" displayLines={['NEARLY 600 STAFF · STATEWIDE', 'THE PRACTICE SAYS']} p={plateSeq(f, T, 0)} />
-        <Plate x={540} y={1240} size={32} text="LEGACY RECORDS · CLOUD RECORD SYSTEM" p={plateSeq(f, T, 1)} />
-        <Plate x={540} y={1240} size={32} text="AMBIENT SCRIBE · THE AI PART" displayLines={['LEGACY RECORDS · CLOUD · AMBIENT SCRIBE', 'THE SCRIBE IS THE AI PART']} p={plateSeq(f, T, 2)} rule={C.amber} />
-        <g opacity={ease(f, k9, 8) * (1 - ease(f, k10 + 20, 10))}>
-          <Plate x={880} y={480} size={20} text="IN A TRIAL · PATIENTS TOLD · COULD DECLINE" displayLines={['IN A TRIAL · PATIENTS TOLD', 'COULD DECLINE · 22 DECLINED']} p={1} />
-        </g>
-        <Plate x={420} y={560} size={32} text="LISTENS · DRAFTS THE NOTE" p={plateSeq(f, T, 3)} />
-        <Plate x={380} y={600} size={34} text="SO WHAT'S IT WORTH?" p={plateSeq(f, T, 4)} />
       </SVG>
     </Frame>
   );
@@ -462,7 +464,11 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const T = [0, k14, k15];
   const accent = p.acc;
   return (
-    <Frame p={p} cam={(fr) => ({z: lerp(1.0, 1.02, easeIO(fr, 0, p.dur)), fx: 560, fy: 900})} bg={C.wall}>
+    <Frame p={p} cam={(fr) => ({z: lerp(1.0, 1.02, easeIO(fr, 0, p.dur)), fx: 560, fy: 900})} bg={C.wall} overlay={<>
+        <Plate x={540} y={1240} size={30} text="RANDOMIZED TRIAL · WISCONSIN + ILLINOIS" p={plateSeq(f, T, 0)} />
+        <Plate x={420} y={525} size={32} text="TIME ON NOTES" p={plateSeq(f, T, 1)} />
+        <Plate x={400} y={560} size={24} text="ABOUT 22 MIN A DAY LESS ON NOTES · 8-HOUR WORKDAY" displayLines={['RANDOMIZED TRIAL · WISCONSIN + ILLINOIS', 'ABOUT 22 MIN A DAY LESS ON NOTES', '8-HOUR WORKDAY']} p={plateSeq(f, T, 2)} rule={C.lime} />
+      </>}>
       <SVG>
         <ExamRoomBG f={f} window="back" windowX={160} windowY={560} windowW={200} windowH={300} counter={false} railY={980} id="s3room" />
         {/* the clock */}
@@ -482,13 +488,13 @@ const S3: React.FC<SceneProps> = ({p}) => {
           <path d={`M ${-CLK.r * 0.6} ${-CLK.r * 0.55} q ${CLK.r * 0.3} ${-CLK.r * 0.3} ${CLK.r * 0.7} ${-CLK.r * 0.32}`} stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.5} />
         </g>
         {/* the clinician, hunched over the desk, hands lifting off the keys, then the stretch */}
-        <IdleFigure f={f} x={CLK.x} footY={1420} h={520} seed={5} cues={[k14 + 4, k15 + 22]}>
-          <Character frame={f} x={CLK.x} y={1420 - 40 * (1 - lift) + 0} scale={1.5} facing={1} outfit="scrubs" pose={stretch > 0.3 ? 'raise' : lift > 0.5 ? 'raise' : 'stand'}
+        <IdleFigure f={f} x={CLK.x} footY={1310} h={480} seed={5} cues={[k14 + 4, k15 + 22]}>
+          <Character frame={f} x={CLK.x} y={1310 - 30 * (1 - lift)} scale={1.4} facing={1} outfit="scrubs" pose={stretch > 0.3 ? 'raise' : lift > 0.5 ? 'raise' : 'stand'}
             gesture={stretch > 0.3 ? stretch : lift * 0.45} emotion={f < k14 ? 'worried' : 'neutral'} hair="#2E2420" skin={C.skin2} />
         </IdleFigure>
         {/* the desk */}
         <rect x={60} y={1060} width={700} height={36} fill={C.maple} stroke={INK} strokeWidth={4} />
-        <rect x={80} y={1096} width={660} height={300} fill="#7F8BC4" stroke={INK} strokeWidth={4} />
+        <rect x={80} y={1096} width={660} height={230} fill="#7F8BC4" stroke={INK} strokeWidth={4} />
         <rect x={200} y={1030} width={240} height={30} rx={6} fill="#3A3F52" stroke={INK} strokeWidth={3} />
         {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={212 + i * 44} y={1036 + (f < k14 && (f + i * 3) % 6 < 2 ? 3 : 0)} width={36} height={14} rx={3} fill="#C9CED8" />)}
         {/* the unfinished notes slide off the edge and flop */}
@@ -508,11 +514,6 @@ const S3: React.FC<SceneProps> = ({p}) => {
           </g>
         )}
         {slam && f < k15 + 30 && <circle cx={780} cy={760} r={20 + 8 * (f - k15 - 20)} fill="none" stroke={C.lime} strokeWidth={6} opacity={1 - (f - k15 - 20) / 10} />}
-      </SVG>
-      <SVG>
-        <Plate x={540} y={1240} size={30} text="RANDOMIZED TRIAL · WISCONSIN + ILLINOIS" p={plateSeq(f, T, 0)} />
-        <Plate x={380} y={470} size={32} text="TIME ON NOTES" p={plateSeq(f, T, 1)} />
-        <Plate x={400} y={560} size={24} text="ABOUT 22 MIN A DAY LESS ON NOTES · 8-HOUR WORKDAY" displayLines={['RANDOMIZED TRIAL · WISCONSIN + ILLINOIS', 'ABOUT 22 MIN A DAY LESS ON NOTES', '8-HOUR WORKDAY']} p={plateSeq(f, T, 2)} rule={C.lime} />
       </SVG>
     </Frame>
   );
@@ -539,7 +540,13 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const ribbonX = lerp(-420, 230, slide);
   const T = [0, k17];
   return (
-    <Frame p={p} cam={() => ({z: snap, fx: 650, fy: 1000})} bg={C.maple}>
+    <Frame p={p} cam={() => ({z: snap, fx: 650, fy: 1000})} bg={C.maple} overlay={<>
+        <Plate x={540} y={1240} size={28} text="NOTES OCCASIONALLY WRONG · UCLA TRIAL" displayLines={['NOTES OCCASIONALLY WRONG · 1 MILD SAFETY EVENT', 'UCLA TRIAL']} p={plateSeq(f, T, 0)} />
+        <Plate x={540} y={520} size={34} text="A CLINICIAN REVIEWS EVERY NOTE" p={plateSeq(f, T, 1)} rule={C.magenta} />
+        <g opacity={ease(f, k18 + 8, 10)}>
+          <text x={500} y={1318} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={19} fill={INK}>DR. JOHN MAFI, UCLA HEALTH INTERNIST</text>
+        </g>
+      </>}>
       <SVG>
         {/* looking down on the maple counter */}
         <rect data-band="ok" x={-40} y={-40} width={1160} height={2000} fill={C.maple} />
@@ -548,7 +555,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <rect x={-40} y={280} width={1160} height={18} fill="#6F7DB8" stroke={INK} strokeWidth={3} />
         {/* the lit tick on the yardstick at the upper edge, by the window: the carry into S5 */}
         <Yardstick x={940} top={120} bot={560} w={50} id="s4y" tick={1} tickY={430} glow={0.4 + 0.3 * Math.sin(f / 8)} />
-        <ModelledFolder f={f} x={540} y={1050} w={440} h={300} color="#C3B6DA" open={1 - shut} label="CHART" seed={2} id="s4mf" />
+        <ModelledFolder f={f} x={540} y={1050} w={440} h={300} color="#C3B6DA" open={1 - shut} seed={2} id="s4mf" />
         <g transform={`translate(0 ${lerp(0, 130, drop)}) scale(1)`} opacity={1 - 0.6 * shut}>
           <NoteRibbon f={f} x={ribbonX} y={900} s={1} w={620} h={150} progress={1} word="HE" wordAt={0.5} wordSize={92} glow={glow * (1 - strike)} strike={strike} replaceText="SHE" write={write} id="s4nr" />
         </g>
@@ -563,13 +570,6 @@ const S4: React.FC<SceneProps> = ({p}) => {
         )}
         {f < k17 - 3 && <ellipse cx={handX + 20} cy={940} rx={60} ry={18} fill={INK} opacity={0.12 + 0.1 * easeIO(f, 0, 40)} />}
         <BrassPlate x={500} y={1236} lines={['ACTIVE PHYSICIAN OVERSIGHT', 'NOT PASSIVE ACCEPTANCE']} size={30} w={640} set={ease(f, k18, 12)} />
-      </SVG>
-      <SVG>
-        <Plate x={540} y={1240} size={28} text="NOTES OCCASIONALLY WRONG · UCLA TRIAL" displayLines={['NOTES OCCASIONALLY WRONG · 1 MILD SAFETY EVENT', 'UCLA TRIAL']} p={plateSeq(f, T, 0)} />
-        <Plate x={540} y={520} size={34} text="A CLINICIAN REVIEWS EVERY NOTE" p={plateSeq(f, T, 1)} rule={C.magenta} />
-        <g opacity={ease(f, k18 + 8, 10)}>
-          <text x={500} y={1318} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={19} fill={INK}>DR. JOHN MAFI, UCLA HEALTH INTERNIST</text>
-        </g>
       </SVG>
     </Frame>
   );
@@ -589,7 +589,15 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const arc = lin(f, k20 + 4, 16);
   const T = [0, k21];
   return (
-    <Frame p={p} cam={cam} bg={C.snow}>
+    <Frame p={p} cam={cam} bg={C.snow} overlay={<>
+        <Plate x={300} y={1030} size={28} text="NEITHER TRIAL RAN IN ALASKA" displayLines={['NEITHER TRIAL', 'RAN IN ALASKA']} p={plateSeq(f, T, 0) * ease(f, 8, 8)} />
+        {card > 0.01 && (
+          <g transform={`translate(0 ${-30 * (1 - card)})`}>
+            <Plate x={330} y={540} size={26} text="LIMITED BROADBAND AND SATELLITE CAPACITY" displayLines={['LIMITED BROADBAND AND', 'SATELLITE CAPACITY']} small="PER THE STATE" p={card} />
+          </g>
+        )}
+        <Plate x={300} y={1040} size={28} text="THIS PRACTICE · NOT YET MEASURED" displayLines={['THIS PRACTICE', 'NOT YET MEASURED']} p={plateSeq(f, T, 1)} />
+      </>}>
       <SVG>
         <defs>
           <linearGradient id="s5sky" x1="0" y1="0" x2="0" y2="1">
@@ -635,16 +643,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <Hark f={f} x={610} y={1262} s={0.42} id="s5h" mood={frost > 0.5 ? 'squint' : 'curious'} lookY={-1} look={-0.4} earYawL={frost * 30} earYawR={-frost * 30} perk={0.7} />
         {/* the cloud shadow sliding across the snow */}
         {cloud > 0 && cloud < 1 && <ellipse cx={lerp(-300, 1400, cloud)} cy={1150} rx={420} ry={120} fill="#3B2340" opacity={0.12} />}
-        {dim > 0 && <rect x={0} y={0} width={1080} height={1920} fill="#2A2350" opacity={dim} />}
-      </SVG>
-      <SVG>
-        <Plate x={300} y={1030} size={28} text="NEITHER TRIAL RAN IN ALASKA" displayLines={['NEITHER TRIAL', 'RAN IN ALASKA']} p={plateSeq(f, T, 0) * ease(f, 8, 8)} />
-        {card > 0.01 && (
-          <g transform={`translate(0 ${-30 * (1 - card)})`}>
-            <Plate x={330} y={540} size={26} text="LIMITED BROADBAND AND SATELLITE CAPACITY" displayLines={['LIMITED BROADBAND AND', 'SATELLITE CAPACITY']} small="PER THE STATE" p={card} />
-          </g>
-        )}
-        <Plate x={300} y={1040} size={28} text="THIS PRACTICE · NOT YET MEASURED" displayLines={['THIS PRACTICE', 'NOT YET MEASURED']} p={plateSeq(f, T, 1)} />
+        {dim > 0 && <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill="#2A2350" opacity={dim} />} {/* caption-band-ok: a full-frame cloud dim */}
       </SVG>
     </Frame>
   );
@@ -660,17 +659,16 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const T = [0, k23];
   const inCredits = f >= p.dur;
   return (
-    <Frame p={p} cam={cam} bg={C.wall}>
+    <Frame p={p} cam={cam} bg={C.wall} overlay={<>
+        <Plate x={540} y={520} size={32} text="ABOUT 22 MIN · A DAY LESS ON NOTES" p={plateSeq(f, T, 0) * ease(f, 6, 8)} rule={C.lime} />
+        <Plate x={540} y={520} size={40} text="THE BAR FOR THESE EARS" p={plateSeq(f, T, 1) * (inCredits ? 0 : 1)} />
+      </>}>
       <SVG>
         <ExamRoomBG f={f} window="side" counterY={1080} id="s6room" />
         <Ranks f={f} blank lean={4 * ease(f, 20, 20)} look={0.9} lookY={-0.4} skipX={[300, 540]} />
         <Hark f={f} x={420} y={1080} s={1} id="s6h" stalk={lerp(60, 200, rise) + 6 * settle(f, 30, 1, 6)} perk={0.9} earYawL={lerp(0, 50, swivel)} earYawR={lerp(0, 50, swivel)} listen={0.4} mood="curious" />
         <Check f={f} x={420} y={1080} w={200} h={340} blank lookX={0.8} lookY={-0.6} />
         <Yardstick x={860} top={470} bot={1080} id="s6y" tick={1} tickY={700} frost={1} shimmer={f / 10} glow={swivel > 0 ? 0.5 + 0.5 * Math.sin((f - k23) / 5) : 0.3} />
-      </SVG>
-      <SVG>
-        <Plate x={540} y={520} size={32} text="ABOUT 22 MIN · A DAY LESS ON NOTES" p={plateSeq(f, T, 0) * ease(f, 6, 8)} rule={C.lime} />
-        <Plate x={540} y={520} size={40} text="THE BAR FOR THESE EARS" p={plateSeq(f, T, 1) * (inCredits ? 0 : 1)} />
       </SVG>
     </Frame>
   );

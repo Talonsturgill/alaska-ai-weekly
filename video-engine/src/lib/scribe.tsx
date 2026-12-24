@@ -277,7 +277,7 @@ export const NoteRibbon: React.FC<{
       )}
       {/* the handwritten correction above the struck word, in the clinician's magenta */}
       {replaceText && write > 0.01 && showWord && (
-        <g transform={`translate(${wx + 10} ${-h / 2 - wordSize * 0.42}) rotate(-4)`}>
+        <g transform={`translate(${wx + 10} ${-h / 2 - wordSize * 0.98}) rotate(-4)`}>
           <defs><clipPath id={`${id}w`}><rect x={-monoW(replaceText, wordSize, 2) / 2 - 20} y={-wordSize} width={(monoW(replaceText, wordSize, 2) + 40) * clamp01(write)} height={wordSize * 2} /></clipPath></defs>
           <text x={0} y={wordSize * 0.33} textAnchor="middle" fontFamily="Fraunces, serif" fontStyle="italic" fontWeight={800} fontSize={wordSize * 1.02}
             fill={SCRIBE.magenta} stroke={INK} strokeWidth={1.6} paintOrder="stroke" clipPath={`url(#${id}w)`}>{replaceText}</text>
