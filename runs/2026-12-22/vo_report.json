@@ -1,0 +1,70 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 2,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.995,
+    "heard": "The biggest check so far in Alaska's year-to-rural health awards comes with ears. The State Health Department awarded ortho-alaska a preliminary $1.6 million. It moves the practice to a cloud record system. The ears are its AI scribe, listening and drafting the note. So what's that worth? One randomized trial found clinicians spent about 22 minutes a day less on notes. Another trial found AI notes occasionally wrong, so a clinician must review every note before charting. Neither trial was run in Alaska, so this practice's number isn't measured yet. About 22 minutes a day is the bar for these ears.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.009,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 4.7,
+        "voiced_frac": 0.55,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 44.28,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 44.28,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 1 in-band take(s)"
+  },
+  "prompt_repairs": [],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 9,
+    "seconds": 5.52,
+    "runtime_s": 43.76,
+    "share": 0.1261,
+    "aim": 0.15,
+    "over_aim": false,
+    "longest_s": 0.88
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 1.0,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.986,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

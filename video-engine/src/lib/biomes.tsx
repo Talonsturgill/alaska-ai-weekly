@@ -983,3 +983,160 @@ export const AnchorageSkylineBG: React.FC<{
     </svg>
   );
 };
+
+// ---------------------------------------------------------------- EXAM ROOM (NET-NEW 2026-12-22)
+// A plain orthopedic exam room, the library's first clinical interior ("The Bar for These Ears").
+// Far plane only: periwinkle wall with panel seams and a chair rail, a window onto a December
+// snowfield (spruce, falling snow, a low pink sun) either on the LEFT SIDE WALL in perspective
+// (`window='side'`, the counter shots) or on the back wall (`window='back'` at `windowX`), a self-lit
+// wall X-ray lightbox with a knee film (`lightboxX`), an optional exam table with a paper roll
+// (`tableX`), a door with a blank brushed tag (`doorX`), a maple counter whose top is the film's
+// horizon (`counterY`, `counter`), and an aubergine floor. `pan` slides every wall feature left by
+// that many px (a truck across the room), `dim` 0..1 darkens the key (a cloud passing). Motion
+// regions: the snow outside, the sun blush drift, the lightbox flicker and the exam-paper rustle.
+export const EXAM = {
+  wall: '#9AA6D6', wallHi: '#AEB8E0', seam: '#B7C0E4', rail: '#6F7DB8', floor: '#3B2340', floorHi: '#5A3A5F',
+  maple: '#C9A27E', mapleD: '#8E6A4C', mapleHi: '#E0BE9A', cab: '#7F8BC4', cabD: '#5E6AA3',
+  snow: '#EAF1FA', snowS: '#B8C4E0', sunBlush: '#F7C8B0', sky: '#C9D2EE', spruce: '#4B5A6E',
+  light: '#F4F8FF', ink: '#1C1022', table: '#5C6AA8', tableD: '#46528A', paper: '#FBF8F1', steel: '#C9CED8',
+};
+export const ExamRoomBG: React.FC<{
+  f: number; pan?: number; window?: 'side' | 'back' | 'none'; windowX?: number; windowY?: number; windowW?: number; windowH?: number;
+  counterY?: number; counter?: boolean; lightboxX?: number | null; tableX?: number | null; doorX?: number | null; dim?: number;
+  railY?: number; id?: string;
+}> = ({f, pan = 0, window = 'side', windowX = 760, windowY = 520, windowW = 260, windowH = 340, counterY = 1080, counter = true,
+  lightboxX = null, tableX = null, doorX = null, dim = 0, railY = 960, id = 'exam'}) => {
+  const E = EXAM, INKX = E.ink;
+  const view = (x: number, y: number, w: number, h: number, key: string) => (
+    <g>
+      <defs>
+        <linearGradient id={`${id}${key}s`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={E.sky} />
+          <stop offset="0.7" stopColor={E.sunBlush} />
+          <stop offset="1" stopColor="#FBE2D4" />
+        </linearGradient>
+        <clipPath id={`${id}${key}c`}><rect x={x} y={y} width={w} height={h} /></clipPath>
+      </defs>
+      <g clipPath={`url(#${id}${key}c)`}>
+        <rect x={x} y={y} width={w} height={h} fill={`url(#${id}${key}s)`} />
+        <circle cx={x + w * (0.3 + 0.02 * Math.sin(f / 90))} cy={y + h * 0.66} r={w * 0.5} fill="#FFE6D6" opacity={0.35} />
+        <path d={`M ${x} ${y + h * 0.74} Q ${x + w * 0.4} ${y + h * 0.66} ${x + w} ${y + h * 0.72} L ${x + w} ${y + h} L ${x} ${y + h} Z`} fill={E.snow} />
+        <path d={`M ${x} ${y + h * 0.84} Q ${x + w * 0.5} ${y + h * 0.78} ${x + w} ${y + h * 0.86} L ${x + w} ${y + h} L ${x} ${y + h} Z`} fill={E.snowS} opacity={0.6} />
+        {[0.12, 0.3, 0.52, 0.7, 0.88].map((t, i) => {
+          const sx = x + w * t, sy = y + h * (0.74 - 0.02 * (i % 2)), th = h * (0.24 + 0.08 * ((i * 7) % 3) / 2);
+          const sw = 1.5 * Math.sin(f / 37 + i);
+          return <path key={i} d={`M ${sx} ${sy - th} L ${sx + th * 0.26 + sw} ${sy} L ${sx - th * 0.26 + sw} ${sy} Z`} fill={E.spruce} opacity={0.9} />;
+        })}
+        {Array.from({length: 18}).map((_, i) => {
+          const fx = x + ((i * 61 + f * (0.6 + (i % 3) * 0.2)) % w), fy = y + ((i * 97 + f * (1.1 + (i % 4) * 0.25)) % h);
+          return <circle key={i} cx={fx} cy={fy} r={1.6 + (i % 3) * 0.7} fill="#FFFFFF" opacity={0.85} />;
+        })}
+      </g>
+    </g>
+  );
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}w`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor={E.wallHi} />
+          <stop offset="0.6" stopColor={E.wall} />
+          <stop offset="1" stopColor="#8E9ACC" />
+        </linearGradient>
+        <linearGradient id={`${id}fl`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={E.floorHi} />
+          <stop offset="1" stopColor={E.floor} />
+        </linearGradient>
+      </defs>
+      <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={`url(#${id}w)`} />
+      {/* panel seams drift with the pan */}
+      {Array.from({length: 8}).map((_, i) => {
+        const sx = ((i * 270 - pan) % 2160 + 2160) % 2160 - 200;
+        return <line key={i} x1={sx} y1={0} x2={sx} y2={railY} stroke={E.seam} strokeWidth={3} opacity={0.7} />;
+      })}
+      <rect x={0} y={railY} width={1080} height={20} fill={E.rail} stroke={INKX} strokeWidth={3} />
+      <rect x={0} y={railY + 20} width={1080} height={1920 - railY} fill="#8C97C8" />
+      {window === 'side' && (
+        <g>
+          {/* the left side wall in perspective, window cut into it */}
+          <polygon points="0,300 300,420 300,1060 0,1180" fill="#8792C6" stroke={INKX} strokeWidth={3} />
+          <g>
+            <defs><clipPath id={`${id}sw`}><polygon points="24,452 250,520 250,812 24,864" /></clipPath></defs>
+            <g clipPath={`url(#${id}sw)`}>{view(0, 440, 280, 440, 'side')}</g>
+            <polygon points="24,452 250,520 250,812 24,864" fill="none" stroke="#F4F2FA" strokeWidth={14} />
+            <polygon points="24,452 250,520 250,812 24,864" fill="none" stroke={INKX} strokeWidth={3} />
+            <line x1={137} y1={486} x2={137} y2={838} stroke="#F4F2FA" strokeWidth={9} />
+            <line x1={137} y1={486} x2={137} y2={838} stroke={INKX} strokeWidth={2} opacity={0.5} />
+          </g>
+          {/* the key light's raking patch on the back wall */}
+          <polygon points="300,560 760,640 760,900 300,980" fill="#FFD9C0" opacity={0.12 * (1 - dim) + 0.04 * Math.sin(f / 70)} />
+        </g>
+      )}
+      {window === 'back' && (
+        <g transform={`translate(${-pan} 0)`}>
+          {view(windowX - windowW / 2, windowY - windowH / 2, windowW, windowH, 'back')}
+          <rect x={windowX - windowW / 2} y={windowY - windowH / 2} width={windowW} height={windowH} fill="none" stroke="#F4F2FA" strokeWidth={14} />
+          <rect x={windowX - windowW / 2 - 7} y={windowY - windowH / 2 - 7} width={windowW + 14} height={windowH + 14} fill="none" stroke={INKX} strokeWidth={3} />
+          <line x1={windowX} y1={windowY - windowH / 2} x2={windowX} y2={windowY + windowH / 2} stroke="#F4F2FA" strokeWidth={9} />
+          <rect x={windowX - windowW / 2 - 16} y={windowY + windowH / 2 + 4} width={windowW + 32} height={16} fill="#F4F2FA" stroke={INKX} strokeWidth={3} />
+        </g>
+      )}
+      {doorX !== null && (
+        <g transform={`translate(${doorX - pan} 0)`}>
+          <rect x={-120} y={360} width={240} height={railY + 400 - 360} fill="#B5A6CF" stroke={INKX} strokeWidth={4} />
+          <rect x={-100} y={390} width={200} height={300} rx={6} fill="#C3B6DA" stroke={INKX} strokeWidth={2.5} />
+          <circle cx={84} cy={820} r={12} fill={E.steel} stroke={INKX} strokeWidth={3} />
+        </g>
+      )}
+      {lightboxX !== null && (
+        <g transform={`translate(${lightboxX - pan} 600)`}>
+          <rect x={-128} y={-150} width={256} height={300} rx={10} fill="#3A3F52" stroke={INKX} strokeWidth={4} />
+          <rect x={-112} y={-134} width={224} height={268} rx={4} fill={E.light} opacity={0.92 + 0.05 * Math.sin(f / 5.3)} />
+          <rect x={-150} y={-170} width={300} height={340} rx={18} fill={E.light} opacity={0.12} />
+          {/* a knee film: femur, tibia, fibula, kneecap */}
+          <g stroke="#7E8AA8" strokeWidth={5} fill="#C9D2E8" opacity={0.9}>
+            <path d="M -30 -124 L 30 -124 L 26 -24 Q 40 -6 30 10 L -30 10 Q -40 -6 -26 -24 Z" />
+            <path d="M -32 24 L 32 24 Q 26 40 22 56 L 18 124 L -18 124 L -22 56 Q -26 40 -32 24 Z" />
+            <path d="M 34 36 L 44 124 L 36 124 L 28 40 Z" />
+            <ellipse cx={-38} cy={-4} rx={12} ry={18} />
+          </g>
+        </g>
+      )}
+      {counter && (
+        <g>
+          <rect x={-20} y={counterY} width={1120} height={1920 - counterY} fill={E.cab} />
+          {Array.from({length: 5}).map((_, i) => {
+            const dx = ((i * 260 - pan * 1.0) % 1300 + 1300) % 1300 - 110;
+            return (
+              <g key={i}>
+                <rect x={dx} y={counterY + 70} width={230} height={360} rx={6} fill={E.cab} stroke={E.cabD} strokeWidth={4} />
+                <rect x={dx + 90} y={counterY + 110} width={50} height={12} rx={6} fill={E.steel} stroke={INKX} strokeWidth={2} />
+              </g>
+            );
+          })}
+          <rect x={-20} y={counterY + 470} width={1120} height={1920} fill={`url(#${id}fl)`} />
+          <rect x={-20} y={counterY - 6} width={1120} height={30} fill={E.maple} stroke={INKX} strokeWidth={4} />
+          <rect x={-20} y={counterY + 24} width={1120} height={16} fill={E.mapleD} stroke={INKX} strokeWidth={3} />
+          <line x1={-20} y1={counterY} x2={1100} y2={counterY} stroke={E.mapleHi} strokeWidth={3} />
+          {Array.from({length: 7}).map((_, i) => (
+            <path key={i} d={`M ${i * 170 - (pan % 170)} ${counterY + 8} q 40 -4 80 2`} stroke={E.mapleD} strokeWidth={1.6} opacity={0.5} fill="none" />
+          ))}
+          <rect x={-20} y={counterY + 40} width={1120} height={26} fill={INKX} opacity={0.22} />
+        </g>
+      )}
+      {!counter && <rect x={-20} y={railY + 300} width={1120} height={1920} fill={`url(#${id}fl)`} />}
+      {tableX !== null && (
+        <g transform={`translate(${tableX - pan} ${railY + 40})`}>
+          <rect x={-250} y={0} width={500} height={70} rx={20} fill={E.table} stroke={INKX} strokeWidth={4} />
+          <rect x={-250} y={0} width={500} height={22} rx={10} fill="#7180C0" />
+          <rect x={-226} y={70} width={452} height={190} fill={E.tableD} stroke={INKX} strokeWidth={4} />
+          {[0, 1, 2].map((i) => <rect key={i} x={-200 + i * 150} y={100} width={120} height={60} rx={6} fill={E.table} stroke={INKX} strokeWidth={2.5} />)}
+          {/* the exam paper roll, rustling */}
+          <path d={`M -240 4 L 240 4 L 240 ${24 + 3 * Math.sin(f / 9)} L -240 ${22 + 2 * Math.sin(f / 11 + 1)} Z`} fill={E.paper} stroke={INKX} strokeWidth={2.5} />
+          <circle cx={-262} cy={18} r={22} fill={E.paper} stroke={INKX} strokeWidth={3} />
+          <circle cx={-262} cy={18} r={7} fill={E.steel} stroke={INKX} strokeWidth={2} />
+        </g>
+      )}
+      {dim > 0.01 && <rect x={0} y={0} width={1080} height={1920} fill="#2A2350" opacity={0.2 * dim} />}
+    </g>
+  );
+};

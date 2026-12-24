@@ -1,0 +1,22 @@
+$1.6 million, Alaska's biggest Year 2 rural health award yet, comes with an unmeasured AI scribe.
+The size of the check proves nothing. About 22 minutes a day less on notes is the bar the scribe has to clear.
+
+On December 22nd the state health department notified OrthoAlaska of a preliminary award of $1,606,300. Per the state's awards file, it's the largest of the first 34 Year 2 awards. So far the round totals about $12.2 million.
+
+The file says the money moves the practice off a legacy record system to a cloud-based one with an ambient scribe. The AI part is the scribe, which listens to the visit and drafts the note.
+
+The bar comes from a randomized trial at clinics in Wisconsin and Illinois. Clinicians there spent about 22 minutes a day less on notes. That's real time back for a clinician, and it's worth measuring in Alaska.
+
+A UCLA Health trial adds the catch. Doctors said the AI notes occasionally had clinically significant errors. The senior author, Dr. John Mafi, put it plainly. "This technology requires active physician oversight, not passive acceptance."
+
+That means a clinician has to review every note before it goes in the chart.
+
+Neither trial was run in Alaska. This practice's number isn't measured yet.
+
+OrthoAlaska's isn't the only award in the round that names ambient AI scribes, per the same file. The bar applies to more than one scribe.
+
+Any scribe in a rural health project should report its own minutes against that bar.
+
+A year in, what should an Alaska clinic have to publish to prove its AI scribe clears about 22 minutes a day, and who should check it?
+
+#ArtificialIntelligence #Alaska #RuralHealth #AmbientAI #ClinicalDocumentation

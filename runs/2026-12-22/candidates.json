@@ -1,0 +1,44 @@
+{
+ "run_date": "2026-12-22",
+ "window_reported_by_gate": 10,
+ "search_budget": {
+  "researchers": 6,
+  "capped": true,
+  "exhausted": false,
+  "note": "Round one, 4 researchers. Round two, 2 researchers at 15 WebSearch each (r2-1 deepened the lead, r2-2 mined primary records for something stronger and found nothing). Owner said tokens aren't the limit this run."
+ },
+ "bills_json": {
+  "last_success": "2026-12-24T13:56:09Z",
+  "moved": [],
+  "note": "no bill moves, quiet day"
+ },
+ "rungs": [
+  {"rung": "in_window_sweep", "attempted": true, "note": "Four researchers swept December 14th to 24th (science and fisheries, energy and data centers plus agency-ai leads, defense, UAS, Native and rural, breaking wildcard). All called it a slow week. Files out/dispatch/research/researcher-1..4.md."},
+  {"rung": "outlet_index_sweep", "attempted": true, "note": "ADN, KTOO, KFSK, KYUK, Alaska Beacon and Alaska Public Media indexes read by the researchers, Beacon and APM health re-read by validator 1 (no second Year 2 RHTP story)."},
+  {"rung": "widened_window", "attempted": false, "note": "Not needed, the lead is notified December 22nd, inside the window."},
+  {"rung": "carried_leads", "attempted": true, "note": "runs/2026-12-23/candidates.json held the RHTP Year 2 award as backup rank 2. It is the lead here, now with the state's awards file parsed."},
+  {"rung": "primary_source_mining", "attempted": true, "note": "DOH RHTP awards xlsx parsed with openpyxl (out/dispatch/research/rhtp_awards_parsed.md), CMS RHTP FAQ, DOH March 31st technology session recap, and r2-2's NSF, Federal Register, SAM.gov, RCA, DOE and public notice sweeps (all negative for a stronger story)."},
+  {"rung": "follow_up", "attempted": true, "note": "SEAPA and Petersburg data center pause evaluated as a follow-up on the 12-08 film, HIGH dedupe and outside the 5-day override, held."},
+  {"rung": "pegged_explainer", "attempted": false, "note": "Not needed."}
+ ],
+ "candidates": [
+  {"rank": 1, "headline": "$1,606,300, the largest of Alaska's first 34 Year 2 rural health awards, moves a statewide private practice to a cloud record system with an ambient AI scribe", "date": "2026-12-22", "source": "DOH awards xlsx, ADN 2026-12-23", "dedupe": "FRESH", "story_guard": "clear", "validator": "validator-1 + validator-2, PASS_WITH_LABELS"},
+  {"rank": "held", "headline": "SEAPA and Petersburg data center pause", "note": "covered 2026-12-08, HIGH dedupe, update only"},
+  {"rank": "held", "headline": "Fairbanks school district AI policy", "note": "December 14th, single source"},
+  {"rank": "dropped", "headline": "Bethel-raised developer's no-AI camera app", "note": "weak AI angle, evaluated 12-23 too"}
+ ],
+ "locked_story": {
+  "headline": "$1,606,300, the largest of Alaska's first 34 Year 2 rural health awards, moves a statewide private practice to a cloud record system with an ambient AI scribe",
+  "story_id": "rhtp-y2-orthoalaska-ambient-scribe",
+  "found_at_rung": "primary_source_mining",
+  "date": "2026-12-22",
+  "primary_source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+  "second_source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+  "dedupe": "FRESH",
+  "story_guard": "clear",
+  "claims": "out/dispatch/claims.json",
+  "register": "mixed, a real tool that can help Alaska clinicians, with what has to be true for it to. Rotates off the 12-23 'thing that works' film.",
+  "framing": "the AI is the ambient scribe inside a record migration, never the whole record system (validator 1 note 6)",
+  "why": "Fresh, in window, primary-sourced from the state's own file, a genuine AI angle with randomized trial evidence on both sides, and a fair open question on how a rural fund picks."
+ }
+}

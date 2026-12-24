@@ -1,0 +1,253 @@
+{
+  "j1": {
+    "judge": 1,
+    "round": 4,
+    "axis_scores": {
+      "Hook & retention": 7.2,
+      "Illustration craft & detail": 6.9,
+      "Motion & animation craft": 6.8,
+      "Composition & staging": 6.8,
+      "Color & grade": 7.1,
+      "Typography & captions": 7.2,
+      "Sound design & mix": 7.0,
+      "VO\u2013illustration sync & entertainment": 7.4,
+      "Accuracy & sourcing": 8.1,
+      "Alaska authenticity & cultural respect": 7.3,
+      "Writing & post quality": 7.6
+    },
+    "weighted_total": 7.17,
+    "math": "(7.2x0.12=0.864) + (6.9x0.16=1.104) + (6.8x0.12=0.816) + (6.8x0.08=0.544) + (7.1x0.08=0.568) + (7.2x0.06=0.432) + (7.0x0.10=0.700) + (7.4x0.08=0.592) + (8.1x0.10=0.810) + (7.3x0.06=0.438) + (7.6x0.04=0.304) = 7.172, rounded to 7.17. Weights sum to 1.00. The bar is rubric.ship_threshold 7.0. No axis moved more than 1.0 from my round 3 card: Composition +0.1 (one S6 plate, pins moved, card under the dish), Typography +0.1 (fully opaque S3 caption plate, single S6 headline), Sound -0.1 (the hush is not shown in the audio report, see gate0), Alaska -0.1 (the map-on-snow staging in S5 still reads as a flat puddle). The film moved by small amounts on each of these; my standard did not change.",
+    "concrete_defects": [
+      {
+        "t": "43.5s",
+        "shot": "S6",
+        "element": "tall OrthoAlaska check with Hark perched on top",
+        "defect": "The tall check still leans about 6 degrees to the left at 43.5 and only comes upright by 45.3. Hark sits on its top edge like a hat, with no contact shadow where the puck meets the paper, and the right-hand checks are cut off behind the yardstick. The payoff frame reads as stacked props, not a held hero.",
+        "fix": "Bring the check upright by the start of the voice line at 40.78. Add a soft contact shadow under Hark's base on the check's top edge. Move the yardstick and ALASKA column about 60 px right so the rightmost checks show beside it rather than behind it."
+      },
+      {
+        "t": "18.7s",
+        "shot": "S2",
+        "element": "patient and clinician figures",
+        "defect": "The characters lag the props in finish. The patient's knee brace is drawn as grey robotic leg segments with no strap or padding cues. The clinician's sweater is one gradient with no fold or rim light. Their arms are untapered tubes next to a Hark and exam table that carry full key, fill and rim shading.",
+        "fix": "Give the brace fabric straps with stitching and a hinge highlight, and draw her trouser legs under it. Add a rim light from the window side and two fold lines at the elbows and waist on both figures. Taper the forearms to the wrists."
+      },
+      {
+        "t": "39.4s",
+        "shot": "S5",
+        "element": "Alaska outline on the snow and the hatched ALASKA column",
+        "defect": "The state outline lies on the ground as a flat lilac shadow with the yardstick planted through the middle of it, so on a phone it reads as a puddle. The hatched ALASKA column floats against the trees with no base or contact shadow, so it is not standing anywhere.",
+        "fix": "Give the outline a thin raised edge with a darker inner line so it reads as a map laid on the snow. Seat the ALASKA column on a small snow mound beside the stick, with an AO shadow at its foot."
+      },
+      {
+        "t": "35.2s",
+        "shot": "S4",
+        "element": "vertical stack of text layers",
+        "defect": "From top to bottom the frame stacks the BrassPlate, the SHE correction, the ribbon's HE, the A CLINICIAN HAS TO REVIEW EVERY NOTE plate and then the caption: five type layers in 900 px with similar weight. The review plate and the caption say the same thing back to back.",
+        "fix": "Shrink the review plate to the ribbon's width and dock it under the drawer. Or fade it out once the caption carries the same line at 31.7, so the brass quote and the SHE correction are the only two reads."
+      },
+      {
+        "t": "0.0-2.1s",
+        "shot": "S1",
+        "element": "Hark's ear cups behind the tallest check",
+        "defect": "The hook plate says THE BIGGEST CHECK SO FAR HAS EARS, but at 2.1 the cups are only copper slivers behind the check's edges. The ears are not visible until the 4.18 pop, so the first two seconds promise a picture they don't show.",
+        "fix": "Have the cup rims peek above the check's top corners from the first frame, with a small twitch at 1.2s, so the ears read inside the scroll-stop window. The pop at 4.18 then becomes the full reveal."
+      },
+      {
+        "t": "39.5s",
+        "shot": "S5",
+        "element": "frost sparkle on the ? (round 4 change 8)",
+        "defect": "Not visible at 39.4 or 40.3, and no filmstrip covers 39.5, so I can't confirm the fix landed.",
+        "fix": "Hold the sparkle peak for at least 4 frames around 39.6, and have the next evidence build add an action strip centred on 39.5."
+      },
+      {
+        "t": "31.30-31.63s",
+        "shot": "S4",
+        "element": "music-only duck before the pencil slam (round 4 change 9)",
+        "defect": "audio_report.json has no figure for the music-bed duck. The gap at 31.16 reads -29.7 dBFS overall, so I can't confirm the hush from the report.",
+        "fix": "Have dispatch_mix.py write the bed's measured level in that window to audio_report (music_ducks array)."
+      }
+    ],
+    "hard_blockers": [],
+    "strongest_frame": "f035.2 (35.2s, S4): the brass Mafi plate, the clinician's magenta SHE correcting the ribbon's HE (a true-to-source pronoun error, made visual), and Hark watching. It makes 'review is a condition' readable with the sound off, in one picture.",
+    "weakest_stretch": "40.8-45.8s (S6). The closing line lands on a frame where the hero check is still leaning and Hark is parked on top. The yardstick and ALASKA column crowd the right third. The visual payoff is weaker than the S4 and S5 beats before it.",
+    "would_a_stranger_stop": "Probably for 3 to 5 seconds. The googly-eyed check row and the copper-eared puck are odd enough to pause a thumb. The concrete 22-minutes number and the honest 'not measured in Alaska' turn are what carry watch-through. The open would hit harder if the ears were visible in the first second.",
+    "ship": true
+  },
+  "j2": {
+    "judge": 2,
+    "round": 4,
+    "axis_scores": {
+      "Hook & retention": 7.4,
+      "Illustration craft & detail": 7.3,
+      "Motion & animation craft": 7.0,
+      "Composition & staging": 7.0,
+      "Color & grade": 7.3,
+      "Typography & captions": 7.6,
+      "Sound design & mix": 7.3,
+      "VO\u2013illustration sync & entertainment": 7.4,
+      "Accuracy & sourcing": 8.3,
+      "Alaska authenticity & cultural respect": 7.6,
+      "Writing & post quality": 8.2
+    },
+    "weighted_total": 7.43,
+    "math": "(7.4x0.12=0.888) + (7.3x0.16=1.168) + (7.0x0.12=0.840) + (7.0x0.08=0.560) + (7.3x0.08=0.584) + (7.6x0.06=0.456) + (7.3x0.10=0.730) + (7.4x0.08=0.592) + (8.3x0.10=0.830) + (7.6x0.06=0.456) + (8.2x0.04=0.328) = 7.432, rounds to 7.43. Weights sum to 1.00. Bar is rubric.ship_threshold 7.0. No axis moved from my round 3 card: the round 4 fixes are real but small (plate cuts, a sight line, pin moves, a card moved under the dish), and none of them takes an axis across a descriptor step.",
+    "concrete_defects": [
+      {
+        "t": "35.8-37.7s",
+        "shot": "S5",
+        "element": "LIMITED BROADBAND AND SATELLITE CAPACITY / PER THE STATE card on the dish pole",
+        "defect": "The VO never speaks this card. It is up for the whole of 'Neither trial was run in Alaska,' at the same weight as the TRIALS tag, so a viewer watching muted reads two competing ideas, and broadband can look like the reason Alaska is unmeasured. It does clear before 'this practice's' (strip 18, frame 8), so this is a clarity problem, not a framing breach.",
+        "fix": "Keep the wording verbatim (contract) but set the card at about 60% of its current size in the secondary plate style. Let it swing in only after the TRIALS tick settles, at about 36.6s, so the tick has the frame to itself first."
+      },
+      {
+        "t": "40.98-45.3s",
+        "shot": "S6",
+        "element": "Closing frame layout",
+        "defect": "The hero cluster (check, Hark, yardstick, headline) fills y 470-1150. Everything from y 1150 to 1920 is empty cabinet fronts and floor with a stool and a pencil, about 40% of the frame doing nothing on the payoff shot.",
+        "fix": "Lower the counter line by about 250 px and scale the check, Hark and yardstick group to about 115%, so the payoff sits on the vertical centre. Alternatively bring the ALASKA column and TRIALS tick down to eye level with the check."
+      },
+      {
+        "t": "43.8-45.3s",
+        "shot": "S6",
+        "element": "Tail after the last word (43.76s)",
+        "defect": "The 22 tick glow and Hark's rise have already happened, so about 1.5s of the film holds with no new action before the credits.",
+        "fix": "Put one beat on the last word: Hark's cups swivel toward the ALASKA '?' and the '?' pulses once at about 44.0s, then cut to credits."
+      },
+      {
+        "t": "22.5-27.5s",
+        "shot": "S3",
+        "element": "Clinician's hands on the keyboard",
+        "defect": "At keyboard scale the hands read as knotted lumps with no clear fingers (f022.8). The character's finish is behind the WallClock and Hark in the same frame.",
+        "fix": "Swap in the Hand asset used in S4 at desk scale, with three visible finger segments resting on the keys and a 2-frame tap offset between the left and right hands."
+      },
+      {
+        "t": "27.0s",
+        "shot": "S3",
+        "element": "Hark's DRAFT ribbon",
+        "defect": "The ribbon behind Hark is cut off by the yardstick and shows as a ghost 'RAF' fragment between the puck and the stick (f027.0).",
+        "fix": "Either feed the ribbon left out of Hark's slot, clear of the stick, or let it curl down behind the desk edge so no partial watermark letters show."
+      },
+      {
+        "t": "18.1-19.9s",
+        "shot": "S2",
+        "element": "Patient and clinician held poses",
+        "defect": "Most of the 7.6% change in the strip comes from the speech bubble and Hark. The two humans barely shift weight or breathe across the 8 frames.",
+        "fix": "Give the patient a 2s breath cycle (shoulders up 3 px) and one head nod as the bubble lands. Have the clinician lean 4 degrees toward Hark as the ribbon prints."
+      },
+      {
+        "t": "31.1s",
+        "shot": "S4",
+        "element": "Hand gripping the magenta pencil",
+        "defect": "The fist is a cluster of rounded blobs with no readable thumb-over-pencil grip. It is the least finished asset on the best shot.",
+        "fix": "Redraw the grip with the thumb pad over the pencil barrel and the index finger extended along it, rim-lit from screen left to match the key light on the brass plate."
+      }
+    ],
+    "hard_blockers": [],
+    "strongest_frame": "f035.2 (35.2s, S4): the magenta SHE written over the struck HE on Hark's draft ribbon, under the Mafi brass plate and over 'A CLINICIAN HAS TO REVIEW EVERY NOTE'. The pronoun error from the trial, the review condition and the quote land in one physical action, and review reads as a condition, never the cause.",
+    "weakest_stretch": "40.98-45.3s, S6 close: the payoff sits in the upper 60% over an empty floor band, and after the VO ends at 43.76s about 1.5s passes with no new action before the credits.",
+    "would_a_stranger_stop": "Probably, for a second or two. A wall of googly-eyed checks with 'THE BIGGEST CHECK SO FAR HAS EARS', and copper ear trumpets popping out at 4.2s, is an odd enough image to stop a scroll, and the HE to SHE strike at 32s rewards staying. It is not a must-share. The middle (records cabinets, trial plates) is clear rather than gripping.",
+    "ship": true
+  },
+  "j3": {
+    "judge": 3,
+    "round": 4,
+    "axis_scores": {
+      "Hook & retention": 7.0,
+      "Illustration craft & detail": 7.4,
+      "Motion & animation craft": 7.3,
+      "Composition & staging": 7.3,
+      "Color & grade": 7.3,
+      "Typography & captions": 7.5,
+      "Sound design & mix": 7.1,
+      "VO\u2013illustration sync & entertainment": 7.5,
+      "Accuracy & sourcing": 8.4,
+      "Alaska authenticity & cultural respect": 7.5,
+      "Writing & post quality": 8.2
+    },
+    "weighted_total": 7.45,
+    "math": "(7.0x0.12=0.840) + (7.4x0.16=1.184) + (7.3x0.12=0.876) + (7.3x0.08=0.584) + (7.3x0.08=0.584) + (7.5x0.06=0.450) + (7.1x0.10=0.710) + (7.5x0.08=0.600) + (8.4x0.10=0.840) + (7.5x0.06=0.450) + (8.2x0.04=0.328) = 7.446, rounds to 7.45. Weights sum to 1.00. The bar is rubric.ship_threshold 7.0. No axis moved more than 1.0 from my round 3 card. Composition went up 0.1 (7.2 to 7.3) because the film changed: S6 now has a single headline plate, THE BAR FOR THESE EARS, and Hark sits clear above the check (f043.5). My standard did not move.",
+    "concrete_defects": [
+      {
+        "t": "31.1-32.6",
+        "shot": "S4",
+        "element": "the clinician's hand with the magenta pencil",
+        "defect": "The hand is a clenched mitten. The fingers are stacked bands wrapped round the pencil, it has no thumb-index pinch, and the wrist stays rigid through the strike (filmstrip_action_a_clinician_s_hand_with_a_magenta_pe_15). The props in the same frame, the brass plate, ribbon and keyboard, are finished to a higher standard than the hand.",
+        "fix": "Redraw it as a tripod grip, thumb and index pinching the pencil with the other fingers curled under, with form shading on the knuckles. Add a 2 to 3 frame wrist flex: cock back as anticipation, then follow through on the HE strike."
+      },
+      {
+        "t": "18.0-21.8",
+        "shot": "S2",
+        "element": "patient and clinician two-shot",
+        "defect": "The held figures are puppet layers. Their only life is a small head tilt and the speech bubble. The clinician's writing arm and the patient's braced legs stay locked across both strips (filmstrip_a_patient_in_a_knee_brace_seated_on_8, filmstrip_action_the_pale_ash_yardstick_heightchart_s_10), so this is the plainest stretch of the film.",
+        "fix": "Add a torso breath cycle (2 to 3 percent scale on a 1.6 s period, offset per figure). Give the patient one shift of weight onto her good leg and the clinician one small arm settle on 'So what's that worth?'."
+      },
+      {
+        "t": "40.8-45.3",
+        "shot": "S6",
+        "element": "yardstick and ALASKA column against the right check rank",
+        "defect": "The yardstick stands in front of the right rank of checks and slices through three of them. The hatched ALASKA column and its ? crowd the right edge (about x900-975), so the right third reads busy next to the clean hero group on the left (f043.5).",
+        "fix": "Open a gap in the right rank where the stick stands (drop two or three checks), or move the stick and column in to about x780 so there is at least 100 px of clear space before the frame edge."
+      },
+      {
+        "t": "0.0-4.2",
+        "shot": "S1",
+        "element": "Hark's copper ear cups on the tallest check",
+        "defect": "The plate THE BIGGEST CHECK SO FAR HAS EARS is up from about 1.5 s, but the cups only pop at 4.18 s (sfx pop). For the first 2.5 s the line promises ears the picture doesn't show yet, which weakens the scroll-stop (f002.1 shows only the cup tips peeking).",
+        "fix": "Bring a first peek forward to about 1.2 s, with the cups twitching up a few px on 'ears' in the plate read, and keep the full swing-up at 4.18 s as the payoff."
+      },
+      {
+        "t": "25.1-27.5",
+        "shot": "S3",
+        "element": "draft ribbon behind Hark",
+        "defect": "A partial ribbon behind Hark, clipped by the yardstick, shows a stray ghost 'RAFT' (about x760-830, y1020 in f027.0). At phone size it reads as broken text, not a watermark.",
+        "fix": "Either bring the ribbon fully in front of the yardstick so the whole DRAFT watermark reads, or keep it behind Hark entirely so no letters show."
+      },
+      {
+        "t": "39.5",
+        "shot": "S5",
+        "element": "frost-sparkle on the ALASKA column's ?",
+        "defect": "Fix 8 can't be verified. Neither f039.4 nor f040.3 catches the sparkle, and no filmstrip is centred on 39.5 s.",
+        "fix": "No change to the film needed. Add a filmstrip centred on 39.5 s to the evidence pack so the beat can be graded."
+      },
+      {
+        "t": "31.30-31.63",
+        "shot": "S4",
+        "element": "music-only duck before the pencil slam",
+        "defect": "Fix 9 can't be verified. audio_report.json lists no music_ducks entry and gives no level for that window.",
+        "fix": "Have scripts/dispatch_mix.py write the authored music ducks, with their measured bed level, into audio_report.json."
+      }
+    ],
+    "hard_blockers": [],
+    "strongest_frame": "f035.2 (35.2 s, S4): the magenta SHE strikes through the amber HE on the draft ribbon, under the brass Mafi plate, with Hark offering his pencil. The safety condition is a physical edit, it reads muted, and the props are the best-finished in the film.",
+    "weakest_stretch": "18.0-21.8 s, S2 exam-room two-shot: two puppet-rig figures with minimal idle life and a static staging hold under 'listening and drafting the note' and 'So what's that worth?'. Measured change is only 7.6 percent (filmstrip_a_patient_in_a_knee_brace_seated_on_8).",
+    "would_a_stranger_stop": "Probably, for a beat. A wall of googly-eyed checks with a plate saying the biggest one has ears is an odd enough image to stop a thumb. The cups showing up late at 4.2 s costs some of that, and the film holds on the wedge, the HE to SHE edit and the snowy yardstick rather than on its characters.",
+    "ship": true
+  },
+  "named_open_defects": [
+    "j1 43.5s S6: The tall check still leans about 6 degrees to the left at 43.5 and only comes upright by 45.3. Hark sits on its top edge like a hat, with no contact shadow where the puck meets the paper, and the right-hand checks are cut off behind the yardstick. The payoff frame reads as stacked props, not a held hero.",
+    "j1 18.7s S2: The characters lag the props in finish. The patient's knee brace is drawn as grey robotic leg segments with no strap or padding cues. The clinician's sweater is one gradient with no fold or rim light. Their arms are untapered tubes next to a Hark and exam table that carry full key, fill and rim shading.",
+    "j1 39.4s S5: The state outline lies on the ground as a flat lilac shadow with the yardstick planted through the middle of it, so on a phone it reads as a puddle. The hatched ALASKA column floats against the trees with no base or contact shadow, so it is not standing anywhere.",
+    "j1 35.2s S4: From top to bottom the frame stacks the BrassPlate, the SHE correction, the ribbon's HE, the A CLINICIAN HAS TO REVIEW EVERY NOTE plate and then the caption: five type layers in 900 px with similar weight. The review plate and the caption say the same thing back to back.",
+    "j1 0.0-2.1s S1: The hook plate says THE BIGGEST CHECK SO FAR HAS EARS, but at 2.1 the cups are only copper slivers behind the check's edges. The ears are not visible until the 4.18 pop, so the first two seconds promise a picture they don't show.",
+    "j1 39.5s S5: Not visible at 39.4 or 40.3, and no filmstrip covers 39.5, so I can't confirm the fix landed.",
+    "j1 31.30-31.63s S4: audio_report.json has no figure for the music-bed duck. The gap at 31.16 reads -29.7 dBFS overall, so I can't confirm the hush from the report.",
+    "j2 35.8-37.7s S5: The VO never speaks this card. It is up for the whole of 'Neither trial was run in Alaska,' at the same weight as the TRIALS tag, so a viewer watching muted reads two competing ideas, and broadband can look like the reason Alaska is unmeasured. It does clear before 'this practice's' (strip 18, frame 8), so this is a clarity problem, not a framing breach.",
+    "j2 40.98-45.3s S6: The hero cluster (check, Hark, yardstick, headline) fills y 470-1150. Everything from y 1150 to 1920 is empty cabinet fronts and floor with a stool and a pencil, about 40% of the frame doing nothing on the payoff shot.",
+    "j2 43.8-45.3s S6: The 22 tick glow and Hark's rise have already happened, so about 1.5s of the film holds with no new action before the credits.",
+    "j2 22.5-27.5s S3: At keyboard scale the hands read as knotted lumps with no clear fingers (f022.8). The character's finish is behind the WallClock and Hark in the same frame.",
+    "j2 27.0s S3: The ribbon behind Hark is cut off by the yardstick and shows as a ghost 'RAF' fragment between the puck and the stick (f027.0).",
+    "j2 18.1-19.9s S2: Most of the 7.6% change in the strip comes from the speech bubble and Hark. The two humans barely shift weight or breathe across the 8 frames.",
+    "j2 31.1s S4: The fist is a cluster of rounded blobs with no readable thumb-over-pencil grip. It is the least finished asset on the best shot.",
+    "j3 31.1-32.6 S4: The hand is a clenched mitten. The fingers are stacked bands wrapped round the pencil, it has no thumb-index pinch, and the wrist stays rigid through the strike (filmstrip_action_a_clinician_s_hand_with_a_magenta_pe_15). The props in the same frame, the brass plate, ribbon and keyboard, are finished to a higher standard than the hand.",
+    "j3 18.0-21.8 S2: The held figures are puppet layers. Their only life is a small head tilt and the speech bubble. The clinician's writing arm and the patient's braced legs stay locked across both strips (filmstrip_a_patient_in_a_knee_brace_seated_on_8, filmstrip_action_the_pale_ash_yardstick_heightchart_s_10), so this is the plainest stretch of the film.",
+    "j3 40.8-45.3 S6: The yardstick stands in front of the right rank of checks and slices through three of them. The hatched ALASKA column and its ? crowd the right edge (about x900-975), so the right third reads busy next to the clean hero group on the left (f043.5).",
+    "j3 0.0-4.2 S1: The plate THE BIGGEST CHECK SO FAR HAS EARS is up from about 1.5 s, but the cups only pop at 4.18 s (sfx pop). For the first 2.5 s the line promises ears the picture doesn't show yet, which weakens the scroll-stop (f002.1 shows only the cup tips peeking).",
+    "j3 25.1-27.5 S3: A partial ribbon behind Hark, clipped by the yardstick, shows a stray ghost 'RAFT' (about x760-830, y1020 in f027.0). At phone size it reads as broken text, not a watermark.",
+    "j3 39.5 S5: Fix 8 can't be verified. Neither f039.4 nor f040.3 catches the sparkle, and no filmstrip is centred on 39.5 s.",
+    "j3 31.30-31.63 S4: Fix 9 can't be verified. audio_report.json lists no music_ducks entry and gives no level for that window."
+  ],
+  "round": 4,
+  "editor_verdict": "ship",
+  "flow_ship": true
+}

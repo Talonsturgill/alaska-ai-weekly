@@ -1,0 +1,56 @@
+{
+ "criteria": [
+  {
+   "name": "Hook / scroll-stop",
+   "score": 8.6,
+   "weight": 0.2,
+   "reason": "The first 140 characters are '$1.6 million, Alaska's biggest Year 2 rural health award yet, comes with an unmeasured AI scribe.' (about 97 chars) plus 'The size of the check proves nothing.' That now follows the hook pattern. The number comes first, then the stall ('unmeasured'), then the AI stake, and line 2 opens on a flat take inside the fold. The superlative is sourced (c2, the largest of the first 34) and 'yet' keeps it honest while more awards are due (c13). 'Comes with' follows the editor's rule that the award comes with the scribe, not that the money buys it. It's a clear step up from round 1's 'comes with ears' riddle. It still falls short of the 9.2 anchor because 'unmeasured' is close to a tautology for a tool that isn't installed yet, so the stake reads a little obvious. A skeptical reader can think 'of course it isn't measured yet' and keep scrolling.",
+   "raise_it": "Make the stake about a promise with no yardstick rather than a result nobody has yet. Line 1 could read '$1.6 million, Alaska's biggest Year 2 rural health award yet, comes with an AI scribe and no promised number of minutes saved.' Keep line 2 as written. Check this against the awards file transcription first, and if the file is silent on a target, phrase it as 'no published target' only if c4 supports that. Otherwise keep the current line."
+  },
+  {
+   "name": "Point of view / take",
+   "score": 8.6,
+   "weight": 0.18,
+   "reason": "The thesis now lands on line 2 ('The size of the check proves nothing. About 22 minutes a day less on notes is the bar the scribe has to clear.'), the body argues it, and the end turns it into a rule ('Any scribe in a rural health project should report its own minutes against that bar.'). It's flat, prescriptive and arguable, with no 'my read' framing. Cutting 'So what's a scribe worth?' removed the explainer stretch. It stays below 9 because the position is safe. Hardly anyone will argue that a scribe should not be measured, so the post invites agreement more than argument. The 9.2 anchor's 'neither hype nor dismissal' carries more friction.",
+   "raise_it": "Sharpen the closing rule so it says who carries the burden, for example 'Any scribe in a rural health project should report its own minutes against that bar, in public, before the next round is awarded.' Use this only if it stays a recommendation and implies nothing about state policy (c13 confirms more rounds are coming)."
+  },
+  {
+   "name": "Substance & specificity",
+   "score": 8.4,
+   "weight": 0.16,
+   "reason": "Every figure is specific and traceable. It has December 22nd, the preliminary $1,606,300, the largest of the first 34 and about $12.2 million (c1, c2, c9). It describes the legacy-to-cloud move and keeps the AI on the scribe (c4). It uses both randomized trials with their places, about 22 minutes (e1), 'occasionally' for the errors (e5), the verbatim Mafi quote (e6) and the review condition (e8). 'Neither trial was run in Alaska' is honest about limits. 'The bar applies to more than one scribe' now ties the second award to the thesis. The post is still thin on Alaska texture. Nothing says why minutes on notes count in an Alaska practice. The verified rural-connectivity condition (e15) and the earlier Alaska scribe history (e9, e10) are left unused, so the post could almost be about any state.",
+   "raise_it": "After 'Neither trial was run in Alaska.' add one verified Alaska condition with no new number, for example 'And a cloud scribe in Alaska has to work over what the state's own technology session called limited broadband and satellite capacity.' (e15, framed as a condition, never tied to OrthoAlaska's system)."
+  },
+  {
+   "name": "Readability & restraint",
+   "score": 8.4,
+   "weight": 0.12,
+   "reason": "Short paragraphs, generous whitespace, no bold, emoji or bullets, and it scans in one thumb-scroll. Round 1's 'So' tic and the clunky 'The scribe is the AI part.' are fixed. What holds it back is 'bar', which appears five times (lines 2, 8, 16, 18 and the 'clears' echo in the CTA), so it starts to sound like a refrain. Paragraph 16 is also a bit stiff. 'OrthoAlaska's isn't the only award in the round that names ambient AI scribes, per the same file.' puts the attribution at the tail, and 'The bar applies to more than one scribe.' then restates it.",
+   "raise_it": "Merge lines 16 and 18 into one paragraph, 'Per the same file, OrthoAlaska's isn't the only award in the round that names ambient AI scribes. Each of them should report its own minutes against that bar.' That cuts one 'bar' and one standalone line."
+  },
+  {
+   "name": "Engagement design (CTA + comment-bait)",
+   "score": 8.4,
+   "weight": 0.12,
+   "reason": "'A year in, what should an Alaska clinic have to publish to prove its AI scribe clears about 22 minutes a day, and who should check it?' is specific and tied to the take, and its two parts invite replies of several sentences, which is round 1's raise_it applied. But the line just before it ('should report its own minutes against that bar') already answers the first half, so the open question is only 'who should check it'. 'Clears about 22 minutes a day' is also slightly awkward next to 'less on notes'.",
+   "raise_it": "Close the loop so both halves stay open, for example 'A year in, what should count as proof that an Alaska clinic's AI scribe saved about 22 minutes a day, and who should be the one to check it?'. Also soften line 18 so it states the duty without naming the metric again."
+  },
+  {
+   "name": "Brand voice & accuracy",
+   "score": 8.8,
+   "weight": 0.12,
+   "reason": "Every number is on screen in the film ($1.6 million, $1,606,300, 34, about $12.2 million, about 22 minutes a day). The Mafi quote is word for word in straight double quotes. It names no vendor and has no headcount, no cap and no claim that OrthoAlaska promised review (e8 stays a general condition). There's no first person, colon, semicolon, dash or curly quote. It uses contractions, the date is ordinal without the year, and none of the banned words appear. The new 'That's real time back for a clinician, and it's worth measuring in Alaska.' gives the credit-what-works-first balance the round 1 card asked for. 'Neither trial was run in Alaska' is honest about limits. The award is never called a fact beyond the file's own data beyond 'preliminary' (labeled). The one soft spot is that 'per the state's awards file' attaches to the 'largest' claim but not to the $12.2 million total in the next sentence. That's fine in context but loose.",
+   "raise_it": "Attach the label to the total as well, 'So far the round totals about $12.2 million, per the same file.' (c1). Otherwise leave the voice alone."
+  },
+  {
+   "name": "Hashtag craft",
+   "score": 8.6,
+   "weight": 0.1,
+   "reason": "#ArtificialIntelligence #Alaska #RuralHealth #AmbientAI #ClinicalDocumentation. Five tags at the end, all true to this post, and the round 1 overlap (#HealthCare plus #HealthIT) is gone. The mix is close to the descriptor's shape. #RuralHealth is mid-tier and #AmbientAI and #ClinicalDocumentation are niche tags that name the actual subject. It carries two broad tags where the descriptor asks for one, so it's slightly top-heavy.",
+   "raise_it": "Keep it as is, or swap #ArtificialIntelligence for #HealthcareAI so there's one broad tag (#Alaska), one or two mid (#RuralHealth, #HealthcareAI) and two niche (#AmbientAI, #ClinicalDocumentation)."
+  }
+ ],
+ "hard_fails": [],
+ "total": 8.54,
+ "summary": "(8.6x0.20)+(8.6x0.18)+(8.4x0.16)+(8.4x0.12)+(8.4x0.12)+(8.8x0.12)+(8.6x0.10) = 1.72+1.548+1.344+1.008+1.008+1.056+0.86 = 8.54. That clears the 8.5 bar with no hard fails, up from 8.06 because the hook now follows the number-stall-stake pattern, the take sits in the fold and the hashtags name the subject. The biggest remaining lever is Substance: one verified Alaska condition (e15, limited broadband and satellite capacity, as a condition for a cloud scribe) would tie the bar to Alaska rather than any state."
+}

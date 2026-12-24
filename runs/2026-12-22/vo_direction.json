@@ -1,0 +1,103 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: warm, natural, conversational, a fair-minded mixed register. Credit the Alaska award and what the scribe can do first, then hold it to an honest yardstick. A half-smile on the ears, never sour, never hype. Pace: brisk, verbatim Pace paragraph. Arc: bright curious hook, even setup, a lift on the scribe, a light open question, a confident measured number, a careful honest turn, a level unknown, then the warm certain callback button.",
+ "style_prompt": "Style: Warm, natural and conversational, a fair-minded mixed register with a quiet half-smile. Open bright and curious on the ears, settle even for the money and the record system, lift with gentle delight when the ears turn out to be an AI scribe. Ask \"So what's that worth?\" lightly, like a real question to a friend. Give the trial result confident and clear. Turn careful and plain on the errors, then stay honest and level on what no trial tested, matter-of-fact, never ominous. Land the last line warm and certain, a callback to the opening ears, never smug.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {},
+ "lines": [
+  {
+   "idx": 0,
+   "text": "The biggest check so far in Alaska's Year two rural health awards [curious] comes with ears.",
+   "intent": "hook",
+   "emphasis": "ears",
+   "energy": 4,
+   "tags": [
+    "[curious]"
+   ],
+   "pause_before": false,
+   "why": "The odd word ears is the pull, so a curious lift right before it makes the viewer lean in and plants the callback."
+  },
+  {
+   "idx": 1,
+   "text": "The state health department awarded OrthoAlaska a preliminary one point six million dollars.",
+   "intent": "stat",
+   "emphasis": "million",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Settle a step down from the hook and land the figure cleanly, credit first, no drama."
+  },
+  {
+   "idx": 2,
+   "text": "It moves the practice to a cloud record system.",
+   "intent": "setup",
+   "emphasis": "cloud",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Plain context, the lowest point of the opening, so the scribe reveal has room to rise."
+  },
+  {
+   "idx": 3,
+   "text": "The ears are its AI scribe, listening and drafting the note.",
+   "intent": "reveal",
+   "emphasis": "scribe",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Pays off the hook with a half-smile lift, the energy jump from the setup is the reveal."
+  },
+  {
+   "idx": 4,
+   "text": "So what's that worth?",
+   "intent": "hook",
+   "emphasis": "worth",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "A light, genuine question to the listener, softer than the reveal, then the board's half second of silence."
+  },
+  {
+   "idx": 5,
+   "text": "One randomized trial found clinicians spent about twenty two minutes a day less on notes.",
+   "intent": "stat",
+   "emphasis": "minutes",
+   "energy": 4,
+   "tags": [],
+   "pause_before": 0.5,
+   "why": "The proof fact answers the question, so it comes in confident and lets twenty two minutes land as the yardstick."
+  },
+  {
+   "idx": 6,
+   "text": "Another trial found AI notes occasionally wrong, [short pause] so a clinician must review every note before charting.",
+   "intent": "stakes",
+   "emphasis": "every",
+   "energy": 3,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The careful turn, a step down and plainer, with the pencil hush after wrong so the safety condition reads as calm fact."
+  },
+  {
+   "idx": 7,
+   "text": "Neither trial was run in Alaska, so this practice's number isn't measured yet.",
+   "intent": "stakes",
+   "emphasis": "yet",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Honest and level, the quietest line, leaning on yet so it reads as open, never ominous."
+  },
+  {
+   "idx": 8,
+   "text": "About twenty two minutes a day is the bar for these ears.",
+   "intent": "button",
+   "emphasis": "bar",
+   "energy": 4,
+   "tags": [],
+   "pause_before": 0.6,
+   "why": "After the hold, rise warm and certain from the level line, repeat the number cleanly and close the loop on ears, no smugness."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, a fair-minded mixed register with a quiet half-smile. Open bright and curious on the ears, settle even for the money and the record system, lift with gentle delight when the ears turn out to be an AI scribe. Ask \"So what's that worth?\" lightly, like a real question to a friend. Give the trial result confident and clear. Turn careful and plain on the errors, then stay honest and level on what no trial tested, matter-of-fact, never ominous. Land the last line warm and certain, a callback to the opening ears, never smug.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nThe biggest check so far in Alaska's Year two rural health awards [curious] comes with ears.\nThe state health department awarded OrthoAlaska a preliminary one point six million dollars.\nIt moves the practice to a cloud record system.\nThe ears are its AI scribe, listening and drafting the note.\nSo what's that worth?\nOne randomized trial found clinicians spent about twenty two minutes a day less on notes.\nAnother trial found AI notes occasionally wrong, [short pause] so a clinician must review every note before charting.\nNeither trial was run in Alaska, so this practice's number isn't measured yet.\nAbout twenty two minutes a day is the bar for these ears."
+}

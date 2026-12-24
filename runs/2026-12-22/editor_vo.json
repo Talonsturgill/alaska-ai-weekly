@@ -1,0 +1,11 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "c2": "The framing 'say a new record system with an AI scribe' is said another way in lines 3 and 4 ('a cloud record system' and 'its AI scribe'). Those lines cite c4, which carries the same requirement. The system is never called AI, and 'moves the practice to' carries 'new'. The requirement to label the amount preliminary is carried word for word in line 2 ('a preliminary one point six million dollars').",
+  "c4": "'a new record system with an AI scribe' is said as 'a cloud record system' (line 3) plus 'its AI scribe' (line 4). The scribe stays inside the system, and the system is never called AI. No vendor is named.",
+  "e6": "No line quotes Dr. Mafi or attributes words to him, so 'use his words exactly' doesn't apply to the VO. Line 7's 'a clinician must review every note' carries active oversight, not passive acceptance, and the exact quote belongs on screen."
+ },
+ "script_sha256": "c7b3dae5557c59b5781240a2a85db3f0ac26dc7706650c9297d10a747db44da3",
+ "claims_sha256": "7547ad2543c97228f57a31c8ee1624f46f82c46c196a0ab030170638e7c8a44c"
+}

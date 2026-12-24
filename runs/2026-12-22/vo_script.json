@@ -1,0 +1,88 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "The biggest check so far in Alaska's Year two rural health awards comes with ears.",
+      "claims": [
+        "c1",
+        "c2",
+        "c13"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "The state health department awarded OrthoAlaska a preliminary one point six million dollars.",
+      "claims": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "It moves the practice to a cloud record system.",
+      "claims": [
+        "c4"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "The ears are its AI scribe, listening and drafting the note.",
+      "claims": [
+        "c4",
+        "e3"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "So what's that worth?",
+      "claims": []
+    },
+    {
+      "idx": 5,
+      "text": "One randomized trial found clinicians spent about twenty two minutes a day less on notes.",
+      "claims": [
+        "e1"
+      ],
+      "pause_before": 0.5
+    },
+    {
+      "idx": 6,
+      "text": "Another trial found AI notes occasionally wrong, so a clinician must review every note before charting.",
+      "claims": [
+        "e5",
+        "e8",
+        "e6"
+      ],
+      "pause_marks": [
+        {
+          "after": "wrong,",
+          "s": 0.3
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "Neither trial was run in Alaska, so this practice's number isn't measured yet.",
+      "claims": [
+        "e1",
+        "e4"
+      ]
+    },
+    {
+      "idx": 8,
+      "text": "About twenty two minutes a day is the bar for these ears.",
+      "claims": [
+        "e1"
+      ],
+      "pause_before": 0.6
+    }
+  ],
+  "caption_fixups": {
+    "one point six million dollars": "$1.6 million",
+    "twenty two minutes": "22 minutes",
+    "twenty two": "22",
+    "Year two": "Year 2"
+  },
+  "caption_quotes": [],
+  "pause_note": "Gate 0B/0C round 1: hold about 0.5 s of silence after 'So what's that worth?', about 0.3 s at the comma after 'wrong,' (the pencil hush, audio_arc silence_at), and 0.3 to 0.4 s before 'About twenty two minutes'. The vo plan marks these as [short pause] tags mid-line, never line-initial. Gate 0B round 2: the hold before 'About twenty two minutes' is 0.6 s, so the frost-band plate THIS PRACTICE · NOT YET MEASURED holds at least 3 s real."
+}

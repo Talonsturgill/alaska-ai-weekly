@@ -103,7 +103,7 @@ export type Emotion = 'neutral' | 'angry' | 'worried' | 'shock' | 'smug';
 // Everyday Alaskan gear (deliberately NOT the fur-ruff parka, which reads as
 // Inupiat/Inuit-coded; the crowd must read as generic residents). 'parka' is kept
 // for legacy scenes but new crowds use puffer/flannel/vest + varied headgear.
-export type Outfit = 'parka' | 'suit' | 'worker' | 'puffer' | 'flannel' | 'vest' | 'referee' | 'nomex' | 'overwhite';
+export type Outfit = 'parka' | 'suit' | 'worker' | 'puffer' | 'flannel' | 'vest' | 'referee' | 'nomex' | 'overwhite' | 'scrubs';
 export type Headgear = 'bare' | 'beanie' | 'cap' | 'trapper' | 'hood' | 'hardhat';
 
 export interface CharacterProps {
@@ -148,6 +148,10 @@ export interface CharacterProps {
    *  for 6.6s, which is a pose wearing a gesture's clothes. Defaults to 1 so every
    *  existing call site keeps the pose it was composed with. */
   gesture?: number;
+  /** 'point' only: degrees the pointing arm's aim is raised at full reach (default 0, every existing call keeps its
+      shape). Added 2026-12-24 (Ep1222 S3): the fixed downward aim ended on a prop beside the figure, not the target
+      above and to the right of it. Scales with the reach, so the wind-up still starts tucked. */
+  aim?: number;
   /** per-figure multiplier on the idle weight-shift/sway amplitude (default 1). Lets a specific
       scene widen ONLY that figure's sway when a large camera move (e.g. S5's truck-pan) visually
       dominates the default-amplitude idle, without touching the shared idle system for every other
@@ -185,6 +189,9 @@ const OUTFITS: Record<Outfit, {main: string; shade: string; trim: string; pants:
   // winter overwhites (2026-12-06, "What Reaches the Soldier"): a generic snow-camouflage shell over
   // olive webbing, for soldiers in Arctic snow. No insignia, no weapon; pair with headgear 'hood'.
   overwhite: {main: '#eef0f2', shade: '#c4ccd6', trim: '#5b6340', pants: '#dde2e8'},
+  // clinic scrubs (2026-12-22, "The Bar for These Ears"): a darker periwinkle top and trousers so a clinician
+  // never vanishes into a #9AA6D6 clinic wall. No badge, no logo, no name.
+  scrubs: {main: '#5C6AA8', shade: '#465390', trim: '#DDE3F7', pants: '#4E5B98'},
 };
 
 export const Character: React.FC<CharacterProps> = ({
@@ -207,6 +214,7 @@ export const Character: React.FC<CharacterProps> = ({
   glasses = false,
   idleGain = 1,
   gesture = 1,
+  aim = 0,
   trim,
   lightWrap = 1,
   look = 0,
@@ -743,7 +751,7 @@ export const Character: React.FC<CharacterProps> = ({
           // held gesture actually adjusts: the shoulder holds the aim and the forearm and
           // hand make the small corrections, so putting the fast motion here buys visible
           // fingertip travel without the whole arm swinging.
-          const upDeg = 14 + 52 * ext;
+          const upDeg = 14 + 52 * ext + aim * Math.max(0, Math.min(1.2, ext));
           const foreDeg = 64 - 51 * ext
             + live * (1.6 * Math.sin(T * RATE(2.6) + ph * 2.4)
                       + 1.0 * Math.sin(T * RATE(1.15) + ph * 4.7));
@@ -887,9 +895,16 @@ export const Character: React.FC<CharacterProps> = ({
                   reads as a tube laid over the jacket rather than an arm coming out of it.
                   A judge described exactly that on the mayor. */}
               <circle cx={46} cy={258} r={19} fill={c.main} stroke={INK} strokeWidth={5} />
-              <path d={`M46,258 q26,-70 ${12 + 2 * Math.sin(f / 10)},-140`} fill="none" stroke={INK} strokeWidth={34} strokeLinecap="round" />
-              <path d={`M46,258 q26,-70 ${12 + 2 * Math.sin(f / 10)},-140`} fill="none" stroke={c.main} strokeWidth={22} strokeLinecap="round" />
-              {hand(58 + 2 * Math.sin(f / 10), 118, 180)}
+              {/* TWO BONES, NOT ONE TUBE (2026-12-22 panel round 1: "a single tube ending in a mitten
+                  stump, no shoulder joint"). The raised arm is now solved by armChain like every other
+                  gesture arm: upper arm out and up from the shoulder, a real elbow, forearm back over
+                  the head, drawn by sleeve() with its lit edge, core shadow and elbow crease, and the
+                  hand placed ON the solved wrist. The wrist lands at about (58, 128), so the published
+                  prop anchor near (58, 118) holds. */}
+              {(() => {
+                const rc = armChain(46, 258, 150 + 1.5 * Math.sin(f / 10), 53, 78, 68);
+                return <g>{sleeve(rc, c.main)}{hand(rc.wx, rc.wy, -rc.wristDeg, 15.5)}</g>;
+              })()}
             </g>
           </g>
         );
