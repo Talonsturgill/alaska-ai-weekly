@@ -1,5 +1,5 @@
 {
- "run_date": "2026-12-24",
+ "run_date": "2026-12-22",
  "story_id": "rhtp-y2-orthoalaska-ambient-scribe",
  "fact_check_verdict": "PASS_WITH_LABELS. The spine holds on two sources: the DOH awards file (I fetched it but couldn't parse it, so figures come from the runner's transcription) and ADN. ADN independently gives 34 projects, $12 million, an average of about $357,000 (12,151,966.91 / 34 = 357,410.79) and $1.6 million to an Anchorage orthopedic provider. The OrthoAlaska name, the summary wording and the exact cents must be attributed to the state's awards file. Evidence: The evidence and the Alaska context hold up after I re-fetched every source, but the NEJM DOI pages returned 403 (so the studies are cited from PMC and institutional releases), SEARHC has no primary page, and several figures need labels. Framing: the AI is the ambient scribe inside a record migration, never the whole system.",
  "validator": [
