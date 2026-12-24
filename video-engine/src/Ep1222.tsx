@@ -395,11 +395,11 @@ const BinFloor: React.FC<{f: number; fill: number}> = ({f, fill}) => (
   <g>
     <rect x={-60} y={FY - 4} width={1200} height={520} fill="#4A2F50" />
     <line x1={-60} y1={FY + 40} x2={1140} y2={FY + 40} stroke={INK} strokeWidth={2} opacity={0.5} />
-    <rect x={40} y={1326} width={780} height={300} fill="#7F8BC4" stroke={INK} strokeWidth={4} />
+    <rect data-band="ok" x={40} y={1326} width={780} height={300} fill="#7F8BC4" stroke={INK} strokeWidth={4} />
     {[0, 1].map((i) => (
       <g key={i}>
-        <rect x={70 + i * 380} y={1350} width={340} height={110} rx={6} fill="#8E9AD0" stroke={INK} strokeWidth={3} />
-        <rect x={200 + i * 380} y={1396} width={80} height={16} rx={6} fill={EXAM.steel} stroke={INK} strokeWidth={2.5} />
+        <rect data-band="ok" x={70 + i * 380} y={1350} width={340} height={110} rx={6} fill="#8E9AD0" stroke={INK} strokeWidth={3} />
+        <rect data-band="ok" x={200 + i * 380} y={1396} width={80} height={16} rx={6} fill={EXAM.steel} stroke={INK} strokeWidth={2.5} />
       </g>
     ))}
     <ContactShadow cx={430} cy={1630} rx={420} ry={14} opacity={0.4} />
@@ -469,15 +469,9 @@ const TracksFloor: React.FC<{f: number; walk: number}> = ({f, walk}) => (
         </g>
       );
     })}
-    {[{x: -10, y: 1960, s: 1.3, r: 20}, {x: 1090, y: 1960, s: 1.5, r: -18}].map((b, i) => (
-      <g key={i} transform={`translate(${b.x} ${b.y}) rotate(${b.r + 1.5 * Math.sin(f / 18 + i)}) scale(${b.s})`}>
-        {[0, 1, 2, 3, 4].map((j) => (
-          <path key={j} d={`M 0 ${-j * 60} l ${(i ? -1 : 1) * (90 - j * 12)} -30 l ${(i ? 1 : -1) * 20} 26 Z`} fill={C.spruce} stroke={INK} strokeWidth={2.5} />
-        ))}
-        <line x1={0} y1={0} x2={0} y2={-300} stroke="#3A3040" strokeWidth={8} />
-        {[0, 1, 2].map((j) => <ellipse key={j} cx={(i ? -1 : 1) * (40 + j * 10)} cy={-40 - j * 70} rx={34} ry={8} fill={C.snow} stroke={INK} strokeWidth={2} />)}
-      </g>
-    ))}
+    {/* two near spruces cut by the frame corners, a foreground plane */}
+    <Spruce x={-30} y={2010} h={560} seed={11} tone="#3E4A5C" />
+    <Spruce x={1110} y={2030} h={640} seed={12} tone="#3E4A5C" />
   </g>
 );
 
@@ -575,7 +569,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <Plate x={540} y={1240} size={32} text="LEGACY RECORDS · CLOUD RECORD SYSTEM" p={plateSeq(f, T, 1)} />
         <Plate x={540} y={1240} size={32} text="AMBIENT SCRIBE · THE AI PART" displayLines={['LEGACY RECORDS · CLOUD · AMBIENT SCRIBE', 'THE SCRIBE IS THE AI PART']} p={plateSeq(f, T, 2)} rule={C.amber} />
         <g opacity={ease(f, k9, 8) * (1 - ease(f, k10 + 20, 10))}>
-          <Plate x={790} y={780} size={20} text="IN A TRIAL · PATIENTS TOLD · COULD DECLINE" displayLines={['IN A TRIAL · PATIENTS TOLD', 'COULD DECLINE · 22 DECLINED']} p={1} />
+          <Plate x={800} y={650} size={20} text="IN A TRIAL · PATIENTS TOLD · COULD DECLINE" displayLines={['IN A TRIAL · PATIENTS TOLD', 'COULD DECLINE · 22 DECLINED']} p={1} />
         </g>
         <Plate x={420} y={560} size={32} text="LISTENS · DRAFTS THE NOTE" p={plateSeq(f, T, 3)} />
         <Plate x={380} y={600} size={34} text="SO WHAT'S IT WORTH?" p={plateSeq(f, T, 4)} />
@@ -886,8 +880,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const inCredits = f >= p.dur;
   return (
     <Frame p={p} cam={cam} bg={C.wall} overlay={<>
-        <Plate x={540} y={520} size={32} text="ABOUT 22 MIN · A DAY LESS ON NOTES" p={plateSeq(f, T, 0) * ease(f, 6, 8)} rule={C.lime} />
-        <Plate x={540} y={520} size={40} text="THE BAR FOR THESE EARS" p={plateSeq(f, T, 1) * (inCredits ? 0 : 1)} />
+        <Plate x={470} y={520} size={32} text="ABOUT 22 MIN · A DAY LESS ON NOTES" p={plateSeq(f, T, 0) * ease(f, 6, 8)} rule={C.lime} />
+        <Plate x={480} y={520} size={40} text="THE BAR FOR THESE EARS" p={plateSeq(f, T, 1) * (inCredits ? 0 : 1)} />
       </>}>
       <SVG>
         <ExamRoomBG f={f} window="side" counterY={1080} id="s6room" />
