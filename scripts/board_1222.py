@@ -27,7 +27,7 @@ B = [
   "riffle in a row and the tallest one rockets up above the rest on a rising whoosh with a squash and settle as the headline plate sits burned in and a floor plate slides in under the ranks",
   "proud", "34 AWARDS · $12,151,966.91",
   "the shorter checks lean back to look up at the tall one", ""),
- (3, 0, W("comes"), "boing", "two copper ear cups (" + HARK + ")",
+ (3, 0, W("awards"), "boing", "two copper ear cups (" + HARK + ")",
   "pop up from behind the tallest check on springy stalks, clearing its top edge (y660) by about 80 px, the cup tops never above y575 even at full overshoot so they stay clear of the headline, while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears",
   "curious", "COMES WITH EARS", "the tallest check shivers and glances back at the ears", ""),
  (4, 1, 0.0, "whoosh", "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp)",
@@ -80,15 +80,15 @@ B = [
   "embarrassed", "A CLINICIAN REVIEWS EVERY NOTE",
   "Hark hides his eyes behind his pencil arm and his inner ear bells flush a hot copper-rose glow",
   "rehook: the clinician's pencil strikes the scribe's wrong word before it reaches the chart"),
- (18, 6, W("read"), "clank", "a brass attribution plate (BrassPlate)",
-  "drops onto the counter beside the drawer at x300 to 700, engraved large with the six-word quote and a smaller credit line underneath for the internist's name, and holds while the corrected note slides in, the drawer shutting on the word charted as the lit lime 22 tick on the yardstick standing by the window glows at the upper frame edge",
+ (18, 6, W("review"), "clank", "a brass attribution plate (BrassPlate)",
+  "drops onto the counter beside the drawer at x300 to 700, engraved large with the six-word quote and a smaller credit line underneath for the internist's name, and holds while the corrected note slides in, the drawer shutting on the word charting as the lit lime 22 tick on the yardstick standing by the window glows at the upper frame edge",
   "firm", "ACTIVE PHYSICIAN OVERSIGHT · NOT PASSIVE ACCEPTANCE · DR. JOHN MAFI, UCLA HEALTH INTERNIST",
   "the drawer settles, Hark straightens up and offers his pencil", ""),
  (19, 7, 0.0, "swoosh", "the lit lime 22 tick on " + YARD,
   "fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left",
-  "awed", "NO TRIAL IN ORTHOPEDICS OR ALASKA",
-  "a small knee-bone stamp thumps into the snow beside the outline and Hark, tiny and passive at the foot of the stick, only looks up", ""),
- (20, 7, W("orthopedics"), "ping", "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them",
+  "awed", "NEITHER TRIAL RAN IN ALASKA",
+  "two small blank trial pins thump into the snow far outside the outline's edge, neither inside Alaska, and Hark, tiny and passive at the foot of the stick, only looks up", ""),
+ (20, 7, W("run"), "ping", "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them",
   "turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds",
   "uneasy", "LIMITED BROADBAND AND SATELLITE CAPACITY · PER THE STATE",
   "the card swings once and is off the pole by the comma after Alaska, before this practice is named", ""),
@@ -121,7 +121,7 @@ S = [
  (4, 6, "macro-closeup", "close", "high", "chart-drawer-counter", "macro-closeup", "centered-hero-lowerthird", "vertical-descent", "data-as-subject", "match-cut", "match", "The pencil has the last word",
   "Match-action from the clinician's lifted hand, which opens the shot hovering at the top edge with the pencil. Looking down on the counter, the draft ribbon's amber HE slides toward the chart drawer, the magenta pencil slams down, strikes HE and writes SHE while Hark hides, and the Mafi brass plate lands and holds as the lit tick glows at the upper frame edge"),
  (5, 7, "wide-establish", "extreme-wide", "eye", "snowfield-yardstick", "eye-level-immersive", "stacked-layers", "pull-out", "landscape-as-subject", "carried-element", "carry", "Not yet measured",
-  "Cut on the lit lime tick: S5 opens close on it outside, the yardstick already planted in snow, and pulls back to reveal an Alaska outline pressed into the drift beside a knee stamp, the clinic window small at lower right, a far dish on the ridge upper left whose broadband card clears before the practice is named, and a frost band straddling the tick"),
+  "Cut on the lit lime tick: S5 opens close on it outside, the yardstick already planted in snow, and pulls back to reveal an Alaska outline pressed into the drift with two trial pins far outside its edge, the clinic window small at lower right, a far dish on the ridge upper left whose broadband card clears before the practice is named, and a frost band straddling the tick"),
  (6, 8, "data-panel", "medium", "eye", "exam-counter-checks", "eye-level-immersive", "grid-modular", "vertical-rise", "multiplicity-swarm", "graphic-match", "match", "The bar for these ears",
   "Back inside on the frame-one counter, every check turned blank: Hark rises from behind the tallest check, his copper ears level with the lit 22 tick on the yardstick, and they swivel to it and hold"),
 ]
@@ -139,7 +139,7 @@ HERO = {
  2: ("door tag + legacy cabinet + CloudCabinet + hopping files + AI sticker + Hark + exam table + patient + draft ribbon + blank yardstick", "primary Hark 45%, secondary the cabinets 35%, tertiary the patient and table 20%"),
  3: ("WallClock + lime wedge + yardstick + clinician + Hark listening", "primary the wedge and clock 55%, secondary the yardstick 25%, tertiary the clinician and Hark 20%"),
  4: ("NoteRibbon + amber HE + magenta pencil + chart drawer + Hark hiding + brass plate", "primary the word and pencil 55%, secondary Hark 30%, tertiary the plate 15%"),
- 5: ("snowfield + yardstick + lime tick + frost ALASKA band + Alaska outline + knee stamp + satellite dish + Hark", "primary the yardstick and band 50%, secondary the snowfield and outline 30%, tertiary the far dish and tiny passive Hark 20%"),
+ 5: ("snowfield + yardstick + lime tick + frost ALASKA band + Alaska outline + two trial pins outside it + satellite dish + Hark", "primary the yardstick and band 50%, secondary the snowfield and outline 30%, tertiary the far dish and tiny passive Hark 20%"),
  6: ("blank checks + Hark rising + yardstick + lime tick + frost band", "primary the ears 45%, secondary the yardstick 35%, tertiary the checks 20%"),
 }
 PARTS = {1: 46, 2: 52, 3: 46, 4: 46, 5: 48, 6: 44}
@@ -158,8 +158,8 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "concept": ("Per the state's awards file, Alaska's health department notified 34 Year 2 Rural Health Transformation awards worth $12,151,966.91 on December 15th and 22nd, "
                     "and the largest so far, a preliminary $1,606,300, went to OrthoAlaska LLC to move the practice off a legacy record system to a cloud-based one with an ambient scribe. "
                     "The AI part is the scribe, not the record system. One randomized trial (Wisconsin and Illinois) found clinicians spent about 22 minutes a day less on notes. "
-                    "A UCLA trial found AI notes occasionally wrong, and its senior author said the technology requires active physician oversight, not passive acceptance, so a clinician reading "
-                    "every note is the condition. No trial tested orthopedics or Alaska, so this practice's number isn't measured yet, and the state itself listed limited broadband and satellite capacity "
+                    "A UCLA trial found AI notes occasionally wrong, and its senior author said the technology requires active physician oversight, not passive acceptance, so a clinician reviewing "
+                    "every note is the condition. Neither trial was run in Alaska, so this practice's number isn't measured yet, and the state itself listed limited broadband and satellite capacity "
                     "as a challenge. Drawn as HARK, a cream listening puck with copper ear cups, a faceless CloudCabinet, a wall clock whose 22-minute slice becomes one inked tick on a yardstick, "
                     "a clinician's magenta pencil, and the same yardstick carried out into an Alaska snowfield where a frost band straddles the tick. Names no vendor, never shows the practice's website, never dollars per minute."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end + 2.0, 2),
