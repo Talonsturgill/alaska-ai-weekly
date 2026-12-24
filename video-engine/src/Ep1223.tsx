@@ -13,6 +13,7 @@ import {MONO, monoW} from './lib/prospect';
 import {Wedge, CenterLine} from './lib/sonar';
 import {Halibut, KingCrab} from './lib/fauna';
 import {SearchReticle, PendingMark} from './lib/vision';
+import {FishingBoat} from './lib/vehicles';
 import {plateSeq} from './lib/plateseq';
 import {IDS} from './Ep1223Ids';
 
@@ -244,7 +245,7 @@ const WedgeInset: React.FC<{x: number; y: number; w: number; h: number; f: numbe
     <circle cx={x + w - 50} cy={y + 50} r={14} fill={C.gold} stroke={INK} strokeWidth={3} opacity={0.9} />
     <g opacity={0.25 + 0.15 * Math.sin(f / 9)}><circle cx={x + w - 50} cy={y + 50} r={34} fill={C.gold} /></g>
     <IdleFigure f={f} x={x + w * 0.3} footY={y + h - 62} h={h * 0.7} seed={x * 0.01} cues={cues}>
-      <Wedge x={x + w * 0.3} y={y + h - 62} s={Math.min(w, h) / 1100} f={f} mood={mood} look={look} lit={0.6 + 0.4 * warm} tallyR={tally} blobs={20} />
+      <Wedge x={x + w * 0.3} y={y + h - 62} s={Math.min(w, h) / 760} f={f} mood={mood} look={look} lit={0.6 + 0.4 * warm} tallyR={tally} blobs={20} />
     </IdleFigure>
     {children}
   </g>
@@ -315,8 +316,8 @@ const Floor: React.FC<{f: number; act: 'seabed' | 'desk' | 'chart'; seed?: numbe
 
 // ------------------------------------------------------------------ the poster (S1, and S6's button)
 const PX = 540, SEAY = 1080, SURY = 720;
-const Poster: React.FC<{f: number; id: string; kind?: 'sand' | 'rock'; write?: number; rise?: number; traceKind?: 'sand' | 'empty'; glow?: number; ledge?: number; blank?: boolean; brow?: number; marker?: number; land?: number; puff?: number}> =
-({f, id, kind = 'sand', write = 1, rise = 0, traceKind = 'sand', glow = 0, ledge = 0, blank = false, brow = 0, marker = 0, land = -999, puff = -999}) => {
+const Poster: React.FC<{f: number; id: string; kind?: 'sand' | 'rock'; write?: number; rise?: number; traceKind?: 'sand' | 'empty'; glow?: number; ledge?: number; blank?: boolean; brow?: number; marker?: number; land?: number; puff?: number; ledgeS?: number; hop?: number}> =
+({f, id, kind = 'sand', write = 1, rise = 0, traceKind = 'sand', glow = 0, ledge = 0, blank = false, brow = 0, marker = 0, land = -999, puff = -999, ledgeS = 1, hop = -999}) => {
   const bump = settle(f, land, 1, 7);
   const pk = clamp01((f - puff) / 16);
   const ly = lerp(SEAY - 60, SURY + 120, easeIO(rise, 0, 1));
@@ -326,14 +327,14 @@ const Poster: React.FC<{f: number; id: string; kind?: 'sand' | 'rock'; write?: n
       <Seabed y={1250} />
       <Floor f={f} act="seabed" seed={kind === 'rock' ? 6 : 1} />
       {ledge > 0 && (
-        <g transform={`translate(860 ${1250 + (1 - clamp01(ledge)) * 120})`}>
+        <g transform={`translate(${860 - 40 * (ledgeS - 1)} ${1250 + (1 - clamp01(ledge)) * 160 - 46 * Math.abs(settle(f, hop, 1, 6))}) scale(${ledgeS * (1 + 0.06 * settle(f, hop + 4, 1, 5))} ${ledgeS * (1 - 0.06 * settle(f, hop + 4, 1, 5))})`}>
           <polygon points="-120,0 -80,-110 -10,-150 60,-100 110,0" fill={C.rock} stroke={INK} strokeWidth={5} />
           <path d="M -80 -110 L -10 -150 L 60 -100" stroke={C.strata} strokeWidth={3} fill="none" />
           <ellipse cx={0} cy={4} rx={130} ry={14} fill={INK} opacity={0.5} />
           {[-34, 14].map((dx) => (
             <g key={dx}>
               <ellipse cx={dx} cy={-70} rx={13} ry={11 * (Math.floor(f / 50) % 5 === 0 && f % 50 < 4 ? 0.15 : 1)} fill={C.ivory} stroke={INK} strokeWidth={3} />
-              <circle cx={dx + 3} cy={-68} r={5} fill={INK} />
+              <circle cx={dx - 4 + 3 * Math.sin(f / 37)} cy={-67} r={6} fill={INK} />
             </g>
           ))}
           <path d={`M -54 ${-92 - 14 * brow} Q -34 ${-104 - 18 * brow} -16 ${-92 - 10 * brow}`} stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none" />
@@ -365,7 +366,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const write = ease(f, 0, 30);
   const rise = easeIO(f, b(20), 30);
   const glow = ease(f, b(20) + 36, 20);
-  const chipA = ease(f, b(20) + 30, 16), chipB = ease(f, b(3), 16), ledge = ease(f, b(3) + 4, 20);
+  const chipA = ease(f, b(20) + 30, 16), chipB = ease(f, b(3), 16), ledge = ease(f, 4, 18);
   const card = ease(f, b(4), 18), pod = easeIO(f, b(5), 30);
   const cam = (fr: number): Cam => ({z: lerp(1.12, 1.0, easeIO(fr, 0, 70)), fx: 540, fy: lerp(1000, 960, easeIO(fr, 0, 70))});
   const T1 = [0, b(20), b(3), b(4)], T2 = [0, b(5)];
@@ -379,7 +380,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
       <Plate x={540} y={1240} size={28} text="TOWED CAMERA · GULF OF ALASKA" p={plateSeq(f, T2, 1)} />
     </>}>
       <SVG>
-        <Cast f={f} seed={1}><Poster f={f} id="p1" land={b(20) + 30} puff={b(2) - 4} write={write} rise={rise} glow={glow} ledge={ledge} brow={ease(f, b(4) + 14, 8) * (1 - ease(f, b(4) + 40, 20))} marker={1 - ease(f, 36, 16)} /></Cast>
+        <Cast f={f} seed={1}><Poster f={f} id="p1" land={b(20) + 30} puff={b(2) - 4} write={write} rise={rise} glow={glow} ledge={ledge} brow={ease(f, b(4) + 14, 8) * (1 - ease(f, b(4) + 40, 20))} marker={1 - ease(f, 36, 16)} ledgeS={1.55} hop={b(3) + 2} /></Cast>
         <Chip x={800} y={860} label="SAND AND MUD" num="94%" color={C.sand} k={chipA} />
         <Chip x={800} y={940} label="BEDROCK" num="78%" color={C.rockChart} k={chipB} />
         {card > 0.01 && (
@@ -507,27 +508,27 @@ const S4: React.FC<SceneProps> = ({p}) => {
     </>}>
       <SVG><Cast f={f} seed={4}>
         <Gulf f={f} id="g4" seabed={1200} />
-        <rect x={0} y={640} width={1080} height={6} fill={C.card} opacity={0.5} />
+        <rect x={0} y={730} width={1080} height={6} fill={C.card} opacity={0.5} />
         <Seabed y={1200} kind="mixed" />
         <Floor f={f} act="seabed" seed={4} />
         {/* the multibeam: hull glyph and 15 dashed ice-grey spokes, unlit */}
-        <path d={`M 300 650 L ${300 - 540 * Math.tan(65 * Math.PI / 180) * build} 1190 L ${300 + 540 * Math.tan(65 * Math.PI / 180) * build} 1190 Z`} fill={C.dash} opacity={0.22 * (1 - ease(f, b(13) - 4, 12))} />
-        <rect x={bx - 50} y={660} width={100} height={530} fill={C.gold} opacity={0.18 * ease(f, b(13) - 4, 8)} />
-        <g transform="translate(300 650)" opacity={roll > 0 ? 1 - roll * 2 : 1}>
+        <path d={`M 300 740 L ${300 - 450 * Math.tan(65 * Math.PI / 180) * build} 1190 L ${300 + 450 * Math.tan(65 * Math.PI / 180) * build} 1190 Z`} fill={C.dash} opacity={0.22 * (1 - ease(f, b(13) - 4, 12))} />
+        <rect x={bx - 50} y={745} width={100} height={445} fill={C.gold} opacity={0.18 * ease(f, b(13) - 4, 8)} />
+        <g transform="translate(300 740)" opacity={roll > 0 ? 1 - roll * 2 : 1}>
           {Array.from({length: 15}).map((_, i) => {
-            const a = ((-65 + i * (130 / 14)) * Math.PI) / 180, L = 540 * build / Math.cos(a);
+            const a = ((-65 + i * (130 / 14)) * Math.PI) / 180, L = 450 * build / Math.cos(a);
             return <line key={i} x1={0} y1={0} x2={Math.sin(a) * L} y2={Math.cos(a) * L} stroke={C.dash} strokeWidth={3} strokeDasharray="14 12" opacity={0.8} />;
           })}
-          <path d="M -70 -20 L 70 -20 L 50 10 L -50 10 Z" fill="#7C8A96" stroke={INK} strokeWidth={4} />
         </g>
-        <text x={300} y={706} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.card} opacity={roll > 0 ? 1 - roll * 2 : 1}>MULTIBEAM</text>
+        <g opacity={roll > 0 ? Math.max(0.25, 1 - roll * 2) : 1}><FishingBoat x={300} y={742} scale={0.85} f={f} heave={0.6} hull="#7C8A96" /></g>
+        <text x={300} y={800} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={C.card} stroke={INK} strokeWidth={6} paintOrder="stroke" opacity={roll > 0 ? 1 - roll * 2 : 1}>MULTIBEAM</text>
         {/* the single beam */}
         <g>
-          <path d={`M ${bx - 60} 630 L ${bx + 60} 630 L ${bx + 44} 656 L ${bx - 44} 656 Z`} fill="#7C8A96" stroke={INK} strokeWidth={4} />
-          <Beam x={bx} y0={1190} y1={660} f={f} draw={build} />
-          <text x={bx - 24} y={720} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.gold}>SINGLE BEAM</text>
-          {tag > 0.01 && (
-            <g transform={`translate(${bx + 6} ${lerp(700, 860, tag)}) rotate(${10 * settle(f, b(22) + 16, 1, 7)})`}>
+          <FishingBoat x={bx} y={742} scale={0.55} f={f} heave={0.8} hull="#C9B26A" />
+          <Beam x={bx} y0={1190} y1={750} f={f} draw={build} />
+          <text x={bx - 24} y={812} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={30} fill={C.gold} stroke={INK} strokeWidth={6} paintOrder="stroke">SINGLE BEAM</text>
+          {tag > 0.01 && roll < 0.33 && (
+            <g opacity={1 - roll * 3} transform={`translate(${bx + 6} ${lerp(790, 880, tag)}) rotate(${10 * settle(f, b(22) + 16, 1, 7)}) scale(${1.8 * (1 + 0.12 * settle(f, b(22) + 14, 1, 5))})`}>
               <line x1={0} y1={-30} x2={0} y2={0} stroke={INK} strokeWidth={3} />
               <path d="M 0 0 L 70 0 L 90 24 L 70 48 L 0 48 Z" fill="#D9B77A" stroke={INK} strokeWidth={4} />
               <circle cx={14} cy={24} r={6} fill={INK} />
@@ -542,7 +543,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
               return x < bx ? <rect key={i} x={x} y={1182} width={8} height={18} fill={C.dash} stroke={INK} strokeWidth={1.5} /> : null;
             })}
             {[260, 520].map((x) => x < bx && <circle key={x} cx={x} cy={1172} r={14} fill={C.salmon} stroke={INK} strokeWidth={3} />)}
-            <KingCrab x={lerp(80, bx - 140, roll)} y={1170} scale={0.6} f={f} scuttle={1} clawSnap={Math.sin(f / 5) > 0.7 ? 1 : 0} />
+            <KingCrab x={lerp(60, bx - 190, roll)} y={1196} scale={1.15} f={f} scuttle={1} clawSnap={Math.sin(f / 5) > 0.7 ? 1 : 0} />
           </g>
         )}
       </Cast></SVG>
@@ -551,7 +552,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ the chart (S5, S6)
-const TRACK = Array.from({length: 13}).map((_, i) => ({x: 120 + i * 70, y: 960 + 70 * Math.sin(i / 2.2)}));
+const TRACK = Array.from({length: 13}).map((_, i) => ({x: 110 + i * 71, y: 860 + 110 * Math.sin(i / 2.2)}));
 const KIND = ['sand', 'sand', 'gravel', 'gravel', 'sand', 'rock', 'rock', 'rock', 'sand', 'gravel', 'sand', 'sand'] as const;
 const KC = {sand: C.sand, gravel: C.kelp, rock: C.rockChart};
 const STITCH = [1, 4, 8, 11];
@@ -559,22 +560,24 @@ const Chart: React.FC<{f: number; bleed: number; stitches: number; runner?: numb
   <g>
     {runner >= 0 && runner < 1 && (() => { const t = runner * (TRACK.length - 1), i = Math.min(TRACK.length - 2, Math.floor(t)), u = t - i; const x = lerp(TRACK[i].x, TRACK[i + 1].x, u), y = lerp(TRACK[i].y, TRACK[i + 1].y, u); return <g><circle cx={x} cy={y} r={40} fill={C.gold} opacity={0.25} /><circle cx={x} cy={y} r={14} fill={C.gold} stroke={INK} strokeWidth={3} /></g>; })()}
     <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.chart} />
+    <defs><radialGradient id="chb" cx="0.5" cy="0.46" r="0.42"><stop offset="0" stopColor="#24585A" /><stop offset="0.6" stopColor="#17403F" /><stop offset="1" stopColor={C.chart} stopOpacity={0} /></radialGradient></defs>
+    <rect x={-100} y={420} width={1280} height={980} fill="url(#chb)" />
+    {[0, 1, 2, 3].map((i) => <ellipse key={i} cx={560 + 30 * i} cy={880} rx={500 - i * 110} ry={300 - i * 66} fill="none" stroke={C.contour} strokeWidth={2.5} opacity={0.35 + 0.1 * i} />)}
     {Array.from({length: 9}).map((_, i) => (
       <path key={i} d={`M -20 ${700 + i * 70} C 300 ${660 + i * 70 + 40 * Math.sin(i)}, 700 ${760 + i * 70}, 1100 ${700 + i * 72}`} stroke={C.contour} strokeWidth={2} fill="none" opacity={0.6} />
     ))}
     {Array.from({length: 60}).map((_, i) => <circle key={i} cx={80 + (i % 20) * 48} cy={620 + Math.floor(i / 20) * 14 - 20 * Math.sin(i / 3)} r={3} fill={C.mote} opacity={0.6} />)}
-    {TRACK.slice(0, -1).map((a, i) => {
+    {[0, 1, 2].map((pass) => TRACK.slice(0, -1).map((a, i) => {
       const bb = TRACK[i + 1];
       const d = Math.min(...STITCH.slice(0, stitches).map((s) => Math.abs(s - i)));
       const lit = clamp01(bleed * 6 - d);
-      return (
-        <g key={i}>
-          <line x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} stroke={C.dash} strokeWidth={6 + 3 * Math.sin(f / 4 + i)} strokeDasharray="12 10" strokeDashoffset={-f * 2} opacity={1 - lit} />
-          {lit > 0 && <line x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} stroke={KC[KIND[i]]} strokeWidth={48 * lit} strokeLinecap="round" opacity={0.95} />}
-        </g>
-      );
-    })}
-    {STITCH.slice(0, stitches).map((s) => <g key={s}><circle cx={TRACK[s].x} cy={TRACK[s].y} r={14} fill={C.salmon} stroke={INK} strokeWidth={3} /><line x1={TRACK[s].x - 10} y1={TRACK[s].y} x2={TRACK[s].x + 10} y2={TRACK[s].y} stroke={INK} strokeWidth={3} /></g>)}
+      if (pass === 0) return <line key={`d${i}`} x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} stroke={C.dash} strokeWidth={10 + 3 * Math.sin(f / 4 + i)} strokeDasharray="16 12" strokeDashoffset={-f * 2} opacity={1 - lit} />;
+      if (lit <= 0) return null;
+      return pass === 1
+        ? <line key={`o${i}`} x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} stroke={INK} strokeWidth={70 * lit + 9} strokeLinecap="round" />
+        : <line key={`c${i}`} x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} stroke={KC[KIND[i]]} strokeWidth={70 * lit} strokeLinecap="round" />;
+    }))}
+    {STITCH.slice(0, stitches).map((s) => <g key={s} transform={`translate(${TRACK[s].x} ${TRACK[s].y - 64})`}><line x1={0} y1={30} x2={0} y2={64} stroke={INK} strokeWidth={5} /><circle cx={0} cy={64} r={12} fill={C.salmon} stroke={INK} strokeWidth={4} /><rect x={-40} y={-28} width={80} height={58} rx={18} fill="#E9A23B" stroke={INK} strokeWidth={5} /><circle cx={-16} cy={2} r={12} fill={INK} stroke={C.card} strokeWidth={3} /><circle cx={16} cy={2} r={12} fill={INK} stroke={C.card} strokeWidth={3} /><circle cx={-19} cy={-1} r={3.5} fill={C.ivory} /><circle cx={13} cy={-1} r={3.5} fill={C.ivory} /></g>)}
   </g>
 );
 
@@ -593,7 +596,9 @@ const S5: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={cam} bg={C.chart} overlay={<>
       <Plate x={540} y={545} size={32} text="CAMERA SPOTS · THE REST OF THE TRACK" p={plateSeq(f, T, 0)} />
       <Plate x={540} y={545} size={30} text="SAND · GRAVEL · BEDROCK · READ FROM THE ECHO" p={plateSeq(f, T, 1)} />
-      {rise > 0.6 && <g opacity={(rise - 0.6) / 0.4}><WedgeInset x={700} y={1080} w={300} h={200} f={f} warm={bleed} mood={bleed > 0.8 ? 'proud' : 'reading'} cues={[b(15) + 30]} /></g>}
+      <g transform={`translate(0 ${(1 - ease(f, 0, 14)) * 80})`} opacity={ease(f, 0, 10)}><WedgeInset x={570} y={990} w={470} h={300} f={f} warm={bleed} mood={bleed > 0.8 ? 'proud' : f < b(15) - 10 ? 'reading' : 'wide'} look={bleed > 0.1 ? -0.7 : 0.3 * Math.sin(f / 14)} tally={Math.round(bleed * 6)} cues={[b(15) - 6, b(15) + 30]}>
+        <Trace x={930} y={1100} w={180} kind={bleed > 0.5 ? 'gravel' : 'sand'} glow={bleed} f={f} />
+      </WedgeInset></g>
     </>}>
       <SVG>
         <Cast f={f} seed={5}><Chart f={f} bleed={bleed} stitches={stitches} runner={clamp01(f / Math.max(1, b(15)))} /><Floor f={f} act="chart" seed={5} /></Cast>
@@ -622,9 +627,9 @@ const S6: React.FC<SceneProps> = ({p}) => {
       <Plate x={540} y={545} size={28} text="HARD TO SURVEY GROUND · COULD HELP TRAWL SURVEYS" p={plateSeq(f, T, 2)} />
       <Plate x={540} y={545} size={40} text="A PHOTO TEACHES THE ECHO" p={plateSeq(f, T, 3)} />
       {!done && <>
-        <Chip x={800} y={1110} label="SAND AND MUD" num="94%" color={C.sand} k={chips} />
-        <Chip x={800} y={1180} label="BEDROCK" num="78%" color={C.rockChart} k={chips} />
-        <WedgeInset x={60} y={1080} w={300} h={200} f={f} warm={1} mood={lock < 0.5 ? 'squint' : ring > 0.5 ? 'wide' : 'idle'} look={ring > 0.5 ? 0.8 : 0} cues={[b(16), b(17), b(18)]} />
+        <Chip x={790} y={1090} label="SAND AND MUD" num="94%" color={C.sand} k={chips} />
+        <Chip x={790} y={1170} label="BEDROCK" num="78%" color={C.rockChart} k={chips} />
+        <WedgeInset x={36} y={990} w={470} h={300} f={f} warm={1} mood={lock < 0.5 ? 'squint' : ring > 0.5 ? 'wide' : 'idle'} look={ring > 0.5 ? 0.8 : 0} cues={[b(16), b(17), b(18)]} />
       </>}
       {iris > 0 && !done && <circle cx={540} cy={900} r={lerp(0, 1300, iris)} fill={C.water1} />}
     </>}>
