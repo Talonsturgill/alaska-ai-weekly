@@ -36,12 +36,12 @@
       "e8 resting on e5 and e6 (a clinician reviews what the AI writes before it goes in the chart. UCLA's doctors saw occasional clinically significant errors and the senior author asked for active oversight, not passive acceptance). Said after e1 as what has to be true, the safety condition, never as 'because' or 'only if'"
     ],
     "credit_up_front": "Lead with the Alaska decision and what the tool can do, as the brand worldview asks (how could this help Alaska win, and what has to be true). The hook is the biggest check so far and the AI scribe it comes with. The yardstick is the payoff picture, a real measured gain, and the review condition and the unknown Alaska number ride in the same turn so the film never ends on the catch.",
-    "fair_counterpoint": "No trial studied orthopedics or Alaska, and in UCLA's randomized trial one scribe (Microsoft DAX) made no significant difference (e4), so this practice's own number is still unmeasured and could come in smaller. Drawn as one beat (the yardstick with a dashed, unmeasured Alaska mark), never as the closing line.",
+    "fair_counterpoint": "No trial studied orthopedics or Alaska, and in UCLA's randomized trial one scribe (Microsoft DAX) made no significant difference (e4), so this practice's own number is still unmeasured and could come in smaller. Drawn as one beat (the yardstick carried out into an Alaska snowfield, where a frost-hatched ALASKA band straddles the lit 22 tick above and below, no edge marked inside it, under the plate THIS PRACTICE \u00b7 NOT YET MEASURED), never as the closing line.",
     "valence": "mixed",
     "valence_defense": "All three cross-challenge votes landed on the same synthesis, and it holds both halves honestly. The gain is real and randomized (e1, significant, two arms of two trials), the AI part is a permitted choice the state itself listed as wanted technology (c16, c19), and the film credits it first. The limit is equally real: the trials are outside Alaska and orthopedics, one arm was null (e4), and errors make review a safety condition (e5, e6, e8). Mixed is earned by a measured yardstick with a named condition, not chosen to break the recent run of curious and celebratory films. It never scolds the award (c19 settles eligibility) and never promises the practice's result.",
     "who_it_serves": "Alaska clinicians and clinic managers weighing an AI scribe, rural health applicants deciding what to ask for in the next rounds (c13), and Alaskans who want to know what a rural health dollar buys. The yardstick gives them a number to hold the project to, in the trial's own terms.",
     "peg": "The state notified the award on December 22nd (c9), in the first 34 Year 2 awards (c1), reported by the Anchorage Daily News on December 23rd (c10). More awards are due in the coming weeks and another round in the spring (c13). Amounts are the file's preliminary figures.",
-    "hero_image": "One vertical frame. A row of 34 award checks rises like bars, the tallest one stamped $1,606,300 and labeled 'per the state's awards file', and it slides into a glowing new record system cabinet where a small AI scribe character with a pencil takes notes from a clinic conversation. Beside it a big wooden yardstick unfolds, its tick reading 'ABOUT 22 MIN A DAY LESS ON NOTES \u00b7 RANDOMIZED TRIAL', with a clinician leaning in to read the scribe's note before it drops into the chart. The Alaska mark on the yardstick is a dashed outline with a question stamp, not yet measured. No staff count anywhere near the minutes, no vendor, no practice website.",
+    "hero_image": "One vertical frame. A row of 34 award checks rises like bars, the tallest one stamped $1,606,300 and labeled 'per the state's awards file', and it slides into a glowing new record system cabinet where a small AI scribe character with a pencil takes notes from a clinic conversation. Beside it a big wooden yardstick unfolds, its tick reading 'ABOUT 22 MIN A DAY LESS ON NOTES \u00b7 RANDOMIZED TRIAL', with a clinician leaning in to read the scribe's note before it drops into the chart. Around the tick a frost-hatched ALASKA band straddles it above and below, not yet measured, with no dashed mark and no question stamp. No staff count anywhere near the minutes, no vendor, no practice website.",
     "cross_challenge": "Round 2 votes were unanimous for a synthesis. Analyst 1 (the tool) conceded that a Wisconsin number can't be the whole point and that 'the win only holds if a clinician reviews' overreaches, so review became the safety condition. Analyst 2 (the money) conceded 'not a clinic' is a description resting on an absence, risks scolding a choice c19 permits, and drops the AI, and kept its true part, opening on the Alaska decision and asking what the check returns. Analyst 3 (the evidence) withdrew its retention claim, moved the Year 1 roll call (e12 to e14) and the e19 visits finding to post copy, and kept e1 as the yardstick. The synthesis takes analyst 2's Alaska opening, analyst 1's yardstick and analyst 3's evidence discipline. The side validator (validator-3) replaced c20's source with Alaska's own funding framework and added v2 to v7, none of them on the film's spine.",
     "runner_ups": [
       {
@@ -114,6 +114,9 @@
     ],
     "3": [
       "narration"
+    ],
+    "4": [
+      "c1"
     ],
     "5": [
       "c2",
@@ -204,10 +207,10 @@
       },
       {
         "at_s": 34.416,
-        "state": "T2 flush pink as the clinician's pencil strikes the scribe's wrong word"
+        "state": "T2 flush copper-rose as the clinician's pencil strikes the scribe's wrong word"
       },
       {
-        "at_s": 43.369,
+        "at_s": 42.454,
         "state": "T3 tilt one up and one down at the frost band in the snowfield"
       },
       {
@@ -226,7 +229,7 @@
     {
       "t": 39.25,
       "type": "scale-pullback",
-      "what": "the camera pulls back out through the exam-room window to the yardstick planted on an Alaska outline in a December snowfield, the clinic a small warm window behind",
+      "what": "S5 opens close on the lit tick outside and the camera pulls back to the yardstick planted at the centroid of an Alaska outline in a December snowfield, the clinic a small window behind at lower right",
       "hold_s": 0.8
     }
   ],
@@ -267,7 +270,15 @@
         "level": 1.1
       },
       {
+        "at_s": 33.946,
+        "level": 1.0
+      },
+      {
         "at_s": 34.066,
+        "level": 0.05
+      },
+      {
+        "at_s": 34.396,
         "level": 0.05
       },
       {
@@ -280,12 +291,12 @@
         "level": 0.85
       },
       {
-        "at_s": 43.369,
+        "at_s": 42.454,
         "level": 0.6
       },
       {
         "line": 8,
-        "offset": -0.4,
+        "offset": -0.5,
         "level": 0.0
       },
       {
@@ -331,8 +342,8 @@
       "transition_in": "",
       "thread": "",
       "stage3d": "planes",
-      "centered": "the tallest check 200 by 420 px at x540 on the counter line y1080, the other 33 in two staggered receding ranks x180 to 900, headline y440 to 540, floor plate y1100 to 1170",
-      "means": "34 ivory-rose award checks stand in ranks on the exam-room counter, the tallest rockets up, copper ear cups pop up behind it, the state's PRELIMINARY stamp lands and it flips to OrthoAlaska's name",
+      "centered": "the tallest check 200 by 420 px at x540 on the counter line y1080, the other 33 in two staggered receding ranks x180 to 900, headline y440 to 540, ear cup tops never above y575, floor plate y1100 to 1170, window on the left side wall x0 to 260 y440 to 820",
+      "means": "34 ivory-rose award checks stand in ranks on the exam-room counter, the tallest rockets up, copper ear cups pop up behind it, the state health department's PRELIMINARY stamp descends and lands and it flips to OrthoAlaska's name",
       "ambient": "a quiet clinic room, a far hallway murmur",
       "hero": {
         "name": "34 award checks + tallest check + copper ear cups + PRELIMINARY stamp + floor plate",
@@ -359,8 +370,8 @@
       "transition_in": "whip-pan",
       "thread": "travel",
       "stage3d": "planes",
-      "centered": "the cabinets at x300 and Hark at x640 on the counter line y1080, then the exam table at x540 y980",
-      "means": "The practice's door tag swings past, the legacy cabinet jams and its files hop into the CloudCabinet, the AI sticker moves from the cabinet to Hark's ear band, the camera trucks to the exam table where the patient nods at Hark's ears and his draft prints, then a blank yardstick clacks up and Hark gulps in the silence",
+      "centered": "the cabinets at x300 and Hark at x640 on the counter line y1080, then the exam table at x540 y980, Hark at x600 when the blank yardstick knocks up at x760",
+      "means": "A blank door tag rattles past, the legacy cabinet jams and its files hop into the CloudCabinet, the AI sticker moves from the cabinet to Hark's ear band, the camera trucks to the exam table where the patient nods at Hark's ears and his draft prints, then a blank yardstick clacks up and Hark gulps in the silence",
       "ambient": "a quiet clinic room, exam paper rustle",
       "hero": {
         "name": "door tag + legacy cabinet + CloudCabinet + hopping files + AI sticker + Hark + exam table + patient + draft ribbon + blank yardstick",
@@ -387,7 +398,7 @@
       "transition_in": "carried-element",
       "thread": "carry",
       "stage3d": "planes",
-      "centered": "the clock at x380 y700, the clinician at x380 y1050, Hark on the desk at x520 y1020, the yardstick on x780 from y470 to y1300, all in one locked frame",
+      "centered": "the clock at x380 y700, the clinician at x380 y1050, Hark 140 px wide on the desk corner a plane forward at x620 (x550 to 690) y1020, clear of the clinician and under the wedge's path at y720, the yardstick on x780 from y470 to y1300, all in one locked frame",
       "means": "The signature: in one locked frame Hark listens on the desk while the clinician's hands lift, the wall clock unwinds about 22 minutes, the lime wedge crosses mid-frame and slams onto the yardstick as one inked tick, and the clinician stretches",
       "ambient": "a quiet clinic room, keyboard clatter",
       "hero": {
@@ -415,8 +426,8 @@
       "transition_in": "match-cut",
       "thread": "match",
       "stage3d": "planes",
-      "centered": "the ribbon and drawer at x540 y1000, the HE word at x540 y900 at least 64 px cap height, Hark at x760 y1100, the brass plate y1180 to 1300",
-      "means": "Match-action from the clinician's lifted hand: looking down on the counter, the draft ribbon's amber HE slides toward the chart drawer, the magenta pencil slams down, strikes HE and writes SHE while Hark hides, and the Mafi brass plate lands and holds",
+      "centered": "the ribbon and drawer at x540 y1000, the HE word at x540 y900 at least 64 px cap height after the 1.2x snap, Hark at x760 y1100, the brass plate x300 to 700 y1180 to 1300, the lit tick at the upper frame edge for the carry",
+      "means": "Match-action from the clinician's lifted hand, which opens the shot hovering at the top edge with the pencil. Looking down on the counter, the draft ribbon's amber HE slides toward the chart drawer, the magenta pencil slams down, strikes HE and writes SHE while Hark hides, and the Mafi brass plate lands and holds as the lit tick glows at the upper frame edge",
       "ambient": "a quiet clinic room, paper hush",
       "hero": {
         "name": "NoteRibbon + amber HE + magenta pencil + chart drawer + Hark hiding + brass plate",
@@ -437,20 +448,20 @@
       "stage": "snowfield-yardstick",
       "pov": "eye-level-immersive",
       "layout": "stacked-layers",
-      "motion_vector": "push-in-only",
+      "motion_vector": "pull-out",
       "hero_treatment": "landscape-as-subject",
-      "camera": "dollyThrough+craneDown",
+      "camera": "dollyThrough:reversed (p runs 1 to 0) so the camera pulls back from the tick to the snowfield",
       "transition_in": "carried-element",
       "thread": "carry",
       "stage3d": "planes",
-      "centered": "the yardstick on x540 from y470 to y1300 planted in snow, the 22 tick at y760, the frost band y700 to 830, the Alaska outline in the snow y1150 to 1300, the dish card upper left x120 to 520 y470 to 600, plates at x120 to 470",
-      "means": "The lime tick carries across the cut and the camera pulls back out through the window into a December snowfield, the same yardstick planted on an Alaska outline in the snow beside a knee stamp, a far satellite dish with the state's broadband card, and a frost band straddling the tick",
-      "ambient": "dusk wind over open snow, a faint wire hum",
+      "centered": "the yardstick on x540 from y470 to y1300 planted in snow, the 22 tick at y760, the frost band y700 to 830, the Alaska outline foreshortened flat on the snow x120 to 960 y1150 to 1300 with the stick at its centroid, the dish on the far ridge upper left with its card x120 to 520 y470 to 600, the clinic window small lower right, plates at x120 to 470 y960 to 1100",
+      "means": "Cut on the lit lime tick: S5 opens close on it outside, the yardstick already planted in snow, and pulls back to reveal an Alaska outline pressed into the drift beside a knee stamp, the clinic window small at lower right, a far dish on the ridge upper left whose broadband card clears before the practice is named, and a frost band straddling the tick",
+      "ambient": "late-morning December wind over open snow",
       "hero": {
         "name": "snowfield + yardstick + lime tick + frost ALASKA band + Alaska outline + knee stamp + satellite dish + Hark",
         "parts": 48,
         "zones": 3,
-        "detail_note": "primary the yardstick and band 50%, secondary the snowfield and outline 30%, tertiary the dish and Hark 20%"
+        "detail_note": "primary the yardstick and band 50%, secondary the snowfield and outline 30%, tertiary the far dish and tiny passive Hark 20%"
       },
       "id": 5,
       "start_s": 39.25,
@@ -536,13 +547,13 @@
       "offset": 4.577,
       "vo": "The biggest check so far in Alaska's rural health awards comes with ears.",
       "phrase": "comes with ears.",
-      "shows": "two copper ear cups (HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe)) pop up from behind the tallest check on springy stalks, clearing its top edge by about 90 px while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears, a plate reads COMES WITH EARS",
+      "shows": "two copper ear cups (HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe)) pop up from behind the tallest check on springy stalks, clearing its top edge (y660) by about 80 px, the cup tops never above y575 even at full overshoot so they stay clear of the headline, while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears, a plate reads COMES WITH EARS",
       "sfx": "boing",
       "means": "comes with ears",
       "rehook": "",
       "draw": {
         "subject": "two copper ear cups (HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe))",
-        "action": "pop up from behind the tallest check on springy stalks, clearing its top edge by about 90 px while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears",
+        "action": "pop up from behind the tallest check on springy stalks, clearing its top edge (y660) by about 80 px, the cup tops never above y575 even at full overshoot so they stay clear of the headline, while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears",
         "emotion": "curious",
         "annotation": "COMES WITH EARS"
       },
@@ -551,15 +562,50 @@
         "narration"
       ],
       "choreo": {
-        "primary": "two copper ear cups (HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe)) pop up from behind the tallest check on springy stalks, clearing its top edge by about 90 px while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears, a plate reads COMES WITH EARS",
+        "primary": "two copper ear cups (HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe)) pop up from behind the tallest check on springy stalks, clearing its top edge (y660) by about 80 px, the cup tops never above y575 even at full overshoot so they stay clear of the headline, while his 180 px body stays hidden, and swivel to the lens, the check flinching away from its own ears, a plate reads COMES WITH EARS",
         "reaction": "the tallest check shivers and glances back at the ears",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
-      "t": "4.577-9.154",
+      "t": "4.577-5.950",
       "key": 3
     },
     {
       "id": 3,
+      "shot": 1,
+      "at_s": 5.95,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The state health department awarded OrthoAlaska a preliminary one point six million dollars.",
+      "phrase": "The state health department",
+      "shows": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp) descends slowly into frame from the top edge above the tallest check on a low falling whoosh, its shadow growing across the check face, a plate reads STATE HEALTH DEPT",
+      "sfx": "whoosh",
+      "means": "state health dept",
+      "rehook": "",
+      "draw": {
+        "subject": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp)",
+        "action": "descends slowly into frame from the top edge above the tallest check on a low falling whoosh, its shadow growing across the check face",
+        "emotion": "looming",
+        "annotation": "STATE HEALTH DEPT"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp) descends slowly into frame from the top edge above the tallest check on a low falling whoosh, its shadow growing across the check face, a plate reads STATE HEALTH DEPT",
+        "reaction": "Hark's ear cups flatten and track the stamp down",
+        "ambient": "a quiet clinic room, a far hallway murmur"
+      },
+      "t": "5.950-9.154",
+      "key": 4
+    },
+    {
+      "id": 4,
       "shot": 1,
       "at_s": 9.154,
       "vo_line": 1,
@@ -571,13 +617,13 @@
       "offset": 3.204,
       "vo": "The state health department awarded OrthoAlaska a preliminary one point six million dollars.",
       "phrase": "preliminary one point six",
-      "shows": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp) lands on the tallest check with the word preliminary in bank-green ink as the check flips edge-on to show its name plate, a plate reads $1,606,300 \u00b7 ORTHOALASKA LLC \u00b7 PRELIMINARY \u00b7 PER THE STATE'S AWARDS FILE",
+      "shows": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp) finishes its descent and lands on the tallest check with the word preliminary in bank-green ink as the check flips edge-on to show its name plate, a plate reads $1,606,300 \u00b7 ORTHOALASKA LLC \u00b7 PRELIMINARY \u00b7 PER THE STATE'S AWARDS FILE",
       "sfx": "stamp",
       "means": "$1,606,300 \u00b7 orthoalaska llc \u00b7 preliminary \u00b7 per the state's awards file",
       "rehook": "",
       "draw": {
         "subject": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp)",
-        "action": "lands on the tallest check with the word preliminary in bank-green ink as the check flips edge-on to show its name plate",
+        "action": "finishes its descent and lands on the tallest check with the word preliminary in bank-green ink as the check flips edge-on to show its name plate",
         "emotion": "startled",
         "annotation": "$1,606,300 \u00b7 ORTHOALASKA LLC \u00b7 PRELIMINARY \u00b7 PER THE STATE'S AWARDS FILE"
       },
@@ -587,7 +633,7 @@
         "c1"
       ],
       "choreo": {
-        "primary": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp) lands on the tallest check with the word preliminary in bank-green ink as the check flips edge-on to show its name plate, a plate reads $1,606,300 \u00b7 ORTHOALASKA LLC \u00b7 PRELIMINARY \u00b7 PER THE STATE'S AWARDS FILE",
+        "primary": "a PRELIMINARY rubber stamp whose handle is tagged STATE HEALTH DEPT (StrikeProp) finishes its descent and lands on the tallest check with the word preliminary in bank-green ink as the check flips edge-on to show its name plate, a plate reads $1,606,300 \u00b7 ORTHOALASKA LLC \u00b7 PRELIMINARY \u00b7 PER THE STATE'S AWARDS FILE",
         "reaction": "Hark ducks behind the check at the thunk and his ear cups flatten",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
@@ -595,7 +641,7 @@
       "key": 5
     },
     {
-      "id": 4,
+      "id": 5,
       "shot": 2,
       "at_s": 11.9,
       "vo_line": 2,
@@ -607,13 +653,13 @@
       "offset": 0.0,
       "vo": "It moves the practice to a cloud record system.",
       "phrase": "It moves the practice",
-      "shows": "a small tag on the practice's exam-room door beside the records wall in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce swings on its hook as the camera whips in, small and quiet at the frame edge, and is gone within two seconds as the camera settles on the cabinets, a plate reads NEARLY 600 STAFF \u00b7 STATEWIDE \u00b7 THE PRACTICE SAYS",
-      "sfx": "swing",
+      "shows": "a small blank brushed-metal tag on the exam-room door beside the records wall, no logo, no wordmark and no URL, in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce rattles on its hook as the camera whips in, small and quiet at the frame edge, and is gone within two seconds as the camera settles on the cabinets, a plate reads NEARLY 600 STAFF \u00b7 STATEWIDE \u00b7 THE PRACTICE SAYS",
+      "sfx": "rattle",
       "means": "nearly 600 staff \u00b7 statewide \u00b7 the practice says",
       "rehook": "",
       "draw": {
-        "subject": "a small tag on the practice's exam-room door beside the records wall in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce",
-        "action": "swings on its hook as the camera whips in, small and quiet at the frame edge, and is gone within two seconds as the camera settles on the cabinets",
+        "subject": "a small blank brushed-metal tag on the exam-room door beside the records wall, no logo, no wordmark and no URL, in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce",
+        "action": "rattles on its hook as the camera whips in, small and quiet at the frame edge, and is gone within two seconds as the camera settles on the cabinets",
         "emotion": "steady",
         "annotation": "NEARLY 600 STAFF \u00b7 STATEWIDE \u00b7 THE PRACTICE SAYS"
       },
@@ -622,7 +668,7 @@
         "c5"
       ],
       "choreo": {
-        "primary": "a small tag on the practice's exam-room door beside the records wall in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce swings on its hook as the camera whips in, small and quiet at the frame edge, and is gone within two seconds as the camera settles on the cabinets, a plate reads NEARLY 600 STAFF \u00b7 STATEWIDE \u00b7 THE PRACTICE SAYS",
+        "primary": "a small blank brushed-metal tag on the exam-room door beside the records wall, no logo, no wordmark and no URL, in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce rattles on its hook as the camera whips in, small and quiet at the frame edge, and is gone within two seconds as the camera settles on the cabinets, a plate reads NEARLY 600 STAFF \u00b7 STATEWIDE \u00b7 THE PRACTICE SAYS",
         "reaction": "a dented legacy cabinet behind it gives a tired wheeze",
         "ambient": "a quiet clinic room, exam paper rustle"
       },
@@ -630,7 +676,7 @@
       "key": 6
     },
     {
-      "id": 5,
+      "id": 6,
       "shot": 2,
       "at_s": 14.8,
       "vo_line": 2,
@@ -665,7 +711,7 @@
       "key": 7
     },
     {
-      "id": 6,
+      "id": 7,
       "shot": 2,
       "at_s": 16.25,
       "vo_line": 3,
@@ -700,7 +746,7 @@
       "key": 8
     },
     {
-      "id": 7,
+      "id": 8,
       "shot": 2,
       "at_s": 19.025,
       "vo_line": 3,
@@ -712,13 +758,13 @@
       "offset": 2.775,
       "vo": "The ears are its AI scribe, listening in and drafting the note.",
       "phrase": "listening in and drafting",
-      "shows": "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups, a plate reads IN A TRIAL \u00b7 PATIENTS TOLD \u00b7 COULD DECLINE",
+      "shows": "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them, the trial's consent line on a small wall tag at the frame edge, secondary to the patient's nod and held through key 10 as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups, the readable picture being her nod at his cups while the small wall tag stays secondary at the frame edge, a plate reads IN A TRIAL \u00b7 PATIENTS TOLD \u00b7 COULD DECLINE",
       "sfx": "squeak",
       "means": "in a trial \u00b7 patients told \u00b7 could decline",
       "rehook": "",
       "draw": {
-        "subject": "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them",
-        "action": "as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups",
+        "subject": "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them, the trial's consent line on a small wall tag at the frame edge, secondary to the patient's nod and held through key 10",
+        "action": "as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups, the readable picture being her nod at his cups while the small wall tag stays secondary at the frame edge",
         "emotion": "attentive",
         "annotation": "IN A TRIAL \u00b7 PATIENTS TOLD \u00b7 COULD DECLINE"
       },
@@ -727,7 +773,7 @@
         "e3"
       ],
       "choreo": {
-        "primary": "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups, a plate reads IN A TRIAL \u00b7 PATIENTS TOLD \u00b7 COULD DECLINE",
+        "primary": "a patient in a knee brace seated on the exam table beside the ExamRoomBG lightbox with a knee X-ray, a generic clinician in darker scrubs beside her, the window snow and spruce behind them, the trial's consent line on a small wall tag at the frame edge, secondary to the patient's nod and held through key 10 as the camera arrives, the clinician gestures at Hark's ear cups, the patient looks at them and nods, then starts talking, her brace squeaking, and wordless speech bubbles drift into Hark's cups, the readable picture being her nod at his cups while the small wall tag stays secondary at the frame edge, a plate reads IN A TRIAL \u00b7 PATIENTS TOLD \u00b7 COULD DECLINE",
         "reaction": "one of Hark's cups swivels to the squeaky brace",
         "ambient": "a quiet clinic room, exam paper rustle"
       },
@@ -735,7 +781,7 @@
       "key": 9
     },
     {
-      "id": 8,
+      "id": 9,
       "shot": 2,
       "at_s": 20.413,
       "vo_line": 3,
@@ -771,7 +817,7 @@
       "key": 10
     },
     {
-      "id": 9,
+      "id": 10,
       "shot": 2,
       "at_s": 21.8,
       "vo_line": 4,
@@ -806,7 +852,7 @@
       "key": 12
     },
     {
-      "id": 10,
+      "id": 11,
       "shot": 3,
       "at_s": 24.15,
       "vo_line": 5,
@@ -841,7 +887,7 @@
       "key": 13
     },
     {
-      "id": 11,
+      "id": 12,
       "shot": 3,
       "at_s": 25.5,
       "vo_line": 5,
@@ -853,13 +899,13 @@
       "offset": 1.35,
       "vo": "One randomized trial found clinicians spent about twenty two minutes a day less on notes.",
       "phrase": "found clinicians spent about",
-      "shows": "Hark's draft ribbon and the WallClock's minute hand Hark's ribbon starts typing as the clinician's hands lift off the keyboard, and the minute hand unwinds backwards in a motion-blurred sweep, the swept wedge lighting electric lime, a plate reads TIME ON NOTES",
+      "shows": "Hark's draft ribbon and the WallClock's minute hand come alive together, the ribbon typing as the clinician's hands lift off the keyboard and the minute hand unwinding backwards in a motion-blurred sweep, the swept wedge lighting electric lime, a plate reads TIME ON NOTES",
       "sfx": "ratchet",
       "means": "time on notes",
       "rehook": "",
       "draw": {
         "subject": "Hark's draft ribbon and the WallClock's minute hand",
-        "action": "Hark's ribbon starts typing as the clinician's hands lift off the keyboard, and the minute hand unwinds backwards in a motion-blurred sweep, the swept wedge lighting electric lime",
+        "action": "come alive together, the ribbon typing as the clinician's hands lift off the keyboard and the minute hand unwinding backwards in a motion-blurred sweep, the swept wedge lighting electric lime",
         "emotion": "surprised",
         "annotation": "TIME ON NOTES"
       },
@@ -868,7 +914,7 @@
         "e1"
       ],
       "choreo": {
-        "primary": "Hark's draft ribbon and the WallClock's minute hand Hark's ribbon starts typing as the clinician's hands lift off the keyboard, and the minute hand unwinds backwards in a motion-blurred sweep, the swept wedge lighting electric lime, a plate reads TIME ON NOTES",
+        "primary": "Hark's draft ribbon and the WallClock's minute hand come alive together, the ribbon typing as the clinician's hands lift off the keyboard and the minute hand unwinding backwards in a motion-blurred sweep, the swept wedge lighting electric lime, a plate reads TIME ON NOTES",
         "reaction": "the clinician stares at her lifted hands",
         "ambient": "a quiet clinic room, keyboard clatter"
       },
@@ -876,7 +922,7 @@
       "key": 14
     },
     {
-      "id": 12,
+      "id": 13,
       "shot": 3,
       "at_s": 27.3,
       "vo_line": 5,
@@ -911,7 +957,7 @@
       "key": 15
     },
     {
-      "id": 13,
+      "id": 14,
       "shot": 4,
       "at_s": 30.9,
       "vo_line": 6,
@@ -923,13 +969,13 @@
       "offset": -0.0,
       "vo": "But another trial found AI notes occasionally wrong, so a clinician has to read every note before it's charted.",
       "phrase": "But another trial found",
-      "shows": "the draft note ribbon (NoteRibbon) slides along the counter toward the chart drawer (ModelledFolder) and one word on it, HE, lights up as plum-black type on an amber highlighter block, a plate reads NOTES OCCASIONALLY WRONG \u00b7 UCLA TRIAL",
+      "shows": "the draft note ribbon (NoteRibbon) slides along the counter toward the chart drawer (ModelledFolder) as the clinician's hand with the magenta pencil (scrubs cuff #5C6AA8) hovers at the top edge of the high frame in the lifted pose S3 ended on, its shadow lying across the ribbon, and one word on it, HE, lights up as plum-black type on an amber highlighter block, a plate reads NOTES OCCASIONALLY WRONG \u00b7 UCLA TRIAL",
       "sfx": "hum",
       "means": "notes occasionally wrong \u00b7 ucla trial",
       "rehook": "",
       "draw": {
         "subject": "the draft note ribbon (NoteRibbon)",
-        "action": "slides along the counter toward the chart drawer (ModelledFolder) and one word on it, HE, lights up as plum-black type on an amber highlighter block",
+        "action": "slides along the counter toward the chart drawer (ModelledFolder) as the clinician's hand with the magenta pencil (scrubs cuff #5C6AA8) hovers at the top edge of the high frame in the lifted pose S3 ended on, its shadow lying across the ribbon, and one word on it, HE, lights up as plum-black type on an amber highlighter block",
         "emotion": "oblivious",
         "annotation": "NOTES OCCASIONALLY WRONG \u00b7 UCLA TRIAL"
       },
@@ -938,7 +984,7 @@
         "e5"
       ],
       "choreo": {
-        "primary": "the draft note ribbon (NoteRibbon) slides along the counter toward the chart drawer (ModelledFolder) and one word on it, HE, lights up as plum-black type on an amber highlighter block, a plate reads NOTES OCCASIONALLY WRONG \u00b7 UCLA TRIAL",
+        "primary": "the draft note ribbon (NoteRibbon) slides along the counter toward the chart drawer (ModelledFolder) as the clinician's hand with the magenta pencil (scrubs cuff #5C6AA8) hovers at the top edge of the high frame in the lifted pose S3 ended on, its shadow lying across the ribbon, and one word on it, HE, lights up as plum-black type on an amber highlighter block, a plate reads NOTES OCCASIONALLY WRONG \u00b7 UCLA TRIAL",
         "reaction": "Hark hums along, eyes half shut, not noticing the glow",
         "ambient": "a quiet clinic room, paper hush"
       },
@@ -946,7 +992,7 @@
       "key": 16
     },
     {
-      "id": 14,
+      "id": 15,
       "shot": 4,
       "at_s": 34.416,
       "vo_line": 6,
@@ -958,13 +1004,13 @@
       "offset": 3.516,
       "vo": "But another trial found AI notes occasionally wrong, so a clinician has to read every note before it's charted.",
       "phrase": "so a clinician has",
-      "shows": "a clinician's hand with a magenta pencil (Hand + HandPencil), the same hand that lifted off the keyboard slams down an inch before the drawer after a held hush, strikes HE and writes SHE, the camera snapping in on Hark, a plate reads A CLINICIAN REVIEWS EVERY NOTE",
+      "shows": "a clinician's hand with a magenta pencil (Hand + HandPencil), the same hand that lifted off the keyboard slams down an inch before the drawer after a held hush, strikes HE and writes SHE, the camera snapping in to 1.2x centred near x650 y1000 so SHE, the pencil tip and Hark all stay inside x120 to 960, easing back to 1.0x before the brass plate lands, a plate reads A CLINICIAN REVIEWS EVERY NOTE",
       "sfx": "hit",
       "means": "a clinician reviews every note",
       "rehook": "rehook: the clinician's pencil strikes the scribe's wrong word before it reaches the chart",
       "draw": {
         "subject": "a clinician's hand with a magenta pencil (Hand + HandPencil), the same hand that lifted off the keyboard",
-        "action": "slams down an inch before the drawer after a held hush, strikes HE and writes SHE, the camera snapping in on Hark",
+        "action": "slams down an inch before the drawer after a held hush, strikes HE and writes SHE, the camera snapping in to 1.2x centred near x650 y1000 so SHE, the pencil tip and Hark all stay inside x120 to 960, easing back to 1.0x before the brass plate lands",
         "emotion": "embarrassed",
         "annotation": "A CLINICIAN REVIEWS EVERY NOTE"
       },
@@ -973,8 +1019,8 @@
         "e8"
       ],
       "choreo": {
-        "primary": "a clinician's hand with a magenta pencil (Hand + HandPencil), the same hand that lifted off the keyboard slams down an inch before the drawer after a held hush, strikes HE and writes SHE, the camera snapping in on Hark, a plate reads A CLINICIAN REVIEWS EVERY NOTE",
-        "reaction": "Hark hides his eyes behind his pencil arm, his ear cups flush pink, then he peeks and offers his pencil",
+        "primary": "a clinician's hand with a magenta pencil (Hand + HandPencil), the same hand that lifted off the keyboard slams down an inch before the drawer after a held hush, strikes HE and writes SHE, the camera snapping in to 1.2x centred near x650 y1000 so SHE, the pencil tip and Hark all stay inside x120 to 960, easing back to 1.0x before the brass plate lands, a plate reads A CLINICIAN REVIEWS EVERY NOTE",
+        "reaction": "Hark hides his eyes behind his pencil arm and his inner ear bells flush a hot copper-rose glow",
         "ambient": "a quiet clinic room, paper hush"
       },
       "kick": true,
@@ -982,7 +1028,7 @@
       "key": 17
     },
     {
-      "id": 15,
+      "id": 16,
       "shot": 4,
       "at_s": 36.613,
       "vo_line": 6,
@@ -994,13 +1040,13 @@
       "offset": 5.713,
       "vo": "But another trial found AI notes occasionally wrong, so a clinician has to read every note before it's charted.",
       "phrase": "read every note before",
-      "shows": "a brass attribution plate (BrassPlate) drops onto the counter beside the drawer and holds while the corrected note slides in, and the drawer shuts on the word charted, a plate reads ACTIVE PHYSICIAN OVERSIGHT \u00b7 NOT PASSIVE ACCEPTANCE \u00b7 DR. JOHN MAFI, UCLA HEALTH INTERNIST",
+      "shows": "a brass attribution plate (BrassPlate) drops onto the counter beside the drawer at x300 to 700, engraved large with the six-word quote and a smaller credit line underneath for the internist's name, and holds while the corrected note slides in, the drawer shutting on the word charted as the lit lime 22 tick on the yardstick standing by the window glows at the upper frame edge, a plate reads ACTIVE PHYSICIAN OVERSIGHT \u00b7 NOT PASSIVE ACCEPTANCE \u00b7 DR. JOHN MAFI, UCLA HEALTH INTERNIST",
       "sfx": "clank",
       "means": "active physician oversight \u00b7 not passive acceptance \u00b7 dr. john mafi, ucla health internist",
       "rehook": "",
       "draw": {
         "subject": "a brass attribution plate (BrassPlate)",
-        "action": "drops onto the counter beside the drawer and holds while the corrected note slides in, and the drawer shuts on the word charted",
+        "action": "drops onto the counter beside the drawer at x300 to 700, engraved large with the six-word quote and a smaller credit line underneath for the internist's name, and holds while the corrected note slides in, the drawer shutting on the word charted as the lit lime 22 tick on the yardstick standing by the window glows at the upper frame edge",
         "emotion": "firm",
         "annotation": "ACTIVE PHYSICIAN OVERSIGHT \u00b7 NOT PASSIVE ACCEPTANCE \u00b7 DR. JOHN MAFI, UCLA HEALTH INTERNIST"
       },
@@ -1009,15 +1055,15 @@
         "e6"
       ],
       "choreo": {
-        "primary": "a brass attribution plate (BrassPlate) drops onto the counter beside the drawer and holds while the corrected note slides in, and the drawer shuts on the word charted, a plate reads ACTIVE PHYSICIAN OVERSIGHT \u00b7 NOT PASSIVE ACCEPTANCE \u00b7 DR. JOHN MAFI, UCLA HEALTH INTERNIST",
-        "reaction": "the drawer settles and Hark straightens up",
+        "primary": "a brass attribution plate (BrassPlate) drops onto the counter beside the drawer at x300 to 700, engraved large with the six-word quote and a smaller credit line underneath for the internist's name, and holds while the corrected note slides in, the drawer shutting on the word charted as the lit lime 22 tick on the yardstick standing by the window glows at the upper frame edge, a plate reads ACTIVE PHYSICIAN OVERSIGHT \u00b7 NOT PASSIVE ACCEPTANCE \u00b7 DR. JOHN MAFI, UCLA HEALTH INTERNIST",
+        "reaction": "the drawer settles, Hark straightens up and offers his pencil",
         "ambient": "a quiet clinic room, paper hush"
       },
       "t": "36.613-39.250",
       "key": 18
     },
     {
-      "id": 16,
+      "id": 17,
       "shot": 5,
       "at_s": 39.25,
       "vo_line": 7,
@@ -1029,13 +1075,13 @@
       "offset": 0.0,
       "vo": "No trial tested orthopedics or Alaska, so this practice's number isn't measured yet.",
       "phrase": "No trial tested orthopedics",
-      "shows": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers) carries across the cut as the camera pulls back out through the exam-room window into a December snowfield, where the same yardstick now stands planted in deep snow on a big AlaskaOutline pressed into the drift, spruce and a low pink sun behind, the clinic window a small warm square far behind, a plate reads NO TRIAL IN ORTHOPEDICS OR ALASKA",
+      "shows": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers) fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left, a plate reads NO TRIAL IN ORTHOPEDICS OR ALASKA",
       "sfx": "swoosh",
       "means": "no trial in orthopedics or alaska",
       "rehook": "",
       "draw": {
         "subject": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers)",
-        "action": "carries across the cut as the camera pulls back out through the exam-room window into a December snowfield, where the same yardstick now stands planted in deep snow on a big AlaskaOutline pressed into the drift, spruce and a low pink sun behind, the clinic window a small warm square far behind",
+        "action": "fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left",
         "emotion": "awed",
         "annotation": "NO TRIAL IN ORTHOPEDICS OR ALASKA"
       },
@@ -1045,33 +1091,33 @@
         "e4"
       ],
       "choreo": {
-        "primary": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers) carries across the cut as the camera pulls back out through the exam-room window into a December snowfield, where the same yardstick now stands planted in deep snow on a big AlaskaOutline pressed into the drift, spruce and a low pink sun behind, the clinic window a small warm square far behind, a plate reads NO TRIAL IN ORTHOPEDICS OR ALASKA",
-        "reaction": "a small knee-bone stamp thumps into the snow beside the outline and Hark, tiny at the foot of the stick, looks up",
-        "ambient": "dusk wind over open snow, a faint wire hum"
+        "primary": "the lit lime 22 tick on the pale ash yardstick (HeightChart standing vertical, no printed numbers) fills the first frame of S5 at close range outside, the stick already planted in the deep snow of a December snowfield, and the camera pulls back to reveal a big AlaskaOutline pressed flat into the drift with no town labels, the stick at its centroid, spruce and a low pink horizon glow behind with the sun out of frame behind camera left, the clinic window a small warm non-emissive square far behind at lower right, and a small dish standing quiet on the far ridge upper left, a plate reads NO TRIAL IN ORTHOPEDICS OR ALASKA",
+        "reaction": "a small knee-bone stamp thumps into the snow beside the outline and Hark, tiny and passive at the foot of the stick, only looks up",
+        "ambient": "late-morning December wind over open snow"
       },
-      "t": "39.250-41.538",
+      "t": "39.250-40.623",
       "key": 19
     },
     {
-      "id": 17,
+      "id": 18,
       "shot": 5,
-      "at_s": 41.538,
+      "at_s": 40.623,
       "vo_line": 7,
       "anchor": {
         "vo_line": 7,
         "fraction": 0.0,
-        "offset": 2.288
+        "offset": 1.373
       },
-      "offset": 2.288,
+      "offset": 1.373,
       "vo": "No trial tested orthopedics or Alaska, so this practice's number isn't measured yet.",
-      "phrase": "Alaska, so this practice's",
-      "shows": "a small satellite dish on a pole under thin sky on a far ridge, never near the clinic turns a few degrees and blinks one weak signal arc that fizzles short, a small card hanging from its pole, a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
+      "phrase": "orthopedics or Alaska, so",
+      "shows": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds, a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
       "sfx": "ping",
       "means": "limited broadband and satellite capacity \u00b7 per the state",
       "rehook": "",
       "draw": {
-        "subject": "a small satellite dish on a pole under thin sky on a far ridge, never near the clinic",
-        "action": "turns a few degrees and blinks one weak signal arc that fizzles short, a small card hanging from its pole",
+        "subject": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them",
+        "action": "turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds",
         "emotion": "uneasy",
         "annotation": "LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE"
       },
@@ -1080,33 +1126,33 @@
         "e15"
       ],
       "choreo": {
-        "primary": "a small satellite dish on a pole under thin sky on a far ridge, never near the clinic turns a few degrees and blinks one weak signal arc that fizzles short, a small card hanging from its pole, a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
-        "reaction": "the card swings once and clears before the next phrase",
-        "ambient": "dusk wind over open snow, a faint wire hum"
+        "primary": "a small satellite dish on a pole on the far ridge upper left, opposite the clinic window at lower right, no wire or line joining them turns a few degrees and blinks one weak signal arc that points skyward and fizzles short as a small card drops from its pole, the five-word challenge large with PER THE STATE as a small credit beneath, while the lower-third plate from the reveal holds, a plate reads LIMITED BROADBAND AND SATELLITE CAPACITY \u00b7 PER THE STATE",
+        "reaction": "the card swings once and is off the pole by the comma after Alaska, before this practice is named",
+        "ambient": "late-morning December wind over open snow"
       },
-      "t": "41.538-43.369",
+      "t": "40.623-42.454",
       "key": 20
     },
     {
-      "id": 18,
+      "id": 19,
       "shot": 5,
-      "at_s": 43.369,
+      "at_s": 42.454,
       "vo_line": 7,
       "anchor": {
         "vo_line": 7,
         "fraction": 0.0,
-        "offset": 4.119
+        "offset": 3.204
       },
-      "offset": 4.119,
+      "offset": 3.204,
       "vo": "No trial tested orthopedics or Alaska, so this practice's number isn't measured yet.",
-      "phrase": "number isn't measured yet.",
-      "shows": "a frost-hatched ALASKA band on the yardstick frosts in around the lime tick, straddling it above and below with no edge marked inside it, as a cloud dims the low sun, a plate reads THIS PRACTICE \u00b7 NOT YET MEASURED",
+      "phrase": "this practice's number isn't",
+      "shows": "a frost-hatched ALASKA band on the yardstick frosts in around the lime tick, straddling it above and below with a clear 6 px margin either side of the tick and no edge marked inside it, as a cloud shadow slides left to right across the snow and dims the key about 20 percent, the plate holding at least 3 s, a plate reads THIS PRACTICE \u00b7 NOT YET MEASURED",
       "sfx": "hiss",
       "means": "this practice \u00b7 not yet measured",
       "rehook": "",
       "draw": {
         "subject": "a frost-hatched ALASKA band on the yardstick",
-        "action": "frosts in around the lime tick, straddling it above and below with no edge marked inside it, as a cloud dims the low sun",
+        "action": "frosts in around the lime tick, straddling it above and below with a clear 6 px margin either side of the tick and no edge marked inside it, as a cloud shadow slides left to right across the snow and dims the key about 20 percent, the plate holding at least 3 s",
         "emotion": "uncertain",
         "annotation": "THIS PRACTICE \u00b7 NOT YET MEASURED"
       },
@@ -1116,15 +1162,15 @@
         "e4"
       ],
       "choreo": {
-        "primary": "a frost-hatched ALASKA band on the yardstick frosts in around the lime tick, straddling it above and below with no edge marked inside it, as a cloud dims the low sun, a plate reads THIS PRACTICE \u00b7 NOT YET MEASURED",
+        "primary": "a frost-hatched ALASKA band on the yardstick frosts in around the lime tick, straddling it above and below with a clear 6 px margin either side of the tick and no edge marked inside it, as a cloud shadow slides left to right across the snow and dims the key about 20 percent, the plate holding at least 3 s, a plate reads THIS PRACTICE \u00b7 NOT YET MEASURED",
         "reaction": "Hark's ear cups tilt one up and one down as he squints at the band",
-        "ambient": "dusk wind over open snow, a faint wire hum"
+        "ambient": "late-morning December wind over open snow"
       },
-      "t": "43.369-45.200",
+      "t": "42.454-45.200",
       "key": 21
     },
     {
-      "id": 19,
+      "id": 20,
       "shot": 6,
       "at_s": 45.2,
       "vo_line": 8,
@@ -1136,13 +1182,13 @@
       "offset": 0.0,
       "vo": "About twenty two minutes. That's the bar for these ears.",
       "phrase": "About twenty two minutes.",
-      "shows": "HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe) in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, half-cocked, a plate reads ABOUT 22 MIN \u00b7 A DAY LESS ON NOTES",
+      "shows": "HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe) in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, the stick back indoors still wearing the frost band around the tick, half-cocked, a plate reads ABOUT 22 MIN \u00b7 A DAY LESS ON NOTES",
       "sfx": "boing",
       "means": "about 22 min \u00b7 a day less on notes",
       "rehook": "",
       "draw": {
         "subject": "HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe) in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce",
-        "action": "rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, half-cocked",
+        "action": "rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, the stick back indoors still wearing the frost band around the tick, half-cocked",
         "emotion": "hopeful",
         "annotation": "ABOUT 22 MIN \u00b7 A DAY LESS ON NOTES"
       },
@@ -1151,7 +1197,7 @@
         "e1"
       ],
       "choreo": {
-        "primary": "HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe) in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, half-cocked, a plate reads ABOUT 22 MIN \u00b7 A DAY LESS ON NOTES",
+        "primary": "HARK, a squat cream enamel tabletop listening puck with two polished copper ear-trumpet cups on swivel stalks, dot eyes on a plum-grey mesh band, a paper-slot mouth and one pencil arm (the ambient AI scribe) in the periwinkle orthopedic exam room under low December window light from screen left, its window onto snow and spruce rises from behind the tallest check on the maple counter in the frame-one composition, every check turned to a blank back with no amount and the floor plate gone, his ear cups level with the lit lime 22 tick on the yardstick at least 280 px to the right, the stick back indoors still wearing the frost band around the tick, half-cocked, a plate reads ABOUT 22 MIN \u00b7 A DAY LESS ON NOTES",
         "reaction": "the shorter checks lean in to look at the yardstick too",
         "ambient": "a quiet clinic room, a far hallway murmur"
       },
@@ -1159,7 +1205,7 @@
       "key": 22
     },
     {
-      "id": 20,
+      "id": 21,
       "shot": 6,
       "at_s": 48.41,
       "vo_line": 8,

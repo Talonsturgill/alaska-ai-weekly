@@ -74,7 +74,7 @@
       "claims": [
         "e1"
       ],
-      "pause_before": 0.35
+      "pause_before": 0.6
     }
   ],
   "caption_fixups": {
@@ -83,5 +83,5 @@
     "twenty two": "22"
   },
   "caption_quotes": [],
-  "pause_note": "Gate 0B/0C round 1: hold about 0.5 s of silence after 'So what's that worth?', about 0.3 s at the comma after 'wrong,' (the pencil hush, audio_arc silence_at), and 0.3 to 0.4 s before 'About twenty two minutes'. The vo plan marks these as [short pause] tags mid-line, never line-initial."
+  "pause_note": "Gate 0B/0C round 1: hold about 0.5 s of silence after 'So what's that worth?', about 0.3 s at the comma after 'wrong,' (the pencil hush, audio_arc silence_at), and 0.3 to 0.4 s before 'About twenty two minutes'. The vo plan marks these as [short pause] tags mid-line, never line-initial. Gate 0B round 2: the hold before 'About twenty two minutes' is 0.6 s, so the frost-band plate THIS PRACTICE \u00b7 NOT YET MEASURED holds at least 3 s real."
 }

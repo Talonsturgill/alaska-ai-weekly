@@ -1,0 +1,17 @@
+{
+  "0C": [
+    "Round 2 ship false, all eight paper fixes applied with no third read (cap). Check on the cut:",
+    "FIX 1: key 4 'The state health department' now has its own beat (the STATE HEALTH DEPT stamp descends on a falling whoosh, Hark's cups track it). Check the descent reads as a picture before key 5's thunk on 'preliminary'.",
+    "FIX 2: key 9's e3 plate is a small wall tag at the frame edge, secondary to the patient's nod. Check LISTENS \u00b7 DRAFTS THE NOTE is the only primary plate in that pocket.",
+    "FIX 3: S4 opens with the clinician's hand and magenta pencil at the top edge (the match cut). Check the match lands on the cut.",
+    "FIX 4 reconciled with 0B: S5 opens outside close on the lit tick with the stick already planted in snow, and S4's last frame shows the lit tick at the upper edge by the window. It is a cut on the tick, not a dolly through the glass. Check the carry reads.",
+    "FIX 5 NOT applied as written: e15 is contract must_ship with on_screen_verbatim true, so the card keeps LIMITED BROADBAND AND SATELLITE CAPACITY (PER THE STATE as a small credit). It now lands on 'orthopedics' and must be off the pole by the comma after 'Alaska', before 'this practice's'. Check it clears and never sits beside the practice.",
+    "FIX 6: the pencil hush is a cut, not a fade (hold 1.0 at 0.47 s before key 17, 0.05 from 0.35 s to 0.02 s before, 1.0 on the slam). The nodes stay at_s computed from key 17's word anchor, which follows the real read at every conform, so they track 'so' like a line anchor would. Check the hush in the mix report.",
+    "FIX 7 and 8: key 17 is one hit (Hark offers his pencil in key 18), and the BrassPlate is the six-word quote large with the Mafi credit smaller. Check legibility at about 2.3 s real."
+  ],
+  "0B": [
+    "Round 2 ship true. Top fix 1 (cut the e15 dish card) overruled by the claims contract (e15 must_ship, on_screen_verbatim). Mitigations applied: dish on the far ridge upper left opposite the clinic window, signal arc skyward, no wire, card off before 'this practice's', wire hum removed from the ambient. Check the muted read never ties broadband to the practice's system.",
+    "Key 21 THIS PRACTICE \u00b7 NOT YET MEASURED now lands on 'this' with a 0.6 s pause before line 8. Check it holds at least 3 s real after the conform.",
+    "The bed hole before line 8 is authored as bed nodes (line 8, -0.5 to -0.05 at 0.0). extra_dips stays empty because an authored bed ignores it."
+  ]
+}
