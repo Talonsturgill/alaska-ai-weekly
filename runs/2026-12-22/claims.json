@@ -13,7 +13,7 @@
   "Staff and service area in the spreadsheet's own words only ('nearly 600 medical and support staff statewide'; service area list). Built In says 251 employees, which conflicts, so neither a headcount nor clinic list beyond the sheet",
   "ADN does not name OrthoAlaska; it says 'an Anchorage-based orthopedic provider'. The name comes from the DOH file",
   "Amounts are the file's 'Award Amount (Preliminary)': label them preliminary where it matters",
-  "The 5% EMR replacement cap comes from a West Virginia governor's NOFO summary, not the CMS NOFO itself, and whether it applies to OrthoAlaska (NextGen certified?) is unverified: never say OrthoAlaska breaks or meets the cap",
+  "The 5% EMR replacement cap is Alaska's own funding framework (c20, from validator-3 v1): 5% of the STATE's total RHTP award for replacing a HITECH-certified EMR, counted across all applications. Whether it applies to OrthoAlaska is unverified: never say OrthoAlaska breaks, meets or is subject to the cap",
   "The 11-26 film covered the Year 1 Alaska Stroke Coalition RapidAI network: at most one passing mention",
   "Providence 'Alaska is already live' was about AMiON scheduling, not DAX: never use it",
   "Maine AG OrthoAlaska data notice was 403: never cite it"
@@ -321,22 +321,26 @@
   },
   {
    "id": "c20",
-   "status": "labeled",
-   "spoken": "A state summary of the federal rules caps replacing certified record systems at 5 percent of the money, while training and optimization aren't capped.",
-   "on_screen": "EMR REPLACEMENT · 5% CAP",
-   "source": "https://governor.wv.gov/sites/default/files/2025-12/Key%20Elements%20of%20NOFO.pdf",
+   "status": "verified-primary",
+   "spoken": "Alaska's own funding framework lists replacing a certified record system as a federal spending cap, at 5 percent of the state's total award.",
+   "on_screen": "EMR REPLACEMENT · 5% OF THE STATE'S TOTAL AWARD",
+   "source": "https://health.alaska.gov/media/uzmfre0h/ak-rhtp_portfolio-analysis-review-framework.pdf",
    "second_source": null,
-   "label": "per a state summary of the federal rules",
+   "label": "Alaska DOH Portfolio Analysis Review Framework, Fall 2026, updated October 15th, page 6",
    "requires": [
-    "NEVER say OrthoAlaska breaks, meets or is subject to the cap",
-    "the cap applies only to replacing existing certified HITECH EMRs",
-    "the CMS NOFO text itself wasn't reached",
-    "never apply the cap to OrthoAlaska in any line or frame; the legacy system's certification status is unverified"
+    "NEVER apply the cap to OrthoAlaska in any line or frame. Its legacy system's certification status is unverified, and nothing may say OrthoAlaska breaks, meets or is subject to the cap",
+    "the 5% is a share of the STATE's total RHTP award, applied across all applications together ('cumulative impact of applications') in each budget period. It is not a limit on any single award, so never say one award can be at most 5%",
+    "the cap covers only REPLACING a HITECH-certified EMR, so say 'replacing a certified record system', never 'record systems' in general",
+    "this Alaska document does NOT say training or optimization are uncapped. If c20's second half is kept, it stays attributed to the West Virginia summary, or it is cut",
+    "this is the state restating federal caps and pointing to the CMS NOFO. Call it Alaska's framework, never the federal rule text itself",
+    "name no vendor",
+    "the old half 'training and optimization aren't capped' is CUT (only the West Virginia summary said it)"
    ],
    "contract": {
     "must_ship": false,
     "on_screen_verbatim": false
-   }
+   },
+   "merged_from": "validator-3 v1 (replaces the West Virginia summary source)"
   },
   {
    "id": "c21",
@@ -680,6 +684,125 @@
     "must_ship": false,
     "on_screen_verbatim": false
    }
+  },
+  {
+   "id": "v2",
+   "status": "verified-primary",
+   "spoken": "When requests in a capped category run over the limit, the state says it weighs project scores, portfolio fit and cost effectiveness.",
+   "on_screen": "OVER A CAP · SCORES + COST EFFECTIVENESS DECIDE",
+   "source": "https://health.alaska.gov/media/uzmfre0h/ak-rhtp_portfolio-analysis-review-framework.pdf",
+   "label": "Alaska DOH Portfolio Analysis Review Framework, page 6",
+   "verbatim": "Page 6: 'Where the total requested funding and anticipated expenditures exceed allowable limits in any given category, prioritization will consider both portfolio and project-level scores, as well as cost effectiveness.'",
+   "requires": [
+    "NEVER apply this to OrthoAlaska or say its award was weighed against the cap",
+    "this is a process statement, not a finding that any category ran over its limit"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   },
+   "second_source": null,
+   "merged_from": "validator-3 v2"
+  },
+  {
+   "id": "v3",
+   "status": "verified-primary",
+   "spoken": "The state says its portfolio review aims to avoid over-concentration of funding in any single region, population, initiative, pathway or service type.",
+   "on_screen": "AVOID OVER-CONCENTRATION · REGION · POPULATION · SERVICE",
+   "source": "https://health.alaska.gov/media/uzmfre0h/ak-rhtp_portfolio-analysis-review-framework.pdf",
+   "label": "Alaska DOH Portfolio Analysis Review Framework, page 5",
+   "verbatim": "Page 5, 'Portfolio-Level Review': 'This approach allows the Department to promote balance across the full set of funded projects, respond to application patterns as they emerge, and avoid over-concentration of funding in any single region, population, initiative, pathway, or service type.'",
+   "requires": [
+    "this is on page 5, not page 6 as analyst-2 says",
+    "'organization' is NOT in the over-concentration list, so never say the state aims to avoid concentrating money in one organization",
+    "never use this to suggest the OrthoAlaska award breaks the state's own policy",
+    "if used, keep 'region, population, initiative, pathway or service type' accurate, or say 'any single region or service type'"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   },
+   "second_source": null,
+   "merged_from": "validator-3 v3"
+  },
+  {
+   "id": "v4",
+   "status": "verified-primary",
+   "spoken": "The same framework says portfolio review doesn't set quotas or caps by organization or provider type.",
+   "on_screen": "NO QUOTAS OR CAPS BY ORGANIZATION",
+   "source": "https://health.alaska.gov/media/uzmfre0h/ak-rhtp_portfolio-analysis-review-framework.pdf",
+   "label": "Alaska DOH Portfolio Analysis Review Framework, page 1",
+   "verbatim": "Page 1, 'How Portfolio Review Works': 'Portfolio review is the process of balancing amongst the different dimensions. It does not set quotas or caps by organization or provider type.'",
+   "requires": [
+    "this is on page 1, not page 6 as analyst-2 says",
+    "say 'doesn't', not 'does not', in VO (house contraction style)",
+    "it covers quotas and caps by organization or provider type only. It does not contradict the federal expense-category caps in v1, so never put the two side by side as a contradiction"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   },
+   "second_source": null,
+   "merged_from": "validator-3 v4"
+  },
+  {
+   "id": "v5",
+   "status": "verified-primary",
+   "spoken": "For this program, Alaska counts every area outside Anchorage as rural.",
+   "on_screen": "RURAL · EVERYWHERE OUTSIDE ANCHORAGE",
+   "source": "https://health.alaska.gov/media/pujdhdmh/ak-rhtp_implementation_project-evaluation-framework.pdf",
+   "label": "Alaska DOH Project Application Evaluation Framework, Implementation Pathway, Fall 2026, updated October 15th, page 3",
+   "verbatim": "Page 3, Rural Impact (15%) criterion: 'For the purposes of RHTP, all areas outside of Anchorage are considered rural.'",
+   "requires": [
+    "the document's real title is 'Project Application Evaluation Framework Implementation Pathway - Fall 2026', not 'Implementation Project Evaluation Framework'",
+    "this is the implementation pathway framework. The planning pathway uses a separate framework, which I didn't check",
+    "pair with v6 whenever used, so an Anchorage-based applicant is never framed as ineligible"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   },
+   "second_source": null,
+   "merged_from": "validator-3 v5"
+  },
+  {
+   "id": "v6",
+   "status": "verified-primary",
+   "spoken": "Organizations anywhere in the state can qualify if their projects show impact on rural health care or on the health of rural Alaskans.",
+   "on_screen": "ANY ORGANIZATION · IF RURAL IMPACT IS SHOWN",
+   "source": "https://health.alaska.gov/media/pujdhdmh/ak-rhtp_implementation_project-evaluation-framework.pdf",
+   "label": "Alaska DOH Project Application Evaluation Framework, Implementation Pathway, pages 3 to 4",
+   "verbatim": "Pages 3 to 4, Rural Impact criterion: 'Organizations located across the state are eligible for RHTP funding if projects can demonstrate impact on rural health care delivery systems or on the health status and outcomes of rural Alaskans.'",
+   "requires": [
+    "the sentence breaks across pages 3 and 4 ('if projects can' ends page 3)",
+    "the clause has two branches. Never drop 'or on the health status and outcomes of rural Alaskans' when quoting it",
+    "frame eligibility as settled, never as a question about OrthoAlaska (consistent with c19)"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   },
+   "second_source": null,
+   "merged_from": "validator-3 v6"
+  },
+  {
+   "id": "v7",
+   "status": "verified-primary",
+   "spoken": "The state scores rural impact in proportion to each applicant's service environment, starting capacity and how much the change means for the community.",
+   "on_screen": "RURAL IMPACT · 15% OF THE SCORE",
+   "source": "https://health.alaska.gov/media/pujdhdmh/ak-rhtp_implementation_project-evaluation-framework.pdf",
+   "label": "Alaska DOH Project Application Evaluation Framework, Implementation Pathway, page 3",
+   "verbatim": "Page 3, 'Rural Impact (15%)': 'Rural impact will be assessed in proportion to the applicant's service environment, baseline capacity, and the significance of the change for the affected community or region.'",
+   "requires": [
+    "the source says 'assessed', not 'scored'. 'Scores' in the VO is a fair paraphrase because it is a weighted scoring criterion, but a quote must read 'assessed'",
+    "never say what score OrthoAlaska received, because none is published"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   },
+   "second_source": null,
+   "merged_from": "validator-3 v7"
   }
  ],
  "quotes": [
@@ -793,6 +916,10 @@
   {
    "claim": "'AI-driven medical records system' as the film's own framing",
    "reason": "validator 1 note 6, the AI part is the ambient scribe"
+  },
+  {
+   "claim": "Training and optimization aren't capped (old c20 second half)",
+   "reason": "validator-3: only the West Virginia governor's summary says it, Alaska's framework doesn't; cut with the source swap"
   }
  ],
  "story_fuel_verified": [
@@ -892,5 +1019,8 @@
    "url": "https://alaskapublic.org/news/health/2025-03-06/providence-medical-group-addresses-role-of-artificial-intelligence-in-healthcare",
    "status": "ok"
   }
+ ],
+ "validators_merged": [
+  "validator-3 (Phase 3.5 side check): v1 into c20, v2 to v7 added"
  ]
 }
