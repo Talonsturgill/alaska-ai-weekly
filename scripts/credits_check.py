@@ -130,6 +130,12 @@ def _self_test():
     expect("with no on-screen names the labels are unchanged",
            _bs._source_labels(sources) == ["ANCHORAGE DAILY NEWS", "ALASKA BEACON",
                                             "FAIRBANKS DAILY NEWS-MINER", "EXAMPLE.ORG"])
+    doi = "DOI 10.1002/LOM3.70037"
+    expect("the 12-23 read L0M3 passes the LOM3 DOI", not missing_ocr_lines([doi], ["DOI 10.1002/L0M3.70037"]))
+    expect("an O/0 or I/1 swap anywhere passes (GRANT NO. 1O1 read for 101)", not missing_ocr_lines(["GRANT NO. 101"], ["GRANT N0. 1O1"]))
+    expect("a truncated DOI still fails", missing_ocr_lines([doi], ["DOI 10.1002/LOM3.700"]) == [doi])
+    expect("a missing line still fails", missing_ocr_lines([doi, "NOAA FISHERIES"], ["NOAA FISHERIES"]) == [doi])
+    expect("the older digraphs still fold", not missing_ocr_lines(["LICENSED UNDER CC BY 4.0", "THE TIDE"], ["LICENSED UNDER CC BY 4.8 IHE TIDE"]))
     print("credits_check self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -306,13 +312,21 @@ def _ocr_frames(paths):
 # zero ('L0M3') at all three samples of the 2026-12-23 film's credits, while every other row of the card read
 # exactly; a human read of the same frame shows LOM3. The fold is that one journal code (Limnology and Oceanography
 # Methods), so it can't excuse a missing or truncated DOI.
-_OCR_CONFUSIONS = (('IH', 'TH'), ('CCBY48', 'CCBY40'), ('CINCOMPETECH', 'INCOMPETECH'), ('L0M3', 'LOM3'))
+# GENERAL O/0 AND I/1 FOLD (machine pass 2026-12-23, queue credits-ocr-o-zero). The fourth fold was one measured
+# string, and the next DOI, grant number or journal code with an O or an I beside digits would stop a run the same
+# way. The mono credits face draws O and 0, I and 1 close enough that this engine swaps them at the crop's scale, and
+# no credit is told apart from another by those glyphs alone. So after the digraphs, both sides map O to 0 and I to
+# 1 (lowercase l is upper-cased to L before this and is not folded). It still can't excuse a missing or truncated
+# credit: every other character of the line must be read, in order, and a line that isn't on screen gives no glyphs.
+# The 12-23 ('L0M3', 'LOM3') pair is subsumed and dropped. Cases in --self-test.
+_OCR_CONFUSIONS = (('IH', 'TH'), ('CCBY48', 'CCBY40'), ('CINCOMPETECH', 'INCOMPETECH'))
+_GLYPH_FOLD = str.maketrans({'O': '0', 'I': '1'})
 
 
 def _fold(s):
     for a, b in _OCR_CONFUSIONS:
         s = s.replace(a, b)
-    return s
+    return s.translate(_GLYPH_FOLD)
 
 
 def missing_ocr_lines(expected, recognized):
