@@ -58,7 +58,7 @@ B = [
  (11, 6, 0.0, "chime", WEDGE,
   "receives the clicked-in traces as they slide out of the cutaway's top edge onto a strip of the same pale mote card in its inset in the upper third, and reads them one after another, eyes tracking each trace while its sea-glass fan warms a notch per trace learned",
   "reading", "NEURAL NETWORK · LEARNS THE BOTTOM BY ITS ECHO", "Wedge's tally wheels click forward one notch per trace", ""),
- (21, 6, W("bottom"), "tick", "Wedge in its inset",
+ (21, 6, W("echo"), "tick", "Wedge in its inset",
   "locks its tally wheels with a final tick as its fan reaches full warmth, and a new unlabelled trace slides in and Wedge names it SAND on a small rounded gold tab on its own (no rule or underline)",
   "proud", "NAMED FROM THE ECHO ALONE", "Wedge's ivory eyes crinkle", ""),
  (12, 7, 0.0, "swish", "a small hull glyph at the surface on the left trailing a wide swath of 15 thin dashed ice-grey spokes fanning about 65 degrees each side (the MULTIBEAM, plainly not Wedge's shape), and " + BEAM + " on the right, split side-on in one water column",

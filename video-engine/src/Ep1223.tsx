@@ -1,0 +1,596 @@
+import React from 'react';
+import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {z} from 'zod';
+import {GradeLayer} from './lib/lighting';
+import {VoiceProvider, useVoice} from './lib/voice';
+import {cameraKick, kickTransform} from './lib/camera';
+import {EndCredits} from './lib/EndCredits';
+import {assertCropSafe} from './lib/cropsafe';
+import {CaptionBar} from './lib/captions';
+import {MONO, monoW} from './lib/prospect';
+import {Wedge, CenterLine} from './lib/sonar';
+import {Halibut, KingCrab} from './lib/fauna';
+import {SearchReticle, PendingMark} from './lib/vision';
+import {plateSeq} from './lib/plateseq';
+import {IDS} from './Ep1223Ids';
+
+// A Photo Teaches the Echo, 2026-12-23. art_direction.json rev 3. NOAA Fisheries (feature December 22nd, DOI 10.1002/lom3.70037):
+// experts labeled towed stereo camera photos, a model classified the rest, and those labels taught a neural network to read the
+// Gulf of Alaska seabed from single beam echosounder returns taken at the same spots. Per NOAA Fisheries about 94 percent
+// precision on sand and mud, 78 on bedrock. WEDGE stands in for the network at its reading table, never aboard a ship. The beam
+// is one narrow ruled gold line (CenterLine), never Wedge's fan. Salmon-pink is only the human hand and its labels.
+// ROUGH CUT (Phase 5 step 3a): every shot staged at its time from the shelf, polish comes in passes after roughcut.mp4.
+const W = 1080, H = 1920;
+const CAPTION_TOP = 1336;
+const CAP_GUARD = CAPTION_TOP - 36;
+const C = {
+  ink: '#061517', water0: '#2E6E66', water1: '#17423F', water2: '#0B2427', mote: '#9FC2BC',
+  chart: '#0F2E30', contour: '#7E9A98', card: '#DDEBE6',
+  sand: '#D9B77A', sandD: '#B8955A', kelp: '#5E8C3A', kelpD: '#46692B', rock: '#343C45', rockChart: '#6E7A86', strata: '#8A6E52',
+  salmon: '#F58B7C', salmonD: '#C9645A', gold: '#F4ECC2', goldD: '#C9B26A', glass: '#BFE0D6', wedge: '#56646F',
+  dash: '#A9B4BC', ivory: '#FFF8E6', trace: '#7FD3C4',
+};
+const INK = C.ink;
+
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const EZ = Easing.bezier(0.2, 1.16, 0.3, 1);
+const ease = (f: number, a: number, d = 24) => interpolate(f, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EZ});
+const easeIO = (f: number, a: number, d = 24) => interpolate(f, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const settle = (f: number, a: number, amp = 1, k = 5) => (f < a ? 0 : amp * Math.exp(-(f - a) / k) * Math.sin((f - a) / 1.7));
+
+type SP = {f: number; from: number; dur: number; b: (id: number) => number; kicks: number[]; bt: (id: number) => number; acc: number};
+type SceneProps = {p: SP};
+
+const SVG: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>{children}</svg>
+);
+
+/** THE PLATE: pale mote card, ink type, one weight, sized to its string by arithmetic. */
+const Plate: React.FC<{text?: string; displayLines?: string[]; x?: number; y: number; size?: number; p?: number; maxW?: number}> =
+({text, displayLines, x = 540, y, size = 34, p = 1, maxW = 1020}) => {
+  const ls = displayLines ?? [text ?? ''];
+  const w = Math.min(maxW, Math.max(...ls.map((l) => monoW(l, size))) + 56);
+  const h = ls.length * (size + 16) + 14;
+  const yy = Math.min(y, CAP_GUARD - h / 2);
+  assertCropSafe(ls.join(' '), yy - h / 2, yy + h / 2);
+  const k = clamp01(p);
+  const fr = useCurrentFrame();
+  if (k <= 0.01) return null;
+  const xx = Math.max(w / 2 + 12, Math.min(1080 - w / 2 - 12, x));
+  const sc = (0.88 + 0.12 * Math.min(1, k * 1.15)) * (1 + 0.01 * Math.sin(fr / 11 + x * 0.01));
+  return (
+    <g opacity={Math.min(1, k * 1.7)} transform={`translate(${xx} ${yy}) scale(${sc})`}>
+      <rect x={-w / 2 + 6} y={-h / 2 + 8} width={w} height={h} rx={6} fill="#000" opacity={0.35} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={6} fill={C.card} stroke={INK} strokeWidth={4} />
+      {ls.map((l, i) => (
+        <text key={i} x={0} y={-h / 2 + 7 + (size + 16) * (i + 0.5) + size * 0.36} textAnchor="middle" fontFamily={MONO} fontWeight={800}
+          fontSize={size} letterSpacing={1.5} fill={INK}>{l}</text>
+      ))}
+    </g>
+  );
+};
+
+const CHIP = 'ILLUSTRATION';
+type Cam = {z: number; fx: number; fy: number};
+const Frame: React.FC<{p: SP; cam?: (f: number) => Cam; z0?: number; z1?: number; overlay?: React.ReactNode; bg?: string; children: React.ReactNode}> =
+({p, cam, z0 = 1.0, z1 = 1.05, overlay, bg = C.water2, children}) => {
+  const jl = kickTransform(p.f, cameraKick(p.f, p.from, p.dur, p.kicks));
+  const c: Cam = cam ? cam(p.f) : {z: lerp(z0, z1, easeIO(p.f, 0, Math.max(1, p.dur))), fx: 540 + 6 * Math.sin(p.f / 110), fy: 960};
+  const zz = Math.max(1, c.z);
+  const fx = Math.max(540 / zz, Math.min(1080 - 540 / zz, c.fx)), fy = Math.max(960 / zz, Math.min(1920 - 960 / zz, c.fy));
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', inset: 0, background: bg}} />
+      <div style={{position: 'absolute', inset: 0, transform: `translate(${jl.x + 2 * Math.sin(p.f / 23)}px, ${jl.y + 3 * Math.sin(p.f / 17 + 1)}px) translate(${540 - fx * zz}px, ${960 - fy * zz}px) scale(${zz})`, transformOrigin: '0 0'}}>
+        {children}
+      </div>
+      {overlay && <SVG>{overlay}</SVG>}
+      <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
+        <g data-band="ok">
+          <rect x={50} y={436} width={monoW(CHIP, 20) + 30} height={38} rx={5} fill={INK} stroke={C.card} strokeWidth={2.4} opacity={0.9} />
+          <text x={65} y={462} fontFamily={MONO} fontWeight={800} fontSize={20} letterSpacing={1.5} fill={C.card}>{CHIP}</text>
+        </g>
+      </svg>
+      <GradeLayer f={p.f} bloom={0.08} vignette={0.32} grain={0.05} warmth={0.03} />
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------ shared sets and props
+/** sunlit Gulf water: jade near the surface, haze only far down, god-rays from the surface key, pale motes. */
+const Gulf: React.FC<{f: number; id: string; seabed?: number}> = ({f, id, seabed = 1260}) => (
+  <g>
+    <defs>
+      <linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={C.water0} />
+        <stop offset="0.55" stopColor={C.water1} />
+        <stop offset="1" stopColor={C.water2} />
+      </linearGradient>
+      <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#DCEFE6" stopOpacity={0.22} />
+        <stop offset="1" stopColor="#DCEFE6" stopOpacity={0} />
+      </linearGradient>
+    </defs>
+    <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={`url(#${id}w)`} />
+    {[0, 1, 2, 3].map((i) => {
+      const x = 120 + i * 270 + 30 * Math.sin(f / 60 + i);
+      return <polygon key={i} points={`${x - 30},0 ${x + 40},0 ${x + 170},${seabed} ${x + 20},${seabed}`} fill={`url(#${id}r)`} opacity={0.6 + 0.3 * Math.sin(f / 40 + i * 2)} />;
+    })}
+    {Array.from({length: 26}).map((_, i) => {
+      const x = (i * 197 + f * (0.3 + (i % 3) * 0.1)) % 1080, y = (i * 311 + f * 0.4) % seabed;
+      return <circle key={i} cx={x} cy={y} r={2 + (i % 3)} fill={C.mote} opacity={0.35} />;
+    })}
+  </g>
+);
+
+/** the seabed band with sand ripples, a contact shade at its top edge. */
+const Seabed: React.FC<{y: number; kind?: 'sand' | 'gravel' | 'mixed'; x0?: number; x1?: number}> = ({y, kind = 'sand', x0 = -40, x1 = 1120}) => (
+  <g>
+    <rect x={x0} y={y} width={x1 - x0} height={1920 - y} fill={kind === 'gravel' ? C.kelpD : C.sandD} stroke={INK} strokeWidth={4} />
+    <rect x={x0} y={y} width={x1 - x0} height={22} fill={kind === 'gravel' ? C.kelp : C.sand} />
+    {Array.from({length: 14}).map((_, i) => (
+      <path key={i} d={`M ${x0 + 20 + i * 80} ${y + 50 + (i % 3) * 30} q 20 -12 40 0 t 40 0`} stroke={INK} strokeWidth={2.5} fill="none" opacity={0.35} />
+    ))}
+  </g>
+);
+
+/** a towed camera photo in a white border: sand ripples, gravel pebbles or slate bedrock. */
+const Photo: React.FC<{x: number; y: number; w?: number; kind?: 'sand' | 'gravel' | 'rock'; rot?: number; s?: number}> = ({x, y, w = 260, kind = 'sand', rot = 0, s = 1}) => {
+  const h = w * 0.72;
+  const fill = kind === 'sand' ? C.sand : kind === 'gravel' ? C.kelp : C.rock;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <rect x={-w / 2 + 8} y={-h / 2 + 10} width={w} height={h} fill="#000" opacity={0.35} rx={4} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={C.ivory} stroke={INK} strokeWidth={4} rx={4} />
+      <rect x={-w / 2 + 14} y={-h / 2 + 14} width={w - 28} height={h - 28} fill={fill} stroke={INK} strokeWidth={3} />
+      {kind === 'sand' && Array.from({length: 5}).map((_, i) => (
+        <path key={i} d={`M ${-w / 2 + 24} ${-h / 2 + 34 + i * (h - 60) / 5} q ${w * 0.1} -10 ${w * 0.2} 0 t ${w * 0.2} 0 t ${w * 0.2} 0 t ${w * 0.18} 0`} stroke={C.sandD} strokeWidth={4} fill="none" />
+      ))}
+      {kind === 'gravel' && Array.from({length: 14}).map((_, i) => (
+        <ellipse key={i} cx={-w / 2 + 34 + ((i * 53) % (w - 68))} cy={-h / 2 + 30 + ((i * 37) % (h - 60))} rx={10 + (i % 3) * 3} ry={7 + (i % 2) * 3} fill={i % 2 ? C.kelpD : '#8FA46A'} stroke={INK} strokeWidth={2} />
+      ))}
+      {kind === 'rock' && (
+        <g>
+          <polygon points={`${-w / 2 + 14},${h / 2 - 14} ${-w * 0.2},${-h * 0.15} ${w * 0.05},${h * 0.05} ${w * 0.25},${-h * 0.25} ${w / 2 - 14},${h * 0.1} ${w / 2 - 14},${h / 2 - 14}`} fill="#4A535E" stroke={INK} strokeWidth={3} />
+          {[0, 1, 2].map((i) => <line key={i} x1={-w / 2 + 20} x2={w / 2 - 20} y1={h * 0.1 + i * 14} y2={h * 0.1 + i * 14 - 6} stroke={C.strata} strokeWidth={2.5} />)}
+        </g>
+      )}
+    </g>
+  );
+};
+
+/** the hand-written label: salmon-pink tag, wobbly marker type, optional float. */
+const Label: React.FC<{x: number; y: number; text: string; write?: number; float?: boolean; rot?: number; s?: number; blank?: boolean}> =
+({x, y, text, write = 1, float = false, rot = 0, s = 1, blank = false}) => {
+  const n = Math.round(text.length * clamp01(write));
+  const w = Math.max(120, monoW(text, 30) + 40);
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      {float && <g><line x1={0} y1={-30} x2={0} y2={-58} stroke={INK} strokeWidth={3} /><circle cx={0} cy={-70} r={16} fill={C.salmon} stroke={INK} strokeWidth={3.5} /><path d="M -10 -74 a 10 8 0 0 1 12 -6" stroke={C.ivory} strokeWidth={3} fill="none" /></g>}
+      <rect x={-w / 2 + 5} y={-26 + 6} width={w} height={52} rx={8} fill="#000" opacity={0.3} />
+      <rect x={-w / 2} y={-26} width={w} height={52} rx={8} fill={blank ? C.ivory : C.salmon} stroke={INK} strokeWidth={4} />
+      {!blank && <text x={0} y={11} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} letterSpacing={2} fill={INK}>{text.slice(0, n)}</text>}
+    </g>
+  );
+};
+
+/** the echo trace at the surface end: smooth ripples for sand, jagged for gravel, flat when empty. */
+const Trace: React.FC<{x: number; y: number; w?: number; kind?: 'sand' | 'gravel' | 'empty'; glow?: number; f: number}> = ({x, y, w = 360, kind = 'sand', glow = 0, f}) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40, xx = -w / 2 + 20 + t * (w - 40);
+    const yy = kind === 'empty' ? 0 : kind === 'sand' ? 16 * Math.sin(t * Math.PI * 4 + f / 9) : (i % 2 ? -1 : 1) * (14 + 12 * Math.abs(Math.sin(i * 1.7)));
+    pts.push(`${xx},${yy}`);
+  }
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x={-w / 2 + 6} y={-58} width={w} height={116} rx={10} fill="#000" opacity={0.3} />
+      <rect x={-w / 2} y={-64} width={w} height={116} rx={10} fill={INK} stroke={C.card} strokeWidth={3} />
+      <polyline points={pts.join(' ')} transform="translate(0 -6)" stroke={C.trace} strokeWidth={10} opacity={0.2 + 0.4 * glow} fill="none" />
+      <polyline points={pts.join(' ')} transform="translate(0 -6)" stroke={C.trace} strokeWidth={4} fill="none" />
+    </g>
+  );
+};
+
+/** a legend chip: colour swatch, name, the precision figure. */
+const Chip: React.FC<{x: number; y: number; label: string; num: string; color: string; k?: number}> = ({x, y, label, num, color, k = 1}) => {
+  if (k <= 0.01) return null;
+  const w = monoW(label, 24) + monoW(num, 30) + 90;
+  return (
+    <g transform={`translate(${x} ${y + (1 - clamp01(k)) * -60}) scale(${0.8 + 0.2 * clamp01(k)})`} opacity={clamp01(k * 2)}>
+      <rect x={-w / 2 + 5} y={-26} width={w} height={56} rx={8} fill="#000" opacity={0.3} />
+      <rect x={-w / 2} y={-30} width={w} height={56} rx={8} fill={C.card} stroke={INK} strokeWidth={4} />
+      <rect x={-w / 2 + 12} y={-18} width={32} height={32} rx={5} fill={color} stroke={INK} strokeWidth={3} />
+      <text x={-w / 2 + 56} y={7} fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>{label}</text>
+      <text x={w / 2 - 14} y={9} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>{num}</text>
+    </g>
+  );
+};
+
+/** the gold beam, vertical, from (x, y0) seabed end up to y1 surface end. */
+const Beam: React.FC<{x: number; y0: number; y1: number; f: number; draw?: number}> = ({x, y0, y1, f, draw = 1}) => (
+  <g transform={`translate(${x} ${y0})`}>
+    <CenterLine f={f} R={(y0 - y1) / 0.97} mode="ruled" draw={draw} glow={0.6} />
+  </g>
+);
+
+/** the enamel towed camera pod with two matched lenses on its tow cable. */
+const Pod: React.FC<{x: number; y: number; f: number; blink?: number; s?: number; swing?: number}> = ({x, y, f, blink = 0, s = 1, swing = 0}) => (
+  <g transform={`translate(${x} ${y}) rotate(${swing}) scale(${s})`}>
+    <line x1={0} y1={-60} x2={0} y2={-900} stroke={INK} strokeWidth={4} />
+    <rect x={-110} y={-62} width={220} height={124} rx={40} fill="#E9A23B" stroke={INK} strokeWidth={5} />
+    <rect x={-96} y={-52} width={192} height={30} rx={14} fill="#F6C66A" opacity={0.7} />
+    {[-50, 50].map((dx) => (
+      <g key={dx}>
+        <circle cx={dx} cy={14} r={34} fill={INK} stroke={C.card} strokeWidth={4} />
+        <ellipse cx={dx} cy={14} rx={22} ry={22 * (1 - clamp01(blink))} fill="#2B6F8C" />
+        <circle cx={dx - 8} cy={6} r={6} fill={C.ivory} opacity={1 - clamp01(blink)} />
+      </g>
+    ))}
+  </g>
+);
+
+/** Wedge's pale mote-card reading-table inset with its desk practical. */
+const WedgeInset: React.FC<{x: number; y: number; w: number; h: number; f: number; warm?: number; mood?: React.ComponentProps<typeof Wedge>['mood']; look?: number; tally?: number; children?: React.ReactNode}> =
+({x, y, w, h, f, warm = 0, mood = 'reading', look = 0, tally = 0, children}) => (
+  <g>
+    <rect x={x + 8} y={y + 10} width={w} height={h} rx={12} fill="#000" opacity={0.35} />
+    <rect x={x} y={y} width={w} height={h} rx={12} fill={C.card} stroke={C.chart} strokeWidth={6} />
+    {Array.from({length: Math.floor(w / 40)}).map((_, i) => <line key={i} x1={x + 20 + i * 40} x2={x + 20 + i * 40} y1={y + 8} y2={y + h - 8} stroke={C.contour} strokeWidth={1.5} opacity={0.5} />)}
+    <rect x={x + 16} y={y + h - 54} width={w - 32} height={20} rx={4} fill="#8A6E52" stroke={INK} strokeWidth={3} />
+    <circle cx={x + w - 50} cy={y + 50} r={14} fill={C.gold} stroke={INK} strokeWidth={3} opacity={0.9} />
+    <g opacity={0.25 + 0.15 * Math.sin(f / 9)}><circle cx={x + w - 50} cy={y + 50} r={34} fill={C.gold} /></g>
+    <Wedge x={x + w * 0.3} y={y + h - 62} s={Math.min(w, h) / 1100} f={f} mood={mood} look={look} lit={0.6 + 0.4 * warm} tallyR={tally} blobs={20} />
+    {children}
+  </g>
+);
+
+// ------------------------------------------------------------------ the poster (S1, and S6's button)
+const PX = 540, SEAY = 1130, SURY = 640;
+const Poster: React.FC<{f: number; id: string; kind?: 'sand' | 'rock'; write?: number; rise?: number; traceKind?: 'sand' | 'empty'; glow?: number; ledge?: number; blank?: boolean}> =
+({f, id, kind = 'sand', write = 1, rise = 0, traceKind = 'sand', glow = 0, ledge = 0, blank = false}) => {
+  const ly = lerp(SEAY - 40, SURY + 110, easeIO(rise, 0, 1));
+  return (
+    <g>
+      <Gulf f={f} id={id} seabed={1260} />
+      <Seabed y={1250} />
+      {ledge > 0 && (
+        <g transform={`translate(860 ${1250 + (1 - clamp01(ledge)) * 120})`}>
+          <polygon points="-120,0 -80,-110 -10,-150 60,-100 110,0" fill={C.rock} stroke={INK} strokeWidth={5} />
+          <path d="M -80 -110 L -10 -150 L 60 -100" stroke={C.strata} strokeWidth={3} fill="none" />
+          <ellipse cx={0} cy={4} rx={130} ry={14} fill={INK} opacity={0.5} />
+        </g>
+      )}
+      <Beam x={PX} y0={SEAY - 90} y1={SURY + 60} f={f} />
+      <Trace x={PX} y={SURY} kind={traceKind} glow={glow} f={f} />
+      <Photo x={PX} y={SEAY} w={300} kind={kind} />
+      <Label x={rise > 0 ? PX : PX + 60} y={rise > 0 ? ly : SEAY + 50} text="SAND" write={write} float={rise > 0} blank={blank} rot={rise > 0 ? 0 : -6} />
+    </g>
+  );
+};
+
+// ------------------------------------------------------------------ S1: photo teaches echo
+const S1: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const write = ease(f, 0, 30);
+  const rise = easeIO(f, b(20), 40);
+  const glow = ease(f, b(20) + 36, 20);
+  const chipA = ease(f, b(20) + 30, 16), chipB = ease(f, b(3), 16), ledge = ease(f, b(3) + 4, 20);
+  const card = ease(f, b(4), 18), pod = easeIO(f, b(5), 30);
+  const cam = (fr: number): Cam => ({z: lerp(1.12, 1.0, easeIO(fr, 0, 70)), fx: 540, fy: lerp(1000, 960, easeIO(fr, 0, 70))});
+  return (
+    <Frame p={p} cam={cam} overlay={<>
+      <Plate x={540} y={545} size={40} text="A PHOTO TEACHES THE ECHO" p={plateSeq(f, [0, b(3)], 0)} />
+      <Plate x={540} y={545} size={34} text="BEDROCK · 78% PRECISION" p={plateSeq(f, [0, b(3), b(4)], 1)} />
+      <Plate x={540} y={545} size={32} text="NOAA FISHERIES · DECEMBER 22ND" p={plateSeq(f, [0, b(3), b(4)], 2)} />
+      <Plate x={540} y={1240} size={28} text="ABOUT 94% · PER NOAA FISHERIES" p={plateSeq(f, [0, b(5)], 0)} />
+      <Plate x={540} y={1240} size={28} text="TOWED CAMERA · GULF OF ALASKA" p={plateSeq(f, [0, b(5)], 1)} />
+    </>}>
+      <SVG>
+        <Poster f={f} id="p1" write={write} rise={rise} glow={glow} ledge={ledge} />
+        <Chip x={810} y={760} label="SAND AND MUD" num="94%" color={C.sand} k={chipA} />
+        <Chip x={810} y={840} label="BEDROCK" num="78%" color={C.rockChart} k={chipB} />
+        {card > 0.01 && (
+          <g transform={`translate(${lerp(1300, 250, card)} 720) rotate(${lerp(14, -3, card) + 3 * settle(f, b(4) + 18)})`}>
+            <rect x={-150} y={-50} width={300} height={100} rx={8} fill={C.card} stroke={INK} strokeWidth={4} />
+            <text x={0} y={-8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>NOAA FISHERIES</text>
+            <text x={0} y={26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>DECEMBER 22ND</text>
+          </g>
+        )}
+        {pod > 0.01 && <Pod x={330} y={lerp(-200, 960, pod)} f={f} swing={8 * settle(f, b(5) + 30, 1, 8)} blink={Math.max(0, Math.sin((f - b(5) - 40) / 4)) * (f > b(5) + 40 && f < b(5) + 52 ? 1 : 0)} s={0.8} />}
+      </SVG>
+    </Frame>
+  );
+};
+
+// ------------------------------------------------------------------ S2: human labels, through the pod's lenses
+const S2: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const w1 = ease(f, 6, 24), w2 = ease(f, 34, 22);
+  const riff = clamp01((f - b(8)) / 70);
+  const cam = (fr: number): Cam => ({z: lerp(1.0, 1.1, easeIO(fr, 0, p.dur)), fx: lerp(500, 580, easeIO(fr, 0, p.dur)), fy: 900});
+  const handX = f < 34 ? 330 : lerp(330, 700, ease(f, 30, 10));
+  return (
+    <Frame p={p} cam={cam} bg={C.ink} overlay={<>
+      <Plate x={540} y={545} size={34} text="TOWED CAMERA PHOTOS · HUMAN LABELS" p={plateSeq(f, [0, b(8)], 0)} />
+      <Plate x={540} y={545} size={34} text="THE REST, SORTED · BY A MODEL" p={plateSeq(f, [0, b(8)], 1)} />
+    </>}>
+      <SVG>
+        <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.ink} />
+        <circle cx={540} cy={920} r={470} fill={C.water1} stroke={C.card} strokeWidth={8} />
+        <circle cx={540} cy={920} r={470} fill="none" stroke={INK} strokeWidth={30} opacity={0.5} />
+        {riff <= 0 ? (
+          <g>
+            <Photo x={330} y={900} w={300} kind="sand" />
+            <Photo x={750} y={900} w={300} kind="sand" />
+            <Halibut x={750} y={910} scale={0.45} f={f} />
+            <Label x={330} y={1010} text="SAND" write={w1} rot={-4} />
+            <Label x={750} y={1010} text="SAND" write={w2} rot={4} blank={w2 <= 0.01} />
+          </g>
+        ) : (
+          <g>
+            {Array.from({length: 9}).map((_, i) => {
+              const k = clamp01(riff * 9 - i);
+              const kind = (['sand', 'gravel', 'rock'] as const)[i % 3];
+              return (
+                <g key={i} transform={`translate(${lerp(1300, 540 + (i - 4) * 6, k)} ${900 - i * 6})`}>
+                  <Photo x={0} y={0} w={300} kind={kind} rot={(i % 2 ? 3 : -3)} />
+                  {k > 0.9 && <g transform="translate(0 120)"><rect x={-70} y={-22} width={140} height={44} rx={10} fill={C.gold} stroke={INK} strokeWidth={3} /><text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>{['SAND', 'GRAVEL', 'BEDROCK'][i % 3]}</text></g>}
+                </g>
+              );
+            })}
+          </g>
+        )}
+        <g transform={`translate(${handX} ${1080 - 10 * Math.sin(f / 3)}) rotate(-25)`}>
+          <rect x={-10} y={-120} width={20} height={110} rx={6} fill={C.salmonD} stroke={INK} strokeWidth={3} />
+          <ellipse cx={0} cy={20} rx={60} ry={44} fill={C.salmon} stroke={INK} strokeWidth={4} />
+        </g>
+      </SVG>
+    </Frame>
+  );
+};
+
+// ------------------------------------------------------------------ S3: same spot, then Wedge learns
+const S3: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const r1 = easeIO(f, 6, 36), r2 = easeIO(f, b(10) + 4, 36);
+  const inset = ease(f, b(11), 20);
+  const tally = Math.floor(clamp01((f - b(11)) / (b(21) - b(11) + 1)) * 6);
+  const named = ease(f, b(21) + 10, 14);
+  const cam = (fr: number): Cam => ({z: 1.06, fx: lerp(480, 600, easeIO(fr, 0, p.dur)), fy: 980});
+  return (
+    <Frame p={p} cam={cam} overlay={<>
+      <Plate x={540} y={1240} size={30} text="SAME SPOT · PHOTO AND PING" p={plateSeq(f, [0, b(10), b(11)], 0)} />
+      <Plate x={540} y={1240} size={30} text="GRAVEL · A ROUGHER ECHO" p={plateSeq(f, [0, b(10), b(11)], 1)} />
+      <Plate x={540} y={1240} size={28} text="NEURAL NETWORK · LEARNS THE BOTTOM BY ITS ECHO" p={plateSeq(f, [0, b(10), b(11), b(21)], 2)} />
+      <Plate x={540} y={1240} size={30} text="NAMED FROM THE ECHO ALONE" p={plateSeq(f, [0, b(10), b(11), b(21)], 3)} />
+      {inset > 0.01 && (
+        <g opacity={inset} transform={`translate(0 ${(1 - inset) * -40})`}>
+          <WedgeInset x={300} y={500} w={560} h={330} f={f} warm={tally / 6} tally={tally} mood={named > 0.5 ? 'proud' : 'reading'} look={Math.sin(f / 12)}>
+            <Trace x={700} y={620} w={240} kind={tally % 2 ? 'gravel' : 'sand'} f={f} />
+            {named > 0.01 && <g opacity={named}><rect x={640} y={700} width={120} height={42} rx={10} fill={C.gold} stroke={INK} strokeWidth={3} /><text x={700} y={730} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>SAND</text></g>}
+          </WedgeInset>
+        </g>
+      )}
+    </>}>
+      <SVG>
+        <Gulf f={f} id="g3" seabed={1250} />
+        <Seabed y={1250} />
+        <Beam x={360} y0={1160} y1={960} f={f} />
+        <Beam x={760} y0={1160} y1={960} f={f} draw={ease(f, b(10) - 10, 20)} />
+        <Trace x={360} y={900} w={300} kind="sand" glow={ease(f, 40, 12)} f={f} />
+        <Trace x={760} y={900} w={300} kind={r2 > 0.9 ? 'gravel' : 'empty'} glow={ease(f, b(10) + 40, 12)} f={f} />
+        <Photo x={360} y={1200} w={240} kind="sand" />
+        <Photo x={760} y={1200} w={240} kind="gravel" />
+        <Label x={360} y={lerp(1180, 990, r1)} text="SAND" float s={0.9} />
+        {f > b(10) && <Label x={760} y={lerp(1180, 990, r2)} text="GRAVEL" float s={0.9} />}
+        <ellipse cx={360} cy={1250} rx={60 + 120 * clamp01((f - 40) / 30)} ry={12 + 20 * clamp01((f - 40) / 30)} fill="none" stroke={C.card} strokeWidth={3} opacity={1 - clamp01((f - 40) / 30)} />
+      </SVG>
+    </Frame>
+  );
+};
+
+// ------------------------------------------------------------------ S4: single beam vs multibeam, the price tag, the crab
+const S4: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const build = ease(f, 0, 24);
+  const tag = ease(f, b(22), 16);
+  const roll = clamp01((f - b(13)) / Math.max(1, p.dur - b(13)));
+  const bx = lerp(680, 900, easeIO(roll, 0, 1));
+  return (
+    <Frame p={p} z0={1.0} z1={1.04} overlay={<>
+      <Plate x={540} y={545} size={32} text="SINGLE BEAM · MULTIBEAM" p={plateSeq(f, [0, b(22), b(13)], 0)} />
+      <Plate x={540} y={545} size={30} text="SINGLE BEAM · CHEAPER THAN MULTIBEAM" p={plateSeq(f, [0, b(22), b(13)], 1)} />
+      <Plate x={540} y={545} size={32} text="SONAR PINGS ALL SURVEY LONG" p={plateSeq(f, [0, b(22), b(13)], 2)} />
+      <Plate x={540} y={1240} size={26} text="PER NOAA FISHERIES" p={ease(f, 6, 12)} />
+    </>}>
+      <SVG>
+        <Gulf f={f} id="g4" seabed={1200} />
+        <rect x={0} y={640} width={1080} height={6} fill={C.card} opacity={0.5} />
+        <Seabed y={1200} kind="mixed" />
+        {/* the multibeam: hull glyph and 15 dashed ice-grey spokes, unlit */}
+        <g transform="translate(300 650)" opacity={roll > 0 ? 1 - roll * 2 : 1}>
+          {Array.from({length: 15}).map((_, i) => {
+            const a = ((-65 + i * (130 / 14)) * Math.PI) / 180, L = 540 * build / Math.cos(a);
+            return <line key={i} x1={0} y1={0} x2={Math.sin(a) * L} y2={Math.cos(a) * L} stroke={C.dash} strokeWidth={3} strokeDasharray="14 12" opacity={0.8} />;
+          })}
+          <path d="M -70 -20 L 70 -20 L 50 10 L -50 10 Z" fill="#7C8A96" stroke={INK} strokeWidth={4} />
+          <text x={0} y={-36} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.card}>MULTIBEAM</text>
+        </g>
+        {/* the single beam */}
+        <g>
+          <path d={`M ${bx - 60} 630 L ${bx + 60} 630 L ${bx + 44} 656 L ${bx - 44} 656 Z`} fill="#7C8A96" stroke={INK} strokeWidth={4} />
+          <Beam x={bx} y0={1190} y1={660} f={f} draw={build} />
+          <text x={bx} y={612} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.gold}>SINGLE BEAM</text>
+          {tag > 0.01 && (
+            <g transform={`translate(${bx + 6} ${lerp(700, 860, tag)}) rotate(${10 * settle(f, b(22) + 16, 1, 7)})`}>
+              <line x1={0} y1={-30} x2={0} y2={0} stroke={INK} strokeWidth={3} />
+              <path d="M 0 0 L 70 0 L 90 24 L 70 48 L 0 48 Z" fill="#D9B77A" stroke={INK} strokeWidth={4} />
+              <circle cx={14} cy={24} r={6} fill={INK} />
+              <text x={50} y={34} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK}>$</text>
+            </g>
+          )}
+        </g>
+        {roll > 0 && (
+          <g>
+            {Array.from({length: 22}).map((_, i) => {
+              const x = 120 + i * 36;
+              return x < bx ? <rect key={i} x={x} y={1182} width={8} height={18} fill={C.dash} stroke={INK} strokeWidth={1.5} /> : null;
+            })}
+            {[260, 520].map((x) => x < bx && <circle key={x} cx={x} cy={1172} r={14} fill={C.salmon} stroke={INK} strokeWidth={3} />)}
+            <KingCrab x={lerp(80, bx - 120, roll)} y={1180} scale={0.35} f={f} scuttle={1} clawSnap={Math.sin(f / 5) > 0.7 ? 1 : 0} />
+          </g>
+        )}
+      </SVG>
+    </Frame>
+  );
+};
+
+// ------------------------------------------------------------------ the chart (S5, S6)
+const TRACK = Array.from({length: 13}).map((_, i) => ({x: 120 + i * 70, y: 960 + 70 * Math.sin(i / 2.2)}));
+const KIND = ['sand', 'sand', 'gravel', 'gravel', 'sand', 'rock', 'rock', 'rock', 'sand', 'gravel', 'sand', 'sand'] as const;
+const KC = {sand: C.sand, gravel: C.kelp, rock: C.rockChart};
+const STITCH = [1, 4, 8, 11];
+const Chart: React.FC<{f: number; bleed: number; stitches: number}> = ({f, bleed, stitches}) => (
+  <g>
+    <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.chart} />
+    {Array.from({length: 9}).map((_, i) => (
+      <path key={i} d={`M -20 ${700 + i * 70} C 300 ${660 + i * 70 + 40 * Math.sin(i)}, 700 ${760 + i * 70}, 1100 ${700 + i * 72}`} stroke={C.contour} strokeWidth={2} fill="none" opacity={0.6} />
+    ))}
+    {Array.from({length: 60}).map((_, i) => <circle key={i} cx={80 + (i % 20) * 48} cy={620 + Math.floor(i / 20) * 14 - 20 * Math.sin(i / 3)} r={3} fill={C.mote} opacity={0.6} />)}
+    {TRACK.slice(0, -1).map((a, i) => {
+      const bb = TRACK[i + 1];
+      const d = Math.min(...STITCH.slice(0, stitches).map((s) => Math.abs(s - i)));
+      const lit = clamp01(bleed * 6 - d);
+      return (
+        <g key={i}>
+          <line x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} stroke={C.dash} strokeWidth={6} strokeDasharray="12 10" opacity={1 - lit} />
+          {lit > 0 && <line x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} stroke={KC[KIND[i]]} strokeWidth={34 * lit} strokeLinecap="round" opacity={0.95} />}
+        </g>
+      );
+    })}
+    {STITCH.slice(0, stitches).map((s) => <g key={s}><circle cx={TRACK[s].x} cy={TRACK[s].y} r={14} fill={C.salmon} stroke={INK} strokeWidth={3} /><line x1={TRACK[s].x - 10} y1={TRACK[s].y} x2={TRACK[s].x + 10} y2={TRACK[s].y} stroke={INK} strokeWidth={3} /></g>)}
+  </g>
+);
+
+// ------------------------------------------------------------------ S5: read the rest (the signature)
+const S5: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const stitches = 2 + Math.floor(clamp01(f / Math.max(1, b(15) - 4)) * 2.99);
+  const bleed = clamp01((f - b(15)) / 50);
+  const rise = easeIO(f, b(15), 60);
+  const cam = (fr: number): Cam => {
+    const r = easeIO(fr, b(15), 60);
+    return {z: lerp(2.2, 1.0, r), fx: lerp(400, 540, r), fy: lerp(1000, 960, r)};
+  };
+  return (
+    <Frame p={p} cam={cam} bg={C.chart} overlay={<>
+      <Plate x={540} y={545} size={32} text="CAMERA SPOTS · THE REST OF THE TRACK" p={plateSeq(f, [0, b(15)], 0)} />
+      <Plate x={540} y={545} size={30} text="SAND · GRAVEL · BEDROCK · READ FROM THE ECHO" p={plateSeq(f, [0, b(15) + 20], 1)} />
+      {rise > 0.6 && <g opacity={(rise - 0.6) / 0.4}><WedgeInset x={700} y={1080} w={300} h={200} f={f} warm={bleed} mood={bleed > 0.8 ? 'proud' : 'reading'} /></g>}
+    </>}>
+      <SVG>
+        <Chart f={f} bleed={bleed} stitches={stitches} />
+      </SVG>
+    </Frame>
+  );
+};
+
+// ------------------------------------------------------------------ S6: harder call, could help, the button
+const S6: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const lock = ease(f, b(17), 12);
+  const chips = ease(f, b(17) + 4, 16);
+  const ring = ease(f, b(18), 24);
+  const iris = easeIO(f, b(19), 18);
+  const rx = TRACK[6].x + (lock > 0.5 ? 0 : 60 * Math.sin(f / 6)), ry = TRACK[6].y;
+  const cam = (fr: number): Cam => ({z: lerp(1.0, 1.6, easeIO(fr, 0, 40)), fx: TRACK[6].x, fy: TRACK[6].y});
+  if (iris >= 0.999) {
+    return (
+      <Frame p={p} z0={1.0} z1={1.02} overlay={<Plate x={540} y={545} size={40} text="A PHOTO TEACHES THE ECHO" p={1} />}>
+        <SVG><Poster f={f} id="p6" kind="rock" write={0} traceKind="empty" blank /></SVG>
+      </Frame>
+    );
+  }
+  return (
+    <Frame p={p} cam={cam} bg={C.chart} overlay={<>
+      <Plate x={540} y={545} size={32} text="BEDROCK · THE HARDER CALL" p={plateSeq(f, [0, b(18)], 0)} />
+      <Plate x={540} y={545} size={28} text="HARD TO SURVEY GROUND · COULD HELP TRAWL SURVEYS" p={plateSeq(f, [0, b(18)], 1, {end: b(19)})} />
+      <Chip x={810} y={1110} label="SAND AND MUD" num="94%" color={C.sand} k={chips} />
+      <Chip x={810} y={1180} label="BEDROCK" num="78%" color={C.rockChart} k={chips} />
+      <Chip x={810} y={1250} label="ABOUT 12%" num="ERROR" color={C.dash} k={chips} />
+      {iris > 0 && <circle cx={540} cy={900} r={lerp(0, 1300, iris)} fill={C.water1} />}
+    </>}>
+      <SVG>
+        <Chart f={f} bleed={1} stitches={4} />
+        <g transform={`translate(${rx} ${ry})`}><g transform="scale(0.6)"><SearchReticle x={0} y={0} f={f} lock={lock} color={C.gold} /></g></g>
+        {ring > 0.01 && <PendingMark x={TRACK[6].x} y={TRACK[6].y} f={f} r={70} color={C.salmon} op={ring} />}
+      </SVG>
+    </Frame>
+  );
+};
+
+const SHOTS: Record<number, React.FC<SceneProps>> = {1: S1, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6};
+const SHOT_ORDER = [1, 2, 3, 4, 5, 6];
+
+type Beat = {id: number; at: number; label: string};
+const Shot: React.FC<{n: number; from: number; dur: number; beats: Beat[]; kicks: number[]}> = ({n, from, dur, beats, kicks}) => {
+  const f = useCurrentFrame();
+  const b = (id: number) => {
+    const x = beats.find((y) => y.id === (IDS[id] ?? id));
+    return x ? Math.round(x.at * 30) - from : 0;
+  };
+  const bt = (id: number) => {
+    const x = beats.find((y) => y.id === (IDS[id] ?? id));
+    return x ? Math.round(x.at * 30) : 0;
+  };
+  const voice = useVoice();
+  const Comp = SHOTS[n];
+  const p = {f, from, dur, b, kicks, bt, acc: voice.accentAt(from + f)};
+  return Comp ? <Comp p={p} /> : null;
+};
+
+const captions = z.array(z.object({t: z.number(), d: z.number(), text: z.string()}));
+
+export const ep1223Schema = z.object({
+  captions: captions.default([]),
+  scenes: z.array(z.object({from: z.number(), dur: z.number()})).optional(),
+  total: z.number().optional(),
+  beats: z.array(z.object({id: z.number(), at: z.number(), label: z.string()})).optional(),
+  kicks: z.array(z.number()).optional(),
+  mouth: z.array(z.number()).optional(),
+  accents: z.array(z.object({frame: z.number(), word: z.string(), energy: z.number().optional(), lineIdx: z.number().optional()})).optional(),
+  credits: z.object({music: z.string(), sources: z.array(z.string()), site: z.string(), seconds: z.number(), frames: z.number()}).optional(),
+});
+type Props = z.infer<typeof ep1223Schema>;
+
+const FontStyles = () => (
+  <style>{`@font-face{font-family:Fraunces;src:url('${staticFile('fonts/Fraunces-Var.ttf')}') format('truetype');font-weight:100 900;font-display:block;}@font-face{font-family:'JetBrains Mono';src:url('${staticFile('fonts/JetBrainsMono-Bold.ttf')}') format('truetype');font-weight:700 800;font-display:block;}`}</style>
+);
+
+export const Ep1223: React.FC<Props> = ({captions: cues = [], scenes, beats, kicks = [], credits, mouth = [], accents = []}) => {
+  const starts = [0, 13.85, 19.35, 28.45, 35.75, 42.1, 44.0].map((x) => Math.round(x * 30));
+  const slots = scenes ?? starts.slice(0, -1).map((from, i) => ({from, dur: starts[i + 1] - from}));
+  const end = slots[slots.length - 1].from + slots[slots.length - 1].dur;
+  const bs = beats ?? [];
+  return (
+    <VoiceProvider data={{fps: 30, mouth, accents}}>
+      <AbsoluteFill style={{backgroundColor: C.water2}}>
+        <FontStyles />
+        {slots.map((s, i) => (
+          <Sequence key={i} from={s.from} durationInFrames={s.dur} name={`S${i + 1}`}>
+            <Shot n={SHOT_ORDER[i]} from={s.from} dur={s.dur} beats={bs} kicks={kicks} />
+          </Sequence>
+        ))}
+        <Sequence from={0} durationInFrames={end}><CaptionBar cues={cues} bar={INK} ink={C.card} /></Sequence>
+        {credits && (
+          <Sequence name="CREDITS" from={end} durationInFrames={credits.frames}>
+            <EndCredits data={credits} durationInFrames={credits.frames}
+              backdropDim={0.42} backdrop={<Sequence from={-slots[slots.length - 1].dur}><Shot n={SHOT_ORDER[slots.length - 1]} from={slots[slots.length - 1].from} dur={slots[slots.length - 1].dur} beats={bs} kicks={kicks} /></Sequence>} />
+          </Sequence>
+        )}
+      </AbsoluteFill>
+    </VoiceProvider>
+  );
+};
