@@ -1,0 +1,77 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "Alaska's biggest rural health check so far comes with ears.",
+      "claims": [
+        "c2",
+        "c1",
+        "c13"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "A preliminary one point six million dollars to OrthoAlaska.",
+      "claims": [
+        "c2"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "It moves the practice to a cloud record system.",
+      "claims": [
+        "c4"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "The ears are the AI scribe that comes with it, listening in and drafting the note.",
+      "claims": [
+        "c4",
+        "e3"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "So what's that worth?",
+      "claims": []
+    },
+    {
+      "idx": 5,
+      "text": "One randomized trial found clinicians spent about twenty two minutes a day less on notes.",
+      "claims": [
+        "e1"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "But another trial found AI notes occasionally wrong, so a clinician has to read every note before it's charted.",
+      "claims": [
+        "e5",
+        "e8",
+        "e6"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "But no trial tested orthopedics or Alaska, so this practice's number isn't measured yet.",
+      "claims": [
+        "e1",
+        "e4"
+      ]
+    },
+    {
+      "idx": 8,
+      "text": "About twenty two minutes. That's the bar for these ears.",
+      "claims": [
+        "e1"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "one point six million dollars": "$1.6 million",
+    "twenty two minutes": "22 minutes",
+    "twenty two": "22"
+  },
+  "caption_quotes": []
+}
