@@ -1,0 +1,267 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.2,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 6.8,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.1,
+   "Sound design & mix": 7.4,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.6,
+   "Alaska authenticity & cultural respect": 7.5,
+   "Writing & post quality": 7.6
+  },
+  "concrete_defects": [
+   {
+    "t": "40.6s",
+    "shot": "S6",
+    "element": "dashed salmon-pink PendingMark ring vs the SAND AND MUD legend chip",
+    "defect": "The ring's stroke covers the S, so the chip reads 'AND AND MUD' while the claim is on screen. It isn't a typo in the source string, so I'm not counting it as a blocker, but on screen it reads as wrong text.",
+    "fix": "Shrink the ring's radius or move its centre left so it clears the legend-chip column, or put the chip stack in a layer above the ring."
+   },
+   {
+    "t": "40.6s",
+    "shot": "S6",
+    "element": "PendingMark flag pole vs headline plate",
+    "defect": "The red flag and its pole run through the half-faded HARD TO SURVEY GROUND plate and cross 'SURVEYS \u00b7 PER', so object and type sit on top of each other.",
+    "fix": "Plant the flag below the plate's bottom edge, or move the plate up so the flag's whole height clears it."
+   },
+   {
+    "t": "32.9s",
+    "shot": "S5",
+    "element": "GULF OF ALASKA chart label",
+    "defect": "The fading chart label shows through behind the top edge of the caption band, so you get ghost letters under the caption.",
+    "fix": "Keep the chart label above the caption-band safe line, or clip it out of the band during the camera rise."
+   },
+   {
+    "t": "32.9s",
+    "shot": "S5",
+    "element": "camera-stitch pods at the frame edges",
+    "defect": "Two pods' eyes are cut off at the left and right edges, so characters get cropped mid-face.",
+    "fix": "Pull the overhead camera out about 8 percent, or set the start framing so the end stitches sit inside the 9:16 safe area."
+   },
+   {
+    "t": "13.5s / 41.3s",
+    "shot": "S2, S6",
+    "element": "salmon-pink hand",
+    "defect": "The hand is a flat mitten blob with circle fingers, no wrist and one highlight. Its finish lags the shaded photos, halibut and desk in the same frame, and it barely moves apart from the letters appearing (8.8 percent change in the strip).",
+    "fix": "Give the hand a key/fill/rim pass, a cuff and wrist coming in from the edge of the frame, and a small writing wobble on each letter."
+   },
+   {
+    "t": "9.7s",
+    "shot": "S1",
+    "element": "towed camera pod, NOAA card and slate ledge",
+    "defect": "The pod covers the left end of the echo trace, and the NOAA card sits on the ledge's brow, touching the BEDROCK chip. That right-hand cluster is crowded.",
+    "fix": "Settle the NOAA card in the clear water at upper right as the board intends, so the chip stack and the ledge's face both have room."
+   },
+   {
+    "t": "21.3s",
+    "shot": "S3",
+    "element": "Wedge inset vs trace boxes",
+    "defect": "The inset sits about 10px above the SAND/GRAVEL traces, and Wedge is small and half hidden behind the rail, so the hero reads weakly in silhouette.",
+    "fix": "Raise the inset into the empty upper water and scale Wedge up about 30 percent."
+   },
+   {
+    "t": "throughout S1, S3, S4",
+    "shot": "S1/S3/S4",
+    "element": "upper water column",
+    "defect": "The top ~22 percent of the frame above the ILLUSTRATION chip is empty light shafts in most shots, so the action is packed into the middle band.",
+    "fix": "Raise the staging block by ~150px, or put a slow drifting secondary element (plankton, the tow cable) in the top third."
+   },
+   {
+    "t": "44.5s-52.2s",
+    "shot": "credits",
+    "element": "credit card",
+    "defect": "The ILLUSTRATION chip stays on the credits card, and the outline of the old poster plate shows through the dark band at its bottom edge (about y=1215).",
+    "fix": "Hide the ILLUSTRATION chip on the credits and make the band fully opaque, or have it cover the whole poster."
+   },
+   {
+    "t": "24.3s / 36.8s",
+    "shot": "S4, S6",
+    "element": "caption hyphenation",
+    "defect": "The S3 plate reads 'SINGLE-BEAM SONAR' but the caption and the S4 plate read 'single beam' without the hyphen, and 'hard to survey ground' is missing its compound-modifier hyphens.",
+    "fix": "Pick one form for the captions and plates ('single-beam sonar', 'hard-to-survey ground') and use it everywhere."
+   }
+  ],
+  "hard_blockers": [],
+  "judge": 1,
+  "round": 2,
+  "weighted_total": 7.38,
+  "math": "(7.3x0.12=0.876)+(7.2x0.16=1.152)+(7.0x0.12=0.840)+(6.8x0.08=0.544)+(7.5x0.08=0.600)+(7.1x0.06=0.426)+(7.4x0.10=0.740)+(7.4x0.08=0.592)+(8.6x0.10=0.860)+(7.5x0.06=0.450)+(7.6x0.04=0.304) = 7.384, weights sum 1.00, bar rubric.ship_threshold 7.0. No axis moved more than 1.0 from my round 1 card. The changes are Illustration -0.1 (the hand prop's finish lags), Composition -0.2 (ring-on-chip occlusion at 40.6s) and Typography -0.2 (same occlusion plus a ghost label behind the caption band). In each case the film moved, not my standard.",
+  "strongest_frame": "f032.9-f034.3 (S5): the overhead chart where colour floods out from each camera stitch into a continuous sand/gravel/bedrock ribbon, with Wedge reading at the edge. It explains the whole method in one picture and carries the hero boom.",
+  "would_a_stranger_stop": "yes, narrowly. The 94 percent figure and a grumpy-faced rock under a gold beam make an odd, readable first frame, and the iris back to an unlabeled bedrock photo makes a clean loop. But the open is a mostly static poster, so a fast scroller may not give it two seconds.",
+  "ship": true
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.5,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 7.0,
+   "Composition & staging": 7.5,
+   "Color & grade": 7.8,
+   "Typography & captions": 7.8,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.5,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 7.8,
+   "Writing & post quality": 8.0
+  },
+  "concrete_defects": [
+   {
+    "t": "40.6s",
+    "shot": "S6",
+    "element": "PendingMark flag over the HARD TO SURVEY GROUND plate",
+    "defect": "The salmon pennant and its pole cut through the plate, and the pole crosses the words 'SURVEYS \u00b7 PER'. A graphic sits on top of the type.",
+    "fix": "Plant the flag on the ribbon below the plate, or raise the plate above the flag in z-order so the pole stops under the plate's bottom edge."
+   },
+   {
+    "t": "36.7s to 40.8s",
+    "shot": "S6",
+    "element": "dashed PendingMark ring vs the SAND AND MUD legend chip",
+    "defect": "The ring's dashes run over the chip and clip the 'S' of SAND and the 'A' of ABOUT 94%, so the hero number is partly covered for about 4s.",
+    "fix": "Shrink the ring radius by about 15% or move the legend chip stack about 60px right so the ring clears it."
+   },
+   {
+    "t": "12.6s to 15.3s",
+    "shot": "S2",
+    "element": "salmon-pink labelling hand",
+    "defect": "The hand is a flat mitten blob: no fingers that read clearly, no cuff and no form shading. Its finish lags the shaded halibut and photo frames in the same frame, which is a parity defect.",
+    "fix": "Redraw the hand with four articulated fingers, a key/shadow split and a cuff, and add a small wrist flick on each stroke."
+   },
+   {
+    "t": "20.7s to 24.1s",
+    "shot": "S3",
+    "element": "Wedge (the neural network character)",
+    "defect": "Wedge, the film's AI stand-in and its main character, renders at about 60px wide under the inset. Its eyes and its tally wheels are barely readable at phone size, and its fan-warming notches don't read.",
+    "fix": "Scale Wedge and its inset up by about 1.6x for beats 11 and 12. The two trace cards below can shrink to make room."
+   },
+   {
+    "t": "27.8s to 30.2s",
+    "shot": "S4",
+    "element": "KingCrab on the ping-tick line",
+    "defect": "The crab translates along the line, but across the 8-frame action strip its legs and claw hold nearly the same pose, so the planned balance wave and leg cycle barely register. It reads as a sliding sprite.",
+    "fix": "Give the crab an alternating 4-frame leg cycle and a larger, eased claw wave with overshoot."
+   },
+   {
+    "t": "0s to 30s",
+    "shot": "S1-S4",
+    "element": "upper third of the water column",
+    "defect": "The top 400px of the 9:16 frame is empty water and light shafts in every underwater shot, while the plates, trace and photo crowd the middle band.",
+    "fix": "Lift the headline plate and echo trace about 150px, or bring the surface and hull line into the upper third, to spread the focal stack."
+   },
+   {
+    "t": "40.8s to 54.1s",
+    "shot": "credits",
+    "element": "end card length",
+    "defect": "The credits card holds for about 13s after a roughly 41s film. That works against the loop and the completion rate. It is out of scope for pacing, but it costs retention.",
+    "fix": "Trim the credits hold to about 4 to 5s so the loop back to the poster comes sooner."
+   }
+  ],
+  "hard_blockers": [],
+  "judge": 2,
+  "round": 2,
+  "weighted_total": 7.56,
+  "math": "(7.5x0.12)+(7.3x0.16)+(7.0x0.12)+(7.5x0.08)+(7.8x0.08)+(7.8x0.06)+(7.2x0.10)+(7.5x0.08)+(8.5x0.10)+(7.8x0.06)+(8.0x0.04) = 0.900+1.168+0.840+0.600+0.624+0.468+0.720+0.600+0.850+0.468+0.320 = 7.558, rounded 7.56. Weights sum to 1.00. Threshold rubric.ship_threshold = 7.0.",
+  "strongest_frame": "f001.9 (1.9s): the rippled sand photo with its SAND label floating up the gold CenterLine into the matching smooth echo trace, while the grumpy bedrock ledge peeks out. It explains the whole method in one image, with a clear hierarchy and the hero number on screen.",
+  "would_a_stranger_stop": "yes, narrowly. The number opener, the clean photo-to-echo metaphor and the bedrock character with a face earn the first two seconds. The middle is a tidy explainer rather than a gripping one, and the 13s credits tail costs completion.",
+  "ship": true
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.3,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 7.2,
+   "Color & grade": 7.8,
+   "Typography & captions": 7.4,
+   "Sound design & mix": 7.3,
+   "VO\u2013illustration sync & entertainment": 7.2,
+   "Accuracy & sourcing": 8.6,
+   "Alaska authenticity & cultural respect": 7.6,
+   "Writing & post quality": 7.8
+  },
+  "concrete_defects": [
+   {
+    "t": "40.4-41.3s",
+    "shot": "S6",
+    "element": "dashed salmon PendingMark ring vs SAND AND MUD / ABOUT 94% legend chip",
+    "defect": "The ring's dashes run across the chip's glyphs and clip the 'S' of SAND and the 'A' of ABOUT for the whole closing hold (f040.6, filmstrip_the_dashed_ring_21). It is a graphic over text, not type on type, so I don't count it as a blocker, but it is a legibility hit on the payoff number.",
+    "fix": "Move the legend chip stack about 120 px right, or shrink the ring radius, so the ring clears the chip edges."
+   },
+   {
+    "t": "40.4-40.6s",
+    "shot": "S6",
+    "element": "header plate 'HARD TO SURVEY GROUND / COULD HELP TRAWL SURVEYS \u00b7 PER NOAA' and the salmon flag",
+    "defect": "While the plate fades in, the flag's pole and pennant draw over it and the pole crosses the text between 'SURVEYS' and the middle dot. The two-line order also reads backwards: line 1 is the object and line 2 is the verb phrase.",
+    "fix": "Put the flag behind the plate or move it out of the plate's box, and make it one line in reading order: 'COULD HELP TRAWL SURVEYS SPOT HARD GROUND \u00b7 PER NOAA'."
+   },
+   {
+    "t": "24.5-27.8s",
+    "shot": "S4",
+    "element": "multibeam swath vs 'SINGLE BEAM' and 'MULTIBEAM' floating labels",
+    "defect": "The dashed spokes run through the unplated 'SINGLE BEAM' label. The swath also spreads right past the gold single beam, so the side-by-side comparison reads muddy instead of 'split side-on'.",
+    "fix": "Clip the swath at the frame's midline and give both labels a small dark backing plate."
+   },
+   {
+    "t": "12.6-15.0s",
+    "shot": "S2",
+    "element": "salmon-pink hand holding the marker",
+    "defect": "The hand reads as a paddle or mitten: a round blob with bead fingers and no wrist, thumb or knuckle shading. Its finish is clearly behind the props in the same frame (the flatfish, the photo cards, the wood-grain desk).",
+    "fix": "Redraw it as a proper flat-vector hand with a wrist cuff, a thumb wrapped around the marker, a key/shadow split and a contact shadow on the photo."
+   },
+   {
+    "t": "20.7-24.1s",
+    "shot": "S3",
+    "element": "Wedge, the sonar model character",
+    "defect": "Wedge is tiny (about 110 px wide) and squeezed under the sonar card. Across the action strip the waveform panels swap, but Wedge itself doesn't blink, tilt or breathe. It is the film's named character and it plays like a static badge.",
+    "fix": "Scale Wedge to about 2x, give it an idle breath cycle and a head tilt toward each label as it locks, and add a blink on the tally tick at 23.14s."
+   },
+   {
+    "t": "17.4s",
+    "shot": "S3",
+    "element": "header plate 'SAME SPOT \u00b7 PHOTO AND PING'",
+    "defect": "At the sampled still the plate is still a ghost at low opacity under the label's own fade, so for the first beat of the shot there is no readable header.",
+    "fix": "Start the header fade 6 frames earlier so it is fully opaque by the first word of the cue at 17.34s."
+   },
+   {
+    "t": "0-41s",
+    "shot": "all",
+    "element": "frame layout",
+    "defect": "The top 22% of every 9:16 frame (y 0 to about 430) is empty water or chart in every shot. Meanwhile the chart shots at 36-41s crowd the legend chips, the ring, the sonar card and Wedge into the middle band.",
+    "fix": "Raise the story band by about 120 px in the chart shots so the middle elements have room, and use the top third for the depth or surface layer."
+   },
+   {
+    "t": "21.3s vs 25.1s",
+    "shot": "S3/S4",
+    "element": "on-screen hyphenation",
+    "defect": "'SINGLE-BEAM SONAR' at 21.3s, but 'SINGLE BEAM' on the plate and in the caption at 24-30s. The same term is spelled two ways.",
+    "fix": "Pick one spelling (the hyphenated compound modifier) and use it on every plate."
+   },
+   {
+    "t": "29.0-30.0s",
+    "shot": "S4",
+    "element": "red crab",
+    "defect": "The crab arrives as a new character with no setup or payoff, and it draws the eye away from the gold beam trucking along the seabed on 'pings the whole survey long'.",
+    "fix": "Cut the crab, or let the trail of pings pass it so its reaction motivates the beam move."
+   }
+  ],
+  "hard_blockers": [],
+  "judge": 3,
+  "round": 2,
+  "weighted_total": 7.44,
+  "math": "(7.3x0.12=0.876)+(7.3x0.16=1.168)+(6.8x0.12=0.816)+(7.2x0.08=0.576)+(7.8x0.08=0.624)+(7.4x0.06=0.444)+(7.3x0.10=0.730)+(7.2x0.08=0.576)+(8.6x0.10=0.860)+(7.6x0.06=0.456)+(7.8x0.04=0.312) = 7.438, rounded to 7.44. Weights sum to 1.00. Bar is rubric.ship_threshold 7.0.",
+  "strongest_frame": "f021.3 (21.3s, S3): the two-column photo -> label -> echo -> network chain (SAND on a smooth wave, GRAVEL on a jagged one) explains the whole method in one readable diagram with clean contact shadows and a coherent teal/sand grade.",
+  "would_a_stranger_stop": "maybe-no: the open puts a real number in the first two seconds and the grumpy bedrock face is a nice hook, but the first frame is a labeled diagram on a calm seabed with no motion spike, so a scroller has no reason to stop before the 94% registers. It earns a watch-through from people already interested in fisheries or sonar more than from cold scrollers.",
+  "ship": true
+ },
+ "named_open_defects": [
+  "The ring's stroke covers the S, so the chip reads 'AND AND MUD' while the claim is on screen. It isn't a typo in the source string, so I'm not counting it as a blocker, but on screen it reads as wrong text.",
+  "The red flag and its pole run through the half-faded HARD TO SURVEY GROUND plate and cross 'SURVEYS \u00b7 PER', so object and type sit on top of each other.",
+  "The salmon pennant and its pole cut through the plate, and the pole crosses the words 'SURVEYS \u00b7 PER'. A graphic sits on top of the type.",
+  "The ring's dashes run over the chip and clip the 'S' of SAND and the 'A' of ABOUT 94%, so the hero number is partly covered for about 4s.",
+  "The ring's dashes run across the chip's glyphs and clip the 'S' of SAND and the 'A' of ABOUT for the whole closing hold (f040.6, filmstrip_the_dashed_ring_21). It is a graphic over text, not type on type, so I don't count it as a blocker, but it is a legibility hit on the payoff number.",
+  "While the plate fades in, the flag's pole and pennant draw over it and the pole crosses the text between 'SURVEYS' and the middle dot. The two-line order also reads backwards: line 1 is the object and line 2 is the verb phrase."
+ ]
+}

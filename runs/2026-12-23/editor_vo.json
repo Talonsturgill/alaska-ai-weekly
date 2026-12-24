@@ -1,0 +1,10 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "c8": "Line 1 says 'about ninety four percent precision on sand and mud' with no attribution of its own. Line 2 says 'per NOAA Fisheries' and covers both numbers, since c8 and c9 are spoken as one sentence pair in NOAA's order (94 then 78, 'about' only on 94, precision never accuracy). The attribution arrives one line later and still covers 94, so the requirement holds in other words.",
+  "c19": "Line 9 says 'and pings the whole survey long' (its subject, single beam sonar, carries over from line 8, which opens 'Per NOAA Fisheries'). Line 10 says 'the rest of the track'. Both say Williams' 'collected continuously during the survey period' in other words. Each one is limited to the survey, with no 'always', 'everywhere in the Gulf', 'for decades' or area figure, so 'during the survey only' holds."
+ },
+ "script_sha256": "8e65dc67e8d3accd081258b231cf44c34e95c16c87c79829620aea7cc15faebd",
+ "claims_sha256": "e92b506a16779d7bcacf62dba38423754dd66e37b401e9977690d595bd918452"
+}

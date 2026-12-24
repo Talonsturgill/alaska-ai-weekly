@@ -1,0 +1,25 @@
+About 94% precision on sand and mud, 78% on bedrock, per NOAA Fisheries, as cheaper sonar maps the Gulf of Alaska.
+Teach the cheaper sensor.
+Don't buy a better one.
+
+On December 22nd NOAA Fisheries published a feature on a deep learning model that maps the Gulf of Alaska seafloor.
+
+Human experts labeled photos from a towed stereo camera. A model sorted the rest of the images.
+
+Those labels then taught a neural network to read the seafloor from single beam echosounder returns taken at the same spots.
+
+That's the whole trick. Per NOAA Fisheries, single beam sonar is cheaper and more widely available than multibeam. In the same NOAA Fisheries feature, Kresimir Williams of the Alaska Fisheries Science Center says the acoustic data is collected continuously during the survey, so it covers far more ground than the camera images do.
+
+Where the camera has seen the bottom, it teaches the sonar to read the bottom along the rest of the track.
+
+The limits are stated plainly. Per NOAA Fisheries, precision was about 94% for sand and mud and 78% for bedrock, so bedrock is the harder call. The peer reviewed paper reports about 12% error in seabed composition. Maps from different survey years agreed about 95% of the time at similar locations, per the study.
+
+NOAA says the maps closely match existing habitat and trawlability maps, which cover smaller parts of the Gulf. The model can process data in real time, so a survey could look for specific terrain as it goes.
+
+NOAA says these maps could help trawl surveys spot hard to survey ground.
+
+The lesson reaches past fish. A carefully labeled set from one tool can teach a cheaper tool that's already running.
+
+What sensor already running in Alaska would be worth teaching this way next?
+
+#Alaska #AI #Fisheries #OceanScience #MachineLearning

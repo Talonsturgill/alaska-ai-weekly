@@ -5036,3 +5036,62 @@ dispatch_history:
       the bid leaves blank sits past the pool's edge, lit only by a cursor
     metaphor: the bid as a paper form whose penalty rows sit in the lamp's light and
       whose accuracy row sits past the light's edge, read through her own magnifier
+- date: '2026-12-23'
+  topic: 'NOAA Fisheries deep learning seafloor maps of the Gulf of Alaska (feature
+    December 22nd, Limnology and Oceanography Methods DOI 10.1002/lom3.70037): human
+    labels on towed stereo camera photos teach a neural network to classify substrate
+    from single beam echosounder returns; about 12% error, about 94% precision sand
+    and mud, 78% bedrock per NOAA; could help trawl surveys spot hard to survey ground'
+  slug: a-photo-teaches-the-echo
+  key_entities:
+  - NOAA Fisheries
+  - Alaska Fisheries Science Center
+  - Gulf of Alaska
+  - seafloor mapping
+  - substrate classification
+  - single beam echosounder
+  - towed stereo camera
+  - deep learning
+  - trawl survey
+  - lom3.70037
+  archetype: ''
+  palette: jade Gulf water, deep lagoon chart, dune buff, kelp, slate bedrock, salmon-pink
+    labels, lamp gold beam, sea-glass fan
+  voice: Gemini Sulafat
+  stance: celebratory
+  angle: Camera photos labeled by people teach a neural network to read the Gulf of
+    Alaska seafloor from cheaper single beam sonar a survey records the whole time
+    it runs, so ordinary sonar becomes a bottom map, about 94 percent precise on sand
+    and mud and 78 percent on bedrock per NOAA Fisheries.
+  hero: Wedge
+  cast:
+  - Wedge
+  - KingCrab
+  - Halibut
+  - FishingBoat
+  - Hand
+  - IdleFigure
+  - PendingMark
+  - SearchReticle
+  - EndCredits
+  composition:
+    pov: cross-section-cutaway
+    motion_vector: vertical-rise
+    hero_treatment: data-as-subject
+    layout: stacked-layers
+    register: a camera photo teaching a sonar ping, drawn as a label rising up one
+      beam into the echo, then a survey track coloured in
+    palette: 'Sunlit Gulf water from jade #2E6E66 near the surface to #0B2427 only
+      in the far haze, a bathymetric chart of deep lagoon #0F2E30 with contours #7E9A98
+      and a Gulf outline in pale motes #9FC2BC, a seabed legend of dune buff #D9B77A,
+      kelp #5E8C3A and bedrock #343C45 with warm strata, salmon-pink #F58B7C on human
+      labels, lamp gold #F4ECC2 on the beam, sea-glass #BFE0D6 on Wedge''s fan, pale
+      dashes #A9B4BC on the unread track'
+    camera_strategy: vertical poster stack, then through the towed camera lenses,
+      then side-on water column cutaways, then an overhead colour flood that rises
+      to the whole Gulf, then a push in on the slate stretch
+    light_story: sunlit god-rays and caustics through teal water, a lamp-white gold
+      beam warming the patch of bottom it touches, a glowing bathymetric chart, and
+      the ribbon the brightest, most saturated frame
+    metaphor: a hand-written label rides up a sonar beam into the echo, so the echo
+      learns to name the bottom where no camera looked

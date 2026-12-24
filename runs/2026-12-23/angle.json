@@ -1,0 +1,40 @@
+{
+ "thesis": "Camera photos labeled by people teach a neural network to read the Gulf of Alaska seafloor from cheaper single beam sonar a survey records the whole time it runs, so per NOAA Fisheries ordinary sonar becomes a bottom map that's about 94 percent precise on sand and mud, 78 percent on bedrock, and could help trawl surveys spot hard to survey ground.",
+ "falsifiability": "False if sonar alone couldn't reproduce what the camera saw. That would show as large compositional error (the paper reports about 12 percent, c7), maps from different survey years disagreeing at the same spots (about 95 percent agreement per the study, c15, post copy), or output that contradicts the existing habitat and trawlability maps (NOAA says they aligned well, c16). Also false if the method needed new dedicated gear instead of the single beam returns taken at the same spots the camera saw (c5, c6). All three analysts checked the NOAA feature and the Crossref abstract. The paper body is 403 at Wiley, so nothing here rests on it.",
+ "one_point": "Where the camera has seen the bottom, it teaches the sonar to read the bottom everywhere else the survey goes.",
+ "proof_fact": "c5",
+ "supporting_facts": [
+  "c4 (human experts labeled towed stereo camera photos, and a model classified the rest, the ground truth the sonar learns from)",
+  "c8 and c9 together, in NOAA's order (per NOAA Fisheries, about 94 percent precision for sand and mud, 78 percent for bedrock). These are the numbers that show the mechanism works, and they open the film number first",
+  "c6 (per NOAA Fisheries, single beam is cheaper and more widely available than multibeam) with Williams' line that acoustic data is collected continuously during the survey (story_fuel), the reason the camera's reach becomes the survey's reach",
+  "c18 (NOAA says the maps could help trawl surveys spot hard to survey ground), the landing line, kept as could"
+ ],
+ "credit_up_front": "Lead with what works, as the brand worldview asks. The hook carries the number (c8 with c9 beside it) and the picture of a camera photo teaching a sonar ping. The win and the limit live in the same beat, so the film never ends on the catch.",
+ "fair_counterpoint": "Per NOAA Fisheries, rock is the harder call, 78 percent precision for bedrock against about 94 percent for sand and mud (c8, c9). Said plainly as one drawn beat before the landing line, never as the closing turn, and never framed as a spread or as where it breaks.",
+ "valence": "hopeful",
+ "valence_defense": "Two of three ship votes (analysts 1 and 3) landed on hopeful, and analyst 2 conceded its own limits-first framing was skepticism applied rather than earned. The capability is checked in two sources (c4, c5), the error is stated by the paper itself (c7), NOAA names a concrete Alaska use in its own words (c18), and the weak class ships beside the strong one. Hopeful is earned by a named use with stated limits, not chosen to break the recent run of curious films. Nothing claims a deployment (c17 stays can).",
+ "who_it_serves": "Alaska Fisheries Science Center survey planners and the trawl surveys that need to find hard to survey ground (c18), and Gulf of Alaska fishermen, managers and researchers who want bottom type across more of the Gulf than today's habitat and trawlability maps cover (c16, NOAA's wording only). No quota or stock assessment link, and no named community users.",
+ "peg": "NOAA Fisheries feature dated December 22nd (c1) on the peer reviewed paper in Limnology and Oceanography Methods (c2, online February 19th). Never a new study or this week.",
+ "hero_image": "One vertical frame. On top, a towed camera photo of the seafloor gets a hand-drawn label, SAND. The label drops down into the sonar ping trace from the same spot, and the ping line unrolls along the survey track into a continuous colored ribbon of bottom type across the Gulf of Alaska. No area figure, no ship named as the data source.",
+ "cross_challenge": "Round 2 votes. Analyst 1 voted its own mechanism angle, revised to drop 'a few photos' and 'once' and to land on c18 (hopeful). Analyst 2 conceded its caveat-as-thesis and voted analyst 1's mechanism with c8 and c9 as in-beat proof (curious). Analyst 3 voted reach against trawlability maps (c16, hopeful) but kept analyst 1's hero image and mechanism as the how. The synthesis takes analyst 1's mechanism as the one point (all three now carry it), analyst 2's rule that the numbers prove the mechanism inside the same beat and open the film number first, and analyst 3's c18 stakes and hopeful register as the landing line.",
+ "runner_ups": [
+  {"angle": "a2: honest limits, the map is surest on soft bottom and rock is the harder call (c8 vs c9 as the thesis)", "lost_because": "it makes a required disclosure the story, its falsifiability test can't fail (it only checks NOAA's printed numbers differ), and a 43 second film whose takeaway is 'rock is the harder call' scolds a tool NOAA says aligned well with existing maps. Its wording discipline carries in full."},
+  {"angle": "a3: Alaska stakes, cheap sonar maps more of the Gulf than the existing trawlability maps and agrees where they overlap (c16 as proof)", "lost_because": "c16 is qualitative with no extent, so the reach can be said in NOAA's words but never drawn to scale. It needs a second movement to explain what a trawlability map is, its round 1 counterpoint used a banned word and unsourced trawl gear framing, and it stated an unchecked absence. Its c18 use and hopeful register became the landing line."}
+ ],
+ "wording_rules": [
+  "never 'new study', 'out this week' or 'just published'. The news is NOAA's December 22nd feature, the paper went online February 19th (c1, c2)",
+  "never 'a few photos', 'a handful of images' or any training set size (cut). Never that the camera looks 'once' or at 'a small part'. Say 'where the camera has seen' (c4, c5)",
+  "'precision', never 'accuracy', for 94 and 78. 'about' on 94, not on 78. Always together, in that order, labeled per NOAA Fisheries (c8, c9). Never show '16 points' or subtract them on screen",
+  "'about 12 percent error' in seabed composition, never '88 percent accurate' (c7)",
+  "bedrock is 'the harder call', never where it fails, breaks or is a flaw (c9)",
+  "real time is 'can' (c17), every use is 'could' (c18). Never 'no survey has used it' or 'not yet deployed' as a checked fact",
+  "c16 in NOAA's words only ('aligned well', existing maps 'cover smaller extents'). Never 'replaces', 'proves' or any area figure, and never drawn to scale",
+  "never 'aboard NOAA's survey ships', and never name the Oscar Dyson as the data source (illustration only, labeled as NOAA's survey vessel) (cut)",
+  "never 'gear damage', 'torn gear', 'untrawlable', 'the ground a trawl net cares about most', 'essential fish habitat', 'stock assessment' or any quota link. Say 'hard to survey ground' (c18, cut)",
+  "don't give the camera a model name (c4). If authors are named, include Christopher Rooper of Fisheries and Oceans Canada (c3)",
+  "'turns a pair of eyes into an ear' is framing only, never a claim (cut). Never 'sonar running off Alaska for decades' (not in claims.json)",
+  "c15 takes 'per the study' and stays in post copy (c15)",
+  "house style. No em or en dashes, no semicolons, no colons, can't not cannot, December 22nd, and never gap, matters or pattern"
+ ],
+ "post_copy_facts": ["c1", "c2", "c3", "c6", "c7", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18"]
+}

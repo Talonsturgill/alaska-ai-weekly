@@ -1,0 +1,12 @@
+Gulf of Alaska seafloor maps, about ninety four percent precision on sand and mud.
+Seventy eight percent on bedrock, per NOAA Fisheries.
+On December twenty second, NOAA explained how.
+Experts labeled towed camera photos.
+A model sorted the rest.
+Those labels met sonar pings from the same spots.
+So a neural network learned the bottom by its echo.
+Per NOAA Fisheries, single beam sonar is cheaper than multibeam,
+and pings the whole survey long.
+From where the camera has seen, sonar can read the rest of the track.
+Bedrock is the harder call.
+These maps could help trawl surveys spot hard to survey ground.

@@ -1,0 +1,390 @@
+{
+  "run_date": "2026-12-23",
+  "story_id": "noaa-goa-seabed-deep-learning",
+  "fact_check_verdict": "PASS_WITH_LABELS. The news is NOAA Fisheries' December 22nd feature on a peer reviewed paper online since February 19th. Precision figures, thresholds, cloud and Kodiak details are per NOAA Fisheries. Real time is a capability, not a deployment.",
+  "validator": "out/dispatch/research/validator-1.json",
+  "claims": [
+    {
+      "id": "c1",
+      "status": "verified-primary",
+      "spoken": "On December 22nd NOAA Fisheries published a feature on a deep learning model that maps the Gulf of Alaska seafloor.",
+      "on_screen": "NOAA FISHERIES \u00b7 DECEMBER 22ND \u00b7 GULF OF ALASKA",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "the news is the NOAA feature dated December 22nd, not the paper. The paper went online February 19th, so never call it a new study out this week"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c2",
+      "status": "verified-two-source",
+      "spoken": "The study was peer reviewed and published this year in the journal Limnology and Oceanography Methods.",
+      "on_screen": "LIMNOLOGY AND OCEANOGRAPHY \u00b7 METHODS \u00b7 2026",
+      "source": "https://api.crossref.org/works/10.1002/lom3.70037",
+      "second_source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "requires": [
+        "if a date is said, it is February 19th (online), not December"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c3",
+      "status": "verified-two-source",
+      "spoken": "The study was led by Karuna Agarwal, a former NOAA Fisheries postdoctoral researcher, with Kresimir Williams of the Alaska Fisheries Science Center.",
+      "on_screen": "KARUNA AGARWAL \u00b7 KRESIMIR WILLIAMS \u00b7 AFSC",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://api.crossref.org/works/10.1002/lom3.70037",
+      "requires": [
+        "a third author is Christopher Rooper of Fisheries and Oceans Canada. Don't imply a two person team"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c4",
+      "status": "verified-two-source",
+      "spoken": "Human experts labeled photos from a towed stereo camera, and a model learned to classify the rest of the images.",
+      "on_screen": "TOWED STEREO CAMERA \u00b7 HUMAN LABELS",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://api.crossref.org/works/10.1002/lom3.70037",
+      "requires": [
+        "the camera has no model name in any source, so don't give it one"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c5",
+      "status": "verified-two-source",
+      "spoken": "Those camera labels then taught a neural network to read the seafloor from single beam echosounder returns taken at the same spots.",
+      "on_screen": "SINGLE-BEAM SONAR \u00b7 NEURAL NETWORK",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://api.crossref.org/works/10.1002/lom3.70037",
+      "requires": [],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c6",
+      "status": "verified-primary",
+      "spoken": "NOAA says single beam sonar is cheaper and more widely available than multibeam.",
+      "on_screen": "SINGLE-BEAM \u00b7 CHEAPER THAN MULTIBEAM",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "say per NOAA Fisheries. Phys.org is a republication, not independent"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c7",
+      "status": "verified-two-source",
+      "spoken": "The maps carry about 12 percent error in seabed composition.",
+      "on_screen": "ABOUT 12% ERROR",
+      "source": "https://api.crossref.org/works/10.1002/lom3.70037",
+      "second_source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "requires": [
+        "keep 'about'"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": true
+      }
+    },
+    {
+      "id": "c8",
+      "status": "labeled",
+      "spoken": "Per NOAA Fisheries, precision was about 94 percent for sand and mud.",
+      "on_screen": "SAND AND MUD \u00b7 ABOUT 94% PRECISION",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "say per NOAA Fisheries. The second source is a NOAA republication. Not in the paper abstract"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": true
+      }
+    },
+    {
+      "id": "c9",
+      "status": "labeled",
+      "spoken": "For bedrock, precision fell to 78 percent, per NOAA Fisheries.",
+      "on_screen": "BEDROCK \u00b7 78% PRECISION",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "say per NOAA Fisheries",
+        "ship this together with c8. Leaving out the weaker bedrock number is a cherry pick"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": true
+      }
+    },
+    {
+      "id": "c10",
+      "status": "verified-two-source",
+      "spoken": "The model worked with five sonar frequencies and nearly as well with just two, 38 and 120 kilohertz.",
+      "on_screen": "5 FREQUENCIES \u00b7 OR 2 \u00b7 38 KHZ AND 120 KHZ",
+      "source": "https://api.crossref.org/works/10.1002/lom3.70037",
+      "second_source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "requires": [
+        "the abstract says both models performed similarly. The full five are 18, 38, 70, 120 and 200 kHz"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c11",
+      "status": "labeled",
+      "spoken": "In training, sandy meant sand and mud over 80 percent of the bottom, and rocky meant bedrock over 20 percent.",
+      "on_screen": "SANDY \u00b7 SAND-MUD OVER 80% \u00b7 ROCKY \u00b7 BEDROCK OVER 20%",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "this comes from a figure caption. Label it per NOAA Fisheries. It is a training-data figure, not the map legend"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": true
+      }
+    },
+    {
+      "id": "c12",
+      "status": "labeled",
+      "spoken": "Agarwal ran the processing on twenty virtual computers in the cloud.",
+      "on_screen": "20 VIRTUAL COMPUTERS \u00b7 IN THE CLOUD",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "say per NOAA Fisheries. NOAA spells it 'twenty', Phys.org writes '20'"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c13",
+      "status": "labeled",
+      "spoken": "The sandy bottom map draws mainly on data from the 2019 Alaska Fisheries Science Center survey.",
+      "on_screen": "2019 AFSC SURVEY DATA",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "per NOAA Fisheries",
+        "this is the data behind the featured sandy-bottom map. Don't call the whole study a single-year study, because the abstract compares maps from different survey years"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c14",
+      "status": "labeled",
+      "spoken": "A higher resolution inset zooms in around Kodiak Island.",
+      "on_screen": "INSET \u00b7 KODIAK ISLAND",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "per NOAA Fisheries figure caption",
+        "any map label must pass geo_check"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c15",
+      "status": "verified-two-source",
+      "spoken": "Maps from different survey years agreed about 95 percent of the time at similar locations.",
+      "on_screen": "ABOUT 95% AGREEMENT \u00b7 ACROSS SURVEY YEARS",
+      "source": "https://api.crossref.org/works/10.1002/lom3.70037",
+      "second_source": null,
+      "requires": [
+        "say per the study. The source is the paper's own abstract (primary). NOAA's feature doesn't repeat it"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c16",
+      "status": "verified-primary",
+      "spoken": "NOAA says the maps closely match existing habitat and trawlability maps, which cover smaller parts of the Gulf.",
+      "on_screen": "MATCHES HABITAT AND TRAWLABILITY MAPS",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "per NOAA Fisheries"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c17",
+      "status": "labeled",
+      "spoken": "The model can process data in real time, so a survey could look for specific terrain as it goes.",
+      "on_screen": "CAN RUN IN REAL TIME",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "capability, not a deployment. No source says a ship has used it live",
+        "say can or could, never does"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c18",
+      "status": "verified-primary",
+      "spoken": "NOAA says the maps could help trawl surveys spot hard to survey ground and support fisheries management.",
+      "on_screen": "TRAWL SURVEYS \u00b7 RESOURCE MANAGEMENT",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "requires": [
+        "could, not does",
+        "don't say essential fish habitat or stock assessment, because neither term appears in the sources"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c19",
+      "status": "labeled",
+      "spoken": "Per NOAA Fisheries, Kresimir Williams says the acoustic data is collected continuously during the survey period, so it covers far more ground than the camera images do.",
+      "on_screen": "SONAR RECORDS ALL SURVEY LONG",
+      "source": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "second_source": null,
+      "requires": [
+        "during the survey only. Never 'for decades', 'always' or 'everywhere in the Gulf', and no area figure",
+        "added by the directors-room runner 2026-12-23 from validator-1 story_fuel_verified (Williams, NOAA feature), so the scorer's flagged line has a claim id"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    }
+  ],
+  "quotes": [
+    {
+      "text": "For every image collected from an underwater camera, we got a seabed composition.",
+      "speaker": "Kresimir Williams, research biologist, NOAA Fisheries Alaska Fisheries Science Center",
+      "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska"
+    },
+    {
+      "text": "Machine learning sped up the process, making this a more efficient way of processing data.",
+      "speaker": "Karuna Agarwal, study lead, former NOAA Fisheries postdoctoral researcher",
+      "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska"
+    },
+    {
+      "text": "We can then align these habitat data with the acoustic data collected at the same location.",
+      "speaker": "Kresimir Williams",
+      "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska"
+    },
+    {
+      "text": "This work is really important for informing resource management decisions and ensuring sustainability of U.S. fisheries.",
+      "speaker": "Kresimir Williams",
+      "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska"
+    }
+  ],
+  "cut": [
+    {
+      "claim": "The Oscar Dyson collected the study data",
+      "reason": "The Oscar Dyson appears only in a photo caption ('leaving Dutch Harbor'). No source says it collected this data. It can appear as illustration, labeled as NOAA's survey vessel, but no ship can be named as the source of the data"
+    },
+    {
+      "claim": "The real-time mode has been used on an actual survey",
+      "reason": "Not stated anywhere. It ships only as the capability in c17"
+    },
+    {
+      "claim": "Training set size",
+      "reason": "Not in the NOAA feature or the paper abstract, and the paper body is 403 at Wiley"
+    },
+    {
+      "claim": "Maps are for essential fish habitat or stock assessment",
+      "reason": "Neither term appears in the sources. NOAA names fishing, conservation, research, species distribution studies, trawl surveys and resource management"
+    },
+    {
+      "claim": "A new study published this week",
+      "reason": "The paper went online February 19th, 2026 (Crossref). Only the NOAA feature is dated December 22nd"
+    },
+    {
+      "claim": "Agarwal quote 'We used cloud computing, twenty virtual computers, to process this data.'",
+      "reason": "The original wording contains an em dash, so it can't run verbatim on screen under house rules. Paraphrase it as c12 instead"
+    },
+    {
+      "claim": "Turns a pair of eyes into an ear",
+      "reason": "This is the researcher's own metaphor, not a sourced claim. Use it only as framing, never as a fact"
+    }
+  ],
+  "story_fuel_verified": [
+    "Two-stage pipeline. Expert-labeled towed stereo-camera photos become the ground truth, and a neural network then reads the substrate from single-beam echosounder returns taken at the same locations",
+    "Williams says the acoustic data is collected continuously during the survey period, so it covers far more ground than the images do",
+    "Outputs are seabed rugosity plus the proportions of sand/mud, gravel, cobble, boulder and bedrock, at a resolution finer than 30 m (paper abstract)",
+    "Full model uses 18, 38, 70, 120 and 200 kHz. The reduced model uses 38 and 120 kHz, with similar performance",
+    "Figure caption, verbatim: 'Inset map shows higher resolution area around Kodiak Island.'",
+    "Photo caption, verbatim: 'Fisheries Survey Vessel Oscar Dyson leaving Dutch Harbor.' Illustration only",
+    "Paper licensed CC BY 4.0. Agarwal, Rooper and Williams, Limnology and Oceanography: Methods 24(5), e70037",
+    "Image credits are NOAA Fisheries/Su Kim and Paul Hillman/NOAA Fisheries"
+  ],
+  "skeptic_notes": "1) Bedrock precision (78 percent) is the weakest number, and rocky ground is exactly where trawl gear gets damaged, so the trawlability use case rests on the weakest class. 2) The about 12 percent figure is compositional error in proportions, not a per-pixel accuracy, so don't call it 88 percent accurate. 3) The paper went online February 19th, 2026. The December 22nd NOAA feature is a promotion of a ten-month-old paper, not breaking research. 4) The 94 and 78 percent precision, the 80/20 thresholds, the 20 virtual computers, 2019 and Kodiak come only from NOAA's own text. Phys.org is a verbatim NOAA republication ('Provided by NOAA National Marine Fisheries Service'), so those need a 'per NOAA Fisheries' label. 5) Real time is a stated capability with no deployment shown. 6) Williams himself says the approach may need adjustments for more complex habitats. 7) The paper body was not readable (Wiley 403). Claims rest on the NOAA feature plus the Crossref abstract and metadata. 8) Ground truth is itself model-classified imagery (random forest segmentation on a subset of human labels), so errors can compound. 9) No Alaska outlet or independent expert has commented.",
+  "urls_checked": [
+    {
+      "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+      "status": "ok"
+    },
+    {
+      "url": "https://doi.org/10.1002/lom3.70037",
+      "status": "redirect"
+    },
+    {
+      "url": "https://aslopubs.onlinelibrary.wiley.com/doi/10.1002/lom3.70037",
+      "status": "403"
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/lom3.70037",
+      "status": "403"
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1002/lom3.70037",
+      "status": "ok"
+    },
+    {
+      "url": "https://phys.org/news/2026-12-deep-substrate-gulf-alaska.html",
+      "status": "ok"
+    },
+    {
+      "url": "https://www.fisheries.noaa.gov/alaska/sustainable-fisheries/innovative-technologies-expand-research-capabilities-alaska-marine-ecosystems",
+      "status": "ok"
+    }
+  ]
+}
