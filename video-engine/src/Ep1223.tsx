@@ -583,7 +583,7 @@ const TRACK = Array.from({length: 13}).map((_, i) => ({x: 110 + i * 71, y: 860 +
 const KIND = ['sand', 'sand', 'gravel', 'gravel', 'sand', 'rock', 'rock', 'rock', 'sand', 'gravel', 'sand', 'sand'] as const;
 const KC = {sand: C.sand, gravel: C.kelp, rock: C.rock};
 const STITCH = [1, 4, 8, 11];
-const Chart: React.FC<{f: number; bleed: number; stitches: number; runner?: number}> = ({f, bleed, stitches, runner = -1}) => (
+const Chart: React.FC<{f: number; bleed: number; stitches: number; runner?: number; gulfLabel?: boolean}> = ({f, bleed, stitches, runner = -1, gulfLabel = true}) => (
   <g>
     {runner >= 0 && runner < 1 && (() => { const t = runner * (TRACK.length - 1), i = Math.min(TRACK.length - 2, Math.floor(t)), u = t - i; const x = lerp(TRACK[i].x, TRACK[i + 1].x, u), y = lerp(TRACK[i].y, TRACK[i + 1].y, u); return <g><circle cx={x} cy={y} r={40} fill={C.gold} opacity={0.25} /><circle cx={x} cy={y} r={14} fill={C.gold} stroke={INK} strokeWidth={3} /></g>; })()}
     <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill={C.chart} />
@@ -595,7 +595,7 @@ const Chart: React.FC<{f: number; bleed: number; stitches: number; runner?: numb
     ))}
     <path d="M -40 470 C 120 520, 230 600, 380 610 C 520 618, 640 560, 760 590 C 880 620, 980 700, 1120 690 L 1120 380 L -40 380 Z" fill="#163A3B" stroke={C.card} strokeWidth={4} opacity={0.9} />
     <path d="M -40 492 C 120 542, 230 622, 380 632 C 520 640, 640 582, 760 612 C 880 642, 980 722, 1120 712" stroke={C.card} strokeWidth={2} fill="none" opacity={0.4} strokeDasharray="6 10" />
-    <text x={300} y={1250} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} letterSpacing={8} fill={C.mote} opacity={0.55}>GULF OF ALASKA</text>
+    {gulfLabel && <text x={300} y={1250} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} letterSpacing={8} fill={C.mote} opacity={0.55}>GULF OF ALASKA</text>}
     {Array.from({length: 60}).map((_, i) => <circle key={i} cx={80 + (i % 20) * 48} cy={620 + Math.floor(i / 20) * 14 - 20 * Math.sin(i / 3)} r={3} fill={C.mote} opacity={0.6} />)}
     {[0, 1, 2].map((pass) => TRACK.slice(0, -1).map((a, i) => {
       const bb = TRACK[i + 1];
@@ -687,7 +687,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
           </>}>
             <SVG>
               <Cast f={f} seed={6}>
-                <Chart f={f} bleed={1} stitches={4} />
+                <Chart f={f} bleed={1} stitches={4} gulfLabel={false} />
                 <Floor f={f} act="chart" seed={6} />
                 {lock < 1 && <circle cx={rx} cy={ry} r={150} fill={C.gold} opacity={0.2 * (1 - lock)} />}
                 <g transform={`translate(${rx} ${ry}) scale(${1.3 * pop})`}><SearchReticle x={0} y={0} f={f} lock={lock} color={C.gold} /></g>
