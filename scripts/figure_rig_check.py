@@ -33,6 +33,19 @@ So this reads the episode source and FAILS when
     COMMISSION" on screen, J1's and the editor's hard blocker, and text_fit and label_footprint
     both passed it because they measure the text, not the filter region it is painted through.
     Draw the tag after </FigureFinish>, as the shipped Parka does.
+  * (machine pass 2026-12-23, held-figure-motion repeat 7) an ACT-AWARE lib character (a lib export whose
+    body calls useFigureAct(: Dotty, Wedge) is drawn inside a plain-child <IdleFigure> that does not pass
+    `act`. The plain child is skewed as one rigid sprite, so the character's arms, eyes and blink never
+    act: Ep1218's Dotty (all three seats, "held" at 0 to 2 s and 36.9 to 41.8 s after an idle gain of
+    1.8) and Ep1223's Wedge in S3 (j3, "doesn't blink, tilt or breathe"). Pass `act` on the IdleFigure,
+    or use the render-prop child and drive the pose yourself; gain={0} is a decision and counts.
+  * (machine pass 2026-12-23, panel-art-flat-props repeat 2) an episode-local HAND component (named Hand,
+    Hands, *Hand, *Hands or Hand*, like PencilHand or HandStamp) draws no lib hand: neither <Hand from
+    lib/hand.tsx, <MouseHand nor <CheckHand. Ep1223 drew its own fist blob with ellipse knuckles round a
+    marker, every round-2 seat called it a mitten or paddle, and the queue blamed the lib Hand, which
+    already has the sleeve, forearm, jointed fingers, thumb, knuckle shading and held-tool slot it asked
+    for. Ep1205's PencilHand was the other one since the lib Hand landed (11-28). A clock or gauge hand
+    opts out with the comment `hand-rig: not a human hand` in its body.
 It NOTES (does not fail) a file that uses IdleFigure or figureIdle without passing any `cues`: the
 weight shift still happens on humanIdle's schedule, but only cues put it inside the strip a judge
 reads, which is built on the beat. `gain={0}` on a rig is an explicit decision and counts.
@@ -146,6 +159,106 @@ def unrigged_lib_draws(src, cast):
     return out
 
 
+HAND_NAME = re.compile(r"^(?:\w*[a-z])?Hands?$|^Hands?[A-Z]\w*$")
+LIB_HANDS = {"Hand": "lib/hand", "MouseHand": "lib/mousehand", "CheckHand": "lib/nib"}
+HAND_OPT_OUT = "hand-rig: not a human hand"
+
+
+def lib_hand_locals(src):
+    """Local names the episode imports for the lib's articulated hands."""
+    out = set()
+    for m in LIB_IMPORT.finditer(src):
+        for name, mod in LIB_HANDS.items():
+            if not m.group(2).startswith("./" + mod):
+                continue
+            for item in m.group(1).split(","):
+                parts = item.replace("type ", "").split(" as ")
+                if parts[0].strip() == name:
+                    out.add((parts[1] if len(parts) > 1 else parts[0]).strip())
+    return out
+
+
+def hand_rolled_hands(src):
+    """[(name, line)] for each episode-local hand component that draws no lib hand."""
+    libs = lib_hand_locals(src)
+    out = []
+    for name, _props, body in components(src):
+        if not HAND_NAME.match(name) or name in libs or HAND_OPT_OUT in body:
+            continue
+        if any(re.search(r"<" + re.escape(l) + r"\b", body) for l in libs):
+            continue
+        out.append((name, src.count("\n", 0, src.find(body)) + 1))
+    return out
+
+
+ACT_HOOK = "useFigureAct("
+IDLE_OPEN = re.compile(r"<IdleFigure\b")
+IDLE_CLOSE = "</IdleFigure>"
+
+
+def act_aware_exports(lib_src):
+    """Names of the lib file's exported components whose own body calls useFigureAct(."""
+    starts = list(re.finditer(r"^export const (\w+)\s*:\s*React\.FC\b", lib_src, re.M))
+    out = set()
+    for i, m in enumerate(starts):
+        end = starts[i + 1].start() if i + 1 < len(starts) else len(lib_src)
+        if ACT_HOOK in lib_src[m.start():end]:
+            out.add(m.group(1))
+    return out
+
+
+def act_cast(src, ep_dir, reader=None):
+    """{local name: lib file} for every act-aware lib character the episode imports."""
+    reader = reader or (lambda path: open(path).read())
+    cast = {}
+    for m in LIB_IMPORT.finditer(src):
+        rel = m.group(2)
+        path = os.path.normpath(os.path.join(ep_dir, rel + ("" if rel.endswith(".tsx") else ".tsx")))
+        try:
+            aware = act_aware_exports(reader(path))
+        except OSError:
+            continue
+        for item in m.group(1).split(","):
+            parts = item.replace("type ", "").split(" as ")
+            name = parts[0].strip()
+            local = (parts[1] if len(parts) > 1 else parts[0]).strip()
+            if name in aware:
+                cast[local] = os.path.basename(path)
+    return cast
+
+
+def plain_idle_without_act(src, cast):
+    """[(name, line)]: an act-aware character inside a plain-child <IdleFigure> that passes no `act`."""
+    out = []
+    if not cast:
+        return out
+    for m in IDLE_OPEN.finditer(src):
+        tag = tag_text(src, m.start())
+        if tag.endswith("/>") or re.search(r"\bact\b", tag) or re.search(r"\bgain=\{0\}", tag):
+            continue
+        body_start = m.start() + len(tag)
+        depth, i, end = 1, body_start, len(src)
+        while depth:
+            o = IDLE_OPEN.search(src, i)
+            c = src.find(IDLE_CLOSE, i)
+            if c < 0:
+                break
+            if o and o.start() < c:
+                depth += 1
+                i = o.end()
+            else:
+                depth -= 1
+                i = c + len(IDLE_CLOSE)
+                end = c
+        body = src[body_start:end]
+        if re.match(r"\s*\{\s*\(", body):
+            continue  # a render-prop child receives the pose and drives its own arms
+        for name in sorted(cast):
+            if re.search(r"<" + re.escape(name) + r"\b", body):
+                out.append((name, src.count("\n", 0, m.start()) + 1))
+    return out
+
+
 FINISH_OPEN = re.compile(r"<FigureFinish\b")
 FINISH_CLOSE = "</FigureFinish>"
 COPY_TAG = re.compile(r"<(text|tspan|Lab|Plate|Label|Note|Type|\w*(?:Tag|Label|Plate))\b")
@@ -247,6 +360,16 @@ def analyze(src, hero=None, ep_dir=None, reader=None):
             what = "the hero" if name == hero else "a faced lib character (takes `emotion`)"
             problems.append(f"{name} ({cast[name]}) is {what} drawn with no beat rig at line(s) {', '.join(lines)}: "
                             f"pass cues={{[p.b(id), ...]}} where it takes them, or wrap it in <IdleFigure cues>")
+    if ep_dir is not None or reader is not None:
+        for name, line in plain_idle_without_act(src, act_cast(src, ep_dir or ".", reader)):
+            problems.append(f"{name} at line {line} is an act-aware lib character inside a plain-child <IdleFigure> with no "
+                            f"`act`: the wrapper skews it as one rigid sprite and its arms, eyes and blink never act "
+                            f"(Ep1218 Dotty, Ep1223 Wedge). Pass `act` on that IdleFigure (lib/figureidle.tsx, FigureActLook)")
+    for name, line in hand_rolled_hands(src):
+        problems.append(f"{name} at line {line} is an episode-local hand that draws no lib hand, so it ships as a mitten "
+                        f"(Ep1223 S2 and S6, every round-2 seat): draw it through lib/hand.tsx <Hand grip=\"tool\"> with the "
+                        f"marker or pen as its child (sleeve, forearm, jointed fingers, thumb, knuckle shading), <MouseHand> "
+                        f"or <CheckHand>; a clock or gauge hand carries the comment '{HAND_OPT_OUT}'")
     for name, props, body in components(src):
         if re.match(r"S\d+$", name):
             continue
@@ -340,6 +463,28 @@ def _self_test():
         ("the same Lab after </FigureFinish> passes", analyze(fin_ok)[0], 0),
         ("a local component that draws <text> inside FigureFinish fails", analyze(badge)[0], 1),
     ]
+    alib = {"lib/permit.tsx": "export const Dotty: React.FC<{x: number; armL?: number}> = ({x}) => {\n  const act = useFigureAct();\n  return null;\n};\n"
+                              "export const Stamp: React.FC<{x: number}> = () => null;\n"}
+    ard = lambda path: alib[os.path.relpath(path, "ep").replace(os.sep, "/")] if os.path.relpath(path, "ep").replace(os.sep, "/") in alib else (_ for _ in ()).throw(OSError(path))
+    aimp = "import {Dotty, Stamp} from './lib/permit';\n"
+    plain = aimp + "const S1: React.FC<SceneProps> = ({p}) => <svg><IdleFigure f={p.f} x={1} footY={2} cues={[p.b(1)]}><g data-overlap=\"ok\"><Dotty x={1} /></g></IdleFigure></svg>;\n"
+    cases += [
+        ("an act-aware character in a plain-child IdleFigure fails", analyze(plain, None, "ep", ard)[0], 1),
+        ("the same with `act` passes", analyze(plain.replace("cues={[p.b(1)]}>", "cues={[p.b(1)]} act>"), None, "ep", ard)[0], 0),
+        ("a render-prop child passes", analyze(plain.replace("<g data-overlap=\"ok\"><Dotty x={1} /></g>", "{(pose) => <Dotty x={1} armL={pose.armL} />}"), None, "ep", ard)[0], 0),
+        ("gain={0} is a decision", analyze(plain.replace("cues={[p.b(1)]}>", "cues={[p.b(1)]} gain={0}>"), None, "ep", ard)[0], 0),
+        ("a non-act lib prop in a plain child passes", analyze(plain.replace("<Dotty x={1} />", "<Stamp x={1} />"), None, "ep", ard)[0], 0),
+    ]
+    mitten = "const Hand: React.FC<{x: number; y: number}> = ({x, y}) => (\n  <g><path d=\"M0 0\" /></g>\n);\n"
+    via_lib = ("import {Hand as LibHand, HandPencil} from './lib/hand';\n"
+               "const PenHand: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => (\n  <LibHand f={f} x={x} y={y} s={0.5}><HandPencil /></LibHand>\n);\n")
+    cases += [
+        ("an episode-local mitten Hand fails", analyze(mitten)[0], 1),
+        ("a PencilHand that draws no lib hand fails", analyze(mitten.replace("const Hand:", "const PencilHand:"))[0], 1),
+        ("a hand component drawn through lib Hand passes", analyze(via_lib)[0], 0),
+        ("a clock hand with the opt-out passes", analyze(mitten.replace("<g>", "<g>{/* hand-rig: not a human hand */}"))[0], 0),
+        ("Handset is not a hand", analyze(mitten.replace("const Hand:", "const Handset:"))[0], 0),
+    ]
     bad = [n for n, got, want in cases if len(got) != want]
     no_cues = analyze(wrapped.replace("cues={[p.b(3)]}", ""))[1]
     if not no_cues:
@@ -388,12 +533,16 @@ def main(argv=None):
         if problems:
             for p in problems:
                 print(f"  FAIL  {rel}: {p}")
-            rigless = [p for p in problems if "inside <FigureFinish>" not in p]
+            hands = [p for p in problems if "episode-local hand" in p]
+            rigless = [p for p in problems if "inside <FigureFinish>" not in p and p not in hands]
             if rigless:
                 print(f"figure_rig_check: {len(rigless)} held figure(s) without a rig in {rel}: "
                       + ", ".join(p.split(' ')[0] for p in rigless) + f". {REMEDY}")
-            if len(rigless) < len(problems):
-                print(f"figure_rig_check: {len(problems) - len(rigless)} label(s) painted through a FigureFinish "
+            if hands:
+                print(f"figure_rig_check: {len(hands)} hand-rolled hand(s) in {rel}: "
+                      + ", ".join(p.split(' ')[0] for p in hands) + "; draw each through lib/hand.tsx <Hand>")
+            if len(rigless) + len(hands) < len(problems):
+                print(f"figure_rig_check: {len(problems) - len(rigless) - len(hands)} label(s) painted through a FigureFinish "
                       f"filter in {rel}; move each after </FigureFinish>")
             worst = 1
         else:

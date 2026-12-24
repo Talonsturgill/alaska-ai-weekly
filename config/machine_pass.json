@@ -1,21 +1,36 @@
 {
  "last_pass": {
-  "date": "2026-12-18",
+  "date": "2026-12-23",
   "shipped": [
-   "eased-readout-wrong-value (repeat 1): readout_check.py rule 2 fails a shown counter rolled by lerp or interpolate between two nonzero sourced figures more than 1 apart; catches Ep1218 cut 1, shipped Ep1218 clean (f01f3c8)",
-   "held-figure-motion (repeat 6), measurement groundwork only: IdleFigure data-pose, held_beat_probe maps it with the camera cancelled, figure_plan.json keeps hero box and head_travel_px per strip; diagnostic, no floor (8f6c736)",
-   "caption-first-draft-below-7 and caption-draft-bid-tense, partly: caption_rounds.py brief prints THE TAKE and, on a bid or proposal, NOT IN FORCE with the has-to tense rule (d0c780c)"
+   "held-figure-motion (repeat 7), engine advance: IdleFigure act passes arm swing, look, tilt, lift and blink to act-aware lib characters (Dotty, Wedge), off by default; figure_rig_check fails an act-aware character in a plain-child IdleFigure without act (2a064ec)",
+   "panel-art-flat-props (repeat 2): figure_rig_check fails an episode-local hand that skips the lib Hand, catches Ep1223 and Ep1205 (6c99782)",
+   "held-figure-motion (repeat 7): KingCrab legs step an alternating gait with planted feet on travel; tests/kingcrab_gait.tsx, CrabWalkLook (9085d1f)",
+   "credits-ocr-o-zero: credits_check folds O/0 and I/1 for the mono face in place of one measured DOI fold (f5623ac)",
+   "words-band-refit-after-12-23: dispatch_vo_words_band 98 to 108, fixes the red vo-pace check left by PR 324"
   ],
   "not_done": [
-   "held-figure-motion idle floor (neither hero measure predicted the panel on Ep1218) and the arm-arc pocket gesture",
-   "credits-plate-ghost (root cause traced to EndCredits running the last shot's overlay), rehook-camera-move-unread, hook-caption-over-hero-label, sfx-one-event-per-beat",
-   "dedupe-surname-token (the queued fix doesn't change the 12-17 verdict)",
-   "caption_check present-tense vendor verb warning (second half of caption-draft-bid-tense)",
-   "no engine system advance this pass"
+   "held-figure-motion region floor (needs a week of head_travel_px beside the panels' held calls)",
+   "mark-over-text-overlap (next: plate_overlap treats PendingMark, SearchReticle and flag strokes as occluders), 12-17 pocket gesture, 12-11 Chugach skyline, 12-16 modelled desk and envelope, empty-top-band composition",
+   "views-json-stale belongs to alaskaaicarousels"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-18",
+   "shipped": [
+    "eased-readout-wrong-value (repeat 1): readout_check.py rule 2 fails a shown counter rolled by lerp or interpolate between two nonzero sourced figures more than 1 apart; catches Ep1218 cut 1, shipped Ep1218 clean (f01f3c8)",
+    "held-figure-motion (repeat 6), measurement groundwork only: IdleFigure data-pose, held_beat_probe maps it with the camera cancelled, figure_plan.json keeps hero box and head_travel_px per strip; diagnostic, no floor (8f6c736)",
+    "caption-first-draft-below-7 and caption-draft-bid-tense, partly: caption_rounds.py brief prints THE TAKE and, on a bid or proposal, NOT IN FORCE with the has-to tense rule (d0c780c)"
+   ],
+   "not_done": [
+    "held-figure-motion idle floor (neither hero measure predicted the panel on Ep1218) and the arm-arc pocket gesture",
+    "credits-plate-ghost (root cause traced to EndCredits running the last shot's overlay), rehook-camera-move-unread, hook-caption-over-hero-label, sfx-one-event-per-beat",
+    "dedupe-surname-token (the queued fix doesn't change the 12-17 verdict)",
+    "caption_check present-tense vendor verb warning (second half of caption-draft-bid-tense)",
+    "no engine system advance this pass"
+   ]
+  },
   {
    "date": "2026-12-17",
    "shipped": [

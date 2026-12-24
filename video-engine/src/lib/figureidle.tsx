@@ -145,6 +145,69 @@ export function figureIdle(f: number, seed = 0, gain = 1, cues: number[] = [], f
   };
 }
 
+// =============================================================================
+// FigureAct: THE PLAIN CHILD GETS ARMS AND A FACE (engine advance, machine pass 2026-12-23,
+// queue held-figure-motion repeat 7)
+//
+// WHY THIS EXISTS. The 12-18 pass measured what the seats call "held": a figure leaning as ONE rigid
+// sprite. IdleFigure's plain-child mode skews the whole wrapped drawing about its feet, so the hero's
+// arms, eyes and blink never act. Ep1218 wrapped Dotty as a plain child (inside a <g>), so pose.armL and
+// pose.armR never reached the arm props she already had, and all three seats named her held at 0 to 2 s
+// and 36.9 to 41.8 s. Ep1223 did the same to Wedge in S3 (j3: "doesn't blink, tilt or breathe").
+//
+// So <IdleFigure act> PROVIDES the pose's articulation through context to any act-aware lib character
+// anywhere inside it, however deep (a data-overlap <g> wrapper is fine). The character reads it with
+// useFigureAct() and adds it to its own props: arm swing on each shoulder (the off arm lifts on a cue),
+// a look that answers the head turn, a face tilt and the pose's blink. Without `act` nothing is provided,
+// so every shipped film renders unchanged. Act-aware today: Dotty (lib/permit.tsx), Wedge (lib/sonar.tsx).
+// figure_rig_check FAILS a plain-child IdleFigure around an act-aware character without `act`.
+//
+//   <IdleFigure f={f} x={x} footY={y} h={480} cues={beats} act><g data-overlap="ok"><Dotty ... /></g></IdleFigure>
+//
+// `act` may be a number, a gain on the channels (true = 1). Between cues the arms keep a slow pendulum
+// (4 degrees on a 2.3 s period, seeded) so a long hold is not one pose across a judge's eight-frame strip.
+// =============================================================================
+
+export interface FigureAct {
+  /** degrees added to each arm (0 straight down convention of the character) */
+  armL: number;
+  armR: number;
+  /** -1..1-ish added to the character's look */
+  look: number;
+  /** degrees of face or head tilt */
+  tilt: number;
+  /** px the face lifts (positive up) on a performed cue */
+  lift: number;
+  blink: boolean;
+  /** 0..1 how far into the current cue's performance */
+  perform: number;
+}
+
+const FigureActContext = React.createContext<FigureAct | null>(null);
+
+/** The articulation an enclosing <IdleFigure act> provides, or null (render exactly as before). */
+export function useFigureAct(): FigureAct | null {
+  return React.useContext(FigureActContext);
+}
+
+/** The act channels for a pose at frame f (exported so a test or a render-prop figure can use the same law). */
+export function figureAct(pose: FigurePose, f: number, seed = 0, gain = 1): FigureAct {
+  const ph = seed * 1.913 + 0.4;
+  // a 2.3 s pendulum, so frame 1 and frame 8 of any strip differ by one to three degrees
+  // (the two arms a quarter period apart, so one of them is always mid-swing)
+  const swingL = 4 * Math.sin(f / 11 + ph);
+  const swingR = 3.2 * Math.cos(f / 11 + ph);
+  return {
+    armL: gain * (pose.armL * 1.6 + swingL),
+    armR: gain * (pose.armR * 1.6 - swingR),
+    look: gain * Math.max(-1, Math.min(1, pose.headX / 9)),
+    tilt: gain * pose.headRot * 0.8,
+    lift: gain * 6 * pose.perform,
+    blink: pose.blink,
+    perform: pose.perform,
+  };
+}
+
 /** SVG transform for a head drawn about its own neck point (cx, cy), from a pose. */
 export function headTransform(p: FigurePose, cx: number, cy: number, scale = 1): string {
   return `translate(${p.headX * scale} ${p.headY * scale}) rotate(${p.headRot} ${cx} ${cy})`;
@@ -165,8 +228,11 @@ export const IdleFigure: React.FC<{
   gain?: number;
   /** frames the figure performs on, usually p.b(id) for its beats */
   cues?: number[];
+  /** machine pass 2026-12-23: provide the pose's arms, look, tilt and blink to act-aware lib characters
+   *  inside (useFigureAct). true = gain 1, a number scales the channels; off by default */
+  act?: boolean | number;
   children: React.ReactNode | ((pose: FigurePose) => React.ReactNode);
-}> = ({f, x, footY, h = 300, seed = 0, gain = 1, cues = [], children}) => {
+}> = ({f, x, footY, h = 300, seed = 0, gain = 1, cues = [], act, children}) => {
   const pose = figureIdle(f, seed, gain, cues);
   const k = h / 300;
   const skew = (Math.atan2(pose.shift * k, h) * 180) / Math.PI + pose.lean * 0.35;
@@ -183,7 +249,13 @@ export const IdleFigure: React.FC<{
   const hx = x + tan * Y + (fn ? pose.headX * k : 0);
   const hy = footY + Y + (fn ? pose.headY * k : 0);
   const poseAttr = `${x.toFixed(2)} ${(footY - h).toFixed(2)} ${hx.toFixed(2)} ${hy.toFixed(2)}`;
-  return <g transform={tf} data-figure={`idle-${seed}`} data-pose={poseAttr}>{typeof children === 'function' ? (children as (p: FigurePose) => React.ReactNode)(pose) : children}</g>;
+  const body = typeof children === 'function' ? (children as (p: FigurePose) => React.ReactNode)(pose) : children;
+  const actGain = act === true ? 1 : typeof act === 'number' ? act : 0;
+  return (
+    <g transform={tf} data-figure={`idle-${seed}`} data-pose={poseAttr} data-act={actGain > 0 ? actGain.toFixed(2) : undefined}>
+      {actGain > 0 ? <FigureActContext.Provider value={figureAct(pose, f, seed, actGain * gain)}>{body}</FigureActContext.Provider> : body}
+    </g>
+  );
 };
 
 export interface StrikeState {

@@ -1368,8 +1368,8 @@ because build_scenes.py adds the tail and the 12.3 s end credits (the owner's 10
 which never goes down). So the voice targets 43 seconds in an accepted band of 40 to 45 seconds,
 and the delivered film, credits included, lands about 56 to 58 s and never over
 `dispatch_delivered_max_seconds` (59.9). build_scenes.py refuses a longer film and ship_gate.py
-measures the master. Read the words band out of config/state.yaml, never from prose (94 to 104
-words from 2026-12-11: the Pace line went BRISK at a declared 170 words a minute on 2026-12-10, but
+measures the master. Read the words band out of config/state.yaml, never from prose (98 to 108
+words from 2026-12-23, after the 12-23 take read 104 words in 40.3 s; 94 to 104 from 2026-12-11: the Pace line went BRISK at a declared 170 words a minute on 2026-12-10, but
 Sulafat reads it at about 140 to 146, so 116 to 126 words ran 50 to 54 s; vo_length_estimate.py scales
 the archive fit to the takes measured under the line from the second take on, and holds it to the
 declared rate only before that). Exceeding the band costs a trim and
