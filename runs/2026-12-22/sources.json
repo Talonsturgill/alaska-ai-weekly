@@ -1,0 +1,212 @@
+{
+ "run_date": "2026-12-22",
+ "title": "The Bar for These Ears",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Alaska RHTP Year 2 awards notice spreadsheet (Award Amount, Preliminary), notified December 15th and 22nd, 2026",
+   "outlet": "Alaska Department of Health",
+   "credit": "ALASKA DEPARTMENT OF HEALTH",
+   "url": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c14",
+    "c15",
+    "c21",
+    "e12",
+    "e13",
+    "e14"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s2",
+   "title": "Alaska begins awarding second year of Rural Health Transformation funding (December 23rd, 2026)",
+   "outlet": "Anchorage Daily News",
+   "credit": "ANCHORAGE DAILY NEWS",
+   "url": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "claims": [
+    "c1",
+    "c2",
+    "c4",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "used_in_film": true,
+   "urls": [
+    "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+    "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+    "https://health.alaska.gov/en/education/rural-health-transformation-program/"
+   ],
+   "urls_note": "second source for the listed claims, whose primary document is listed after it"
+  },
+  {
+   "id": "s3",
+   "title": "Rural Health Transformation Program page",
+   "outlet": "Alaska Department of Health",
+   "credit": "ALASKA DEPARTMENT OF HEALTH",
+   "url": "https://health.alaska.gov/en/education/rural-health-transformation-program/",
+   "claims": [
+    "c11",
+    "c13"
+   ],
+   "used_in_film": true,
+   "urls": [
+    "https://health.alaska.gov/en/education/rural-health-transformation-program/",
+    "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/"
+   ],
+   "urls_note": "second source for the listed claims, whose primary document is listed after it"
+  },
+  {
+   "id": "s4",
+   "title": "RHTP webinar recap, technology and innovation kickoff session (March 31st, 2026)",
+   "outlet": "Alaska Department of Health",
+   "credit": "ALASKA DEPARTMENT OF HEALTH",
+   "url": "https://health.alaska.gov/media/n5bfbqt2/260331-ak-rhtp-webinar-recap-rhtp-impacts-spark-technology-and-innovation-kickoff-session.pdf",
+   "claims": [
+    "c16",
+    "c17",
+    "e15"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s5",
+   "title": "Rural Health Transformation frequently asked questions",
+   "outlet": "Centers for Medicare and Medicaid Services",
+   "credit": "CMS",
+   "url": "https://www.cms.gov/files/document/rural-health-transformation-frequently-asked-questions.pdf",
+   "claims": [
+    "c19"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s6",
+   "title": "Alaska RHTP portfolio analysis review framework",
+   "outlet": "Alaska Department of Health",
+   "credit": "ALASKA DEPARTMENT OF HEALTH",
+   "url": "https://health.alaska.gov/media/uzmfre0h/ak-rhtp_portfolio-analysis-review-framework.pdf",
+   "claims": [
+    "c20",
+    "v2",
+    "v3",
+    "v4"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s7",
+   "title": "Randomized trial of ambient AI scribes, Wisconsin and Illinois (PubMed Central)",
+   "outlet": "PubMed Central",
+   "credit": "PUBMED CENTRAL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858090",
+   "claims": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s8",
+   "title": "UCLA study finds AI scribes may reduce documentation time",
+   "outlet": "UCLA Health",
+   "credit": "UCLA HEALTH",
+   "url": "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time",
+   "claims": [
+    "e4",
+    "e5",
+    "e6",
+    "e8",
+    "e20"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s9",
+   "title": "AI-assisted notetaking gains steady support from Kaiser Permanente physicians",
+   "outlet": "Kaiser Permanente Division of Research",
+   "credit": "KAISER PERMANENTE",
+   "url": "https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/",
+   "claims": [
+    "e7",
+    "e8"
+   ],
+   "used_in_film": true,
+   "urls": [
+    "https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/",
+    "https://www.uclahealth.org/news/release/ucla-study-finds-ai-scribes-may-reduce-documentation-time"
+   ],
+   "urls_note": "second source for the listed claims, whose primary document is listed after it"
+  },
+  {
+   "id": "s10",
+   "title": "Ambient documentation coverage for an Alaskan healthcare consortium",
+   "outlet": "ID Tech Wire",
+   "credit": "ID TECH WIRE",
+   "url": "https://idtechwire.com/nuance-provides-dax-coverage-alaskan-healthcare-consortium-061007/",
+   "claims": [
+    "e9",
+    "e10"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s11",
+   "title": "Providence Medical Group addresses role of artificial intelligence in health care (March 6th, 2025)",
+   "outlet": "Alaska Public Media",
+   "credit": "ALASKA PUBLIC MEDIA",
+   "url": "https://alaskapublic.org/news/health/2025-03-06/providence-medical-group-addresses-role-of-artificial-intelligence-in-healthcare",
+   "claims": [
+    "e11"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s12",
+   "title": "Ambient AI scribe study (PubMed Central)",
+   "outlet": "PubMed Central",
+   "credit": "PUBMED CENTRAL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12371510",
+   "claims": [
+    "e18"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s13",
+   "title": "Providence study finds AI ambient listening tool modestly reduces documentation burden",
+   "outlet": "Providence",
+   "credit": "PROVIDENCE",
+   "url": "https://blog.providence.org/news/providence-study-finds-ai-ambient-listening-tool-modestly-reduces-documentation-burden-improves-provider-efficiency",
+   "claims": [
+    "e19"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s14",
+   "title": "Alaska RHTP implementation project evaluation framework",
+   "outlet": "Alaska Department of Health",
+   "credit": "ALASKA DEPARTMENT OF HEALTH",
+   "url": "https://health.alaska.gov/media/pujdhdmh/ak-rhtp_implementation_project-evaluation-framework.pdf",
+   "claims": [
+    "v5",
+    "v6",
+    "v7"
+   ],
+   "used_in_film": false
+  }
+ ]
+}

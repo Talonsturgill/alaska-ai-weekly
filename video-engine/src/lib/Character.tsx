@@ -103,7 +103,7 @@ export type Emotion = 'neutral' | 'angry' | 'worried' | 'shock' | 'smug';
 // Everyday Alaskan gear (deliberately NOT the fur-ruff parka, which reads as
 // Inupiat/Inuit-coded; the crowd must read as generic residents). 'parka' is kept
 // for legacy scenes but new crowds use puffer/flannel/vest + varied headgear.
-export type Outfit = 'parka' | 'suit' | 'worker' | 'puffer' | 'flannel' | 'vest' | 'referee' | 'nomex' | 'overwhite';
+export type Outfit = 'parka' | 'suit' | 'worker' | 'puffer' | 'flannel' | 'vest' | 'referee' | 'nomex' | 'overwhite' | 'scrubs';
 export type Headgear = 'bare' | 'beanie' | 'cap' | 'trapper' | 'hood' | 'hardhat';
 
 export interface CharacterProps {
@@ -185,6 +185,9 @@ const OUTFITS: Record<Outfit, {main: string; shade: string; trim: string; pants:
   // winter overwhites (2026-12-06, "What Reaches the Soldier"): a generic snow-camouflage shell over
   // olive webbing, for soldiers in Arctic snow. No insignia, no weapon; pair with headgear 'hood'.
   overwhite: {main: '#eef0f2', shade: '#c4ccd6', trim: '#5b6340', pants: '#dde2e8'},
+  // clinic scrubs (2026-12-22, "The Bar for These Ears"): a darker periwinkle top and trousers so a clinician
+  // never vanishes into a #9AA6D6 clinic wall. No badge, no logo, no name.
+  scrubs: {main: '#5C6AA8', shade: '#465390', trim: '#DDE3F7', pants: '#4E5B98'},
 };
 
 export const Character: React.FC<CharacterProps> = ({
