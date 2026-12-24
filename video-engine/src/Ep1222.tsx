@@ -3,6 +3,7 @@ import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame
 import {z} from 'zod';
 import {GradeLayer, ContactShadow} from './lib/lighting';
 import {IdleFigure} from './lib/figureidle';
+import {HeldTravel} from './lib/heldidle';
 import {VoiceProvider, useVoice} from './lib/voice';
 import {cameraKick, kickTransform} from './lib/camera';
 import {EndCredits} from './lib/EndCredits';
@@ -286,6 +287,215 @@ const Bubbles: React.FC<{f: number; x0: number; y0: number; x1: number; y1: numb
   </g>
 );
 
+// ------------------------------------------------------------------ the floor of the tall frame (master y 1468 to 1920), one job per act
+const FY = 1468;
+/** a near maple desk edge under the caption with a page of the awards file on it: 34 rows, the biggest one highlighted amber. */
+const LedgerFloor: React.FC<{f: number; hi?: number; tick?: number}> = ({f, hi = 0, tick = 0}) => {
+  const rows = 17;
+  return (
+    <g>
+      <rect x={-60} y={FY - 6} width={1200} height={520} fill={EXAM.maple} stroke={INK} strokeWidth={4} />
+      <rect x={-60} y={FY - 6} width={1200} height={16} fill={EXAM.mapleHi} stroke={INK} strokeWidth={3} />
+      {Array.from({length: 7}).map((_, i) => <path key={i} d={`M -60 ${FY + 60 + i * 62} q 320 ${-10 + (i % 3) * 8} 640 3 t 600 -4`} stroke={EXAM.mapleD} strokeWidth={2} opacity={0.4} fill="none" />)}
+      <g transform={`translate(560 ${FY + 250}) rotate(-4)`}>
+        <rect x={-372} y={-206} width={760} height={440} fill={INK} opacity={0.25} />
+        <rect x={-380} y={-214} width={760} height={440} rx={4} fill={EXAM.paper} stroke={INK} strokeWidth={4} />
+        <rect x={-380} y={-214} width={760} height={44} rx={4} fill="#DCC3BC" stroke={INK} strokeWidth={3} />
+        {[0, 1].map((col) => Array.from({length: rows}).map((_, r) => {
+          const yy = -160 + r * 22, x0 = -356 + col * 376;
+          const big = col === 0 && r === 4;
+          return (
+            <g key={`${col}${r}`}>
+              {big && <rect x={x0 - 6} y={yy - 9} width={(352) * clamp01(hi)} height={18} fill={C.amber} opacity={0.75} />}
+              <line x1={x0} y1={yy} x2={x0 + 150 + ((r * 37 + col * 11) % 60)} y2={yy} stroke={INK} strokeWidth={big ? 4 : 2.5} opacity={big ? 0.9 : 0.45} />
+              <line x1={x0 + 240} y1={yy} x2={x0 + 300 + ((r * 13) % 40)} y2={yy} stroke={C.green} strokeWidth={big ? 4 : 2.5} opacity={big ? 0.9 : 0.5} />
+            </g>
+          );
+        }))}
+        <line x1={0} y1={-170} x2={0} y2={216} stroke={INK} strokeWidth={2} opacity={0.3} />
+        {tick > 0.01 && <path d={`M 330 ${-160 + 4 * 22 - 4} l 10 12 l 22 -26`} stroke={C.green} strokeWidth={5} fill="none" strokeDasharray={60} strokeDashoffset={60 * (1 - clamp01(tick))} transform={`translate(-376 0)`} />}
+      </g>
+      <g transform={`translate(${900 + 3 * Math.sin(f / 40)} ${FY + 120}) rotate(28)`}>
+        <rect x={-10} y={-120} width={20} height={240} rx={6} fill="#3A4A5C" stroke={INK} strokeWidth={3} />
+        <path d="M -10 120 L 0 150 L 10 120 Z" fill={EXAM.mapleHi} stroke={INK} strokeWidth={3} />
+      </g>
+    </g>
+  );
+};
+
+/** vinyl floor tiles in perspective, the exam table's step stool and a rolling stool. Drawn in world x (pans with the room). */
+const TileFloor: React.FC<{f: number; x0?: number; x1?: number; tone?: string; toneB?: string; stoolX?: number; stepX?: number; spin?: number; pencilX?: number}> =
+({f, x0 = -200, x1 = 1300, tone = '#5A3A5F', toneB = '#4A2F50', stoolX, stepX, spin = 0, pencilX}) => {
+  const rowsY = [FY, FY + 70, FY + 160, FY + 280, FY + 440];
+  const vx = (x0 + x1) / 2;
+  return (
+    <g>
+      <rect x={x0} y={FY - 4} width={x1 - x0} height={520} fill={tone} />
+      {rowsY.slice(0, -1).map((y, r) => {
+        const y2 = rowsY[r + 1];
+        const cols: React.ReactNode[] = [];
+        for (let c = -14; c <= 14; c++) {
+          if ((c + r) % 2 === 0) continue;
+          const a = vx + c * 130 * (1 + r * 0.35), b2 = vx + (c + 1) * 130 * (1 + r * 0.35);
+          const a2 = vx + c * 130 * (1 + (r + 1) * 0.35), b3 = vx + (c + 1) * 130 * (1 + (r + 1) * 0.35);
+          cols.push(<path key={c} d={`M ${a} ${y} L ${b2} ${y} L ${b3} ${y2} L ${a2} ${y2} Z`} fill={toneB} />);
+        }
+        return <g key={r}>{cols}<line x1={x0} y1={y} x2={x1} y2={y} stroke={INK} strokeWidth={2} opacity={0.5} /></g>;
+      })}
+      {Array.from({length: 29}).map((_, c) => {
+        const k = c - 14;
+        return <line key={c} x1={vx + k * 130} y1={FY} x2={vx + k * 130 * (1 + 4 * 0.35)} y2={FY + 440} stroke={INK} strokeWidth={2} opacity={0.4} />;
+      })}
+      <rect x={x0} y={FY - 14} width={x1 - x0} height={16} fill={EXAM.cabD} stroke={INK} strokeWidth={3} />
+      {stepX !== undefined && (
+        <g transform={`translate(${stepX} ${FY + 120})`}>
+          <ContactShadow cx={0} cy={150} rx={170} ry={16} opacity={0.45} />
+          <rect x={-150} y={0} width={300} height={70} rx={8} fill={EXAM.steel} stroke={INK} strokeWidth={4} />
+          <rect x={-150} y={0} width={300} height={18} rx={6} fill="#2B2F3A" stroke={INK} strokeWidth={3} />
+          <rect x={-130} y={70} width={20} height={80} fill={EXAM.steel} stroke={INK} strokeWidth={3} />
+          <rect x={110} y={70} width={20} height={80} fill={EXAM.steel} stroke={INK} strokeWidth={3} />
+          <rect x={-120} y={110} width={240} height={14} fill="#9EA4B2" stroke={INK} strokeWidth={2.5} />
+        </g>
+      )}
+      {stoolX !== undefined && (
+        <g transform={`translate(${stoolX} ${FY + 150})`}>
+          <ContactShadow cx={0} cy={200} rx={150} ry={16} opacity={0.45} />
+          <ellipse cx={0} cy={0} rx={120} ry={34} fill={EXAM.table} stroke={INK} strokeWidth={4} />
+          <ellipse cx={-20} cy={-8} rx={60} ry={12} fill="#7C89C6" opacity={0.7} />
+          <path d="M -120 0 Q -120 30 0 34 Q 120 30 120 0" fill={EXAM.tableD} stroke={INK} strokeWidth={4} />
+          <rect x={-10} y={34} width={20} height={110} fill={EXAM.steel} stroke={INK} strokeWidth={3} />
+          {[0, 1, 2, 3, 4].map((i) => {
+            const a = spin + (i * Math.PI * 2) / 5, dx = Math.cos(a) * 110, dy = Math.sin(a) * 26;
+            return (
+              <g key={i}>
+                <line x1={0} y1={150} x2={dx} y2={170 + dy} stroke={INK} strokeWidth={8} />
+                <circle cx={dx} cy={176 + dy} r={11} fill="#2B2F3A" stroke={INK} strokeWidth={2.5} />
+              </g>
+            );
+          })}
+        </g>
+      )}
+      {pencilX !== undefined && (
+        <g transform={`translate(${pencilX} ${FY + 330}) rotate(-12)`}>
+          <ContactShadow cx={0} cy={14} rx={110} ry={7} opacity={0.4} />
+          <rect x={-100} y={-9} width={180} height={18} rx={3} fill={C.magenta} stroke={INK} strokeWidth={3} />
+          <path d="M 80 -9 L 112 0 L 80 9 Z" fill="#F2D3B0" stroke={INK} strokeWidth={3} />
+          <path d="M 104 -2 L 112 0 L 104 2 Z" fill={INK} />
+          <rect x={-114} y={-9} width={16} height={18} rx={3} fill="#F07AA0" stroke={INK} strokeWidth={3} />
+        </g>
+      )}
+      {/* a soft window patch of light on the floor, drifting */}
+      <ellipse cx={vx - 200 + 20 * Math.sin(f / 70)} cy={FY + 90} rx={260} ry={40} fill="#F4F8FF" opacity={0.08} />
+    </g>
+  );
+};
+
+/** S3: the desk front runs down to the floor, a wastebasket fills with the notes that never got finished. */
+const BinFloor: React.FC<{f: number; fill: number}> = ({f, fill}) => (
+  <g>
+    <rect x={-60} y={FY - 4} width={1200} height={520} fill="#4A2F50" />
+    <line x1={-60} y1={FY + 40} x2={1140} y2={FY + 40} stroke={INK} strokeWidth={2} opacity={0.5} />
+    <rect x={40} y={1326} width={780} height={300} fill="#7F8BC4" stroke={INK} strokeWidth={4} />
+    {[0, 1].map((i) => (
+      <g key={i}>
+        <rect x={70 + i * 380} y={1350} width={340} height={110} rx={6} fill="#8E9AD0" stroke={INK} strokeWidth={3} />
+        <rect x={200 + i * 380} y={1396} width={80} height={16} rx={6} fill={EXAM.steel} stroke={INK} strokeWidth={2.5} />
+      </g>
+    ))}
+    <ContactShadow cx={430} cy={1630} rx={420} ry={14} opacity={0.4} />
+    <g transform="translate(900 1560)">
+      <ContactShadow cx={0} cy={290} rx={150} ry={16} opacity={0.5} />
+      {/* the pile behind the rim, growing */}
+      {Array.from({length: 9}).map((_, i) => {
+        const on = clamp01(fill * 9 - i);
+        if (on <= 0) return null;
+        const bx = -90 + ((i * 47) % 180), by = 10 - Math.floor(i / 3) * 34 - 20 * on;
+        return (
+          <g key={i} transform={`translate(${bx} ${by}) rotate(${i * 41})`}>
+            <path d="M -34 -6 Q -30 -34 -4 -32 Q 26 -38 32 -10 Q 40 18 12 30 Q -18 38 -32 18 Z" fill={EXAM.paper} stroke={INK} strokeWidth={3} />
+            <path d="M -16 -14 L 6 -4 L -6 12 M 10 -20 L 18 6" stroke={INK} strokeWidth={2} opacity={0.5} fill="none" />
+          </g>
+        );
+      })}
+      <path d="M -140 0 L 140 0 L 112 280 L -112 280 Z" fill="#5E6AA3" stroke={INK} strokeWidth={4} />
+      {[-90, -45, 0, 45, 90].map((dx) => <line key={dx} x1={dx} y1={10} x2={dx * 0.8} y2={270} stroke={INK} strokeWidth={2} opacity={0.35} />)}
+      <rect x={-150} y={-12} width={300} height={24} rx={8} fill="#7F8BC4" stroke={INK} strokeWidth={4} />
+      <path d="M -110 30 L -96 250" stroke="#AEB8E0" strokeWidth={8} opacity={0.5} />
+    </g>
+    <ellipse cx={600 + 14 * Math.sin(f / 50)} cy={FY + 120} rx={200} ry={30} fill="#F4F8FF" opacity={0.07} />
+  </g>
+);
+
+/** S4, top down: the keyboard S3 typed on, its front edge, and a coffee mug going cold. */
+const KeysFloor: React.FC<{f: number; press?: number}> = ({f, press = -1}) => (
+  <g>
+    <g transform={`translate(520 ${FY + 170}) rotate(-3)`}>
+      <rect x={-420} y={-110} width={860} height={300} rx={22} fill={INK} opacity={0.28} transform="translate(10 14)" />
+      <rect x={-420} y={-110} width={860} height={300} rx={22} fill="#3A3F52" stroke={INK} strokeWidth={4} />
+      {Array.from({length: 4}).map((_, r) => Array.from({length: 13 - (r === 3 ? 4 : 0)}).map((__, c) => {
+        const kw = r === 3 && c === 4 ? 250 : 54;
+        const kx = -396 + c * 62 + (r % 2) * 14 + (r === 3 && c > 4 ? 196 : 0);
+        const down = press === r * 13 + c;
+        return <rect key={`${r}${c}`} x={kx} y={-90 + r * 64 + (down ? 4 : 0)} width={kw} height={50} rx={8} fill={down ? '#AEB4C4' : EXAM.steel} stroke={INK} strokeWidth={2.5} />;
+      }))}
+    </g>
+    <g transform={`translate(950 ${FY + 300})`}>
+      <ContactShadow cx={10} cy={14} rx={92} ry={86} opacity={0.35} blur={6} />
+      <circle r={86} fill="#E9E1D2" stroke={INK} strokeWidth={4} />
+      <circle r={66} fill="#5A3A2A" stroke={INK} strokeWidth={3} />
+      <ellipse cx={-18 + 6 * Math.sin(f / 30)} cy={-20} rx={22} ry={10} fill="#8E6A4C" opacity={0.6} />
+      <rect x={80} y={-20} width={50} height={40} rx={18} fill="none" stroke={INK} strokeWidth={12} />
+      <rect x={80} y={-20} width={50} height={40} rx={18} fill="none" stroke="#E9E1D2" strokeWidth={6} />
+    </g>
+  </g>
+);
+
+/** S5: snowshoe tracks walk from the clinic toward the stick across a foreground drift, spruce tips in the corners. */
+const TracksFloor: React.FC<{f: number; walk: number}> = ({f, walk}) => (
+  <g>
+    <path d="M -40 1500 Q 300 1460 640 1490 Q 900 1510 1120 1470 L 1120 1960 L -40 1960 Z" fill="#F3F7FC" stroke={INK} strokeWidth={3} />
+    <path d="M -40 1620 Q 420 1580 1120 1640 L 1120 1960 L -40 1960 Z" fill={C.snowS} opacity={0.45} />
+    {Array.from({length: 12}).map((_, i) => {
+      const t = i / 11;
+      if (clamp01(walk * 12 - i) <= 0) return null;
+      const x = lerp(1000, 380, t) + (i % 2 ? 34 : -34), y = lerp(1560, 1840, t * t);
+      const sc = lerp(0.7, 1.3, t);
+      return (
+        <g key={i} transform={`translate(${x} ${y}) scale(${sc}) rotate(${-20 + 8 * t})`} opacity={clamp01(walk * 12 - i)}>
+          <ellipse rx={30} ry={14} fill={C.snowS} stroke={INK} strokeWidth={2} />
+          <line x1={-22} y1={0} x2={22} y2={0} stroke={INK} strokeWidth={1.6} opacity={0.5} />
+          <line x1={-8} y1={-10} x2={-8} y2={10} stroke={INK} strokeWidth={1.6} opacity={0.5} />
+          <line x1={8} y1={-10} x2={8} y2={10} stroke={INK} strokeWidth={1.6} opacity={0.5} />
+        </g>
+      );
+    })}
+    {[{x: -10, y: 1960, s: 1.3, r: 20}, {x: 1090, y: 1960, s: 1.5, r: -18}].map((b, i) => (
+      <g key={i} transform={`translate(${b.x} ${b.y}) rotate(${b.r + 1.5 * Math.sin(f / 18 + i)}) scale(${b.s})`}>
+        {[0, 1, 2, 3, 4].map((j) => (
+          <path key={j} d={`M 0 ${-j * 60} l ${(i ? -1 : 1) * (90 - j * 12)} -30 l ${(i ? 1 : -1) * 20} 26 Z`} fill={C.spruce} stroke={INK} strokeWidth={2.5} />
+        ))}
+        <line x1={0} y1={0} x2={0} y2={-300} stroke="#3A3040" strokeWidth={8} />
+        {[0, 1, 2].map((j) => <ellipse key={j} cx={(i ? -1 : 1) * (40 + j * 10)} cy={-40 - j * 70} rx={34} ry={8} fill={C.snow} stroke={INK} strokeWidth={2} />)}
+      </g>
+    ))}
+  </g>
+);
+
+/** big foreground flakes and a spindrift gust, drawn in the screen overlay so they travel against the camera. */
+const Snowfall: React.FC<{f: number; gust?: number}> = ({f, gust = 0}) => (
+  <g data-band="ok" data-hidden="ok">
+    {Array.from({length: 26}).map((_, i) => {
+      const sp = 5 + (i % 4) * 2;
+      const x = (i * 173 + f * (2 + (i % 3))) % 1120 - 20, y = ((i * 311 + f * sp) % 2000) - 40;
+      const r = 4 + (i % 5) * 2.2;
+      return <circle key={i} cx={x} cy={y} r={r} fill="#FFFFFF" stroke="#9AA6D6" strokeWidth={1} opacity={0.85} />;
+    })}
+    {gust > 0 && gust < 1 && [0, 1, 2].map((i) => (
+      <path key={i} d={`M ${lerp(-500, 1300, gust) - i * 160} ${700 + i * 120} q 160 -30 320 0 t 320 -6`} stroke="#FFFFFF" strokeWidth={14 - i * 3} strokeLinecap="round" fill="none" opacity={0.7 - i * 0.15} />
+    ))}
+  </g>
+);
+
 // ------------------------------------------------------------------ S1: the biggest check has ears
 const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
@@ -320,6 +530,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
       </>}>
       <SVG>
         <ExamRoomBG f={f} window="side" counterY={1080} id="s1room" />
+        <LedgerFloor f={f} hi={ease(f, k5, 12)} tick={ease(f, k5 + 10, 10)} />
         <Ranks f={f} riffle={clamp01(f / 26)} lean={-6 * ease(f, 12, 14) + 4 * ease(f, k3 + 4, 10)} look={f > k3 ? 0.6 : 0} lookY={f > k3 ? -0.8 : -0.4} />
         <Hark f={f} x={540} y={1080} s={1} stalk={stalk * (1 - 0.45 * duck)} perk={0.5 + 0.5 * pop} droop={flatten} earYawL={yaw} earYawR={yaw} id="s1h" mood="curious" />
         <ContactShadow cx={540} cy={1084} rx={120} ry={10} opacity={0.4} />
@@ -345,15 +556,15 @@ const S2: React.FC<SceneProps> = ({p}) => {
   // Hark: on the counter at world 640, hops onto the exam table at world 1330 during the truck
   const hop = easeIO(f, k9 - 22, 24);
   const hx = lerp(720, 1330, hop), hy = lerp(1080, 1000, hop) - 160 * Math.sin(hop * Math.PI);
-  const jam = f > k7 && f < k7 + 26 ? 1 : 0;
-  const cobweb = ease(f, k7 + 10, 16);
-  const files = [0, 1, 2, 3].map((i) => lin(f, k7 + 18 + i * 7, 16));
+  const jam = f > k7 - 6 && f < k7 + 26 ? 1 : 0;
+  const cobweb = ease(f, k7 - 4, 12);
+  const files = [0, 1, 2, 3].map((i) => lin(f, k7 - 3 + i * 8, 14));
   const stickOn = ease(f, k8, 7);
   const peel = easeIO(f, k8 + 34, 14);
   const voice = useVoice();
   const accent = voice.accentAt(p.from + f);
   const nod = f > k9 ? Math.max(0, Math.sin((f - k9) / 4)) * (f < k9 + 40 ? 1 : 0.3) : 0;
-  const ribbon = lin(f, k10, 40);
+  const ribbon = lin(f, k10 - 2, 24);
   const stick = ease(f, k12, 10);
   const knock = settle(f, k12 + 8, 1, 4);
   const T = [0, k7, k8, k10, k12];
@@ -372,13 +583,14 @@ const S2: React.FC<SceneProps> = ({p}) => {
       <SVG>
         <ExamRoomBG f={f} pan={pan} window="back" windowX={1500} windowY={560} windowW={300} windowH={360} counterY={1080} lightboxX={1060} doorX={-40} id="s2room" />
         <g transform={`translate(${-pan} 0)`}>
+          <TileFloor f={f} x0={-500} x1={2400} stepX={TABLE_X + 30} stoolX={TABLE_X + 470} spin={0.4 + f / 60} />
           {/* the blank brushed door tag, rattling on its hook */}
           <g transform={`translate(${60} 700) rotate(${f < 50 ? 8 * Math.sin(f / 2) * (1 - f / 50) : 0})`}>
             <line x1={0} y1={-30} x2={0} y2={0} stroke={INK} strokeWidth={3} />
             <rect x={-60} y={0} width={120} height={70} rx={6} fill="#C9CED8" stroke={INK} strokeWidth={3.5} />
             <rect x={-52} y={8} width={104} height={54} rx={4} fill="#DDE1E8" />
           </g>
-          <CloudCabinet f={f} x={250} y={1080} variant="legacy" label="LEGACY RECORDS" jam={jam} cobweb={cobweb} drawer={ease(f, k7 + 4, 10) * 0.5} wheeze={lin(f, k7 + 2, 18)} id="s2leg" />
+          <CloudCabinet f={f} x={250} y={1080} variant="legacy" label="LEGACY RECORDS" jam={jam} cobweb={cobweb} drawer={ease(f, k7 - 6, 8) * 0.5} wheeze={lin(f, k7 - 4, 18)} id="s2leg" />
           <CloudCabinet f={f} x={520} y={1080} variant="cloud" label="CLOUD RECORD SYSTEM" sticker={stickOn * (1 - peel)} id="s2cld" />
           {files.map((t, i) => t > 0 && t < 1 ? <HopFile key={i} x0={300} y0={880} x1={500} y1={790} p={t} h={140} s={1} /> : null)}
           {/* the record system arrow keeps pointing at the cabinet */}
@@ -438,24 +650,25 @@ const S2: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ S3: the 22-minute slice (the signature, one locked frame)
-const CLK = {x: 380, y: 680, r: 150};
+const CLK = {x: 590, y: 700, r: 140};
+const S3X = {who: 300, hark: 690, stick: 870};
 const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const k14 = b(14), k15 = b(15);
-  const unwind = easeIO(f, k14, Math.max(10, k15 - k14 - 4));
+  const unwind = interpolate(f, [k14, Math.max(k14 + 8, k15 - 4)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const m0 = 288, m1 = 156; // minute hand degrees: 10:48 unwinding 22 minutes to 10:26
-  const mA = f < k14 ? m0 + 6 * Math.floor(f / 30) * 0.5 : lerp(m0, m1, unwind);
+  const mA = f < k14 - 3 ? m0 + 6 * Math.floor(f / 30) * 0.5 : lerp(m0, m1, unwind);
   const peel = lin(f, k15, 6);
   const fly = easeIO(f, k15 + 6, 14);
   const slam = f >= k15 + 20;
   const wob = slam ? settle(f, k15 + 20, 3, 6) : 0;
   const tick = slam ? 1 : 0;
   // the wedge's centre of mass flies from the dial to the stick, crossing mid-frame at about (580, 720)
-  const sx = lerp(CLK.x + 40, 780, fly), sy = lerp(CLK.y + 10, 760, fly) - 60 * Math.sin(fly * Math.PI);
+  const sx = lerp(CLK.x + 40, S3X.stick + 40, fly), sy = lerp(CLK.y + 10, 770, fly) - 60 * Math.sin(fly * Math.PI);
   const wedgeScale = lerp(1, 0.25, fly);
-  const lift = ease(f, k14 + 4, 10);
+  const lift = ease(f, k14 + 2, 9);
   const stretch = ease(f, k15 + 22, 14);
-  const notesFall = ease(f, 10, 18);
+  const notesFall = lin(f, 0, 26);
   const wedgePath = (r: number, a0: number, a1: number) => {
     const P = (a: number) => [r * Math.sin((a * Math.PI) / 180), -r * Math.cos((a * Math.PI) / 180)];
     const [x0, y0] = P(a0), [x1, y1] = P(a1);
@@ -466,12 +679,13 @@ const S3: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={(fr) => ({z: lerp(1.0, 1.02, easeIO(fr, 0, p.dur)), fx: 560, fy: 900})} bg={C.wall} overlay={<>
         <Plate x={540} y={1240} size={30} text="RANDOMIZED TRIAL · WISCONSIN + ILLINOIS" p={plateSeq(f, T, 0)} />
-        <Plate x={420} y={525} size={32} text="TIME ON NOTES" p={plateSeq(f, T, 1)} />
-        <Plate x={400} y={560} size={24} text="ABOUT 22 MIN A DAY LESS ON NOTES · 8-HOUR WORKDAY" displayLines={['RANDOMIZED TRIAL · WISCONSIN + ILLINOIS', 'ABOUT 22 MIN A DAY LESS ON NOTES', '8-HOUR WORKDAY']} p={plateSeq(f, T, 2)} rule={C.lime} />
+        <Plate x={590} y={500} size={32} text="TIME ON NOTES" p={plateSeq(f, T, 1)} />
+        <Plate x={480} y={1200} size={24} text="ABOUT 22 MIN A DAY LESS ON NOTES · 8-HOUR WORKDAY" displayLines={['RANDOMIZED TRIAL · WISCONSIN + ILLINOIS', 'ABOUT 22 MIN A DAY LESS ON NOTES', '8-HOUR WORKDAY']} p={plateSeq(f, T, 2)} rule={C.lime} />
       </>}>
       <SVG>
         <ExamRoomBG f={f} window="back" windowX={160} windowY={560} windowW={200} windowH={300} counter={false} railY={980} id="s3room" />
-        {/* the clock */}
+        {/* the clock, a glint crossing its glass */}
+        <HeldTravel f={f} x={CLK.x - CLK.r - 14} y={CLK.y - CLK.r - 14} w={2 * CLK.r + 28} h={2 * CLK.r + 28} rx={CLK.r + 14} mode="sweep" seed={22} period={1.6}>
         <g transform={`translate(${CLK.x} ${CLK.y})`}>
           <circle cx={8} cy={10} r={CLK.r + 14} fill={INK} opacity={0.25} />
           <circle r={CLK.r + 14} fill="#6F7DB8" stroke={INK} strokeWidth={6} />
@@ -480,32 +694,38 @@ const S3: React.FC<SceneProps> = ({p}) => {
             const t = (i * 6 * Math.PI) / 180, big = i % 5 === 0;
             return <line key={i} x1={Math.sin(t) * CLK.r * (big ? 0.8 : 0.88)} y1={-Math.cos(t) * CLK.r * (big ? 0.8 : 0.88)} x2={Math.sin(t) * CLK.r * 0.94} y2={-Math.cos(t) * CLK.r * 0.94} stroke={INK} strokeWidth={big ? 6 : 2} />;
           })}
-          {f >= k14 && peel < 1 && <path d={wedgePath(CLK.r * 0.86, m0, mA)} fill={C.lime} stroke={INK} strokeWidth={3} opacity={0.9} />}
+          {f >= k14 - 3 && peel < 1 && <path d={wedgePath(CLK.r * 0.86, m0, mA)} fill={C.lime} stroke={INK} strokeWidth={3} opacity={0.9} />}
           <line x1={0} y1={0} x2={0} y2={-CLK.r * 0.5} stroke={INK} strokeWidth={10} strokeLinecap="round" transform={`rotate(${10.6 * 30 + (mA - m0) / 12})`} />
-          {f >= k14 && f < k15 && [1, 2, 3].map((i) => <line key={i} x1={0} y1={0} x2={0} y2={-CLK.r * 0.8} stroke={INK} strokeWidth={5} opacity={0.18} transform={`rotate(${mA + i * 7})`} />)}
+          {f >= k14 - 3 && peel < 1 && (() => {
+            const rr = CLK.r + 7, P = (d: number) => `${rr * Math.sin((d * Math.PI) / 180)} ${-rr * Math.cos((d * Math.PI) / 180)}`;
+            return <g><path d={`M ${P(m0)} A ${rr} ${rr} 0 0 0 ${P(mA)}`} stroke={C.lime} strokeWidth={30} fill="none" opacity={0.35} /><path d={`M ${P(m0)} A ${rr} ${rr} 0 0 0 ${P(mA)}`} stroke={C.lime} strokeWidth={14} strokeLinecap="round" fill="none" /></g>;
+          })()}
+          {f >= k14 - 3 && f < k15 && [1, 2, 3].map((i) => <line key={i} x1={0} y1={0} x2={0} y2={-CLK.r * 0.8} stroke={INK} strokeWidth={5} opacity={0.18} transform={`rotate(${mA + i * 7})`} />)}
           <line x1={0} y1={0} x2={0} y2={-CLK.r * 0.8} stroke={INK} strokeWidth={6} strokeLinecap="round" transform={`rotate(${mA})`} />
           <circle r={10} fill="#3B2340" stroke={INK} strokeWidth={2} />
           <path d={`M ${-CLK.r * 0.6} ${-CLK.r * 0.55} q ${CLK.r * 0.3} ${-CLK.r * 0.3} ${CLK.r * 0.7} ${-CLK.r * 0.32}`} stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.5} />
         </g>
+        </HeldTravel>
         {/* the clinician, hunched over the desk, hands lifting off the keys, then the stretch */}
-        <IdleFigure f={f} x={CLK.x} footY={1310} h={480} seed={5} cues={[k14 + 4, k15 + 22]}>
-          <Character frame={f} x={CLK.x} y={1310 - 30 * (1 - lift)} scale={1.4} facing={1} outfit="scrubs" pose={stretch > 0.3 ? 'raise' : lift > 0.5 ? 'raise' : 'stand'}
+        <IdleFigure f={f} x={S3X.who} footY={1310} h={480} seed={5} cues={[k14 + 4, k15 + 22]}>
+          <Character frame={f} x={S3X.who} y={1310 - 30 * (1 - lift)} scale={1.4} facing={1} outfit="scrubs" pose={stretch > 0.3 ? 'raise' : lift > 0.5 ? 'raise' : 'stand'}
             gesture={stretch > 0.3 ? stretch : lift * 0.45} emotion={f < k14 ? 'worried' : 'neutral'} hair="#2E2420" skin={C.skin2} />
         </IdleFigure>
         {/* the desk */}
-        <rect x={60} y={1060} width={700} height={36} fill={C.maple} stroke={INK} strokeWidth={4} />
-        <rect x={80} y={1096} width={660} height={230} fill="#7F8BC4" stroke={INK} strokeWidth={4} />
-        <rect x={200} y={1030} width={240} height={30} rx={6} fill="#3A3F52" stroke={INK} strokeWidth={3} />
-        {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={212 + i * 44} y={1036 + (f < k14 && (f + i * 3) % 6 < 2 ? 3 : 0)} width={36} height={14} rx={3} fill="#C9CED8" />)}
+        <BinFloor f={f} fill={0.3 + 0.5 * clamp01((notesFall - 0.7) / 0.3)} />
+        <rect x={40} y={1096} width={780} height={230} fill="#7F8BC4" stroke={INK} strokeWidth={4} />
+        <rect x={20} y={1060} width={820} height={36} fill={C.maple} stroke={INK} strokeWidth={4} />
+        <rect x={150} y={1030} width={240} height={30} rx={6} fill="#3A3F52" stroke={INK} strokeWidth={3} />
+        {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={162 + i * 44} y={1036 + (f < k14 && (f + i * 3) % 6 < 2 ? 3 : 0)} width={36} height={14} rx={3} fill="#C9CED8" />)}
         {/* the unfinished notes slide off the edge and flop */}
-        <g transform={`translate(${lerp(640, 720, notesFall)} ${lerp(1040, 1300, notesFall * notesFall)}) rotate(${lerp(0, 50, notesFall)})`}>
-          {[0, 1, 2].map((i) => <rect key={i} x={-50 + i * 6} y={-20 - i * 6} width={100} height={30} fill="#FBF8F1" stroke={INK} strokeWidth={2.5} />)}
+        <g transform={`translate(${lerp(520, 900, 1 - (1 - notesFall) ** 2)} ${lerp(1036, 1530, notesFall * notesFall)}) rotate(${lerp(0, 160, notesFall)})`} opacity={notesFall < 0.97 ? 1 : 0}>
+          {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-70 + i * 7 + 60 * i * notesFall} y={-24 - i * 8 - 30 * i * notesFall} width={140} height={38} transform={`rotate(${i * 14 * notesFall})`} fill="#FBF8F1" stroke={INK} strokeWidth={2.5} />)}
         </g>
         {/* Hark, 140 px wide, on the desk corner a plane forward */}
-        {f > k14 && <NoteRibbon f={f} x={640} y={1010} s={0.4} w={480} progress={lin(f, k14, 50)} id="s3nr" />}
-        <Hark f={f} x={620} y={1064} s={0.78} id="s3h" listen={1} slot={f > k14 ? 1 : 0} mood={slam ? 'beam' : f > k15 ? 'wide' : 'idle'} look={fly > 0 ? 0.8 : -0.6} lookY={fly > 0 ? -0.6 : -0.3}
+        {f > k14 && <NoteRibbon f={f} x={S3X.hark + 20} y={1010} s={0.4} w={480} progress={lin(f, k14, 50)} id="s3nr" />}
+        <Hark f={f} x={S3X.hark} y={1064} s={0.78} id="s3h" listen={1} slot={f > k14 ? 1 : 0} mood={slam ? 'beam' : f > k15 ? 'wide' : 'idle'} look={fly > 0 ? 0.8 : -0.6} lookY={fly > 0 ? -0.6 : -0.3}
           perk={0.5 + 0.5 * (slam ? ease(f, k15 + 20, 8) : 0) + 0.2 * accent} earYawL={-20} earYawR={fly > 0 ? 30 : -10} />
-        <Yardstick x={780} top={470} bot={1300} id="s3y" tick={tick} tickY={760} wobble={wob} glow={slam ? 1 - ease(f, k15 + 24, 30) : 0} />
+        <Yardstick x={S3X.stick} top={470} bot={1300} id="s3y" tick={tick} tickY={760} wobble={wob} glow={slam ? 1 - ease(f, k15 + 24, 30) : 0} />
         {/* the lime wedge peeling off and flying to the stick */}
         {peel > 0 && !slam && (
           <g transform={`translate(${sx} ${sy}) scale(${wedgeScale}) rotate(${lerp(0, 90, fly)})`}>
@@ -513,7 +733,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
             <path d={wedgePath(CLK.r * 0.86, m0, m1)} transform={`translate(${-40} ${-10})`} fill={C.lime} stroke={INK} strokeWidth={4} />
           </g>
         )}
-        {slam && f < k15 + 30 && <circle cx={780} cy={760} r={20 + 8 * (f - k15 - 20)} fill="none" stroke={C.lime} strokeWidth={6} opacity={1 - (f - k15 - 20) / 10} />}
+        {slam && f < k15 + 30 && <circle cx={S3X.stick} cy={760} r={20 + 8 * (f - k15 - 20)} fill="none" stroke={C.lime} strokeWidth={6} opacity={1 - (f - k15 - 20) / 10} />}
       </SVG>
     </Frame>
   );
@@ -523,15 +743,16 @@ const S3: React.FC<SceneProps> = ({p}) => {
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const k17 = b(17), k18 = b(18);
-  const slide = easeIO(f, 0, 70);
+  const slide = interpolate(f, [0, 56], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const glow = ease(f, 40, 14);
   // the hush, then the slam an inch before the drawer
   const slamT = ease(f, k17 - 3, 3);
-  const handY = f < k17 - 3 ? lerp(-60, 260, easeIO(f, 0, 40)) + 10 * Math.sin(f / 9) : lerp(270, 880, slamT);
+  const handY = f < k17 - 3 ? lerp(-60, 260, interpolate(f, [0, 40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)})) + 10 * Math.sin(f / 9) : lerp(270, 880, slamT);
   const strike = lin(f, k17, 6);
   const write = lin(f, k17 + 6, 18);
   const handX = f < k17 ? 560 : lerp(500, 640, strike) + (write > 0 ? 60 * write : 0);
-  const handGone = ease(f, k18 + 10, 14);
+  const handGone = ease(f, k18 + 16, 14);
+  const away = easeIO(f, k17 + 25, 12);
   const snap = f >= k17 ? 1 + 0.2 * (1 - easeIO(f, k17 + 2, 26)) : 1;
   const drop = easeIO(f, k18 + 30, 16);
   const shut = ease(f, k18 + 46, 10);
@@ -563,13 +784,16 @@ const S4: React.FC<SceneProps> = ({p}) => {
           flush={hide} perk={0.4 + 0.4 * offer} droop={hide * 0.6} listen={0.6} earYawL={f < k17 ? 6 * Math.sin(f / 6) : 0} earYawR={f < k17 ? -6 * Math.sin(f / 6) : 0} />
         {handGone < 1 && (
           <g opacity={1 - handGone}>
-            <Hand f={f} x={handX} y={handY} s={1.1} angle={-12} cues={[k17]} sleeve={C.scrubs} cuff="#465390" skin={C.skin2} arm={420}>
+            <Hand f={f} x={handX + 240 * away} y={handY - 320 * away} s={1.1} angle={-12} cues={[k17]} sleeve={C.scrubs} cuff="#465390" skin={C.skin2} arm={420}>
               <HandPencil color={C.magenta} colorL="#F07AA0" ink={INK} />
             </Hand>
           </g>
         )}
         {f < k17 - 3 && <ellipse cx={handX + 20} cy={940} rx={60} ry={18} fill={INK} opacity={0.12 + 0.1 * easeIO(f, 0, 40)} />}
-        <BrassPlate x={500} y={1236} lines={['ACTIVE PHYSICIAN OVERSIGHT', 'NOT PASSIVE ACCEPTANCE']} size={30} w={640} set={ease(f, k18, 12)} />
+        <KeysFloor f={f} />
+        <g transform={`translate(0 ${lerp(-420, 0, interpolate(f, [k18 + 5, k18 + 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)}))})`}>
+        <BrassPlate x={500} y={1236} lines={['ACTIVE PHYSICIAN OVERSIGHT', 'NOT PASSIVE ACCEPTANCE']} size={30} w={640} set={ease(f, k18 + 5, 6)} />
+        </g>
       </SVG>
     </Frame>
   );
@@ -590,6 +814,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const T = [0, k21];
   return (
     <Frame p={p} cam={cam} bg={C.snow} overlay={<>
+        <Snowfall f={f} gust={lin(f, 0, 22)} />
         <Plate x={300} y={1030} size={28} text="NEITHER TRIAL RAN IN ALASKA" displayLines={['NEITHER TRIAL', 'RAN IN ALASKA']} p={plateSeq(f, T, 0) * ease(f, 8, 8)} />
         {card > 0.01 && (
           <g transform={`translate(0 ${-30 * (1 - card)})`}>
@@ -628,7 +853,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           <rect x={-40} y={-90} width={70} height={56} fill="#FFE7B8" stroke={INK} strokeWidth={3} />
         </g>
         {/* the Alaska outline pressed flat into the drift, no town labels */}
-        <g transform="translate(540 1225) scale(1 0.3) translate(-540 -1225)">
+        <g transform="translate(540 1225) scale(1 0.42) translate(-540 -1225)">
           <AlaskaOutline x={120} y={900} w={840} fill="#C9D2EE" stroke="#3B2340" strokeWidth={6} shadow={10} shadowColor="#B8C4E0" />
         </g>
         {/* two blank trial pins far outside the edge */}
@@ -643,6 +868,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <Hark f={f} x={610} y={1262} s={0.42} id="s5h" mood={frost > 0.5 ? 'squint' : 'curious'} lookY={-1} look={-0.4} earYawL={frost * 30} earYawR={-frost * 30} perk={0.7} />
         {/* the cloud shadow sliding across the snow */}
         {cloud > 0 && cloud < 1 && <ellipse cx={lerp(-300, 1400, cloud)} cy={1150} rx={420} ry={120} fill="#3B2340" opacity={0.12} />}
+        <TracksFloor f={f} walk={1} />
         {dim > 0 && <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill="#2A2350" opacity={dim} />} {/* caption-band-ok: a full-frame cloud dim */}
       </SVG>
     </Frame>
@@ -653,7 +879,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const k23 = b(23);
-  const rise = ease(f, 4, 26);
+  const rise = ease(f, 0, 16);
   const swivel = ease(f, k23, 14);
   const cam = (fr: number): Cam => ({z: lerp(1.0, 1.06, easeIO(fr, 0, 120)), fx: 600, fy: lerp(1000, 900, easeIO(fr, 0, 120))});
   const T = [0, k23];
@@ -665,8 +891,9 @@ const S6: React.FC<SceneProps> = ({p}) => {
       </>}>
       <SVG>
         <ExamRoomBG f={f} window="side" counterY={1080} id="s6room" />
-        <Ranks f={f} blank lean={4 * ease(f, 20, 20)} look={0.9} lookY={-0.4} skipX={[300, 540]} />
-        <Hark f={f} x={420} y={1080} s={1} id="s6h" stalk={lerp(60, 200, rise) + 6 * settle(f, 30, 1, 6)} perk={0.9} earYawL={lerp(0, 50, swivel)} earYawR={lerp(0, 50, swivel)} listen={0.4} mood="curious" />
+        <TileFloor f={f} x0={-80} x1={1160} tone="#3E2A55" toneB="#2F1F44" stoolX={230} pencilX={720} spin={0.9} />
+        <Ranks f={f} blank lean={-4 + 12 * ease(f, 0, 16)} look={0.9} lookY={-0.4} skipX={[300, 540]} />
+        <Hark f={f} x={420} y={1080} s={1} id="s6h" stalk={lerp(0, 230, rise) + 8 * settle(f, 16, 1, 6)} perk={0.9} earYawL={lerp(-40, 0, rise) + lerp(0, 50, swivel)} earYawR={lerp(40, 0, rise) + lerp(0, 50, swivel)} listen={0.4} mood="curious" />
         <Check f={f} x={420} y={1080} w={200} h={340} blank lookX={0.8} lookY={-0.6} />
         <Yardstick x={860} top={470} bot={1080} id="s6y" tick={1} tickY={700} frost={1} shimmer={f / 10} glow={swivel > 0 ? 0.5 + 0.5 * Math.sin((f - k23) / 5) : 0.3} />
       </SVG>
