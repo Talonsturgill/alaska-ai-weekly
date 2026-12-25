@@ -17,8 +17,10 @@ import React from 'react';
  * slides under the dials), preview (render prop (w, h) for the viewfinder), flash 0..1, zoom ('1X' | '2X' |
  * '8X', drawn as a ring chip under the dial row when zoomP > 0), explode 0..1 (layers pulled apart
  * vertically for an exploded view), siri 0..1 (a small violet badge glow), shutterFlip 0..1 (the round
- * shutter button turns over from AUTO to MANUAL on a hinge, AUTO still printed on its back), seams 0..1
- * (the glass splits along clean seams before the dials rise).
+ * shutter button turns over from AUTO to MANUAL on a hinge, AUTO still printed on its back; past 1 it keeps
+ * spinning, 3 lands on MANUAL again), seams 0..1 (filled recessed wells open in the glass before the dials rise),
+ * grain 0..1 (coarse viewfinder grain). There is no separate MANUAL toggle: the shutter button is the one mode
+ * state on screen (2026-12-24 panel r1: a toggle reading ON beside a button reading AUTO contradicted itself).
  */
 export const DP = {
   graphite: '#2E3036', graphiteL: '#4A4D56', alu: '#8C9099', aluL: '#C4C8CF', glass: '#12141A', bone: '#EDE7DA',
@@ -104,8 +106,10 @@ export type DialPhoneProps = {
   x: number; y: number; s?: number; f: number; tilt?: number; rot?: number;
   dials?: DialSpec[]; rise?: number; turn?: number[]; clickAt?: number[]; glowDial?: number[];
   layer?: number; layerLabel?: string; preview?: (w: number, h: number) => React.ReactNode; flash?: number;
+  /** grain 0..1: a coarse high-contrast speckle over the viewfinder (reads at phone size) */
+  grain?: number;
   zoom?: '1X' | '2X' | '8X'; zoomP?: number; explode?: number; siri?: number; shutterFlip?: number; showShutter?: boolean;
-  seams?: number; labels?: boolean; labelFs?: number; id: string; screenOn?: number; manualToggle?: number; scan?: number;
+  seams?: number; labels?: boolean; labelFs?: number; id: string; screenOn?: number; scan?: number;
   /** beat cues (frames): the phone reacts with its body on each, a lift, a lean and a settle (it has no face to act with) */
   cues?: number[];
 };
@@ -113,7 +117,7 @@ export type DialPhoneProps = {
 export const DialPhone: React.FC<DialPhoneProps> = ({
   x, y, s = 1, f, tilt = 0, rot = 0, dials = DIALPHONE_DIALS, rise = 1, turn = [], clickAt = [], glowDial = [], layer = 0,
   layerLabel = 'APPLE PROCESSING', preview, flash = 0, zoom, zoomP = 0, explode = 0, siri = 0, shutterFlip = 0, showShutter = true,
-  seams = 0, labels = true, labelFs = 30, id, screenOn = 1, manualToggle = -1, scan = -1, cues = [],
+  seams = 0, labels = true, labelFs = 30, id, screenOn = 1, scan = -1, cues = [], grain = 0,
 }) => {
   let near = -999;
   for (const c of cues) if (f >= c - 3 && (near < -900 || Math.abs(f - c) < Math.abs(f - near))) near = c;
@@ -148,8 +152,9 @@ export const DialPhone: React.FC<DialPhoneProps> = ({
         {/* the glass */}
         <rect x={-w / 2 + 22} y={-faceH / 2 + 22 * fy} width={w - 44} height={faceH - 44 * fy} rx={62 * Math.max(0.45, fy)} fill={DP.glass} stroke={DP.ink} strokeWidth={3} />
         <rect x={-w / 2 + 40} y={-faceH / 2 + 34 * fy} width={w * 0.5} height={faceH * 0.18} rx={30 * fy} fill="#FFFFFF" opacity={0.05} />
-        {/* three-lens cluster in the top corner */}
-        <g transform={`translate(${w / 2 - 110} ${-faceH / 2 + 80 * fy}) scale(1 ${fy})`}>
+        {/* three-lens cluster in the BOTTOM-LEFT corner (2026-12-24 panel r1: in the top corner it sat under the FOCUS and WB
+            tabs in every studio shot; the dial row and its billboard tabs own the top of the face, the shutter owns bottom centre) */}
+        <g transform={`translate(${-w / 2 + 104} ${faceH / 2 - 96 * fy}) scale(0.86 ${0.86 * fy})`}>
           <rect x={-64} y={-64} width={128} height={128} rx={34} fill={DP.graphiteL} stroke={DP.ink} strokeWidth={4} />
           {[[-26, -26], [26, -26], [-26, 26]].map(([lx, ly], i) => (
             <g key={i}><circle cx={lx} cy={ly} r={22} fill={DP.ink} stroke={DP.alu} strokeWidth={4} /><circle cx={lx} cy={ly} r={10} fill="#2A3E6B" /><circle cx={lx - 6} cy={ly - 6} r={4} fill="#FFFFFF" opacity={0.7} /></g>
@@ -161,32 +166,52 @@ export const DialPhone: React.FC<DialPhoneProps> = ({
           <clipPath id={`${id}vf`}><rect x={vf.x} y={vf.y} width={vf.w} height={vf.h} rx={20} /></clipPath>
           <g clipPath={`url(#${id}vf)`} opacity={lit}>
             <g transform={`translate(${vf.x} ${vf.y})`}>{preview ? preview(vf.w, vf.h) : <rect width={vf.w} height={vf.h} fill="#3A4A8C" />}</g>
+            {grain > 0.01 && (
+              <g opacity={clamp01(grain)}>
+                <filter id={`${id}gr`} x="0" y="0" width="1" height="1">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="1" seed={Math.floor(f / 2) % 97} />
+                  <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  9 0 0 0 -5.0" />
+                </filter>
+                <filter id={`${id}gk`} x="0" y="0" width="1" height="1">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="1" seed={(Math.floor(f / 2) + 41) % 97} />
+                  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 4.0" />
+                </filter>
+                <rect x={vf.x} y={vf.y} width={vf.w} height={vf.h} fill="#000" filter={`url(#${id}gk)`} opacity={0.9} />
+                <rect x={vf.x} y={vf.y} width={vf.w} height={vf.h} fill="#fff" filter={`url(#${id}gr)`} opacity={0.95} />
+              </g>
+            )}
             {flash > 0.01 && <rect x={vf.x} y={vf.y} width={vf.w} height={vf.h} fill="#FFFFFF" opacity={clamp01(flash)} />}
           </g>
           <rect x={vf.x} y={vf.y} width={vf.w} height={vf.h} rx={20} fill="none" stroke={DP.bone} strokeWidth={4} opacity={0.6 + 0.4 * lit} />
           {[[vf.x + 14, vf.y + 14, 1, 1], [vf.x + vf.w - 14, vf.y + 14, -1, 1], [vf.x + 14, vf.y + vf.h - 14, 1, -1], [vf.x + vf.w - 14, vf.y + vf.h - 14, -1, -1]].map(([cx, cy, dx, dy], i) => (
             <path key={i} d={`M ${cx} ${cy + 30 * dy} L ${cx} ${cy} L ${cx + 30 * dx} ${cy}`} stroke={DP.bone} strokeWidth={4} fill="none" opacity={0.8 * lit} />
           ))}
-          {/* the glass seams the dials rise out of */}
+          {/* the glass seams the dials rise out of: CLOSED, FILLED recessed wells (dark floor, inner shadow on the key side,
+              a lit lower-right lip), never open outline arcs (2026-12-24 panel r1: dashed rim strokes read as a wireframe) */}
           {seams > 0.01 && dials.map((_, i) => {
             const cx = (i - (n - 1) / 2) * DP_FACE.spacing;
-            return <ellipse key={i} cx={cx} cy={DP_FACE.rowY} rx={(dials[i].r ?? 46) + 8} ry={(dials[i].r ?? 46) + 8} fill="none" stroke={DP.rim} strokeWidth={3} opacity={0.8 * clamp01(seams)} strokeDasharray={`${360 * clamp01(seams)} 400`} />;
+            const rr = (dials[i].r ?? 46) + 7;
+            const cy = DP_FACE.rowY;
+            return (
+              <g key={i} opacity={clamp01(seams)}>
+                <circle cx={cx} cy={cy} r={rr} fill="#06070B" stroke={DP.ink} strokeWidth={3} />
+                <path d={`M ${cx - rr + 2} ${cy + 4} A ${rr - 2} ${rr - 2} 0 0 1 ${cx + rr - 2} ${cy + 4} A ${rr - 2} ${rr * 0.55} 0 0 0 ${cx - rr + 2} ${cy + 4} Z`} fill="#000000" opacity={0.65} />
+                <circle cx={cx} cy={cy} r={rr * 0.72} fill="#1A1D26" opacity={0.55} />
+                <path d={`M ${cx + rr * 0.97} ${cy + rr * 0.26} A ${rr} ${rr} 0 0 1 ${cx - rr * 0.26} ${cy + rr * 0.97}`} fill="none" stroke={DP.rim} strokeWidth={3.5} strokeLinecap="round" opacity={0.85} />
+              </g>
+            );
           })}
-          {manualToggle >= 0 && (
-            <g transform={`translate(${-vf.x - 70} ${vf.y - 40})`}>
-              <rect x={-80} y={-26} width={160} height={52} rx={26} fill={manualToggle > 0.5 ? DP.yellow : DP.graphiteL} stroke={DP.ink} strokeWidth={4} />
-              <circle cx={-54 + 108 * clamp01(manualToggle)} cy={0} r={20} fill={DP.bone} stroke={DP.ink} strokeWidth={3} />
-            </g>
-          )}
           {showShutter && (() => {
-            const fl = clamp01(shutterFlip);
+            // shutterFlip 0 = AUTO, 1 = MANUAL; values past 1 keep turning (3 = one full extra spin landing on MANUAL)
+            const fl = Math.max(0, shutterFlip);
             const sc = Math.cos(fl * Math.PI);
-            const face = fl < 0.5 ? 'AUTO' : 'MANUAL';
+            const manual = (fl + 0.5) % 2 >= 1;
+            const face = manual ? 'MANUAL' : 'AUTO';
             return (
               <g transform={`translate(0 ${DP_FACE.shutterY})`}>
                 <circle cx={0} cy={0} r={66} fill={DP.graphiteL} stroke={DP.ink} strokeWidth={4} />
                 <g transform={`scale(1 ${Math.max(0.04, Math.abs(sc))})`}>
-                  <circle cx={0} cy={0} r={54} fill={fl < 0.5 ? DP.bone : DP.yellow} stroke={DP.ink} strokeWidth={4} />
+                  <circle cx={0} cy={0} r={54} fill={manual ? DP.yellow : DP.bone} stroke={DP.ink} strokeWidth={4} />
                   <text x={0} y={face === 'AUTO' ? 9 : 8} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={800} fontSize={face === 'AUTO' ? 26 : 20} fill={DP.ink}>{face}</text>
                 </g>
               </g>

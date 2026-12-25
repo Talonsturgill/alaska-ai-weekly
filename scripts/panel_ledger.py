@@ -177,7 +177,10 @@ def cmd_previous(a) -> int:
     print(f"YOUR OWN PREVIOUS CARD (judge {a.judge}, round {r}). "
           f"weighted_total {card['weighted_total']}, ship {card['ship']}.")
     for name, sc in card["axes"].items():
-        print(f"  {sc:>5}  {name}")
+        # a judge's own axis shape records as returned: a bare number or {score, reason}
+        if isinstance(sc, dict):
+            sc = sc.get("score", sc)
+        print(f"  {sc!s:>5}  {name}")
     print("\nAny axis you move by more than 1.0 from the above, you must name the element that\n"
           "changed and say whether the film moved or your standard did. Both are legitimate.\n"
           "Silently doing the second while reporting the first is not.")
