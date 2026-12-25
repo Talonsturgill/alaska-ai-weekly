@@ -46,7 +46,7 @@ B = [
  (23, 2, W("Camera"), "swell", "the lit award tile",
   "brightens and DialPhone rises inside it, dials up, as a name plate slides onto the tile's lower edge",
   "proud", "(NOT BORING) CAMERA", "the neighbouring tiles catch a little spill from its glow", ""),
- (6, 2, W("App"), "thunk", "an ivory award stamp with a graphite keyline",
+ (6, 2, W("iPhone"), "thunk", "an ivory award stamp with a graphite keyline",
   "stamps onto the lit tile beside the name plate, and the tile hops forward out of the wall and settles",
   "delighted", "IPHONE APP OF THE YEAR · 2026", "a soft ring of dust puffs off the tile's edge", ""),
  (7, 3, 0.0, "clunk", "a MANUAL toggle on DialPhone's glass, seen from a high three-quarter about 40 degrees off vertical",
@@ -70,7 +70,7 @@ B = [
  (26, 4, W("focus"), "hum", "the FOCUS dial",
   "racks the riverbank soft and the frozen gull razor sharp",
   "pleased", "FOCUS", "the far bank melts into soft amber", ""),
- (11, 4, W("each"), "creak", THUMB,
+ (11, 4, W("under"), "creak", THUMB,
   "spins the yellow dial with a flourish and the round shutter button flips over from its AUTO face to its MANUAL face, AUTO still printed on the back as it turns",
   "proud", "EACH ONE UNDER YOUR THUMB", "the button wobbles once on its hinge and settles on MANUAL", ""),
  (12, 5, 0.0, "thud", "a full-frame App Store listing page in paper white",
@@ -92,13 +92,13 @@ B = [
  (15, 7, W("eight"), "ratchet", "a zoom ring under the dials, seen in a side cutaway of the stack back in the studio",
   "clicks from 1x to 2x and on to 8x, and the viewfinder above zooms in until the gull fills it",
   "matter-of-fact", "2X · 8X ZOOM", "the dials ride a hair as the ring settles", ""),
- (29, 7, W("Basic"), "slide", "a flat neutral silver APPLE PROCESSING layer",
+ (29, 7, W("processing"), "slide", "a flat neutral silver APPLE PROCESSING layer",
   "slides in beneath the dials with no face and no menace, and on that same motion a RELEASE NOTE tag pins to the side of the stack, one world event, then a calm silver scan line passes through the zoomed gull and the thumb's next turn of the yellow dial still brightens it on top, both working at once",
   "even", "APPLE PROCESSING · RELEASE NOTE · BASIC AT 2X AND 8X", "the dials ride up a hair as the layer slides under them", ""),
- (17, 8, 0.15, "whoosh", "the whole DialPhone stack",
+ (17, 8, 0.115, "whoosh", "the whole DialPhone stack",
   "explodes apart in depth on the cut with an air release and three staggered layer clacks as the camera rises from the eye-level side view into a high orbit and pulls back wide, the silver APPLE PROCESSING layer underneath, the violet SIRI badge beside, the five dials on top and the thumb over the yellow one",
   "curious", "APPLE PROCESSING · SIRI · YOUR DIALS", "every layer stays lit and the thumb hovers over the yellow dial", ""),
- (19, 8, W("who"), "chime", "a yellow ring",
+ (19, 8, W("decides"), "chime", "a yellow ring",
   "lights round the one dial under the thumb after a held breath of silence, the only thing that brightens, while the silver layer and the violet badge stay lit and in place",
   "settled", "WHO DECIDES", "the thumb lowers toward the ringed dial", ""),
  (30, 9, 0.0, "fold", "the exploded stack",
@@ -238,11 +238,19 @@ def main():
     board, real = prev.build()
     # Shots 7 and 8 cut on their first beat, not the VO line start (12-24 Gate 0C round 2): the riverbank
     # holds the shutter payoff (and at least 1.3 s past it), and the pull-back starts on the explode beat.
+    # build_scenes cuts at the shot's VO line start plus a declared cut_offset_s of at most 0.5 s, so the move is
+    # clipped to that window and declared (real read: S7 at the shutter payoff + 1.3 s, S8 on the explode beat).
     bk = {b["key"]: b["at_s"] for b in board["beats"]}
-    move = {7: max(bk[15], round(bk[14] + 1.3, 3)), 8: bk[17]}
+    move = {7: (max(starts[7], round(bk[14] + 1.3, 3)), "holds the shutter payoff 1.3 s on the riverbank, the zoom ring lands on 'x'"),
+            8: (bk[17], "the pull-back starts on the explode beat, on the spoken 'doesn't'")}
     for sh in board["shots"]:
         if sh["id"] in move:
-            sh["start_s"] = round(move[sh["id"]], 3)
+            at, why = move[sh["id"]]
+            ls0 = starts[sh["vo_line"]]
+            off = round(min(0.5, max(0.0, at - ls0)), 3)
+            sh["start_s"] = round(ls0 + off, 3)
+            if off:
+                sh["cut_offset_s"], sh["cut_reason"] = off, why
     for i, sh in enumerate(board["shots"]):
         nx = board["shots"][i + 1]["start_s"] if i + 1 < len(board["shots"]) else board["total_seconds"]
         sh["t"] = f"{sh['start_s']:.3f}-{nx:.3f}"
