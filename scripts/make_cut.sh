@@ -113,7 +113,11 @@ step say_it_show_it    2 python3 scripts/say_it_show_it_check.py
 # Machine pass 2026-12-03 (digest: the same words on a plate and in the art, 11-21, 11-25, 12-01, 12-03,
 # named by every seat). Advisory: a NOTE per scene where a plate repeats a drawn label, two plates match,
 # or one segment sits on three surfaces. Keep the words in one place before the render, not after a panel.
-step repeat_text       0 python3 scripts/repeat_text_check.py
+# Machine pass 2026-12-24 (queue repeat-text-advisory-to-fail): the advisory fired 7 times on Ep1224
+# cut 2 and all three seats named the same doubles (ANDY ALLEN in the header and the name box). A whole
+# plate segment the art carries word for word (DOUBLE), or two identical plates (TWICE), now fails the
+# cut at the source; partial echoes and stacks stay NOTEs (exit 0 under --strict).
+step repeat_text       2 python3 scripts/repeat_text_check.py --strict
 # Machine pass 2026-12-08 (queue unspoken-tallies-on-plates): Ep1208's VO said two votes and its
 # plates showed four (FIRST READING 5 TO 1, WIDENED 5 TO 2); both seats and the flow critic named
 # the extra counts across eight rounds. Advisory: a NOTE per on-screen tally no VO line says.
