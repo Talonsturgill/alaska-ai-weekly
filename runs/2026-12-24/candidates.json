@@ -1,0 +1,160 @@
+{
+  "run_date": "2026-12-24",
+  "window_reported_by_gate": 10,
+  "search_budget": "round one used all 4 x 20 WebSearch calls; runner used 3 more; no researcher round two (budget spent), ladder worked by the runner with uncapped WebFetch and the NSF API",
+  "search_budget_exhausted": true,
+  "uncapped_sweep_done": true,
+  "bills_json": {
+    "last_success": "2026-12-25T00:12:07Z",
+    "moved": [],
+    "note": "quiet, no major move"
+  },
+  "rungs": [
+    {
+      "rung": "in_window_sweep",
+      "attempted": true,
+      "candidates_found": 6,
+      "note": "Four researchers December 15th to 25th (out/dispatch/research/result-1..4.md). All called it thin. In-window items: Corax drone landslide surveys (no AI), SEAPA power refusal (Petersburg cluster, no AI), FAA Part 108 OIRA (autonomy, not AI), FNSBSD classroom AI policy, Bethel no-AI camera, UA staff AI guidance."
+    },
+    {
+      "rung": "outlet_index_sweep",
+      "attempted": true,
+      "candidates_found": 1,
+      "note": "Runner WebFetch of alaska.news, adn.com/alaska-news, alaskapublic.org/news, uaf.edu/news on December 25th: nothing new with AI. December 24th items: Petersburg moratorium adopted (covered 12-08), Tustumena breakdown, avian flu mixing zone, holiday card AI art ban (posted 12-24), Ambler fish chemicals. Researchers swept KTOO, Beacon, KTUU, News-Miner, Juneau Empire, KYUK, ANN, GI."
+    },
+    {
+      "rung": "widened_window",
+      "attempted": true,
+      "candidates_found": 2,
+      "note": "30 days: UAF ACEP 'Computing in Place' data center guide (October 14th, data center cluster saturated), UAF AURORA-AI microgrid (August/September, no results), IJCH symposium paper on AI in Alaska Native health care (epub May 23rd, December 2026 issue)."
+    },
+    {
+      "rung": "carried_leads",
+      "attempted": true,
+      "candidates_found": 2,
+      "note": "runs/2026-12-18, 12-22, 12-23 candidates.json: FNSBSD AI policy (runner-up three runs, held single source and adjacency to 12-11 UAA), Bethel camera (12-23 rank 3, validator-2 checked)."
+    },
+    {
+      "rung": "primary_source_mining",
+      "attempted": true,
+      "candidates_found": 2,
+      "note": "NSF api.nsf.gov Alaska awards since September with AI keywords (only 2628482 aeronomy, not AI), landslide/tsunami/hazard sweeps: GAIA 2608510 ($1,772,170, July 10th, covered 07-25 and 11-01), I-Corps 2630206 explainable AI bathymetry ($50,000, August 19th). PubMed efetch 42176020. bills.json moved empty. Online Public Notices December 15th to 24th none AI (researcher 3)."
+    },
+    {
+      "rung": "follow_up",
+      "attempted": true,
+      "candidates_found": 2,
+      "note": "Petersburg moratorium final adoption December 24th (follow-up on 12-08, no AI, not major). Landslide tsunami monitoring gap (APM/NPR December 24th, one slope instrumented) as a follow-up on the 11-01 GAIA film: the GAIA angle would repeat 07-25 and 11-01."
+    },
+    {
+      "rung": "pegged_explainer",
+      "attempted": true,
+      "candidates_found": 1,
+      "note": "Floor held in reserve: how a K-12 AI policy is written, pegged to FNSBSD's rewrite and DEED's Alaska K-12 AI Framework; alternatively the landslide watch gap pegged to December 24th."
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "headline": "Fairbanks school district rewrites its classroom AI policy with parents, no outright ban",
+      "rung": "carried_leads",
+      "date": "2026-12-14",
+      "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "beat": "education",
+      "story_guard": "clear",
+      "dedupe": "FRESH",
+      "verdict": "LEAD, to validator-1. Needs a second source or the primary policy text (BP/AR 6161.3, FNSBSD board docs, DEED K-12 AI Framework) and a hard number for the number-first caption. Adjacent to 12-11 UAA Faculty Senate film (university faculty vs K-12 parents, distinct subject). | validator-1 SAFE-WITH-LABELS but every event claim rests on one KTUU story (no second report), its best number is a 14-month-old fact, story is 11 days old and was held for adjacency to the 12-11 UAA film three runs running. Runner-up."
+    },
+    {
+      "rank": 2,
+      "headline": "Bethel-raised developer's (Not Boring) Camera, sold on skipping AI image processing, wins Apple's 2026 iPhone App of the Year",
+      "rung": "carried_leads",
+      "date": "2026-12-22",
+      "url": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year",
+      "beat": "business_economy",
+      "story_guard": "clear",
+      "dedupe": "FRESH",
+      "verdict": "BACKUP, to validator-2. Contrast angle only, Alaska tie is upbringing. Say 'no AI image processing', not 'no AI'. | validator-2 SAFE-WITH-LABELS: award two-source (Apple awards page + MacTrast), in-window December 22nd KYUK peg, clean number opener (1 of 17). WINNER."
+    },
+    {
+      "rank": 3,
+      "headline": "Only one slope in Alaska is watched in real time for landslide tsunamis",
+      "rung": "follow_up",
+      "date": "2026-12-24",
+      "url": "https://www.kdll.org/2026-12-24/the-effort-to-revamp-the-monitoring-system-for-landslide-generated-tsunamis-in-alaska",
+      "story_guard": "clear",
+      "dedupe": "FRESH",
+      "verdict": "held. Article has no AI; the only AI hook is GAIA 2608510, told on 07-25 and 11-01."
+    },
+    {
+      "rank": 4,
+      "headline": "31 people at a 2025 Anchorage symposium set terms for AI in Alaska Native health care (IJCH)",
+      "rung": "widened_window",
+      "date": "2026-05-23",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42176020/",
+      "story_guard": "clear",
+      "verdict": "held. Epub May, same team as the 07-06 ANTHC/Stanford film, no current hook, high cultural stakes."
+    },
+    {
+      "rank": 5,
+      "headline": "University of Alaska tells staff two questions before using AI",
+      "rung": "in_window_sweep",
+      "date": "2026-12-16",
+      "url": "https://www.alaska.edu/news/system/2026-ai-in-your-workday-article-3-december.php",
+      "story_guard": "clear",
+      "verdict": "held. Internal guidance, nothing new deployed, adjacent to 12-11."
+    },
+    {
+      "rank": 6,
+      "headline": "FAA Part 108 BVLOS rule clears OIRA; UAF ACUASI cargo drones wait",
+      "rung": "in_window_sweep",
+      "date": "2026-12-22",
+      "url": "https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/",
+      "verdict": "held. Autonomy and regulation, no AI, no Alaska reaction."
+    },
+    {
+      "rank": 7,
+      "headline": "Corax drone surveys of moving mountains (Matanuska Narrows)",
+      "rung": "in_window_sweep",
+      "date": "2026-12-23",
+      "url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+      "verdict": "dropped, no AI."
+    },
+    {
+      "rank": 8,
+      "headline": "SEAPA refuses power sale to 2 MW Petersburg data center; Petersburg adopts moratorium December 24th",
+      "rung": "follow_up",
+      "date": "2026-12-24",
+      "url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium",
+      "verdict": "held, covered 12-08, no AI named, not a major new development."
+    },
+    {
+      "rank": 9,
+      "headline": "UAF ACEP 'Computing in Place' data center guide",
+      "rung": "widened_window",
+      "date": "2026-10-14",
+      "url": "https://www.uaf.edu/news/new-guide-helps-alaskans-shape-data-center-conversations.php",
+      "verdict": "held, data center cluster saturated this week."
+    },
+    {
+      "rank": 10,
+      "headline": "Anchorage airport CLEAR biometrics",
+      "rung": "in_window_sweep",
+      "date": "2026-12-22",
+      "verdict": "dropped, no AI in reporting, in 12-24 weekly roundup."
+    }
+  ],
+  "locked_story": {
+    "headline": "Bethel-raised developer's (Not Boring) Camera, which its maker sells on no AI processing, is Apple's 2026 iPhone App of the Year",
+    "found_at_rung": "carried_leads",
+    "date": "2026-12-22",
+    "url": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year",
+    "primary_source": "https://developer.apple.com/app-store/app-store-awards/",
+    "beat": "business_economy",
+    "claims": "out/dispatch/claims.json",
+    "dedupe": "FRESH",
+    "story_guard": "clear",
+    "why": "Better verified than the Fairbanks lead (award on Apple's own page plus MacTrast), in window, a human face and an Alaska win on a register the week lacks. Genuine AI angle is computational photography: the maker sells its photos as free of AI processing while Apple's Watch winner is an AI coach. Judged distinct from the 12-24 holiday card AI art ban (a state contest rule, not a camera or an award); the angle room must not frame it as another anti-AI-art story.",
+    "runner_up": "Fairbanks school district AI policy (validator-1)"
+  }
+}

@@ -1,0 +1,318 @@
+{
+ "run_date": "2026-12-24",
+ "story_id": "2026-12-24-bethel-not-boring-camera",
+ "fact_check_verdict": "SAFE-WITH-LABELS",
+ "validator": "out/dispatch/research/validator-2.md",
+ "ai_claim_safe_phrasing": "Its maker advertises no AI processing on its photos (App Store listing: \"No AI or over-processed photos.\"; product page: SuperRaw with \"no AI processing, no weird artifacts\"), and Allen pitches it as a reaction to AI-perfect images. Keep it as the maker's claim. The app does take Siri voice commands, and Apple's own blurb, as MacTrast reprints it, says \"With Siri AI\". It also offers Apple ProRAW and Basic capture modes, which run Apple's own processing. Never say \"no AI at all\" or \"doesn't use AI\" in our own voice.",
+ "claims": [
+  {
+   "id": "c1",
+   "status": "verified-two-source",
+   "spoken": "(Not Boring) Camera is Apple's 2026 iPhone App of the Year",
+   "on_screen": "IPHONE APP OF THE YEAR \u00b7 2026",
+   "source": "https://developer.apple.com/app-store/app-store-awards/",
+   "second_source": "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+   "requires": [
+    "name the app exactly as (Not Boring) Camera"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c2",
+   "status": "verified-two-source",
+   "spoken": "It is made by Not Boring Software",
+   "on_screen": "NOT BORING SOFTWARE",
+   "source": "https://developer.apple.com/app-store/app-store-awards/",
+   "second_source": "https://apps.apple.com/us/app/id6737783441",
+   "requires": [],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c3",
+   "status": "verified-two-source",
+   "spoken": "Apple named 17 App Store Award winners this year",
+   "on_screen": "1 OF 17 WINNERS",
+   "source": "https://developer.apple.com/app-store/app-store-awards/",
+   "second_source": "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+   "requires": [
+    "the 17 counts apps, games and Cultural Impact winners together"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c4",
+   "status": "labeled",
+   "spoken": "Co-founder Andy Allen grew up in Bethel",
+   "on_screen": "RAISED IN BETHEL",
+   "source": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year",
+   "second_source": null,
+   "requires": [
+    "attribute to KYUK / Alaska Public Media",
+    "say he grew up there, not that the company is in Alaska"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c5",
+   "status": "labeled",
+   "spoken": "Not Boring Software is based in Seattle",
+   "on_screen": "BASED IN SEATTLE",
+   "source": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year",
+   "second_source": null,
+   "requires": [
+    "attribute to KYUK",
+    "be clear that the Alaska tie is his upbringing only"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c6",
+   "status": "verified-two-source",
+   "spoken": "The app came out on June 5th, 2025",
+   "on_screen": "RELEASED \u00b7 JUNE 2025",
+   "source": "https://notbor.ing/product/camera",
+   "second_source": "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+   "requires": [
+    "the product page reads 6.5.25 and MacTrast says June 2025, so if in doubt say June 2025"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c7",
+   "status": "verified-primary",
+   "spoken": "The App Store listing says no AI or over-processed photos",
+   "on_screen": "NO AI OR OVER-PROCESSED PHOTOS",
+   "source": "https://apps.apple.com/us/app/id6737783441",
+   "second_source": "https://notbor.ing/product/camera",
+   "requires": [
+    "attribute it as the maker's claim",
+    "never say flatly that it uses no AI"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": true
+   }
+  },
+  {
+   "id": "c8",
+   "status": "verified-two-source",
+   "spoken": "It still takes Siri voice commands to open and shoot",
+   "on_screen": "SIRI \u00b7 VOICE CAPTURE",
+   "source": "https://apps.apple.com/us/app/id6737783441",
+   "second_source": "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+   "requires": [
+    "include it wherever the no-AI pitch runs, for honesty"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c9",
+   "status": "verified-two-source",
+   "spoken": "Manual mode puts exposure, shutter speed, ISO, white balance and focus under your thumb",
+   "on_screen": "EXPOSURE \u00b7 SHUTTER \u00b7 ISO \u00b7 WHITE BALANCE \u00b7 FOCUS",
+   "source": "https://notbor.ing/product/camera",
+   "second_source": "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+   "requires": [],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c10",
+   "status": "verified-two-source",
+   "spoken": "It is free to download with paid upgrades",
+   "on_screen": "FREE \u00b7 PAID UPGRADES",
+   "source": "https://apps.apple.com/us/app/id6737783441",
+   "second_source": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year",
+   "requires": [],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c11",
+   "status": "verified-primary",
+   "spoken": "A lifetime upgrade costs $59.99",
+   "on_screen": "$59.99 LIFETIME",
+   "source": "https://apps.apple.com/us/app/id6737783441",
+   "second_source": null,
+   "requires": [
+    "US store price as read December 25th",
+    "a yearly plan is $14.99"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c12",
+   "status": "verified-primary",
+   "spoken": "Users rate it 4.6 stars across about 8,100 ratings",
+   "on_screen": "4.6 STARS \u00b7 8.1K RATINGS",
+   "source": "https://apps.apple.com/us/app/id6737783441",
+   "second_source": null,
+   "requires": [
+    "live figure, US store, as of December 25th"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c13",
+   "status": "verified-primary",
+   "spoken": "It saves raw DNG files for editing elsewhere",
+   "on_screen": "RAW DNG",
+   "source": "https://notbor.ing/product/camera",
+   "second_source": null,
+   "requires": [],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c14",
+   "status": "labeled",
+   "spoken": "Allen learned photography on his dad's film camera",
+   "on_screen": "DAD'S FILM CAMERA",
+   "source": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year",
+   "second_source": null,
+   "requires": [
+    "attribute to KYUK interview"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c15",
+   "status": "verified-primary",
+   "spoken": "Apple's Watch App of the Year is Bevel AI Health Coach",
+   "on_screen": "WATCH WINNER \u00b7 BEVEL AI HEALTH COACH",
+   "source": "https://developer.apple.com/app-store/app-store-awards/",
+   "second_source": "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+   "requires": [
+    "MacTrast calls it Bevel without the AI subtitle, so the full name comes from Apple's page only",
+    "house rule bans colons on screen, so the app's name drops its colon on screen and in VO"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  },
+  {
+   "id": "c16",
+   "status": "labeled",
+   "spoken": "Apple announced the winners on December 3rd",
+   "on_screen": "ANNOUNCED DECEMBER 3RD",
+   "source": "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+   "second_source": null,
+   "requires": [
+    "Apple's page is undated",
+    "the award falls outside the window, so the news peg is KYUK's December 22nd Alaska story"
+   ],
+   "contract": {
+    "must_ship": false,
+    "on_screen_verbatim": false
+   }
+  }
+ ],
+ "quotes": [
+  {
+   "text": "As AI is kind of generating so many perfect images for us, there's something nice about being able to embrace some of these more accidental moments.",
+   "speaker": "Andy Allen, co-founder, Not Boring Software",
+   "url": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year"
+  },
+  {
+   "text": "There's a certain steadiness and kind of quiet confidence, I think, that comes from growing up in that kind of challenging environment",
+   "speaker": "Andy Allen, co-founder, Not Boring Software",
+   "url": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year"
+  },
+  {
+   "text": "bring back some of that the tactility of just having dials",
+   "speaker": "Andy Allen, co-founder, Not Boring Software",
+   "url": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year"
+  },
+  {
+   "text": "No AI or over-processed photos.",
+   "speaker": "(Not Boring) Camera App Store listing, Not Boring Software LLC",
+   "url": "https://apps.apple.com/us/app/id6737783441"
+  }
+ ],
+ "cut": [
+  {
+   "claim": "Adobe Premiere AI Video Editor is a 2026 winner",
+   "reason": "Not on Apple's awards page or in MacTrast's list of 17 winners"
+  },
+  {
+   "claim": "\"There's a certain steadiness and kind of quiet confidence, I think.\" (as a full sentence)",
+   "reason": "Not verbatim. The sentence goes on with 'that comes from growing up in that kind of challenging environment'. Use the full version in quotes."
+  },
+  {
+   "claim": "The app doesn't use AI / no AI at all",
+   "reason": "This is KYUK's wording only. The app supports Siri, Apple's blurb says 'With Siri AI', and the ProRAW and Basic modes use Apple's processing. Use the maker-attributed 'no AI processing' wording instead."
+  },
+  {
+   "claim": "Allen's Bethel upbringing confirmed by a second source",
+   "reason": "None found. The notbor.ing site doesn't name founders or mention Alaska, and WebSearch wasn't available to this agent. KYUK only, so it's labeled."
+  },
+  {
+   "claim": "#176 in Photo & Video, Top Free",
+   "reason": "Live and unflattering, a poor fit for a number opener"
+  },
+  {
+   "claim": "Apple Newsroom award release",
+   "reason": "The guessed URL returned 404, so it wasn't used"
+  },
+  {
+   "claim": "App Store URL id6478497536",
+   "reason": "404. The working listing is id6737783441"
+  }
+ ],
+ "story_fuel_verified": [
+  "Apple's own 2026 winners include Bevel: AI Health Coach (Apple Watch App of the Year), while the iPhone winner's listing promises 'No AI or over-processed photos.'",
+  "The maker's product page sells SuperRaw processing with 'no AI processing, no weird artifacts', film-like color and grain, and a fully 3D camera interface with dials, haptics and sounds.",
+  "KYUK describes dials on screen: 'The yellow dial on (Not Boring) Camera adjusts the exposure.' 'Move the purple dial to view different look up tables (LUTs).'",
+  "Privacy pitch on the listing: '100% PRIVATE We collect nothing. We store nothing. We share nothing.'",
+  "Allen told KYUK that growing up in Bethel taught him to be creative and resourceful."
+ ],
+ "skeptic_notes": "The award is primary-verified, but it was announced December 3rd, outside the window. The in-window peg is KYUK's December 22nd story. The Alaska tie (Bethel upbringing), the Seattle base and Allen's co-founder title rest on KYUK alone, so attribute them. The AI contrast holds only as the maker's claim. The app ships Siri voice capture, and its non-SuperRaw modes (ProRAW, Basic, HDR) lean on Apple's own pipeline, which uses machine learning, so 'skips AI image processing' in our own voice overstates it. The 'With Siri AI' line in MacTrast reads like Apple's blurb, which wasn't directly verified because the newsroom page 404'd. The rating, price and chart figures are live store data as of December 25th.",
+ "urls_checked": [
+  "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year",
+  "https://developer.apple.com/app-store/app-store-awards/",
+  "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+  "https://apps.apple.com/us/app/id6737783441",
+  "https://notbor.ing/product/camera",
+  "https://notbor.ing/ (redirect from notboring.software)",
+  "https://apps.apple.com/us/app/not-boring-camera/id6478497536 (404)",
+  "https://www.apple.com/newsroom/2026/12/apple-unveils-the-winners-of-the-2026-app-store-awards/ (404)",
+  "https://www.apple.com/newsroom/ (no award link found)"
+ ]
+}
