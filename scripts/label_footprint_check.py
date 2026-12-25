@@ -59,9 +59,17 @@ Ep1212 cut 1's TimeCard printed JUNEAU · 17,800 JOBS through the bottom of its 
 blocker; painted first, those strokes were under the text and the cover test could not see them. Rerun on
 that cut's timecard.tsx (git 2c8fc7e) it FAILS S1 and S6 at 34 to 36 percent; the shipped card is clean.
 
+And it FAILS a label the LinkedIn square cuts in half (machine pass 2026-12-24, queue square-crop-page-title):
+the square is crop=1080:1080:0:420 off the master, so a label whose projected glyph box crosses y 420 or
+y 1500 by SQUARE_DEPTH px or more on both sides, for 0.5 s, is half a word at the square's edge. Ep1224
+S5's full-frame App Store page printed (NOT BORING) CAMERA across y 420 under its push-in (24.5 to 26.5
+s); crop_safety flagged it as an advisory pixel note and it shipped half cut in the square, because the
+episode kept plates below the line and nobody checked the page's own title. Run on the shipped Ep1224
+props it names that title and nothing else.
+
 WHAT IT CAN'T SEE: HTML text (only SVG <text>), text clipped by a clipPath or mask (the hit test
-honours the clip, so the clipped part is simply not on the text), type under about 10 px, and the
-4:5 square cut. caption_band_check owns the caption band.
+honours the clip, so the clipped part is simply not on the text), and type under about 10 px.
+caption_band_check owns the caption band.
 
     python3 scripts/label_footprint_check.py                 # this run's episode, every shot
     python3 scripts/label_footprint_check.py --shots 7,13    # a fast re-check of named shots
@@ -242,6 +250,68 @@ def aggregate_facing(data):
 # and is not graded. A touch under TOUCH_FAIL px is a NOTE. When the stack is the point, mark either
 # label or its group data-overlap="ok" in source.
 TOUCH_FAIL = 6
+
+# THE SQUARE CUT (machine pass 2026-12-24, queue square-crop-page-title). See the module docstring.
+SQUARE_LINES = (420, 1500)   # crop=1080:1080:0:420, so the square's top and bottom rows on the master
+SQUARE_DEPTH = 6             # px of glyph box each side of the line; a box that grazes it is a NOTE-free pass
+
+
+def square_cut(label):
+    """The square crop line the label's glyph box straddles, or None."""
+    b = label.get("box")
+    if not b:
+        return None
+    for y in SQUARE_LINES:
+        if y - b[1] >= SQUARE_DEPTH and b[3] - y >= SQUARE_DEPTH:
+            return y
+    return None
+
+
+def aggregate_square(data):
+    """[run] for every label cut by a square crop line for MIN_FRAMES observed frames in a row, within
+    one shot; a run breaks on a missing sample, a change of line or a shot boundary."""
+    fails, open_runs, prev_shot = [], {}, None
+
+    def close(lid):
+        run = open_runs.pop(lid, None)
+        if run:
+            run["frames"] = run["last"] - run["first"] + 1
+            if run["frames"] >= MIN_FRAMES:
+                fails.append(run)
+
+    for s in sorted(data["samples"], key=lambda s: s["frame"]):
+        if s["shot"] != prev_shot:
+            for lid in list(open_runs):
+                close(lid)
+            prev_shot = s["shot"]
+        seen = set()
+        for lab in s["labels"]:
+            lid, line = lab["id"], square_cut(lab)
+            run = open_runs.get(lid)
+            if run and run["line"] != line:
+                close(lid)
+                run = None
+            if line is None:
+                continue
+            seen.add(lid)
+            if not run:
+                open_runs[lid] = run = {"id": lid, "shot": s["shot"], "text": lab["text"], "line": line,
+                                        "first": s["frame"], "last": s["frame"], "box": lab.get("box")}
+            run["last"] = s["frame"]
+        for lid in list(open_runs):
+            if lid not in seen:
+                close(lid)
+    for lid in list(open_runs):
+        close(lid)
+    return fails
+
+
+def describe_square(run):
+    t0, t1 = run["first"] / FPS, (run["last"] + 1) / FPS
+    b = run.get("box") or [0, 0, 0, 0]
+    edge = "top" if run["line"] == SQUARE_LINES[0] else "bottom"
+    return (f"S{run['shot']} {t0:.1f}-{t1:.1f}s ({run['frames']} frames) '{run['text'][:40]}': crosses the square's "
+            f"{edge} edge (master y {run['line']}) at y {b[1]}-{b[3]}, so the LinkedIn square shows half of it")
 
 
 def _inside(a, b, tol=2):
@@ -488,6 +558,8 @@ REMEDY = {
               "meant to run through it (a strike-through), mark it data-overlap=\"ok\"",
     "facing": "counter-rotate the <text> inside the turning group (rotate(-angle) about its own centre) so "
               "it stays upright, or hide it while the prop is past a quarter turn; never let a turn carry a label",
+    "square": "keep the type wholly above y 420 (gone in the square) or wholly inside y 420 to 1500 for the "
+              "whole shot, with the camera's push counted: move the line, or start the push lower",
 }
 
 
@@ -537,6 +609,10 @@ def report(data, rel):
     for run in touch:
         print(f"  FAIL {describe_touch(run)}")
         print(f"       fix: {REMEDY['touch']}")
+    square = aggregate_square(data)
+    for run in square:
+        print(f"  FAIL {describe_square(run)}")
+        print(f"       fix: {REMEDY['square']}")
     struck, struck_notes = aggregate_struck(data)
     for run in struck:
         print(f"  FAIL {describe_struck(run)}")
@@ -551,8 +627,10 @@ def report(data, rel):
     if n == 0:
         print("label_footprint_check: measured NOTHING, which is a failure and not a pass")
         return 1, fails, notes
-    if facing or fails or touch or heads or struck:
+    if facing or fails or touch or heads or struck or square:
         parts = []
+        if square:
+            parts.append(f"{len(square)} label(s) cut in half by the square crop line")
         if struck:
             parts.append(f"{len(struck)} label(s) crossed by a stroke of their own prop")
         if heads:
@@ -564,9 +642,9 @@ def report(data, rel):
         if touch:
             parts.append(f"{len(touch)} pair(s) of labels whose plates overlap {TOUCH_FAIL} px or more")
         print("\nlabel_footprint_check: " + ", ".join(parts) + ", for 0.5 s or more.")
-        return 1, fails + facing + touch + heads + struck, notes
-    print("label_footprint_check: clean, no label is cut by art or the frame edge, faces the reader wrong, "
-          "or has its plate on another label's plate, for 0.5 s or more")
+        return 1, fails + facing + touch + heads + struck + square, notes
+    print("label_footprint_check: clean, no label is cut by art, the frame edge or the square crop line, faces "
+          "the reader wrong, or has its plate on another label's plate, for 0.5 s or more")
     return 0, fails, notes
 
 
@@ -632,6 +710,19 @@ def self_test():
     expect("a turned lone 0 reads the same and passes", not aggregate_facing(d))
     d = {"samples": series(range(0, 30, 3), lambda f: [dict(lab(1, text="60"), mirror=True, turn=0)]), "frames": 10, "step": 3}
     expect("a mirrored label fails as mirrored", [r["kind"] for r in aggregate_facing(d)] == ["mirrored"])
+
+    d = {"samples": series(range(0, 30, 3), lambda f: [dict(lab(1, text="(NOT BORING) CAMERA"),
+                                                            box=[230, 381 + f // 2, 760, 434 + f // 2])]),
+         "frames": 10, "step": 3}
+    sq = aggregate_square(d)
+    expect("Ep1224 S5's page title across y 420 for 28 frames fails as square",
+           len(sq) == 1 and sq[0]["line"] == 420 and "top edge" in describe_square(sq[0]))
+    d = {"samples": series(range(0, 30, 3), lambda f: [dict(lab(1), box=[100, 380, 400, 424])]), "frames": 10, "step": 3}
+    expect("a box grazing the line by 4 px passes", not aggregate_square(d))
+    d = {"samples": series(range(0, 30, 3), lambda f: [dict(lab(1), box=[100, 1480, 400, 1530])]), "frames": 10, "step": 3}
+    expect("a label across y 1500 fails on the bottom edge", [r["line"] for r in aggregate_square(d)] == [1500])
+    d = {"samples": series(range(0, 12, 3), lambda f: [dict(lab(1), box=[100, 400, 400, 450])]), "frames": 4, "step": 3}
+    expect("a label crossing for 10 frames during a move passes", not aggregate_square(d))
 
     pa = {"id": 1, "group": 1, "text": "A", "plate": [0, 100, 200, 150]}
     expect("two plates 12 px deep on both axes touch", plate_touch(pa, {"id": 2, "group": 2, "text": "B",
