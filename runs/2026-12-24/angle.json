@@ -1,0 +1,62 @@
+{
+ "thesis": "Apple's 2026 iPhone App of the Year, (Not Boring) Camera, co-founded by a developer KYUK says grew up in Bethel, hands the photo decisions back to a person's thumb, and its maker draws its no-AI line at the picture, not at the phone.",
+ "falsifiability": "False if the app's default capture hides exposure, shutter, ISO, white balance and focus behind automatic processing with no dial a person can turn (c9 says manual mode exposes all five), or if the maker sold AI enhancement on the image itself (c7 says the opposite). It already partly bites. Release note 1.45 says SuperRaw is unavailable at 2x and 8x and Basic processing is used instead, and ProRAW and Basic run Apple's own pipeline. The thesis survives because it claims a choice handed to the person, never an absence of AI. Absence checked by all three analysts in the full App Store listing (description, What's New 1.45 and 1.56), all 12 sections of notbor.ing/product/camera, and Apple's awards page (names only, no reasons).",
+ "one_point": "The year's top iPhone app moves the photo decision to a person. It shifts who decides, it doesn't ban AI.",
+ "proof_fact": "c9",
+ "supporting_facts": [
+  "c1 (Apple's 2026 iPhone App of the Year, primary on Apple's page), with c3 for the hook as '1 of 17 Apple winners' (17 counts apps, games and Cultural Impact winners, so 'winners' means apps, never people)",
+  "c7 verbatim, 'No AI or over-processed photos', always as the maker's listing, and c8 (Siri voice capture) on screen and in VO wherever c7 runs",
+  "c4 (Allen grew up in Bethel, per KYUK) as line two of the VO, upbringing only, with c5 (the company is in Seattle) kept honest in the post copy or a small credit line"
+ ],
+ "credit_up_front": "Lead with the win and what the tool does for a person, as the brand worldview asks. The hook is the award and the dials. Bethel lands in line two as the Alaska stake, attributed to KYUK. The maker's no-AI line comes as a quote from the listing, never our voice.",
+ "fair_counterpoint": "'No AI' is the maker's pitch, not a lab result. The app still takes Siri voice commands (c8), its ProRAW and Basic modes run Apple's own processing, release note 1.45 falls back to Basic at 2x and 8x zoom, and Apple's jury gave no reasons for the win. Drawn as ONE beat in the turn, a ghosted APPLE PROCESSING layer sliding in under the dials at the zoom ring while a SIRI badge glows, the dials still turning.",
+ "valence": "curious",
+ "valence_defense": "The win is primary-verified and the control is documented (c1, c9, c13), so a sour read is wrong. The no-AI line can't be tested from the record and Apple's processing still touches some shots, so cheering 'an app that beats AI' would overclaim. All three round-two revisions landed on curious.",
+ "who_it_serves": "Phone photographers deciding how much software they want between them and the picture, and Alaskans who build things, weighing where AI belongs in their own tools.",
+ "peg": "KYUK's December 22nd Alaska story on the Bethel-raised developer (c4). Apple announced the awards on December 3rd (c16), outside the window, so the film never says 'today' or 'just announced'.",
+ "opener": "1 of 17 Apple winners hands the photo back to your thumb.",
+ "hero_image": "A tilted 2.5D phone on a dark plinth, its screen opening into five raised dials (EXPOSURE, SHUTTER, ISO, WHITE BALANCE, FOCUS), the yellow exposure dial under a thumb, an IPHONE APP OF THE YEAR · 2026 badge above. In the turn, a ghosted APPLE PROCESSING layer and a small SIRI badge show behind the dials, still there, still optional.",
+ "cross_challenge": "Round 2 converged. Analyst 1 (mechanism) conceded its 'beat the algorithm' opener (an unsourced comparative, false at 2x and 8x by note 1.45) and moved Bethel into VO line two. Analyst 3 (skeptic) conceded its Siri 'voice button' split (the maker never calls Siri AI, 'With Siri AI' rests on MacTrast's unverified reprint) and its self-confirming test, and merged into analyst 1's control thesis. Analyst 2 (Alaska win) conceded 'the market is rewarding both kinds' (a jury isn't the market, Apple gave no reasons) and its opener (an app didn't grow up in Bethel). Analyst 2 defended a single c15 Bevel card against the anti-AI-art read. Synthesis rules it out of the film. The Phase 3.5 one-point rule makes Bevel a second movement, and the drawn Siri and Apple-processing counter already shows the app isn't anti-AI. Bevel goes to the post copy.",
+ "runner_ups": [
+  {
+   "angle": "a1 round 1, five dials beat the algorithm",
+   "lost_because": "its opener is an unsourced comparative in our voice and is false at 2x and 8x zoom (note 1.45), the '5' is our count, and Bethel was missing from the film"
+  },
+  {
+   "angle": "a2, a Bethel-raised maker wins while Apple's Watch winner is an AI coach, so the market rewards both kinds",
+   "lost_because": "it reads a jury with no stated reasons as the market, its opener says a winner (an app) grew up in Bethel, and the Bevel contrast is a second movement in a 43-second film"
+  },
+  {
+   "angle": "a3, the winner keeps AI off the pixels and on the voice button",
+   "lost_because": "the voice-button half is our framing (the maker never calls Siri AI, and 'With Siri AI' rests on MacTrast's unverified reprint), and its falsifiability test confirmed itself"
+  },
+  {
+   "angle": "c2 revision, an Alaskan drew the line about where AI goes, with a Bevel card",
+   "lost_because": "close second. Its Bevel card adds a second story, and its thesis still makes Siri the AI side of the line"
+  }
+ ],
+ "wording_rules": [
+  "Always '(Not Boring) Camera', and 'winners' are apps, never people (c3)",
+  "No-AI only as the maker's words, c7 verbatim in straight quotes, and c8 Siri on screen wherever c7 runs. Never 'no AI', 'doesn't use AI' or 'beats AI' in our voice",
+  "Bethel is where Allen grew up, attributed to KYUK (c4). Never say the company is in Alaska (c5, Seattle)",
+  "Never 'today' or 'just announced' (announced December 3rd, c16). Dates take the ordinal",
+  "Don't frame it against AI art or as an AI ban (the December 24th post). The film is about who decides",
+  "No colons, dashes or semicolons. 'can't', never 'cannot'. Bevel's name drops its colon (c15)",
+  "No unsourced superlative or comparative about the app beyond Apple's own title"
+ ],
+ "post_copy_facts": [
+  "c2",
+  "c5",
+  "c6",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14",
+  "c15",
+  "c16",
+  "quote 1 (accidental moments)",
+  "quote 2 (steadiness, full sentence only)",
+  "quote 3"
+ ]
+}
