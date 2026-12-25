@@ -112,10 +112,12 @@ const Studio: React.FC<{f: number; id: string; haloX?: number; haloY?: number; p
       <rect data-band="ok" x={-200} y={-200} width={1480} height={2320} fill={`url(#${id}sw)`} />
       <ellipse cx={haloX} cy={haloY} rx={560 + 10 * Math.sin(f / 40)} ry={600} fill={`url(#${id}ha)`} />
       {/* softbox at top left, the key */}
-      <g transform="translate(120 250) rotate(-24)">
-        <rect x={-130} y={-70} width={260} height={140} rx={10} fill="#1A1F44" stroke={INK} strokeWidth={4} />
-        <rect x={-116} y={-56} width={232} height={112} rx={6} fill={C.key} opacity={0.85 + 0.05 * Math.sin(f / 13)} />
-        <line x1={0} y1={70} x2={0} y2={-400} stroke={INK} strokeWidth={8} />
+      <g transform="translate(70 230) rotate(-28)">
+        <ellipse cx={0} cy={40} rx={300} ry={220} fill={C.key} opacity={0.12 + 0.02 * Math.sin(f / 13)} />
+        <line x1={0} y1={-90} x2={60} y2={-500} stroke="#0C0F26" strokeWidth={10} />
+        <polygon points="-170,-90 170,-90 210,110 -210,110" fill="#14183A" stroke={INK} strokeWidth={5} />
+        <polygon points="-150,-74 150,-74 186,96 -186,96" fill={C.key} opacity={0.9 + 0.05 * Math.sin(f / 13)} />
+        <polygon points="-150,-74 150,-74 160,-30 -160,-30" fill="#FFFFFF" opacity={0.35} />
       </g>
       {/* the plinth: top face, front face, aggregate fleck, contact shade */}
       <g data-band="ok">
@@ -132,12 +134,12 @@ const Studio: React.FC<{f: number; id: string; haloX?: number; haloY?: number; p
 };
 
 // ------------------------------------------------------------------ the riverbank viewfinder (scene-local)
-type VF = {exp?: number; dev?: number; freezeAt?: number; grain?: number; wb?: number; focus?: number; zoom?: number; scanX?: number};
+type VF = {exp?: number; dev?: number; freezeAt?: number; grain?: number; wb?: number; focus?: number; zoom?: number; scanX?: number; gull?: boolean};
 const Riverbank = (f: number, id: string, o: VF) => (w: number, h: number) => {
-  const {exp = 1, dev = 1, freezeAt = -1, grain = 0, wb = 0, focus = 0, zoom = 1} = o;
+  const {exp = 1, dev = 1, freezeAt = -1, grain = 0, wb = 0, focus = 0, zoom = 1, gull = true} = o;
   const frozen = freezeAt >= 0 && f >= freezeAt;
   const ff = frozen ? freezeAt : f;
-  const gx = w * 0.18 + ((ff * 3.2) % (w * 0.7));
+  const gx = w * 0.16 + ((ff * 3.2) % (w * 0.5));
   const gy = h * 0.3 + 10 * Math.sin(ff / 14);
   const zx = frozen ? gx : w * 0.5, zy = frozen ? gy : h * 0.42;
   return (
@@ -165,7 +167,7 @@ const Riverbank = (f: number, id: string, o: VF) => (w: number, h: number) => {
         ))}
         <path d={`M 0 ${h * 0.8} Q ${w * 0.3} ${h * 0.76} ${w * 0.6} ${h * 0.82} T ${w} ${h * 0.8} L ${w} ${h} L 0 ${h} Z`} fill={C.moss} />
         <path d={`M 0 ${h * 0.8} Q ${w * 0.3} ${h * 0.76} ${w * 0.6} ${h * 0.82} T ${w} ${h * 0.8}`} stroke={INK} strokeWidth={3} fill="none" />
-        <Gull x={gx} y={gy} scale={1.15} f={ff} mode="fly" flap={1} />
+        {gull && <Gull x={gx} y={gy} scale={1.15} f={ff} mode="fly" flap={1} />}
         {frozen && f - freezeAt < 10 && <circle cx={gx} cy={gy} r={40 + 8 * (f - freezeAt)} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={1 - (f - freezeAt) / 10} />}
       </g>
       <rect width={w} height={h} fill="#000" opacity={0.62 * (1 - clamp01(exp))} />
@@ -229,20 +231,21 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const T = [12, b(20)];
   return (
     <Frame p={p} cam={cam} overlay={<>
-      <Plate x={540} y={470} size={38} text="YOUR THUMB TAKES BACK THE PHOTO" p={1} />
-      <Plate x={540} y={1240} size={30} text="DUSK · KUSKOKWIM" p={plateSeq(f, T, 1)} />
+      <Plate x={540} y={500} size={36} text="YOUR THUMB TAKES BACK THE PHOTO" p={1} />
+      <Plate x={540} y={1100} size={30} text="DUSK · KUSKOKWIM" p={plateSeq(f, T, 1)} />
     </>}>
       <SVG><Cast f={f} seed={1}>
         <Studio f={f} id="st1" haloY={900} />
         <g transform={`translate(0 ${-3 * Math.abs(settle(f, b(2) + 10, 1, 6))})`}>
-          <DialPhone id="dp1" x={PX} y={PY} s={S1s} f={f} tilt={T1} rise={1} turn={[0, 0, turn, 0, 0]} clickAt={[-999, -999, c1 === 0 ? 0 : c1, -999, -999]}
+          <DialPhone id="dp1" cues={[0, b(2), b(20)]} x={PX} y={PY} s={S1s} f={f} tilt={T1} rise={1} turn={[0, 0, turn, 0, 0]} clickAt={[-999, -999, c1 === 0 ? 0 : c1, -999, -999]}
             preview={Riverbank(f, 'rb1', {dev: lerp(0.25, 1, dev), exp: lerp(0.7, 1, ease(f, c1, 10))})} labelFs={30} />
         </g>
+        <ClickRing x={dx} y={dy} f={f} at={c1} r={70} fy={0.62} />
         <ClickRing x={dx} y={dy} f={f} at={c2} r={70} fy={0.62} />
-        <Thumb id="th1" x={dx + 30} y={dy + 8} ang={52} press={press} lift={0.4 * (1 - press) * (f > 14 && f < c2 - 10 ? 1 : 0)} s={0.9} />
+        <Thumb id="th1" x={dx + 30 + 70 * (1 - ease(f, 0, 9))} y={dy + 8 + 110 * (1 - ease(f, 0, 9))} ang={52} press={press} lift={0.4 * (1 - press) * (f > 14 && f < c2 - 10 ? 1 : 0)} s={0.9} />
         {badge > 0.01 && (
-          <g transform={`translate(860 ${lerp(420, 640, badge) - 18 * Math.abs(settle(f, b(2) + 12, 1, 5))})`} opacity={clamp01(badge * 2)}>
-            <StatBurst cx={0} cy={0} scale={0.62} big="1 OF 17" lines={['WINNERS']} fill={DP.bone} big_fs={60} fontBig={MONO} fontSub={MONO} />
+          <g transform={`translate(960 ${lerp(400, 620, badge) - 18 * Math.abs(settle(f, b(2) + 12, 1, 5))})`} opacity={clamp01(badge * 2)}>
+            <StatBurst cx={0} cy={0} scale={0.5} big="1 OF 17" lines={['WINNERS']} fill={DP.bone} big_fs={60} fontBig={MONO} fontSub={MONO} />
           </g>
         )}
       </Cast></SVG>
@@ -257,7 +260,7 @@ const KUSKO: [number, number][] = [[-162.4, 60.0], [-161.76, 60.79], [-160.9, 61
 const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const land = 10;
-  const pinK = ease(f, 0, land);
+  const pinK = easeIO(f, 0, land + 4);
   const cool = clamp01((f - land) / 12);
   const fig = ease(f, b(4), 18);
   const turn = f > b(4) + 22 ? -1 : 1;
@@ -266,6 +269,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const T = [6, b(4), b(22)];
   const river = 'M ' + KUSKO.map(([x, y]) => `${x} ${y}`).join(' L ');
   const ringR = lerp(140, 24, pinK);
+  const rx = lerp(980, BETHEL[0], pinK), ry = lerp(260, BETHEL[1], pinK);
   return (
     <Frame p={p} cam={cam} bg={C.sweep0} night={{x: 540, y: 900}} overlay={<>
       <Plate x={540} y={520} size={36} text="BETHEL · ALASKA" p={plateSeq(f, T, 0)} />
@@ -280,8 +284,9 @@ const S2: React.FC<SceneProps> = ({p}) => {
         <AlaskaOutline x={MAP.x} y={MAP.y} w={MAP.w} fill={C.moss} stroke={INK} strokeWidth={4} shadow={10} shadowColor={C.night} towns={['Bethel']} townR={6} townColor="#FFF1C2" />
         <path d={river} stroke={C.river} strokeWidth={7} fill="none" strokeLinecap="round" strokeDasharray={`${1400 * ease(f, 4, 40)} 1600`} />
         <path d={river} stroke={INK} strokeWidth={2} fill="none" opacity={0.4} />
-        <circle cx={BETHEL[0]} cy={BETHEL[1]} r={ringR} fill="none" stroke={cool < 1 ? DP.yellow : '#FFF1C2'} strokeWidth={8} opacity={0.95} />
-        <circle cx={BETHEL[0]} cy={BETHEL[1]} r={ringR} fill="none" stroke="#FFF1C2" strokeWidth={8} opacity={cool} />
+        {pinK < 1 && <g opacity={1 - clamp01((f - land) / 8)}><line x1={lerp(980, BETHEL[0], Math.max(0, pinK - 0.35))} y1={lerp(260, BETHEL[1], Math.max(0, pinK - 0.35))} x2={rx} y2={ry} stroke={DP.yellow} strokeWidth={80} strokeLinecap="round" opacity={0.5} /><circle cx={rx} cy={ry} r={280} fill={DP.yellow} opacity={0.3} /><circle cx={rx} cy={ry} r={90} fill="#FFF1C2" opacity={0.35} /></g>}
+        <circle cx={rx} cy={ry} r={ringR} fill="none" stroke={cool < 1 ? DP.yellow : '#FFF1C2'} strokeWidth={8} opacity={0.95} />
+        <circle cx={rx} cy={ry} r={ringR} fill="none" stroke="#FFF1C2" strokeWidth={8} opacity={cool} />
         {f > land && [0, 1].map((i) => { const k = clamp01((f - land - i * 12) / 18); return k > 0 && k < 1 ? <circle key={i} cx={BETHEL[0]} cy={BETHEL[1]} r={24 + 40 * k} fill="none" stroke="#FFF1C2" strokeWidth={4} opacity={1 - k} /> : null; })}
         <text x={BETHEL[0] - 30} y={BETHEL[1] + 44} textAnchor="end" fontFamily={MONO} fontWeight={800} fontSize={22} fill="#FFF1C2" stroke={C.night} strokeWidth={5} paintOrder="stroke">BETHEL</text>
         {fig > 0.01 && (
@@ -294,9 +299,10 @@ const S2: React.FC<SceneProps> = ({p}) => {
           </g>
         )}
         {card > 0.01 && (
-          <g transform={`translate(${BETHEL[0] + 70} ${BETHEL[1] + 70 + 4 * settle(f, b(22) + 14, 1, 5)})`} opacity={clamp01(card * 2)}>
-            <rect x={-80} y={-18} width={160} height={36} rx={6} fill={DP.bone} stroke={INK} strokeWidth={3} />
-            <text x={0} y={7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={INK}>PER KYUK</text>
+          <g transform={`translate(${BETHEL[0] + 120} ${BETHEL[1] + 92 + 4 * settle(f, b(22) + 14, 1, 5)})`} opacity={clamp01(card * 2)}>
+            <rect x={-200} y={-22} width={400} height={66} rx={6} fill={DP.bone} stroke={INK} strokeWidth={3} />
+            <text x={0} y={2} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={INK}>NOT BORING SOFTWARE</text>
+            <text x={0} y={30} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={16} fill={INK}>BASED IN SEATTLE · PER KYUK</text>
           </g>
         )}
       </Cast></SVG>
@@ -322,9 +328,9 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const T = [6, b(23), b(6)];
   return (
     <Frame p={p} cam={cam} overlay={<>
-      <Plate x={540} y={490} size={36} text="17 WINNERS" p={plateSeq(f, T, 0)} />
-      <Plate x={540} y={490} size={34} text="(NOT BORING) CAMERA" p={plateSeq(f, T, 1)} />
-      <Plate x={540} y={490} size={32} text="IPHONE APP OF THE YEAR · 2026" p={plateSeq(f, T, 2)} />
+      <Plate x={540} y={500} size={36} text="17 WINNERS" p={plateSeq(f, T, 0)} />
+      <Plate x={540} y={500} size={34} text="(NOT BORING) CAMERA" p={plateSeq(f, T, 1)} />
+      <Plate x={540} y={500} size={32} text="IPHONE APP OF THE YEAR · 2026" p={plateSeq(f, T, 2)} />
     </>}>
       <SVG><Cast f={f} seed={3}>
         <Studio f={f} id="st3" haloX={t.x} haloY={t.y} plinthY={1300} plinthW={1000} />
@@ -340,19 +346,29 @@ const S3: React.FC<SceneProps> = ({p}) => {
             </g>
           );
         })}
-        <g transform={`translate(${t.x} ${t.y}) scale(${1 + 0.12 * hop + 0.06 * stamp})`}>
-          {rise > 0.01 && <DialPhone id="dp3" x={0} y={18 - 30 * rise} s={0.17} f={f} tilt={10} rise={rise} labels={false} showShutter={false} preview={Riverbank(f, 'rb3', {wb: 0.4})} />}
-        </g>
-        {f < 12 && <circle cx={t.x} cy={t.y} r={lerp(150, 100, f / 12)} fill="none" stroke="#FFF1C2" strokeWidth={8} opacity={1 - f / 12} />}
+        {(() => {
+          const fwd = easeIO(f, b(23) - 6, 22);
+          const gx = lerp(t.x, 540, fwd), gy = lerp(t.y, 900, fwd), gs = lerp(1, 2.6, fwd) * (1 + 0.1 * hop);
+          return (
+            <g transform={`translate(${gx} ${gy}) scale(${gs})`}>
+              {fwd > 0.01 && <ellipse cx={8} cy={104} rx={80} ry={10} fill={C.night} opacity={0.5 * fwd} />}
+              {fwd > 0.01 && <rect x={-70} y={-90} width={140} height={180} rx={18} fill="#2F3A78" stroke={DP.bone} strokeWidth={3} />}
+              {fwd > 0.01 && <rect x={-63} y={-83} width={126} height={166} rx={14} fill={C.halo} opacity={0.35} />}
+              {rise > 0.01 && <DialPhone id="dp3" cues={[b(23), b(6)]} x={0} y={14 - 20 * rise} s={0.2} f={f} tilt={18} rise={rise} labels={false} showShutter={false} preview={Riverbank(f, 'rb3', {wb: 0.4})} />}
+            </g>
+          );
+        })()}
+        {f < 16 && <g opacity={1 - clamp01((f - 10) / 6)}><line x1={lerp(160, t.x, Math.max(0, easeIO(f, 0, 12) - 0.35))} y1={lerp(380, t.y, Math.max(0, easeIO(f, 0, 12) - 0.35))} x2={lerp(160, t.x, easeIO(f, 0, 12))} y2={lerp(380, t.y, easeIO(f, 0, 12))} stroke="#FFF1C2" strokeWidth={46} strokeLinecap="round" opacity={0.45} /><circle cx={lerp(160, t.x, easeIO(f, 0, 12))} cy={lerp(380, t.y, easeIO(f, 0, 12))} r={190} fill="#FFF1C2" opacity={0.25} /></g>}
+        {f < 16 && <circle cx={lerp(160, t.x, easeIO(f, 0, 12))} cy={lerp(380, t.y, easeIO(f, 0, 12))} r={lerp(60, 100, f / 16)} fill="none" stroke="#FFF1C2" strokeWidth={8} opacity={1 - clamp01((f - 10) / 6)} />}
         {stamp > 0.01 && (
-          <g transform={`translate(${t.x + 92} ${t.y + 88}) rotate(-10) scale(${lerp(1.6, 1, stamp)})`} opacity={clamp01(stamp * 2)}>
+          <g transform={`translate(${540 + 150} ${900 + 210}) rotate(-10) scale(${lerp(2.2, 1.4, stamp)})`} opacity={clamp01(stamp * 2)}>
             <rect x={-120} y={-34} width={240} height={68} rx={8} fill={DP.bone} stroke={DP.graphite} strokeWidth={4} />
             <rect x={-112} y={-26} width={224} height={52} rx={5} fill="none" stroke={DP.graphite} strokeWidth={2} />
             <text x={0} y={-4} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={DP.graphite}>APP OF THE YEAR</text>
             <text x={0} y={20} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill={DP.graphite}>IPHONE · 2026</text>
           </g>
         )}
-        {f > b(6) + 2 && f < b(6) + 22 && Array.from({length: 8}).map((_, i) => { const u = (f - b(6) - 2) / 20; return <circle key={i} cx={t.x + Math.cos(i) * (90 + 60 * u)} cy={t.y + 90 + Math.sin(i) * 20 * u} r={10 + 10 * u} fill={C.plinth} opacity={0.6 * (1 - u)} />; })}
+        {f > b(6) + 2 && f < b(6) + 22 && Array.from({length: 8}).map((_, i) => { const u = (f - b(6) - 2) / 20; return <circle key={i} cx={540 + Math.cos(i) * (200 + 90 * u)} cy={900 + 240 + Math.sin(i) * 30 * u} r={10 + 10 * u} fill={C.plinth} opacity={0.6 * (1 - u)} />; })}
       </Cast></SVG>
     </Frame>
   );
@@ -363,7 +379,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const TL = 40, S = 1.3, PX = 540, PY = 1160;
   const toggle = easeIO(f, 2, 10);
-  const seams = ease(f, 6, 30);
+  const seams = ease(f, 2, 26);
   const rise = easeIO(f, b(24) - 2, 26);
   const kE = b(8), kS = b(9), kI = b(10), kW = b(25), kF = b(26), kU = b(11);
   const turn = [24 * ease(f, kS, 6), 30 * ease(f, kI, 6), 36 * ease(f, kE, 8) + 260 * easeIO(f, kU, 14), 40 * ease(f, kW, 10), 30 * ease(f, kF, 8)];
@@ -373,18 +389,24 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const thumbIn = ease(f, kE - 14, 12);
   const cam = (fr: number): Cam => ({z: lerp(1.0, 1.08, easeIO(fr, 0, p.dur)), fx: 540, fy: lerp(980, 940, easeIO(fr, 0, p.dur))});
   const T = [8, kE, kS, kI, kW, kF, kU];
-  const labels = ['MANUAL', 'EXPOSURE', 'SHUTTER', 'ISO', 'WHITE BALANCE', 'FOCUS', 'EACH ONE UNDER YOUR THUMB'];
   return (
     <Frame p={p} cam={cam} overlay={<>
-      {labels.map((l, i) => <Plate key={l} x={540} y={480} size={i === 6 ? 32 : 38} text={l} p={plateSeq(f, T, i)} />)}
+      <Plate x={540} y={500} size={38} text="MANUAL" p={plateSeq(f, T, 0)} />
+      <Plate x={540} y={500} size={38} text="EXPOSURE" p={plateSeq(f, T, 1)} />
+      <Plate x={540} y={500} size={38} text="SHUTTER" p={plateSeq(f, T, 2)} />
+      <Plate x={540} y={500} size={38} text="ISO" p={plateSeq(f, T, 3)} />
+      <Plate x={540} y={500} size={38} text="WHITE BALANCE" p={plateSeq(f, T, 4)} />
+      <Plate x={540} y={500} size={38} text="FOCUS" p={plateSeq(f, T, 5)} />
+      <Plate x={540} y={500} size={32} text="EACH ONE UNDER YOUR THUMB" p={plateSeq(f, T, 6)} />
     </>}>
       <SVG><Cast f={f} seed={4}>
         <Studio f={f} id="st4" haloY={820} plinthY={1500} plinthW={1000} />
-        <DialPhone id="dp4" x={PX} y={PY} s={S} f={f} tilt={TL} rise={rise} seams={seams * (1 - rise)} manualToggle={toggle} turn={turn}
+        <DialPhone id="dp4" cues={[0, b(24), kE, kS, kI, kW, kF, kU]} x={PX} y={PY} s={S} f={f} tilt={TL} rise={rise} seams={seams * (1 - rise)} manualToggle={toggle} turn={turn}
           clickAt={[kS, kI, kE, kW, kF]} shutterFlip={easeIO(f, kU + 4, 14)} labelFs={36}
           preview={Riverbank(f, 'rb4', {exp: lerp(0.35, 1, ease(f, kE, 12)), freezeAt: kS, grain: ease(f, kI, 8) * (1 - 0.6 * ease(f, kI + 20, 20)), wb: ease(f, kW, 16), focus: ease(f, kF, 10), dev: 1})} />
+        {f >= 2 && f < 22 && <polygon points={`${lerp(80, 1000, (f - 2) / 20)},880 ${lerp(80, 1000, (f - 2) / 20) + 90},880 ${lerp(80, 1000, (f - 2) / 20) - 30},1300 ${lerp(80, 1000, (f - 2) / 20) - 120},1300`} fill="#FFFFFF" opacity={0.16} />}
         <ClickRing x={dx} y={dy} f={f} at={kU} r={100} fy={0.77} />
-        {thumbIn > 0.01 && <Thumb id="th4" x={dx + 60 + (1 - thumbIn) * 400} y={dy + 30 + (1 - thumbIn) * 230} ang={30} press={press} s={1.05} />}
+        {thumbIn > 0.01 && <Thumb id="th4" x={dx + 34 + (1 - thumbIn) * 260} y={dy + 40 + (1 - thumbIn) * 420} ang={60} press={press} s={1.05} />}
       </Cast></SVG>
     </Frame>
   );
@@ -413,7 +435,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
             <line x1={0} y1={0} x2={0} y2={-26} stroke={INK} strokeWidth={6} strokeLinecap="round" />
           </g>
           <text x={230} y={420} fontFamily={MONO} fontWeight={800} fontSize={40} fill={INK}>(NOT BORING) CAMERA</text>
-          <text x={230} y={470} fontFamily={MONO} fontWeight={700} fontSize={26} fill="#5A5F6B">APP STORE LISTING</text>
+          <text x={230} y={500} fontFamily={MONO} fontWeight={700} fontSize={26} fill="#5A5F6B">APP STORE LISTING</text>
           <line x1={80} x2={1000} y1={560} y2={560} stroke="#D8D2C4" strokeWidth={4} />
           <BoxLabel x={300} y={630} text="SIRI · VOICE CAPTURE" w={400} h={64} fs={28} fill={DP.violet} color={DP.violetInk} />
           <BoxLabel x={760} y={630} text="RAW DNG" w={240} h={64} fs={28} fill="#E6E1D6" />
@@ -456,20 +478,20 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const PX = 700, PY = 880;
   return (
     <Frame p={p} cam={cam} bg={C.sweep0} night={{x: PX, y: PY}} overlay={<>
-      <Plate x={540} y={480} size={34} text="SIRI · VOICE CAPTURE" p={plateSeq(f, T, 0)} />
-      <Plate x={540} y={480} size={34} text="OPENS BY VOICE" p={plateSeq(f, T, 1)} />
-      <Plate x={540} y={480} size={34} text="SHOOTS BY VOICE" p={plateSeq(f, T, 2)} />
-      {flash > 0.01 && <rect x={0} y={0} width={1080} height={1920} fill="#FFFFFF" opacity={0.35 * flash} />}
+      <Plate x={540} y={500} size={34} text="SIRI · VOICE CAPTURE" p={plateSeq(f, T, 0)} />
+      <Plate x={540} y={500} size={34} text="OPENS BY VOICE" p={plateSeq(f, T, 1)} />
+      <Plate x={540} y={500} size={34} text="SHOOTS BY VOICE" p={plateSeq(f, T, 2)} />
+      {flash > 0.01 && <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill="#FFFFFF" opacity={0.35 * flash} />}
     </>}>
       <SVG><Cast f={f} seed={6}>
-        <g data-band="ok">{Riverbank(f, 'rb6s', {wb: 0.55, freezeAt: -1})(1080, 1920)}</g>
+        <g data-band="ok">{Riverbank(f, 'rb6s', {wb: 0.55, freezeAt: -1, gull: false})(1080, 1920)}</g>
         {/* the far shore tundra stones under the caption: the floor has a job */}
         {Array.from({length: 18}).map((_, i) => { const x = (i * 157) % 1080, y = 1560 + (i * 71) % 300, r = 22 + (i * 13) % 30; return <g key={i}><ellipse cx={x} cy={y + r * 0.5} rx={r * 1.1} ry={r * 0.3} fill={C.night} opacity={0.4} /><ellipse cx={x} cy={y} rx={r} ry={r * 0.6} fill={i % 2 ? '#5D6B44' : '#7A7368'} stroke={INK} strokeWidth={3} /></g>; })}
         {/* the tripod and the phone */}
         <g>
           <ellipse cx={PX} cy={PY + 300} rx={130} ry={18} fill={C.night} opacity={0.5} />
           {[-90, 0, 90].map((dxx) => <line key={dxx} x1={PX} y1={PY + 120} x2={PX + dxx} y2={PY + 300} stroke={INK} strokeWidth={10} strokeLinecap="round" />)}
-          <DialPhone id="dp6" x={PX} y={PY} s={0.34} f={f} tilt={8} rise={lerp(0.6, 1, wake)} screenOn={lerp(0.15, 1, wake)} siri={clamp01(ripple * 2) * (1 - 0.5 * wake)} flash={flash} labels={false}
+          <DialPhone id="dp6" cues={[b(13), b(28), b(14)]} x={PX} y={PY} s={0.34} f={f} tilt={8} rise={lerp(0.6, 1, wake)} screenOn={lerp(0.15, 1, wake)} siri={clamp01(ripple * 2) * (1 - 0.5 * wake)} flash={flash} labels={false}
             preview={Riverbank(f, 'rb6', {wb: 0.6, freezeAt: frozen ? b(14) : -1})} showShutter />
           {ripple > 0 && ripple < 1 && wake < 0.5 && <rect x={PX - 112} y={PY - 205} width={224} height={410} rx={30} fill="none" stroke={DP.violet} strokeWidth={6} opacity={0.6 * ripple} />}
         </g>
@@ -506,22 +528,22 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const T = [8, b(29)];
   return (
     <Frame p={p} cam={cam} overlay={<>
-      <Plate x={540} y={470} size={36} text="2X · 8X ZOOM" p={plateSeq(f, T, 0)} />
-      <Plate x={540} y={492} size={28} text="APPLE PROCESSING · RELEASE NOTE · BASIC AT 2X AND 8X" displayLines={['APPLE PROCESSING · RELEASE NOTE', 'BASIC AT 2X AND 8X']} p={plateSeq(f, T, 1)} />
+      <Plate x={540} y={500} size={36} text="2X · 8X ZOOM" p={plateSeq(f, T, 0)} />
+      <Plate x={540} y={520} size={28} text="APPLE PROCESSING · RELEASE NOTE · BASIC AT 2X AND 8X" displayLines={['APPLE PROCESSING · RELEASE NOTE', 'BASIC AT 2X AND 8X']} p={plateSeq(f, T, 1)} />
     </>}>
       <SVG><Cast f={f} seed={7}>
         <Studio f={f} id="st7" haloY={900} plinthY={1340} />
-        <DialPhone id="dp7" x={PX} y={PY} s={S} f={f} tilt={TL} rise={1} zoom={zoomLvl} zoomP={z2} layer={layer} scan={scan} turn={[24, 30, 36 + 30 * ease(f, brighten, 8), 40, 30]}
+        <DialPhone id="dp7" cues={[b(15), b(29)]} x={PX} y={PY} s={S} f={f} tilt={TL} rise={1} zoom={zoomLvl} zoomP={z2} layer={layer} scan={scan} turn={[24, 30, 36 + 30 * ease(f, brighten, 8), 40, 30]}
           clickAt={[-999, -999, brighten, -999, -999]} labelFs={32} shutterFlip={1}
           preview={Riverbank(f, 'rb7', {wb: 1, focus: 1, freezeAt: 0, zoom: zoomV, exp: lerp(0.8, 1, ease(f, brighten, 10))})} />
         {tag > 0.01 && (
-          <g transform={`translate(${PX + 350} ${PY - 140}) rotate(${-8 + 6 * settle(f, b(29) + 18, 1, 6)})`} opacity={clamp01(tag * 2)}>
+          <g transform={`translate(${PX - 300} ${PY - 40}) rotate(${-8 + 6 * settle(f, b(29) + 18, 1, 6)})`} opacity={clamp01(tag * 2)}>
             <circle cx={-80} cy={0} r={8} fill={DP.dash} stroke={INK} strokeWidth={3} />
-            <rect x={-70} y={-30} width={170} height={60} rx={8} fill={DP.bone} stroke={INK} strokeWidth={4} />
-            <text x={15} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>RELEASE NOTE</text>
+            <rect x={-70} y={-30} width={200} height={60} rx={8} fill={DP.bone} stroke={INK} strokeWidth={4} />
+            <text x={30} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>RELEASE NOTE</text>
           </g>
         )}
-        <Thumb id="th7" x={dx + 50} y={dy + 20} ang={40} press={press} lift={0.4 * (1 - press)} s={0.85} />
+        <Thumb id="th7" x={dx + 30} y={dy + 34} ang={62} press={press} lift={0.4 * (1 - press)} s={0.85} />
       </Cast></SVG>
     </Frame>
   );
@@ -536,29 +558,29 @@ const S8: React.FC<SceneProps> = ({p}) => {
   const fold = easeIO(f, b(30), 40);
   const clickF = b(18);
   const TL = lerp(58, 52, fold);
-  const S = lerp(0.78, 0.95, fold);
-  const PX = 540, PY = lerp(1000, 960, fold);
+  const S = lerp(0.92, 0.95, fold);
+  const PX = 540, PY = lerp(1010, 960, fold);
   const yc = dialCentre(2, 5, TL, 1);
-  const dx = PX + yc.x * S, dy = PY + (yc.top - 230 * ex) * S;
+  const dx = PX + yc.x * S, dy = PY + (yc.top - 160 * ex) * S;
   const press = Math.max(0, 1 - Math.abs(f - clickF - 2) / 6);
-  const cam = (fr: number): Cam => ({z: lerp(1.15, 1.0, easeIO(fr, 0, 30)), fx: 540, fy: lerp(900, 960, easeIO(fr, 0, 30))});
+  const cam = (fr: number): Cam => ({z: lerp(1.35, 1.0, easeIO(fr, 0, 30)), fx: 540, fy: lerp(1000, 960, easeIO(fr, 0, 30))});
   const T = [6, b(19), b(30), clickF];
   const hide = inCredits ? 0 : 1;
   return (
     <Frame p={p} cam={cam} overlay={<>
-      <Plate x={540} y={470} size={32} text="APPLE PROCESSING · SIRI · YOUR DIALS" p={plateSeq(f, T, 0) * hide} />
-      <Plate x={540} y={470} size={40} text="WHO DECIDES" p={plateSeq(f, T, 1) * hide} />
-      <Plate x={540} y={470} size={38} text="YOUR DIALS" p={plateSeq(f, T, 2) * hide} />
-      <Plate x={540} y={470} size={38} text="YOUR THUMB TAKES BACK THE PHOTO" p={plateSeq(f, T, 3) * hide} />
+      <Plate x={540} y={500} size={32} text="APPLE PROCESSING · SIRI · YOUR DIALS" p={plateSeq(f, T, 0) * hide} />
+      <Plate x={540} y={500} size={40} text="WHO DECIDES" p={plateSeq(f, T, 1) * hide} />
+      <Plate x={540} y={500} size={38} text="YOUR DIALS" p={plateSeq(f, T, 2) * hide} />
+      <Plate x={540} y={500} size={38} text="YOUR THUMB TAKES BACK THE PHOTO" p={plateSeq(f, T, 3) * hide} />
     </>}>
       <SVG><Cast f={f} seed={8}>
         <Studio f={f} id="st8" haloY={900} plinthY={lerp(1330, 1290, fold)} />
-        <DialPhone id="dp8" x={PX} y={PY} s={S} f={f} tilt={TL} rise={1} explode={ex} layer={1 - fold} siri={1 - fold} labelFs={30} shutterFlip={1}
+        {ring > 0.01 && <ellipse cx={dx} cy={dy} rx={110 + 6 * Math.sin(f / 6)} ry={(110 + 6 * Math.sin(f / 6)) * Math.cos((TL * Math.PI) / 180)} fill="none" stroke={DP.yellow} strokeWidth={10} opacity={ring * (1 - fold)} />}
+        <DialPhone id="dp8" cues={[0, b(19), b(30), b(18)]} x={PX} y={PY} s={S} f={f} tilt={TL} rise={1} explode={ex} layer={1 - fold} siri={1 - fold} labelFs={30} shutterFlip={1}
           turn={[24, 30, 36 + 18 * ease(f, clickF, 8), 40, 30]} clickAt={[-999, -999, clickF, -999, -999]} glowDial={[0, 0, ring * (1 - fold * 0.5), 0, 0]}
           preview={Riverbank(f, 'rb8', {wb: 1, focus: 1, freezeAt: 0, grain: 0.2})} />
-        {ring > 0.01 && <ellipse cx={dx} cy={dy} rx={110 + 6 * Math.sin(f / 6)} ry={(110 + 6 * Math.sin(f / 6)) * Math.cos((TL * Math.PI) / 180)} fill="none" stroke={DP.yellow} strokeWidth={10} opacity={ring * (1 - fold)} />}
         <ClickRing x={dx} y={dy} f={f} at={clickF} r={70} fy={0.62} />
-        <Thumb id="th8" x={dx + 34} y={dy + 10 - 60 * (1 - ease(f, b(19) + 6, 20)) * (1 - fold)} ang={50} press={press} lift={0.3 * (1 - press)} s={0.85} />
+        <Thumb id="th8" x={dx + 26} y={dy + 10 - 60 * (1 - ease(f, b(19) + 6, 20)) * (1 - fold)} ang={62} press={press} lift={0.3 * (1 - press)} s={0.85} />
       </Cast></SVG>
     </Frame>
   );

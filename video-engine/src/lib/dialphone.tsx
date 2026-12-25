@@ -106,25 +106,31 @@ export type DialPhoneProps = {
   layer?: number; layerLabel?: string; preview?: (w: number, h: number) => React.ReactNode; flash?: number;
   zoom?: '1X' | '2X' | '8X'; zoomP?: number; explode?: number; siri?: number; shutterFlip?: number; showShutter?: boolean;
   seams?: number; labels?: boolean; labelFs?: number; id: string; screenOn?: number; manualToggle?: number; scan?: number;
+  /** beat cues (frames): the phone reacts with its body on each, a lift, a lean and a settle (it has no face to act with) */
+  cues?: number[];
 };
 
 export const DialPhone: React.FC<DialPhoneProps> = ({
   x, y, s = 1, f, tilt = 0, rot = 0, dials = DIALPHONE_DIALS, rise = 1, turn = [], clickAt = [], glowDial = [], layer = 0,
   layerLabel = 'APPLE PROCESSING', preview, flash = 0, zoom, zoomP = 0, explode = 0, siri = 0, shutterFlip = 0, showShutter = true,
-  seams = 0, labels = true, labelFs = 30, id, screenOn = 1, manualToggle = -1, scan = -1,
+  seams = 0, labels = true, labelFs = 30, id, screenOn = 1, manualToggle = -1, scan = -1, cues = [],
 }) => {
+  let near = -999;
+  for (const c of cues) if (f >= c - 3 && (near < -900 || Math.abs(f - c) < Math.abs(f - near))) near = c;
+  const d = f - near;
+  const act = near > -900 && d >= -3 && d < 30 ? (d < 0 ? -0.3 * (d + 3) / 3 : Math.exp(-d / 8) * Math.sin(d / 2.4)) : 0;
   const T = (tilt * Math.PI) / 180;
   const fy = Math.cos(T), sy = Math.sin(T);
   const {w, h, vf} = DP_FACE;
   const n = dials.length;
   const ex = clamp01(explode);
-  const bodyDy = 260 * ex, layerDy = 90 * ex, dialDy = -230 * ex, siriDx = 420 * ex;
+  const bodyDy = 240 * ex, layerDy = 70 * ex, dialDy = -160 * ex, siriDx = 420 * ex;
   const depth = 40, thick = 34;
   const faceH = h * fy;
   const order = Array.from({length: n}, (_, i) => i).sort((a, b) => Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2));
   const lit = clamp01(screenOn);
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <g transform={`translate(${x} ${y - 14 * act * s}) rotate(${rot + 1.6 * act}) scale(${s})`}>
       {/* the body: a graphite slab with a brushed aluminium edge, seen with its thickness under the face */}
       <g transform={`translate(0 ${bodyDy})`}>
         <ellipse cx={18} cy={faceH / 2 + thick * sy + 22} rx={w * 0.58} ry={46 + 40 * fy} fill={DP.shadow} opacity={0.6} />
@@ -205,7 +211,7 @@ export const DialPhone: React.FC<DialPhoneProps> = ({
         </g>
       )}
       {siri > 0.01 && ex > 0.01 && (
-        <g transform={`translate(${w / 2 - 40 + siriDx} ${-40})`}>
+        <g transform={`translate(${-w / 2 + 60 - siriDx * 0.55} ${-40})`}>
           <ellipse cx={10} cy={70} rx={70} ry={16} fill={DP.shadow} opacity={0.5} />
           <circle r={70} fill={DP.violet} opacity={0.3 * siri} />
           <circle r={50} fill={DP.violet} stroke={DP.violetInk} strokeWidth={4} />
@@ -232,7 +238,7 @@ export const DialPhone: React.FC<DialPhoneProps> = ({
         })}
       </g>
       {zoom && zoomP > 0.01 && (
-        <g transform={`translate(0 ${DP_FACE.rowY * fy + 120 + dialDy * 0.5})`} opacity={clamp01(zoomP)}>
+        <g transform={`translate(${-vf.w / 2 + 150} ${(vf.y + vf.h - 56) * fy}) scale(0.8)`} opacity={clamp01(zoomP)}>
           <rect x={-170} y={-34} width={340} height={68} rx={34} fill={DP.graphite} stroke={DP.bone} strokeWidth={3} />
           {(['1X', '2X', '8X'] as const).map((z, i) => (
             <g key={z}>
