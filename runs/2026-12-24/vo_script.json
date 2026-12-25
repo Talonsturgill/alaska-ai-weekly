@@ -2,7 +2,7 @@
   "lines": [
     {
       "idx": 0,
-      "text": "One of seventeen Apple winners hands the photo back to your thumb.",
+      "text": "One of seventeen App Store Award winners hands the photo back to your thumb.",
       "claims": [
         "c3",
         "c1"
@@ -52,7 +52,7 @@
     },
     {
       "idx": 7,
-      "text": "At two x or eight x zoom, a release note says it falls back to Apple's Basic processing.",
+      "text": "At two x or eight x zoom, a release note says it uses Apple's own Basic processing for now.",
       "claims": [
         "c17"
       ]
