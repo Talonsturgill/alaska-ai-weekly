@@ -5161,3 +5161,63 @@ dispatch_history:
     metaphor: a listening puck with ears is the AI part of a record system, and the
       bar for it is a wall clock's 22-minute slice inked onto a yardstick that stands
       unmeasured in Alaska snow
+- date: '2026-12-24'
+  topic: (Not Boring) Camera, Apple's 2026 iPhone App of the Year (1 of 17 App Store
+    Award winners, announced December 3rd), co-founded by Andy Allen, who grew up
+    in Bethel per KYUK (December 22nd). Manual mode hands exposure, shutter, ISO,
+    white balance and focus to the user's thumb, the maker's listing claims no AI
+    or over-processed photos, while Siri voice capture remains and release note 1.45
+    uses Apple's Basic processing at 2x and 8x. Shifts who decides, not a ban on AI.
+  slug: your-thumb-takes-back-the-photo
+  key_entities:
+  - (Not Boring) Camera
+  - Not Boring Software
+  - Andy Allen
+  - Bethel
+  - KYUK
+  - Apple
+  - App Store Awards
+  - iPhone App of the Year
+  - manual camera controls
+  - Siri
+  archetype: ''
+  palette: blue-hour studio indigo sweep, concrete plinth, graphite DialPhone, bone
+    dials, dial yellow, silver processing layer, lavender Siri badge, rust parka
+  voice: Gemini Sulafat
+  stance: curious
+  angle: The year's top iPhone app moves the photo decision to a person. It shifts
+    who decides, it doesn't ban AI.
+  hero: DialPhone
+  cast:
+  - DialPhone
+  - Character
+  - IdleFigure
+  - Gull
+  - AlaskaOutline
+  - HeldTravel
+  - StatBurst
+  - BoxLabel
+  - EndCredits
+  composition:
+    pov: exploded-diagram
+    motion_vector: assemble-build
+    hero_treatment: instrument-as-subject
+    layout: centered-hero-lowerthird
+    register: a camera app's dials standing up out of a phone under a person's thumb,
+      then a calm look at the software still underneath
+    palette: 'A blue-hour photo studio: indigo sweep #232A5C to #3A4A8C, a poured
+      concrete plinth #CFC8BC rimmed #A89F92, DialPhone graphite #2E3036 with brushed
+      aluminium #8C9099 and a #12141A screen, knurled bone dials #EDE7DA, DIAL YELLOW
+      #FFC531 kept to the exposure dial and the person''s choice, a neutral silver
+      #AEB4C2 processing layer, a small lavender #B7A6F0 Siri badge, tan skin #E2A67E
+      in a rust parka cuff #9A4A2C with cream trim #EFE6D2, indigo-night shadow #10132B;
+      the night map in tundra moss #6E7F4E and river silver #C9D3DA'
+    camera_strategy: low front-on plinth portrait, an overhead night map dropped into,
+      an eye-level award-tile wall, a high three-quarter on the glass as the dials
+      rise, a full-frame listing page, the person's side on a dusk riverbank, a side
+      cutaway, then a wide orbit pull-back that folds back to frame one
+    light_story: one warm softbox in a blue-hour studio, the yellow dial always the
+      hottest point, the screen and viewfinder self-lit, a violet Siri pulse and a
+      cool flat silver layer for the software
+    metaphor: round dials rising out of a flat slab of glass, the person's choices
+      standing up over the automatic layer that stays underneath

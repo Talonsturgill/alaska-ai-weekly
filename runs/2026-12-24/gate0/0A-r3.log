@@ -1,0 +1,22 @@
+  [board-md] storyboard.md rendered from this storyboard.json
+  [flow-advisory] median_gap_in_target: median beat gap 1.93s is outside the 2.5 to 4.0s sweet spot
+  [flow-advisory] no audio/sfx_events.json (mix has not emitted its event list yet)
+  [beat-events] 28/28 beats name a physical event
+  [board-sync] 0 stale shot rows, 0 text advisories
+  [alaska-cue] 4/8 shots draw Alaska
+  [board-claims-note] beat 1 plate 'YOUR THUMB TAKES BACK THE PHOTO': TAKES, BACK, PHOTO in none of c9
+  [board-claims-note] beat 17 plate 'EACH ONE UNDER YOUR THUMB': EACH, ONE in none of c9
+  [board-claims-note] beat 25 plate 'APPLE PROCESSING · SIRI · YOUR DIALS': DIALS in none of c17, c8, c9
+  [board-claims-note] beat 26 plate 'WHO DECIDES': DECIDES in none of c9
+  [board-claims-note] beat 27 plate 'YOUR DIALS': DIALS in none of c9
+  [board-claims-note] beat 28 plate 'YOUR THUMB TAKES BACK THE PHOTO': TAKES, BACK, PHOTO in none of c9
+  [board-claims] 28 plates read against claims.json
+  [template-slots] 2026-12-22: 0 slots repeat, 2026-12-23: 0 slots repeat
+  [sfx-note] beat 17 asks for 'creak' (creak) and will play boom: beat 16 before it plays the same family (texture). To keep the sound, rename this beat or its neighbour to a name in another family.
+  [sfx-note] beat 18 asks for 'thud' (thud) and will play chain: beat 17 before it plays the same family (sub). To keep the sound, rename this beat or its neighbour to a name in another family.
+  [sfx] 28 beats cast to 13 bank kinds
+PASS [storyboard_check] composition is distinct: Apple named (Not Boring) Camera its 2026 iPhone App of the Year, one of 17 App Store Award winners. KYUK reported on December 22nd that co-founder Andy Allen grew up in Bethel. Manual mode puts exposure, shutter speed, ISO, white balance and focus under the user's thumb, and the maker's App Store listing promises "No AI or over-processed photos." The app still takes Siri voice commands to open and shoot, and a release note says it uses Apple's own Basic processing at 2x and 8x zoom for now. The one point, it moves who decides, it doesn't ban AI. Drawn as DIALPHONE, a faceless graphite phone whose glass raises five dials, the yellow exposure dial under a warm thumb. Software is never a villain and never has a face. Never 'no AI' in our voice, never 'today', never that the company is in Alaska.
+  fingerprint: pov=exploded-diagram  motion_vector=assemble-build  hero_treatment=instrument-as-subject  layout=centered-hero-lowerthird  register=a camera app's dials standing up out of a phone under a person's thumb, then a calm look at the software still underneath  camera_strategy=low front-on plinth portrait, an overhead night map dropped into, an eye-level award-tile wall, a high three-quarter on the glass as the dials rise, a full-frame listing page, the person's side on a dusk riverbank, a side cutaway, then a wide orbit pull-back that folds back to frame one  light_story=one warm softbox in a blue-hour studio, the yellow dial always the hottest point, the screen and viewfinder self-lit, a violet Siri pulse and a cool flat silver layer for the software  palette=A blue-hour photo studio: indigo sweep #232A5C to #3A4A8C, a poured concrete plinth #CFC8BC rimmed #A89F92, DialPhone graphite #2E3036 with brushed aluminium #8C9099 and a #12141A screen, knurled bone dials #EDE7DA, DIAL YELLOW #FFC531 kept to the exposure dial and the person's choice, a neutral silver #AEB4C2 processing layer, a small lavender #B7A6F0 Siri badge, tan skin #E2A67E in a rust parka cuff #9A4A2C with cream trim #EFE6D2, indigo-night shadow #10132B; the night map in tundra moss #6E7F4E and river silver #C9D3DA  metaphor=round dials rising out of a flat slab of glass, the person's choices standing up over the automatic layer that stays underneath
+  diverges from last 2: 2026-12-23→9/9 axes differ; 2026-12-22→8/9 axes differ
+  beats: 28   signature: {'pov': 'exploded-diagram', 'layout': 'centered-hero-lowerthird', 'motion_vector': 'assemble-build'}
+  shots: 8 across 8 distinct compositions (each cut moves to a different world, not a zoom)

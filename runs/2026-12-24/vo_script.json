@@ -1,0 +1,86 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "One of seventeen App Store Award winners hands the photo back to your thumb.",
+      "claims": [
+        "c3",
+        "c1"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "Its co-founder Andy Allen grew up in Bethel, K Y U K reports.",
+      "claims": [
+        "c4"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "It's (Not Boring) Camera, Apple's iPhone App of the Year.",
+      "claims": [
+        "c1"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "Switch to manual and the dials rise.",
+      "claims": [
+        "c9"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "Exposure, shutter, ISO, white balance and focus, each one under your thumb.",
+      "claims": [
+        "c9"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "The maker's listing promises No AI or over-processed photos.",
+      "claims": [
+        "c7"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "But Siri can still open it and shoot.",
+      "claims": [
+        "c8"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "At two x or eight x zoom, a release note says it uses Apple's own Basic processing for now.",
+      "claims": [
+        "c17"
+      ]
+    },
+    {
+      "idx": 8,
+      "text": "It doesn't ban AI. It moves who decides.",
+      "claims": [
+        "c9",
+        "c8",
+        "c17"
+      ]
+    },
+    {
+      "idx": 9,
+      "text": "The dial's back under your thumb.",
+      "claims": [
+        "c9"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "One of seventeen": "1 of 17",
+    "K Y U K": "KYUK",
+    "two x": "2x",
+    "eight x": "8x"
+  },
+  "caption_quotes": [
+    "No AI or over-processed photos."
+  ]
+}

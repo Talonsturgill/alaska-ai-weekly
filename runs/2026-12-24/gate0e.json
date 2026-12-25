@@ -1,0 +1,11 @@
+{"ship": true,
+ "retelling": "(Not Boring) Camera won Apple's iPhone App of the Year, one of seventeen winners, because it gives control of the photo back to the user. Therefore in manual mode exposure, shutter, ISO, white balance and focus all sit under your thumb, and its listing promises no AI or over-processed photos. But Siri can still open it and take a shot, and at 2x or 8x zoom a release note says it falls back to Apple's Basic processing. Therefore it doesn't ban AI; it changes who decides, and the dial is back with the user.",
+ "actors": [
+  {"name": "(Not Boring) Camera", "established_as": "an iPhone camera app, Apple's iPhone App of the Year, one of seventeen Apple winners"},
+  {"name": "Andy Allen", "established_as": "co-founder of the app, grew up in Bethel"},
+  {"name": "KYUK", "established_as": "the source reporting the Bethel connection (implied to be a news outlet)"},
+  {"name": "Apple", "established_as": "gave the award; its Basic processing is the fallback at 2x and 8x zoom"},
+  {"name": "Siri", "established_as": "Apple's assistant, which can still open the app and shoot"}],
+ "question": "Does a camera app that promises 'No AI' actually keep AI out, or does it just hand the decisions back to the user?",
+ "lost_at": "",
+ "why": "I could rebuild the chain, the actors and the question without guessing. Two soft spots don't stop it shipping. Line 1 ('seventeen Apple winners') only makes sense once line 3 says what the award was, and line 17 makes the reader infer that 'Apple's Basic processing' is the kind of processing the listing disowns. Bethel and KYUK are never placed in Alaska or identified as a station, so a viewer from outside Alaska gets the local connection without its context."}

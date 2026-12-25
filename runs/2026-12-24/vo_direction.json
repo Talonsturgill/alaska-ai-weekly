@@ -1,0 +1,42 @@
+{
+  "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+  "notes": "Style: Warm, natural and conversational, curious rather than triumphant or sour, with a quiet half-smile. Open bright and forward on the award and the thumb, warm on Bethel, then let the five dials click past evenly, one beat each, never rushed. The turn at Siri and Apple's Basic processing is a calm, fair look, never a gotcha. Settle low and grounded on who decides, then land the last line warm and direct, a callback to the first. Say (Not Boring) Camera as Not Boring Camera with the parentheses silent, and read K Y U K as four letters. Pace: brisk and clear at about one hundred and seventy words a minute, about forty-three seconds, short breath at each period, no long pauses, vary the tone line to line.",
+  "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, curious rather than triumphant or sour, with a quiet half-smile. Open bright and forward on the award and the thumb, warm on Bethel, then let the five dials click past evenly, one beat each, never rushed. The turn at Siri and Apple's Basic processing is a calm, fair look, never a gotcha. Settle low and grounded on who decides, then land the last line warm and direct, a callback to the first. Say (Not Boring) Camera as Not Boring Camera with the parentheses silent, and read K Y U K as four letters.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+  "pronunciations": {
+    "(Not Boring) Camera": "Not Boring Camera, parentheses silent",
+    "Bethel": "BETH-ul"
+  },
+  "lines": [
+    {"idx": 0, "text": "One of seventeen App Store Award winners hands the photo back to your thumb.",
+     "intent": "hook", "emphasis": "thumb", "energy": 4, "tags": [], "pause_before": false,
+     "why": "Forward, bright lean so the hook lands by about 1.3 s; no tag inside line 1 so a Gate 0F edit can't strand one, and 'thumb' plants the callback for the button."},
+    {"idx": 1, "text": "Its co-founder Andy Allen grew up in Bethel, K Y U K reports.",
+     "intent": "setup", "emphasis": "Bethel", "energy": 3, "tags": [], "pause_before": false,
+     "why": "The Alaska stake, said warm and even with a small lift on Bethel; the attribution trails off light so it informs without stealing the beat."},
+    {"idx": 2, "text": "It's (Not Boring) Camera, Apple's iPhone App of the Year.",
+     "intent": "stat", "emphasis": "Year", "energy": 4, "tags": [], "pause_before": false,
+     "why": "Name and title as a clean reveal, a step brighter than line 2, letting 'App of the Year' land plainly without hype."},
+    {"idx": 3, "text": "Switch to manual and the dials rise.",
+     "intent": "setup", "emphasis": "manual", "energy": 2, "tags": [], "pause_before": false,
+     "why": "Drop the energy to an intimate, show-you-how register so the dial list that follows has room to build."},
+    {"idx": 4, "text": "Exposure, shutter, ISO, white balance and focus, each one under your thumb.",
+     "intent": "stat", "emphasis": "each", "energy": 3, "tags": [], "pause_before": false,
+     "why": "Five even, clicking beats matching the five on-screen dials, then 'each' gathers them; no tag so the commas set the rhythm."},
+    {"idx": 5, "text": "The maker's listing promises No AI or over-processed photos.",
+     "intent": "setup", "emphasis": "promises", "energy": 4, "tags": [], "pause_before": false,
+     "why": "Lift into the maker's own words, read as their pitch with a light quoting touch, so the claim is clearly attributed and not our voice."},
+    {"idx": 6, "text": "But Siri can still open it and shoot.",
+     "intent": "reveal", "emphasis": "still", "energy": 2, "tags": [], "pause_before": true,
+     "why": "The turn drops to calm and fair, a shift down from line 6, not a gotcha; the mix holds a breath before 'shoot', so no inline pause, just a clean onset."},
+    {"idx": 7, "text": "At two x or eight x zoom, a release note says it uses Apple's own Basic processing for now.",
+     "intent": "setup", "emphasis": "Basic", "energy": 3, "tags": [], "pause_before": false,
+     "why": "Even, matter-of-fact counterpoint with the zoom numbers landed cleanly and a soft give on 'for now'; untagged because line 8 may be re-worded."},
+    {"idx": 8, "text": "It doesn't ban AI. [short pause] It moves who decides.",
+     "intent": "stakes", "emphasis": "decides", "energy": 2, "tags": ["[short pause]"], "pause_before": false,
+     "why": "The one point, grounded and a touch slower; the pause sits mid-line after a period, on stable words, and 'who decides' gets a clean onset for the mix's breath."},
+    {"idx": 9, "text": "The dial's back under your thumb.",
+     "intent": "button", "emphasis": "back", "energy": 3, "tags": [], "pause_before": false,
+     "why": "Warm lift out of the stakes, a half-smile callback to line 1's thumb, landed clean and direct, not triumphant."}
+  ],
+  "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, curious rather than triumphant or sour, with a quiet half-smile. Open bright and forward on the award and the thumb, warm on Bethel, then let the five dials click past evenly, one beat each, never rushed. The turn at Siri and Apple's Basic processing is a calm, fair look, never a gotcha. Settle low and grounded on who decides, then land the last line warm and direct, a callback to the first. Say (Not Boring) Camera as Not Boring Camera with the parentheses silent, and read K Y U K as four letters.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nOne of seventeen App Store Award winners hands the photo back to your thumb.\nIts co-founder Andy Allen grew up in Bethel, K Y U K reports.\nIt's (Not Boring) Camera, Apple's iPhone App of the Year.\nSwitch to manual and the dials rise.\nExposure, shutter, ISO, white balance and focus, each one under your thumb.\nThe maker's listing promises No AI or over-processed photos.\nBut Siri can still open it and shoot.\nAt two x or eight x zoom, a release note says it uses Apple's own Basic processing for now.\nIt doesn't ban AI. [short pause] It moves who decides.\nThe dial's back under your thumb."
+}

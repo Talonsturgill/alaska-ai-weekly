@@ -1,0 +1,10 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "c4": "Line 2 'K Y U K reports' attributes the claim to KYUK, and 'grew up in Bethel' ties Alaska to his upbringing only, with no claim that the company is in Alaska.",
+  "c7": "Line 6 'The maker's listing promises' keeps the no-AI line as the maker's claim, and line 9 'It doesn't ban AI' backs that up. The script never says flatly that the app uses no AI."
+ },
+ "script_sha256": "36aac41faaed897a459c4c9ccd27c220d74785b48d5c499bb68fb621bc934b3c",
+ "claims_sha256": "6d153c32b5eeb987fd5f9fa953db85bd09a4e8a552016e46c1c99c8022f8129d"
+}
