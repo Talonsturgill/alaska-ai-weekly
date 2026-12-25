@@ -39,7 +39,19 @@ import {tones, Tones, ContactShadow} from './lighting';
  * extend the pencil along its own axis while the wrist rolls, so a held pen is never a statue. The work
  * point is still the tool tip at rest, so a caller places the pen's tip on its mark.
  *
- * Measured by scripts/hand_check.py on HandLook (src/HandLook.tsx).
+ * GRIP 'thumb' (machine pass 2026-12-24, queue held-figure-motion repeat 9): the thumb on a dial or a
+ * button. Ep1224 drew its own Thumb (a capsule with no hand behind it), and in S7 all three seats saw it
+ * "frozen for about 2 s while only the silver bar slides in (6.4%)": the dial it rested on had stopped,
+ * so the hand had nothing to do while an overlay moved. 'thumb' draws the whole hand holding the device
+ * from behind, the fingers wrapped round its far edge, and the thumb reaching the WORK POINT (the thumb
+ * pad at 0,0) by two-bone IK. `detent` (clicks a second, 0 = off) runs the dial cycle: the pad drags
+ * across, the detent clicks under it (press 1, the contact shadow darkens), and the thumb lifts and
+ * returns for the next one, with a small wrist roll on the drag. `thumbDetent` is exported so the caller
+ * turns its dial by exactly the clicks the thumb made: `angle = start + DEG * thumbDetent(f, rate).turns`.
+ * A held thumb on a live dial is then never a statue, whatever slides in above it.
+ *
+ * Measured by scripts/hand_check.py on HandLook (src/HandLook.tsx); grip 'thumb' by tests/hand_thumb.tsx
+ * and the ThumbLook stand.
  */
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -122,6 +134,31 @@ export function handHold(f: number, seed = 0, gain = 1, fps = 30) {
 }
 
 type V = [number, number];
+
+// grip 'thumb' rest geometry: the thumb pad's rest target in the hand's frame (the work point sits here),
+// the two thumb bones, and the detent cycle's drag across (px), click dig (px) and lift (px).
+export const THUMB = {tip: [-26, -122] as V, len: [40, 33] as V, sweep: 9, dig: 4, lift: 9, roll: 2.5};
+
+/**
+ * The dial cycle of grip 'thumb': `rate` clicks a second. Each click is a drag across (60 percent of the
+ * period, the dial turning with the pad), the click itself (press 1, 12 percent), then the thumb lifts
+ * and returns. `turns` counts clicks so far with the drag eased in, so a dial turned by
+ * DEG * turns moves only while the pad pushes it and lands on a detent at every click.
+ */
+export function thumbDetent(f: number, rate = 0, fps = 30, seed = 0) {
+  if (!(rate > 0)) return {turns: 0, drag: 0, press: 0, lift: 0, phase: 0};
+  const P = fps / rate;
+  const t = Math.max(0, f + seed * 3.1) / P;
+  const n = Math.floor(t), u = t - n;
+  if (u < 0.6) {
+    const v = smooth(u / 0.6);
+    return {turns: n + v, drag: -1 + 2 * v, press: 0, lift: 0, phase: u};
+  }
+  if (u < 0.72) return {turns: n + 1, drag: 1, press: 1, lift: 0, phase: u};
+  const v = smooth((u - 0.72) / 0.28);
+  return {turns: n + 1, drag: 1 - 2 * v, press: 0, lift: Math.sin(Math.PI * v), phase: u};
+}
+
 const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1]];
 const dir = (deg: number, len: number): V => [Math.cos(rad(deg)) * len, Math.sin(rad(deg)) * len];
 
@@ -155,9 +192,11 @@ export interface HandProps {
   strength?: number;
   /** 'tool' closes around children drawn tip-down at 0,0; 'point' extends the index to 0,0;
    *  'pinch' holds children (a pen, drawn tip-down at 0,0) in a thumb-index writing grip */
-  grip?: 'tool' | 'point' | 'pinch';
+  grip?: 'tool' | 'point' | 'pinch' | 'thumb';
   /** grip 'pinch' only: writing cycle gain 0..1 (finger flex along the pen and a wrist roll) */
   write?: number;
+  /** grip 'thumb' only: dial clicks a second (see thumbDetent), 0 = the thumb rests on its point */
+  detent?: number;
   /** resting finger curl 0..1 (tool grip default 0.8, point grip default 0.9 for the folded fingers) */
   curl?: number;
   /** extra press 0..1 a caller can drive directly (added to the cue envelope) */
@@ -229,8 +268,11 @@ export function pinchPose(f: number, write = 0, seed = 0, fps = 30) {
 export const Hand: React.FC<HandProps> = ({
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, grip = 'tool', curl, press = 0,
   gain = 1, seed = 0, skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300,
-  side = 1, shadow = true, children, write = 0,
+  side = 1, shadow = true, children, write = 0, detent = 0,
 }) => {
+  if (grip === 'thumb') {
+    return <ThumbHand {...{f, x, y, s, angle, cues, fps, strength, curl, press, gain, seed, skin, sleeve, cuff, ink, arm, side, shadow, detent}}>{children}</ThumbHand>;
+  }
   const act = handAction(f, cues, fps, strength);
   const hold = handHold(f, seed, act.phase >= 0 && act.phase <= 1 ? gain * 0.3 : gain, fps);
   const pr = clamp01(act.press + press);
@@ -388,6 +430,87 @@ export const Hand: React.FC<HandProps> = ({
             ))}
           </g>
           )}
+        </g>
+      </g>
+    </g>
+  );
+};
+
+/** grip 'thumb': the hand holds the device from behind and the thumb pad works the point at 0,0 */
+const ThumbHand: React.FC<Omit<HandProps, 'grip' | 'write'>> = ({
+  f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, curl, press = 0, gain = 1, seed = 0,
+  skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300, side = 1, shadow = true, detent = 0, children,
+}) => {
+  const act = handAction(f, cues, fps, strength * 0.5);
+  const hold = handHold(f, seed, act.phase >= 0 && act.phase <= 1 ? gain * 0.3 : gain, fps);
+  const dt = thumbDetent(f, detent, fps, seed);
+  const pr = clamp01(act.press + press + dt.press);
+  const tk = tones(skin);
+  const tSleeve = tones(sleeve);
+  const tCuff = tones(cuff || tSleeve.key);
+  const back: Tones = {key: tk.base, base: tk.core, core: tk.shade, shade: tk.shade};
+  const inkW = 4;
+  const baseCurl = curl ?? 0.95;
+  const tb: V = [12, -176];
+  // the thumb pad's target: the rest tip, dragged across, lifted off and dug in by the click and the cue
+  const target: V = [THUMB.tip[0] + THUMB.sweep * dt.drag,
+    THUMB.tip[1] - THUMB.lift * dt.lift + THUMB.dig * pr + Math.min(0, act.lift) * 0.4];
+  const [t1, t2] = ik2(tb, THUMB.len[0], THUMB.len[1], target, 1);
+  const tJ = add(tb, dir(t1, THUMB.len[0]));
+  const tip = add(tJ, dir(t2, THUMB.len[1]));
+  const wristDeg = act.wrist * 0.5 + hold.wrist * 0.6 + THUMB.roll * dt.drag;
+  const lift = hold.lift * 0.5;
+  const sq = pr * 0.03;
+  const W0: V = [WRIST[0] + 4, WRIST[1] + 4];
+  const ax = Math.sin(rad(28)), ay = -Math.cos(rad(28));
+  const nx = -ay, ny = ax;
+  const C0: V = [W0[0] + ax * 14, W0[1] + ay * 14];
+  const E: V = [W0[0] + ax * arm, W0[1] + ay * arm];
+  const q = (p: V, w: number): string => `${(p[0] + nx * w).toFixed(1)} ${(p[1] + ny * w).toFixed(1)}`;
+  const palm = `M ${tb[0] - 4} ${tb[1] - 6} C ${tb[0] + 6} ${WRIST[1] - 6} ${WRIST[0] + 34} ${WRIST[1] - 2} ${WRIST[0] + 40} ${WRIST[1] + 26}
+    C ${WRIST[0] + 50} -140 ${WRIST[0] + 46} -100 ${KNUCKLES[3][0] + 14} -78 C ${KNUCKLES[3][0] + 4} -70 ${KNUCKLES[3][0] - 10} -74 ${KNUCKLES[3][0] - 8} -86
+    L ${KNUCKLES[0][0] - 10} -156 C ${KNUCKLES[0][0] - 14} -166 ${tb[0] - 2} -168 ${tb[0] - 4} ${tb[1] - 6} Z`;
+  // the fingers wrap the device's far edge: tightly curled, their backs seen past the palm, rippling
+  const fingers = KNUCKLES.map((k, i) => {
+    const c = clamp01(baseCurl + act.curl * 0.5 + hold.ripple(i) * 1.4 + 0.06 * pr);
+    const a1 = 186 - 34 * c, a2 = a1 - (30 + 95 * c);
+    const j = add(k, dir(a1, L1[i]));
+    return {k, a1, a2, j, i};
+  });
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * side} ${s}) rotate(${angle})`} data-grip="thumb">
+      {children}
+      {shadow && <ContactShadow cx={0} cy={3} rx={14 + 8 * pr} ry={4 + 2 * pr} opacity={0.14 + 0.26 * pr - 0.1 * dt.lift} />}
+      <g transform={`translate(${(-THUMB.tip[0]).toFixed(2)} ${(-THUMB.tip[1] + lift).toFixed(2)})`}>
+        {arm > 0 && (
+          <g>
+            <path d={`M ${q(W0, -30)} L ${q(E, -40)} L ${q(E, 40)} L ${q(W0, 30)} Z`} fill={tk.core} stroke={ink} strokeWidth={inkW} strokeLinejoin="round" />
+            <path d={`M ${q(C0, -38)} L ${q(E, -50)} L ${q(E, 50)} L ${q(C0, 38)} Z`} fill={tSleeve.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
+            <path d={`M ${q([C0[0] + ax * 12, C0[1] + ay * 12], -26)} L ${q(E, -34)}`} stroke={tSleeve.key} strokeWidth={10} opacity={0.7} />
+            <path d={`M ${q([C0[0] + ax * 12, C0[1] + ay * 12], 26)} L ${q(E, 36)}`} stroke={tSleeve.shade} strokeWidth={12} opacity={0.8} />
+            <path d={`M ${q(C0, -42)} L ${q(C0, 42)} L ${q([C0[0] + ax * 20, C0[1] + ay * 20], 44)} L ${q([C0[0] + ax * 20, C0[1] + ay * 20], -44)} Z`}
+              fill={tCuff.base} stroke={ink} strokeWidth={inkW} strokeLinejoin="round" />
+          </g>
+        )}
+        <g transform={`rotate(${wristDeg.toFixed(2)} ${WRIST[0]} ${WRIST[1]})`}>
+          {fingers.slice().reverse().map((g) => (
+            <g key={`b${g.i}`}>
+              <Segment p={add(g.k, [4, 3])} deg={g.a1} len={L1[g.i] * 0.7} w={FW[g.i]} t={back} ink={ink} inkW={inkW - 1} crease={false} />
+              <Segment p={g.j} deg={g.a2} len={L2[g.i] * 0.8} w={FW[g.i] - 3} t={back} ink={ink} inkW={inkW - 1} />
+            </g>
+          ))}
+          <g transform={`translate(${WRIST[0]} ${WRIST[1]}) scale(${1 + sq} ${1 - sq}) translate(${-WRIST[0]} ${-WRIST[1]})`}>
+            <path d={palm} fill={tk.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
+            <path d={`M ${WRIST[0] + 30} ${WRIST[1] + 28} C ${WRIST[0] + 38} -140 ${WRIST[0] + 34} -104 ${KNUCKLES[3][0] + 8} -84`} stroke={tk.core} strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.85} />
+            <path d={`M ${tb[0] + 6} ${tb[1] - 4} C ${WRIST[0] + 4} ${WRIST[1] + 4} ${WRIST[0] + 22} ${WRIST[1] + 8} ${WRIST[0] + 28} ${WRIST[1] + 30}`} stroke={tk.key} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.9} />
+            {/* the thenar pad swells as the thumb pushes */}
+            <ellipse cx={tb[0] + 10} cy={tb[1] + 10} rx={16 + 3 * pr} ry={12} fill={tk.core} opacity={0.55} />
+          </g>
+          <g data-thumb-tip={`${tip[0].toFixed(2)} ${tip[1].toFixed(2)}`}>
+            <Segment p={tb} deg={t1} len={THUMB.len[0]} w={25} t={tk} ink={ink} inkW={inkW} crease={false} />
+            <Segment p={tJ} deg={t2} len={THUMB.len[1]} w={22} t={tk} ink={ink} inkW={inkW} nail />
+            <circle cx={tJ[0]} cy={tJ[1]} r={6} fill={tk.key} opacity={0.7} />
+          </g>
         </g>
       </g>
     </g>
