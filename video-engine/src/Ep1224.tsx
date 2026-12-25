@@ -500,6 +500,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
         {/* the person: a rust parka hood edge and a mittened hand, near, no face */}
         <g transform={`translate(0 ${4 * nod})`}>
           <path d="M -40 1920 L -40 820 C 60 720, 230 700, 330 800 C 380 860, 380 1000, 340 1100 L 300 1920 Z" fill={C.rust} stroke={INK} strokeWidth={6} />
+          <path d="M 250 790 C 330 840, 340 1000, 290 1110 C 250 1060, 240 900, 250 790 Z" fill="#2A1810" />
+          {[0, 1, 2].map((i) => <path key={i} d={`M ${40 + i * 60} ${900 + i * 40} C ${90 + i * 60} ${1000 + i * 30}, ${80 + i * 60} ${1200 + i * 20}, ${60 + i * 60} 1400`} stroke={C.rustD} strokeWidth={6} fill="none" opacity={0.7} />)}
           <path d="M 300 800 C 360 860, 360 1000, 320 1090" stroke={C.cream} strokeWidth={34} fill="none" strokeLinecap="round" />
           <path d="M 300 800 C 360 860, 360 1000, 320 1090" stroke={INK} strokeWidth={4} fill="none" />
           <path d="M 330 800 C 380 860, 384 1000, 344 1100" stroke="#FFD9A0" strokeWidth={4} fill="none" opacity={0.6 + 0.4 * flash} />
