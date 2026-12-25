@@ -17,115 +17,151 @@ OUT = ROOT / "out" / "dispatch"
 LINES = base.LINES
 
 W = lambda w, n=1: (w, n)
-PHONE = ("DIALPHONE, a tilted graphite phone with a brushed edge on a pale concrete plinth, its glass raising four knurled ivory dials and one yellow EXPOSURE dial "
-         "(faceless, software never gets a face)")
-THUMB = "the warm thumb in a teal-green parka cuff"
+PHONE = ("DIALPHONE, a tilted graphite phone with a brushed edge on a pale concrete plinth, a live dusk-riverbank viewfinder glowing on its screen under four knurled ivory dials "
+         "and one yellow EXPOSURE dial, a three-lens camera cluster on its top corner and a round shutter button below (faceless, software never gets a face)")
+THUMB = "the warm thumb in a rust parka cuff with cream fleece trim"
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "click", PHONE + ", already upright with its dials raised under the softbox",
   "gets its yellow EXPOSURE dial clicked one detent by " + THUMB + " the instant the film opens, a yellow click ring flashing round the dial while the headline sits burned in",
-  "eager", "YOUR THUMB TAKES BACK THE PHOTO", "the dial shivers on its detent and the screen preview brightens a notch", ""),
- (2, 0, W("seventeen"), "stamp", "a starburst badge with a yellow rim",
+  "eager", "YOUR THUMB TAKES BACK THE PHOTO", "the dial shivers on its detent and the viewfinder brightens a notch", ""),
+ (2, 0, W("seventeen"), "stamp", "a starburst badge with an ivory rim and a graphite keyline",
   "drops in above the phone's top right corner and bounces once, the thumb still resting on the yellow dial",
   "proud", "1 OF 17 WINNERS", "the phone rocks a hair on its plinth from the landing", ""),
+ (20, 0, W("hands"), "ratchet", THUMB,
+  "turns the yellow dial a second detent and the grey viewfinder develops into a clear picture of a dusk riverbank on the Kuskokwim",
+  "eager", "DUSK · KUSKOKWIM", "the screen glow climbs onto the thumb's nail", ""),
+ (21, 0, W("thumb"), "thump", THUMB,
+  "presses down on the yellow dial as the headline plate punches in a hair, the click ring flashing a second time",
+  "pleased", "YOUR THUMB TAKES BACK THE PHOTO", "the dial sinks and springs back on its detent", ""),
  (3, 1, 0.0, "whoosh", "the yellow click ring",
-  "flies off the dial and becomes the pulsing pin ring on Bethel on a night diorama of Alaska, tundra moss and the silver Kuskokwim under an indigo field, the camera dropping toward the pin",
-  "warm", "BETHEL · PER KYUK", "the pin pulses twice and settles", ""),
+  "flies off the dial and becomes the pin ring on Bethel on a night diorama of Alaska, tundra moss and the silver Kuskokwim under an indigo field, cooling from yellow to yellow-white as it lands while the camera drops toward it",
+  "warm", "BETHEL · ALASKA", "the pin pulses twice and settles", ""),
  (4, 1, W("Allen"), "pop", "a neutral Character rig stand-in for Andy Allen with a boxed name label",
-  "rises up beside the Bethel pin and gives one small steady wave, no gag, while a KYUK credit card slides in under his name box",
-  "steady", "ANDY ALLEN · CO-FOUNDER · RAISED IN BETHEL · PER KYUK", "the name box settles and the pin glow warms his side", ""),
- (5, 2, 0.0, "slide", "the Bethel pin ring",
-  "irises the camera back out into the studio, where the same ring is now the rim of a plinth spotlight, DialPhone standing proud in it as a name plate slides onto the plinth face",
-  "proud", "(NOT BORING) CAMERA", "the phone's brushed edge catches the rim light", ""),
- (6, 2, W("Year"), "thunk", "an award badge",
-  "stamps onto the concrete plinth beside the name plate, and the phone hops on one corner and settles",
-  "delighted", "IPHONE APP OF THE YEAR · 2026", "a little puff of concrete dust drifts off the plinth", ""),
- (7, 3, 0.0, "flip", "a MANUAL toggle on DialPhone's glass, seen top-down",
-  "flips over, the glass splits along clean seams and five dials rise off it in depth with a staggered spring, each casting its own contact shadow as its label plate snaps on",
-  "wonder", "MANUAL · EXPOSURE · SHUTTER · ISO · WHITE BALANCE · FOCUS", "the last dial, FOCUS, rises a beat late and blurry, then snaps sharp", ""),
- (8, 4, W("Exposure"), "shimmer", "the yellow EXPOSURE dial",
-  "clicks two detents under the thumb and the viewfinder preview below the dials, a dusk riverbank on the Kuskokwim, brightens from murk to clear",
+  "rises up beside the Bethel pin, then turns toward the silver Kuskokwim, and the camera starts riding the river line west, no gag",
+  "steady", "ANDY ALLEN · CO-FOUNDER · RAISED IN BETHEL", "the pin glow warms his side as he turns", ""),
+ (22, 1, W("reports"), "paper", "a KYUK credit card",
+  "slides in under Allen's name box as the camera rides the river line, the pin ring still glowing behind",
+  "even", "PER KYUK · ALASKA PUBLIC MEDIA", "the card settles with a small bounce", ""),
+ (5, 2, 0.0, "ping", "the Bethel pin ring",
+  "carries off the river line and matches onto one tile in a blue-hour wall of 17 award tiles, sixteen of them dim, the one tile under the ring the only lit square",
+  "curious", "17 WINNERS", "the sixteen dim tiles hold still in a soft glow", ""),
+ (23, 2, W("Camera"), "swell", "the lit award tile",
+  "brightens and DialPhone rises inside it, dials up, as a name plate slides onto the tile's lower edge",
+  "proud", "(NOT BORING) CAMERA", "the neighbouring tiles catch a little spill from its glow", ""),
+ (6, 2, W("Year"), "thunk", "an ivory award stamp with a graphite keyline",
+  "stamps onto the lit tile beside the name plate, and the tile hops forward out of the wall and settles",
+  "delighted", "IPHONE APP OF THE YEAR · 2026", "a soft ring of dust puffs off the tile's edge", ""),
+ (7, 3, 0.0, "flip", "a MANUAL toggle on DialPhone's glass, seen from a high three-quarter about 40 degrees off vertical",
+  "flips over and the glass splits along clean seams, its top edge receding",
+  "wonder", "MANUAL", "the seams glint in the rim light", ""),
+ (24, 3, W("dials"), "swoosh", "five knurled dials labelled EXP, SHUTTER, ISO, WB and FOCUS",
+  "spring up out of the split glass in a staggered row above the viewfinder, each knurled side wall showing as it rises and each casting its own contact shadow",
+  "wonder", "EXP · SHUTTER · ISO · WB · FOCUS", "the FOCUS dial rises a beat late and blurry, then snaps sharp", ""),
+ (8, 4, W("Exposure"), "shimmer", "the yellow EXP dial",
+  "clicks two detents under the thumb and the dusk riverbank in the viewfinder below brightens from murk to clear",
   "pleased", "EXPOSURE", "the thumb's nail catches the brighter screen glow", ""),
  (9, 4, W("shutter"), "snap", "the SHUTTER dial",
-  "clicks and a gull crossing the preview freezes dead mid-flap, one wing up and one eye wide and startled, hanging in the air",
+  "clicks and a gull crossing the viewfinder freezes dead mid-flap, one wing up and one eye wide and startled",
   "startled", "SHUTTER", "the frozen gull's eye darts sideways while its wings stay locked", ""),
- (10, 4, W("white"), "swish", "the WHITE BALANCE dial",
-  "sweeps and repaints the whole preview from cold blue to amber, a fine ISO grain fizzing in as it passes, then the FOCUS dial racks the riverbank soft and the frozen gull razor sharp",
-  "delighted", "ISO · WHITE BALANCE · FOCUS", "the gull blinks once, still frozen", ""),
- (11, 4, W("thumb"), "tear", THUMB,
-  "spins the yellow dial with a flourish and a little AUTO sticker on the shutter button peels itself off, curls up and settles in the corner like a sleeping cat",
-  "proud", "EACH ONE UNDER YOUR THUMB", "the curled sticker gives one sleepy twitch", ""),
- (12, 5, 0.0, "thud", "an APP STORE LISTING card in paper white",
-  "lands with a slap on the plinth beside the phone, unrolls and types the maker's line in straight quote marks, then a small ink claim chip clips onto its corner",
-  "earnest", "\"NO AI OR OVER-PROCESSED PHOTOS.\" · APP STORE LISTING · THE MAKER'S CLAIM", "the card's bottom edge curls and flattens", ""),
- (13, 6, 0.0, "hum", "a small pale violet SIRI · VOICE CAPTURE badge at DialPhone's side edge",
-  "glows on and a soft voice ripple rolls out across the dials while the thumb hovers mid-reach toward the shutter",
-  "curious", "SIRI · VOICE CAPTURE", "the dials tremble in the ripple and the thumb pauses",
-  "rehook: the shutter is about to fire without the thumb"),
+ (10, 4, W("ISO"), "sizzle", "the ISO dial",
+  "clicks and a fine grain fizzes into the viewfinder over the frozen gull",
+  "curious", "ISO", "the grain settles into a fine even texture", ""),
+ (25, 4, W("balance"), "bloom", "the WB dial",
+  "sweeps and repaints the whole viewfinder from cold blue to amber",
+  "delighted", "WHITE BALANCE", "the gull blinks once, still frozen", ""),
+ (26, 4, W("focus"), "whirr", "the FOCUS dial",
+  "racks the riverbank soft and the frozen gull razor sharp",
+  "pleased", "FOCUS", "the far bank melts into soft amber", ""),
+ (11, 4, W("thumb"), "creak", THUMB,
+  "spins the yellow dial with a flourish and the round shutter button flips over from its AUTO face to its MANUAL face, AUTO still printed on the back as it turns",
+  "proud", "EACH ONE UNDER YOUR THUMB", "the button wobbles once on its hinge and settles on MANUAL", ""),
+ (12, 5, 0.0, "thud", "a full-frame App Store listing page in paper white",
+  "lands and fills the frame, its feature row carrying a small pale violet SIRI · VOICE CAPTURE chip beside the app's DialPhone icon",
+  "earnest", "THE MAKER'S LISTING · SIRI · VOICE CAPTURE", "the page's bottom edge curls and flattens", ""),
+ (27, 5, W("No"), "type", "the maker's line on the listing page",
+  "types out in large graphite letters in straight quote marks, the violet Siri chip still in the same frame, then a small ink claim chip clips onto the quote's corner",
+  "earnest", "\"NO AI OR OVER-PROCESSED PHOTOS.\" · APP STORE LISTING · THE MAKER'S CLAIM", "the claim chip swings once and hangs still", ""),
+ (13, 6, 0.0, "riser", "the person, seen from their own side on the dusk Kuskokwim bank, a rust parka hood edge and a mittened hand in the foreground",
+  "lifts the mittened hand away from DialPhone, propped on a small tripod a few steps off, by choice, and speaks, a pale violet voice ripple rolling from the hood toward the phone as its small SIRI badge glows",
+  "curious", "SIRI · VOICE CAPTURE", "the ripple crosses the dusk air and the phone's edge glows violet",
+  "rehook: the person is about to take the photo without touching the phone"),
+ (28, 6, W("open"), "glass", "DialPhone's dark glass on the tripod",
+  "wakes as the ripple reaches it and the app opens with its dials raised, the person's mitten still lowered at their side",
+  "curious", "OPENS BY VOICE", "the dials rise a hair as the screen lights", ""),
  (14, 6, W("shoot"), "clack", "DialPhone's shutter",
-  "fires on its own in a white flash, and the thumb, caught mid-reach, flinches and slowly pulls back as the preview freezes into a taken photo",
-  "startled", "OPENS AND SHOOTS BY VOICE", "the thumb curls back an inch and hangs there, unsure", ""),
- (15, 7, W("two"), "ratchet", "a zoom ring under the dials, seen in a side cutaway of the stack",
-  "clicks from 1x to 2x and on to 8x, and on 8x a flat neutral silver APPLE PROCESSING layer slides in beneath the dials, with no face and no menace",
-  "matter-of-fact", "2X · 8X · APPLE PROCESSING", "the dials ride up a hair as the layer slides under them", ""),
+  "fires on the person's spoken word in a white flash, and the viewfinder freezes into the riverbank photo they asked for while the hood tips in a small nod",
+  "pleased", "SHOOTS BY VOICE", "the person's mitten gives a small satisfied clench", ""),
+ (15, 7, W("eight"), "ratchet", "a zoom ring under the dials, seen in a side cutaway of the stack back in the studio",
+  "clicks from 1x to 2x and on to 8x, and the viewfinder above zooms in until the gull fills it",
+  "matter-of-fact", "2X · 8X ZOOM", "the dials ride a hair as the ring settles", ""),
  (16, 7, W("note"), "pin", "a RELEASE NOTE tag",
-  "pins to the silver layer's edge while the dials on top keep turning under the thumb, both just sitting there in the stack",
-  "even", "RELEASE NOTE · BASIC AT 2X AND 8X", "the thumb gives the yellow dial one calm turn on top of the layer", ""),
- (17, 8, 0.15, "hum", "the whole DialPhone stack",
-  "explodes apart in depth as the camera pulls back wide, the silver APPLE PROCESSING layer underneath, the violet SIRI badge beside, the five dials on top and the thumb over the yellow one",
+  "pins to the side of the stack beside the zoom ring",
+  "even", "RELEASE NOTE · BASIC AT 2X AND 8X", "the tag sways once and hangs still", ""),
+ (29, 7, W("Basic"), "slide", "a flat neutral silver APPLE PROCESSING layer",
+  "slides in beneath the dials with no face and no menace, a calm silver scan line passes through the zoomed gull, and the thumb's next turn of the yellow dial still brightens it on top, both working at once",
+  "even", "APPLE PROCESSING", "the dials ride up a hair as the layer slides under them", ""),
+ (17, 8, 0.15, "whoosh", "the whole DialPhone stack",
+  "explodes apart in depth with an air release and three staggered layer clacks as the camera pulls back wide, the silver APPLE PROCESSING layer underneath, the violet SIRI badge beside, the five dials on top and the thumb over the yellow one",
   "curious", "APPLE PROCESSING · SIRI · YOUR DIALS", "every layer stays lit and the thumb hovers over the yellow dial", ""),
- (19, 8, W("decides"), "chime", "a yellow ring",
-  "lights round the one dial under the thumb, the only thing that brightens, while the silver layer and the violet badge stay lit and in place",
+ (19, 8, W("who"), "chime", "a yellow ring",
+  "lights round the one dial under the thumb after a held breath of silence, the only thing that brightens, while the silver layer and the violet badge stay lit and in place",
   "settled", "WHO DECIDES", "the thumb lowers toward the ringed dial", ""),
- (18, 9, 0.0, "click", "the exploded stack",
-  "folds back into DialPhone on its plinth and the thumb settles onto the yellow dial and clicks it, the exact frame-1 picture, held after the last word",
+ (30, 9, 0.0, "fold", "the exploded stack",
+  "starts folding back toward the plinth, layer by layer, and seats into DialPhone on the last word",
+  "settled", "YOUR DIALS", "the plinth's contact shadow tightens as the stack seats", ""),
+ (18, 9, 0.0, "click", "the thumb on the yellow dial",
+  "clicks it with the exact frame-1 click ring, and the viewfinder under the dials shows the riverbank photo the person took, the gull sharp in amber, held after the last word",
   "eager", "YOUR THUMB TAKES BACK THE PHOTO", "the yellow click ring flashes as it did in frame 1", ""),
 ]
 
 PLATE_AT = {i: "lower-third" for i in range(1, 40)}
-PLATE_AT.update({1: "on-object", 2: "on-object", 6: "on-object", 7: "on-object", 12: "on-object", 13: "on-object", 15: "on-object", 16: "on-object", 18: "on-object", 19: "on-object"})
-CLAIM_MAP = {1: ["c9"], 2: ["c3"], 3: ["c4"], 4: ["c4"], 5: ["c1"], 6: ["c1"], 7: ["c9"], 8: ["c9"], 9: ["c9"], 10: ["c9"], 11: ["c9"],
-             12: ["c7"], 13: ["c8"], 14: ["c8"], 15: ["c17"], 16: ["c17"], 17: ["c17", "c8", "c9"], 19: ["c9"], 18: ["c9"]}
+PLATE_AT.update({1: "on-object", 2: "on-object", 6: "on-object", 7: "on-object", 12: "on-object", 13: "on-object", 15: "on-object", 16: "on-object", 18: "on-object", 19: "on-object",
+                 20: "on-object", 21: "on-object", 30: "on-object", 23: "on-object", 24: "on-object", 27: "on-object", 28: "on-object", 29: "on-object", 5: "on-object"})
+CLAIM_MAP = {1: ["c9"], 2: ["c3"], 20: ["narration"], 21: ["c9"], 3: ["c4"], 4: ["c4"], 22: ["c4"], 5: ["c3"], 23: ["c1"], 6: ["c1"],
+             7: ["c9"], 24: ["c9"], 8: ["c9"], 9: ["c9"], 10: ["c9"], 25: ["c9"], 26: ["c9"], 11: ["c9"],
+             12: ["c7", "c8"], 27: ["c7", "c8"], 13: ["c8"], 28: ["c8"], 14: ["c8"], 15: ["c17"], 16: ["c17"], 29: ["c17"],
+             17: ["c17", "c8", "c9"], 19: ["c9"], 30: ["c9"], 18: ["c9"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
  (1, 0, "subject-portrait", "medium", "low", "studio-plinth-phone", "eye-level-immersive", "centered-hero-lowerthird", "assemble-build", "instrument-as-subject", "", "", "Thumb on the dial",
-  "DialPhone on a concrete plinth in a blue-hour studio, its yellow EXPOSURE dial clicked by a warm thumb under the burned-in headline, and the 1 OF 17 WINNERS badge drops in"),
+  "DialPhone on a concrete plinth in a blue-hour studio, a riverbank viewfinder on its screen, a lens cluster and a shutter button, its yellow EXPOSURE dial clicked by a warm thumb under the burned-in headline, the 1 OF 17 WINNERS badge drops in, the viewfinder develops and the thumb presses again"),
  (2, 1, "map-territory", "extreme-wide", "overhead", "alaska-night-diorama", "top-down-map", "map-territory", "push-in-only", "landscape-as-subject", "graphic-match", "match", "Raised in Bethel",
-  "The yellow click ring becomes the Bethel pin on a night diorama of Alaska, and a neutral stand-in for Andy Allen rises beside it with his name box and the KYUK credit"),
- (3, 2, "wide-establish", "wide", "eye", "studio-sweep-award", "eye-level-immersive", "single-object-void", "vertical-descent", "instrument-as-subject", "carried-element", "carry", "App of the Year",
-  "The pin ring irises back into the studio as the plinth spotlight, the (NOT BORING) CAMERA name plate slides on and the IPHONE APP OF THE YEAR · 2026 badge stamps down"),
- (4, 3, "macro-closeup", "close", "overhead", "phone-glass-dials", "exploded-diagram", "stacked-layers", "assemble-build", "instrument-as-subject", "push-in", "build", "The dials rise",
-  "The signature: top-down on the glass, MANUAL flips, five dials rise in depth, each changes the dusk riverbank preview (brighter, a gull frozen mid-flap, blue to amber, focus racked), and the thumb spins yellow as the AUTO sticker peels off"),
- (5, 5, "push-detail", "insert", "eye", "listing-card", "instrument-screen", "single-object-void", "scroll-data", "data-as-subject", "mask-wipe", "travel", "The maker's line",
-  "A paper-white APP STORE LISTING card unrolls and types \"No AI or over-processed photos.\" in straight quotes, and a THE MAKER'S CLAIM chip clips on"),
- (6, 6, "alt-vantage", "close", "low", "phone-side-edge", "eye-level-immersive", "centered-hero-lowerthird", "radial-emanate", "instrument-as-subject", "hard-cut", "carry", "Siri shoots",
-  "Low on the phone's edge: the violet SIRI badge glows, a voice ripple crosses the dials and the shutter fires on its own as the thumb flinches and pulls back"),
+  "The yellow click ring becomes the Bethel pin on a night diorama of Alaska, a neutral stand-in for Andy Allen rises beside it and turns toward the Kuskokwim, the camera rides the river line and the KYUK credit slides in"),
+ (3, 2, "wide-establish", "wide", "eye", "award-tile-wall", "eye-level-immersive", "grid-modular", "vertical-descent", "multiplicity-swarm", "carried-element", "carry", "App of the Year",
+  "The pin ring matches onto one tile in a wall of 17 award tiles, sixteen dim, the tile lights with DialPhone and the (NOT BORING) CAMERA plate, and the IPHONE APP OF THE YEAR · 2026 stamp lands on it"),
+ (4, 3, "macro-closeup", "close", "high", "phone-glass-dials", "exploded-diagram", "stacked-layers", "assemble-build", "instrument-as-subject", "push-in", "build", "The dials rise",
+  "The signature: a high three-quarter on the glass, MANUAL flips, five dials rise in depth, each changes the dusk riverbank viewfinder on its own word (brighter, a gull frozen mid-flap, grain, blue to amber, focus racked), and the thumb spins yellow as the shutter button flips AUTO to MANUAL"),
+ (5, 5, "data-panel", "insert", "eye", "listing-page-fullframe", "instrument-screen", "single-object-void", "scroll-data", "data-as-subject", "mask-wipe", "travel", "The maker's line",
+  "A full-frame paper-white App Store listing page with a small violet SIRI · VOICE CAPTURE chip in its feature row types \"No AI or over-processed photos.\" in straight quotes, the Siri chip in the same frame, and a THE MAKER'S CLAIM chip clips on"),
+ (6, 6, "alt-vantage", "medium", "eye", "riverbank-person-side", "eye-level-immersive", "fullbleed-split", "radial-emanate", "instrument-as-subject", "hard-cut", "carry", "Siri shoots",
+  "From the person's side on the dusk riverbank: a rust hood edge and a mitten lift away from DialPhone on its tripod by choice, a violet voice ripple rolls from the person, the app opens and the shutter fires on the spoken word"),
  (7, 7, "two-up", "medium", "eye", "stack-side-cutaway", "cross-section-cutaway", "fullbleed-split", "horizontal-traverse", "structure-as-subject", "match-action", "travel", "Basic at 2x and 8x",
-  "A side cutaway of the stack: the zoom ring clicks 2x then 8x, a neutral silver APPLE PROCESSING layer slides in under the dials, a RELEASE NOTE tag pins on, and the dials keep turning on top"),
+  "A side cutaway of the stack: the zoom ring clicks 2x then 8x and the viewfinder zooms till the gull fills it, a RELEASE NOTE tag pins on, a neutral silver APPLE PROCESSING layer slides under the dials and scans the gull, and the thumb's turn still brightens it"),
  (8, 8, "wide-establish", "wide", "high", "exploded-stack-studio", "exploded-diagram", "stacked-layers", "push-in-only", "structure-as-subject", "pull-out", "build", "Who decides",
-  "Pull back wide on the exploded stack, processing under, Siri beside, dials on top, a yellow ring on the thumb's dial, then the stack folds back to the frame-1 picture as the thumb clicks yellow"),
+  "Pull back wide on the exploded stack, processing under, Siri beside, dials on top, a held silence and a yellow ring on the thumb's dial, then the stack folds back and the thumb clicks yellow over the photo the person took"),
 ]
 
-AMBIENT = {1: "studio room tone and a soft softbox hum", 2: "a faint night wind over the tundra and the river", 3: "studio room tone",
-           4: "studio room tone and faint river water in the preview", 5: "studio room tone and a paper hush", 6: "studio room tone",
+AMBIENT = {1: "studio room tone and a soft softbox hum", 2: "a faint night wind over the tundra and the river", 3: "a quiet gallery room tone",
+           4: "studio room tone and faint river water in the preview", 5: "studio room tone and a paper hush", 6: "a soft dusk wind over the river and the water's edge",
            7: "studio room tone and a low lens motor hum", 8: "studio room tone"}
 CENTER = {1: "the yellow dial at x540 y900, the phone x380 to 700 y760 to 1180, headline y450 to 600, badge x760 to 1000 y620 to 760",
           2: "the Bethel pin at x400 y900 on the diorama, Allen's stand-in at x620 y880",
-          3: "the phone on the plinth at x540 y900, the badge at x760 y1080 on the plinth face",
-          4: "the dial row across x200 to 880 y760 to 900, the viewfinder preview x260 to 820 y960 to 1300",
-          5: "the listing card x140 to 940 y600 to 1100",
-          6: "the phone edge and the shutter at x540 y880, the Siri badge at x700 y820",
+          3: "the lit tile at x540 y880 in a 17-tile wall across x120 to 960 y560 to 1240, the stamp at x700 y1000 on the tile",
+          4: "the dial row across x170 to 910 y760 to 900 on a high three-quarter, the yellow EXP dial 160 px across, the viewfinder x260 to 820 y960 to 1300",
+          5: "the listing page full frame, the quote x140 to 940 y700 to 1000, the Siri chip at x720 y1120 in the feature row",
+          6: "the hood edge and mitten x60 to 380 y700 to 1300, DialPhone on its tripod at x680 y880, the Siri badge at x760 y820",
           7: "the stack cutaway across x180 to 900 y760 to 1100, the zoom ring at x540 y1150",
           8: "the exploded stack x260 to 820 y560 to 1280, the yellow dial at x540 y900"}
 HERO = {
  1: ("DialPhone + five dials + the thumb + click ring + badge + plinth", "primary the yellow dial and thumb 55%, secondary the phone and dials 30%, tertiary the badge 15%"),
  2: ("Alaska diorama + Bethel pin + Allen stand-in with name box + KYUK credit", "primary the pin 45%, secondary Allen and his name box 40%, tertiary the river 15%"),
- 3: ("plinth + DialPhone + name plate + award badge", "primary the badge stamp 50%, secondary the phone 35%, tertiary the plinth dust 15%"),
- 4: ("glass seams + five rising dials + viewfinder preview + gull + AUTO sticker + thumb", "primary the dials 45%, secondary the preview and gull 35%, tertiary the sticker 20%"),
- 5: ("listing card + quote + claim chip", "primary the quote 65%, secondary the chip 20%, tertiary the phone edge 15%"),
- 6: ("phone edge + Siri badge + voice ripple + shutter flash + thumb", "primary the shutter and thumb 55%, secondary the Siri badge 30%, tertiary the ripple 15%"),
- 7: ("stack cutaway + zoom ring + silver processing layer + release note tag + dials", "primary the layer sliding 45%, secondary the dials turning 35%, tertiary the tag 20%"),
+ 3: ("17-tile award wall + the lit tile + DialPhone + name plate + award stamp", "primary the lit tile and stamp 50%, secondary DialPhone 30%, tertiary the sixteen dim tiles 20%"),
+ 4: ("glass seams + five rising dials + viewfinder preview + gull + AUTO/MANUAL shutter button + thumb", "primary the dials 45%, secondary the preview and gull 35%, tertiary the flipping button 20%"),
+ 5: ("full-frame listing page + quote + claim chip + Siri chip", "primary the quote 60%, secondary the Siri chip 25%, tertiary the claim chip 15%"),
+ 6: ("hood edge + mitten + voice ripple + DialPhone on a tripod + Siri badge + shutter flash", "primary the phone and flash 45%, secondary the person and ripple 40%, tertiary the river 15%"),
+ 7: ("stack cutaway + zoom ring + zoomed gull preview + silver processing layer + scan line + release note tag + dials", "primary the layer and scan 45%, secondary the dials turning 35%, tertiary the tag 20%"),
  8: ("exploded stack + processing layer + Siri badge + dials + thumb + yellow ring", "primary the yellow ring and thumb 45%, secondary the three layers 40%, tertiary the plinth 15%"),
 }
 PARTS = {1: 44, 2: 40, 3: 36, 4: 52, 5: 30, 6: 40, 7: 44, 8: 48}
@@ -134,7 +170,7 @@ CAMERA = {1: "craneDown", 2: "dollyThrough", 3: "riseWith", 4: "craneDown+dollyT
 
 PALETTE = ("A blue-hour photo studio: indigo sweep #232A5C to #3A4A8C, a poured concrete plinth #CFC8BC rimmed #A89F92, DialPhone graphite #2E3036 with "
            "brushed aluminium #8C9099 and a #12141A screen, knurled bone dials #EDE7DA, DIAL YELLOW #FFC531 kept to the exposure dial and the person's choice, "
-           "a neutral silver #AEB4C2 processing layer, a small lavender #B7A6F0 Siri badge, tan skin #E2A67E in a fir-teal parka cuff #2F6B5E, "
+           "a neutral silver #AEB4C2 processing layer, a small lavender #B7A6F0 Siri badge, tan skin #E2A67E in a rust parka cuff #9A4A2C with cream trim #EFE6D2, "
            "indigo-night shadow #10132B; the night map in tundra moss #6E7F4E and river silver #C9D3DA")
 
 
@@ -150,7 +186,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end + 2.0, 2),
         "fingerprint": {"pov": "exploded-diagram", "motion_vector": "assemble-build", "hero_treatment": "instrument-as-subject", "layout": "centered-hero-lowerthird",
                         "register": "a camera app's dials standing up out of a phone under a person's thumb, then a calm look at the software still underneath", "palette": PALETTE,
-                        "camera_strategy": "low front-on plinth portrait, an overhead night map dropped into, a wide studio rise, top-down on the glass as the dials rise, a flat card, a low edge close, a side cutaway, then a wide orbit pull-back that folds back to frame one",
+                        "camera_strategy": "low front-on plinth portrait, an overhead night map dropped into, an eye-level award-tile wall, a high three-quarter on the glass as the dials rise, a full-frame listing page, the person's side on a dusk riverbank, a side cutaway, then a wide orbit pull-back that folds back to frame one",
                         "light_story": "one warm softbox in a blue-hour studio, the yellow dial always the hottest point, the screen and viewfinder self-lit, a violet Siri pulse and a cool flat silver layer for the software",
                         "metaphor": "round dials rising out of a flat slab of glass, the person's choices standing up over the automatic layer that stays underneath"},
         "signature_shot": 4,
@@ -170,23 +206,27 @@ def BOARD_HEAD(b_at, end, ad, tr):
                  "headline": "YOUR THUMB TAKES BACK THE PHOTO", "name": "(Not Boring) Camera", "motion_by_s": 0.3,
                  "loopback": "The last beat folds the exploded stack back into DialPhone on its plinth and the thumb clicks the yellow dial with the same click ring, the frame-1 picture, so the loop reads as one motion."},
         "open_loop": {"plant_t": b_at(1), "pay_t": b_at(18), "plant_glow_s": 0.5, "plant_sfx": "click",
-                      "what": "The hook says the winner hands the photo back to your thumb, the middle shows each dial doing it, the rehook shows Siri can still shoot without the thumb, the turn shows Apple's processing still underneath, and the button puts the dial back under the thumb, the frame-1 click"},
+                      "what": "The hook says the winner hands the photo back to your thumb, the middle shows each dial doing it, the rehook shows the person can also shoot by voice through Siri, the turn shows Apple's processing still underneath, and the button puts the dial back under the thumb, the frame-1 click"},
         "throughline": {"object": "the yellow EXPOSURE dial and its click ring", "lands_in_button": "the thumb clicks the yellow dial with the same click ring as frame 1",
                         "states": [
                             {"at_s": b_at(1), "state": "T0 clicked by the thumb, the click ring flashes"},
                             {"at_s": b_at(3), "state": "T1 the click ring becomes the Bethel pin"},
-                            {"at_s": b_at(11), "state": "T2 spun by the thumb as the AUTO sticker peels off"},
-                            {"at_s": b_at(16), "state": "T3 still turning on top of the processing layer"},
+                            {"at_s": b_at(11), "state": "T2 spun by the thumb as the shutter button flips AUTO to MANUAL, AUTO still on its back"},
+                            {"at_s": b_at(29), "state": "T3 still brightening the zoomed gull on top of the processing layer"},
                             {"at_s": b_at(18), "state": "T4 clicked again, the frame-1 picture"}]},
         "reveals": [
             {"t": b_at(7), "type": "build-on", "what": "the glass splits and five dials rise off the phone in depth one after another, each with its label", "hold_s": 0.6},
             {"t": b_at(17), "type": "scale-pullback", "what": "the camera pulls back as the stack explodes apart, showing the processing layer under, Siri beside and the dials on top at once", "hold_s": 0.8}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 3, "offset": 0.0, "level": 1.05}, {"at_s": round(b_at(13) - 0.3, 3), "level": 0.5},
-            {"at_s": round(b_at(14), 3), "level": 1.1}, {"line": 7, "offset": 0.0, "level": 0.8}, {"line": 9, "offset": 0.0, "level": 1.0},
+            {"at_s": round(b_at(14) - 0.5, 3), "level": 0.9}, {"at_s": round(b_at(14) - 0.45, 3), "level": 0.0}, {"at_s": round(b_at(14) - 0.02, 3), "level": 0.0},
+            {"at_s": round(b_at(14), 3), "level": 1.1}, {"line": 7, "offset": 0.0, "level": 0.8},
+            {"at_s": round(b_at(19) - 0.5, 3), "level": 0.8}, {"at_s": round(b_at(19) - 0.42, 3), "level": 0.0}, {"at_s": round(b_at(19) - 0.02, 3), "level": 0.0},
+            {"at_s": round(b_at(19), 3), "level": 0.9}, {"line": 9, "offset": 0.0, "level": 1.0},
+            {"at_s": round(b_at(18) - 0.05, 3), "level": 1.0}, {"at_s": round(b_at(18) + 0.03, 3), "level": 0.5},
             {"from_end": 0.25, "level": 0.0}],
-            "build_steps": 3, "dip_at": round(b_at(13) - 0.3, 3), "riser_at": round(b_at(13), 3), "silence_at": round(b_at(14) - 0.25, 3),
-            "payoff_at": b_at(14), "button_pattern": "callback", "extra_dips": [], "ambience": ["room"]},
+            "build_steps": 3, "dip_at": round(b_at(13) - 0.3, 3), "riser_at": round(b_at(13), 3), "silence_at": round(b_at(14) - 0.45, 3),
+            "payoff_at": b_at(14), "button_pattern": "callback", "button_sfx": "the exact beat-1 click sample", "extra_dips": [], "ambience": ["room", "wind"]},
     }
 
 
@@ -194,17 +234,17 @@ def main():
     for k in ("B", "PLATE_AT", "CLAIM_MAP", "S", "AMBIENT", "CENTER", "HERO", "PARTS", "KICKS", "CAMERA", "PALETTE", "BOARD_HEAD", "LINES"):
         setattr(prev, k, globals()[k])
     cmd = sys.argv[1] if len(sys.argv) > 1 else "gen"
-    # The button lands 0.4 s after the last word ends and holds through the 2.0 s tail (as 12-23's Gate 0C round 2).
+    # The button lands 0.12 s after the last word ends and holds through the 2.0 s tail (12-24 Gate 0C round 1).
     starts, _ = base.line_starts()
     last = max(k for k in starts if k != "end")
     dur = max(starts["end"] - starts[last], 0.5)
     for i, row in enumerate(B):
         if row[0] == 18:
-            B[i] = (row[0], row[1], round(1 + 0.4 / dur, 4)) + row[3:]
+            B[i] = (row[0], row[1], round(1 + 0.12 / dur, 4)) + row[3:]
     board, real = prev.build()
     total = board["total_seconds"]
     for bt in board["beats"]:
-        if bt["draw"]["action"].startswith("folds back into DialPhone"):
+        if bt["draw"]["action"].startswith("clicks it with the exact frame-1"):
             bt["phrase"] = "thumb."
     lb, ls = board["beats"][-1], board["shots"][-1]
     lb["t"] = f"{lb['at_s']:.3f}-{total:.3f}"
