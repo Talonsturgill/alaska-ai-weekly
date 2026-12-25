@@ -129,6 +129,9 @@ step tally_spoken      0 python3 scripts/tally_spoken_check.py
 step plate_overlap     2 python3 scripts/plate_overlap_check.py
 step zoom_clip         2 python3 scripts/zoom_clip_check.py
 step caption_rows      2 python3 scripts/caption_render_check.py --rows-only
+# Machine pass 2026-12-24 (queue cue-before-cut): Ep1224's "At two x or eight x" came up 6.8 frames before
+# the S6 to S7 cut, over the riverbank (j1). Fails a cue starting 1 to 10 frames ahead of a cut it crosses.
+step cue_cut           2 python3 scripts/cue_cut_check.py
 step caption_spelling  2 python3 scripts/caption_spelling_check.py
 # Machine pass 2026-10-24, a repeat offender (10-20, 10-24). The 10-24 first cut spent 26 minutes
 # to fail preflight on two checks that read only source and props: a `72:00` colon in a board beat
