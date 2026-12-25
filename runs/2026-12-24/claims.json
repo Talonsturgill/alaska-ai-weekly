@@ -242,6 +242,23 @@
     "must_ship": false,
     "on_screen_verbatim": false
    }
+  },
+  {
+   "id": "c17",
+   "status": "verified-primary",
+   "spoken": "A release note says that at 2x and 8x zoom the app uses Apple's Basic processing instead of SuperRaw",
+   "on_screen": "RELEASE NOTE \u00b7 BASIC AT 2X AND 8X",
+   "source": "https://apps.apple.com/us/app/id6737783441",
+   "second_source": null,
+   "requires": [
+    "say a release note says it",
+    "the note says Basic is used temporarily, so never say it always does"
+   ],
+   "contract": {
+    "must_ship": true,
+    "on_screen_verbatim": false
+   },
+   "note": "Release note 1.45 on the App Store listing (validator skeptic_notes and all three angle analysts read it). Added at Phase 4.1 so the turn line cites an id."
   }
  ],
  "quotes": [
