@@ -1,0 +1,67 @@
+{
+  "total": 42.1,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "One of seventeen App Store Award winners hands the photo back to your thumb.",
+      "start": 0.0,
+      "end": 4.6
+    },
+    {
+      "idx": 1,
+      "text": "Its co-founder Andy Allen grew up in Bethel, K Y U K reports.",
+      "start": 5.26,
+      "end": 8.9
+    },
+    {
+      "idx": 2,
+      "text": "It's (Not Boring) Camera, Apple's iPhone App of the Year.",
+      "start": 9.6,
+      "end": 12.98
+    },
+    {
+      "idx": 3,
+      "text": "Switch to manual and the dials rise.",
+      "start": 13.56,
+      "end": 15.68
+    },
+    {
+      "idx": 4,
+      "text": "Exposure, shutter, ISO, white balance and focus, each one under your thumb.",
+      "start": 16.42,
+      "end": 22.2
+    },
+    {
+      "idx": 5,
+      "text": "The maker's listing promises No AI or over-processed photos.",
+      "start": 22.94,
+      "end": 26.7
+    },
+    {
+      "idx": 6,
+      "text": "But Siri can still open it and shoot.",
+      "start": 26.7,
+      "end": 29.48
+    },
+    {
+      "idx": 7,
+      "text": "At two x or eight x zoom, a release note says it uses Apple's own Basic processing for now.",
+      "start": 30.24,
+      "end": 35.74
+    },
+    {
+      "idx": 8,
+      "text": "It doesn't ban AI. It moves who decides.",
+      "start": 36.38,
+      "end": 39.88
+    },
+    {
+      "idx": 9,
+      "text": "The dial's back under your thumb.",
+      "start": 40.7,
+      "end": 42.1
+    }
+  ]
+}

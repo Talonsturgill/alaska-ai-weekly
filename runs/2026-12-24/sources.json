@@ -1,0 +1,74 @@
+{
+  "run_date": "2026-12-24",
+  "title": "Your Thumb Takes Back The Photo",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "App Store Awards 2026 (Apple Developer)",
+      "outlet": "Apple",
+      "credit": "APPLE",
+      "url": "https://developer.apple.com/app-store/app-store-awards/",
+      "claims": [
+        "c1",
+        "c2",
+        "c3",
+        "c15"
+      ],
+      "used_in_film": true
+    },
+    {
+      "id": "s2",
+      "title": "Bethel-raised developer wins Apple's iPhone App of the Year (December 22nd, 2026)",
+      "outlet": "KYUK (Alaska Public Media)",
+      "credit": "KYUK",
+      "url": "https://www.kyuk.org/alaska-state-news/2026-12-22/bethel-raised-developer-wins-apples-iphone-app-of-the-year",
+      "claims": [
+        "c4",
+        "c5",
+        "c14"
+      ],
+      "used_in_film": true
+    },
+    {
+      "id": "s3",
+      "title": "(Not Boring) Camera product page",
+      "outlet": "Not Boring Software",
+      "credit": "NOT BORING SOFTWARE",
+      "url": "https://notbor.ing/product/camera",
+      "claims": [
+        "c6",
+        "c9",
+        "c13"
+      ],
+      "used_in_film": true
+    },
+    {
+      "id": "s4",
+      "title": "(Not Boring) Camera App Store listing and release notes",
+      "outlet": "Apple App Store",
+      "credit": "APP STORE LISTING",
+      "url": "https://apps.apple.com/us/app/id6737783441",
+      "claims": [
+        "c7",
+        "c8",
+        "c10",
+        "c11",
+        "c12",
+        "c17",
+        "c18"
+      ],
+      "used_in_film": true
+    },
+    {
+      "id": "s5",
+      "title": "Apple announces 2026 iPhone App of the Year and more",
+      "outlet": "MacTrast",
+      "credit": "MACTRAST",
+      "url": "https://www.mactrast.com/2026/12/apple-announces-2026-iphone-app-of-the-year-and-more/",
+      "claims": [
+        "c16"
+      ],
+      "used_in_film": false
+    }
+  ]
+}

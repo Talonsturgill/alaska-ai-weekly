@@ -1,0 +1,287 @@
+{
+ "j1": {
+  "total": null,
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.0,
+    "reason": "Frame 1 opens mid-action: the thumb is already on the yellow EXP dial, the 1 OF 17 starburst stamps in at 0.58 s (action strip 48.9% changed) and the caption is number-first. It is still a product-on-plinth open with an award-statement hook rather than a pattern break, and the Siri rehook at 26.7 s is the only real turn."
+   },
+   "Illustration craft & detail": {
+    "score": 7.0,
+    "reason": "The phone, the knurled bone dials, the yellow EXP dial, the form-shaded hand and fleece cuff, the redrawn 8x gull (f036.4) and the oblique exploded stack (f038.3) are well finished. Uneven elsewhere: the S6 parka (f030.2) is a huge flat rust slab with plain stroke lines and no key or rim shading, so it lags the phone in the same frame. The Allen stand-in (f009.1) is small and plainer than the props, and the S5 listing page is mostly empty grey placeholder bars."
+   },
+   "Motion & animation craft": {
+    "score": 6.7,
+    "reason": "The dials-rise beat now pops solid dials in sequence from filled wells, with the button flipping AUTO to MANUAL (action strip at 14.21 s, 26.8%). The thumb travels to each dial, the ISO grain blooms, the stack explodes and refolds with depth (47.4% and 26.9%), and the S6 mitten lifts. Still held: the S7 zoom beat is a static hand over a static gull (16.1%, mostly drift), the processing-layer beat measures 6.4%, the S6 figure is a rigid slab whose only life is the mitten, and Allen's idle is 7.6% overall."
+   },
+   "Composition & staging": {
+    "score": 7.0,
+    "reason": "There is a clear hero in every frame, the KYUK plate is now inside the safe area (x about 190 to 770 at 9.1 s), and the lens cluster no longer collides with FOCUS. Still: the S6 hood eats the left third of the frame, the S5 listing leaves a navy band across the top sixth and an empty lower third, and the S8 forearm cuts diagonally across the stack and SIRI layer. The 1 OF 17 badge still overlaps the phone corner."
+   },
+   "Color & grade": {
+    "score": 7.0,
+    "reason": "Indigo field with one hot dial-yellow accent, a warm softbox and a dusk-mauve riverbank. Cohesive and motivated by blue hour, with the amber WB repaint as a real contrast beat. Still blue for most of the runtime, with a soft vignette as the only filmic finishing."
+   },
+   "Typography & captions": {
+    "score": 7.2,
+    "reason": "13 JetBrains-mono caption cues, legible muted at phone size and matching the VO, and the S5 plates are now all mono. Type is static plates throughout except the typed-out maker's line. The S4 top plate MANUAL duplicates the button's MANUAL (repeat_text)."
+   },
+   "Sound design & mix": {
+    "score": 7.0,
+    "reason": "I -13.83, TP -3.13 and speech priority all pass (18.0 dB margin). There are 29 motivated SFX in three tiers over three synthesized ambience layers, no dead-air gap, and the MacLeod credit is on the card. Music sits at a median -37 to -38 dB relative to the voice under speech, so the score all but vanishes under narration and the bed reads thin. LRA 15.2 is advisory only."
+   },
+   "VO\u2013illustration sync & entertainment": {
+    "score": 7.1,
+    "reason": "The thumb now lands on each dial as it is named, ISO grain hits on 'ISO', the button flips on 'manual', 'It moves who decides' lands on the exploded stack, and 'The dial's back' refolds it. The cue 'At 2x or 8x zoom,' (starts 30.24 s) shows over the riverbank for a few frames before the cut to S7, and the middle is still a run of dial close-ups. Watchable and tidy, not gripping."
+   },
+   "Accuracy & sourcing": {
+    "score": 8.5,
+    "reason": "Every claim is attributed: PER KYUK on the Bethel and Seattle plates, the maker's line in straight quotes as 'the maker's listing', and 'a release note says' for Apple Basic processing at 2x and 8x. The RAW DNG chip that had only a secondary source is gone. The honest turn (Siri, Apple processing) is even-handed, and the card names four sources."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 7.3,
+    "reason": "Bethel is correctly sited and attributed, the dusk Kuskokwim bank and fleece-trimmed parka read true, and there is no savior tone or Native iconography. The Alaska stake is still one map beat and one riverbank against a generic studio."
+   },
+   "Writing & post quality": {
+    "score": 8.0,
+    "reason": "Number-first opener, no dashes, no banned words, contractions throughout, and a clean two-beat turn ('It doesn't ban AI. It moves who decides.'). 'Its co-founder' still reads slightly abrupt after an app subject."
+   }
+  },
+  "concrete_defects": [
+   {
+    "timecode": "26.7-30.2",
+    "shot": "S6 (beats 20-22, riverbank)",
+    "what": "The parka body is a huge flat rust slab with plain dark stroke lines and no key, fill or rim shading, finished well below the phone and tripod in the same frame, and it covers the left third of the frame.",
+    "fix": "Shade the parka with a key-side highlight, a shadow-side core and a rim from the dusk sky, add quilting or seam cues, and cut its width by about 25% so the bank reads."
+   },
+   {
+    "timecode": "30.2-36.3",
+    "shot": "S7 (beats 23-24, zoom and processing layer)",
+    "what": "The hand and gull hold almost still. The zoom beat changes 16.1%, mostly drift, and the processing beat 6.4%. No click articulation shows on the zoom ring.",
+    "fix": "Have the thumb push and release the zoom ring with a 2-frame press, snap the 1X/2X/8X chip with overshoot, and give the gull a slow wing-beat cycle."
+   },
+   {
+    "timecode": "30.0-30.3",
+    "shot": "S6 to S7 cut",
+    "what": "The caption 'At 2x or 8x zoom,' appears over the riverbank a few frames before the cut to the studio zoom.",
+    "fix": "Move the S6 to S7 cut onto the cue start at 30.24 s, or delay the cue to the cut."
+   },
+   {
+    "timecode": "13.6-16.0",
+    "shot": "S4 (beat 10)",
+    "what": "The top plate MANUAL duplicates the button's MANUAL label (repeat_text).",
+    "fix": "Change the top plate to 'AUTO OFF' or drop it and let the button carry the word."
+   },
+   {
+    "timecode": "22.9-26.7",
+    "shot": "S5 (listing page)",
+    "what": "A navy band across the top sixth and an empty lower third of grey placeholder bars leave dead area round the quote.",
+    "fix": "Let the page fill the frame from the top and scale the quote and claim tag up into the lower third."
+   },
+   {
+    "timecode": "0-42",
+    "shot": "mix",
+    "what": "Music sits at a median -37 to -38 dB relative to the voice under speech, so the score effectively disappears whenever the VO plays.",
+    "fix": "Raise the music bed under speech to about -24 dB relative to the voice while keeping the 18 dB speech-priority margin on the stems."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "total": null,
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.5,
+    "reason": "Frame 1 is already moving: the thumb is on the yellow EXP dial, the headline is burned in, the 1 OF 17 badge stamps in at 0.58 s and the number opens the first caption. It is a clean in-medias-res open but not a scroll-stopper. The Siri rehook at about 27 s and the loop back to the frame-1 click hold attention well."
+   },
+   "Illustration craft & detail": {
+    "score": 7.5,
+    "reason": "Props are well finished: the thumb has a nail highlight, knuckle creases and a cuff with flecks, the dials are knurled with rim light, the phone has a brushed edge and the plinth has speckle texture (f002.0, f036.4). Characters lag the props. The riverbank parka hood is a large flat rust shape with a few stroke lines (f030.2), and the Andy Allen rig is tiny with minimal finish (f009.1)."
+   },
+   "Motion & animation craft": {
+    "score": 7.0,
+    "reason": "Eased dial clicks with highlight rings, the shutter flash, and the explode and fold-back (action strip 25 changed 47.4%) all read as real motion. Two held beats are close to frozen once the camera move is set aside. The riverbank figure barely moves: the mitten shifts but there is no breath or speaking gesture across strip 20. The Andy Allen rig changed 7.6% in its strip. In the Apple processing beat only the layer slides, and the hand stays rigid (6.4%)."
+   },
+   "Composition & staging": {
+    "score": 7.0,
+    "reason": "Focal hierarchy is clear and the hero sits mid-frame. In the studio frames, though, the top quarter is softbox and empty indigo and the bottom third is bare plinth below the caption (f036.4, f038.3, f042.3). In f014.1 the caption plate sits over the bottom of the viewfinder. The plinth geometry changes from frame to frame during the pull-back (strip 25, frames 2 to 4)."
+   },
+   "Color & grade": {
+    "score": 7.2,
+    "reason": "The blue-hour indigo has a stated reason and is held together by one yellow accent, the warm softbox, a lavender Siri and a moss-green map. Still, it is the brand's nearest-to-default blue and sits close to the periwinkle of 12-22. The finishing has vignette and glow but little grain or dither."
+   },
+   "Typography & captions": {
+    "score": 7.5,
+    "reason": "The 13 cues are legible at phone size in high-contrast plates and are built from forced-alignment timings. The system is almost entirely mono; I saw no Fraunces display moment. Kinetic type is limited to the listing quote typing out. Seven words repeat within shots (ANDY ALLEN shows twice on the map)."
+   },
+   "Sound design & mix": {
+    "score": 7.3,
+    "reason": "Measured I -13.83 LUFS and TP -3.13. Speech priority passes, with music about 37 to 38 dB under the voice. Nearly every beat has a motivated SFX (28 hits), there are room and wind ambience beds, and planned silences at 28.7 and 38.9 s. MacLeod is credited. The ambience is synthesised noise, and one gap at 18.44 s sits only 0.7 dB under the voice median."
+   },
+   "VO\u2013illustration sync & entertainment": {
+    "score": 7.6,
+    "reason": "Exposure, shutter, ISO, white balance and focus each get their own dial click and a visible change in the viewfinder (strips 12 to 16), and the Siri flash lands on the word. The turn line 'It doesn't ban AI. It moves who decides.' sits on the exploded stack. The middle movement is clever, but it is watchable rather than gripping."
+   },
+   "Accuracy & sourcing": {
+    "score": 8.0,
+    "reason": "Every load-bearing line maps to a claim: c1 the award, c3 the 17 winners, c4 KYUK on Bethel, c7 the quote attributed to the maker, c8 Siri, c9 the dials. The honest turn is present, with the release note's Basic processing at 2x and 8x shown and Seattle disclosed on screen. One exception: the '100% PRIVATE' chip on the listing page (f026.2) has no claim id in the claim map for beat 19."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 7.5,
+    "reason": "Bethel is attributed to KYUK, there is no savior tone, and the company is correctly placed in Seattle. The 'dusk Kuskokwim bank' has a dense spruce treeline (f030.2 and the viewfinders), but Bethel sits on open tundra, which reads slightly outsider to locals."
+   },
+   "Writing & post quality": {
+    "score": 7.8,
+    "reason": "The VO is tight and number-first, follows the house wording rules (no colons, dashes or em dashes; 'doesn't'; the maker's words in straight quotes) and lands a clean button. The post copy was not in this pack."
+   }
+  },
+  "concrete_defects": [
+   {
+    "timecode": "26.7-29.5",
+    "shot": "S6 the person seen from their own side",
+    "problem": "The held foreground figure has no idle life and no speaking gesture. The hood and mitten are close to static under the camera drift (2.9% once the camera is solved out), yet this is the beat where the person speaks to Siri.",
+    "fix": "Add a breath cycle on the hood and shoulder, a small mitten lift on the spoken word, and a puff of breath vapour at the hood opening timed to the Siri trigger."
+   },
+   {
+    "timecode": "5.3-9.1",
+    "shot": "S2 Andy Allen character rig on the night map",
+    "problem": "The rig is small, plainly finished and nearly static (7.6% changed). ANDY ALLEN appears twice, in the header and the name box.",
+    "fix": "Give the rig a weight shift and a wave, shade the parka with key and rim to match the props, and cut the duplicate name from either the header or the box."
+   },
+   {
+    "timecode": "32.2-36.3",
+    "shot": "S7 the APPLE PROCESSING layer slide-in",
+    "problem": "Only the silver layer moves (6.4% changed). The hand and dials hold rigid while the VO runs a long sentence.",
+    "fix": "Have the yellow dial keep turning a detent under the thumb while the layer seats, and let the viewfinder brighten one step to show the dials still work over the processing."
+   },
+   {
+    "timecode": "26.2 (24.1-26.7)",
+    "shot": "S5 App Store listing page",
+    "problem": "The '100% PRIVATE' chip has no claim id mapped to beat 19.",
+    "fix": "Map it to a sourced listing claim in claims.json, or replace it with a sourced feature, or remove it."
+   },
+   {
+    "timecode": "27-31 and the viewfinders throughout",
+    "shot": "S6 riverbank and the viewfinder scene",
+    "problem": "The dense spruce treeline does not match Bethel's open tundra on the Kuskokwim.",
+    "fix": "Use low willow and alder scrub and a flat tundra horizon in place of the spruce silhouettes."
+   },
+   {
+    "timecode": "36.9-39.3",
+    "shot": "S8 exploded stack pull-back",
+    "problem": "The plinth's proportions and box edges change between frames 2 and 4 of the action strip, and a lighter translucent rectangle shows behind the plinth (f038.3).",
+    "fix": "Lock the plinth geometry through the orbit and remove the stray backdrop plate."
+   },
+   {
+    "timecode": "13.6-16.0",
+    "shot": "S4 MANUAL toggle",
+    "problem": "The caption plate covers the bottom of the viewfinder, so the hero image is partly hidden.",
+    "fix": "Lift the phone or scale it down about 8% so the viewfinder clears the caption band."
+   },
+   {
+    "timecode": "30-44",
+    "shot": "S7 and S8 studio frames",
+    "problem": "The top quarter is empty indigo and the bottom third is bare plinth below the caption, a lot of dead area in 9:16.",
+    "fix": "Crane the camera down so the hero fills more of the frame, or move a source label or the release-note tag into the upper negative space."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "total": null,
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.5,
+    "reason": "f002.0: the number is in frame 1 (1 OF 17 badge plus caption) and the thumb is already on a shaded yellow dial, with a stamp SFX at 0.58 s. The Siri rehook at 26.7 s and the loop back to frame one are real. The 5.3 to 13.4 s map and award-tile stretch sags a little."
+   },
+   "Illustration craft & detail": {
+    "score": 7.4,
+    "reason": "The phone, the knurled dials, the hand with nail, knuckle creases and cuff, and the speckled concrete all carry key, fill and rim shading. Some surfaces lag behind. The person's hood at f030.2 is a flat rust slab with a black almond void and no form read. The plinth front faces at f038.3 are near-flat grey. The Andy Allen stand-in at f009.1 is small and finished more plainly than the props."
+   },
+   "Motion & animation craft": {
+    "score": 7.0,
+    "reason": "The filmstrips show eased dial clicks, a stamp impact, the stack exploding and refolding (47.4%), a mitten lift with Siri arcs, and the WB repaint. Two held beats are close to frozen. The stand-in at 6.41 s measures 7.6%, almost all camera drift, with no breath or weight shift. The thumb hand in the Apple-processing strip at 34.77 s measures 6.4% and is frozen while only the silver bar slides."
+   },
+   "Composition & staging": {
+    "score": 7.5,
+    "reason": "The hero reads in silhouette and the yellow dial is always the hottest point. The top quarter of most studio frames is dead indigo plus a softbox corner. At f018.1 the caption plate sits on top of the viewfinder and hand. At 9.1 s the stand-in stands in the interior, joined to the Bethel ring by a leader, so the pin and the person split the focus."
+   },
+   "Color & grade": {
+    "score": 7.2,
+    "reason": "The storyboard gives the indigo blue-hour sweep a reason (dusk Kuskokwim, studio), and a disciplined single #FFC531 accent holds it together. The dusk-riverbank violet shot is the best grade. Even so, it is a mostly blue field days after 12-22's periwinkle, with light grain and vignette finishing."
+   },
+   "Typography & captions": {
+    "score": 7.2,
+    "reason": "All 13 cues are legible at phone size and match the forced-alignment timings. The type system is almost all mono. The labels are redundant: an ISO header over an ISO dial tab (f018.1), IPHONE APP OF THE YEAR \u00b7 2026 shown twice in one frame (f013.1), and the ANDY ALLEN name plate repeated in the header (6.41 s strip). The listing quote typing out is the one kinetic-type moment."
+   },
+   "Sound design & mix": {
+    "score": 7.2,
+    "reason": "Measured I -13.83 LUFS and TP -3.13 dBTP, and speech priority passes at an 18 dB margin. There are 28 motivated SFX in three gain tiers, plus air, room tone and dusk-wind ambience, and no dead-air gaps. LRA is 15.2, which is wide. The 18.44 s gap sits only 0.7 dB under the voice (the ISO paper fizz rides at voice level). The MacLeod credit is present."
+   },
+   "VO-illustration sync & entertainment": {
+    "score": 7.5,
+    "reason": "Each dial clicks on its spoken word (shutter at 17.4 s freezes the gull, ISO at 18.03 s adds grain, WB at 19.09 s turns amber), and Siri fires on 'shoot'. It is watchable and clever, not gripping. The 36 to 40 s turn plays as a held diagram."
+   },
+   "Accuracy & sourcing": {
+    "score": 8.4,
+    "reason": "The claims map to c1, c3, c4, c7, c8 and c9. The maker's quote is attributed in straight quotes, Bethel carries 'KYUK reports', the frame says BASED IN SEATTLE, and the Basic-at-2x/8x release note and Siri form the honest turn. The map is marked ILLUSTRATION. The film never says 'today'."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 7.6,
+    "reason": "Bethel is placed correctly, the dusk Kuskokwim bank is a true Alaska picture, the parka and fur trim are generic rather than claimed Native iconography, there is no savior tone, and it never says the company is in Alaska. The Alaska stake is a single beat in line two."
+   },
+   "Writing & post quality": {
+    "score": 7.6,
+    "reason": "No dashes, colons or banned words on screen. The cue 'Its co-founder Andy Allen...' (5.26 s) uses 'Its' before the app has been named (9.6 s), so the antecedent is the generic '1 of 17 winners'. The close 'The dial's back under your thumb.' is a statement, not a question."
+   }
+  },
+  "concrete_defects": [
+   {
+    "timecode": "6.28-6.55 s",
+    "shot": "2 (beat 5, Andy Allen stand-in)",
+    "what": "The held figure has no idle life. 7.6% change, almost all camera drift, and the figure is small and plainer than the props.",
+    "fix": "Add a breath and weight-shift cycle plus a small head turn toward the Bethel ring, and scale the figure up about 1.4x with key and rim shading on the parka."
+   },
+   {
+    "timecode": "34.6-36.7 s",
+    "shot": "7 (beat 24, Apple processing layer)",
+    "what": "The thumb hand is frozen for about 2 s while only the silver bar slides in (6.4%). The layer animates as a progress bar, not a physical layer.",
+    "fix": "Keep the thumb turning the yellow dial a detent with viewfinder brightening during the slide, and give the silver layer a depth slide with settle and a contact shadow."
+   },
+   {
+    "timecode": "26.7-30.2 s",
+    "shot": "6 (person from their own side)",
+    "what": "The hood is a flat rust slab with a black almond void that reads as a mask rather than a hood opening. No form shading or fabric cue.",
+    "fix": "Add form shading, a rim light from the dusk sky, and a cheek and nose sliver inside the hood. Replace the pure-black void with a deep indigo-shadowed interior."
+   },
+   {
+    "timecode": "37.3-40.9 s",
+    "shot": "8 (whole stack / exploded stack)",
+    "what": "The plinth front and top faces are near-flat grey with no AO, and they pop in under the stack mid-move.",
+    "fix": "Shade the plinth with the shot-1 concrete speckle and AO under the stack, and keep it continuous through the orbit."
+   },
+   {
+    "timecode": "5.26-9.13 s",
+    "shot": "2 (map)",
+    "what": "The caption 'Its co-founder...' comes before the app is named at 9.6 s. The header plate repeats the ANDY ALLEN name plate.",
+    "fix": "Rewrite to 'The app's co-founder Andy Allen grew up in Bethel, KYUK reports.' and drop the name from one of the two plates."
+   },
+   {
+    "timecode": "13.1 s and 18.1 s",
+    "shot": "3 and 4",
+    "what": "Redundant labels: IPHONE APP OF THE YEAR \u00b7 2026 appears twice in one frame, and an ISO header sits over the ISO dial tab.",
+    "fix": "Keep the stamp and change the header to '17 WINNERS \u00b7 APPLE'. Remove the per-dial header plates, since the tabs already name the dials."
+   },
+   {
+    "timecode": "18.44 s",
+    "shot": "4 (ISO)",
+    "what": "Gap bed measures only 0.7 dB under the voice median. The grain fizz is at voice level.",
+    "fix": "Pull the ISO paper/fizz SFX down 8 to 10 dB to the texture tier."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "flow critic POST revise 7.3: S6 Siri voice ripple invisible, S3 plinth 35 to 40 percent dead area, S5 breather static 2.6 s, S8 landing dimmer than frame 1"
+ ]
+}
