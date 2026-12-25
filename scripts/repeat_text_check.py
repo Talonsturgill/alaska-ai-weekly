@@ -21,12 +21,21 @@ in the episode source before the first render, so this reads the source, scene b
   STACK   one ' · ' segment of two letters or more on three or more surfaces of one scene (ALPINE),
           attributions (PER ..., VIA ..., OUR COUNT) excepted, since the house cites beside each figure
 
-ADVISORY (exit 2 on a finding, never 1), on the house rule for a new check: it has not yet been read
-on a film that cleared it. It binds this run's episode (caption_band_check.default_targets); pass
+DOUBLE is the one FAIL (exit 1), promoted by the 2026-12-24 machine pass (queue
+repeat-text-advisory-to-fail): the art carries, word for word, a whole ' · ' segment of two words or
+more that a plate in the same scene also carries (not an attribution), or two plates read the same
+(TWICE). That is the same name painted twice at headline weight, and the panel names it every time:
+  12-17  "duplicate THEY SAY" (Ep1217 S6: a THEY SAY tag under the 'THEY SAY · SALE PRICE' plate)
+  12-24  "ANDY ALLEN appears twice, in the header and the name box" (all three seats; Ep1224 S2 BoxLabel
+         'ANDY ALLEN' under the 'ANDY ALLEN · CO-FOUNDER · RAISED IN BETHEL' plate)
+A partial echo (the art is half a segment, or a segment sits inside a longer label) and STACK stay
+NOTEs (exit 2, or 0 under --strict, which is how make_cut runs it as a source gate). Remedy for a
+DOUBLE: drop the name from the plate and let it say the other half (CO-FOUNDER · RAISED IN BETHEL),
+or drop the drawn label. It binds this run's episode (caption_band_check.default_targets); pass
 paths to audit others. Remedy: keep the words in ONE place, the art if the art can carry them, and
 let the plate say the other half of the claim (the attribution, the date), or drop it.
 
-    python3 scripts/repeat_text_check.py [Ep.tsx ...]
+    python3 scripts/repeat_text_check.py [--strict] [Ep.tsx ...]
     python3 scripts/repeat_text_check.py --self-test
 """
 import os
@@ -101,7 +110,7 @@ def analyze_scene(name, body):
     np_ = [norm(p) for p in plates]
     for i, p in enumerate(np_):
         if p in np_[:i]:
-            found.append(f"{name} TWICE: two plates read {plates[i]!r}")
+            found.append(f"{name} FAIL TWICE: two plates read {plates[i]!r}")
     for t in dict.fromkeys(art):
         nt = norm(t)
         if len(words(nt)) < 2:
@@ -109,6 +118,12 @@ def analyze_scene(name, body):
         for p, raw in zip(np_, plates):
             # the art says at least half of the plate segment it sits in, or carries a whole segment of
             # two words or more: a map label inside a long sentence plate is context, not an echo
+            same = [s for s in segments(raw) if len(words(s)) >= 2 and not ATTRIB.match(s)
+                    and s in {a for a in segments(t) if not ATTRIB.match(a)}]
+            if same:
+                found.append(f"{name} FAIL DOUBLE: the art reads {t.strip()!r} and a plate reads {raw!r}; "
+                             f"{same[0]!r} is painted twice")
+                break
             hit = any(_inside(nt, s) and 2 * len(words(nt)) >= len(words(s)) for s in segments(raw))
             if hit or any(len(words(s)) >= 2 and _inside(s, nt) for s in segments(raw)):
                 found.append(f"{name} ECHO: the art reads {t.strip()!r} and a plate reads {raw!r}")
@@ -166,23 +181,46 @@ def _self_test():
     if not any("ECHO" in g and "NO RESULTS" in g for g in got):
         bad.append(f"12-03 S8 NO RESULTS echo not found: {got}")
     got = analyze_scene("S8", scenes(ep1201_s8)[0][1])
-    if not any("ECHO" in g and "WHO WAS RIGHT" in g for g in got) or not any("STACK" in g and "ALPINE" in g for g in got):
+    if not any("FAIL DOUBLE" in g and "WHO WAS RIGHT" in g for g in got) or not any("STACK" in g and "ALPINE" in g for g in got):
         bad.append(f"12-01 S8 flag echo and ALPINE stack not both found: {got}")
     got = analyze_scene("S2", scenes(clean)[0][1])
     if got:
         bad.append(f"clean scene flagged: {got}")
     got = analyze_scene("S3", scenes(twice)[0][1])
-    if not any("TWICE" in g for g in got):
+    if not any("FAIL TWICE" in g for g in got):
         bad.append(f"two identical plates not found: {got}")
+    ep1224_s2 = '''const S2: React.FC<SceneProps> = ({p}) => {
+  return (<Frame p={p} overlay={<>
+      <Plate x={540} y={520} size={28} text="ANDY ALLEN · CO-FOUNDER · RAISED IN BETHEL" p={1} />
+      <Plate x={540} y={560} size={24} text="PER KYUK · ALASKA PUBLIC MEDIA" p={1} />
+    </>}>
+      <BoxLabel x={1} y={2} text="ANDY ALLEN" w={150} h={34} fs={18} />
+      <BoxLabel x={1} y={2} text="BASED IN SEATTLE · PER KYUK" w={150} h={34} fs={18} />
+  </Frame>);
+};
+'''
+    got = analyze_scene("S2", scenes(ep1224_s2)[0][1])
+    fails = [g for g in got if " FAIL " in g]
+    if len(fails) != 1 or "ANDY ALLEN" not in fails[0]:
+        bad.append(f"12-24 S2 ANDY ALLEN double not the one FAIL (PER KYUK is an attribution): {got}")
+    fixed = ep1224_s2.replace("ANDY ALLEN · CO-FOUNDER", "CO-FOUNDER")
+    got = analyze_scene("S2", scenes(fixed)[0][1])
+    if any(" FAIL " in g for g in got):
+        bad.append(f"12-24 S2 with the name dropped from the plate still fails: {got}")
+    got = analyze_scene("S8", scenes(ep1203_s8)[0][1])
+    if any(" FAIL " in g for g in got):
+        bad.append(f"12-03 partial echo promoted to FAIL: {got}")
     print("repeat_text_check self-test:", "FAIL " + "; ".join(bad) if bad else
-          "PASS (12-03 S8 NO RESULTS echo, 12-01 S8 WHO WAS RIGHT? echo and ALPINE stack, twice-plated, clean scene quiet)")
+          "PASS (12-03 S8 NO RESULTS echo stays a NOTE, 12-01 S8 WHO WAS RIGHT? double and ALPINE stack, "
+          "twice-plated, 12-24 S2 ANDY ALLEN double fails and passes once the plate drops the name, clean scene quiet)")
     return 1 if bad else 0
 
 
 def main(argv):
     if argv[:1] == ["--self-test"]:
         return _self_test()
-    paths = argv
+    strict = "--strict" in argv
+    paths = [a for a in argv if a != "--strict"]
     if not paths:
         try:
             import caption_band_check
@@ -193,11 +231,16 @@ def main(argv):
     found = []
     for p in paths:
         found += [f"{os.path.basename(p)} {x}" for x in analyze(p)]
+    fails = [f for f in found if " FAIL " in f]
     for f in found:
-        print(f"  NOTE [repeat-text] {f}")
+        print(f"  {'FAIL' if f in fails else 'NOTE'} [repeat-text] {f}")
+    if fails:
+        print(f"repeat_text_check: FAIL, {len(fails)} name(s) painted twice in one shot (and {len(found) - len(fails)} "
+              f"note(s)); say it once, on the art or the plate")
+        return 1
     if found:
         print(f"repeat_text_check: {len(found)} repeat(s) of on-screen words within a shot; keep the words in one place")
-        return 2
+        return 0 if strict else 2
     print(f"repeat_text_check: no words repeated within a shot across {len(paths)} file(s)")
     return 0
 

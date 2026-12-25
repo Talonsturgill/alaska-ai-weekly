@@ -40,7 +40,8 @@ So this reads the episode source and FAILS when
     1.8) and Ep1223's Wedge in S3 (j3, "doesn't blink, tilt or breathe"). Pass `act` on the IdleFigure,
     or use the render-prop child and drive the pose yourself; gain={0} is a decision and counts.
   * (machine pass 2026-12-23, panel-art-flat-props repeat 2) an episode-local HAND component (named Hand,
-    Hands, *Hand, *Hands or Hand*, like PencilHand or HandStamp) draws no lib hand: neither <Hand from
+    Hands, *Hand, *Hands or Hand*, like PencilHand or HandStamp, and since 2026-12-24 the same for Thumb, like
+    Ep1224's scene-local Thumb that every seat saw frozen in S7) draws no lib hand: neither <Hand from
     lib/hand.tsx, <MouseHand nor <CheckHand. Ep1223 drew its own fist blob with ellipse knuckles round a
     marker, every round-2 seat called it a mitten or paddle, and the queue blamed the lib Hand, which
     already has the sleeve, forearm, jointed fingers, thumb, knuckle shading and held-tool slot it asked
@@ -159,7 +160,9 @@ def unrigged_lib_draws(src, cast):
     return out
 
 
-HAND_NAME = re.compile(r"^(?:\w*[a-z])?Hands?$|^Hands?[A-Z]\w*$")
+# Thumb names joined 2026-12-24 (held-figure-motion repeat 9): Ep1224 drew a scene-local Thumb, "no lib grip has a
+# thumb-forward pose", and all three seats saw it frozen in S7; lib Hand grip 'thumb' with `detent` is that pose.
+HAND_NAME = re.compile(r"^(?:\w*[a-z])?(?:Hand|Thumb)s?$|^(?:Hand|Thumb)s?[A-Z]\w*$")
 LIB_HANDS = {"Hand": "lib/hand", "MouseHand": "lib/mousehand", "CheckHand": "lib/nib"}
 HAND_OPT_OUT = "hand-rig: not a human hand"
 
@@ -368,7 +371,9 @@ def analyze(src, hero=None, ep_dir=None, reader=None):
     for name, line in hand_rolled_hands(src):
         problems.append(f"{name} at line {line} is an episode-local hand that draws no lib hand, so it ships as a mitten "
                         f"(Ep1223 S2 and S6, every round-2 seat): draw it through lib/hand.tsx <Hand grip=\"tool\"> with the "
-                        f"marker or pen as its child (sleeve, forearm, jointed fingers, thumb, knuckle shading), <MouseHand> "
+                        f"marker or pen as its child (sleeve, forearm, jointed fingers, thumb, knuckle shading), a thumb on a dial or "
+                        f"button through <Hand grip=\"thumb\" detent={{clicks a second}}> turning the dial by thumbDetent().turns "
+                        f"(Ep1224 S7, ThumbLook), <MouseHand> "
                         f"or <CheckHand>; a clock or gauge hand carries the comment '{HAND_OPT_OUT}'")
     for name, props, body in components(src):
         if re.match(r"S\d+$", name):
@@ -484,6 +489,9 @@ def _self_test():
         ("a hand component drawn through lib Hand passes", analyze(via_lib)[0], 0),
         ("a clock hand with the opt-out passes", analyze(mitten.replace("<g>", "<g>{/* hand-rig: not a human hand */}"))[0], 0),
         ("Handset is not a hand", analyze(mitten.replace("const Hand:", "const Handset:"))[0], 0),
+        ("Ep1224's scene-local Thumb fails", analyze(mitten.replace("const Hand:", "const Thumb:"))[0], 1),
+        ("a Thumb drawn through lib Hand grip thumb passes", analyze(via_lib.replace("const PenHand:", "const Thumb:"))[0], 0),
+        ("Thumbnail is not a thumb", analyze(mitten.replace("const Hand:", "const Thumbnail:"))[0], 0),
     ]
     bad = [n for n, got, want in cases if len(got) != want]
     no_cues = analyze(wrapped.replace("cues={[p.b(3)]}", ""))[1]

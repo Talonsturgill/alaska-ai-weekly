@@ -1709,7 +1709,8 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
    ChipShadow under HUD chips. A linear scale-in is below the bar.
 5. **THE TASTE LOOP** (mandatory per scene; 3 to 5 iterations is normal). Probe cheaply: 
    `scripts/probe_frames.sh <Comp> <t1,t2,t3>` renders just those frames in about a minute and
-   writes ONE strip, `out/dispatch/probe/probe_strip.jpg`; look at the strip, including the busiest
+   writes ONE strip, `probe_strip.jpg`, in its own folder (`out/dispatch/probe/<Comp>-<pid>/`, or
+   `PROBE_DIR`; the last line prints it, so parallel fixers never clobber each other); look at the strip, including the busiest
    moment, and crop to real scale where detail decides it. `scripts/render.sh draft` and
    `render.sh still <frame> ... --draft` are the half-res previews; only the gate render is full-res.
    The six questions: 0. Would a stranger STOP SCROLLING on this frame? (unsure = no = redo) 1. Is a

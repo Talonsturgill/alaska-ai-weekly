@@ -113,7 +113,11 @@ step say_it_show_it    2 python3 scripts/say_it_show_it_check.py
 # Machine pass 2026-12-03 (digest: the same words on a plate and in the art, 11-21, 11-25, 12-01, 12-03,
 # named by every seat). Advisory: a NOTE per scene where a plate repeats a drawn label, two plates match,
 # or one segment sits on three surfaces. Keep the words in one place before the render, not after a panel.
-step repeat_text       0 python3 scripts/repeat_text_check.py
+# Machine pass 2026-12-24 (queue repeat-text-advisory-to-fail): the advisory fired 7 times on Ep1224
+# cut 2 and all three seats named the same doubles (ANDY ALLEN in the header and the name box). A whole
+# plate segment the art carries word for word (DOUBLE), or two identical plates (TWICE), now fails the
+# cut at the source; partial echoes and stacks stay NOTEs (exit 0 under --strict).
+step repeat_text       2 python3 scripts/repeat_text_check.py --strict
 # Machine pass 2026-12-08 (queue unspoken-tallies-on-plates): Ep1208's VO said two votes and its
 # plates showed four (FIRST READING 5 TO 1, WIDENED 5 TO 2); both seats and the flow critic named
 # the extra counts across eight rounds. Advisory: a NOTE per on-screen tally no VO line says.
@@ -125,6 +129,9 @@ step tally_spoken      0 python3 scripts/tally_spoken_check.py
 step plate_overlap     2 python3 scripts/plate_overlap_check.py
 step zoom_clip         2 python3 scripts/zoom_clip_check.py
 step caption_rows      2 python3 scripts/caption_render_check.py --rows-only
+# Machine pass 2026-12-24 (queue cue-before-cut): Ep1224's "At two x or eight x" came up 6.8 frames before
+# the S6 to S7 cut, over the riverbank (j1). Fails a cue starting 1 to 10 frames ahead of a cut it crosses.
+step cue_cut           2 python3 scripts/cue_cut_check.py
 step caption_spelling  2 python3 scripts/caption_spelling_check.py
 # Machine pass 2026-10-24, a repeat offender (10-20, 10-24). The 10-24 first cut spent 26 minutes
 # to fail preflight on two checks that read only source and props: a `72:00` colon in a board beat

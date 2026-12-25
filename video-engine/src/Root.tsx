@@ -138,6 +138,7 @@ import {MouseHandLook} from './MouseHandLook';
 import {FigureActLook} from './FigureActLook';
 import {HandScaleLook} from './HandScaleLook';
 import {GripLook} from './GripLook';
+import {ThumbLook} from './ThumbLook';
 import {CrabWalkLook} from './CrabWalkLook';
 import {FigureLook} from './FigureLook';
 import {ForestLook} from './ForestLook';
@@ -186,6 +187,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FigureActLook" component={FigureActLook} durationInFrames={150} fps={30} width={1080} height={1920}/>
       <Composition id="HandScaleLook" component={HandScaleLook} durationInFrames={150} fps={30} width={1080} height={1920}/>
       <Composition id="GripLook" component={GripLook} durationInFrames={90} fps={30} width={1080} height={1920}/>
+      <Composition id="ThumbLook" component={ThumbLook} durationInFrames={90} fps={30} width={1080} height={1920}/>
       <Composition id="CrabWalkLook" component={CrabWalkLook} durationInFrames={120} fps={30} width={1080} height={1920}/>
       <Composition id="HeldTravelLook" component={HeldTravelLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'sweep' as const}}/>
       <Composition id="FigureLook" component={FigureLook} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{mode: 'rig' as const}}/>

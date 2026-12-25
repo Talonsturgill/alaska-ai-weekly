@@ -1,21 +1,36 @@
 {
  "last_pass": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "shipped": [
-   "held-figure-motion (repeat 7), engine advance: IdleFigure act passes arm swing, look, tilt, lift and blink to act-aware lib characters (Dotty, Wedge), off by default; figure_rig_check fails an act-aware character in a plain-child IdleFigure without act (2a064ec)",
-   "panel-art-flat-props (repeat 2): figure_rig_check fails an episode-local hand that skips the lib Hand, catches Ep1223 and Ep1205 (6c99782)",
-   "held-figure-motion (repeat 7): KingCrab legs step an alternating gait with planted feet on travel; tests/kingcrab_gait.tsx, CrabWalkLook (9085d1f)",
-   "credits-ocr-o-zero: credits_check folds O/0 and I/1 for the mono face in place of one measured DOI fold (f5623ac)",
-   "words-band-refit-after-12-23: dispatch_vo_words_band 98 to 108, fixes the red vo-pace check left by PR 324"
+   "probe-frames-shared-dir: probe_frames.sh writes into its own folder (PROBE_DIR or per-PID) and never wipes a shared one; tests/test_probe_frames_dir.py (04bbf71)",
+   "repeat-text-advisory-to-fail: repeat_text_check --strict fails a name painted twice at plate weight in one shot, make_cut source gate; catches Ep1224 S2 ANDY ALLEN (a08173a)",
+   "square-crop-page-title: label_footprint fails a label the LinkedIn square cuts in half; catches Ep1224 S5 (NOT BORING) CAMERA across y 420 (dcad4cf)",
+   "cue-before-cut: new cue_cut_check.py fails a caption cue that comes up just before its cut, make_cut source gate; catches 'At two x or eight x' 6.8 frames before the S7 cut (fbc0628)",
+   "held-figure-motion (repeat 9), engine advance: lib Hand grip 'thumb' with a detent cycle (thumbDetent, THUMB), tool/point/pinch byte-identical; figure_rig_check fails an episode-local Thumb; ThumbLook, tests/hand_thumb.tsx (784b4ea)"
   ],
   "not_done": [
-   "held-figure-motion region floor (needs a week of head_travel_px beside the panels' held calls)",
-   "mark-over-text-overlap (next: plate_overlap treats PendingMark, SearchReticle and flag strokes as occluders), 12-17 pocket gesture, 12-11 Chugach skyline, 12-16 modelled desk and envelope, empty-top-band composition",
-   "views-json-stale belongs to alaskaaicarousels"
+   "held-figure-motion (repeat 9), the episode-local person half: read held_beat_probe head_travel_px beside the panel's held calls on the next film with a held human, then a floor on the hero's region",
+   "music-under-speech-level (repeat 1): report bed-under-VO relative to the voice in audio_report.json, then a -24 to -28 dB target on the next film's mix",
+   "siri-ripple-invisible, biome-by-place, mark-over-text-overlap, caption-rounds-flat-plateau (five-item cap)"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-23",
+   "shipped": [
+    "held-figure-motion (repeat 7), engine advance: IdleFigure act passes arm swing, look, tilt, lift and blink to act-aware lib characters (Dotty, Wedge), off by default; figure_rig_check fails an act-aware character in a plain-child IdleFigure without act (2a064ec)",
+    "panel-art-flat-props (repeat 2): figure_rig_check fails an episode-local hand that skips the lib Hand, catches Ep1223 and Ep1205 (6c99782)",
+    "held-figure-motion (repeat 7): KingCrab legs step an alternating gait with planted feet on travel; tests/kingcrab_gait.tsx, CrabWalkLook (9085d1f)",
+    "credits-ocr-o-zero: credits_check folds O/0 and I/1 for the mono face in place of one measured DOI fold (f5623ac)",
+    "words-band-refit-after-12-23: dispatch_vo_words_band 98 to 108, fixes the red vo-pace check left by PR 324"
+   ],
+   "not_done": [
+    "held-figure-motion region floor (needs a week of head_travel_px beside the panels' held calls)",
+    "mark-over-text-overlap (next: plate_overlap treats PendingMark, SearchReticle and flag strokes as occluders), 12-17 pocket gesture, 12-11 Chugach skyline, 12-16 modelled desk and envelope, empty-top-band composition",
+    "views-json-stale belongs to alaskaaicarousels"
+   ]
+  },
   {
    "date": "2026-12-22",
    "shipped": [
