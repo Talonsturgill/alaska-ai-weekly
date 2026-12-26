@@ -40,7 +40,7 @@ const easeIO = (f: number, a: number, d = 24) => interpolate(f, [a, a + d], [0, 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const settle = (f: number, a: number, amp = 1, k = 5) => (f < a ? 0 : amp * Math.exp(-(f - a) / k) * Math.sin((f - a) / 1.7));
 
-type SP = {f: number; from: number; dur: number; b: (id: number) => number; kicks: number[]; bt: (id: number) => number; acc: number};
+type SP = {f: number; from: number; dur: number; b: (id: number) => number; kicks: number[]; bt: (id: number) => number; acc: number; end?: number};
 type SceneProps = {p: SP};
 
 const SVG: React.FC<{children: React.ReactNode}> = ({children}) => (
@@ -383,10 +383,22 @@ const Schoolyard: React.FC<{f: number; id: string}> = ({f, id}) => (
         {[-40, -120, -200].map((yy) => <line key={yy} x1={-5} y1={yy} x2={6} y2={yy} stroke="#5C5650" strokeWidth={3} />)}
       </g>
     ))}
-    {Array.from({length: 13}).map((_, i) => (
-      <g key={i}><line x1={-40 + i * 95} y1={ROW_Y[1] + ROOM_H + 600} x2={-40 + i * 95} y2={ROW_Y[1] + ROOM_H + 530} stroke={C.cedar} strokeWidth={7} /></g>
-    ))}
-    <line x1={-60} y1={ROW_Y[1] + ROOM_H + 550} x2={1140} y2={ROW_Y[1] + ROOM_H + 550} stroke={C.cedar} strokeWidth={6} />
+    {/* round 5: the low fence stops at two gate posts either side of the path, so it never crosses the footpath */}
+    {(() => {
+      const top = ROW_Y[1] + ROOM_H + 52, gy = ROW_Y[1] + ROOM_H + 550, t = (gy - top) / (2300 - top);
+      const gl = 470 + (300 - 470) * t - 22, gr = 610 + (780 - 610) * t + 22;
+      return <g>
+        {Array.from({length: 13}).map((_, i) => -40 + i * 95).filter((x) => x < gl - 20 || x > gr + 20).map((x) => (
+          <line key={x} x1={x} y1={ROW_Y[1] + ROOM_H + 600} x2={x} y2={ROW_Y[1] + ROOM_H + 530} stroke={C.cedar} strokeWidth={7} />
+        ))}
+        <line x1={-60} y1={gy} x2={gl} y2={gy} stroke={C.cedar} strokeWidth={6} />
+        <line x1={gr} y1={gy} x2={1140} y2={gy} stroke={C.cedar} strokeWidth={6} />
+        {[gl, gr].map((x) => <g key={`g${x}`}>
+          <rect x={x - 7} y={ROW_Y[1] + ROOM_H + 516} width={14} height={90} rx={3} fill={C.cedar} stroke={INK} strokeWidth={2.5} />
+          <ellipse cx={x} cy={ROW_Y[1] + ROOM_H + 516} rx={10} ry={5} fill="#FFFFFF" opacity={0.85} />
+        </g>)}
+      </g>;
+    })()}
     {/* footprints up the path */}
     {Array.from({length: 8}).map((_, i) => <ellipse key={i} cx={530 + (i % 2 ? 18 : -18) + i * 4} cy={ROW_Y[1] + ROOM_H + 120 + i * 60} rx={8} ry={4} fill={C.snowS} opacity={0.8} />)}
     {/* drifting flakes */}
@@ -483,10 +495,12 @@ const House: React.FC<{f: number; lids: number[]; id: string; marker?: number; w
       const slope = 170 / (HX + HW + 30 - 540), ang = (Math.atan(slope) * 180) / Math.PI;
       const mx = 790, roofY = ROW_Y[0] - 170 + (mx - 540) * slope;
       const k = clamp01(marker * 1.3);
-      const hover = 96 + 10 * Math.sin(f / 11) + (1 - k) * 160;
+      // round 5: smaller (about a fifth of the roof), capped with its FNSBSD clip so it reads as a marker, and it is SET DOWN
+      // on the right slope with a small bounce and a contact shadow, never left floating
+      const hover = 15 + (1 - k) * 150;
       return <g opacity={clamp01(marker * 1.6)}>
-        <ellipse cx={mx - 10} cy={roofY - 4} rx={120 * (0.7 + 0.3 * k) * (1 - 0.06 * Math.sin(f / 11))} ry={13} fill="#1A1014" opacity={0.28 * k} transform={`rotate(${ang} ${mx} ${roofY})`} />
-        <Marker x={mx} y={roofY - hover} rot={ang * 0.6 + 2 * Math.sin(f / 17)} s={1.35} uncapped label={false} shadow={false} />
+        <ellipse cx={mx - 6} cy={roofY - 3} rx={92 * (0.6 + 0.4 * k)} ry={9} fill="#1A1014" opacity={0.34 * k} transform={`rotate(${ang} ${mx} ${roofY})`} />
+        <Marker x={mx} y={roofY - hover} rot={ang} s={0.75} label={false} shadow={false} />
       </g>;
     })()}
   </g>
@@ -594,10 +608,11 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const flick = f >= b(9) && f < b(9) + 14 ? (Math.floor((f - b(9)) / 3) % 2) : 1;
   const T = [12, b(8)];
   return (
-    <Frame p={p} cam={row ? {z: 1 + 0.04 * truck + 0.5 * push, fx: lerp(540, 540, push), fy: lerp(900, 860, push)} : {z: 1.06 + 0.05 * easeIO(f, 16, 160), fx: 540, fy: 1000}}
+    <Frame p={p} cam={row ? {z: 1 + 0.04 * truck + 0.06 * push, fx: 540, fy: lerp(900, 880, push)} : {z: 1.06 + 0.05 * easeIO(f, 16, 160), fx: 540, fy: 1000}}
       overlay={<>
-        <Plate text="SUPERINTENDENT LUKE MEINERT · AN INITIAL STEP" y={515} size={26} p={plateSeq(f, T, 0, {end: b(9) - 2})} />
-        <Plate text="MEINERT · AI GENERALLY NOT ALLOWED IN MOST CLASSROOMS" y={515} size={26} p={plateSeq(f, T, 1, {end: b(9) - 2})} />
+        {/* round 5: plates sit in the gap under the cubby shelf, clear of the top row's open laptop */}
+        <Plate text="SUPERINTENDENT LUKE MEINERT · AN INITIAL STEP" y={490} size={26} p={plateSeq(f, T, 0, {end: b(9) - 2})} />
+        <Plate text="MEINERT · AI GENERALLY NOT ALLOWED IN MOST CLASSROOMS" y={490} size={26} p={plateSeq(f, T, 1, {end: b(9) - 2})} />
       </>}>
       {!row ? (
         <g>
@@ -639,7 +654,20 @@ const S2: React.FC<SceneProps> = ({p}) => {
                 <path d={`M${-90 + i * 170},${176} q20,-6 40,-4 l-6,170 q-20,-2 -42,-6Z`} fill="#000" opacity={0.22} />
                 <path d={`M${-6 + i * 170},${180} l6,150`} stroke="#FFE2B0" strokeWidth={5} opacity={0.45} strokeLinecap="round" />
               </g>}
-              {i % 3 === 1 && <g><rect x={-80 + i * 170} y={280} width={70} height={64} rx={20} fill={C.cream} stroke={INK} strokeWidth={3} /><rect x={-80 + i * 170} y={280} width={24} height={64} rx={10} fill="#000" opacity={0.15} /></g>}
+              {/* round 5: a readable lunchbox (handle, lid seam, latch) and a pair of mittens on the hook, never bare white blobs */}
+              {i % 3 === 1 && <g>
+                <path d={`M${-68 + i * 170},${262} q27,-30 54,0`} stroke={C.nickelD} strokeWidth={6} fill="none" strokeLinecap="round" />
+                <path d={`M${-68 + i * 170},${262} q27,-30 54,0`} stroke={INK} strokeWidth={2} fill="none" />
+                <rect x={-92 + i * 170} y={262} width={102} height={84} rx={10} fill="#5E6E8C" stroke={INK} strokeWidth={3} />
+                <rect x={-92 + i * 170} y={262} width={102} height={26} rx={8} fill="#7387A8" stroke={INK} strokeWidth={3} />
+                <rect x={-48 + i * 170} y={282} width={14} height={16} rx={3} fill={C.nickel} stroke={INK} strokeWidth={2} />
+                <rect x={-92 + i * 170} y={262} width={22} height={84} rx={8} fill="#000" opacity={0.18} />
+                <g transform={`rotate(${3 * Math.sin(f / 26 + i)} ${-45 + i * 170} 166)`}>
+                  <path d={`M${-62 + i * 170},${170} l-6,44 q-2,18 14,20 l14,0 q12,-2 10,-18 l-4,-46Z`} fill="#8C4635" stroke={INK} strokeWidth={2.5} />
+                  <path d={`M${-36 + i * 170},${170} l2,46 q2,18 16,18 l12,-2 q12,-4 8,-20 l-10,-42Z`} fill="#A0553F" stroke={INK} strokeWidth={2.5} />
+                  <path d={`M${-66 + i * 170},${222} l30,0 M${-34 + i * 170},${222} l30,-2`} stroke={C.cream} strokeWidth={4} />
+                </g>
+              </g>}
               <rect x={-124 + i * 170} y={368} width={158} height={12} fill="#8A6450" stroke={INK} strokeWidth={2} />
             </g>
           ))}
@@ -657,7 +685,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
             {GRID_LIDS.map((lid, i) => {
               const c = i % 3, r = Math.floor(i / 3);
               // round 3: a larger grid that fills down to the caption band, each Lappy upright and wholly inside its own desk card
-              const x = 200 + c * 340, y = 590 + r * 268;
+              const x = 200 + c * 340, y = 620 + r * 268;
               const open = lid > 30;
               return (
                 <g key={i}>
@@ -732,7 +760,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
       overlay={<>
         <Plate text="AI ON AN ASSIGNMENT · TEACHER SETS THE RULES" y={1250} size={26} p={plateSeq(f, T, 0)} />
         <Plate text="ONE LINE · ONE NOTCH" y={1250} size={30} p={plateSeq(f, T, 1)} />
-        <Plate text="TEACHER BY TEACHER" y={500} size={34} p={f >= HAND + 12 ? ease(f, HAND + 12, 10) : 0} />
+        <Plate text="WHERE ALLOWED · TEACHER BY TEACHER" y={500} size={34} p={f >= HAND + 12 ? ease(f, HAND + 12, 10) : 0} />
       </>}>
       {house ? (
         <g>
@@ -759,7 +787,7 @@ const lidTop = (lid: number) => {
 };
 
 // ------------------------------------------------------------------ S4: the pencil's case
-const Pencil: React.FC<{x: number; y: number; rot: number; f: number; proud?: number}> = ({x, y, rot, f, proud = 0}) => (
+const Pencil: React.FC<{x: number; y: number; rot: number; f: number; proud?: number; plain?: boolean}> = ({x, y, rot, f, proud = 0, plain = false}) => (
   <g transform={`translate(${x} ${y - proud * 20}) rotate(${rot})`}>
     <ellipse cx={0} cy={30} rx={110} ry={9} fill="#000" opacity={0.2} />
     <rect x={-100} y={-18} width={170} height={36} rx={4} fill={C.cedar} stroke={INK} strokeWidth={3.5} />
@@ -768,8 +796,9 @@ const Pencil: React.FC<{x: number; y: number; rot: number; f: number; proud?: nu
     <path d="M104,-5 L118,0 L104,5Z" fill="#3A3A3A" />
     <rect x={-124} y={-18} width={26} height={36} rx={6} fill="#E89AA8" stroke={INK} strokeWidth={3} />
     <rect x={-102} y={-20} width={12} height={40} fill={C.nickel} stroke={INK} strokeWidth={2} />
-    <circle cx={10} cy={-2} r={6} fill={INK} /><circle cx={34} cy={-2} r={6} fill={INK} />
-    <path d={`M8,-14 L18,${-16 - 3 * Math.sin(f / 9)}`} stroke={INK} strokeWidth={3} /><path d={`M32,-16 L42,-14`} stroke={INK} strokeWidth={3} />
+    {!plain && <circle cx={10} cy={-2} r={6} fill={INK} />}{!plain && <circle cx={34} cy={-2} r={6} fill={INK} />}
+    {!plain && <path d={`M8,-14 L18,${-16 - 3 * Math.sin(f / 9)}`} stroke={INK} strokeWidth={3} />}{!plain && <path d={`M32,-16 L42,-14`} stroke={INK} strokeWidth={3} />}
+    {plain && <rect x={-60} y={4} width={110} height={4} rx={2} fill="#8A5A30" opacity={0.6} />}
   </g>
 );
 const Books: React.FC<{x: number; y: number}> = ({x, y}) => (
@@ -800,6 +829,12 @@ const NickelScale: React.FC<{x: number; y: number; tilt: number; f: number; left
       <path d="M-112,150 Q-40,140 40,142" stroke="#FFFFFF" strokeWidth={4} fill="none" opacity={0.75} strokeLinecap="round" />
       <path d={`M-90,176 Q-30,188 20,186`} stroke="#E7EAED" strokeWidth={3} fill="none" opacity={0.7} strokeLinecap="round" />
       <g transform="translate(0 150)" key={k}>{kids}</g>
+      {/* round 5: the left pan's front hanger wires drawn over its load, so the tall book stack never hides how the pan hangs */}
+      {k === 'l' && <g>
+        <path d="M0,0 L-118,154 M0,0 L118,154" stroke={INK} strokeWidth={5} />
+        <path d="M0,0 L-118,154 M0,0 L118,154" stroke="#D5D9DD" strokeWidth={2.5} />
+        <circle r={10} fill="url(#nkCyl)" stroke={INK} strokeWidth={3} />
+      </g>}
     </g>
   );
   return (
@@ -918,8 +953,9 @@ const S5: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame p={p} cam={{z: 1.04 + 0.1 * easeIO(f, 0, p.dur), fx: 540, fy: 960}} bg="#6E7176"
       overlay={<>
-        <Plate text="THE DISTRICT'S DRAFT" y={690} size={34} p={plateSeq(f, T, 0)} />
-        <Plate text="DRAFT TECHNOLOGY GUIDELINES" y={690} size={32} p={plateSeq(f, T, 1)} />
+        {/* round 5: right of the filing cabinet, on the clear wall under DISTRICT OFFICE, never over a drawer label */}
+        <Plate text="THE DISTRICT'S DRAFT" x={728} y={600} size={34} p={plateSeq(f, T, 0)} />
+        <Plate text="DRAFT TECHNOLOGY GUIDELINES" x={728} y={600} size={30} p={plateSeq(f, T, 1)} />
       </>}>
       <rect x={-200} y={-200} width={1480} height={1400} fill="#8A8E94" />
       {Array.from({length: 12}).map((_, i) => <line key={i} x1={-200 + i * 140} y1={-200} x2={-200 + i * 140} y2={1200} stroke="#7C8086" strokeWidth={4} />)}
@@ -1130,16 +1166,17 @@ const S6: React.FC<SceneProps> = ({p}) => {
                 <g transform={`rotate(${gearRot})`}>
                   {Array.from({length: 10}).map((_, i) => <rect key={i} x={-9} y={-70} width={18} height={20} rx={2} fill="none" stroke="#5A5E64" strokeWidth={3.5} transform={`rotate(${i * 36})`} />)}
                   <circle r={52} fill="none" stroke="#5A5E64" strokeWidth={4} />
-                  <circle r={18} fill="none" stroke="#5A5E64" strokeWidth={4} />
-                  <line x1={-30} y1={0} x2={30} y2={0} stroke="#5A5E64" strokeWidth={3} />
+                  {/* round 5: a plain axle dot and five spokes (an odd count never lines up as a slash through the hub) */}
+                  {Array.from({length: 5}).map((_, i) => <line key={`sp${i}`} x1={0} y1={-12} x2={0} y2={-50} stroke="#5A5E64" strokeWidth={3.5} strokeLinecap="round" transform={`rotate(${i * 72})`} />)}
+                  <circle r={9} fill="#5A5E64" />
                 </g>
                 {drive > 0.02 && <circle r={58} fill={C.spark} opacity={0.18 * drive} />}
               </g>
               {/* the corner lifts in the draught */}
               <path d={`M806,1246 L${776 - 10 * Math.sin(f / 13)},${1246 - 4 - 6 * (0.5 + 0.5 * Math.sin(f / 13))} L766,1240Z`} fill="#EFE8DA" stroke={INK} strokeWidth={2.5} />
             </g>
-            {/* the pencil lies idle on the left page, eyes on the gear it isn't turning */}
-            <g transform={`translate(${lerp(250, 446, rollK)} ${1198 - 7 * Math.abs(Math.sin(rollK * Math.PI * 3)) + 2 * Math.sin(f / 22)}) rotate(${-8 + 5 * Math.sin(rollK * Math.PI * 3) + settle(f, b(31) + 36, 5, 6)}) scale(0.78)`}><Pencil x={0} y={0} rot={0} f={f} /></g>
+            {/* the parent's plain pencil (round 5: no mascot eyes) lies idle on the left page */}
+            <g transform={`translate(${lerp(250, 446, rollK)} ${1198 - 7 * Math.abs(Math.sin(rollK * Math.PI * 3)) + 2 * Math.sin(f / 22)}) rotate(${-8 + 5 * Math.sin(rollK * Math.PI * 3) + settle(f, b(31) + 36, 5, 6)}) scale(0.78)`}><Pencil x={0} y={0} rot={0} f={f} plain /></g>
             {/* Lappy, open, turns the gear itself: a spark tether from its screen to the gear's hub */}
             <PlainLaptop x={880} y={1214} s={0.6} spark={0.3 + 0.7 * drive} f={f} id="s6lap" />
             {drive > 0.02 && <g opacity={drive}>
@@ -1190,6 +1227,12 @@ const S6: React.FC<SceneProps> = ({p}) => {
               <rect x={-170} y={-150} width={340} height={300} rx={10} fill="#8B6A48" stroke={INK} strokeWidth={5} />
               <g transform={`translate(${lerp(420, 0, clip)} 0)`}>
                 <rect x={-140} y={-120} width={280} height={250} fill={C.paper} stroke={INK} strokeWidth={3} />
+                {/* round 5: a slow light drift across the card while it waits for the stamp, plus a lifting corner */}
+                <defs><clipPath id="s6card"><rect x={-140} y={-120} width={280} height={250} /></clipPath></defs>
+                <g clipPath="url(#s6card)">
+                  <ellipse cx={-150 + 300 * clamp01((f - b(24) - 10) / 110)} cy={-10 + 18 * Math.sin(f / 23)} rx={95} ry={170} fill="#FFFFFF" opacity={0.2 * clip} transform="rotate(-18)" />
+                </g>
+                <path d={`M140,130 L${118 - 4 * Math.sin(f / 11)},${130 - 2 - 5 * (0.5 + 0.5 * Math.sin(f / 11))} L112,128Z`} fill="#EFE8DA" stroke={INK} strokeWidth={2} />
                 <text x={0} y={-70} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>STATEMENT</text>
                 {Array.from({length: 4}).map((_, i) => <line key={i} x1={-110} y1={-30 + i * 32} x2={110 - (i === 3 ? 80 : 0)} y2={-30 + i * 32} stroke="#B9B2A4" strokeWidth={6} strokeLinecap="round" />)}
                 {stamp > 0 && <g transform="translate(70 70) rotate(-12)" opacity={0.85}>
@@ -1198,7 +1241,11 @@ const S6: React.FC<SceneProps> = ({p}) => {
                   <text x={0} y={7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={18} fill="#3F5A8A">UNION</text>
                 </g>}
               </g>
-              <rect x={-60} y={-170} width={120} height={46} rx={8} fill={C.nickel} stroke={INK} strokeWidth={4} />
+              {/* round 5: the clamp lifts as the card slides under it, then snaps down with an overshoot and settles */}
+              <g transform={`translate(0 ${-14 * clip * (f < b(24) + 20 ? 1 : 0) + 7 * settle(f, b(24) + 20, 1, 5)}) rotate(${(f < b(24) + 20 ? -6 * clip : 0) + 4 * settle(f, b(24) + 20, 1, 6)} -60 -147)`}>
+                <rect x={-60} y={-170} width={120} height={46} rx={8} fill={C.nickel} stroke={INK} strokeWidth={4} />
+                <rect x={-52} y={-164} width={104} height={8} rx={4} fill="#E2E5E8" opacity={0.75} />
+              </g>
             </g>
             {/* the rubber stamp strikes the card's corner */}
             {f > b(25) - 20 && f < b(25) + 24 && (
@@ -1258,8 +1305,14 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const out = f >= b(30) + 14;
   const act = objectAct(f, [b(27), b(29)], {toward: [1, 1], seed: 9});
   const T = [b(27) + 12, b(28)];
-  const strain = Math.sin(Math.PI * clamp01((f - (b(28) + 4)) / 18)) ** 2;
-  const blinkNow = [b(27) + 14, b(28) + 22, b(29) + 8].some((t) => f >= t && f < t + 4);
+  // round 5: the strain reaches for a fourth notch, holds a beat, then falls back past 35 and settles (it never takes the notch)
+  const strainUp = easeIO(f, b(28) + 4, 9), strainDown = easeIO(f, b(28) + 17, 10);
+  const strain = strainUp * (1 - strainDown) - 0.25 * settle(f, b(28) + 27, 1, 5);
+  // round 5: a readable full blink, the lids close over three frames, hold two, open over three
+  const BLINK = [0.35, 0.75, 1, 1, 1, 0.7, 0.35];
+  const blinkK = Math.max(0, ...[b(27) + 14, b(28) + 32, b(29) + 6].map((t) => (f >= t && f < t + BLINK.length ? BLINK[f - t] : 0)));
+  const blinkNow = false;
+  const breathOn = 1 - clamp01((f - b(30)) / 8);
   const RZ0 = 1.25, RZ1 = 0.72, RFY1 = 744;
   const rk = easeIO(f, b(30) + 14, 44);
   return (
@@ -1267,8 +1320,9 @@ const S7: React.FC<SceneProps> = ({p}) => {
       bg={out ? '#3B2A33' : C.brickD}
       overlay={<>
         <Plate text="THE LAST LINE" y={1250} size={32} p={plateSeq(f, T, 0, {end: b(30) + 14})} />
-        <Plate text="FOR NOW · MOSTLY THE TEACHER'S CALL" y={1250} size={28} tone="violet" p={plateSeq(f, T, 1, {end: b(30) + 14})} />
-        <Plate text="AI RULES, ONE DESK AT A TIME" y={500} size={40} p={out ? ease(f, b(30) + 20, 12) : 0} />
+        <Plate text="IF ALLOWED · TEACHER SPELLS OUT THE RULES" y={1250} size={28} tone="violet" p={plateSeq(f, T, 1, {end: b(30) + 14})} />
+        {/* round 5: the title plate fades out as the credits arrive, so it never sits half under the credits band */}
+        <Plate text="AI RULES, ONE DESK AT A TIME" y={500} size={40} p={out ? ease(f, b(30) + 20, 12) * (1 - clamp01((f - (p.end ?? p.dur) + 4) / 10)) : 0} />
       </>}>
       {out ? (
         <g>
@@ -1281,12 +1335,14 @@ const S7: React.FC<SceneProps> = ({p}) => {
           {/* lid LOCKED at notch three for the whole shot (round 2): the act keeps eyes and blink, never squash or lean */}
           {/* round 3: alive but locked. A blink on each cue, a small lid breath, one tiny strain toward the next notch on the
               chip beat, then it stops dead at 35 for the rise (the lid still reads as the same angle overall) */}
-          <Lappy x={LX} y={LY} s={LS} lid={35 + 1.2 * Math.sin(f / 7) * (1 - clamp01((f - b(29)) / 10)) + 3.2 * strain} spark={1} f={f} id="s7lap" cues={[b(27), b(29)]}
-            act={{...act, lean: 0, lift: 0, sx: 1, sy: 1, blink: act.blink || blinkNow}} look={0.4 + 0.4 * glow}
+          <Lappy x={LX} y={LY} s={LS} lid={35 + 1.8 * Math.sin(f / 9) * breathOn + 6 * strain} spark={1} f={f} id="s7lap" cues={[b(27), b(29)]}
+            act={{...act, lean: 0, lift: 0, sx: 1, sy: 1, blink: blinkNow}} look={0.4 + 0.4 * glow} sleepy={blinkK}
             card={<RulesCard lines={3} blank={glow} f={f} />} />
           {/* the pen hovers just past the end of the dashed last line, hand to the right and below, so every line stays clear */}
-          <Hand f={f} x={cardPt(35, 3, 1.04)[0] - 150 + 4 * Math.sin(f / 9) + 150 * (1 - reach)} y={cardPt(35, 3, 0)[1] - 4 - 8 * glow + 2 * Math.sin(f / 2.5) * glow + 110 * (1 - reach)}
-            s={1.08} angle={30} grip="tripod" write={0} skin={C.skin} sleeve={C.oat} cuff={C.oatD} arm={760} knit cues={[b(27), b(29)]}><FountainPen capped={uncap} /></Hand>
+          {/* round 5: the hand breathes (2 to 3 px) and the pen tip hovers in a small loop over the blank line, never touching it */}
+          <Hand f={f} x={cardPt(35, 3, 1.04)[0] - 150 + 4 * Math.sin(f / 9) + 7 * Math.sin(f / 6.5) * reach * breathOn + 150 * (1 - reach)}
+            y={cardPt(35, 3, 0)[1] - 4 - 8 * glow + 3 * Math.sin(f / 14) + 5 * Math.cos(f / 6.5) * reach * breathOn + 110 * (1 - reach)}
+            s={1.08} angle={30 + 2.2 * Math.sin(f / 16) * breathOn} grip="tripod" write={0} skin={C.skin} sleeve={C.oat} cuff={C.oatD} arm={760} knit cues={[b(27), b(29)]}><FountainPen capped={uncap} /></Hand>
           {chip > 0.01 && <g transform={`translate(${LX - LS * 150 - 220 * (1 - chip)} ${LY + LS * (lidTop(35) - 20) + 90 * (1 - chip)}) rotate(${8 - 200 * (1 - chip) + settle(f, b(28) + 6, 5, 6)}) scale(${0.5 + 0.5 * chip})`}>
             <circle r={34} fill={C.violet} stroke={INK} strokeWidth={4} />
             <path d="M-14,0 L-4,10 L16,-12" stroke={C.cream} strokeWidth={6} fill="none" strokeLinecap="round" />
@@ -1301,7 +1357,7 @@ const SHOTS: Record<number, React.FC<SceneProps>> = {1: S1, 2: S2, 3: S3, 4: S4,
 const SHOT_ORDER = [1, 2, 3, 4, 5, 6, 7];
 
 type Beat = {id: number; at: number; label: string};
-const Shot: React.FC<{n: number; from: number; dur: number; beats: Beat[]; kicks: number[]}> = ({n, from, dur, beats, kicks}) => {
+const Shot: React.FC<{n: number; from: number; dur: number; beats: Beat[]; kicks: number[]; end?: number}> = ({n, from, dur, beats, kicks, end}) => {
   const f = useCurrentFrame();
   const b = (id: number) => {
     const x = beats.find((y) => y.id === (IDS[id] ?? id));
@@ -1313,7 +1369,7 @@ const Shot: React.FC<{n: number; from: number; dur: number; beats: Beat[]; kicks
   };
   const voice = useVoice();
   const Comp = SHOTS[n];
-  const p = {f, from, dur, b, kicks, bt, acc: voice.accentAt(from + f)};
+  const p = {f, from, dur, b, kicks, bt, acc: voice.accentAt(from + f), end: end ?? dur};
   return Comp ? <Comp p={p} /> : null;
 };
 
@@ -1354,7 +1410,7 @@ export const Ep1225: React.FC<Props> = ({captions: cues = [], scenes, beats, kic
         {credits && (
           <Sequence name="CREDITS" from={end} durationInFrames={credits.frames}>
             <EndCredits data={credits} durationInFrames={credits.frames}
-              backdropDim={0.42} backdrop={<Sequence from={-last.dur}><Shot n={SHOT_ORDER[slots.length - 1]} from={last.from} dur={last.dur + credits.frames} beats={bs} kicks={kicks} /></Sequence>} />
+              backdropDim={0.42} backdrop={<Sequence from={-last.dur}><Shot n={SHOT_ORDER[slots.length - 1]} from={last.from} dur={last.dur + credits.frames} end={last.dur} beats={bs} kicks={kicks} /></Sequence>} />
           </Sequence>
         )}
       </AbsoluteFill>

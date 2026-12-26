@@ -67,7 +67,7 @@ B = [
   "eager", "LINE THREE · NOTCH THREE", "Lappy's eyes widen at its own spark", ""),
  (13, 2, W("rules"), "swell", "the camera",
   "pulls straight back off the card through the classroom's back wall into " + HOUSE + ", " + LIDS_S3 + ", each card in its own violet handwriting, while in the office cell the AI POLICY notepad sits still blank under " + MARKER,
-  "wonder", "TEACHER BY TEACHER", "a pen in the ground-right open room finishes a line while the shut rooms stay shut", ""),
+  "wonder", "WHERE ALLOWED · TEACHER BY TEACHER", "a pen in the ground-right open room finishes a line while the shut rooms stay shut", ""),
  (14, 3, 0.0, "roll", PENCIL,
   "rolls to the middle of the desk with a stubborn hitch every half turn toward a brushed nickel scale, as Lappy squashes down and peeks over its keys",
   "stubborn", "MEINERT WOULD PREFER", "Lappy's eyes narrow at the pencil", ""),
@@ -117,7 +117,7 @@ B = [
   "expectant", "THE LAST LINE", "Lappy's eyes flick up to the pen", ""),
  (28, 7, W("call"), "pop", "a violet chip",
   "pops in on the card's edge",
-  "steady", "FOR NOW · MOSTLY THE TEACHER'S CALL", "the chip settles with a small bounce", ""),
+  "steady", "IF ALLOWED · TEACHER SPELLS OUT THE RULES", "the chip settles with a small bounce", ""),
  (29, 7, W("still"), "shimmer", "the card's empty bottom line",
   "glows as a dashed blank line under the violet pen tip, nothing written on it",
   "expectant", "", "the pen tip trembles a hair above the line", ""),
@@ -148,7 +148,7 @@ S = [
  (6, 5, "wide-establish", "medium", "high", "school-gym-floor", "one-point-vanishing", "centered-hero-lowerthird", "horizontal-traverse", "single-organic-hero", "match-action", "travel", "One parent, one statement",
   "One warm light finds one chair in a dim gym, LOGAN MULLUN · ONE PARENT, an AI spark drifting into his notebook margin on 'AI can do' while he turns a critical-thinking gear himself, then a truck along the floor to a folding table where a clipboard clamps Danette Peterson's statement, a TEACHERS UNION stamp lands and a dashed committee table draws itself, AD HOC AI COMMITTEE · PLANNED"),
  (7, 7, "subject-portrait", "medium", "eye", "classroom-desk-window", "three-quarter-counter", "centered-hero-lowerthird", "vertical-rise", "multiplicity-swarm", "match-cut", "match", "Who writes next",
-  "Lappy's desk again, the lid held at notch three, the violet pen uncapping over the card's empty last line, FOR NOW · MOSTLY THE TEACHER'S CALL, then the camera rises out through the roof to the frame-one dollhouse with the district's graphite marker hovering over the whole building and nothing written"),
+  "Lappy's desk again, the lid held at notch three, the violet pen uncapping over the card's empty last line, IF ALLOWED · TEACHER SPELLS OUT THE RULES, then the camera rises out through the roof to the frame-one dollhouse with the district's graphite marker hovering over the whole building and nothing written"),
 ]
 
 AMBIENT = {1: "classroom room tone and a faint radiator tick", 2: "classroom room tone and a soft unison snore", 3: "classroom room tone and a far school hallway murmur",
