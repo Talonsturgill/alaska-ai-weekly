@@ -1279,6 +1279,12 @@ synthesis pass commits the EARNED ANGLE in the storyboard as `angle`: (a) the on
 (b) the two or three strongest supporting facts, (c) the fair counter-point it must honor, (d) the
 runner-up angles and why they lost. Phase 4 EXECUTES it and never re-litigates it.
 
+Before Phase 4, `python3 scripts/plate_claims_check.py --angle` must pass: it fails a hedge or
+quantifier (mostly, only, all, every, most, generally, for now, today ...) in angle.json's one_point
+or thesis that no claim in claims.json carries. The 12-25 one_point's "mostly the teacher's call"
+became a closing plate c7 contradicts and cost a fifth round (machine pass 2026-12-26). The same
+script runs in make_cut (every plate maps to a claim) and inside storyboard_check (Gate 0A).
+
 ## PHASE 4: THE DIRECTORS ROOM  (`run_cost.py phase directors`)
 
 ### Optional weekly presentation feedback

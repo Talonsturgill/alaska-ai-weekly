@@ -815,6 +815,23 @@ def main():
     except Exception as _e:
         print(f"  [board-claims] could not run ({_e}); plates not read against the claims")
 
+    # ---- 10b. NO PLATE HEDGES PAST ITS CLAIMS (machine pass 2026-12-26) ----
+    # scripts/plate_claims_check.py. Ep1225 beat 28 cited c7 and c8 and read FOR NOW · MOSTLY THE
+    # TEACHER'S CALL; neither claim says "mostly" and c7 says the opposite, and only round 4's judges
+    # caught it. A hedge or quantifier (mostly, only, all, every, most, generally, for now, today ...)
+    # on a plate that none of its cited claims carries fails here. Boards before 12-25 are not checked.
+    try:
+        import plate_claims_check as _pc
+        _cl_path = Path(sb_path).parent / "claims.json"
+        if _cl_path.exists():
+            _pr = _pc.analyze_board(sb, json.loads(_cl_path.read_text()))
+            for _p in _pr["problems"]:
+                problems.append(f"plate-hedges: {_p}")
+            print(f"  [plate-hedges] {_pr['checked']} plates read for hedges against their claims"
+                  + (f" ({_pr['skipped']}, not checked)" if _pr["skipped"] else ""))
+    except Exception as _e:
+        print(f"  [plate-hedges] could not run ({_e}); plate hedges not read against the claims")
+
     # ---- 11. NOT A RELABEL OF A RECENT FILM'S SHOT TEMPLATE (machine pass 2026-11-12) ----
     # scripts/template_slot_check.py. Gate 0B called 11-12's v1 "a relabel of 11-11's template" and
     # the board and scenes were rebuilt after the source gates were green. The film fingerprint above
