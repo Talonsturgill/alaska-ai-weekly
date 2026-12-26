@@ -20,6 +20,10 @@ in the episode source before the first render, so this reads the source, scene b
           ARCTIC CIRCLE inside FIRST VOYAGER ACROSS THE ARCTIC CIRCLE is context and passes)
   STACK   one ' · ' segment of two letters or more on three or more surfaces of one scene (ALPINE),
           attributions (PER ..., VIA ..., OUR COUNT) excepted, since the house cites beside each figure
+  SWAP    (machine pass 2026-12-26, queue plate-text-swap-mid-shot) two plates in one scene at the same
+          literal y (one slot) that share a ' · ' segment of two words or more: the plate re-fades into
+          a near copy of itself mid-shot. Ep1225 S6 read LOGAN MULLUN · ONE PARENT, then ONE PARENT ·
+          CRITICAL THINKING in the same slot (round 5 j1). Give the second fact its own slot or a cut.
 
 DOUBLE is the one FAIL (exit 1), promoted by the 2026-12-24 machine pass (queue
 repeat-text-advisory-to-fail): the art carries, word for word, a whole ' · ' segment of two words or
@@ -78,15 +82,26 @@ def scenes(src):
     return out
 
 
-def surfaces(body):
-    plates, art = [], []
+YLIT = re.compile(r"(?<![\w.])y=\{\s*(-?\d+(?:\.\d+)?)\s*\}")
+
+
+def plate_slots(body):
+    """[(plate text, literal y or None)] for each <Plate> in a scene, in source order."""
+    out = []
     for m in PLATE.finditer(body):
         nxt = body.find("<", m.end())
-        a = ATTR.search(body[m.end(): nxt if nxt > 0 else m.end() + 600])
+        tag = body[m.end(): nxt if nxt > 0 else m.end() + 600]
+        a = ATTR.search(tag)
         if a:
             t = next(g for g in a.groups() if g is not None)
             if norm(t) and norm(t) not in IGNORE:
-                plates.append(t)
+                y = YLIT.search(tag)
+                out.append((t, float(y.group(1)) if y else None))
+    return out
+
+
+def surfaces(body):
+    plates, art = [p for p, _y in plate_slots(body)], []
     for m in PROP.finditer(body):
         if m.group(1) == "Plate":
             continue
@@ -136,6 +151,16 @@ def analyze_scene(name, body):
     for s, n in counts.items():
         if n >= 3:
             found.append(f"{name} STACK: {s!r} is on {n} surfaces in one shot")
+    slots = plate_slots(body)
+    for i, (a, ya) in enumerate(slots):
+        for b, yb in slots[i + 1:]:
+            if ya is None or ya != yb or norm(a) == norm(b):
+                continue
+            shared = [x for x in segments(a) if len(words(x)) >= 2 and not ATTRIB.match(x)
+                      and x in segments(b)]
+            if shared:
+                found.append(f"{name} SWAP: {a!r} re-fades to {b!r} in one slot (y {ya:g}), both carry "
+                             f"{shared[0]!r}; give the second fact its own slot or a cut")
     return found
 
 
@@ -210,9 +235,23 @@ def _self_test():
     got = analyze_scene("S8", scenes(ep1203_s8)[0][1])
     if any(" FAIL " in g for g in got):
         bad.append(f"12-03 partial echo promoted to FAIL: {got}")
+    ep1225_s6 = '''const S6: React.FC<SceneProps> = ({p}) => {
+  return (<Frame p={p} overlay={<>
+        <Plate text="LOGAN MULLUN · ONE PARENT" y={515} size={32} p={plateSeq(f, T6, 0)} />
+        <Plate text="ONE PARENT · CRITICAL THINKING" y={515} size={30} p={plateSeq(f, T6, 1)} />
+        <Plate text="TEACHERS UNION · AD HOC AI COMMITTEE" y={515} size={28} p={plateSeq(f, T6, 3)} />
+        <Plate text="ONE PARENT · AT HOME" y={1250} size={28} p={1} />
+    </>}></Frame>);
+};
+'''
+    got = analyze_scene("S6", scenes(ep1225_s6)[0][1])
+    swaps = [g for g in got if " SWAP:" in g]
+    if len(swaps) != 1 or "LOGAN MULLUN" not in swaps[0] or any(" FAIL " in g for g in got):
+        bad.append(f"12-25 S6 ONE PARENT swap in one slot not the one NOTE (the y 1250 plate is another slot): {got}")
     print("repeat_text_check self-test:", "FAIL " + "; ".join(bad) if bad else
           "PASS (12-03 S8 NO RESULTS echo stays a NOTE, 12-01 S8 WHO WAS RIGHT? double and ALPINE stack, "
-          "twice-plated, 12-24 S2 ANDY ALLEN double fails and passes once the plate drops the name, clean scene quiet)")
+          "twice-plated, 12-24 S2 ANDY ALLEN double fails and passes once the plate drops the name, 12-25 S6 "
+          "ONE PARENT slot swap is a NOTE, clean scene quiet)")
     return 1 if bad else 0
 
 

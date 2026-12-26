@@ -72,6 +72,8 @@ Usage
 
   # after EVERY graded round (its cards already recorded with panel_ledger.py)
   python3 scripts/ship_gate.py snapshot --round 3
+  # a round its cards name false (a fact, a plate) never ships: withdraw it, kept or not yet kept
+  python3 scripts/ship_gate.py snapshot --round 4 --withdraw "closing plate false against c7"
   # once max_revision_cycles rounds are kept
   python3 scripts/ship_gate.py release-at-cap && python3 scripts/ship_gate.py check
 """
@@ -518,9 +520,23 @@ def round_manifests():
     return sorted(out, key=lambda d: d.get("round", 0))
 
 
+def withdrawn(m):
+    """The reason a kept round was withdrawn, or None (machine pass 2026-12-26, queue
+    release-at-cap-known-false-round). Ep1225 round 4 cleared the bar at 7.23 while two judges had
+    named its closing plate false against c7; had round 5 graded under it, release-at-cap would have
+    restored the false cut, and the only guard was a worklog note. A withdrawn round still counts as
+    graded toward the cap, and it can never be released or recorded."""
+    r = m.get("withdrawn")
+    return str(r) if r else None
+
+
 def best_round(manifests):
-    """Highest median wins; a tie goes to the later round (the film the fixes were made on)."""
-    return max(manifests, key=lambda d: (float(d["median"]), int(d["round"])))
+    """Highest median wins; a tie goes to the later round (the film the fixes were made on).
+    A withdrawn round never wins; None when every kept round is withdrawn."""
+    live = [m for m in manifests if not withdrawn(m)]
+    if not live:
+        return None
+    return max(live, key=lambda d: (float(d["median"]), int(d["round"])))
 
 
 def cap_release_problems(v):
@@ -538,6 +554,8 @@ def cap_release_problems(v):
     if len(mans) < cap:
         return [f"released_at_cap needs {cap} graded rounds snapshotted; {len(mans)} are."]
     best = best_round(mans)
+    if best is None:
+        return ["every kept round is withdrawn, so no round may be released at the cap."]
     probs = []
     if int(rel.get("round", -1)) != int(best["round"]):
         probs.append(f"released round {rel.get('round')} is not the best round ({best['round']}, "
@@ -552,7 +570,21 @@ def cmd_snapshot(a):
 
     Run after EVERY graded round, the moment its cards are in panel_ledger.py. Provenance is
     checked here, on the bytes the judges just graded, so a later release-at-cap can restore them
-    even after the source has moved on."""
+    even after the source has moved on.
+
+    `--withdraw "<reason>"` marks the round as never to ship (a false fact its cards name, say).
+    On a round already kept it only adds the mark, whatever is on disk now; a mark is never cleared."""
+    reason = (getattr(a, "withdraw", None) or "").strip()
+    if getattr(a, "withdraw", None) is not None and not reason:
+        sys.exit("ship_gate snapshot: --withdraw needs the reason, in words.")
+    kept = ROUNDS / f"r{a.round}" / "manifest.json"
+    if reason and kept.exists():
+        m = json.loads(kept.read_text())
+        m["withdrawn"] = "; ".join(x for x in (withdrawn(m), reason) if x)
+        kept.write_text(json.dumps(m, indent=2))
+        print(f"ship_gate: round {a.round} WITHDRAWN ({m['withdrawn']}). It still counts toward the "
+              f"cap and release-at-cap will skip it.")
+        return
     check_render_is_current()
     arts, ev = artifact_state()
     if not ev:
@@ -578,10 +610,15 @@ def cmd_snapshot(a):
     for n in ev:
         shutil.copy2(REVIEW / n, dest / "evidence" / n)
     med = _median(totals)
-    man.write_text(json.dumps({
+    prior = withdrawn(json.loads(man.read_text())) if man.exists() else None
+    keep = {
         "round": a.round, "median": med, "judges": totals,
         "snapshotted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "artifacts": arts, "evidence": ev}, indent=2))
+        "artifacts": arts, "evidence": ev}
+    if prior or reason:
+        keep["withdrawn"] = "; ".join(x for x in (prior, reason) if x)
+        print(f"ship_gate: round {a.round} WITHDRAWN ({keep['withdrawn']}); release-at-cap will skip it.")
+    man.write_text(json.dumps(keep, indent=2))
     cap = max_cycles()
     n = len(round_manifests())
     print(f"ship_gate: round {a.round} kept (median {med:.2f}, {len(totals)} card(s)). "
@@ -599,7 +636,14 @@ def cmd_release_at_cap(a):
     if cap is None or len(mans) < cap:
         sys.exit(f"ship_gate release-at-cap: {len(mans)} of {cap} graded rounds are kept. "
                  f"The cap is not reached; keep improving the film.")
+    for m in mans:
+        if withdrawn(m):
+            print(f"ship_gate release-at-cap: skipping round {m['round']} (median {float(m['median']):.2f}), "
+                  f"withdrawn: {withdrawn(m)}")
     best = best_round(mans)
+    if best is None:
+        sys.exit("ship_gate release-at-cap: every kept round is withdrawn, so there is no cut to release. "
+                 "Fix the film and grade a new round.")
     src = ROUNDS / f"r{best['round']}"
     for n in DELIVERABLES + [c for c in COMPANIONS if (src / c).exists()]:
         shutil.copy2(src / n, RENDER / n)
@@ -692,6 +736,10 @@ def cmd_check(a):
     for name in arts:
         if name not in (v.get("artifacts") or {}):
             problems.append(f"{name} is a deliverable but was never graded.")
+    for m in round_manifests():
+        if withdrawn(m) and v.get("artifacts") and m.get("artifacts") == v.get("artifacts"):
+            problems.append(f"THE VERDICT IS BOUND TO ROUND {m['round']}, WHICH WAS WITHDRAWN: "
+                            f"{withdrawn(m)}. A withdrawn cut never ships; fix it and grade a new round.")
 
     # ---- 2b. IS THERE A SOUND DESIGN AT ALL? (2026-08-13) ----
     # Every judge on every round capped Sound at 6 or 7 with the same sentence: the mix passes
@@ -817,6 +865,8 @@ def main():
     c.set_defaults(fn=cmd_check)
     sn = sub.add_parser("snapshot", help="keep one graded round's bytes, evidence and median")
     sn.add_argument("--round", type=int, required=True)
+    sn.add_argument("--withdraw", type=str, default=None, metavar="REASON",
+                    help="mark this round as never to ship, with the reason (a refusal, never an override)")
     sn.set_defaults(fn=cmd_snapshot)
     rc = sub.add_parser("release-at-cap",
                         help="at max_revision_cycles graded rounds, restore and bind the best cut")

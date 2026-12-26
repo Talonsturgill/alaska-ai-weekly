@@ -145,6 +145,11 @@ step caption_spelling  2 python3 scripts/caption_spelling_check.py
 step readout           2 python3 scripts/readout_check.py
 step visible_copy      2 python3 scripts/visible_copy_check.py
 step claims_contract   2 python3 scripts/claims_contract_check.py
+# Machine pass 2026-12-26 (queue plate-claim-map): Ep1225 round 4 closed on FOR NOW · MOSTLY THE TEACHER'S
+# CALL, copied from the angle, carried by no claim and contradicted by c7; it passed every gate and three
+# editor reads and cost a fifth round. Every plate and separator tag maps to a claim (prop, on_screen, board
+# annotation or segment by segment), and a hedge or quantifier its claims never say fails.
+step plate_claims      2 python3 scripts/plate_claims_check.py
 # Machine pass 2026-10-23, a repeat offender (10-02, 10-23 four cuts running). A label behind a
 # character, under a quote card, or past the frame after a push-in passed every gate above,
 # because each models one source relationship and none models a label against ART or reads the
