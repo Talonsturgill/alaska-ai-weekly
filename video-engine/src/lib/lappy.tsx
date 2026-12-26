@@ -1,5 +1,5 @@
 import React from 'react';
-import type {ObjectAct} from './objectact';
+import {objectAct, type ObjectAct} from './objectact';
 
 // LAPPY (NET-NEW 2026-12-25, "One Desk at a Time"). A chunky district-issue student laptop: dove grey shell, charcoal rubber
 // bumper, a white FNSBSD asset tag, and two round eyes in the webcam bezel. The LID ANGLE is its main expression (degrees,
@@ -65,8 +65,9 @@ export const Eyes: React.FC<{x: number; y: number; r: number; look: number; wide
 
 export const Lappy: React.FC<{
   x: number; y: number; s?: number; lid: number; spark?: number; f: number; id: string;
-  act?: ObjectAct; look?: number; sleepy?: number; card?: React.ReactNode; snore?: number; detail?: boolean;
-}> = ({x, y, s = 1, lid, spark = 0, f, id, act, look = 0, sleepy = 0, card, snore = 0, detail = true}) => {
+  act?: ObjectAct; cues?: number[]; gain?: number; look?: number; sleepy?: number; card?: React.ReactNode; snore?: number; detail?: boolean;
+}> = ({x, y, s = 1, lid, spark = 0, f, id, act: actIn, cues, gain = 1, look = 0, sleepy = 0, card, snore = 0, detail = true}) => {
+  const act = actIn ?? (cues ? objectAct(f, cues, {seed: Math.round(x), gain}) : undefined);
   const g = lidGeometry(lid + 0.7 * Math.sin(f / 19 + x * 0.01));
   const lean = act ? act.lean : 0, lift = act ? act.lift : 0, sx = act ? act.sx : 1, sy = act ? act.sy : 1;
   const lk = act ? act.lookDir * act.lookMix + act.saccade + look : look;
@@ -133,7 +134,7 @@ export const Lappy: React.FC<{
           <path d={`M${-bw},${hy} L${bw},${hy} L${g.wTop},${ty} L${-g.wTop},${ty}Z`} fill={LAPPY.shell} stroke={ink} strokeWidth={iw} strokeLinejoin="round" />
           <path d={`M${-g.wTop},${ty} L${g.wTop},${ty} L${g.wTop - 4},${ty + 10} L${-g.wTop + 4},${ty + 10}Z`} fill={LAPPY.bumper} />
           <path d={`M${-bw * 0.8},${hy + 6} L${bw * 0.8},${hy + 6}`} stroke={LAPPY.shellL} strokeWidth={5} opacity={0.8} />
-          {detail && <g transform={`translate(${g.wTop * 0.5} ${(hy + ty) / 2}) scale(1 ${Math.max(0.3, (ty - hy) / 90)})`}>
+          {detail && !card && <g transform={`translate(${g.wTop * 0.5} ${(hy + ty) / 2}) scale(1 ${Math.max(0.3, (ty - hy) / 90)})`}>
             <rect x={-38} y={-12} width={76} height={24} rx={3} fill={LAPPY.tag} stroke={ink} strokeWidth={2} />
             <text x={0} y={6} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={800} fontSize={15} fill={ink}>FNSBSD</text>
           </g>}
