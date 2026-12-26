@@ -65,6 +65,10 @@ import sys
 
 ZONE = 'America/Anchorage'
 ROUTINES = ('video', 'carousel', 'news', 'news_2', 'roundup', 'velocity_1', 'velocity_2', 'velocity_3')
+# Upload-Post's YouTube project has one daily upload cap
+# shared by all its customers. It resets at midnight Pacific (2 AM Central, 11 PM Alaska) and by
+# late afternoon it is spent, so evening YouTube slots were refused on December 24th and 25th, 2026
+# (youtube_project_daily_upload_limit). Every YouTube slot therefore sits early in that day.
 # platform -> routine -> (weekday HH:MM, weekend HH:MM) or (weekday, Saturday, Sunday), Alaska local time.
 WINDOWS = {
     'linkedin':  {'carousel': ('11:30', '09:00'), 'video': ('14:00', '10:30'), 'news': ('16:00', '12:00'),
@@ -79,9 +83,9 @@ WINDOWS = {
     'tiktok':    {'video': ('15:00', '15:00'), 'carousel': ('19:00', '19:00'), 'news': ('10:00', '10:00'),
                   'roundup': ('13:30', '13:30'),
                   'velocity_1': ('11:30', '11:30'), 'velocity_2': ('16:15', '16:15'), 'velocity_3': ('17:45', '17:45')},
-    'youtube':   {'video': ('07:00', '08:00'), 'carousel': ('13:00', '13:00'), 'news': ('16:00', '16:00'),
-                  'roundup': ('10:30', '10:30'),
-                  'velocity_1': ('05:30', '05:30'), 'velocity_2': ('11:45', '11:45'), 'velocity_3': ('14:30', '14:30')},
+    'youtube':   {'video': ('07:00', '07:00'), 'carousel': ('03:00', '03:00'), 'news': ('10:00', '10:00'),
+                  'roundup': ('11:00', '11:00'),
+                  'velocity_1': ('01:00', '01:00'), 'velocity_2': ('05:00', '05:00'), 'velocity_3': ('09:00', '09:00')},
     'x':         {'video': ('09:00', '09:00'), 'carousel': ('12:00', '12:00'), 'news': ('15:00', '15:00'),
                   'roundup': ('18:45', '18:45'),
                   'velocity_1': ('05:15', '05:15'), 'velocity_2': ('14:15', '14:15'), 'velocity_3': ('19:30', '19:30')},
@@ -180,7 +184,9 @@ def plan(platform, routine, placement='feed', segment_index=0, now=None):
     nxt_local_date = to_local(nxt).date()
     todays = slot_on(today, platform, routine) + stagger
     missed_today = todays < now + LEAD and nxt_local_date > today
-    if missed_today and DAY_START <= local.hour < DAY_END:
+    # YouTube's slots start at 1 AM, so a run that misses one before 6 AM also posts now, not tomorrow.
+    day_start = 1 if platform == 'youtube' else DAY_START
+    if missed_today and day_start <= local.hour < DAY_END:
         return {'scheduled_date': None, 'reason': 'missed today\'s %s slot, posting now in daytime' % platform}
     return {'scheduled_date': nxt.strftime('%Y-%m-%dT%H:%M:%SZ'),
             'local': to_local(nxt).strftime('%a %Y-%m-%d %H:%M %Z'),
