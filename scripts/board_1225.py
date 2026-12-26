@@ -74,13 +74,13 @@ B = [
  (15, 3, W("paper"), "thud", "a ream of paper",
   "drops onto the nickel scale's left pan, the right pan holding a small closed laptop lifting a little",
   "satisfied", "PAPER", "the beam dips once", ""),
- (16, 3, W("pencil"), "clink", PENCIL,
+ (16, 3, 0.3146, "clink", PENCIL,
   "hops up onto the left nickel pan beside the ream with a small metal clink",
   "proud", "PENCIL", "the beam dips a notch more", ""),
- (17, 3, W("a"), "slam", "a stack of school books",
+ (17, 3, W("books"), "slam", "a stack of school books",
   "lands on the left pan and the scale tips hard toward the paper side, the closed laptop rising",
   "satisfied", "PAPER · PENCIL · BOOKS · PREFERRED · MEINERT", "the scale beam wobbles twice and settles low on the paper side", ""),
- (18, 3, W("offline"), "blip", "Lappy",
+ (18, 3, 0.7537, "blip", "Lappy",
   "lets its AI spark blink off, sheepish",
   "sheepish", "OFFLINE", "the pencil gives a small proud bounce", ""),
  (19, 4, 0.0, "whoosh", "a long rectangular shadow",
@@ -261,6 +261,11 @@ def main():
             bt["draw"]["annotation"] = "none"
         if bt["draw"]["action"].startswith("rises back up through the ceiling"):
             bt["phrase"] = "open."
+        # keys 16 and 18 sit inside their words by line fraction (metronome), so name the word they land in
+        if bt["draw"]["action"].startswith("hops up onto the left nickel pan"):
+            bt["phrase"] = "pencil and books if"
+        if bt["draw"]["action"].startswith("lets its AI spark blink off"):
+            bt["phrase"] = "offline."
     lb, ls = board["beats"][-1], board["shots"][-1]
     lb["t"] = f"{lb['at_s']:.3f}-{total:.3f}"
     ls["t"] = f"{ls['start_s']:.3f}-{total:.3f}"

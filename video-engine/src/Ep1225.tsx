@@ -279,16 +279,20 @@ const House: React.FC<{f: number; lids: number[]; id: string; marker?: number; w
     </g>
     {/* front step, chair ring and the clicker */}
     <rect x={HX - 40} y={ROW_Y[1] + ROOM_H + 12} width={HW + 80} height={40} fill="#9A8F84" stroke={INK} strokeWidth={4} />
-    {chairs > 0 && Array.from({length: 9}).map((_, i) => {
+    {chairs > 0 && Array.from({length: 9}).map((_, i) => i).sort((a, c) => Math.sin((a / 9) * Math.PI * 2) - Math.sin((c / 9) * Math.PI * 2)).map((i) => {
       const a = (i / 9) * Math.PI * 2, k = clamp01(chairs * 9 - i);
-      const cx = 300 + Math.cos(a) * 120, cy = ROW_Y[1] + ROOM_H + 120 + Math.sin(a) * 34;
+      const cx = 290 + Math.cos(a) * 170, cy = ROW_Y[1] + ROOM_H + 128 + Math.sin(a) * 46;
+      const sc = (1.55 + 0.25 * Math.sin(a)) * (0.6 + 0.4 * k);
+      const face = Math.cos(a) > 0 ? -1 : 1;
       return k > 0 ? (
-        <g key={i} transform={`translate(${cx} ${cy}) scale(${0.6 + 0.4 * k})`} opacity={k}>
-          <ellipse cx={0} cy={22} rx={18} ry={5} fill="#000" opacity={0.25} />
-          <rect x={-14} y={-26} width={28} height={8} rx={2} fill={C.nickel} stroke={INK} strokeWidth={2} />
-          <rect x={-14} y={-6} width={28} height={8} rx={2} fill={C.nickel} stroke={INK} strokeWidth={2} />
-          <line x1={-12} y1={-26} x2={-12} y2={20} stroke={INK} strokeWidth={3} />
-          <line x1={12} y1={-26} x2={12} y2={20} stroke={INK} strokeWidth={3} />
+        <g key={i} transform={`translate(${cx} ${cy}) scale(${sc * face} ${sc})`} opacity={k}>
+          <ellipse cx={0} cy={23} rx={22} ry={6} fill="#000" opacity={0.25} />
+          <line x1={-11} y1={-32} x2={-13} y2={22} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+          <line x1={9} y1={-32} x2={11} y2={22} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+          <rect x={-15} y={-38} width={28} height={13} rx={3} fill={C.nickel} stroke={INK} strokeWidth={2.5} />
+          <path d="M-14,-6 L16,-6 L22,4 L-8,4Z" fill={C.nickel} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+          <line x1={-6} y1={4} x2={20} y2={22} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+          <line x1={20} y1={4} x2={-6} y2={22} stroke={INK} strokeWidth={3} strokeLinecap="round" />
         </g>
       ) : null;
     })}
@@ -382,7 +386,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
             card={<g transform={`translate(0 ${cardY}) rotate(${settle(f, b(4), 3, 6)})`}><RulesCard lines={0} f={f} /></g>} />
           {f > b(4) - 8 && f < b(4) + 40 && (
             <g opacity={1 - clamp01((f - b(4) - 24) / 16)}>
-              <Hand f={f} x={LX + LS * 158} y={LY + LS * (lidTop(10) - 90 + cardY)} s={1.0} angle={80} grip="point" cues={[b(4)]} sleeve={C.oat} cuff={C.oatD} skin={C.skin} arm={320} />
+              <Hand f={f} x={LX + LS * 158} y={LY + LS * (lidTop(10) - 90 + cardY)} s={1.0} angle={80} grip="point" cues={[b(4)]} sleeve={C.oat} cuff={C.oatD} skin={C.skin} arm={1150} />
             </g>
           )}
           {f >= b(4) && f < b(4) + 10 && <g transform={`translate(${LX} ${LY + LS * (lidTop(10) - 110)})`} opacity={1 - (f - b(4)) / 10}>
@@ -405,7 +409,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const flick = f >= b(9) && f < b(9) + 14 ? (Math.floor((f - b(9)) / 3) % 2) : 1;
   const T = [12, b(8)];
   return (
-    <Frame p={p} cam={row ? {z: 1 + 0.5 * push, fx: lerp(540, 600, push), fy: lerp(900, 880, push)} : {z: 1.05 - 0.04 * plateIn, fx: 540, fy: 960}}
+    <Frame p={p} cam={row ? {z: 1 + 0.5 * push, fx: lerp(540, 600, push), fy: lerp(900, 880, push)} : {z: 1.06 + 0.05 * easeIO(f, 16, 160), fx: 540, fy: 1000}}
       overlay={<>
         <Plate text="SUPERINTENDENT LUKE MEINERT · AN INITIAL STEP" y={515} size={26} p={plateSeq(f, T, 0)} />
         <Plate text="TODAY · AI GENERALLY NOT ALLOWED IN MOST CLASSROOMS" y={515} size={28} p={plateSeq(f, T, 1)} />
@@ -414,7 +418,8 @@ const S2: React.FC<SceneProps> = ({p}) => {
       {!row ? (
         <g>
           <Classroom f={f} id="s2c" deskY={1000} winX={600} />
-          <g transform={`translate(540 ${lerp(1500, 1180, plateIn)}) rotate(${-3 + settle(f, 16, 2, 6)})`}>
+          <Lappy x={915} y={1140} s={0.74} lid={11} f={f} id="s2lap" detail={false} look={-0.8} sleepy={0.3} cues={[16]} />
+          <g transform={`translate(440 ${lerp(1500, 1110, plateIn)}) rotate(${-3 + settle(f, 16, 2, 6)}) scale(1.15)`}>
             <ellipse cx={8} cy={92} rx={330} ry={18} fill="#000" opacity={0.3} />
             <path d="M-320,90 L-290,-90 L290,-90 L320,90Z" fill={C.edge} stroke={INK} strokeWidth={5} />
             <rect x={-280} y={-80} width={560} height={150} rx={10} fill={C.enamel} stroke={INK} strokeWidth={5} />
@@ -422,6 +427,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
             <text x={0} y={22} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={64} letterSpacing={6} fill={INK}>MEINERT</text>
             <rect x={-260 + ((f * 14) % 700)} y={-80} width={40} height={150} fill="#FFFFFF" opacity={0.35} transform="skewX(-20)" />
           </g>
+          <Marker x={760} y={1262} rot={-8} s={0.9} />
         </g>
       ) : (
         <g>
@@ -478,7 +484,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
           <Lappy x={LX} y={LY} s={LS} lid={lid} spark={0.4 + 0.6 * clamp01(lines / 3)} f={f} id="s3lap" cues={[b(10), b(12)]} act={act} look={0.5}
             card={<RulesCard lines={lines} f={f} />} />
           {f >= b(10) - 6 && (
-            <Hand f={f} x={cardPt(lid, Math.min(2, Math.floor(lines)), lines - Math.floor(lines))[0]} y={cardPt(lid, Math.min(2, Math.floor(lines)), 0)[1]} s={1.0} angle={-28} grip="pinch" write={f < b(13) ? 1 : 0} sleeve={C.oat} cuff={C.oatD} skin={C.skin} arm={300} cues={[b(10), b(11), b(12)]}>
+            <Hand f={f} x={cardPt(lid, Math.min(2, Math.floor(lines)), lines - Math.floor(lines))[0]} y={cardPt(lid, Math.min(2, Math.floor(lines)), 0)[1]} s={1.0} angle={-12} grip="pinch" write={f < b(13) ? 1 : 0} sleeve={C.oat} cuff={C.oatD} skin={C.skin} arm={1150} cues={[b(10), b(11), b(12)]}>
               <FountainPen />
             </Hand>
           )}
@@ -545,36 +551,42 @@ const NickelScale: React.FC<{x: number; y: number; tilt: number; f: number; left
     </g>
   );
 };
+const SX = 470, SY = 1170, SK = 1.25;
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const ream = ease(f, b(15) - 6, 10), pen = ease(f, b(16) - 2, 12), books = clamp01((f - b(17) + 6) / 6);
+  const ream = ease(f, b(15) - 6, 10), pen = ease(f, b(16) - 10, 10), books = clamp01((f - b(17) + 6) / 6);
   const tilt = -(0.25 * ream + 0.2 * pen + 0.55 * books) + settle(f, b(17), 0.12, 6) + settle(f, b(15) + 4, 0.06, 5);
   const roll = clamp01(f / 26);
   const act = objectAct(f, [b(14), b(18)], {toward: [-1, -1], seed: 8});
   const off = f >= b(18) ? Math.max(0, 1 - (f - b(18)) / 6) : 1;
   const T = [b(14), b(17)];
+  // the left pan's surface in screen px (NickelScale geometry at scale SK about its base), where the pencil lands
+  const ang = ((tilt * 14 + Math.sin(f / 13) * 0.6) * Math.PI) / 180;
+  const land: [number, number] = [SX + SK * (-250 * Math.cos(ang)) + 10, SY + SK * (-330 + 250 * Math.sin(ang) + 150) - 30 * SK];
   return (
     <Frame p={p} cam={{z: 1.02 + 0.05 * easeIO(f, 0, p.dur), fx: 520, fy: 930}}
       overlay={<>
         <Plate text="MEINERT WOULD PREFER" y={515} size={34} p={plateSeq(f, T, 0)} />
         <Plate text="PAPER · PENCIL · BOOKS · PREFERRED · MEINERT" y={515} size={26} p={plateSeq(f, T, 1)} />
-        <Plate text="OFFLINE" x={850} y={820} size={28} p={ease(f, b(18), 10)} />
+        <Plate text="OFFLINE" x={780} y={606} size={28} p={ease(f, b(18), 10)} />
       </>}>
       <Classroom f={f} id="s4c" deskY={940} />
-      <NickelScale x={430} y={1150} tilt={tilt} f={f}
+      <g transform={`translate(${SX} ${SY}) scale(${SK}) translate(${-SX} ${-SY})`}>
+      <NickelScale x={SX} y={SY} tilt={tilt} f={f}
         left={<g>
           {ream > 0.01 && <g transform={`translate(0 ${-200 * (1 - ream)})`}><rect x={-80} y={-46} width={160} height={46} rx={3} fill={C.paper} stroke={INK} strokeWidth={3} /><rect x={-80} y={-30} width={160} height={12} fill={C.violetL} opacity={0} /></g>}
           {books > 0.01 && <g transform={`translate(0 ${-46 - 260 * (1 - books)})`}><Books x={0} y={0} /></g>}
         </g>}
         right={<g transform={`translate(0 0)`}><Lappy x={0} y={-30} s={0.42} lid={0} f={f} id="s4small" detail={false} cues={[b(17)]} /></g>} />
+      </g>
       {/* the stubborn pencil rolls in, then hops onto the left pan */}
       {pen < 0.99 ? (
-        <Pencil x={lerp(-160, 160, roll) + 160 * pen} y={1230 - 240 * pen - 160 * Math.sin(pen * Math.PI)} rot={roll * 360 * 0 + 8 * Math.sin(f / 4) * (1 - pen)} f={f} />
+        <Pencil x={lerp(lerp(-160, 160, roll), land[0], pen)} y={lerp(1240, land[1], pen) - 160 * Math.sin(pen * Math.PI)} rot={lerp(8 * Math.sin(f / 4), -10, pen)} f={f} />
       ) : (
-        <Pencil x={190} y={960 + (tilt + 1) * 60 - 80} rot={-10} f={f} proud={f >= b(18) ? Math.abs(Math.sin((f - b(18)) / 3)) * Math.exp(-(f - b(18)) / 12) : 0} />
+        <Pencil x={land[0]} y={land[1]} rot={-10} f={f} proud={f >= b(18) ? Math.abs(Math.sin((f - b(18)) / 3)) * Math.exp(-(f - b(18)) / 12) : 0} />
       )}
-      <IdleFigure f={f} x={860} footY={1160} h={260} seed={4} cues={[b(14), b(18)]}>
-        <Lappy x={860} y={1160} s={0.75} lid={30} spark={off * 0.9} f={f} id="s4lap" act={{...act, sy: act.sy * 0.86}} look={-0.8} />
+      <IdleFigure f={f} x={900} footY={1290} h={210} seed={4} cues={[b(14), b(18)]}>
+        <Lappy x={900} y={1290} s={0.62} lid={30} spark={off * 0.9} f={f} id="s4lap" act={{...act, sy: act.sy * 0.86}} look={-0.8} />
       </IdleFigure>
     </Frame>
   );
@@ -777,7 +789,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
           <Lappy x={LX} y={LY} s={LS} lid={35} spark={1} f={f} id="s7lap" cues={[b(27), b(29)]} act={act} look={0.4 + 0.4 * glow}
             card={<RulesCard lines={3} blank={glow} f={f} />} />
           <Hand f={f} x={cardPt(35, 3, 0.15)[0] + 6 * Math.sin(f / 9)} y={cardPt(35, 3, 0)[1] - 26 - 10 * glow + 2 * Math.sin(f / 2.5) * glow}
-            s={1.0} angle={-28} grip="pinch" write={0} sleeve={C.oat} cuff={C.oatD} skin={C.skin} arm={300} cues={[b(27), b(29)]}>
+            s={1.0} angle={-12} grip="pinch" write={0} sleeve={C.oat} cuff={C.oatD} skin={C.skin} arm={1150} cues={[b(27), b(29)]}>
             <FountainPen capped={uncap} />
           </Hand>
           {chip > 0.01 && <g transform={`translate(${LX - LS * 150} ${LY + LS * (lidTop(35) - 20)}) rotate(${8 + settle(f, b(28) + 6, 5, 6)}) scale(${chip})`}>
