@@ -1792,6 +1792,9 @@ mid-delivery change.
     carrying their cards until the median clears or the round cap is reached.
   - **EVERY GRADED ROUND IS KEPT** (owner, 2026-12-09). Right after a round's cards are recorded,
     `python3 scripts/ship_gate.py snapshot --round <n>` keeps that cut's bytes, evidence and median.
+    A round whose cards or editor name a false fact or plate is withdrawn the same moment, with
+    `snapshot --round <n> --withdraw "<reason>"` (kept or not yet kept): release-at-cap skips it and
+    prints why, and `check` refuses a verdict bound to it (machine pass 2026-12-26, the 12-25 round 4).
   - On ANY failure: ONE dispatch-fixer per named failure, patch the ROOT CAUSE, re-cut with
     make_cut.sh (which rebuilds the evidence from the new render), re-grade. Never re-grade bytes
     that were not re-rendered; that measures the panel, not the film.

@@ -138,6 +138,65 @@ class RoundCapTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("BELOW THE 7.0 SHIP BAR", text)
 
+    # machine pass 2026-12-26 (queue release-at-cap-known-false-round): Ep1225 round 4 held the best
+    # median with a closing plate two judges named false against c7.
+    def test_withdrawn_round_is_skipped_at_the_cap(self):
+        for r, t in {1: [6.7], 2: [6.8], 3: [6.9], 4: [7.23], 5: [7.1]}.items():
+            self.grade(r, t)
+        with redirect_stdout(io.StringIO()):
+            sg.cmd_snapshot(SimpleNamespace(round=4, withdraw="closing plate false against c7"))
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            sg.cmd_release_at_cap(SimpleNamespace())
+        self.assertIn("skipping round 4", buf.getvalue())
+        self.assertIn("closing plate false against c7", buf.getvalue())
+        v = json.loads((self.out / "panel_verdict.json").read_text())
+        self.assertEqual(v["released_at_cap"]["round"], 5)
+        self.assertEqual((self.out / "dispatch_master.mp4").read_bytes(), b"cut 5 dispatch_master.mp4")
+        code, text = self.check()
+        self.assertEqual(code, 0, text)
+
+    def test_withdraw_at_snapshot_time_and_never_cleared(self):
+        self.grade(1, [7.0])
+        for n in sg.DELIVERABLES:
+            (self.out / n).write_bytes(f"cut 2 {n}".encode())
+        (self.review / "contact.jpg").write_bytes(b"sheet 2")
+        d = json.loads(self.cards.read_text())
+        d["cards"]["r2j1"] = {"_round": 2, "_judge": 1, "weighted_total": 7.5}
+        self.cards.write_text(json.dumps(d))
+        with redirect_stdout(io.StringIO()):
+            sg.cmd_snapshot(SimpleNamespace(round=2, withdraw="false plate"))
+            sg.cmd_snapshot(SimpleNamespace(round=2))
+        m = json.loads((self.out / "rounds" / "r2" / "manifest.json").read_text())
+        self.assertEqual(m["withdrawn"], "false plate")
+        self.assertEqual(sg.best_round(sg.round_manifests())["round"], 1)
+        with redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            sg.cmd_snapshot(SimpleNamespace(round=1, withdraw="  "))
+
+    def test_every_round_withdrawn_refuses_release(self):
+        for r in range(1, 6):
+            self.grade(r, [7.1])
+            with redirect_stdout(io.StringIO()):
+                sg.cmd_snapshot(SimpleNamespace(round=r, withdraw="wrong"))
+        self.assertIsNone(sg.best_round(sg.round_manifests()))
+        with redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            sg.cmd_release_at_cap(SimpleNamespace())
+
+    def test_check_refuses_a_verdict_bound_to_a_withdrawn_round(self):
+        self.grade(1, [7.4, 7.5, 7.6])
+        with redirect_stdout(io.StringIO()):
+            sg.cmd_snapshot(SimpleNamespace(round=1, withdraw="false plate against c7"))
+        v = {"median": 7.5, "judges": [7.4, 7.5, 7.6],
+             "artifacts": {n: sg.sha(self.out / n) for n in sg.DELIVERABLES},
+             "evidence": {"contact.jpg": sg.sha(self.review / "contact.jpg")}}
+        (self.out / "panel_verdict.json").write_text(json.dumps(v))
+        code, text = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("WITHDRAWN", text)
+        # a cap verdict pointing at the withdrawn round is not valid either
+        v["released_at_cap"] = {"round": 1, "cap": 5}
+        self.assertTrue(sg.cap_release_problems(v))
+
 
 if __name__ == "__main__":
     unittest.main()
