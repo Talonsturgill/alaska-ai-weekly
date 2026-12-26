@@ -214,6 +214,8 @@ export interface HandProps {
   side?: 1 | -1;
   /** contact shadow at the work point */
   shadow?: boolean;
+  /** 2026-12-25: a knit sleeve (rib lines, heather flecks, a tall ribbed cuff, a cast shadow), off by default */
+  knit?: boolean;
   children?: React.ReactNode;
 }
 
@@ -268,7 +270,7 @@ export function pinchPose(f: number, write = 0, seed = 0, fps = 30) {
 export const Hand: React.FC<HandProps> = ({
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, grip = 'tool', curl, press = 0,
   gain = 1, seed = 0, skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300,
-  side = 1, shadow = true, children, write = 0, detent = 0,
+  side = 1, shadow = true, children, write = 0, detent = 0, knit = false,
 }) => {
   if (grip === 'thumb') {
     return <ThumbHand {...{f, x, y, s, angle, cues, fps, strength, curl, press, gain, seed, skin, sleeve, cuff, ink, arm, side, shadow, detent}}>{children}</ThumbHand>;
@@ -331,8 +333,11 @@ export const Hand: React.FC<HandProps> = ({
           const C0: V = [W0[0] + ax * 14, W0[1] + ay * 14];
           const E: V = [W0[0] + ax * arm, W0[1] + ay * arm];
           const q = (p: V, w: number): string => `${(p[0] + nx * w).toFixed(1)} ${(p[1] + ny * w).toFixed(1)}`;
+          const cuffLen = knit ? 38 : 20;
+          const at = (d: number): V => [C0[0] + ax * d, C0[1] + ay * d];
           return (
             <g>
+              {knit && <path d={`M ${q(C0, -38)} L ${q(E, -50)} L ${q(E, 50)} L ${q(C0, 38)} Z`} fill="#000" opacity={0.2} transform="translate(18 22)" />}
               <path d={`M ${q(W0, -30)} L ${q(E, -40)} L ${q(E, 40)} L ${q(W0, 30)} Z`} fill={tk.core} stroke={ink} strokeWidth={inkW} strokeLinejoin="round" />
               <path d={`M ${q(C0, -38)} L ${q(E, -50)} L ${q(E, 50)} L ${q(C0, 38)} Z`} fill={tSleeve.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
               <path d={`M ${q([C0[0] + ax * 12, C0[1] + ay * 12], -26)} L ${q(E, -34)}`} stroke={tSleeve.key} strokeWidth={10} opacity={0.7} />
@@ -341,8 +346,20 @@ export const Hand: React.FC<HandProps> = ({
                 const m: V = [W0[0] + ax * dd, W0[1] + ay * dd];
                 return <path key={dd} d={`M ${q(m, -18)} Q ${q([m[0] - ax * 8, m[1] - ay * 8], 0)} ${q(m, 22)}`} stroke={tSleeve.shade} strokeWidth={3} fill="none" />;
               })}
-              <path d={`M ${q(C0, -42)} L ${q(C0, 42)} L ${q([C0[0] + ax * 20, C0[1] + ay * 20], 44)} L ${q([C0[0] + ax * 20, C0[1] + ay * 20], -44)} Z`}
+              {knit && [-30, -20, -10, 0, 10, 20, 30].map((w) => (
+                <path key={`r${w}`} d={`M ${q(at(cuffLen + 4), w)} L ${q(E, w * 1.3)}`} stroke={tSleeve.shade} strokeWidth={2.2} opacity={0.42} />
+              ))}
+              {knit && Array.from({length: 46}).map((_, i) => {
+                const d = cuffLen + 10 + ((i * 53) % Math.max(40, arm - cuffLen - 20));
+                const w = (((i * 37) % 70) - 35) * (1 + d / Math.max(1, arm) * 0.3);
+                const pt = q(at(d), w).split(' ');
+                return <circle key={`h${i}`} cx={pt[0]} cy={pt[1]} r={2.2} fill={i % 3 ? tSleeve.key : tSleeve.shade} opacity={0.55} />;
+              })}
+              <path d={`M ${q(C0, -42)} L ${q(C0, 42)} L ${q(at(cuffLen), 44)} L ${q(at(cuffLen), -44)} Z`}
                 fill={tCuff.base} stroke={ink} strokeWidth={inkW} strokeLinejoin="round" />
+              {knit && [-32, -24, -16, -8, 0, 8, 16, 24, 32].map((w) => (
+                <path key={`c${w}`} d={`M ${q(at(3), w)} L ${q(at(cuffLen - 3), w)}`} stroke={tCuff.shade} strokeWidth={2.6} opacity={0.7} />
+              ))}
               <path d={`M ${q([C0[0] + ax * 6, C0[1] + ay * 6], -34)} L ${q([C0[0] + ax * 6, C0[1] + ay * 6], 34)}`} stroke={tCuff.key} strokeWidth={5} opacity={0.8} />
             </g>
           );

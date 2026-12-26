@@ -79,6 +79,9 @@ def normalize(card, bar=None):
     card = dict(card)
     if "axes" not in card and isinstance(card.get("axis_scores"), dict):
         card["axes"] = card["axis_scores"]
+    # 2026-12-25: a scorer returned its weighted total as `total`; read it as the same field.
+    if "weighted_total" not in card and isinstance(card.get("total"), (int, float)):
+        card["weighted_total"] = card["total"]
     if "ship" not in card and isinstance(card.get("weighted_total"), (int, float)):
         bar = threshold() if bar is None else bar
         card["ship"] = bool(card["weighted_total"] >= bar and not (card.get("hard_blockers") or []))
