@@ -1,0 +1,69 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "About two dozen parents joined a community talk as Fairbanks schools started writing AI rules, Alaska's News Source reports.",
+      "claims": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "Superintendent Luke Meinert says AI is generally not recommended or allowed in most classrooms.",
+      "claims": [
+        "c7"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "A teacher who allows it on an assignment must spell out the rules, he adds.",
+      "claims": [
+        "c8"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "He'd prefer paper, pencil and books if a lesson can go offline.",
+      "claims": [
+        "c10"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "The district plans to roll out draft technology guidelines next school year.",
+      "claims": [
+        "c6"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "Parent Logan Mullun worries AI can do students' critical thinking for them.",
+      "claims": [
+        "c13"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "Teachers union president Danette Peterson says in a statement the union plans an AI committee.",
+      "claims": [
+        "c15"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "How much stays the teacher's call is still open.",
+      "claims": [
+        "c8",
+        "c1"
+      ]
+    }
+  ],
+  "caption_fixups": {},
+  "caption_quotes": [],
+  "caption_split_after": [
+    "an assignment",
+    "mullun worries"
+  ]
+}

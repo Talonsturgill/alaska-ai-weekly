@@ -1,0 +1,73 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 1,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.981,
+    "heard": "About two dozen parents joined a community talk as Fairbank schools started writing AI rules, Alaska's news source reports. Superintendent Luke Minert says AI is generally not recommended or allowed in most classrooms. A teacher who allows it on an assignment must spell out the rules he adds. He'd prefer paper, pencil, and books if a lesson can go offline. The district plans to roll out draft technology guidelines next school year. Parent Logan Mullin worries AI can do students critical thinking for them. Teachers Union President Danette Peterson says in a statement the Union plans an AI committee. How much stays the teachers call is still open?",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.037,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 6.65,
+        "voiced_frac": 0.63,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 40.32,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 40.32,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (2 entries)",
+    "the Pace line did not name the target runtime, which is the format's only reliable length control; replaced with the required 43s paragraph"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 6,
+    "seconds": 4.12,
+    "runtime_s": 39.86,
+    "share": 0.1034,
+    "aim": 0.15,
+    "over_aim": false,
+    "longest_s": 0.8
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.977,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.981,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.968,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

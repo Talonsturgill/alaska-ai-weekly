@@ -1,0 +1,1569 @@
+{
+  "run_date": "2026-12-25",
+  "slug": "one-desk-at-a-time",
+  "title": "One Desk at a Time",
+  "concept": "The Fairbanks North Star Borough School District has started work on a policy for AI in its classrooms, opening with a community conversation about two dozen parents took part in (Alaska's News Source). Superintendent Luke Meinert says AI is generally not recommended or allowed in most classrooms, a teacher who allows it on an assignment has to spell out the rules, he'd prefer paper, pencil and books when a lesson can go offline, and the district plans to roll out draft technology guidelines next school year. One parent, Logan Mullun, worries AI can do students' critical thinking. Teachers union president Danette Peterson says in a statement the union plans an AI committee. The one point, right now it is mostly the teacher's call and the rules are only starting. Drawn as a dollhouse school where most classroom laptop lids sit shut, then one desk, LAPPY, whose lid opens one notch per line the teacher writes, while the district's graphite marker hasn't written yet. Never adopted, passed or banned, no event date, one parent and one union president, never a bloc, no humor at Mullun.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 41.86,
+  "fingerprint": {
+    "pov": "cross-section-cutaway",
+    "motion_vector": "vertical-drop",
+    "hero_treatment": "multiplicity-swarm",
+    "layout": "grid-modular",
+    "register": "a dollhouse school where most laptop lids sit shut, a dive into one desk where the lid opens a notch per line the teacher writes, and a district marker that hasn't written yet",
+    "palette": "Brick #8C4635, birch #E4C796, apricot #F6B98A glow, dove #B9B4AC laptop, violet #5B36C2 handwriting, nickel #A9AEB4, honey #D39B4E gymnasium, umber #24140F",
+    "camera_strategy": "a high cutaway of a whole school diving through one ceiling to a desk, an overhead truck along a laptop row, a graphic-match macro pulling back through the wall into the cutaway, a low two-up on a scale, a top-down on the district office desk, a gym truck from one lit chair to a folding table, then a rise out through the roof to frame one",
+    "light_story": "one low December sun raking in from back-left through every room's window, long shadows across birch, violet ink the only saturated accent, a single warm pool on one chair in a dim gym",
+    "metaphor": "a school as a dollhouse of mostly shut lids, the few open ones opened by their own teacher's handwriting, while the district's marker hovers unwritten"
+  },
+  "signature_shot": 3,
+  "palette": "Brick #8C4635, birch #E4C796, apricot #F6B98A glow, dove #B9B4AC laptop, violet #5B36C2 handwriting, nickel #A9AEB4, honey #D39B4E gymnasium, umber #24140F",
+  "divergence_note": "Against the last films: 12-24 an indigo blue-hour photo studio #232A5C with a concrete plinth, a graphite phone, a yellow #FFC531 accent and a centred single object on a surface with a hand turning a dial, ending on the exact frame-1 sound. This film opens on a whole building, not an object, keeps the notch-per-line idea as a mid-film macro, and its button rises out above the roof with a different sound from frame 1. 12-23 sunlit teal water and a teal chart #0F2E30 with a vertical cross-section stack rising; here the cutaway is entered by a descent. 12-22 a periwinkle clinic #9AA6D6 over an aubergine floor. Against the closest prior story, 12-11's per-syllabus AI rules (butter plaster #EADFC2, oak, teal-ink lockers #2F5560, a cobalt door #2F57B8 for faculty power, brass #C9A24A, a birch table #E8DCC0 under low lemon December-afternoon sun, a hallway of ClassroomDoors), the honest overlap is a birch desk and low December sun. The differences: an apricot sunset rather than lemon midday, desaturated brick rather than butter plaster, fountain-pen violet #5B36C2 for the teacher's ink rather than cobalt (the art director's pick; 12-24 had a small pale violet Siri chip #B7A6F0 with #4B3F8C type on an indigo field, while here violet is a saturated fountain-pen hue carrying the whole accent license on warm brick), brushed nickel and cream enamel with no brass anywhere, no doors, no corridor, and a vertical dollhouse rather than a horizontal hallway. The hero is a faced laptop, a new asset, unlike DialPhone (12-24) and Wedge (12-23).",
+  "treatment": {
+    "title": "One Desk at a Time",
+    "summary": "The Fairbanks North Star Borough School District has started work on classroom AI rules (Alaska's News Source). The film proves one point, right now whether AI shows up on a Fairbanks assignment is mostly the teacher's call and the district has only started writing the rules (c8). Frame one is a dollhouse cutaway of one Fairbanks school in low apricot sun, six classrooms with district laptops under violet-bordered cards, most lids shut, a nickel clicker on the front step counting ABOUT 24 PARENTS, and a blank AI POLICY notepad under the district's fat graphite marker in a small office cell. The camera dives through one ceiling onto one birch desk, where LAPPY, a chunky laptop with eyes in its webcam bezel, gets a blank TEACHER'S RULES card snapped into its lid clip and freezes at a crack. Meinert's cream enamel plate, then an overhead of a row of laptops snoring in unison, most shut (GENERALLY NOT ALLOWED \u00b7 MOST CLASSROOMS). A graphic match from one open laptop's spark to Lappy's spark, the teacher's violet pen writes three lines and the lid opens one notch per line, then the camera pulls back through the wall into the dollhouse, six cards in six hands, most lids still shut and Lappy's one of only two open, the district notepad still blank (the signature). The fair case, PAPER, the cedar pencil and BOOKS drop one by one onto a nickel scale that tips (c10). In the district's own office cell a closed DRAFT GUIDELINES folder slaps down beside the blank notepad, tagged NEXT SCHOOL YEAR \u00b7 PLANNED (c6, the rehook). In a dim gym one warm light finds one chair, LOGAN MULLUN \u00b7 ONE PARENT, turning a critical-thinking gear himself while an AI spark waits in the margin, played straight. A truck along the floor to a folding table, Peterson's statement clipped, a TEACHERS UNION stamp, a dashed committee table drawing itself (c15). The button, the violet pen over the card's blank last line, FOR NOW \u00b7 MOSTLY THE TEACHER'S CALL, then a rise out through the roof to the frame-one dollhouse with the district's graphite marker hovering over the whole building and nothing written.",
+    "judge_reasoning": "Judge reasoning: Pitch 1 was ranked first by three of the four red-teams and has the cleanest VO, a rehook inside the window at 26.5s and a fair case a muted viewer can follow, the pencil leading PAPER and BOOKS onto the scale. Red-teams 3 and 4 caught its one real flaw, a card that clamps the lid SHUT, which reads as the opposite of c8, so the cold open now uses pitch 2's SNAP that holds the lid at a crack and opens one notch per written line. Red-team 2 found the button closes the question, so it now asks the open half over pitch 3's two hovering pens. Pitch 2 fails on invented rule text, a 9 word headline and a rehook at 22s. Pitch 3 fails on a door wipe, 109 words and a ratchet that suggests the district's preference overrides the teacher. Pitch 4 has a crowded cold open, a padlock ban gag and a bent c10. "
+  },
+  "angle": {
+    "thesis": "Fairbanks schools have only started writing their AI rules, and right now the call sits with each teacher. Meinert says AI is generally not allowed in most classrooms, but a teacher who allows it on an assignment has to spell out the rules, so the policy the district just started is really about how much of that call stays with each teacher and how much it sets for everyone.",
+    "falsifiability": "False if the article shows a district-wide rule already set for how AI may be used on assignments, instead of each teacher who allows it spelling out the rules (c8), or if Meinert describes AI on assignments as banned outright or open to all. Analyst 3 fetched the full Alaska's News Source article in round one for any uniform assignment rule, any vote and any deadline, and found the responsibility placed on the teacher who allows it. Analyst 2 re-fetched it in round two and confirmed it. One nuance from that fetch, the article does name a new board policy as the goal ('to work with the district to devise a new board policy'), with no adopter and no date, so the film never says the board will decide and never says the board isn't involved.",
+    "one_point": "Right now, whether AI shows up on a Fairbanks assignment is mostly the teacher's call, and the district has only started writing the rules that decide how much stays that way.",
+    "proof_fact": "c8",
+    "supporting_facts": [
+      "c8, the mechanism and the proof. When a teacher allows AI on an assignment, Meinert says they have to spell out the rules. Concrete, present tense, filmable.",
+      "c7, the default it sits inside. AI is generally not recommended or allowed in most district classrooms, per Meinert, always with 'generally' and 'most', never a ban.",
+      "c1 with c2, c3 and c4, the start. The district has started work on an AI policy (Alaska's News Source), opening with a community conversation, about two dozen parents took part, Meinert called it an initial step. The hook number is 'about 24 parents' on screen, 'about two dozen' in VO."
+    ],
+    "credit_up_front": "Credit the district with what is true now and no more. It's asking the community before it writes (c1 to c4), it isn't looking at an outright ban right now (c9), and it already has a working rule for teachers who do allow AI (c8). Never credit it with a policy, a direction or an outcome.",
+    "fair_counterpoint": "Teacher discretion under a default of generally not allowed may just be caution while the policy gets written, not a lasting design. The district says it would prefer paper, pencil and books when a lesson can be done offline (c10), about two dozen parents at one conversation is an early, small start (c3), and the draft technology guidelines it plans to roll out next school year (c6) could tighten things. Drawn as ONE beat in the turn, a stack of PAPER, PENCIL and BOOKS slides onto the desk beside the teacher's rule card and weighs the scale down, while a DRAFT GUIDELINES folder marked NEXT SCHOOL YEAR sits closed and unread.",
+    "valence": "curious",
+    "valence_defense": "The reporting shows a working middle setting today and an open question about who holds the pen. No policy exists, so a win would overclaim (round two killed analyst 1's 'building rules that keep a door open' as a forecast), and the one parent on record asks for AI's limits to be taught rather than walled off, so a warning would invent a downside. All three round-two rankings put the structural angle first and all three best syntheses landed on curious with c8 as proof.",
+    "who_it_serves": "Fairbanks parents and students who don't know that today the AI rule on an assignment is the teacher's, and any Alaska district or family weighing who should write classroom AI rules.",
+    "peg": "Alaska's News Source, December 15th (the community conversation earlier this month). No exact event date (c2), so the film never says 'today', 'this week' or 'just'. The district has only started, which keeps the story live.",
+    "opener": "About 24 parents sat down in Fairbanks to start the school district's AI rules. Right now, the rule is mostly up to the teacher.",
+    "hero_image": "A Fairbanks classroom desk in 2.5D, a laptop with a small AI spark on its screen held shut by a big hand-lettered TEACHER'S RULES card clipped to it, a teacher's hand writing the terms. Behind, a ring of about 24 folding chairs and a district notepad headed AI POLICY with a blank page. In the turn, PAPER, PENCIL, BOOKS stack onto the desk and a closed DRAFT GUIDELINES folder waits for next school year.",
+    "human_voices": "c13 in the film as the one human input, Logan Mullun, one parent of two students, worries these tools can do students' critical thinking for them. Name him and say one parent, never the worry in Fairbanks, serious, no humor at him. c14's first clause (he wants students to learn AI makes mistakes) may follow as one half line if the words band allows, never the defensive tools. c15 in the film as the second input, Danette Peterson, president of the Fairbanks Education Association, said in a statement the union plans an ad hoc committee on the national teachers union's AI report. She stands for the union's plan, never for all teachers. Both land as inputs to the open question, not as a second movement.",
+    "cross_challenge": "Round two converged. All three analysts ranked analyst 3 (structural) first with c8 as proof. Analyst 3 conceded 'picked a third design', 'already stepped off' and 'settled' (the district is at an initial step, c4) and dropped its claim that the c6 guidelines decide teacher discretion. Analyst 1 conceded 'building rules that keep a door open' was a forecast with a falsifier only the future could trip, and moved its proof from c9 (a hedged negative that puts 'ban' in the viewer's ear) to c8. Analyst 2 conceded 'the honest local worry' turned one private parent into a bloc and that parking must_ship c6 in post copy was wrong, and kept the convergence of Mullun and Meinert only as two named people saying close to the same thing.",
+    "runner_ups": [
+      {
+        "angle": "a1, Alaska win, Fairbanks is building AI rules that keep a door open, teach it rather than ban it",
+        "lost_because": "it credits the district with an outcome a policy at its initial step hasn't reached, its falsifier could only trip on future events, and its proof c9 is a negative that leads with the word ban while c7 says AI is generally not allowed today"
+      },
+      {
+        "angle": "a2, local concern, the one parent's worry asks for AI to be taught carefully, the same request as AI literacy",
+        "lost_because": "it hangs the film on one private person, merges his words with Meinert's c11 by our reading, drops must_ship c6, and leaves a stranger not knowing what Fairbanks classrooms actually do today. Its human beat survives as c13 in the film"
+      },
+      {
+        "angle": "a3 round one, Fairbanks picked a third design and next year's guidelines decide who writes the rules",
+        "lost_because": "'picked' and 'design' overclaim a deliberate choice, the c6 link to teacher discretion isn't in the reporting, and the next-year question was a second movement. Revised, it is the winner"
+      }
+    ],
+    "wording_rules": [
+      "Never 'adopted', 'passed', 'banned AI', 'AI ban' or 'policy' as a finished thing. The district 'started work' (c1) and is at 'an initial step' (c4)",
+      "c7 always keeps 'generally' and 'most' and credits Meinert. Never 'AI is off', 'not allowed in classrooms' or any ban wording for today's default",
+      "c9 keeps 'right now', exact words if quoted. Don't build a line around the word ban",
+      "c6 is 'draft technology guidelines' the district 'plans to' roll out next school year. Never an AI policy, never certain, never 'they decide teacher authority'",
+      "Never say the school board will decide or isn't involved. No vote, no deadline",
+      "No exact event date, 'earlier this month' or nothing (c2). Never 'today' or 'just'",
+      "'About two dozen' in VO, 'ABOUT 24' on screen, always with about (c3)",
+      "c13 one parent, named, never parents as a group, no humor at him. c15 her statement, 'plans to', never all teachers",
+      "c12 (cell phone ban) stays out of the film, it puts 'ban' on screen for a different technology",
+      "No colons, dashes or semicolons, 'can't' never 'cannot'. Banned words 'gap', 'matters', 'pattern' and their plurals (analyst 3's round one used one, never quote it)",
+      "On-screen numbers are numerals, VO says 'about two dozen' and spells initialisms for the synth"
+    ],
+    "film_facts": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c13",
+      "c15"
+    ],
+    "post_copy_facts": [
+      "c5",
+      "c11",
+      "c12",
+      "c14 (beyond the optional first clause)",
+      "c16"
+    ],
+    "must_ship_note": "claims.json marks c1, c2, c3, c4, c6, c7, c8, c9, c10, c13 and c15 must_ship. Every one has a role in the film above: c1 to c4 the hook and start, c7 and c8 the proof, c9 one clause in the proof, c10 and c6 the drawn fair case, c13 and c15 the inputs in the button."
+  },
+  "claim_map": {
+    "1": [
+      "c1"
+    ],
+    "2": [
+      "c2",
+      "c3"
+    ],
+    "4": [
+      "c8"
+    ],
+    "5": [
+      "c1"
+    ],
+    "6": [
+      "c1"
+    ],
+    "7": [
+      "c4"
+    ],
+    "8": [
+      "c7"
+    ],
+    "9": [
+      "c7"
+    ],
+    "10": [
+      "c8"
+    ],
+    "11": [
+      "c8"
+    ],
+    "12": [
+      "narration"
+    ],
+    "13": [
+      "c8"
+    ],
+    "14": [
+      "c10"
+    ],
+    "15": [
+      "c10"
+    ],
+    "16": [
+      "c10"
+    ],
+    "17": [
+      "c10"
+    ],
+    "18": [
+      "c10"
+    ],
+    "19": [
+      "c6"
+    ],
+    "20": [
+      "c6"
+    ],
+    "21": [
+      "c6"
+    ],
+    "22": [
+      "c13"
+    ],
+    "23": [
+      "c13"
+    ],
+    "24": [
+      "c15"
+    ],
+    "25": [
+      "c15"
+    ],
+    "26": [
+      "c15"
+    ],
+    "31": [
+      "c13"
+    ],
+    "27": [
+      "narration"
+    ],
+    "28": [
+      "c7",
+      "c8"
+    ],
+    "29": [
+      "narration"
+    ],
+    "30": [
+      "c8"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "arm": "tease",
+    "frame1": "A dollhouse cutaway of one Fairbanks school in low apricot sun, six classrooms with dove grey laptops under violet-bordered cards, most lids shut and one at a crack, a nickel clicker ticking on the front step beside a tiny ring of chairs, the headline AI RULES, ONE DESK AT A TIME burned in above",
+    "headline": "AI RULES, ONE DESK AT A TIME",
+    "name": "Fairbanks schools",
+    "motion_by_s": 0.3,
+    "loopback": "The last beat rises out through the roof back to the frame-one dollhouse, most lids still shut and Lappy's now open at notch three, with the district's graphite marker hovering over the building, so the end frame is the first frame seen from a hair higher."
+  },
+  "open_loop": {
+    "plant_t": 1.37,
+    "pay_t": 38.75,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "snap",
+    "what": "The blank card snapping onto Lappy's lid asks who sets the AI rule on this desk. The middle shows the teacher's lines opening the lid and a school where most lids stay shut, the fair case weighs paper and the district's closed draft, and the button answers for now, mostly the teacher's call, with the card's last line left blank and the district's marker hovering over the whole school"
+  },
+  "throughline": {
+    "object": "the TEACHER'S RULES card on Lappy's lid",
+    "lands_in_button": "the card's empty last line glows under the teacher's violet pen, then the rise shows the district's marker over every card in the building",
+    "states": [
+      {
+        "at_s": 1.37,
+        "state": "T0 snapped onto the lid blank, the lid freezes at a crack"
+      },
+      {
+        "at_s": 13.83,
+        "state": "T1 written on line by line, the lid opens a notch per line"
+      },
+      {
+        "at_s": 16.61,
+        "state": "T2 multiplied, every classroom's card in its own hand"
+      },
+      {
+        "at_s": 39.23,
+        "state": "T3 its last line still blank under the pen, the marker unwritten above the roof"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 16.61,
+      "type": "scale-pullback",
+      "what": "the camera pulls back off one desk's card through the wall into the dollhouse school where most lids sit shut and Lappy's is one of only two open",
+      "hold_s": 0.8
+    },
+    {
+      "t": 39.98,
+      "type": "scale-pullback",
+      "what": "the camera rises from the card out above the roof, the district's marker hovering over the whole building",
+      "hold_s": 0.8
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "at_s": 21.86,
+        "level": 0.5
+      },
+      {
+        "at_s": 23.13,
+        "level": 0.9
+      },
+      {
+        "at_s": 23.18,
+        "level": 0.0
+      },
+      {
+        "at_s": 23.61,
+        "level": 0.0
+      },
+      {
+        "at_s": 23.63,
+        "level": 1.1
+      },
+      {
+        "line": 5,
+        "offset": 0.0,
+        "level": 0.45
+      },
+      {
+        "line": 6,
+        "offset": 0.0,
+        "level": 0.8
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "at_s": 39.93,
+        "level": 1.0
+      },
+      {
+        "at_s": 40.01,
+        "level": 0.6
+      },
+      {
+        "from_end": 0.25,
+        "level": 0.0
+      }
+    ],
+    "build_steps": 3,
+    "dip_at": 21.86,
+    "riser_at": 22.16,
+    "silence_at": 23.18,
+    "payoff_at": 23.63,
+    "button_pattern": "callback",
+    "button_sfx": "a rising swoosh out through the roof, not the frame-1 tick",
+    "extra_dips": [],
+    "ambience": [
+      "room"
+    ]
+  },
+  "shots": [
+    {
+      "title": "Down into one desk",
+      "vo_line": 0,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "high",
+      "stage": "school-dollhouse-cutaway",
+      "pov": "cross-section-cutaway",
+      "layout": "grid-modular",
+      "motion_vector": "vertical-drop",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "craneDown+dollyThrough",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "the headline y450 to 600, the dollhouse roof line y620 to 700, two floors y700 to 940 and y940 to 1180 inside x120 to 850, three rooms of about 237 px each with 6 px plaster walls #EDE3D3, the office cell x856 to 960 y940 to 1180, the front step y1190 to 1320 with the clicker x160 to 360 and the chair ring x380 to 640, then Lappy x300 to 780 y700 to 1200 with the lid crack at x540 y900, the card on the lid y700 to 820, the notepad x700 to 960 y1080 to 1260",
+      "means": "Frame one is the dollhouse school under the headline, six classrooms with most lids shut and Lappy's top-middle room at a crack, a clicker on the front step counting ABOUT 24 PARENTS, then the camera dives through one ceiling onto one desk where the teacher's hand snaps the TEACHER'S RULES card onto Lappy's lid and the lid freezes at a crack, and a blank AI POLICY notepad with the district's graphite marker slides in",
+      "ambient": "classroom room tone and a faint radiator tick",
+      "hero": {
+        "name": "dollhouse school + six Lappys + clicker and chair ring + Lappy + TEACHER'S RULES card + teacher's hand + AI POLICY notepad + graphite marker",
+        "parts": 52,
+        "zones": 3,
+        "detail_note": "primary the dollhouse then Lappy and the card 55%, secondary the hand 25%, tertiary the clicker and notepad 20%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-7.560"
+    },
+    {
+      "title": "Most lids shut",
+      "vo_line": 1,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "overhead",
+      "stage": "desk-row-overhead",
+      "pov": "top-down-flat",
+      "layout": "grid-modular",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "truckAcross",
+      "transition_in": "whip-pan",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the enamel plate x200 to 880 y880 to 1040, then the laptop row across x60 to 1020 y600 to 1250, the matched spark at x540 y900",
+      "means": "Meinert's cream enamel plate in raking sun, then an overhead truck along a row of grey laptops breathing in unison, most shut and snoring and a few open with sparks, GENERALLY NOT ALLOWED \u00b7 MOST CLASSROOMS, ending on one open laptop's spark",
+      "ambient": "classroom room tone and a soft unison snore",
+      "hero": {
+        "name": "enamel plate + row of grey laptops + snores + one spark",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the laptop row 60%, secondary the plate 25%, tertiary the spark 15%"
+      },
+      "id": 2,
+      "start_s": 7.56,
+      "t": "7.560-13.720"
+    },
+    {
+      "title": "Teacher by teacher",
+      "vo_line": 2,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "eye",
+      "stage": "classroom-desk-window",
+      "pov": "three-quarter-counter",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "z-depth-pull",
+      "hero_treatment": "single-object-hero",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the card x240 to 840 y600 to 1100 with the spark at x540 y900, then the cutaway on the S1 ground plan, six rooms in a 3 by 2 grid inside x120 to 850 y700 to 1180, the office cell x856 to 960 y940 to 1180",
+      "means": "The signature: a graphic match from the row's spark to Lappy's spark, the teacher's violet pen writes three lines on the card and the lid opens one notch per line, then the camera pulls back through the wall into the dollhouse, six cards in six hands, most lids still shut and Lappy's now one of only two open, the district's notepad still blank",
+      "ambient": "classroom room tone and a far school hallway murmur",
+      "hero": {
+        "name": "card + violet pen + Lappy's lid + dollhouse school cutaway + six Lappys + blank notepad + graphite marker",
+        "parts": 56,
+        "zones": 3,
+        "detail_note": "primary the cutaway lid angles 50%, secondary the card and pen 30%, tertiary the blank notepad 20%"
+      },
+      "id": 3,
+      "start_s": 13.72,
+      "t": "13.720-18.060"
+    },
+    {
+      "title": "The pencil's case",
+      "vo_line": 3,
+      "framing": "two-up",
+      "scale": "medium",
+      "height": "low",
+      "stage": "desk-scale",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "vertical-drop",
+      "hero_treatment": "dual-subject",
+      "camera": "craneDown",
+      "transition_in": "push-in",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the scale x200 to 880 y700 to 1250, the pencil at x300 y1150, Lappy peeking at x820 y1150",
+      "means": "The fair case: PAPER, the cedar pencil and BOOKS drop one by one onto a nickel scale that tips against a small closed laptop, PAPER \u00b7 PENCIL \u00b7 BOOKS \u00b7 PREFERRED, and Lappy's spark blinks off sheepishly",
+      "ambient": "classroom room tone",
+      "hero": {
+        "name": "cedar pencil + nickel scale + ream + books + small laptop + Lappy",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the scale 45%, secondary the pencil 35%, tertiary Lappy 20%"
+      },
+      "id": 4,
+      "start_s": 18.06,
+      "t": "18.060-22.160"
+    },
+    {
+      "title": "The draft lands",
+      "vo_line": 4,
+      "framing": "push-detail",
+      "scale": "insert",
+      "height": "overhead",
+      "stage": "dollhouse-office-topdown",
+      "pov": "top-down-flat",
+      "layout": "single-object-void",
+      "motion_vector": "vertical-drop",
+      "hero_treatment": "single-object-hero",
+      "camera": "craneDown",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the office desk x200 to 880 y700 to 1250, the folder x260 to 820 y720 to 1160, the notepad and marker x620 to 900 y1000 to 1200, the tag on the tab at x320 y740",
+      "means": "The rehook in the district's own office cell: a long shadow sweeps the desk beside the blank notepad and the graphite marker, a closed DRAFT TECHNOLOGY GUIDELINES folder slaps down, tagged NEXT SCHOOL YEAR \u00b7 PLANNED",
+      "ambient": "office room tone and a paper hush",
+      "hero": {
+        "name": "office desk + DRAFT GUIDELINES folder + shadow + tag + notepad + graphite marker",
+        "parts": 34,
+        "zones": 3,
+        "detail_note": "primary the folder 60%, secondary the marker and notepad 25%, tertiary the tag 15%"
+      },
+      "id": 5,
+      "start_s": 22.16,
+      "t": "22.160-26.240"
+    },
+    {
+      "title": "One parent, one statement",
+      "vo_line": 5,
+      "framing": "wide-establish",
+      "scale": "medium",
+      "height": "high",
+      "stage": "school-gym-floor",
+      "pov": "one-point-vanishing",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "single-organic-hero",
+      "camera": "truckAcross",
+      "transition_in": "match-action",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the lit chair x400 to 680 y760 to 1250, then the clipboard x180 to 520 y700 to 1200 and the dashed table x560 to 960 y900 to 1250",
+      "means": "One warm light finds one chair in a dim gym, LOGAN MULLUN \u00b7 ONE PARENT, an AI spark drifting into his notebook margin on 'AI can do' while he turns a critical-thinking gear himself, then a truck along the floor to a folding table where a clipboard clamps Danette Peterson's statement, a TEACHERS UNION stamp lands and a dashed committee table draws itself, AD HOC AI COMMITTEE \u00b7 PLANNED",
+      "ambient": "a large quiet gym room tone with a faint light hum",
+      "hero": {
+        "name": "gym floor + lit chair + parent stand-in + notebook gear + clipboard + statement card + union stamp + dashed committee table",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary the parent then the statement card 50%, secondary the dashed table 30%, tertiary the gear and stamp 20%"
+      },
+      "id": 6,
+      "start_s": 26.24,
+      "t": "26.240-37.320"
+    },
+    {
+      "title": "Who writes next",
+      "vo_line": 7,
+      "framing": "subject-portrait",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "classroom-desk-window",
+      "pov": "three-quarter-counter",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "riseWith",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "Lappy x300 to 780 y700 to 1200 with the lid crack at x540 y900, the pen over the card at y760, then the dollhouse on the S1 ground plan (roof line y620 to 700) with the marker above the roof at y480 to 560",
+      "means": "Lappy's desk again, the lid held at notch three, the violet pen uncapping over the card's empty last line, IF ALLOWED \u00b7 TEACHER SPELLS OUT THE RULES, then the camera rises out through the roof to the frame-one dollhouse with the district's graphite marker hovering over the whole building and nothing written",
+      "ambient": "classroom room tone and a faint radiator tick",
+      "hero": {
+        "name": "Lappy + card + violet pen + dollhouse school + graphite marker",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary the card and pen then the dollhouse 50%, secondary Lappy 30%, tertiary the marker 20%"
+      },
+      "id": 7,
+      "start_s": 37.32,
+      "t": "37.320-41.860"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "About two dozen parents joined a community talk as Fairbanks schools started writing AI rules, Alaska's News Source reports.",
+      "phrase": "About two dozen parents",
+      "shows": "a dollhouse cutaway of one Fairbanks school, six classrooms in a 3 by 2 grid plus a narrow district office cell at ground floor right, every classroom desk with its own Lappy under its own violet-bordered card, most lids shut sits in low apricot sun under the burned-in headline, the lids lean shut, top row left to right 0, 10 and 5 degrees with Lappy's top-middle room at the 10 degree crack, ground row 10, 0 and 75, the two fully shut rooms (top left, ground middle) carrying small snore bubbles, while a nickel clicker beside a tiny ring of faceless folding chairs on the front step ticks 22, 23, 25, and in the office cell a blank AI POLICY notepad lies under the district's fat graphite-grey marker with a FNSBSD clip, never a pencil, a plate reads AI RULES, ONE DESK AT A TIME",
+      "sfx": "tick",
+      "means": "ai rules, one desk at a time",
+      "rehook": "",
+      "draw": {
+        "subject": "a dollhouse cutaway of one Fairbanks school, six classrooms in a 3 by 2 grid plus a narrow district office cell at ground floor right, every classroom desk with its own Lappy under its own violet-bordered card, most lids shut",
+        "action": "sits in low apricot sun under the burned-in headline, the lids lean shut, top row left to right 0, 10 and 5 degrees with Lappy's top-middle room at the 10 degree crack, ground row 10, 0 and 75, the two fully shut rooms (top left, ground middle) carrying small snore bubbles, while a nickel clicker beside a tiny ring of faceless folding chairs on the front step ticks 22, 23, 25, and in the office cell a blank AI POLICY notepad lies under the district's fat graphite-grey marker with a FNSBSD clip, never a pencil",
+        "emotion": "curious",
+        "annotation": "AI RULES, ONE DESK AT A TIME"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a dollhouse cutaway of one Fairbanks school, six classrooms in a 3 by 2 grid plus a narrow district office cell at ground floor right, every classroom desk with its own Lappy under its own violet-bordered card, most lids shut sits in low apricot sun under the burned-in headline, the lids lean shut, top row left to right 0, 10 and 5 degrees with Lappy's top-middle room at the 10 degree crack, ground row 10, 0 and 75, the two fully shut rooms (top left, ground middle) carrying small snore bubbles, while a nickel clicker beside a tiny ring of faceless folding chairs on the front step ticks 22, 23, 25, and in the office cell a blank AI POLICY notepad lies under the district's fat graphite-grey marker with a FNSBSD clip, never a pencil, a plate reads AI RULES, ONE DESK AT A TIME",
+        "reaction": "the spark in the one open ground-right room flickers",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "0.000-0.730",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 0.73,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.73
+      },
+      "offset": 0.73,
+      "vo": "About two dozen parents joined a community talk as Fairbanks schools started writing AI rules, Alaska's News Source reports.",
+      "phrase": "dozen parents joined a",
+      "shows": "a cream ABOUT sticker slaps over the clicker's count as the chair ring on the front step fills in, a plate reads ABOUT 24 PARENTS \u00b7 A COMMUNITY CONVERSATION",
+      "sfx": "pop",
+      "means": "about 24 parents \u00b7 a community conversation",
+      "rehook": "",
+      "draw": {
+        "subject": "a cream ABOUT sticker",
+        "action": "slaps over the clicker's count as the chair ring on the front step fills in",
+        "emotion": "busy",
+        "annotation": "ABOUT 24 PARENTS \u00b7 A COMMUNITY CONVERSATION"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c2",
+        "c3"
+      ],
+      "choreo": {
+        "primary": "a cream ABOUT sticker slaps over the clicker's count as the chair ring on the front step fills in, a plate reads ABOUT 24 PARENTS \u00b7 A COMMUNITY CONVERSATION",
+        "reaction": "the clicker's needle wobbles and settles",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "0.730-1.370",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 1.37,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 1.37
+      },
+      "offset": 1.37,
+      "vo": "About two dozen parents joined a community talk as Fairbanks schools started writing AI rules, Alaska's News Source reports.",
+      "phrase": "joined a community talk",
+      "shows": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen enters as the camera finishes its dive down through the top-middle classroom's ceiling onto a single desk, the five other rooms sliding up and out of frame, and slaps the blank TEACHER'S RULES card into the clip on Lappy's lid with a SNAP, and the lid freezes at its 10 degree crack, neither shut nor free, a plate reads TEACHER'S RULES",
+      "sfx": "snap",
+      "means": "teacher's rules",
+      "rehook": "",
+      "draw": {
+        "subject": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen",
+        "action": "enters as the camera finishes its dive down through the top-middle classroom's ceiling onto a single desk, the five other rooms sliding up and out of frame, and slaps the blank TEACHER'S RULES card into the clip on Lappy's lid with a SNAP, and the lid freezes at its 10 degree crack, neither shut nor free",
+        "emotion": "surprised",
+        "annotation": "TEACHER'S RULES"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen enters as the camera finishes its dive down through the top-middle classroom's ceiling onto a single desk, the five other rooms sliding up and out of frame, and slaps the blank TEACHER'S RULES card into the clip on Lappy's lid with a SNAP, and the lid freezes at its 10 degree crack, neither shut nor free, a plate reads TEACHER'S RULES",
+        "reaction": "Lappy's eyes go wide and its lid shivers at the crack",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "1.370-3.250",
+      "key": 4
+    },
+    {
+      "id": 4,
+      "shot": 1,
+      "at_s": 3.25,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 3.25
+      },
+      "offset": 3.25,
+      "vo": "About two dozen parents joined a community talk as Fairbanks schools started writing AI rules, Alaska's News Source reports.",
+      "phrase": "schools started writing AI",
+      "shows": "a blank white AI POLICY notepad with the district's fat graphite-grey marker with a FNSBSD clip, never a pencil lying across it slides onto the far corner of the desk and a graphite box draws itself round its title, a plate reads FAIRBANKS SCHOOLS \u00b7 AI POLICY \u00b7 WORK BEGINS",
+      "sfx": "paper",
+      "means": "fairbanks schools \u00b7 ai policy \u00b7 work begins",
+      "rehook": "",
+      "draw": {
+        "subject": "a blank white AI POLICY notepad with the district's fat graphite-grey marker with a FNSBSD clip, never a pencil lying across it",
+        "action": "slides onto the far corner of the desk and a graphite box draws itself round its title",
+        "emotion": "earnest",
+        "annotation": "FAIRBANKS SCHOOLS \u00b7 AI POLICY \u00b7 WORK BEGINS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a blank white AI POLICY notepad with the district's fat graphite-grey marker with a FNSBSD clip, never a pencil lying across it slides onto the far corner of the desk and a graphite box draws itself round its title, a plate reads FAIRBANKS SCHOOLS \u00b7 AI POLICY \u00b7 WORK BEGINS",
+        "reaction": "the marker rolls a half turn on the pad",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "3.250-5.990",
+      "key": 5
+    },
+    {
+      "id": 5,
+      "shot": 1,
+      "at_s": 5.99,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 5.99
+      },
+      "offset": 5.99,
+      "vo": "About two dozen parents joined a community talk as Fairbanks schools started writing AI rules, Alaska's News Source reports.",
+      "phrase": "News Source reports.",
+      "shows": "a credit tag clips onto the notepad's top edge as Lappy leans its lid a hair toward the pad, a plate reads PER ALASKA'S NEWS SOURCE",
+      "sfx": "ping",
+      "means": "per alaska's news source",
+      "rehook": "",
+      "draw": {
+        "subject": "a credit tag",
+        "action": "clips onto the notepad's top edge as Lappy leans its lid a hair toward the pad",
+        "emotion": "curious",
+        "annotation": "PER ALASKA'S NEWS SOURCE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c1"
+      ],
+      "choreo": {
+        "primary": "a credit tag clips onto the notepad's top edge as Lappy leans its lid a hair toward the pad, a plate reads PER ALASKA'S NEWS SOURCE",
+        "reaction": "the tag swings once and hangs still",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "5.990-7.560",
+      "key": 6
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 7.56,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Superintendent Luke Meinert says AI is generally not recommended or allowed in most classrooms.",
+      "phrase": "Superintendent Luke Meinert says",
+      "shows": "a cream enamel name plate with umber letters in raking sun slides in on the desk edge and settles, played straight, a plate reads SUPERINTENDENT LUKE MEINERT \u00b7 AN INITIAL STEP",
+      "sfx": "thunk",
+      "means": "superintendent luke meinert \u00b7 an initial step",
+      "rehook": "",
+      "draw": {
+        "subject": "a cream enamel name plate with umber letters in raking sun",
+        "action": "slides in on the desk edge and settles, played straight",
+        "emotion": "steady",
+        "annotation": "SUPERINTENDENT LUKE MEINERT \u00b7 AN INITIAL STEP"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c4"
+      ],
+      "choreo": {
+        "primary": "a cream enamel name plate with umber letters in raking sun slides in on the desk edge and settles, played straight, a plate reads SUPERINTENDENT LUKE MEINERT \u00b7 AN INITIAL STEP",
+        "reaction": "a glint runs across the enamel",
+        "ambient": "classroom room tone and a soft unison snore"
+      },
+      "t": "7.560-9.930",
+      "key": 7
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 9.93,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 2.37
+      },
+      "offset": 2.37,
+      "vo": "Superintendent Luke Meinert says AI is generally not recommended or allowed in most classrooms.",
+      "phrase": "generally not recommended or",
+      "shows": "a long desk row of grey district laptops seen from overhead breathes in unison with most lids shut and snoring, the low sun raking across them, and only a few lids open with small sparks, a plate reads GENERALLY NOT ALLOWED \u00b7 MOST CLASSROOMS \u00b7 MEINERT",
+      "sfx": "whoosh",
+      "means": "generally not allowed \u00b7 most classrooms \u00b7 meinert",
+      "rehook": "",
+      "draw": {
+        "subject": "a long desk row of grey district laptops seen from overhead",
+        "action": "breathes in unison with most lids shut and snoring, the low sun raking across them, and only a few lids open with small sparks",
+        "emotion": "sleepy",
+        "annotation": "GENERALLY NOT ALLOWED \u00b7 MOST CLASSROOMS \u00b7 MEINERT"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "a long desk row of grey district laptops seen from overhead breathes in unison with most lids shut and snoring, the low sun raking across them, and only a few lids open with small sparks, a plate reads GENERALLY NOT ALLOWED \u00b7 MOST CLASSROOMS \u00b7 MEINERT",
+        "reaction": "one shut laptop lets out a tiny snore bubble",
+        "ambient": "classroom room tone and a soft unison snore"
+      },
+      "t": "9.930-12.590",
+      "key": 8
+    },
+    {
+      "id": 8,
+      "shot": 2,
+      "at_s": 12.59,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 5.03
+      },
+      "offset": 5.03,
+      "vo": "Superintendent Luke Meinert says AI is generally not recommended or allowed in most classrooms.",
+      "phrase": "classrooms.",
+      "shows": "the spark on one open laptop in the row flickers twice while the snoring row holds still, and the camera settles on it for the graphic match",
+      "sfx": "blip",
+      "means": "flickers twice while the snoring row holds still, and the camera settles on it for the graphic match",
+      "rehook": "",
+      "draw": {
+        "subject": "the spark on one open laptop in the row",
+        "action": "flickers twice while the snoring row holds still, and the camera settles on it for the graphic match",
+        "emotion": "calm",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7"
+      ],
+      "choreo": {
+        "primary": "the spark on one open laptop in the row flickers twice while the snoring row holds still, and the camera settles on it for the graphic match",
+        "reaction": "the snore bubble pops",
+        "ambient": "classroom room tone and a soft unison snore"
+      },
+      "t": "12.590-13.830",
+      "key": 9
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 13.83,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.11
+      },
+      "offset": 0.11,
+      "vo": "A teacher who allows it on an assignment must spell out the rules, he adds.",
+      "phrase": "teacher who allows it",
+      "shows": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen enters on 'teacher' and writes line one of violet scribble on the card, no letters legible, and the lid ticks open one notch from its 10 degree crack. The shot itself opens at the top of the line on a match cut that lands on Lappy's spark matching the row's spark, the blip carried over, so 'A' plays on the matched spark before the hand enters, a plate reads AI ON AN ASSIGNMENT \u00b7 TEACHER SETS THE RULES",
+      "sfx": "scribble",
+      "means": "ai on an assignment \u00b7 teacher sets the rules",
+      "rehook": "",
+      "draw": {
+        "subject": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen",
+        "action": "enters on 'teacher' and writes line one of violet scribble on the card, no letters legible, and the lid ticks open one notch from its 10 degree crack. The shot itself opens at the top of the line on a match cut that lands on Lappy's spark matching the row's spark, the blip carried over, so 'A' plays on the matched spark before the hand enters",
+        "emotion": "focused",
+        "annotation": "AI ON AN ASSIGNMENT \u00b7 TEACHER SETS THE RULES"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen enters on 'teacher' and writes line one of violet scribble on the card, no letters legible, and the lid ticks open one notch from its 10 degree crack. The shot itself opens at the top of the line on a match cut that lands on Lappy's spark matching the row's spark, the blip carried over, so 'A' plays on the matched spark before the hand enters, a plate reads AI ON AN ASSIGNMENT \u00b7 TEACHER SETS THE RULES",
+        "reaction": "Lappy's eyes follow the pen nib",
+        "ambient": "classroom room tone and a far school hallway murmur"
+      },
+      "t": "13.830-14.570",
+      "key": 10
+    },
+    {
+      "id": 10,
+      "shot": 3,
+      "at_s": 14.57,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.85
+      },
+      "offset": 0.85,
+      "vo": "A teacher who allows it on an assignment must spell out the rules, he adds.",
+      "phrase": "it on an assignment",
+      "shows": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen writes line two of violet scribble and Lappy's lid ratchets open a second notch, the spark a little brighter, a plate reads ONE LINE \u00b7 ONE NOTCH",
+      "sfx": "ratchet",
+      "means": "one line \u00b7 one notch",
+      "rehook": "",
+      "draw": {
+        "subject": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen",
+        "action": "writes line two of violet scribble and Lappy's lid ratchets open a second notch, the spark a little brighter",
+        "emotion": "eager",
+        "annotation": "ONE LINE \u00b7 ONE NOTCH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "the teacher's hand in an oatmeal heather cuff holding a violet fountain pen writes line two of violet scribble and Lappy's lid ratchets open a second notch, the spark a little brighter, a plate reads ONE LINE \u00b7 ONE NOTCH",
+        "reaction": "Lappy leans forward on its rubber feet",
+        "ambient": "classroom room tone and a far school hallway murmur"
+      },
+      "t": "14.570-15.330",
+      "key": 11
+    },
+    {
+      "id": 11,
+      "shot": 3,
+      "at_s": 15.33,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 1.61
+      },
+      "offset": 1.61,
+      "vo": "A teacher who allows it on an assignment must spell out the rules, he adds.",
+      "phrase": "must spell out the",
+      "shows": "Lappy's lid clicks open a third notch, to 35 degrees, as the third scribble line lands, the AI spark on its screen at its brightest, a plate reads LINE THREE \u00b7 NOTCH THREE",
+      "sfx": "click",
+      "means": "line three \u00b7 notch three",
+      "rehook": "",
+      "draw": {
+        "subject": "Lappy's lid",
+        "action": "clicks open a third notch, to 35 degrees, as the third scribble line lands, the AI spark on its screen at its brightest",
+        "emotion": "eager",
+        "annotation": "LINE THREE \u00b7 NOTCH THREE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "Lappy's lid clicks open a third notch, to 35 degrees, as the third scribble line lands, the AI spark on its screen at its brightest, a plate reads LINE THREE \u00b7 NOTCH THREE",
+        "reaction": "Lappy's eyes widen at its own spark",
+        "ambient": "classroom room tone and a far school hallway murmur"
+      },
+      "t": "15.330-16.610",
+      "key": 12
+    },
+    {
+      "id": 12,
+      "shot": 3,
+      "at_s": 16.61,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 2.89
+      },
+      "offset": 2.89,
+      "vo": "A teacher who allows it on an assignment must spell out the rules, he adds.",
+      "phrase": "rules, he adds.",
+      "shows": "the camera pulls straight back off the card through the classroom's back wall into a dollhouse cutaway of one Fairbanks school, six classrooms in a 3 by 2 grid plus a narrow district office cell at ground floor right, every classroom desk with its own Lappy under its own violet-bordered card, most lids shut, four lids still shut or barely cracked (0, 5, 10 and 0 degrees, two with snore bubbles) and only two open, Lappy's top-middle room now at 35 degrees and the ground-right room at 75, each card in its own violet handwriting, while in the office cell the AI POLICY notepad sits still blank under the district's fat graphite-grey marker with a FNSBSD clip, never a pencil, a plate reads WHERE ALLOWED \u00b7 TEACHER BY TEACHER",
+      "sfx": "swell",
+      "means": "where allowed \u00b7 teacher by teacher",
+      "rehook": "",
+      "draw": {
+        "subject": "the camera",
+        "action": "pulls straight back off the card through the classroom's back wall into a dollhouse cutaway of one Fairbanks school, six classrooms in a 3 by 2 grid plus a narrow district office cell at ground floor right, every classroom desk with its own Lappy under its own violet-bordered card, most lids shut, four lids still shut or barely cracked (0, 5, 10 and 0 degrees, two with snore bubbles) and only two open, Lappy's top-middle room now at 35 degrees and the ground-right room at 75, each card in its own violet handwriting, while in the office cell the AI POLICY notepad sits still blank under the district's fat graphite-grey marker with a FNSBSD clip, never a pencil",
+        "emotion": "wonder",
+        "annotation": "WHERE ALLOWED \u00b7 TEACHER BY TEACHER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "the camera pulls straight back off the card through the classroom's back wall into a dollhouse cutaway of one Fairbanks school, six classrooms in a 3 by 2 grid plus a narrow district office cell at ground floor right, every classroom desk with its own Lappy under its own violet-bordered card, most lids shut, four lids still shut or barely cracked (0, 5, 10 and 0 degrees, two with snore bubbles) and only two open, Lappy's top-middle room now at 35 degrees and the ground-right room at 75, each card in its own violet handwriting, while in the office cell the AI POLICY notepad sits still blank under the district's fat graphite-grey marker with a FNSBSD clip, never a pencil, a plate reads WHERE ALLOWED \u00b7 TEACHER BY TEACHER",
+        "reaction": "a pen in the ground-right open room finishes a line while the shut rooms stay shut",
+        "ambient": "classroom room tone and a far school hallway murmur"
+      },
+      "t": "16.610-18.060",
+      "key": 13
+    },
+    {
+      "id": 13,
+      "shot": 4,
+      "at_s": 18.06,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "He'd prefer paper, pencil and books if a lesson can go offline.",
+      "phrase": "He'd prefer paper, pencil",
+      "shows": "a stubborn cedar pencil with two dot eyes, a pink eraser and a graphite tip rolls to the middle of the desk with a stubborn hitch every half turn toward a brushed nickel scale, as Lappy squashes down and peeks over its keys, a plate reads MEINERT WOULD PREFER",
+      "sfx": "roll",
+      "means": "meinert would prefer",
+      "rehook": "",
+      "draw": {
+        "subject": "a stubborn cedar pencil with two dot eyes, a pink eraser and a graphite tip",
+        "action": "rolls to the middle of the desk with a stubborn hitch every half turn toward a brushed nickel scale, as Lappy squashes down and peeks over its keys",
+        "emotion": "stubborn",
+        "annotation": "MEINERT WOULD PREFER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "a stubborn cedar pencil with two dot eyes, a pink eraser and a graphite tip rolls to the middle of the desk with a stubborn hitch every half turn toward a brushed nickel scale, as Lappy squashes down and peeks over its keys, a plate reads MEINERT WOULD PREFER",
+        "reaction": "Lappy's eyes narrow at the pencil",
+        "ambient": "classroom room tone"
+      },
+      "t": "18.060-18.510",
+      "key": 14
+    },
+    {
+      "id": 14,
+      "shot": 4,
+      "at_s": 18.51,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.45
+      },
+      "offset": 0.45,
+      "vo": "He'd prefer paper, pencil and books if a lesson can go offline.",
+      "phrase": "paper, pencil and books",
+      "shows": "a ream of paper drops onto the nickel scale's left pan, the right pan holding a small closed laptop lifting a little, a plate reads PAPER",
+      "sfx": "thud",
+      "means": "paper",
+      "rehook": "",
+      "draw": {
+        "subject": "a ream of paper",
+        "action": "drops onto the nickel scale's left pan, the right pan holding a small closed laptop lifting a little",
+        "emotion": "satisfied",
+        "annotation": "PAPER"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "a ream of paper drops onto the nickel scale's left pan, the right pan holding a small closed laptop lifting a little, a plate reads PAPER",
+        "reaction": "the beam dips once",
+        "ambient": "classroom room tone"
+      },
+      "t": "18.510-19.350",
+      "key": 15
+    },
+    {
+      "id": 15,
+      "shot": 4,
+      "at_s": 19.35,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.3146,
+        "offset": 1.29
+      },
+      "offset": 1.29,
+      "vo": "He'd prefer paper, pencil and books if a lesson can go offline.",
+      "phrase": "pencil and books if",
+      "shows": "a stubborn cedar pencil with two dot eyes, a pink eraser and a graphite tip hops up onto the left nickel pan beside the ream with a small metal clink, a plate reads PENCIL",
+      "sfx": "clink",
+      "means": "pencil",
+      "rehook": "",
+      "draw": {
+        "subject": "a stubborn cedar pencil with two dot eyes, a pink eraser and a graphite tip",
+        "action": "hops up onto the left nickel pan beside the ream with a small metal clink",
+        "emotion": "proud",
+        "annotation": "PENCIL"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "a stubborn cedar pencil with two dot eyes, a pink eraser and a graphite tip hops up onto the left nickel pan beside the ream with a small metal clink, a plate reads PENCIL",
+        "reaction": "the beam dips a notch more",
+        "ambient": "classroom room tone"
+      },
+      "t": "19.350-19.710",
+      "key": 16
+    },
+    {
+      "id": 16,
+      "shot": 4,
+      "at_s": 19.71,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 1.65
+      },
+      "offset": 1.65,
+      "vo": "He'd prefer paper, pencil and books if a lesson can go offline.",
+      "phrase": "books if a lesson",
+      "shows": "a stack of school books lands on the left pan and the scale tips hard toward the paper side, the closed laptop rising, a plate reads PAPER \u00b7 PENCIL \u00b7 BOOKS \u00b7 PREFERRED \u00b7 MEINERT",
+      "sfx": "slam",
+      "means": "paper \u00b7 pencil \u00b7 books \u00b7 preferred \u00b7 meinert",
+      "rehook": "",
+      "draw": {
+        "subject": "a stack of school books",
+        "action": "lands on the left pan and the scale tips hard toward the paper side, the closed laptop rising",
+        "emotion": "satisfied",
+        "annotation": "PAPER \u00b7 PENCIL \u00b7 BOOKS \u00b7 PREFERRED \u00b7 MEINERT"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "a stack of school books lands on the left pan and the scale tips hard toward the paper side, the closed laptop rising, a plate reads PAPER \u00b7 PENCIL \u00b7 BOOKS \u00b7 PREFERRED \u00b7 MEINERT",
+        "reaction": "the scale beam wobbles twice and settles low on the paper side",
+        "ambient": "classroom room tone"
+      },
+      "t": "19.710-21.150",
+      "key": 17
+    },
+    {
+      "id": 17,
+      "shot": 4,
+      "at_s": 21.15,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.7537,
+        "offset": 3.09
+      },
+      "offset": 3.09,
+      "vo": "He'd prefer paper, pencil and books if a lesson can go offline.",
+      "phrase": "offline.",
+      "shows": "Lappy lets its AI spark blink off, sheepish, a plate reads OFFLINE",
+      "sfx": "blip",
+      "means": "offline",
+      "rehook": "",
+      "draw": {
+        "subject": "Lappy",
+        "action": "lets its AI spark blink off, sheepish",
+        "emotion": "sheepish",
+        "annotation": "OFFLINE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c10"
+      ],
+      "choreo": {
+        "primary": "Lappy lets its AI spark blink off, sheepish, a plate reads OFFLINE",
+        "reaction": "the pencil gives a small proud bounce",
+        "ambient": "classroom room tone"
+      },
+      "t": "21.150-22.160",
+      "key": 18
+    },
+    {
+      "id": 18,
+      "shot": 5,
+      "at_s": 22.16,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The district plans to roll out draft technology guidelines next school year.",
+      "phrase": "The district plans to",
+      "shows": "a long rectangular shadow sweeps across the desk in the dollhouse's district office cell, beside the blank AI POLICY notepad and the district's fat graphite-grey marker with a FNSBSD clip, never a pencil, ahead of something falling, a plate reads THE DISTRICT'S DRAFT",
+      "sfx": "whoosh",
+      "means": "the district's draft",
+      "rehook": "",
+      "draw": {
+        "subject": "a long rectangular shadow",
+        "action": "sweeps across the desk in the dollhouse's district office cell, beside the blank AI POLICY notepad and the district's fat graphite-grey marker with a FNSBSD clip, never a pencil, ahead of something falling",
+        "emotion": "wary",
+        "annotation": "THE DISTRICT'S DRAFT"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "a long rectangular shadow sweeps across the desk in the dollhouse's district office cell, beside the blank AI POLICY notepad and the district's fat graphite-grey marker with a FNSBSD clip, never a pencil, ahead of something falling, a plate reads THE DISTRICT'S DRAFT",
+        "reaction": "the marker rolls a hair on the pad",
+        "ambient": "office room tone and a paper hush"
+      },
+      "t": "22.160-23.630",
+      "key": 19
+    },
+    {
+      "id": 19,
+      "shot": 5,
+      "at_s": 23.63,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 1.47
+      },
+      "offset": 1.47,
+      "vo": "The district plans to roll out draft technology guidelines next school year.",
+      "phrase": "draft technology guidelines next",
+      "shows": "a closed graphite-lettered DRAFT GUIDELINES folder drops onto the office desk beside the blank notepad with a heavy slap and a puff of dust, its flap shut, a plate reads DRAFT TECHNOLOGY GUIDELINES",
+      "sfx": "boom",
+      "means": "draft technology guidelines",
+      "rehook": "",
+      "draw": {
+        "subject": "a closed graphite-lettered DRAFT GUIDELINES folder",
+        "action": "drops onto the office desk beside the blank notepad with a heavy slap and a puff of dust, its flap shut",
+        "emotion": "startled",
+        "annotation": "DRAFT TECHNOLOGY GUIDELINES"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "a closed graphite-lettered DRAFT GUIDELINES folder drops onto the office desk beside the blank notepad with a heavy slap and a puff of dust, its flap shut, a plate reads DRAFT TECHNOLOGY GUIDELINES",
+        "reaction": "the marker jumps and rolls against the folder",
+        "ambient": "office room tone and a paper hush"
+      },
+      "kick": true,
+      "t": "23.630-25.590",
+      "key": 20
+    },
+    {
+      "id": 20,
+      "shot": 5,
+      "at_s": 25.59,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 3.43
+      },
+      "offset": 3.43,
+      "vo": "The district plans to roll out draft technology guidelines next school year.",
+      "phrase": "school year.",
+      "shows": "a tag on the folder pins onto its tab, and the flap lifts a crack and pats shut again, a plate reads NEXT SCHOOL YEAR \u00b7 PLANNED",
+      "sfx": "pin",
+      "means": "next school year \u00b7 planned",
+      "rehook": "rehook: the district's own rules arrive, tagged for next school year and still shut",
+      "draw": {
+        "subject": "a tag on the folder",
+        "action": "pins onto its tab, and the flap lifts a crack and pats shut again",
+        "emotion": "curious",
+        "annotation": "NEXT SCHOOL YEAR \u00b7 PLANNED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c6"
+      ],
+      "choreo": {
+        "primary": "a tag on the folder pins onto its tab, and the flap lifts a crack and pats shut again, a plate reads NEXT SCHOOL YEAR \u00b7 PLANNED",
+        "reaction": "a puff of dust settles off the flap",
+        "ambient": "office room tone and a paper hush"
+      },
+      "t": "25.590-26.240",
+      "key": 21
+    },
+    {
+      "id": 21,
+      "shot": 6,
+      "at_s": 26.24,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Parent Logan Mullun worries AI can do students' critical thinking for them.",
+      "phrase": "Parent Logan Mullun worries",
+      "shows": "one folding chair on a honey gym floor, and a neutral seated parent stand-in with a boxed name label and no likeness is found by a single warm light on 'Parent' as the rest of the gym dims under his name, the parent sitting forward with a notebook on his knee, played straight with no gag, a plate reads LOGAN MULLUN \u00b7 ONE PARENT",
+      "sfx": "hush",
+      "means": "logan mullun \u00b7 one parent",
+      "rehook": "",
+      "draw": {
+        "subject": "one folding chair on a honey gym floor, and a neutral seated parent stand-in with a boxed name label and no likeness",
+        "action": "is found by a single warm light on 'Parent' as the rest of the gym dims under his name, the parent sitting forward with a notebook on his knee, played straight with no gag",
+        "emotion": "worried",
+        "annotation": "LOGAN MULLUN \u00b7 ONE PARENT"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "one folding chair on a honey gym floor, and a neutral seated parent stand-in with a boxed name label and no likeness is found by a single warm light on 'Parent' as the rest of the gym dims under his name, the parent sitting forward with a notebook on his knee, played straight with no gag, a plate reads LOGAN MULLUN \u00b7 ONE PARENT",
+        "reaction": "he turns a page in the notebook",
+        "ambient": "a large quiet gym room tone with a faint light hum"
+      },
+      "t": "26.240-28.830",
+      "key": 22
+    },
+    {
+      "id": 22,
+      "shot": 6,
+      "at_s": 28.83,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 2.59
+      },
+      "offset": 2.59,
+      "vo": "Parent Logan Mullun worries AI can do students' critical thinking for them.",
+      "phrase": "can do students' critical",
+      "shows": "a small white-cyan AI spark drifts in from the dim edge of the gym and settles in the notebook page margin beside the parent's pen, unasked",
+      "sfx": "bloom",
+      "means": "drifts in from the dim edge of the gym and settles in the notebook page margin beside the parent's pen, unasked",
+      "rehook": "",
+      "draw": {
+        "subject": "a small white-cyan AI spark",
+        "action": "drifts in from the dim edge of the gym and settles in the notebook page margin beside the parent's pen, unasked",
+        "emotion": "curious",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "a small white-cyan AI spark drifts in from the dim edge of the gym and settles in the notebook page margin beside the parent's pen, unasked",
+        "reaction": "the parent glances at it once and goes back to his page",
+        "ambient": "a large quiet gym room tone with a faint light hum"
+      },
+      "t": "28.830-30.050",
+      "key": 31
+    },
+    {
+      "id": 23,
+      "shot": 6,
+      "at_s": 30.05,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 3.81
+      },
+      "offset": 3.81,
+      "vo": "Parent Logan Mullun worries AI can do students' critical thinking for them.",
+      "phrase": "thinking for them.",
+      "shows": "a small nickel gear drawn on the parent's notebook page keeps turning under his own pen as he writes, the AI spark waiting in the margin, and he keeps turning the gear himself without handing it over, a plate reads ONE PARENT \u00b7 CRITICAL THINKING",
+      "sfx": "tick",
+      "means": "one parent \u00b7 critical thinking",
+      "rehook": "",
+      "draw": {
+        "subject": "a small nickel gear drawn on the parent's notebook page",
+        "action": "keeps turning under his own pen as he writes, the AI spark waiting in the margin, and he keeps turning the gear himself without handing it over",
+        "emotion": "concerned",
+        "annotation": "ONE PARENT \u00b7 CRITICAL THINKING"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c13"
+      ],
+      "choreo": {
+        "primary": "a small nickel gear drawn on the parent's notebook page keeps turning under his own pen as he writes, the AI spark waiting in the margin, and he keeps turning the gear himself without handing it over, a plate reads ONE PARENT \u00b7 CRITICAL THINKING",
+        "reaction": "the spark hovers in the margin, unused",
+        "ambient": "a large quiet gym room tone with a faint light hum"
+      },
+      "t": "30.050-31.940",
+      "key": 23
+    },
+    {
+      "id": 24,
+      "shot": 6,
+      "at_s": 31.94,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Teachers union president Danette Peterson says in a statement the union plans an AI committee.",
+      "phrase": "Teachers union president Danette",
+      "shows": "a clipboard on a folding table at the gym's edge, reached by a truck along the floor clamps a statement card under its clip, the card sliding in from the side, a plate reads DANETTE PETERSON \u00b7 UNION PRESIDENT \u00b7 IN A STATEMENT",
+      "sfx": "clip",
+      "means": "danette peterson \u00b7 union president \u00b7 in a statement",
+      "rehook": "",
+      "draw": {
+        "subject": "a clipboard on a folding table at the gym's edge, reached by a truck along the floor",
+        "action": "clamps a statement card under its clip, the card sliding in from the side",
+        "emotion": "steady",
+        "annotation": "DANETTE PETERSON \u00b7 UNION PRESIDENT \u00b7 IN A STATEMENT"
+      },
+      "plate_at": "lower-third",
+      "claims": [
+        "c15"
+      ],
+      "choreo": {
+        "primary": "a clipboard on a folding table at the gym's edge, reached by a truck along the floor clamps a statement card under its clip, the card sliding in from the side, a plate reads DANETTE PETERSON \u00b7 UNION PRESIDENT \u00b7 IN A STATEMENT",
+        "reaction": "the clip snaps shut and the board rocks once",
+        "ambient": "a large quiet gym room tone with a faint light hum"
+      },
+      "t": "31.940-34.170",
+      "key": 24
+    },
+    {
+      "id": 25,
+      "shot": 6,
+      "at_s": 34.17,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 2.23
+      },
+      "offset": 2.23,
+      "vo": "Teachers union president Danette Peterson says in a statement the union plans an AI committee.",
+      "phrase": "statement the union plans",
+      "shows": "a round TEACHERS UNION rubber stamp thunks onto the statement card's corner and lifts away, a plate reads TEACHERS UNION",
+      "sfx": "stamp",
+      "means": "teachers union",
+      "rehook": "",
+      "draw": {
+        "subject": "a round TEACHERS UNION rubber stamp",
+        "action": "thunks onto the statement card's corner and lifts away",
+        "emotion": "steady",
+        "annotation": "TEACHERS UNION"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c15"
+      ],
+      "choreo": {
+        "primary": "a round TEACHERS UNION rubber stamp thunks onto the statement card's corner and lifts away, a plate reads TEACHERS UNION",
+        "reaction": "the ink ring settles on the card",
+        "ambient": "a large quiet gym room tone with a faint light hum"
+      },
+      "t": "34.170-35.170",
+      "key": 25
+    },
+    {
+      "id": 26,
+      "shot": 6,
+      "at_s": 35.17,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 3.23
+      },
+      "offset": 3.23,
+      "vo": "Teachers union president Danette Peterson says in a statement the union plans an AI committee.",
+      "phrase": "plans an AI committee.",
+      "shows": "a dashed graphite outline of a committee table with dashed chairs draws itself on the gym floor beside the folding table, line by line, still empty, a plate reads AD HOC AI COMMITTEE \u00b7 PLANNED",
+      "sfx": "scratch",
+      "means": "ad hoc ai committee \u00b7 planned",
+      "rehook": "",
+      "draw": {
+        "subject": "a dashed graphite outline of a committee table with dashed chairs",
+        "action": "draws itself on the gym floor beside the folding table, line by line, still empty",
+        "emotion": "curious",
+        "annotation": "AD HOC AI COMMITTEE \u00b7 PLANNED"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c15"
+      ],
+      "choreo": {
+        "primary": "a dashed graphite outline of a committee table with dashed chairs draws itself on the gym floor beside the folding table, line by line, still empty, a plate reads AD HOC AI COMMITTEE \u00b7 PLANNED",
+        "reaction": "one dashed chair finishes a beat late",
+        "ambient": "a large quiet gym room tone with a faint light hum"
+      },
+      "t": "35.170-37.320",
+      "key": 26
+    },
+    {
+      "id": 27,
+      "shot": 7,
+      "at_s": 37.32,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "How much stays the teacher's call is still open.",
+      "phrase": "How much stays the",
+      "shows": "LAPPY, a chunky dove grey district laptop with a charcoal rubber bumper and a FNSBSD asset tag, two round eyes in its webcam bezel, on a birch student desk by a frosted window in the low December sun, the lid held at notch three from S3 (35 degrees), a fourth notch waiting on the blank last line, under the TEACHER'S RULES card waits as the teacher's violet pen uncaps with a click and hovers over the card's last line, a plate reads THE LAST LINE",
+      "sfx": "click",
+      "means": "the last line",
+      "rehook": "",
+      "draw": {
+        "subject": "LAPPY, a chunky dove grey district laptop with a charcoal rubber bumper and a FNSBSD asset tag, two round eyes in its webcam bezel, on a birch student desk by a frosted window in the low December sun, the lid held at notch three from S3 (35 degrees), a fourth notch waiting on the blank last line, under the TEACHER'S RULES card",
+        "action": "waits as the teacher's violet pen uncaps with a click and hovers over the card's last line",
+        "emotion": "expectant",
+        "annotation": "THE LAST LINE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "LAPPY, a chunky dove grey district laptop with a charcoal rubber bumper and a FNSBSD asset tag, two round eyes in its webcam bezel, on a birch student desk by a frosted window in the low December sun, the lid held at notch three from S3 (35 degrees), a fourth notch waiting on the blank last line, under the TEACHER'S RULES card waits as the teacher's violet pen uncaps with a click and hovers over the card's last line, a plate reads THE LAST LINE",
+        "reaction": "Lappy's eyes flick up to the pen",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "37.320-38.750",
+      "key": 27
+    },
+    {
+      "id": 28,
+      "shot": 7,
+      "at_s": 38.75,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 1.43
+      },
+      "offset": 1.43,
+      "vo": "How much stays the teacher's call is still open.",
+      "phrase": "call is still open.",
+      "shows": "a violet chip pops in on the card's edge, a plate reads IF ALLOWED \u00b7 TEACHER SPELLS OUT THE RULES",
+      "sfx": "pop",
+      "means": "if allowed \u00b7 teacher spells out the rules",
+      "rehook": "",
+      "draw": {
+        "subject": "a violet chip",
+        "action": "pops in on the card's edge",
+        "emotion": "steady",
+        "annotation": "IF ALLOWED \u00b7 TEACHER SPELLS OUT THE RULES"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "choreo": {
+        "primary": "a violet chip pops in on the card's edge, a plate reads IF ALLOWED \u00b7 TEACHER SPELLS OUT THE RULES",
+        "reaction": "the chip settles with a small bounce",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "38.750-39.230",
+      "key": 28
+    },
+    {
+      "id": 29,
+      "shot": 7,
+      "at_s": 39.23,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 1.91
+      },
+      "offset": 1.91,
+      "vo": "How much stays the teacher's call is still open.",
+      "phrase": "still open.",
+      "shows": "the card's empty bottom line glows as a dashed blank line under the violet pen tip, nothing written on it",
+      "sfx": "shimmer",
+      "means": "glows as a dashed blank line under the violet pen tip, nothing written on it",
+      "rehook": "",
+      "draw": {
+        "subject": "the card's empty bottom line",
+        "action": "glows as a dashed blank line under the violet pen tip, nothing written on it",
+        "emotion": "expectant",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "narration"
+      ],
+      "choreo": {
+        "primary": "the card's empty bottom line glows as a dashed blank line under the violet pen tip, nothing written on it",
+        "reaction": "the pen tip trembles a hair above the line",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "39.230-39.980",
+      "key": 29
+    },
+    {
+      "id": 30,
+      "shot": 7,
+      "at_s": 39.98,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 1.0472,
+        "offset": 2.66
+      },
+      "offset": 2.66,
+      "vo": "How much stays the teacher's call is still open.",
+      "phrase": "open.",
+      "shows": "the camera rises back up through the ceiling and out above the roof of the dollhouse school, the lids as the pullback left them, mostly shut, Lappy's room at 35 degrees and the ground-right room at 75, while the district's fat graphite-grey marker with a FNSBSD clip, never a pencil hovers uncapped over the whole building and nothing is written, held after the last word, a plate reads AI RULES, ONE DESK AT A TIME",
+      "sfx": "swoosh",
+      "means": "ai rules, one desk at a time",
+      "rehook": "",
+      "draw": {
+        "subject": "the camera",
+        "action": "rises back up through the ceiling and out above the roof of the dollhouse school, the lids as the pullback left them, mostly shut, Lappy's room at 35 degrees and the ground-right room at 75, while the district's fat graphite-grey marker with a FNSBSD clip, never a pencil hovers uncapped over the whole building and nothing is written, held after the last word",
+        "emotion": "curious",
+        "annotation": "AI RULES, ONE DESK AT A TIME"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c8"
+      ],
+      "choreo": {
+        "primary": "the camera rises back up through the ceiling and out above the roof of the dollhouse school, the lids as the pullback left them, mostly shut, Lappy's room at 35 degrees and the ground-right room at 75, while the district's fat graphite-grey marker with a FNSBSD clip, never a pencil hovers uncapped over the whole building and nothing is written, held after the last word, a plate reads AI RULES, ONE DESK AT A TIME",
+        "reaction": "the marker's shadow drifts across the roof",
+        "ambient": "classroom room tone and a faint radiator tick"
+      },
+      "t": "39.980-41.860",
+      "key": 30
+    }
+  ]
+}

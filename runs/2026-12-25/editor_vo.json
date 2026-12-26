@@ -1,0 +1,13 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "c1": "'started writing AI rules' matches the fact-check verdict's own phrasing, 'Fairbanks schools have started writing rules for AI in the classroom'. The required 'started' is kept, nothing says adopted or passed, and Alaska's News Source is credited on the same line.",
+  "c10": "'He'd prefer' credits Meinert with the preference he stated himself ('that's what we would prefer'). It's a paraphrase, not a quote, so the verbatim requirement doesn't apply. 'paper, pencil and books' and 'offline' stay true to the source.",
+  "c15": "'says in a statement' credits her statement, and 'plans' keeps the committee in the future. 'Teachers union president' names her role and doesn't make her speak for all teachers. 'AI committee' shortens 'ad hoc committee to review the NEA AI Task Force Report', which matches the claim's on_screen 'AD HOC AI COMMITTEE'.",
+  "c2": "Line 0 takes the requirement's own second branch: it gives no event date at all ('joined a community talk'), so 'leave it out' is met; the editor's r2 read raised no finding on line 0."
+ },
+ "ends_read": "The hook says rules have only been started (about two dozen parents, credited to Alaska's News Source). The last two lines leave the union committee as a plan and leave open how much of those still-unwritten rules stays the teacher's call. So the opening and the close describe the same unfinished rulemaking, and the only count, 'about two dozen', is said once.",
+ "script_sha256": "c2001d07d0c8f4116a82a701a8c81759f310e77eee0d24601df90d87a5bb35dd",
+ "claims_sha256": "bfa43f332bc45a44bb5fafea1e135407d09e82db82ff5b51741794c4c1f4dbee"
+}

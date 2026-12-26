@@ -192,7 +192,7 @@ export interface HandProps {
   strength?: number;
   /** 'tool' closes around children drawn tip-down at 0,0; 'point' extends the index to 0,0;
    *  'pinch' holds children (a pen, drawn tip-down at 0,0) in a thumb-index writing grip */
-  grip?: 'tool' | 'point' | 'pinch' | 'thumb';
+  grip?: 'tool' | 'point' | 'pinch' | 'thumb' | 'tripod';
   /** grip 'pinch' only: writing cycle gain 0..1 (finger flex along the pen and a wrist roll) */
   write?: number;
   /** grip 'thumb' only: dial clicks a second (see thumbDetent), 0 = the thumb rests on its point */
@@ -214,6 +214,8 @@ export interface HandProps {
   side?: 1 | -1;
   /** contact shadow at the work point */
   shadow?: boolean;
+  /** 2026-12-25: a knit sleeve (rib lines, heather flecks, a tall ribbed cuff, a cast shadow), off by default */
+  knit?: boolean;
   children?: React.ReactNode;
 }
 
@@ -265,11 +267,103 @@ export function pinchPose(f: number, write = 0, seed = 0, fps = 30) {
   };
 }
 
+const INKH = '#24140F';
+/** a tapered capsule from p1 (radius r1) to p2 (radius r2), outer tangents joined by arcs */
+const capsule = (x1: number, y1: number, r1: number, x2: number, y2: number, r2: number) => {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.max(0.01, Math.hypot(dx, dy));
+  const ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  const s = Math.max(-0.95, Math.min(0.95, (r1 - r2) / L)), c = Math.sqrt(1 - s * s);
+  const a1 = [x1 + r1 * (nx * c + ux * s), y1 + r1 * (ny * c + uy * s)], a2 = [x2 + r2 * (nx * c + ux * s), y2 + r2 * (ny * c + uy * s)];
+  const b1 = [x1 + r1 * (-nx * c + ux * s), y1 + r1 * (-ny * c + uy * s)], b2 = [x2 + r2 * (-nx * c + ux * s), y2 + r2 * (-ny * c + uy * s)];
+  return `M${a1[0]},${a1[1]} L${a2[0]},${a2[1]} A${r2},${r2} 0 0 0 ${b2[0]},${b2[1]} L${b1[0]},${b1[1]} A${r1},${r1} 0 1 0 ${a1[0]},${a1[1]}Z`;
+};
+/** chain of joints from a base point: lengths, absolute angles (deg), radii at each joint (n + 1) */
+const chain = (x: number, y: number, lens: number[], angs: number[]): [number, number][] => {
+  const pts: [number, number][] = [[x, y]];
+  lens.forEach((l, i) => { const [px, py] = pts[i]; const a = (angs[i] * Math.PI) / 180; pts.push([px + l * Math.cos(a), py + l * Math.sin(a)]); });
+  return pts;
+};
+const Digit: React.FC<{pts: [number, number][]; r: number[]; skin: string; shade: string; hi: string; nail?: boolean}> = ({pts, r, skin, shade, hi, nail = true}) => (
+  <g>
+    {pts.slice(0, -1).map((p, i) => <path key={`f${i}`} d={capsule(p[0], p[1], r[i], pts[i + 1][0], pts[i + 1][1], r[i + 1])} fill={skin} stroke={INKH} strokeWidth={2.6} strokeLinejoin="round" />)}
+    {/* knuckle creases and shading at each inner joint */}
+    {pts.slice(1, -1).map((p, i) => {
+      const a = Math.atan2(pts[i + 2][1] - pts[i][1], pts[i + 2][0] - pts[i][0]) + Math.PI / 2;
+      const rr = r[i + 1] * 0.62;
+      return <g key={`k${i}`}>
+        <path d={`M${p[0] - rr * Math.cos(a)},${p[1] - rr * Math.sin(a)} Q${p[0] + 3},${p[1] + 1} ${p[0] + rr * Math.cos(a)},${p[1] + rr * Math.sin(a)}`} stroke={INKH} strokeWidth={1.4} fill="none" opacity={0.55} />
+      </g>;
+    })}
+    {/* rim light along the upper edge */}
+    {pts.slice(0, -1).map((p, i) => <path key={`h${i}`} d={`M${p[0]},${p[1] - r[i] * 0.55} L${pts[i + 1][0]},${pts[i + 1][1] - r[i + 1] * 0.55}`} stroke={hi} strokeWidth={2.4} strokeLinecap="round" opacity={0.8} />)}
+    {nail && (() => {
+      const n = pts.length - 1, p = pts[n], q = pts[n - 1];
+      const a = (Math.atan2(p[1] - q[1], p[0] - q[0]) * 180) / Math.PI;
+      return <ellipse cx={p[0] - (p[0] - q[0]) * 0.18} cy={p[1] - (p[1] - q[1]) * 0.18 - r[n] * 0.2} rx={r[n] * 0.62} ry={r[n] * 0.42} fill="#F4D3BE" stroke={INKH} strokeWidth={1.4} transform={`rotate(${a} ${p[0]} ${p[1]})`} />;
+    })()}
+  </g>
+);
+/**
+ * GRIP 'tripod' (2026-12-25 round 2, Ep1225 panel: the pinch hand read as a fist of sausage fingers at close range). THE TEACHER'S HAND: a right hand in a tripod writing grip, origin at the pen TIP. Tapered digits built
+ * from capsules with joint creases, knuckle shading and a rim light; the index rides the pen, the thumb opposes it behind,
+ * middle finger under, ring and little finger curled into the palm. A tapered oatmeal knit forearm with a ribbed cuff runs
+ * off frame. `angle` turns the whole hand about the tip (default puts the hand to the right of and below the tip, so a card's
+ * lines stay clear); `write` 0..1 flexes index and thumb and rolls the wrist. Children are the pen, drawn tip-down at 0,0 as for 'pinch'.
+ */
+const TripodHand: React.FC<{f: number; x: number; y: number; s: number; rot: number; write: number; armLen: number; skin: string; sleeve: string; cuff: string; children?: React.ReactNode; seed: number}> =
+({f, x, y, s, rot, write, armLen, skin: skinIn, sleeve, cuff, children, seed}) => {
+  const ph = (f / 30) * Math.PI * 2 * 2.1;
+  const fl = write * 5 * Math.sin(ph), th = write * 4 * Math.sin(ph + 0.9), roll = write * 1.6 * Math.sin(ph - 0.5);
+  const tk = tones(skinIn);
+  const skin = tk.base, shade = tk.shade, hi = tk.key;
+  const idle = 1.2 * Math.sin(f / 23 + seed), bob = 1.5 * Math.sin(f / 31 + seed);
+  const index = chain(116, -104, [40, 30, 24], [160 + fl * 0.4, 132 + fl, 112 + fl * 1.2]);
+  const thumb = chain(152, -34, [44, 34, 26], [172 - th * 0.3, 200 - th, 224 - th * 1.2]);
+  const middle = chain(114, -78, [34, 28, 22], [150 + fl * 0.3, 118 + fl * 0.6, 92 + fl * 0.6]);
+  const ring = chain(116, -54, [28, 22, 16], [128, 96, 64]);
+  const pinky = chain(120, -32, [22, 17, 12], [112, 82, 52]);
+  const wx = 204, wy = -62, aa = (-6 * Math.PI) / 180;
+  const ax = Math.cos(aa), ay = Math.sin(aa), nx = -ay, ny = ax;
+  const P = (t: number, w: number) => `${wx + ax * t + nx * w},${wy + ay * t + ny * w}`;
+  return (
+    <g transform={`translate(${x} ${y + bob}) rotate(${rot + roll + idle * (1 - write)}) scale(${s})`}>
+      {/* contact shadow of hand and arm on the card/wall */}
+      <path d={`M60,-60 L${wx + armLen},${wy - 40} L${wx + armLen},${wy + 120} L120,40Z`} fill="#000" opacity={0.12} transform="translate(14 18)" />
+      {/* the forearm: tapered knit sleeve, wrist to off frame */}
+      <path d={`M${P(40, -40)} L${P(armLen, -62)} L${P(armLen, 70)} L${P(40, 44)}Z`} fill={sleeve} stroke={INKH} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d={`M${P(40, 22)} L${P(armLen, 48)} L${P(armLen, 70)} L${P(40, 44)}Z`} fill={cuff} opacity={0.6} />
+      {Array.from({length: 7}).map((_, i) => <path key={i} d={`M${P(110 + i * 90, -48 - i * 2)} q12,${40 + i} 2,${92 + i * 4}`} stroke={cuff} strokeWidth={2.2} fill="none" opacity={0.8} />)}
+      {Array.from({length: 3}).map((_, i) => <path key={`c${i}`} d={`M${P(140 + i * 200, -20)} c30,-8 60,8 90,0`} stroke="#E6DCC9" strokeWidth={3} fill="none" opacity={0.7} />)}
+      {/* ribbed cuff */}
+      <path d={`M${P(0, -44)} L${P(48, -46)} L${P(48, 50)} L${P(0, 48)}Z`} fill={cuff} stroke={INKH} strokeWidth={3.5} strokeLinejoin="round" />
+      {Array.from({length: 7}).map((_, i) => <line key={`r${i}`} x1={wx + ax * (6 + i * 6.5) + nx * -42} y1={wy + ay * (6 + i * 6.5) + ny * -42} x2={wx + ax * (6 + i * 6.5) + nx * 46} y2={wy + ay * (6 + i * 6.5) + ny * 46} stroke="#8A7C64" strokeWidth={1.8} />)}
+      {/* curled little and ring fingers, then the back of the hand */}
+      <Digit pts={pinky} r={[11.5, 10.5, 9.5, 8.5]} skin={skin} shade={shade} hi={hi} nail={false} />
+      <Digit pts={ring} r={[13, 12, 11, 10]} skin={skin} shade={shade} hi={hi} nail={false} />
+      <path d={`M108,-118 C140,-122 178,-114 206,-102 L212,-24 C186,-14 150,-12 120,-18 C108,-40 102,-90 108,-118Z`} fill={skin} stroke={INKH} strokeWidth={3} strokeLinejoin="round" />
+      <path d={`M122,-20 C150,-14 184,-16 210,-26 L209,-46 C182,-36 150,-34 124,-38Z`} fill={shade} opacity={0.45} />
+      <path d={`M114,-112 C146,-116 176,-110 200,-98`} stroke={hi} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.85} />
+      {[[-104], [-78], [-54]].map(([ky], i) => <path key={`tn${i}`} d={`M${126},${ky + 2} Q160,${ky + 4 + i * 6} ${196},${-90 + i * 18}`} stroke={shade} strokeWidth={2} fill="none" opacity={0.45} />)}
+      <Digit pts={middle} r={[14, 13, 12, 11]} skin={skin} shade={shade} hi={hi} />
+      {/* the thumb opposes the pen from behind */}
+      <Digit pts={thumb} r={[19, 15.5, 13.5, 12]} skin={skin} shade={shade} hi={hi} />
+      {/* the pen, tip at the origin, resting in the web */}
+      <g transform={`rotate(${40 + fl * 0.15})`}>{children}</g>
+      {/* the index rides on top of the pen */}
+      <Digit pts={index} r={[14.5, 13.5, 12.5, 11.5]} skin={skin} shade={shade} hi={hi} />
+    </g>
+  );
+};
+
+
 export const Hand: React.FC<HandProps> = ({
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, grip = 'tool', curl, press = 0,
   gain = 1, seed = 0, skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300,
-  side = 1, shadow = true, children, write = 0, detent = 0,
+  side = 1, shadow = true, children, write = 0, detent = 0, knit = false,
 }) => {
+  if (grip === 'tripod') {
+    return <TripodHand f={f} x={x} y={y} s={s} rot={angle} write={write} armLen={arm} skin={skin} sleeve={sleeve} cuff={cuff || sleeve} seed={seed}>{children}</TripodHand>;
+  }
   if (grip === 'thumb') {
     return <ThumbHand {...{f, x, y, s, angle, cues, fps, strength, curl, press, gain, seed, skin, sleeve, cuff, ink, arm, side, shadow, detent}}>{children}</ThumbHand>;
   }
@@ -331,8 +425,11 @@ export const Hand: React.FC<HandProps> = ({
           const C0: V = [W0[0] + ax * 14, W0[1] + ay * 14];
           const E: V = [W0[0] + ax * arm, W0[1] + ay * arm];
           const q = (p: V, w: number): string => `${(p[0] + nx * w).toFixed(1)} ${(p[1] + ny * w).toFixed(1)}`;
+          const cuffLen = knit ? 38 : 20;
+          const at = (d: number): V => [C0[0] + ax * d, C0[1] + ay * d];
           return (
             <g>
+              {knit && <path d={`M ${q(C0, -38)} L ${q(E, -50)} L ${q(E, 50)} L ${q(C0, 38)} Z`} fill="#000" opacity={0.2} transform="translate(18 22)" />}
               <path d={`M ${q(W0, -30)} L ${q(E, -40)} L ${q(E, 40)} L ${q(W0, 30)} Z`} fill={tk.core} stroke={ink} strokeWidth={inkW} strokeLinejoin="round" />
               <path d={`M ${q(C0, -38)} L ${q(E, -50)} L ${q(E, 50)} L ${q(C0, 38)} Z`} fill={tSleeve.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
               <path d={`M ${q([C0[0] + ax * 12, C0[1] + ay * 12], -26)} L ${q(E, -34)}`} stroke={tSleeve.key} strokeWidth={10} opacity={0.7} />
@@ -341,8 +438,20 @@ export const Hand: React.FC<HandProps> = ({
                 const m: V = [W0[0] + ax * dd, W0[1] + ay * dd];
                 return <path key={dd} d={`M ${q(m, -18)} Q ${q([m[0] - ax * 8, m[1] - ay * 8], 0)} ${q(m, 22)}`} stroke={tSleeve.shade} strokeWidth={3} fill="none" />;
               })}
-              <path d={`M ${q(C0, -42)} L ${q(C0, 42)} L ${q([C0[0] + ax * 20, C0[1] + ay * 20], 44)} L ${q([C0[0] + ax * 20, C0[1] + ay * 20], -44)} Z`}
+              {knit && [-30, -20, -10, 0, 10, 20, 30].map((w) => (
+                <path key={`r${w}`} d={`M ${q(at(cuffLen + 4), w)} L ${q(E, w * 1.3)}`} stroke={tSleeve.shade} strokeWidth={2.2} opacity={0.42} />
+              ))}
+              {knit && Array.from({length: 46}).map((_, i) => {
+                const d = cuffLen + 10 + ((i * 53) % Math.max(40, arm - cuffLen - 20));
+                const w = (((i * 37) % 70) - 35) * (1 + d / Math.max(1, arm) * 0.3);
+                const pt = q(at(d), w).split(' ');
+                return <circle key={`h${i}`} cx={pt[0]} cy={pt[1]} r={2.2} fill={i % 3 ? tSleeve.key : tSleeve.shade} opacity={0.55} />;
+              })}
+              <path d={`M ${q(C0, -42)} L ${q(C0, 42)} L ${q(at(cuffLen), 44)} L ${q(at(cuffLen), -44)} Z`}
                 fill={tCuff.base} stroke={ink} strokeWidth={inkW} strokeLinejoin="round" />
+              {knit && [-32, -24, -16, -8, 0, 8, 16, 24, 32].map((w) => (
+                <path key={`c${w}`} d={`M ${q(at(3), w)} L ${q(at(cuffLen - 3), w)}`} stroke={tCuff.shade} strokeWidth={2.6} opacity={0.7} />
+              ))}
               <path d={`M ${q([C0[0] + ax * 6, C0[1] + ay * 6], -34)} L ${q([C0[0] + ax * 6, C0[1] + ay * 6], 34)}`} stroke={tCuff.key} strokeWidth={5} opacity={0.8} />
             </g>
           );

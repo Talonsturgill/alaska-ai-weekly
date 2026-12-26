@@ -1,0 +1,25 @@
+# Treatment, 2026-12-25, "One Desk at a Time"
+
+Winner: THE COMEDIAN, p1 (scorer total 46 of 60; Enthusiast p4 40, Dramatist p2 38, Explainer p3 38).
+
+Judge reasoning: Pitch 1 was ranked first by three of the four red-teams and has the cleanest VO, a rehook inside the window at 26.5s and a fair case a muted viewer can follow, the pencil leading PAPER and BOOKS onto the scale. Red-teams 3 and 4 caught its one real flaw, a card that clamps the lid SHUT, which reads as the opposite of c8, so the cold open now uses pitch 2's SNAP that holds the lid at a crack and opens one notch per written line. Red-team 2 found the button closes the question, so it now asks the open half over pitch 3's two hovering pens. Pitch 2 fails on invented rule text, a 9 word headline and a rehook at 22s. Pitch 3 fails on a door wipe, 109 words and a ratchet that suggests the district's preference overrides the teacher. Pitch 4 has a crowded cold open, a padlock ban gag and a bent c10.
+
+Logline: A school laptop called Lappy creaks open and a teacher's hand-lettered rule card snaps on to hold it at a crack, and every written line opens it one notch, while a stubborn pencil brings paper and books onto the scale. Right now the AI call on a Fairbanks assignment is mostly the teacher's, and the district has only started writing the rules.
+
+Hero: Lappy, NET-NEW reusable (lib/lappy.tsx), a chunky 2.5D district-issue student laptop with a rubber bumper, an asset tag and eyes in the webcam bezel. Lid angle 0..1 is its main expression, the screen takes an AI spark or a blank state, and a clip anchor on the lid holds any card. dedupe --hero Lappy FRESH (heroes barred DialPhone 12-24, Wedge 12-23).
+
+Cast: ScalePans (fiber.tsx), ModelledFolder (folder.tsx), Hand pinch and write with HandPencil (hand.tsx, nib.tsx), TallyCounter (props.tsx), NameChair faceless (refinery.tsx), Clamp and StatementCard (polecam.tsx), Ream (newsroom.tsx), Rulebook restyled as school books (polecam.tsx), BrassPlate (bench.tsx), Sheet and PaperFiber (paper.tsx), Snowfall (refinery.tsx), BoxLabel, StatBurst, FatArrow (kit.tsx), objectAct, DayGrade.
+
+Grafts:
+- From p2, 1.3 s: the SNAP. The hand slaps the TEACHER'S RULES card into the lid clip and the lid freezes at a crack, neither shut nor free (replaces a card clamping the lid shut, the opposite of c8).
+- From p2, 16.5 s: the lid opens one notch per written scribble line, so the card is what lets AI in (replaces a restating reading-along beat).
+- From p4, 28.5 s: pullback to the chair ring small in a big school gym, ABOUT 24 · AN EARLY START (replaces a corner chip and a dead push on the gear).
+- From p3, 38.5 s: the teacher's pen and the district notepad's pen hover over the same card and neither writes (replaces a blank card, which read as no rules).
+- From p4, 39.6 s: the last line asks how much stays the teacher's call (replaces a line that closed the question).
+
+Rule fixes: the card never holds the lid shut. c15 spoken as Danette Peterson's statement. c10 keeps its conditional and credits Meinert. c6 says plans to roll out draft technology guidelines. The 33.0 s gear hold and 38.5 s arrows recap cut. No spark near the Mullun beat, no humor at him. c9 is a chip only. Card text is illegible scribble, never an invented rule. Never adopted, passed or banned. No event date. One parent and one union president, never a bloc. Headline AI RULES, ONE DESK AT A TIME (arm tease).
+
+Retention plan: ONE POINT, right now whether AI shows up on a Fairbanks assignment is mostly the teacher's call and the district has only started writing the rules (c8). PROMISE, the card snapping onto Lappy's lid at 1.3 s asks who sets the AI rule on this desk. REHOOK, the closed DRAFT GUIDELINES folder at about 26.5 s. FAIR CASE, the pencil tips the scale to PAPER and BOOKS (c10) and the folder is planned for next school year (c6). BUTTON, frame one again, two pens over one card, FOR NOW, MOSTLY THE TEACHER'S CALL.
+
+Gate 0 round 1 revisions (2026-12-25): the film now opens on the dollhouse school and dives into one desk, the button rises back out above the roof (no frame-1 sound callback), the teacher's ink is fountain-pen violet #5B36C2, no brass anywhere (nickel props, cream enamel plate), the district's instrument is a fat graphite-grey FNSBSD marker (never a pencil), the draft lands in the district's office cell, the gym is one shot, the NO OUTRIGHT BAN chip is cut, and the VO names Peterson as teachers union president, places the parents at a community talk and drops "Maybe that's caution."
+Gate 0 round 2 revisions (2026-12-25): the dollhouse lids lean shut to match "generally not allowed in most classrooms" (frame one 0, 10, 5 / 10, 0, 75 with Lappy's top-middle room at the 10 degree crack; after the three notches Lappy's room stands at 35, one of only two open), the button holds Lappy's lid at notch three, the S1 ground plan is de-stacked, a spark beat lands on "AI can do", the short MOST, NOT ALL and LAST LINE plates are cut, the pen uncaps with a click instead of a chime, and the VO is trimmed to 108 words ("started writing", "release", "Parent Logan Mullun").

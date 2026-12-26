@@ -1,0 +1,42 @@
+{
+  "run_date": "2026-12-25",
+  "title": "One Desk at a Time",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Fairbanks school district begins work on AI policy with community conversation (December 15th, 2026)",
+      "outlet": "Alaska's News Source",
+      "credit": "ALASKA'S NEWS SOURCE",
+      "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "claims": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15"
+      ],
+      "used_in_film": true
+    },
+    {
+      "id": "s2",
+      "title": "Artificial intelligence in education (NEA resource library)",
+      "outlet": "National Education Association",
+      "credit": "NEA",
+      "url": "https://www.nea.org/resource-library/artificial-intelligence-education",
+      "claims": [
+        "c16"
+      ],
+      "used_in_film": false
+    }
+  ]
+}
