@@ -1,16 +1,16 @@
 {
-  "sealed_at": "2026-12-26T09:17:08Z",
+  "sealed_at": "2026-12-26T09:55:11Z",
   "edition": "2026-12-25",
-  "median": 7.23,
+  "median": 7.3,
   "judges": [
-    7.04,
-    7.23,
-    7.4
+    7.13,
+    7.3,
+    7.45
   ],
   "released_at_cap": null,
   "artifacts": {
-    "dispatch_master.mp4": "af8c35f74af83bede3f535779f6edf732027fce68d3ac46d84c43c6f05679a43",
-    "dispatch_square.mp4": "4d8aced31664a9fad4946999ad13cd8a9917713799e6232455a5f27b36c0ca9f",
-    "dispatch_master_720.mp4": "c7aba952c2aa07014f0c8d983a08f39329a942d2f4c0c3b953a58e22ae66b431"
+    "dispatch_master.mp4": "0dac68c03f99d123451c64e9a523dc62370bab7f945bfbea30b2c92002d0ed99",
+    "dispatch_square.mp4": "71df0413514137fefb13d2a65511b12a0123b67598d3f32da9217eb611c8202e",
+    "dispatch_master_720.mp4": "ef7fff80f1bc519c034336dd0f7d7958ce49a3aacb1b49dc02564ce9937a5806"
   }
 }
