@@ -340,7 +340,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const dive = easeIO(f, b(4) - 18, 18);
   const inDesk = f >= b(4) - 1;
   const [rcx, rcy] = roomCentre(1);
-  const camH: Cam = {z: lerp(1 + 0.03 * easeIO(f, 0, 40), 3.6, dive), fx: lerp(540, rcx, dive), fy: lerp(860, rcy + 30, dive)};
+  const camH: Cam = {z: lerp(1.14 + 0.04 * easeIO(f, 0, 40), 3.6, dive), fx: lerp(540, rcx, dive), fy: lerp(880, rcy + 30, dive)};
   const settleZ = 1.12 - 0.12 * ease(f, b(4) - 1, 20) + 0.03 * easeIO(f, b(4) + 20, 180);
   const camD: Cam = {z: settleZ, fx: 540 + 20 * Math.sin(f / 70), fy: 900};
   const snap = clamp01((f - (b(4) - 6)) / 6);
@@ -408,7 +408,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
     <Frame p={p} cam={row ? {z: 1 + 0.5 * push, fx: lerp(540, 600, push), fy: lerp(900, 880, push)} : {z: 1.05 - 0.04 * plateIn, fx: 540, fy: 960}}
       overlay={<>
         <Plate text="SUPERINTENDENT LUKE MEINERT · AN INITIAL STEP" y={515} size={26} p={plateSeq(f, T, 0)} />
-        <Plate text="TODAY · AI NOT ALLOWED IN MOST CLASSROOMS" y={515} size={28} p={plateSeq(f, T, 1)} />
+        <Plate text="TODAY · AI GENERALLY NOT ALLOWED IN MOST CLASSROOMS" y={515} size={28} p={plateSeq(f, T, 1)} />
         <Plate text="NO OUTRIGHT BAN · RIGHT NOW" y={600} size={28} p={ease(f, b(8) + 18, 12)} />
       </>}>
       {!row ? (
