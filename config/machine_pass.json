@@ -1,21 +1,36 @@
 {
  "last_pass": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "shipped": [
-   "probe-frames-shared-dir: probe_frames.sh writes into its own folder (PROBE_DIR or per-PID) and never wipes a shared one; tests/test_probe_frames_dir.py (04bbf71)",
-   "repeat-text-advisory-to-fail: repeat_text_check --strict fails a name painted twice at plate weight in one shot, make_cut source gate; catches Ep1224 S2 ANDY ALLEN (a08173a)",
-   "square-crop-page-title: label_footprint fails a label the LinkedIn square cuts in half; catches Ep1224 S5 (NOT BORING) CAMERA across y 420 (dcad4cf)",
-   "cue-before-cut: new cue_cut_check.py fails a caption cue that comes up just before its cut, make_cut source gate; catches 'At two x or eight x' 6.8 frames before the S7 cut (fbc0628)",
-   "held-figure-motion (repeat 9), engine advance: lib Hand grip 'thumb' with a detent cycle (thumbDetent, THUMB), tool/point/pinch byte-identical; figure_rig_check fails an episode-local Thumb; ThumbLook, tests/hand_thumb.tsx (784b4ea)"
+   "plate-claim-map (repeat 1): new plate_claims_check.py maps every plate and tag to claim ids and fails an unmapped plate or a hedge its claims never say, make_cut source gate, inside storyboard_check (Gate 0A) and --angle before Phase 4; catches Ep1225 round 4 and the 12-25 angle (0ba4a551)",
+   "release-at-cap-known-false-round: ship_gate snapshot --withdraw; release-at-cap skips a withdrawn round, check refuses a verdict bound to one, four new tests (46cb3d7b)",
+   "plate-text-swap-mid-shot: repeat_text_check advisory SWAP note, names Ep1225 S6 (d71b0223)"
   ],
   "not_done": [
-   "held-figure-motion (repeat 9), the episode-local person half: read held_beat_probe head_travel_px beside the panel's held calls on the next film with a held human, then a floor on the hero's region",
-   "music-under-speech-level (repeat 1): report bed-under-VO relative to the voice in audio_report.json, then a -24 to -28 dB target on the next film's mix",
-   "siri-ripple-invisible, biome-by-place, mark-over-text-overlap, caption-rounds-flat-plateau (five-item cap)"
+   "held-figure-motion (repeat 10, second escalation): the next film records head_travel_px and idle_px per held hero in figure_plan.json, then a floor",
+   "empty-top-third composition (repeat 4): calibrate a per-frame structure-free strip on the 12-16 to 12-25 masters before it can fail",
+   "caption-scorer-hair-under-bar (repeat 12): owner's bar, left alone",
+   "dip-floor-test-margin-vs-mixer-gate: tests/test_mix_dip_floor.py fails on the 12-25 inputs (-51.4 vs -50), also on clean main, queued",
+   "caption-stamp-binds-on-screen-edits"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-24",
+   "shipped": [
+    "probe-frames-shared-dir: probe_frames.sh writes into its own folder (PROBE_DIR or per-PID) and never wipes a shared one; tests/test_probe_frames_dir.py (04bbf71)",
+    "repeat-text-advisory-to-fail: repeat_text_check --strict fails a name painted twice at plate weight in one shot, make_cut source gate; catches Ep1224 S2 ANDY ALLEN (a08173a)",
+    "square-crop-page-title: label_footprint fails a label the LinkedIn square cuts in half; catches Ep1224 S5 (NOT BORING) CAMERA across y 420 (dcad4cf)",
+    "cue-before-cut: new cue_cut_check.py fails a caption cue that comes up just before its cut, make_cut source gate; catches 'At two x or eight x' 6.8 frames before the S7 cut (fbc0628)",
+    "held-figure-motion (repeat 9), engine advance: lib Hand grip 'thumb' with a detent cycle (thumbDetent, THUMB), tool/point/pinch byte-identical; figure_rig_check fails an episode-local Thumb; ThumbLook, tests/hand_thumb.tsx (784b4ea)"
+   ],
+   "not_done": [
+    "held-figure-motion (repeat 9), the episode-local person half: read held_beat_probe head_travel_px beside the panel's held calls on the next film with a held human, then a floor on the hero's region",
+    "music-under-speech-level (repeat 1): report bed-under-VO relative to the voice in audio_report.json, then a -24 to -28 dB target on the next film's mix",
+    "siri-ripple-invisible, biome-by-place, mark-over-text-overlap, caption-rounds-flat-plateau (five-item cap)"
+   ]
+  },
   {
    "date": "2026-12-23",
    "shipped": [
