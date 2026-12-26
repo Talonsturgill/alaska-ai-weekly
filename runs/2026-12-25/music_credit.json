@@ -1,0 +1,13 @@
+{
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3",
+  "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Easy%20Lemon.mp3",
+  "size_bytes": 5057420,
+  "title": "Easy Lemon",
+  "composer": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "source": "incompetech.com",
+  "credit": "\"Easy Lemon\" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
+  "fetched_from": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3",
+  "wav": "out/dispatch/music_bed.wav",
+  "duration": 126.4
+}

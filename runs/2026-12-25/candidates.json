@@ -1,0 +1,92 @@
+{
+ "run_date": "2026-12-25",
+ "window_reported_by_gate": 10,
+ "search_budget": {
+  "researchers": 4,
+  "capped": true,
+  "exhausted": true
+ },
+ "uncapped_sweep_done": false,
+ "bills_json": {
+  "last_success": "2026-12-25T23:57:19Z",
+  "moved": 0,
+  "note": "No bill moves in the last two days, a normal quiet day (holiday, Legislature out of session)."
+ },
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 3,
+   "note": "Four round-one researchers swept government, science, business, education, rural and wildcard Alaska beats across the 10-day window. Slate A (Fairbanks classroom AI policy), B (CFC26 sonar salmon benchmark), C (UAF Chena LiDAR, no AI)."
+  },
+  {
+   "rung": "outlet_index_sweep",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "Researchers read Alaska's News Source, ADN, News-Miner, KYUK and UAF news indexes. Fairbanks story surfaced on Alaska's News Source."
+  },
+  {
+   "rung": "widened_window",
+   "attempted": false,
+   "note": "Not needed, an in-window story locked."
+  },
+  {
+   "rung": "carried_leads",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "12-24 run had seen the Fairbanks policy story as a candidate and picked the Bethel camera instead, so it is an unspent carried lead."
+  },
+  {
+   "rung": "primary_source_mining",
+   "attempted": false,
+   "note": "Not needed. District board pages and education.alaska.gov returned 403 to the validator."
+  },
+  {
+   "rung": "follow_up",
+   "attempted": false,
+   "note": "Not needed."
+  },
+  {
+   "rung": "pegged_explainer",
+   "attempted": false,
+   "note": "Not needed."
+  }
+ ],
+ "locked_story": {
+  "id": "2026-12-25-fairbanks-classroom-ai-policy",
+  "found_at_rung": "in_window_sweep",
+  "headline": "Fairbanks schools start writing their classroom AI rules",
+  "primary_sources": [
+   "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+   "https://www.nea.org/resource-library/artificial-intelligence-education"
+  ],
+  "dedupe": "FRESH (dedupe.py check on Fairbanks North Star Borough School District, Luke Meinert, classroom AI policy, Fairbanks Education Association, technology utilization guidelines, cell phone ban). story_guard.py check clear. Nearest neighbor, the 12-11 UAA Faculty Senate resolution, is a university faculty-authority story 14 days back, a different subject and audience (K-12 district, parents, superintendent).",
+  "story_guard": "clear"
+ },
+ "candidates": [
+  {
+   "headline": "Fairbanks school district begins work on a classroom AI policy",
+   "status": "SELECTED",
+   "date": "2026-12-14",
+   "reason": "Alaska-first, real local actors (superintendent, a parent, the teachers union), a live open decision the audience can weigh in on, and an honest AI angle: the district prefers paper, pencil and books today yet says its job is to teach AI responsibly. Fact-check SAFE-WITH-LABELS, every claim attributed to Alaska's News Source."
+  },
+  {
+   "headline": "Caltech and MIT CFC26 sonar salmon-counting benchmark with Kenai and Nushagak video",
+   "status": "RUNNER-UP",
+   "date": "2026-12-11",
+   "reason": "Strong primary paper, but no Alaska actor (provenance of the Alaska video unestablished, ADF&G not named), the paper is from October 15th, and it sits two days after the 12-23 NOAA deep-learning echosounder seafloor film, so a viewer would feel shown the same register (acoustic fish science plus a neural net) inside the week."
+  },
+  {
+   "headline": "UAF LiDAR drone helps locate the 1898 Chena River prospectors' cabin line",
+   "status": "REJECTED",
+   "date": "2026-12-17",
+   "reason": "No AI element in either source."
+  },
+  {
+   "headline": "Petersburg data center moratorium adopted / SEAPA refuses sale",
+   "status": "REJECTED",
+   "date": "2026-12-15",
+   "reason": "dedupe DUP vs 2026-12-08, developments outside the 5-day override window."
+  }
+ ]
+}

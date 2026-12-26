@@ -5221,3 +5221,59 @@ dispatch_history:
       cool flat silver layer for the software
     metaphor: round dials rising out of a flat slab of glass, the person's choices
       standing up over the automatic layer that stays underneath
+- date: '2026-12-25'
+  topic: Fairbanks North Star Borough School District starts work on a classroom AI
+    policy (Alaska's News Source, December 15th), opened with a community conversation
+    about two dozen parents joined. Superintendent Luke Meinert says AI is generally
+    not recommended or allowed in most classrooms for now, a teacher who allows it
+    on an assignment must spell out the rules, and draft technology guidelines are
+    planned for next school year. The teachers union plans an ad hoc AI committee.
+  slug: one-desk-at-a-time
+  key_entities:
+  - Fairbanks North Star Borough School District
+  - FNSBSD
+  - Luke Meinert
+  - Fairbanks
+  - classroom AI policy
+  - Alaska's News Source
+  - Fairbanks Education Association
+  - Danette Peterson
+  - Logan Mullun
+  archetype: ''
+  palette: 'Brick #8C4635, birch #E4C796, apricot #F6B98A glow, dove #B9B4AC laptop,
+    violet #5B36C2 handwriting, nickel #A9AEB4, honey #D39B4E gymnasium, umber #24140F'
+  voice: Gemini Sulafat
+  stance: curious
+  angle: Fairbanks schools have only started writing their AI rules, and where AI
+    is allowed on an assignment the teacher spells out the rules, so the policy is
+    about how much of that call stays with each teacher and how much the district
+    sets for everyone.
+  hero: Lappy
+  cast:
+  - Lappy
+  - Hand
+  - HeldTravel
+  - IdleFigure
+  - StrikeProp
+  - EndCredits
+  - CaptionBar
+  composition:
+    pov: cross-section-cutaway
+    motion_vector: vertical-drop
+    hero_treatment: multiplicity-swarm
+    layout: grid-modular
+    register: a dollhouse school where most laptop lids sit shut, a dive into one
+      desk where the lid opens a notch per line the teacher writes, and a district
+      marker that hasn't written yet
+    palette: 'Brick #8C4635, birch #E4C796, apricot #F6B98A glow, dove #B9B4AC laptop,
+      violet #5B36C2 handwriting, nickel #A9AEB4, honey #D39B4E gymnasium, umber #24140F'
+    camera_strategy: a high cutaway of a whole school diving through one ceiling to
+      a desk, an overhead truck along a laptop row, a graphic-match macro pulling
+      back through the wall into the cutaway, a low two-up on a scale, a top-down
+      on the district office desk, a gym truck from one lit chair to a folding table,
+      then a rise out through the roof to frame one
+    light_story: one low December sun raking in from back-left through every room's
+      window, long shadows across birch, violet ink the only saturated accent, a single
+      warm pool on one chair in a dim gym
+    metaphor: a school as a dollhouse of mostly shut lids, the few open ones opened
+      by their own teacher's handwriting, while the district's marker hovers unwritten

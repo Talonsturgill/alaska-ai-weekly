@@ -1,0 +1,344 @@
+{
+  "run_date": "2026-12-25",
+  "story_id": "2026-12-25-fairbanks-classroom-ai-policy",
+  "fact_check_verdict": "SAFE-WITH-LABELS. Single secondary source (Alaska's News Source, KTUU/KTVF, Adrian Peterson, December 14th). Every story claim is attributed. Say it in our own voice. Fairbanks schools have started writing rules for AI in the classroom. Right now the superintendent says AI is generally not recommended or allowed in most classrooms. Credit every fact to Alaska's News Source (KTUU/KTVF, Adrian Peterson, December 14th). Never say the district has adopted, passed or finalized an AI policy, because it has only started. Never say it banned AI or is banning technology, because Meinert said the opposite. Never call it Alaska's second-largest district, because we found no source for that. Never say the state framework holds Fairbanks up as a model, because we couldn't check it. Never say parents or teachers as a group want anything. Only one named parent and one union president spoke. Don't give an exact event date. The article only says the event was 'last week' before December 14th, so write 'earlier this month' or leave the date out.",
+  "claims": [
+    {
+      "id": "c1",
+      "status": "labeled",
+      "spoken": "The Fairbanks North Star Borough School District has started work on a policy for AI in its classrooms, Alaska's News Source reports.",
+      "on_screen": "FAIRBANKS SCHOOLS · AI POLICY · WORK BEGINS",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "Fairbanks school district begins work on AI policy with community conversation",
+      "requires": [
+        "attribute to Alaska's News Source",
+        "say begins or started, never adopted or passed"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c2",
+      "status": "labeled",
+      "spoken": "It opened with a community conversation for parents.",
+      "on_screen": "STEP ONE · A COMMUNITY CONVERSATION",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "begins work on AI policy with community conversation",
+      "requires": [
+        "no exact event date, say earlier this month or leave it out"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c3",
+      "status": "labeled",
+      "spoken": "About two dozen parents took part.",
+      "on_screen": "ABOUT 24 PARENTS · IN THE ROOM",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "Around two dozen parents took part in the public event",
+      "requires": [
+        "keep 'about', it is an estimate",
+        "attribute to Alaska's News Source"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c4",
+      "status": "labeled",
+      "spoken": "Superintendent Luke Meinert called the event an initial step.",
+      "on_screen": "SUPERINTENDENT LUKE MEINERT · AN INITIAL STEP",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "He described it as an initial step.",
+      "requires": [
+        "paraphrase, it isn't a direct quote"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c5",
+      "status": "labeled",
+      "spoken": "He said the district will keep weighing public feedback as it builds a firm policy.",
+      "on_screen": "PUBLIC FEEDBACK · STILL OPEN",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "Meinert said the district will continue to consider public feedback as it develops a firm policy on AI.",
+      "requires": [
+        "attribute to Meinert"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c6",
+      "status": "labeled",
+      "spoken": "The district has draft technology guidelines it plans to roll out next school year.",
+      "on_screen": "NEXT SCHOOL YEAR · PLANNED",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "draft technology utilization guidelines that it plans to roll out next school year.",
+      "requires": [
+        "say plans to, it isn't certain",
+        "call them technology guidelines, not an AI policy"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c7",
+      "status": "labeled",
+      "spoken": "For now, Meinert says AI is generally not recommended or allowed in most district classrooms.",
+      "on_screen": "MEINERT · AI GENERALLY NOT ALLOWED IN MOST CLASSROOMS",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "AI generally is not recommended or allowed in most district classrooms.",
+      "requires": [
+        "keep 'generally' and 'most'",
+        "attribute to Meinert",
+        "never call it a ban"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c8",
+      "status": "labeled",
+      "spoken": "When a teacher does allow AI on an assignment, he says they have to spell out the rules for using it.",
+      "on_screen": "AI ON AN ASSIGNMENT · TEACHER SETS THE RULES",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "He said teachers must be prescriptive about the guidelines for use if they allow AI on a specific assignment.",
+      "requires": [
+        "attribute to Meinert"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c9",
+      "status": "labeled",
+      "spoken": "Meinert said the district is not looking at an outright ban on technology right now.",
+      "on_screen": "NO OUTRIGHT BAN · RIGHT NOW",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "\"We are not looking at an outright ban right now on technology utilization,\"",
+      "requires": [
+        "keep 'right now'",
+        "if quoted, use the exact words"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c10",
+      "status": "labeled",
+      "spoken": "He said that if a lesson can be done offline with paper, pencil and books, the district would prefer that.",
+      "on_screen": "PAPER · PENCIL · BOOKS · PREFERRED",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "\"If there's a way to do it offline with paper, pencil, with books, that's what we would prefer,\" Meinert said.",
+      "requires": [
+        "attribute to Meinert",
+        "if quoted, use the exact words"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c11",
+      "status": "labeled",
+      "spoken": "He also said it is the district's job to teach students to use it responsibly.",
+      "on_screen": "THE JOB · TEACH IT RESPONSIBLY",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "It is our job to responsibly teach them how to use it",
+      "requires": [
+        "attribute to Meinert",
+        "quote only this fragment, the rest of the sentence wasn't read"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c12",
+      "status": "labeled",
+      "spoken": "The school board recently approved a cell phone ban, and Meinert says he is seeing positive results.",
+      "on_screen": "CELL PHONE BAN · ALREADY PASSED",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "the school board recently approved a cell phone ban in the district. ... He said he is seeing positive results.",
+      "requires": [
+        "the positive results are Meinert's view, attribute them to him",
+        "no date for the ban, say recently",
+        "no second source found"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c13",
+      "status": "labeled",
+      "spoken": "One parent of two students, Logan Mullun, worries these tools can do students' critical thinking for them.",
+      "on_screen": "ONE PARENT · CRITICAL THINKING",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "Logan Mullun, a parent of two children in the district ... \"I have concerns about the way that these tools can perform critical thinking for us\"",
+      "requires": [
+        "one parent only, never parents as a group",
+        "private person, no humor aimed at him"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c14",
+      "status": "labeled",
+      "spoken": "He wants students to learn that AI makes mistakes, and to be taught defensive tools to stay safe.",
+      "on_screen": "AI MAKES MISTAKES · TEACH DEFENSE",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": null,
+      "verbatim_source": "AI makes mistakes and that people can make real-world decisions based on its answers. ... the district should teach students defensive tools to stay safe.",
+      "requires": [
+        "attribute to Mullun",
+        "don't list examples of defensive tools, we didn't read them verbatim"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c15",
+      "status": "labeled",
+      "spoken": "Danette Peterson, president of the Fairbanks Education Association, said in a statement that the union plans an ad hoc committee to review the national teachers union's AI task force report.",
+      "on_screen": "TEACHERS UNION · AD HOC AI COMMITTEE",
+      "source": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+      "second_source": "https://www.nea.org/resource-library/artificial-intelligence-education",
+      "verbatim_source": "Danette Peterson, president of the Fairbanks Education Association, said in a statement ... create an ad hoc committee for the purpose of reviewing the NEA AI Task Force Report",
+      "requires": [
+        "attribute to her statement",
+        "say plans to, the committee isn't formed yet",
+        "the second source backs only the fact that the NEA report exists, not the committee",
+        "she went to the event as a parent, so don't make her stand for all teachers"
+      ],
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c16",
+      "status": "verified-primary",
+      "spoken": "The NEA published that report, Artificial Intelligence in Education, in June 2024.",
+      "on_screen": "NEA AI REPORT · JUNE 2024",
+      "source": "https://www.nea.org/resource-library/artificial-intelligence-education",
+      "second_source": null,
+      "verbatim_source": "Artificial Intelligence in Education, published June 26, 2024, last updated October 22, 2024 (fetch summary, title and dates)",
+      "requires": [
+        "keep the year, it is a different calendar year"
+      ],
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    }
+  ],
+  "quotes": [
+    {
+      "text": "We are not looking at an outright ban right now on technology utilization.",
+      "speaker": "Luke Meinert, Superintendent, Fairbanks North Star Borough School District",
+      "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/"
+    },
+    {
+      "text": "If there's a way to do it offline with paper, pencil, with books, that's what we would prefer.",
+      "speaker": "Luke Meinert, Superintendent, Fairbanks North Star Borough School District",
+      "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/"
+    },
+    {
+      "text": "It is our job to responsibly teach them how to use it",
+      "speaker": "Luke Meinert, Superintendent, Fairbanks North Star Borough School District (fragment only, the sentence goes on)",
+      "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/"
+    },
+    {
+      "text": "I think they are doing a good job of listening to the opinions of the community before taking any major policy steps.",
+      "speaker": "Logan Mullun, parent of two children in the district",
+      "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/"
+    },
+    {
+      "text": "I have concerns about the way that these tools can perform critical thinking for us",
+      "speaker": "Logan Mullun, parent of two children in the district",
+      "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/"
+    }
+  ],
+  "cut": [
+    {
+      "claim": "Fairbanks is Alaska's second-largest school district",
+      "reason": "no source. The district site and education.alaska.gov both returned 403, and the article doesn't say it"
+    },
+    {
+      "claim": "The state's October 2025 K-12 AI framework lists Fairbanks' board policy as a model",
+      "reason": "couldn't check. education.alaska.gov returned 403 and /ai returned 404"
+    },
+    {
+      "claim": "Any district enrollment figure",
+      "reason": "no source we could fetch"
+    },
+    {
+      "claim": "The exact date of the community event",
+      "reason": "the article only says 'last week' in Peterson's statement, and no date or day appears"
+    },
+    {
+      "claim": "The cell phone ban checked against a board document or a second outlet",
+      "reason": "k12northstar.org board pages returned 403, and the newsminer index and search found nothing (search returned 429). The claim stays, labeled to the article only"
+    },
+    {
+      "claim": "The full sentence of Meinert's 'It is our job...' quote, including the academic setting part",
+      "reason": "the fetch tool cut it off, so only the fragment is used"
+    },
+    {
+      "claim": "Examples of the parent's defensive skills (spotting fake content, digital addiction, cybersecurity)",
+      "reason": "not read verbatim on this fetch. The page summary listed misinformation and screen time as concerns, but no exact wording was confirmed for the examples"
+    },
+    {
+      "claim": "The union president 'went home asking her board' for the committee",
+      "reason": "this is the researcher's framing. The page says she said in a statement the union would create an ad hoc committee and that educators would make recommendations to the FEA Board"
+    },
+    {
+      "claim": "Attendees raised age appropriateness and mental health",
+      "reason": "the exact wording wasn't confirmed on the fetched page"
+    }
+  ],
+  "skeptic_notes": "Every story fact comes from one secondary outlet (Alaska's News Source / KTUU-KTVF, Adrian Peterson), published December 14th at 5:49 p.m. AKST. The URL says 2026/12/15 because of UTC. We found no district document, board minutes or second outlet: k12northstar.org and education.alaska.gov returned 403, and newsminer.com had no matching story. The only second source is nea.org, which confirms just that the NEA report exists and its date. That is why every claim is labeled and attributed. Freshness: the article is 11 days old on the December 25th run date, and the event was the week before that. That is past the 5-day story_guard override window. It only passes if it isn't a repeat in the last 7 days, which the researcher says is clear (it is unlike the December 11th UAA item). The fetch tool wouldn't copy the full article, so every verbatim_source comes from targeted short-excerpt fetches. Claim c16's dates come from the page summary, not an exact quote. What would embarrass us: saying Fairbanks 'banned AI' or 'adopted a policy', calling it the second-largest district, saying the state calls it a model, giving an event date, or treating Mullun's or Peterson's views as what parents or teachers think. feaonline.org is the Federal Education Association, not Fairbanks, so don't use it. fairbanksea.org didn't resolve in this session and would need to be allowed in the session's network settings."
+}

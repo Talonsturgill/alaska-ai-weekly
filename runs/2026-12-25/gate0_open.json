@@ -1,0 +1,22 @@
+{
+  "0B": [
+    "Round 2 ship:false, fixes applied, no third read. Check on the cut: the frame-one lids read mostly shut (0, 10 Lappy top-middle, 5 / 10, 0, 75, two snore bubbles) and the S3 pullback and S7 rise read 0, 35, 5 / 10, 0, 75, so a muted viewer sees a teacher's writing open one of the few lids (matches c7).",
+    "Check S7: Lappy's lid holds at notch three (35 degrees) with a fourth notch waiting on the blank last line, never snapping back to the frame-one crack.",
+    "Check after conform on the real read: the key 20 folder boom on 'draft' (rehook) lands at or after 25.0 s; if not, push key 19's shadow sweep later and give the time to S4. S1's notepad slide-in (key 5) now anchors to 'schools', about 4.2 s real, splitting the long first-line hold.",
+    "WAIVER (round 2 fixes, 2026-12-25): the key 20 folder boom stays on 'draft' at about 23.6 s, before the 25.0 s the 0B check asked for. The flow critic (round 2) judged the boom-led rehook at 23.6 s plays well and asked for the waiver to be recorded; moving it would detach the boom from its word."
+  ],
+  "0C": [
+    "Check: key 9 carries no plate (MOST, NOT ALL cut), the spark flickers twice with the blip for the graphic match.",
+    "Check: shot 3 opens at the top of line 2 on the match cut to Lappy's matched spark (blip carried), and the hand and pen enter on 'teacher', not on the cut.",
+    "Check: a spark beat (key 31, bloom) lands on 'AI can do' and the gear beat (key 23) on 'thinking'.",
+    "Check: key 29 carries no plate, IF ALLOWED · TEACHER SPELLS OUT THE RULES holds through the glow into the rise.",
+    "audio_arc bed, dip, riser, silence and payoff are computed from beat times (b_at(19), b_at(20), b_at(30)) inside build, so conform re-times them with the word-anchored beats; confirm the bed silence and the 1.1 hit sit on the key 20 boom in the mix.",
+    "Check: key 27 is a pen-cap click as the violet pen uncaps, no chime."
+  ],
+  "0D": [
+    "Check S1 frame one has nothing stacked: headline y450 to 600, roof y620 to 700, floors y700 to 940 and y940 to 1180 inside x120 to 850, office cell x856 to 960 y940 to 1180, front step y1190 to 1320 with clicker x160 to 360 and chair ring x380 to 640, all above the caption top at 1336.",
+    "Lid angles: 0D asked for no grid neighbours within 20 degrees on an even 15 to 110 spread; the main session resolved the 0B/0D conflict for 0B's mostly-shut set (claim c7), so the neighbour rule is waived. The two open lids (35, 75) are diagonal and never share an edge; check the shut rooms still read as six separate marks (snore bubbles, scribble counts, 3 px violet card borders).",
+    "Violet divergence now stated honestly against 12-24's small pale #B7A6F0 Siri chip; colours unchanged.",
+    "Check the S6 dashed graphite committee table reads at thumbnail size: 5 px stroke, 18 px dash, 10 px gap, 2 px umber #24140F under-shadow offset 2 px forward-right."
+  ]
+}

@@ -1,0 +1,389 @@
+{
+ "j1": {
+  "total": 7.13,
+  "ship": true,
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.0,
+    "reason": "The first frame is the dollhouse cutaway with mostly shut lids and an ABOUT sticker hit at 0.74 s (filmstrip_a_dollhouse_cutaway_of_one_fairbanks_1.jpg, filmstrip_a_cream_about_sticker_2.jpg). The first caption cue is a 3.3 s exposition line with no number in the picture, so it is a decent open but not a scroll-stopper. The boom-led rehook on 'draft' at 23.6 s holds the middle."
+   },
+   "Illustration craft & detail": {
+    "score": 7.2,
+    "reason": "Props carry real form shading and contact shadows: the nickel scale with hanger wires, its cast shadow and the pencil character (f021.3.jpg), and the brick classroom with its window light shaft (f001.9.jpg). The cubbies now hold mittens and a lunchbox (f009.7.jpg). Still uneven: the cubby coats are plain tapered slabs, the S2 desk cells are flat tan boxes, and the S6 dashed table carries a smeared spark blur (f036.8.jpg)."
+   },
+   "Motion & animation craft": {
+    "score": 7.0,
+    "reason": "From the filmstrips: the clipboard clamp lifts, snaps and settles, and the stamp drops in on the last frame (filmstrip_action_a_clipboard_on_a_folding_table_at_th_24.jpg, 39.1%). The S7 hold now has a pen hover, lid breath and blink (filmstrip_lappy_a_chunky_dove_grey_district_la_27.jpg, 18.6%), and the violet chip pops with its plate fade (filmstrip_a_violet_chip_28.jpg). The S7 life is small in amplitude and only 15 to 19% of pixels change, so the held close still reads near-static at phone size."
+   },
+   "Composition & staging": {
+    "score": 6.8,
+    "reason": "Plates now sit clear of the props (f009.7.jpg, f025.1.jpg) and the closing rise is centred with a clear title (f041.4.jpg). S2 still leaves the bottom quarter as empty floor under the 3x3 grid (f013.5.jpg, y1400 to 1920) once the caption is gone. In S6, at f036.8.jpg, the table and clipboard crowd the left edge and the chair cart sits under the caption band."
+   },
+   "Color & grade": {
+    "score": 7.0,
+    "reason": "The warm brick, honey birch and violet accent world fits a school story and is not default blue. The plum night for the rise ties the film together (f041.4.jpg). The finishing is light: a soft vignette and dust specks, with no real grain or bloom beyond the window shafts."
+   },
+   "Typography & captions": {
+    "score": 7.0,
+    "reason": "The 14 cues are legible at phone size in a dark band and stay in sync with vo_script.txt (caption_cues.json). Mono caps plates are consistent. The type is largely static apart from plate fades, and the 'ONE PARENT \u00b7 CRITICAL THINKING' plate swaps in mid-shot for 'LOGAN MULLUN \u00b7 ONE PARENT' (filmstrip_a_small_nickel_gear_drawn_on_the_par_23.jpg vs f029.0.jpg)."
+   },
+   "Sound design & mix": {
+    "score": 7.2,
+    "reason": "Loudness I -13.79 against a -14 target, true peak -3.26, and speech priority passes at an 18 dB margin (audio_report.json). The mix has 29 motivated SFX in three gain tiers plus an air and room-tone bed, and no dead-air gaps. The ambience is synthesised noise only, and the 36.58 s gap drops to -51 dBFS."
+   },
+   "VO\u2013illustration sync & entertainment": {
+    "score": 7.0,
+    "reason": "Beats land on their words: the lid notch on 'rules' at 15.32 s, the scale tip on 'books' at 19.7 s, the boom on 'draft' and the stamp on 'statement' (audio_report.json sfx_hits). The Lappy-on-the-scale gag is charming. It is watchable and synced but not gripping."
+   },
+   "Accuracy & sourcing": {
+    "score": 7.8,
+    "reason": "Every VO line maps to c1, c3, c7, c8, c10, c6, c13 and c15 with attribution, and 'generally' and 'most' are kept. The closing plate IF ALLOWED \u00b7 TEACHER SPELLS OUT THE RULES is c8, and the S3 plate WHERE ALLOWED \u00b7 TEACHER BY TEACHER is consistent with c7 and c8. No date, no 'ban' framing, and NO OUTRIGHT BAN \u00b7 RIGHT NOW keeps 'right now' (c9). The story rests on a single secondary outlet, which is disclosed in claims.json, and the credits name it."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 7.0,
+    "reason": "Birch trees, snow, low December sun and the FNSBSD asset tag are specific and respectful. The private parent is told with objects, not a stand-in (f029.0.jpg). The generic dollhouse school could be anywhere, so it is slightly outsider in places."
+   },
+   "Writing & post quality": {
+    "score": 7.3,
+    "reason": "The VO is plain and attributed with no banned words or dashes, and the plates are tight. The closing line 'How much stays the teacher's call is still open.' is a reflective close, not a sourced claim or a strong question, and the post copy is not in this pack."
+   }
+  },
+  "concrete_defects": [
+   {
+    "t": "9.7-13.5s",
+    "axis": "Composition & staging",
+    "evidence": "f013.5.jpg",
+    "defect": "The bottom quarter of the frame under the laptop grid is empty floor once the caption clears.",
+    "fix": "Push in about 10% or raise the grid so the cubby top and grid fill the frame to the caption band."
+   },
+   {
+    "t": "36.8s",
+    "axis": "Illustration craft & detail",
+    "evidence": "f036.8.jpg",
+    "defect": "A soft white spark blur smears across the left dashed chair of the committee outline and reads as a render artifact.",
+    "fix": "Give the spark a crisp four-point star with a small glow, or let it finish its travel before the outline draws."
+   },
+   {
+    "t": "29.0-31.2s",
+    "axis": "Typography & captions",
+    "evidence": "filmstrip_a_small_nickel_gear_drawn_on_the_par_23.jpg",
+    "defect": "The plate swaps from LOGAN MULLUN \u00b7 ONE PARENT to ONE PARENT \u00b7 CRITICAL THINKING mid-shot, so the same element re-fades.",
+    "fix": "Hold one plate for the whole S6a beat, or cross-dissolve in place without the fade from zero."
+   },
+   {
+    "t": "37.3-40.5s",
+    "axis": "Motion & animation craft",
+    "evidence": "filmstrip_lappy_a_chunky_dove_grey_district_la_27.jpg",
+    "defect": "The S7 idle life (hand breath, lid breath) is too small to read at phone size, and the close still feels held.",
+    "fix": "Double the hand breath to 5 or 6 px and add an eye glance from the pen to the camera on the blank line."
+   },
+   {
+    "t": "9.7s",
+    "axis": "Illustration craft & detail",
+    "evidence": "f009.7.jpg",
+    "defect": "The cubby coats are plain tapered slabs with one rim stroke and read plainer than the laptops.",
+    "fix": "Add collar, sleeve and zip lines plus a fold shadow to each coat."
+   }
+  ],
+  "hard_blockers": [],
+  "weakest_axis": "Composition & staging",
+  "one_sentence_fix": "Reframe S2 (9.7 to 13.5 s) so the laptop grid and cubbies fill the frame down to the caption band, which kills the empty floor that is the film's largest dead area.",
+  "moves": [
+   {
+    "axis": "Illustration craft & detail",
+    "from": 7.0,
+    "to": 7.2,
+    "evidence": "f009.7.jpg"
+   },
+   {
+    "axis": "Motion & animation craft",
+    "from": 6.8,
+    "to": 7.0,
+    "evidence": "filmstrip_action_a_clipboard_on_a_folding_table_at_th_24.jpg"
+   },
+   {
+    "axis": "Accuracy & sourcing",
+    "from": 7.5,
+    "to": 7.8,
+    "evidence": "filmstrip_a_violet_chip_28.jpg"
+   }
+  ]
+ },
+ "j2": {
+  "total": 7.3,
+  "ship": true,
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.0,
+    "reason": "filmstrip_a_dollhouse_cutaway_of_one_fairbanks_1.jpg: the frame-one dollhouse wide with the AI RULES, ONE DESK AT A TIME plate and chairs popping onto the front step is clear and on-story, but the six classrooms read small at phone size and nothing in the first second interrupts the scroll. It cuts to the hand and pen at 1.4 s (f001.9.jpg), which brings the open back up. Watch-through is likely. The 21.36 s 0.8 s VO gap (audio_report.json) is a small sag."
+   },
+   "Illustration craft & detail": {
+    "score": 7.6,
+    "reason": "Props carry the house form language: the hand, cuff and pen in f001.9.jpg, the nickel scale with hanger wires and a cast shadow in f021.3.jpg, the clipboard and stamp in f036.8.jpg, and the cubbies now holding mittens and lunchboxes in f009.7.jpg. Lappy's eyes and lid are expressive. Uneven spots: the S5 office walls and filing cabinet (f025.1.jpg) and the dollhouse sky (f017.4.jpg, f040.6.jpg) are near-flat fills, and the S2 laptops are much plainer than the S4 scale."
+   },
+   "Motion & animation craft": {
+    "score": 7.0,
+    "reason": "Strips show eased action: the scale tips and settles in filmstrip_action_a_stack_of_school_books_16.jpg, the card slides in and the clamp snaps down in filmstrip_action_a_clipboard_on_a_folding_table_at_th_24.jpg, and in filmstrip_a_violet_chip_28.jpg and filmstrip_the_camera_30.jpg the pen hovers, the hand rises and Lappy's lid leans. Held beats are still thin. filmstrip_one_folding_chair_on_a_honey_gym_flo_21.jpg is mostly a spotlight fade over a still table (61.9% is light, not action). filmstrip_lappy_a_chunky_dove_grey_district_la_27.jpg changes only 18.6%."
+   },
+   "Composition & staging": {
+    "score": 7.1,
+    "reason": "Plates now clear the art in f009.7.jpg (under the cubby shelf) and f025.1.jpg (right of the cabinet). Focal hierarchy is clean in f021.3.jpg and f032.9.jpg. Dead bands remain: about the top 450 px of empty violet sky in f017.4.jpg and f040.6.jpg, about the bottom 450 px of bare floor below the caption in f009.7.jpg, and the laptop cropped at the right edge in f029.0.jpg."
+   },
+   "Color & grade": {
+    "score": 7.8,
+    "reason": "The warm brick, honey birch and violet classroom world with cold snow outside fits a December Fairbanks school story and holds together across every shot (contact_square.jpg). Light shafts and soft vignettes give it some finish. Little grain or bloom beyond that."
+   },
+   "Typography & captions": {
+    "score": 7.4,
+    "reason": "caption_cues.json: all 14 cues match vo_script.txt and are legible in every still. The JetBrains plates are crisp. The S7 violet IF ALLOWED \u00b7 TEACHER SPELLS OUT THE RULES plate is small, about 20 px caps (filmstrip_the_camera_30.jpg), and the S6 Peterson plate runs long (f032.9.jpg). Type is mostly static apart from the plate pop-ins."
+   },
+   "Sound design & mix": {
+    "score": 7.2,
+    "reason": "audio_report.json: I -13.79, TP -3.26, speech priority passes at an 18 dB margin, and the 31 SFX hits are tiered hero/standard/texture on the beats. Air and room-tone beds fill every gap (dead_air_gaps 0). The MacLeod credit is on the card (f044.5.jpg). Ambience is synthesised noise rather than a motivated room (no gym or classroom foley), and LRA 10.2 is advisory only."
+   },
+   "VO\u2013illustration sync & entertainment": {
+    "score": 7.2,
+    "reason": "Picture rides the words: the scale tips on 'books' (19.7 s stamp), the folder lands on 'draft' (23.64 s boom), the gear sits on 'thinking' (f029.0.jpg) and the stamp lands on 'statement'. Lappy's sheepish lid and the stubborn pencil add charm. Watchable rather than gripping, and the S6 objects carry the parent's beat soberly but quietly."
+   },
+   "Accuracy & sourcing": {
+    "score": 7.0,
+    "reason": "claims.json: every spoken and plated fact maps to c1-c15, all from one secondary outlet (Alaska's News Source), and the credits name it (f044.5.jpg). The closing plate now comes from c8 and no longer overstates teacher discretion against c7. Hedges are kept: 'generally', 'most', 'plans to', 'no outright ban \u00b7 right now'. Framing is even-handed. Held at 7 because there is no primary or second source for any load-bearing claim (skeptic_notes)."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 7.8,
+    "reason": "Birch, snow, low December sun, a FNSBSD asset tag, a frosted window and a district office read as a real Fairbanks school (f001.9.jpg, f041.4.jpg). The private parent is handled with objects only, with no likeness and no humor aimed at him (f029.0.jpg). No savior tone. It's a generic school more than a recognisably Interior one."
+   },
+   "Writing & post quality": {
+    "score": 7.6,
+    "reason": "vo_script.txt is tight and attributed, with no banned words, no dashes and a straight apostrophe. The close, 'How much stays the teacher's call is still open.', is an honest open question but editorial rather than tied to a claim. The S4 plate crossfades to NO OUTRIGHT BAN \u00b7 RIGHT NOW (c9) over a VO line about paper and books, so a muted viewer reads two ideas at once."
+   }
+  },
+  "concrete_defects": [
+   {
+    "t": "17.4",
+    "axis": "Composition & staging",
+    "evidence": "f017.4.jpg",
+    "defect": "The top quarter of the frame (about y0-450) is empty flat violet sky above the dollhouse plate",
+    "fix": "Frame the pullback about 15% tighter, or add an aurora band or stars and roofline depth to the top band."
+   },
+   {
+    "t": "40.6",
+    "axis": "Composition & staging",
+    "evidence": "f040.6.jpg",
+    "defect": "The rise frames the dollhouse low with about 500 px of empty sky above and the right column cropped",
+    "fix": "Keep the rise centred on the full building and fill the sky with a faint aurora or a snowfall layer."
+   },
+   {
+    "t": "9.7",
+    "axis": "Composition & staging",
+    "evidence": "f009.7.jpg",
+    "defect": "About 450 px of bare floorboards below the caption, with the art pushed into the top two-thirds",
+    "fix": "Shift the cubby/desk grid down about 150 px, or put a desk front or chair backs in the bottom band."
+   },
+   {
+    "t": "26.2-28.5",
+    "axis": "Motion & animation craft",
+    "evidence": "filmstrip_one_folding_chair_on_a_honey_gym_flo_21.jpg",
+    "defect": "The S6 open holds a still table, notebook and chair while only the spotlight fades in",
+    "fix": "Add a page-corner lift, a pencil roll-settle or the chair's slight rock on the gym floor in the first second."
+   },
+   {
+    "t": "37.3-38.8",
+    "axis": "Motion & animation craft",
+    "evidence": "filmstrip_lappy_a_chunky_dove_grey_district_la_27.jpg",
+    "defect": "The first 1.5 s of the S7 hold reads near-static (18.6% change); the blink and strain land later",
+    "fix": "Bring the lid breath and the first blink forward to start at 37.4 s."
+   },
+   {
+    "t": "20.6-21.3",
+    "axis": "Writing & post quality",
+    "evidence": "filmstrip_action_a_stack_of_school_books_16.jpg",
+    "defect": "The plate swaps PAPER \u00b7 PENCIL \u00b7 BOOKS \u00b7 PREFERRED for NO OUTRIGHT BAN \u00b7 RIGHT NOW while the VO is still on paper and books",
+    "fix": "Hold the PREFERRED plate through the S4 line and drop the c9 plate, or move it to a beat of its own."
+   },
+   {
+    "t": "38.8-40.5",
+    "axis": "Typography & captions",
+    "evidence": "filmstrip_the_camera_30.jpg",
+    "defect": "The closing violet plate's type is small (about 20 px caps) for the film's thesis line",
+    "fix": "Set the S7 plate at the same size as the other plates (about 28 px caps)."
+   },
+   {
+    "t": "29.0",
+    "axis": "Composition & staging",
+    "evidence": "f029.0.jpg",
+    "defect": "The laptop is cut at the right frame edge, so the spark's source reads as a fragment",
+    "fix": "Slide the laptop about 120 px left so its whole lid sits in frame."
+   }
+  ],
+  "hard_blockers": [],
+  "weakest_axis": "Motion & animation craft",
+  "one_sentence_fix": "Give the S6 open (26.2 to 28.5 s) and the first 1.5 s of the S7 hold real object life (a page lift, a pencil settle, an early lid breath and blink) so no held frame reads as a still.",
+  "moves": [
+   {
+    "axis": "Motion & animation craft",
+    "from": 6.8,
+    "to": 7.0,
+    "evidence": "filmstrip_action_a_clipboard_on_a_folding_table_at_th_24.jpg"
+   },
+   {
+    "axis": "Composition & staging",
+    "from": 7.0,
+    "to": 7.1,
+    "evidence": "f009.7.jpg"
+   },
+   {
+    "axis": "Illustration craft & detail",
+    "from": 7.5,
+    "to": 7.6,
+    "evidence": "f029.0.jpg"
+   },
+   {
+    "axis": "Accuracy & sourcing",
+    "from": 6.8,
+    "to": 7.0,
+    "evidence": "filmstrip_a_violet_chip_28.jpg"
+   }
+  ]
+ },
+ "j3": {
+  "total": 7.45,
+  "ship": true,
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.3,
+    "reason": "f001.9 opens on a warm, readable desk with the teacher's hand writing on the TEACHER'S RULES card and Lappy's eyes peeking out, and the first caption gives the 'about two dozen parents' figure. But no number is plated on screen in the first 2 s (c3's ABOUT 24 PARENTS plate isn't used) and the open is calm, not a pattern interrupt. The first-beat strip changed 28.8%."
+   },
+   "Illustration craft & detail": {
+    "score": 7.5,
+    "reason": "The hand at f001.9 has knuckle and cuff detail at parity with the props. The brick, cork board and the window's birch-and-mountain view all carry key/fill shading and contact shadows. The S2 cubbies (f009.7) now hold a lunchbox and mittens. Shut lids are plain grey slabs with little material cue, and the S6 chair and table (f029.0) are plainer than the S1 desk."
+   },
+   "Motion & animation craft": {
+    "score": 7.4,
+    "reason": "Graded from the filmstrips. The clipboard strip shows the slide-in, settle and stamp entry, and the scale tips toward the paper with the pans swinging. In the S7 hold strip (lappy_..._27, 18.6%) the pen hovers, the hand moves and Lappy reacts, so there is idle life. The gear-on-notebook strip mostly changes through the spark trail, and the gear's own rotation is hard to read across its 8 frames."
+   },
+   "Composition & staging": {
+    "score": 7.3,
+    "reason": "Focal hierarchy is clear in S1, S4 and S6. f009.7 leaves the bottom ~25% (y1480 to 1920) as empty plank floor under the caption. f041.4 leaves ~450 px of empty plum sky above the title plate. f017.4 has the cedar pencil lodged in the floor slab between storeys with no ledge or contact."
+   },
+   "Color & grade": {
+    "score": 7.8,
+    "reason": "The palette fits the story and isn't a default blue: brick-and-honey interiors, a plum night and violet as the teacher's accent colour, with raking sun and soft vignetting. The S7 snow exterior adds a cool counterpoint. No banding in the stills."
+   },
+   "Typography & captions": {
+    "score": 7.5,
+    "reason": "The two-line captions are legible at phone size in every still. The 14 cues in caption_cues.json follow the VO wording and timing. The mono plates are crisp and the credits card (f044.5) is complete and readable. Type is mostly static plates with fades."
+   },
+   "Sound design & mix": {
+    "score": 7.3,
+    "reason": "audio_report: I -13.79 against a -14 target, TP -3.26, speech priority passes at an 18 dB margin, and there is no dead air in any of the 6 gaps. 30 motivated SFX hits are spread across hero, standard and texture tiers, over a two-layer ambience. Credited MacLeod bed. The gap at 31.22 s sits only 3.0 dB under the voice (-16.6 dBFS), so the bed swell there nearly competes with the VO's level."
+   },
+   "VO\u2013illustration sync & entertainment": {
+    "score": 7.5,
+    "reason": "Picture rides the words. On 'paper, pencil and books' the scale tips (19.7 s). 'Draft' lands with the folder boom (23.6 s). 'Critical thinking' is on the gear (30 s). 'Statement' gets the stamp (34.2 s). Lappy as a reacting character keeps it watchable. It is warm rather than gripping."
+   },
+   "Accuracy & sourcing": {
+    "score": 7.3,
+    "reason": "Every spoken line and plate maps to a claim. The S3 plate WHERE ALLOWED \u00b7 TEACHER BY TEACHER and the S7 plate IF ALLOWED \u00b7 TEACHER SPELLS OUT THE RULES fit c8. NO OUTRIGHT BAN \u00b7 RIGHT NOW is c9, and the names are spelled as in c13 and c15. The framing is even-handed: Meinert's limits, the parent's worry and the union's plan. Held below 8 because every story fact rests on one secondary outlet (Alaska's News Source), with no second source for the load-bearing c7 and c8."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 7.8,
+    "reason": "Birch, low December sun and the snowy schoolyard feel like Fairbanks, and the FNSBSD tags are a nice local touch. The private parent is told through objects (f029.0), with a respectful empty chair and no invented likeness. No savior tone and no Native iconography."
+   },
+   "Writing & post quality": {
+    "score": 7.5,
+    "reason": "The vo_script is plain, attributed and avoids 'ban' and 'adopted'. It uses straight quotes and has no dashes or banned words on screen. The closing line 'How much stays the teacher's call is still open' is an honest open end. It is a slightly loose paraphrase of c5 rather than a sourced line."
+   }
+  },
+  "concrete_defects": [
+   {
+    "t": "9.7s",
+    "axis": "Composition & staging",
+    "evidence": "f009.7.jpg",
+    "defect": "The bottom ~25% of the frame below the caption (y1480 to 1920) is empty plank floor, while the 3x3 laptop grid is packed above it.",
+    "fix": "Shift the grid and caption down ~120 px, or put a foreground desk edge or the row's shadow band into the empty floor."
+   },
+   {
+    "t": "41.4s",
+    "axis": "Composition & staging",
+    "evidence": "f041.4.jpg",
+    "defect": "About 450 px of empty plum sky sits above the title plate. The district marker on the right roof slope reads as an ambiguous dark cylinder (pipe or flashlight) at phone size.",
+    "fix": "Lower the framing so the plate sits near y300, and give the marker its FNSBSD clip highlight or a lighter cap so it reads as the marker."
+   },
+   {
+    "t": "17.4s",
+    "axis": "Illustration craft & detail",
+    "evidence": "f017.4.jpg",
+    "defect": "The cedar pencil (x90 to 230, y970) sits inside the floor slab between storeys with no ledge or contact shadow, so it looks stuck in the wall.",
+    "fix": "Give it a thin ledge, or roll it along the ground-floor desk edge with a contact shadow."
+   },
+   {
+    "t": "30.25s",
+    "axis": "Motion & animation craft",
+    "evidence": "filmstrip_a_small_nickel_gear_drawn_on_the_par_23.jpg",
+    "defect": "The gear's rotation is barely readable across 8 frames, and most of the measured change comes from the spark trail.",
+    "fix": "Raise the gear's turn rate, or add a tooth highlight that visibly travels, so the 'keeps turning' beat reads."
+   },
+   {
+    "t": "26.2 to 31.9s",
+    "axis": "Illustration craft & detail",
+    "evidence": "f029.0.jpg",
+    "defect": "The folding chair and table are finished plainer than the S1 desk, and the chair has no floor contact shadow behind the table.",
+    "fix": "Add an AO shadow under the chair legs and a rim light on the chair back from the gym spotlight."
+   },
+   {
+    "t": "31.22s",
+    "axis": "Sound design & mix",
+    "evidence": "audio_report.json",
+    "defect": "The gap bed at 31.22 s is only 3.0 dB under the voice (-16.6 dBFS), a near-VO-level swell between lines.",
+    "fix": "Pull the bed in that gap down ~8 dB so it sits nearer the other gaps (-27 to -41 dBFS)."
+   }
+  ],
+  "hard_blockers": [],
+  "weakest_axis": "Hook & retention",
+  "one_sentence_fix": "Plate c3's ABOUT 24 PARENTS figure on screen inside the first 1.5 s, landing with the ABOUT sticker pop, so the open hits a hard number visually as well as in the caption.",
+  "moves": [
+   {
+    "axis": "Illustration craft & detail",
+    "from": 7.4,
+    "to": 7.5,
+    "evidence": "f009.7.jpg"
+   },
+   {
+    "axis": "Motion & animation craft",
+    "from": 7.2,
+    "to": 7.4,
+    "evidence": "filmstrip_lappy_a_chunky_dove_grey_district_la_27.jpg"
+   },
+   {
+    "axis": "Accuracy & sourcing",
+    "from": 7.2,
+    "to": 7.3,
+    "evidence": "filmstrip_a_violet_chip_28.jpg"
+   }
+  ],
+  "calculation": "(7.3x0.12)+(7.5x0.16)+(7.4x0.12)+(7.3x0.08)+(7.8x0.08)+(7.5x0.06)+(7.3x0.10)+(7.5x0.08)+(7.3x0.10)+(7.8x0.06)+(7.5x0.04) = 0.876+1.200+0.888+0.584+0.624+0.450+0.730+0.600+0.730+0.468+0.300 = 7.45; bar 7.0 from config/dispatch_rubric.yaml; no hard blocker",
+  "fix_verification": "Confirmed after the axis scores were set. The S7 plate reads IF ALLOWED \u00b7 TEACHER SPELLS OUT THE RULES (violet chip strip). The S3 plate reads WHERE ALLOWED \u00b7 TEACHER BY TEACHER (f017.4). The S6 gear has an axle dot and five spokes with no slash, and the pencil has no eyes (f029.0). The cubbies hold a lunchbox and mittens (f009.7). The fence stops at two gate posts beside the path (f041.4, f044.5). The S7 hold shows pen hover and lid life. The clipboard settles with the card sliding in (action strip 24). The district marker is smaller and on the right slope, but at phone size it still reads unclear (see defect at 41.4s). No axis moved more than 1.0."
+ },
+ "named_open_defects": [
+  "The bottom quarter of the frame under the laptop grid is empty floor once the caption clears.",
+  "A soft white spark blur smears across the left dashed chair of the committee outline and reads as a render artifact.",
+  "The plate swaps from LOGAN MULLUN \u00b7 ONE PARENT to ONE PARENT \u00b7 CRITICAL THINKING mid-shot, so the same element re-fades.",
+  "The S7 idle life (hand breath, lid breath) is too small to read at phone size, and the close still feels held.",
+  "The cubby coats are plain tapered slabs with one rim stroke and read plainer than the laptops.",
+  "The top quarter of the frame (about y0-450) is empty flat violet sky above the dollhouse plate",
+  "The rise frames the dollhouse low with about 500 px of empty sky above and the right column cropped",
+  "About 450 px of bare floorboards below the caption, with the art pushed into the top two-thirds",
+  "The S6 open holds a still table, notebook and chair while only the spotlight fades in",
+  "The first 1.5 s of the S7 hold reads near-static (18.6% change); the blink and strain land later",
+  "The plate swaps PAPER \u00b7 PENCIL \u00b7 BOOKS \u00b7 PREFERRED for NO OUTRIGHT BAN \u00b7 RIGHT NOW while the VO is still on paper and books",
+  "The closing violet plate's type is small (about 20 px caps) for the film's thesis line",
+  "The laptop is cut at the right frame edge, so the spark's source reads as a fragment",
+  "The bottom ~25% of the frame below the caption (y1480 to 1920) is empty plank floor, while the 3x3 laptop grid is packed above it.",
+  "About 450 px of empty plum sky sits above the title plate. The district marker on the right roof slope reads as an ambiguous dark cylinder (pipe or flashlight) at phone size.",
+  "The cedar pencil (x90 to 230, y970) sits inside the floor slab between storeys with no ledge or contact shadow, so it looks stuck in the wall.",
+  "The gear's rotation is barely readable across 8 frames, and most of the measured change comes from the spark trail.",
+  "The folding chair and table are finished plainer than the S1 desk, and the chair has no floor contact shadow behind the table.",
+  "The gap bed at 31.22 s is only 3.0 dB under the voice (-16.6 dBFS), a near-VO-level swell between lines."
+ ]
+}
