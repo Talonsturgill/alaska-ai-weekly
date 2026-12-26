@@ -745,13 +745,14 @@ const S6: React.FC<SceneProps> = ({p}) => {
             {/* the dashed committee table draws itself, still empty */}
             {table > 0 && (
               <g fill="none" stroke={C.graphiteD} strokeWidth={6} strokeDasharray="18 12">
-                <ellipse cx={810 + 200 * (1 - clamp01(table * 2))} cy={1180} rx={190} ry={60} pathLength={1} strokeDasharray="0.04 0.025" strokeDashoffset={0} opacity={clamp01(table * 2)} />
+                <ellipse cx={785 + 200 * (1 - clamp01(table * 2))} cy={1180} rx={160} ry={54} pathLength={1} strokeDasharray="0.04 0.025" strokeDashoffset={-f * 0.006} opacity={clamp01(table * 2)} />
                 {Array.from({length: 6}).map((_, i) => {
                   const a = (i / 6) * Math.PI * 2 - Math.PI / 2, k = clamp01(table * 7 - i - 1);
-                  return <rect key={i} x={810 + Math.cos(a) * 250 - 28 + 260 * (1 - k)} y={1180 + Math.sin(a) * 100 - 28} width={56} height={56} rx={6} opacity={k} />;
+                  return <rect key={i} x={785 + Math.cos(a) * 212 - 28 + 260 * (1 - k)} y={1180 + Math.sin(a) * 92 - 28} width={56} height={56} rx={6} opacity={k} strokeDashoffset={-f * 1.6} />;
                 })}
               </g>
             )}
+            {table > 0.5 && <HeldTravel f={f} x={540} y={1050} w={540} h={250} mode="runner" seed={0.61} />}
           </g>
         )}
       </g>
