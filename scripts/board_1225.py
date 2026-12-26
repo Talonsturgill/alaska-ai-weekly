@@ -24,19 +24,24 @@ HAND = "the teacher's hand in an oatmeal heather cuff holding a violet fountain 
 PENCIL = "a stubborn cedar pencil with two dot eyes, a pink eraser and a graphite tip"
 MARKER = "the district's fat graphite-grey marker with a FNSBSD clip, never a pencil"
 HOUSE = ("a dollhouse cutaway of one Fairbanks school, six classrooms in a 3 by 2 grid plus a narrow district office cell at ground floor right, "
-         "every classroom desk with its own Lappy at its own lid angle (15, 35, 55, 75, 95 and 110 degrees) under its own violet-bordered card")
+         "every classroom desk with its own Lappy under its own violet-bordered card, most lids shut")
+# Gate 0B round 2 lid set (0D's 20-degree neighbour rule waived, it can't hold with most lids shut): frame one top row left to right
+# 0, 10 (Lappy's top-middle room) and 5, ground row 10, 0 and 75. After S3's three notches Lappy's room stands at 35, so the
+# pullback and the rise show 0, 35, 5 / 10, 0, 75: four shut or barely cracked, two open, and the two open lids never share an edge.
+LIDS_F1 = "the lids lean shut, top row left to right 0, 10 and 5 degrees with Lappy's top-middle room at the 10 degree crack, ground row 10, 0 and 75, the two fully shut rooms (top left, ground middle) carrying small snore bubbles"
+LIDS_S3 = "four lids still shut or barely cracked (0, 5, 10 and 0 degrees, two with snore bubbles) and only two open, Lappy's top-middle room now at 35 degrees and the ground-right room at 75"
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "tick", HOUSE,
-  "sits in low apricot sun under the burned-in headline while a nickel clicker beside a tiny ring of faceless folding chairs on the front step ticks 22, 23, 25, and in the office cell a blank AI POLICY notepad lies under " + MARKER,
-  "curious", "AI RULES, ONE DESK AT A TIME", "one lid in an upper room clicks up a notch", ""),
+  "sits in low apricot sun under the burned-in headline, " + LIDS_F1 + ", while a nickel clicker beside a tiny ring of faceless folding chairs on the front step ticks 22, 23, 25, and in the office cell a blank AI POLICY notepad lies under " + MARKER,
+  "curious", "AI RULES, ONE DESK AT A TIME", "the spark in the one open ground-right room flickers", ""),
  (2, 0, W("dozen"), "pop", "a cream ABOUT sticker",
   "slaps over the clicker's count as the chair ring on the front step fills in",
   "busy", "ABOUT 24 PARENTS · A COMMUNITY CONVERSATION", "the clicker's needle wobbles and settles", ""),
  (4, 0, W("came"), "snap", HAND,
-  "enters as the camera finishes its dive down through one middle classroom's ceiling onto a single desk, the five other rooms sliding up and out of frame, and slaps the blank TEACHER'S RULES card into the clip on Lappy's lid with a SNAP, and the lid freezes at a crack, neither shut nor free",
+  "enters as the camera finishes its dive down through the top-middle classroom's ceiling onto a single desk, the five other rooms sliding up and out of frame, and slaps the blank TEACHER'S RULES card into the clip on Lappy's lid with a SNAP, and the lid freezes at its 10 degree crack, neither shut nor free",
   "surprised", "TEACHER'S RULES", "Lappy's eyes go wide and its lid shivers at the crack", ""),
- (5, 0, W("work"), "paper", "a blank white AI POLICY notepad with " + MARKER + " lying across it",
+ (5, 0, W("schools"), "paper", "a blank white AI POLICY notepad with " + MARKER + " lying across it",
   "slides onto the far corner of the desk and a graphite box draws itself round its title",
   "earnest", "FAIRBANKS SCHOOLS · AI POLICY · WORK BEGINS", "the marker rolls a half turn on the pad", ""),
  (6, 0, W("News"), "ping", "a credit tag",
@@ -50,27 +55,27 @@ B = [
   "sleepy", "GENERALLY NOT ALLOWED · MOST CLASSROOMS · MEINERT", "one shut laptop lets out a tiny snore bubble", ""),
  (9, 1, W("classrooms"), "blip", "the spark on one open laptop in the row",
   "flickers twice while the snoring row holds still, and the camera settles on it for the graphic match",
-  "calm", "MOST, NOT ALL · MEINERT", "the snore bubble pops", ""),
+  "calm", "", "the snore bubble pops", ""),
  (10, 2, W("teacher"), "scribble", HAND,
-  "enters at frame centre on a hard cut, the spark on Lappy's screen matching the row's spark, and writes line one of violet scribble on the card, no letters legible, and the lid ticks open one notch",
+  "enters on 'teacher' and writes line one of violet scribble on the card, no letters legible, and the lid ticks open one notch from its 10 degree crack. The shot itself opens at the top of the line on a match cut that lands on Lappy's spark matching the row's spark, the blip carried over, so 'But he says a' plays on the matched spark before the hand enters",
   "focused", "AI ON AN ASSIGNMENT · TEACHER SETS THE RULES", "Lappy's eyes follow the pen nib", ""),
  (11, 2, W("on"), "ratchet", HAND,
   "writes line two of violet scribble and Lappy's lid ratchets open a second notch, the spark a little brighter",
   "eager", "ONE LINE · ONE NOTCH", "Lappy leans forward on its rubber feet", ""),
  (12, 2, W("has"), "click", "Lappy's lid",
-  "clicks open a third notch as the third scribble line lands, the AI spark on its screen at its brightest",
+  "clicks open a third notch, to 35 degrees, as the third scribble line lands, the AI spark on its screen at its brightest",
   "eager", "LINE THREE · NOTCH THREE", "Lappy's eyes widen at its own spark", ""),
  (13, 2, W("spell"), "swell", "the camera",
-  "pulls straight back off the card through the classroom's back wall into " + HOUSE + ", each card in its own violet handwriting, while in the office cell the AI POLICY notepad sits still blank under " + MARKER,
-  "wonder", "TEACHER BY TEACHER", "a lid in one room clicks up a notch as a pen there writes", ""),
+  "pulls straight back off the card through the classroom's back wall into " + HOUSE + ", " + LIDS_S3 + ", each card in its own violet handwriting, while in the office cell the AI POLICY notepad sits still blank under " + MARKER,
+  "wonder", "TEACHER BY TEACHER", "a pen in the ground-right open room finishes a line while the shut rooms stay shut", ""),
  (14, 3, 0.0, "roll", PENCIL,
   "rolls to the middle of the desk with a stubborn hitch every half turn toward a brushed nickel scale, as Lappy squashes down and peeks over its keys",
   "stubborn", "MEINERT WOULD PREFER", "Lappy's eyes narrow at the pencil", ""),
  (15, 3, W("paper"), "thud", "a ream of paper",
   "drops onto the nickel scale's left pan, the right pan holding a small closed laptop lifting a little",
   "satisfied", "PAPER", "the beam dips once", ""),
- (16, 3, W("pencil"), "tick", PENCIL,
-  "hops up onto the left pan beside the ream",
+ (16, 3, W("pencil"), "clink", PENCIL,
+  "hops up onto the left nickel pan beside the ream with a small metal clink",
   "proud", "PENCIL", "the beam dips a notch more", ""),
  (17, 3, W("books"), "slam", "a stack of school books",
   "lands on the left pan and the scale tips hard toward the paper side, the closed laptop rising",
@@ -89,11 +94,14 @@ B = [
   "pins onto its tab, and the flap lifts a crack and pats shut again",
   "curious", "NEXT SCHOOL YEAR · PLANNED", "a puff of dust settles off the flap", ""),
  (22, 5, 0.0, "hush", "one folding chair on a honey gym floor, and a neutral seated parent stand-in with a boxed name label and no likeness",
-  "is found by a single warm light on 'One parent' as the rest of the gym dims under his name, the parent sitting forward with a notebook on his knee, played straight with no gag",
+  "is found by a single warm light on 'Parent' as the rest of the gym dims under his name, the parent sitting forward with a notebook on his knee, played straight with no gag",
   "worried", "LOGAN MULLUN · ONE PARENT", "he turns a page in the notebook", ""),
- (23, 5, W("critical"), "tick", "a small nickel gear drawn on the parent's notebook page",
-  "keeps turning under his own pen, a small AI spark drifts to the page margin beside it, he glances at the spark and keeps turning the gear himself without handing it over",
+ (23, 5, W("thinking"), "tick", "a small nickel gear drawn on the parent's notebook page",
+  "keeps turning under his own pen as he writes, the AI spark waiting in the margin, and he keeps turning the gear himself without handing it over",
   "concerned", "ONE PARENT · CRITICAL THINKING", "the spark hovers in the margin, unused", ""),
+ (31, 5, W("AI"), "bloom", "a small white-cyan AI spark",
+  "drifts in from the dim edge of the gym and settles in the notebook page margin beside the parent's pen, unasked",
+  "curious", "", "the parent glances at it once and goes back to his page", ""),
  (24, 6, 0.0, "clip", "a clipboard on a folding table at the gym's edge, reached by a truck along the floor",
   "clamps a statement card under its clip, the card sliding in from the side",
   "steady", "DANETTE PETERSON · UNION PRESIDENT · IN A STATEMENT", "the clip snaps shut and the board rocks once", ""),
@@ -103,17 +111,17 @@ B = [
  (26, 6, W("plans"), "scratch", "a dashed graphite outline of a committee table with dashed chairs",
   "draws itself on the gym floor beside the folding table, line by line, still empty",
   "curious", "AD HOC AI COMMITTEE · PLANNED", "one dashed chair finishes a beat late", ""),
- (27, 7, 0.0, "chime", LAPPY + ", the lid at the same crack as when the card snapped on, under the TEACHER'S RULES card",
-  "waits as the teacher's violet pen hovers over the card's last line",
+ (27, 7, 0.0, "click", LAPPY + ", the lid held at notch three from S3 (35 degrees), a fourth notch waiting on the blank last line, under the TEACHER'S RULES card",
+  "waits as the teacher's violet pen uncaps with a click and hovers over the card's last line",
   "expectant", "THE LAST LINE", "Lappy's eyes flick up to the pen", ""),
  (28, 7, W("call"), "pop", "a violet chip",
   "pops in on the card's edge",
   "steady", "FOR NOW · MOSTLY THE TEACHER'S CALL", "the chip settles with a small bounce", ""),
  (29, 7, W("still"), "shimmer", "the card's empty bottom line",
   "glows as a dashed blank line under the violet pen tip, nothing written on it",
-  "expectant", "LAST LINE · BLANK", "the pen tip trembles a hair above the line", ""),
+  "expectant", "", "the pen tip trembles a hair above the line", ""),
  (30, 7, 0.0, "swoosh", "the camera",
-  "rises back up through the ceiling and out above the roof of the dollhouse school, every lid at its own angle as on frame one, while " + MARKER + " hovers uncapped over the whole building and nothing is written, held after the last word",
+  "rises back up through the ceiling and out above the roof of the dollhouse school, the lids as the pullback left them, mostly shut, Lappy's room at 35 degrees and the ground-right room at 75, while " + MARKER + " hovers uncapped over the whole building and nothing is written, held after the last word",
   "curious", "AI RULES, ONE DESK AT A TIME", "the marker's shadow drifts across the roof", ""),
 ]
 
@@ -121,37 +129,37 @@ PLATE_AT = {i: "on-object" for i in range(1, 40)}
 PLATE_AT.update({7: "lower-third", 8: "lower-third", 22: "lower-third", 24: "lower-third"})
 CLAIM_MAP = {1: ["c1"], 2: ["c2", "c3"], 4: ["c8"], 5: ["c1"], 6: ["c1"], 7: ["c4"], 8: ["c7"], 9: ["c7"],
              10: ["c8"], 11: ["c8"], 12: ["narration"], 13: ["c8"], 14: ["c10"], 15: ["c10"], 16: ["c10"], 17: ["c10"], 18: ["c10"],
-             19: ["c6"], 20: ["c6"], 21: ["c6"], 22: ["c13"], 23: ["c13"], 24: ["c15"], 25: ["c15"], 26: ["c15"],
+             19: ["c6"], 20: ["c6"], 21: ["c6"], 22: ["c13"], 23: ["c13"], 24: ["c15"], 25: ["c15"], 26: ["c15"], 31: ["c13"],
              27: ["narration"], 28: ["c7", "c8"], 29: ["narration"], 30: ["c8"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
  (1, 0, "wide-establish", "wide", "high", "school-dollhouse-cutaway", "cross-section-cutaway", "grid-modular", "vertical-drop", "multiplicity-swarm", "", "", "Down into one desk",
-  "Frame one is the dollhouse school, six classrooms each with a Lappy at its own lid angle under the headline, a clicker on the front step counting ABOUT 24 PARENTS, then the camera dives through one ceiling onto one desk where the teacher's hand snaps the TEACHER'S RULES card onto Lappy's lid and the lid freezes at a crack, and a blank AI POLICY notepad with the district's graphite marker slides in"),
+  "Frame one is the dollhouse school under the headline, six classrooms with most lids shut and Lappy's top-middle room at a crack, a clicker on the front step counting ABOUT 24 PARENTS, then the camera dives through one ceiling onto one desk where the teacher's hand snaps the TEACHER'S RULES card onto Lappy's lid and the lid freezes at a crack, and a blank AI POLICY notepad with the district's graphite marker slides in"),
  (2, 1, "wide-establish", "wide", "overhead", "desk-row-overhead", "top-down-flat", "grid-modular", "horizontal-traverse", "multiplicity-swarm", "whip-pan", "travel", "Most lids shut",
   "Meinert's cream enamel plate in raking sun, then an overhead truck along a row of grey laptops breathing in unison, most shut and snoring and a few open with sparks, GENERALLY NOT ALLOWED · MOST CLASSROOMS, ending on one open laptop's spark"),
  (3, 2, "macro-closeup", "close", "eye", "classroom-desk-window", "three-quarter-counter", "centered-hero-lowerthird", "z-depth-pull", "single-object-hero", "match-cut", "build", "Teacher by teacher",
-  "The signature: a graphic match from the row's spark to Lappy's spark, the teacher's violet pen writes three lines on the card and the lid opens one notch per line, then the camera pulls back through the wall into the dollhouse, six cards in six hands at six lid angles, the district's notepad still blank"),
+  "The signature: a graphic match from the row's spark to Lappy's spark, the teacher's violet pen writes three lines on the card and the lid opens one notch per line, then the camera pulls back through the wall into the dollhouse, six cards in six hands, most lids still shut and Lappy's now one of only two open, the district's notepad still blank"),
  (4, 3, "two-up", "medium", "low", "desk-scale", "eye-level-immersive", "fullbleed-split", "vertical-drop", "dual-subject", "push-in", "carry", "The pencil's case",
   "The fair case: PAPER, the cedar pencil and BOOKS drop one by one onto a nickel scale that tips against a small closed laptop, PAPER · PENCIL · BOOKS · PREFERRED, and Lappy's spark blinks off sheepishly"),
  (5, 4, "push-detail", "insert", "overhead", "dollhouse-office-topdown", "top-down-flat", "single-object-void", "vertical-drop", "single-object-hero", "carried-element", "carry", "The draft lands",
   "The rehook in the district's own office cell: a long shadow sweeps the desk beside the blank notepad and the graphite marker, a closed DRAFT TECHNOLOGY GUIDELINES folder slaps down, tagged NEXT SCHOOL YEAR · PLANNED"),
  (6, 5, "wide-establish", "medium", "high", "school-gym-floor", "one-point-vanishing", "centered-hero-lowerthird", "horizontal-traverse", "single-organic-hero", "match-action", "travel", "One parent, one statement",
-  "One warm light finds one chair in a dim gym, LOGAN MULLUN · ONE PARENT, turning a critical-thinking gear himself as an AI spark waits in the margin, then a truck along the floor to a folding table where a clipboard clamps Danette Peterson's statement, a TEACHERS UNION stamp lands and a dashed committee table draws itself, AD HOC AI COMMITTEE · PLANNED"),
+  "One warm light finds one chair in a dim gym, LOGAN MULLUN · ONE PARENT, an AI spark drifting into his notebook margin on 'AI can do' while he turns a critical-thinking gear himself, then a truck along the floor to a folding table where a clipboard clamps Danette Peterson's statement, a TEACHERS UNION stamp lands and a dashed committee table draws itself, AD HOC AI COMMITTEE · PLANNED"),
  (7, 7, "subject-portrait", "medium", "eye", "classroom-desk-window", "three-quarter-counter", "centered-hero-lowerthird", "vertical-rise", "multiplicity-swarm", "match-cut", "match", "Who writes next",
-  "Lappy's desk again, the violet pen over the card's empty last line, FOR NOW · MOSTLY THE TEACHER'S CALL, then the camera rises out through the roof to the frame-one dollhouse with the district's graphite marker hovering over the whole building and nothing written"),
+  "Lappy's desk again, the lid held at notch three, the violet pen uncapping over the card's empty last line, FOR NOW · MOSTLY THE TEACHER'S CALL, then the camera rises out through the roof to the frame-one dollhouse with the district's graphite marker hovering over the whole building and nothing written"),
 ]
 
 AMBIENT = {1: "classroom room tone and a faint radiator tick", 2: "classroom room tone and a soft unison snore", 3: "classroom room tone and a far school hallway murmur",
            4: "classroom room tone", 5: "office room tone and a paper hush", 6: "a large quiet gym room tone with a faint light hum",
            7: "classroom room tone and a faint radiator tick"}
-CENTER = {1: "the dollhouse x120 to 960 y520 to 1300 with the headline y450 to 600, the chair ring and clicker x760 to 960 y1180 to 1290, then Lappy x300 to 780 y700 to 1200 with the lid crack at x540 y900, the card on the lid y700 to 820, the notepad x700 to 960 y1080 to 1260",
+CENTER = {1: "the headline y450 to 600, the dollhouse roof line y620 to 700, two floors y700 to 940 and y940 to 1180 inside x120 to 850, three rooms of about 237 px each with 6 px plaster walls #EDE3D3, the office cell x856 to 960 y940 to 1180, the front step y1190 to 1320 with the clicker x160 to 360 and the chair ring x380 to 640, then Lappy x300 to 780 y700 to 1200 with the lid crack at x540 y900, the card on the lid y700 to 820, the notepad x700 to 960 y1080 to 1260",
           2: "the enamel plate x200 to 880 y880 to 1040, then the laptop row across x60 to 1020 y600 to 1250, the matched spark at x540 y900",
-          3: "the card x240 to 840 y600 to 1100 with the spark at x540 y900, then the cutaway x120 to 960 y520 to 1300, six rooms in a 3 by 2 grid, the office cell x860 to 960 y1100 to 1300",
+          3: "the card x240 to 840 y600 to 1100 with the spark at x540 y900, then the cutaway on the S1 ground plan, six rooms in a 3 by 2 grid inside x120 to 850 y700 to 1180, the office cell x856 to 960 y940 to 1180",
           4: "the scale x200 to 880 y700 to 1250, the pencil at x300 y1150, Lappy peeking at x820 y1150",
           5: "the office desk x200 to 880 y700 to 1250, the folder x260 to 820 y720 to 1160, the notepad and marker x620 to 900 y1000 to 1200, the tag on the tab at x320 y740",
           6: "the lit chair x400 to 680 y760 to 1250, then the clipboard x180 to 520 y700 to 1200 and the dashed table x560 to 960 y900 to 1250",
-          7: "Lappy x300 to 780 y700 to 1200 with the lid crack at x540 y900, the pen over the card at y760, then the dollhouse x120 to 960 y520 to 1300 with the marker above the roof at y480 to 560"}
+          7: "Lappy x300 to 780 y700 to 1200 with the lid crack at x540 y900, the pen over the card at y760, then the dollhouse on the S1 ground plan (roof line y620 to 700) with the marker above the roof at y480 to 560"}
 HERO = {
  1: ("dollhouse school + six Lappys + clicker and chair ring + Lappy + TEACHER'S RULES card + teacher's hand + AI POLICY notepad + graphite marker", "primary the dollhouse then Lappy and the card 55%, secondary the hand 25%, tertiary the clicker and notepad 20%"),
  2: ("enamel plate + row of grey laptops + snores + one spark", "primary the laptop row 60%, secondary the plate 25%, tertiary the spark 15%"),
@@ -182,15 +190,15 @@ def BOARD_HEAD(b_at, end, ad, tr):
                     "classrooms, a teacher who allows it on an assignment has to spell out the rules, he'd prefer paper, pencil and books when a lesson can go offline, "
                     "and the district plans to roll out draft technology guidelines next school year. One parent, Logan Mullun, worries AI can do students' critical "
                     "thinking. Teachers union president Danette Peterson says in a statement the union plans an AI committee. The one point, right now it is mostly the "
-                    "teacher's call and the rules are only starting. Drawn as a dollhouse school where every classroom's laptop lid sits at its own angle, then one desk, "
+                    "teacher's call and the rules are only starting. Drawn as a dollhouse school where most classroom laptop lids sit shut, then one desk, "
                     "LAPPY, whose lid opens one notch per line the teacher writes, while the district's graphite marker hasn't written yet. Never adopted, passed or banned, "
                     "no event date, one parent and one union president, never a bloc, no humor at Mullun."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end + 2.0, 2),
         "fingerprint": {"pov": "cross-section-cutaway", "motion_vector": "vertical-drop", "hero_treatment": "multiplicity-swarm", "layout": "grid-modular",
-                        "register": "a dollhouse school where every classroom's laptop lid sits at its own angle, a dive into one desk where the lid opens a notch per line the teacher writes, and a district marker that hasn't written yet", "palette": FP_PALETTE,
+                        "register": "a dollhouse school where most laptop lids sit shut, a dive into one desk where the lid opens a notch per line the teacher writes, and a district marker that hasn't written yet", "palette": FP_PALETTE,
                         "camera_strategy": "a high cutaway of a whole school diving through one ceiling to a desk, an overhead truck along a laptop row, a graphic-match macro pulling back through the wall into the cutaway, a low two-up on a scale, a top-down on the district office desk, a gym truck from one lit chair to a folding table, then a rise out through the roof to frame one",
                         "light_story": "one low December sun raking in from back-left through every room's window, long shadows across birch, violet ink the only saturated accent, a single warm pool on one chair in a dim gym",
-                        "metaphor": "a school as a dollhouse of lids at different angles, each set by its own teacher's handwriting, while the district's marker hovers unwritten"},
+                        "metaphor": "a school as a dollhouse of mostly shut lids, the few open ones opened by their own teacher's handwriting, while the district's marker hovers unwritten"},
         "signature_shot": 3,
         "palette": FP_PALETTE,
         "divergence_note": ("Against the last films: 12-24 an indigo blue-hour photo studio #232A5C with a concrete plinth, a graphite phone, a yellow #FFC531 accent and a centred "
@@ -200,18 +208,18 @@ def BOARD_HEAD(b_at, end, ad, tr):
                             "aubergine floor. Against the closest prior story, 12-11's per-syllabus AI rules (butter plaster #EADFC2, oak, teal-ink lockers #2F5560, a cobalt door "
                             "#2F57B8 for faculty power, brass #C9A24A, a birch table #E8DCC0 under low lemon December-afternoon sun, a hallway of ClassroomDoors), the honest overlap "
                             "is a birch desk and low December sun. The differences: an apricot sunset rather than lemon midday, desaturated brick rather than butter plaster, "
-                            "fountain-pen violet #5B36C2 for the teacher's ink rather than cobalt (the art director's pick, a hue none of the last three films used), brushed "
+                            "fountain-pen violet #5B36C2 for the teacher's ink rather than cobalt (the art director's pick; 12-24 had a small pale violet Siri chip #B7A6F0 with #4B3F8C type on an indigo field, while here violet is a saturated fountain-pen hue carrying the whole accent license on warm brick), brushed "
                             "nickel and cream enamel with no brass anywhere, no doors, no corridor, and a vertical dollhouse rather than a horizontal hallway. The hero is a "
                             "faced laptop, a new asset, unlike DialPhone (12-24) and Wedge (12-23)."),
         "treatment": {"title": "One Desk at a Time", "summary": ad["treatment"], "judge_reasoning": " ".join(tr[4:6])},
         "angle": json.loads((OUT / "angle.json").read_text()),
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
         "hook": {"pattern": "in-medias-res", "arm": "tease",
-                 "frame1": "A dollhouse cutaway of one Fairbanks school in low apricot sun, six classrooms each with a dove grey laptop open to its own lid angle under a violet-bordered card, a nickel clicker ticking on the front step beside a tiny ring of chairs, the headline AI RULES, ONE DESK AT A TIME burned in above",
+                 "frame1": "A dollhouse cutaway of one Fairbanks school in low apricot sun, six classrooms with dove grey laptops under violet-bordered cards, most lids shut and one at a crack, a nickel clicker ticking on the front step beside a tiny ring of chairs, the headline AI RULES, ONE DESK AT A TIME burned in above",
                  "headline": "AI RULES, ONE DESK AT A TIME", "name": "Fairbanks schools", "motion_by_s": 0.3,
-                 "loopback": "The last beat rises out through the roof back to the frame-one dollhouse, every lid at its own angle, with the district's graphite marker hovering over the building, so the end frame is the first frame seen from a hair higher."},
+                 "loopback": "The last beat rises out through the roof back to the frame-one dollhouse, most lids still shut and Lappy's now open at notch three, with the district's graphite marker hovering over the building, so the end frame is the first frame seen from a hair higher."},
         "open_loop": {"plant_t": b_at(4), "pay_t": b_at(28), "plant_glow_s": 0.5, "plant_sfx": "snap",
-                      "what": "The blank card snapping onto Lappy's lid asks who sets the AI rule on this desk. The middle shows the teacher's lines opening the lid and every classroom at its own angle, the fair case weighs paper and the district's closed draft, and the button answers for now, mostly the teacher's call, with the card's last line left blank and the district's marker hovering over the whole school"},
+                      "what": "The blank card snapping onto Lappy's lid asks who sets the AI rule on this desk. The middle shows the teacher's lines opening the lid and a school where most lids stay shut, the fair case weighs paper and the district's closed draft, and the button answers for now, mostly the teacher's call, with the card's last line left blank and the district's marker hovering over the whole school"},
         "throughline": {"object": "the TEACHER'S RULES card on Lappy's lid", "lands_in_button": "the card's empty last line glows under the teacher's violet pen, then the rise shows the district's marker over every card in the building",
                         "states": [
                             {"at_s": b_at(4), "state": "T0 snapped onto the lid blank, the lid freezes at a crack"},
@@ -219,7 +227,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
                             {"at_s": b_at(13), "state": "T2 multiplied, every classroom's card in its own hand"},
                             {"at_s": b_at(29), "state": "T3 its last line still blank under the pen, the marker unwritten above the roof"}]},
         "reveals": [
-            {"t": b_at(13), "type": "scale-pullback", "what": "the camera pulls back off one desk's card through the wall into the dollhouse school where every classroom's lid sits at its own angle", "hold_s": 0.8},
+            {"t": b_at(13), "type": "scale-pullback", "what": "the camera pulls back off one desk's card through the wall into the dollhouse school where most lids sit shut and Lappy's is one of only two open", "hold_s": 0.8},
             {"t": b_at(30), "type": "scale-pullback", "what": "the camera rises from the card out above the roof, the district's marker hovering over the whole building", "hold_s": 0.8}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 2, "offset": 0.0, "level": 1.05}, {"at_s": round(b_at(19) - 0.3, 3), "level": 0.5},
@@ -247,6 +255,9 @@ def main():
     board, real = prev.build()
     total = board["total_seconds"]
     for bt in board["beats"]:
+        # Gate 0C round 2 cut three short plates; such a beat paints no text and says so (no plate reads in `shows`).
+        if not bt["draw"]["annotation"]:
+            bt["draw"]["annotation"] = "none"
         if bt["draw"]["action"].startswith("rises back up through the ceiling"):
             bt["phrase"] = "open."
     lb, ls = board["beats"][-1], board["shots"][-1]
