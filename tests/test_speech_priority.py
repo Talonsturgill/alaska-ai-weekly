@@ -73,6 +73,24 @@ class SpeechPriorityTests(unittest.TestCase):
         self.assertGreater(peak_db, -35)
         self.assertLess(np.max(np.abs(np.diff(p[:, 0]))), .01)
 
+    def test_breath_between_lines_is_not_narration(self):
+        # 2026-12-26: a Gemini take's breath and room residue at -56 to -61 dBFS between lines counted
+        # as narration (floor -60), so the 0.62 s gap at 6.2 s was held 18 dB under a breath and
+        # measured -50.4 dBFS against an ambience bed of -39.3. A breath 40 dB under the read is not
+        # narration; the bed plays through it, and every real word keeps its 18 dB margin.
+        sr = self.sr
+        t = np.arange(sr * 4) / sr
+        v = .25 * np.sin(2 * np.pi * 220 * t)            # the read, about -15 dBFS (the 12-26 take p90)
+        gap0, gap1 = int(1.5 * sr), int(2.1 * sr)        # a 0.6 s gap holding only breath
+        v[gap0:gap1] = 10 ** (-58 / 20) * np.sqrt(2) * np.sin(2 * np.pi * 300 * t[gap0:gap1])
+        b = np.ones_like(v) * .011                       # ambience bed, about -39 dBFS
+        _, p, r = protect(v, b, sr)
+        self.assertGreaterEqual(r['minimum_stereo_margin_db'], 18 - 1e-6)
+        mid = p[gap0 + sr // 5:gap1 - sr // 5, 0]
+        self.assertGreater(20 * np.log10(np.sqrt(np.mean(mid ** 2))), -45,
+                           "the bed is still ducked under a breath in the gap")
+        self.assertGreater(r['voice_activity_floor_dbfs'], -60)
+
     def test_release_stays_slow_while_narration_holds(self):
         sr = self.sr
         t = np.arange(sr * 3) / sr

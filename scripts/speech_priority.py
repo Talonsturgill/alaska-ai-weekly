@@ -16,6 +16,16 @@ the gain now releases at GAP_RELEASE_DB_S, so the bed returns inside a half-seco
 speech release is still slower than gap recovery. Both ramps only lower knots, preserving
 the 18 dB margin. The shorter ramps follow the Nov 19 review: a quiet word or loud effect
 should not duck the score across the next several lines.
+
+A BREATH IS NOT NARRATION (machine pass 2026-12-27, queue music-under-speech-level dead-air gap,
+with dip-floor-test-margin-vs-mixer-gate). The activity floor was -60 dBFS absolute, and a Gemini
+take's breath and room residue sits at -56 to -61 dBFS between lines, so 831 of the 12-26 take's
+890 windows counted as narration and the guard held the background 18 dB under a breath: the
+0.62 s gap at 6.2 s measured -50.4 dBFS in the master while the ambience alone plays at -39.3,
+and all three seats called it dead air. A window is now narration only when it is above BOTH
+-60 dBFS and VOICE_REL_FLOOR_DB under the take's own speech level (the 90th percentile of its
+windows over -60 dBFS), so a word tail or a soft consonant keeps its full 18 dB margin and a
+breath 40 dB under the read does not. The margin itself is unchanged.
 """
 import hashlib
 import json
@@ -27,6 +37,7 @@ import numpy as np
 MARGIN_DB = 18.0
 WINDOW_SECONDS = .05
 VOICE_FLOOR = 10 ** (-60 / 20)
+VOICE_REL_FLOOR_DB = 40.0  # a window this far under the take's speech level (p90) is breath, not narration
 ATTACK_DB_S = 120.0       # lookahead: reductions are anticipated at this slope
 RELEASE_DB_S = 30.0      # recovery across a window that holds narration
 GAP_RELEASE_DB_S = 100.0  # recovery across a window with no narration (a genuine gap)
@@ -70,12 +81,15 @@ def protect(voice, background, sample_rate, margin_db=MARGIN_DB, music=None):
         raise ValueError('invalid, nonfinite or mismatched speech/background stems')
     width = max(1, round(sample_rate * WINDOW_SECONDS))
     starts = list(range(0, len(voice), width))
+    levels = [_rms(voice[s:min(s + width, len(voice))]) for s in starts]
+    loud = [x for x in levels if x > VOICE_FLOOR]
+    floor = max(VOICE_FLOOR, float(np.percentile(loud, 90)) * 10 ** (-VOICE_REL_FLOOR_DB / 20)) if loud else VOICE_FLOOR
     caps, rows = [], []
     for start in starts:
         end = min(start + width, len(voice))
         v, b = voice[start:end], background[start:end]
         vs, vm = _rms(v), _rms(v.mean(axis=1))
-        active = vs > VOICE_FLOOR
+        active = vs > floor
         if active and vm < vs * .1:
             raise ValueError('narration cancels in mono; repair voice channel phase before mixing')
         cap = _cap(vs, vm, b, margin_db) if active else 1.
@@ -117,7 +131,7 @@ def protect(voice, background, sample_rate, margin_db=MARGIN_DB, music=None):
     headroom = min(1., .85 / max(float(np.max(np.abs(combined))), 1e-15))
     report = {'schema': 1, 'pass': True, 'scope': 'pre-master stems, not perceptual intelligibility',
               'margin_target_db': margin_db, 'window_seconds': WINDOW_SECONDS,
-              'voice_activity_floor_dbfs': -60, 'speech_windows': len(margins),
+              'voice_activity_floor_dbfs': float(20 * np.log10(floor)), 'voice_activity_rel_floor_db': VOICE_REL_FLOOR_DB, 'speech_windows': len(margins),
               'minimum_stereo_margin_db': min(margins), 'minimum_mono_margin_db': min(mono_margins),
               'maximum_background_reduction_db': float(-20 * np.log10(np.min(effect_gain))), 'shared_headroom_gain': headroom,
               'attack_db_per_s': ATTACK_DB_S, 'release_db_per_s': RELEASE_DB_S,
