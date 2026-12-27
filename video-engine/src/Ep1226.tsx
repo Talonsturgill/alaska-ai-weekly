@@ -3,7 +3,8 @@ import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame
 import {z} from 'zod';
 import {GradeLayer} from './lib/lighting';
 import {HeldTravel} from './lib/heldidle';
-import {IdleFigure} from './lib/figureidle';
+import {IdleFigure, StrikeProp, strike} from './lib/figureidle';
+import {plateSeq} from './lib/plateseq';
 import {VoiceProvider, useVoice} from './lib/voice';
 import {cameraKick, kickTransform} from './lib/camera';
 import {EndCredits} from './lib/EndCredits';
@@ -258,22 +259,56 @@ const S2: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ S3 three ticks, then the line
+// Top down on Dotty's own page (her eyes in the header band, her pencil-stub arm striking each row from the left margin),
+// each tick leaving its margin object, then the camera pulls back to show the page lying at the Ketchikan pin while the dashed
+// signal line draws out of the third tick across open water past two hollow rings, its pulse never arriving.
+const PG = {x0: 330, x1: 750, y0: 640, y1: 1120, cy: 880};
+const PG_ROWS = [780, 880, 980];
 const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const ticks = [b(10), b(11), b(13)].map((a) => ease(f, a, 8));
-  const pull = easeIO(f, b(14), 40);
-  const line = clamp01((f - b(14) - 10) / 50);
-  const cam = {z: lerp(2.1, 1.0, pull), fx: lerp(540, 560, pull), fy: lerp(860, 900, pull)};
-  const rows = [780, 880, 980];
-  const plates = ['READINESS ASSESSMENT', 'LISTENING SESSIONS', 'CONNECTIVITY TESTS · KETCHIKAN + 2'];
-  const cur = f >= b(13) ? 2 : f >= b(11) ? 1 : f >= b(10) ? 0 : -1;
+  const T = [b(10), b(11), b(13)];
+  const ticks = T.map((a) => ease(f, a + 2, 8));
+  const pull = easeIO(f, b(14), 44);
+  const line = clamp01((f - b(14) - 16) / 60);
+  const cam = {z: lerp(1.5, 1.1, pull), fx: lerp(540, 600, pull), fy: lerp(880, 1010, pull)};
+  const ps = lerp(1, 0.48, pull), pcx = lerp(540, 430, pull), pcy = lerp(880, 1040, pull);
+  const toW = (x: number, y: number) => [pcx + (x - 540) * ps, pcy + (y - PG.cy) * ps];
+  const cur = f >= T[2] ? 2 : f >= T[1] ? 1 : 0;
+  const st = strike(f, T, 80, 9, 0.14);
+  const tipY = PG_ROWS[cur] + st.dy;
+  const lookRow = (cur - 1) * 0.8;
+  const t3 = toW(392, PG_ROWS[2] - 6);
+  const L = (u: number) => { const c = [520, 1560], e = [1200, 1420], v = 1 - u; return [v * v * t3[0] + 2 * v * u * c[0] + u * u * e[0], v * v * t3[1] + 2 * v * u * c[1] + u * u * e[1]]; };
+  const lineD = Array.from({length: 31}).map((_, i) => L((i / 30) * line)).map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
+  const pu = line * (0.55 + 0.05 * Math.sin(f / 5));
+  const pq = L(pu);
+  const rings = [L(0.48), L(0.74)];
+  const PO = {around: true};
   return (
-    <Frame p={p} cam={cam} bg={C.water} overlay={cur >= 0 ? <Plate text={plates[cur]} y={1220} p={ease(f, [b(10), b(11), b(13)][cur], 10)} size={cur === 2 ? 30 : 34} /> : null}>
-      <PanhandleMap f={f} cx={540} cy={1160} pin={1} label={pull} />
-      <g transform={`translate(540 880) scale(${lerp(1.0, 0.36, pull)}) translate(-540 -880)`}>
-        <rect x={330} y={640} width={420} height={480} rx={10} fill={C.paper} stroke={INK} strokeWidth={6} />
-        <rect x={330} y={640} width={420} height={60} fill={C.lichen} stroke={INK} strokeWidth={6} />
-        {rows.map((ry, i) => (
+    <Frame p={p} cam={cam} bg={C.water} overlay={<>
+      <Plate text="READINESS ASSESSMENT" y={525} x={540} p={plateSeq(f, T, 0, PO)} size={32} /> {/* plate-overlap-ok */}
+      <Plate text="LISTENING SESSIONS" y={525} x={540} p={plateSeq(f, T, 1, PO)} size={32} /> {/* plate-overlap-ok */}
+      <Plate text="CONNECTIVITY TESTS · KETCHIKAN + 2" y={525} x={540} p={plateSeq(f, T, 2, PO)} size={32} /> {/* plate-overlap-ok */}
+    </>}>
+      <PanhandleMap f={f} cx={540} cy={1160} pin={1} label={clamp01(pull * 1.4 - 0.4)} />
+      {/* the line and its two hollow rings on open water, drawn under the page so it leaves from under the tick */}
+      {line > 0 && <g>
+        {rings.map((q, i) => line > [0.48, 0.74][i] && <circle key={i} cx={q[0]} cy={q[1] - 50} r={28} fill="none" stroke={C.aqua} strokeWidth={6} opacity={0.9} />)}
+        <path d={lineD} stroke={INK} strokeWidth={5} fill="none" strokeDasharray="16 12" />
+        <circle cx={pq[0]} cy={pq[1]} r={11} fill={C.aqua} stroke={INK} strokeWidth={2} opacity={0.6 + 0.4 * Math.sin(f / 3)} />
+      </g>}
+      <g transform={`translate(${pcx} ${pcy}) scale(${ps}) translate(-540 ${-PG.cy})`}>
+        <rect x={PG.x0 + 14} y={PG.y0 + 18} width={420} height={480} rx={10} fill="#000" opacity={0.3} />
+        <rect x={PG.x0} y={PG.y0} width={420} height={480} rx={10} fill={C.paper} stroke={INK} strokeWidth={6} />
+        <path d={`M${PG.x1 - 60},${PG.y1} L${PG.x1},${PG.y1 - 60} L${PG.x1},${PG.y1} Z`} fill={C.paperD} stroke={INK} strokeWidth={4} />
+        <rect x={PG.x0} y={PG.y0} width={420} height={70} fill={C.lichen} stroke={INK} strokeWidth={6} />
+        {/* her face in the header band: two dot eyes that follow the row being ticked, a paperclip bobbing at the top edge */}
+        {[-1, 1].map((sd) => <g key={sd}>
+          <ellipse cx={540 + sd * 44} cy={PG.y0 + 35} rx={20} ry={Math.sin(f / 47) > 0.975 ? 3 : 22} fill={C.paper} stroke={INK} strokeWidth={4} />
+          <circle cx={540 + sd * 44 - 6} cy={PG.y0 + 35 + 8 * lookRow + 6} r={8} fill={INK} />
+        </g>)}
+        <path d={`M640,${PG.y0 - 30 + 4 * Math.sin(f / 7)} l0,62 a12,12 0 0 0 24,0 l0,-52 a8,8 0 0 0 -16,0 l0,44`} stroke={C.grey} strokeWidth={5} fill="none" />
+        {PG_ROWS.map((ry, i) => (
           <g key={i}>
             <rect x={360} y={ry - 26} width={52} height={52} rx={6} fill={C.paper} stroke={INK} strokeWidth={4} />
             <text x={430} y={ry + 12} fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK}>{DOTTY_LABELS[i]}</text>
@@ -281,14 +316,21 @@ const S3: React.FC<SceneProps> = ({p}) => {
           </g>
         ))}
         {/* margin objects: the readiness grid, two blank speech bubbles, two hollow aqua rings */}
-        {Array.from({length: 6}).map((_, i) => <rect key={i} x={680 + (i % 3) * 18} y={762 + Math.floor(i / 3) * 18} width={14} height={14} fill={clamp01((f - b(10)) / 4 - i) > 0 ? C.orange : 'none'} stroke={INK} strokeWidth={2} />)}
-        {f > b(25) && [0, 1].map((i) => <ellipse key={i} cx={690 + i * 34} cy={872 + 8 * (1 - ease(f, b(25) + i * 4, 10))} rx={18} ry={13} fill={C.paper} stroke={INK} strokeWidth={3} />)}
-        {f > b(13) && [0, 1].map((i) => <circle key={i} cx={690 + i * 34} cy={980 - 40 * drop(f, b(13) + 4 + i * 5, 10)} r={12} fill="none" stroke={C.aqua} strokeWidth={5} />)}
+        {Array.from({length: 6}).map((_, i) => <rect key={i} x={672 + (i % 3) * 20} y={760 + Math.floor(i / 3) * 20} width={16} height={16} fill={clamp01((f - T[0]) / 4 - i) > 0 ? C.orange : C.paper} stroke={INK} strokeWidth={2} />)}
+        {f > b(25) && [0, 1].map((i) => { const k = ease(f, b(25) + i * 4, 10); return <g key={i} transform={`translate(${688 + i * 38} ${872 + 6 * Math.sin(f / 13 + i)}) scale(${k}) scale(${i ? -1 : 1} 1)`}>
+          <ellipse cx={0} cy={0} rx={18} ry={13} fill={C.paper} stroke={INK} strokeWidth={3} /><path d="M-8,10 l-8,10 l14,-6" fill={C.paper} stroke={INK} strokeWidth={3} /></g>; })}
+        {f > T[2] && [0, 1].map((i) => <circle key={i} cx={690 + i * 36} cy={980 - 40 * drop(f, T[2] + 4 + i * 5, 10)} r={12} fill="none" stroke={C.aqua} strokeWidth={5} />)}
+        {/* her pencil-stub arm, in from the left margin, its tip striking the row's box on each tick */}
+        <g opacity={1 - pull}>
+          <path d={`M${PG.x0 + 2},${PG.y0 + 110} C${PG.x0 - 40},${PG.y0 + 180} ${300},${tipY - 40} ${372},${tipY - 6}`} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+          <g transform={`translate(${384} ${tipY}) rotate(${-35 + st.rot})`}>
+            <rect x={-60} y={-10} width={52} height={20} rx={4} fill={C.brass} stroke={INK} strokeWidth={4} />
+            <path d="M-8,-10 L14,0 L-8,10 Z" fill={C.paperD} stroke={INK} strokeWidth={3} />
+            <circle cx={12} cy={0} r={3} fill={INK} />
+          </g>
+          {st.hit > 0 && <circle cx={392} cy={PG_ROWS[cur] - 4} r={8 + 30 * (1 - st.hit)} fill="none" stroke={C.orange} strokeWidth={3} opacity={st.hit} />}
+        </g>
       </g>
-      {line > 0 && <g>
-        <path d={`M600,1000 C700,1080 820,1140 ${lerp(600, 1180, line)},${lerp(1000, 1220, line)}`} stroke={INK} strokeWidth={5} fill="none" strokeDasharray="16 12" />
-        <circle cx={lerp(600, 1100, line)} cy={lerp(1000, 1190, line)} r={10} fill={C.aqua} opacity={0.9} />
-      </g>}
     </Frame>
   );
 };
