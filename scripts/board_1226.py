@@ -82,7 +82,7 @@ B = [
  (18, 7, W("described"), "clip", "an ink-outlined claim card with a separate 2025 date tag",
   "pins onto the top of the box's panel as the box rises on tiptoe to be read, so the card lands over its eyes and it has to peer out under the 2025 tag, still sealed",
   "sheepish", "COMPANY SAYS · WATCH TO CLINICIAN DASHBOARD", "the card swings once", ""),
- (26, 7, W("feeding"), "clank", "the claim card's arrow",
+ (26, 7, W("dashboard"), "clank", "the claim card's arrow",
   "as the award card slides in under the 0 in the left half as the state's file row, its device line blank, the arrow tips across, aimed straight at that blank device line, and bounces off the divider, which holds, so the company's claim never crosses to the other side",
   "stubborn", "$245,477 · OPIAID · PRELIMINARY", "the divider shivers and stills", ""),
  (19, 7, W("but"), "thunk", "a cedar-black question-mark stamp",
