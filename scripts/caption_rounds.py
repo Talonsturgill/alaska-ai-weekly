@@ -219,7 +219,11 @@ def editor_stamp(post=POST, ledger=LEDGER, editor=EDITOR, claims=CLAIMS, apply_f
                    f"has not read is not stamped. Apply its verbatim fixes with `editor-stamp --apply-fixes` on "
                    f"the text it read instead of by hand. {EDITOR_REMEDY}")
     applied = 0
-    if apply_fixes:
+    data = load(ledger)
+    fixed = data.setdefault("editor_fixed", [])
+    # a text this command already produced is never fixed again (a fix that contains its own line would
+    # otherwise compound on a second call and stamp words the editor never wrote)
+    if apply_fixes and _sha_file(post) not in fixed:
         text = open(post).read()
         new, applied, problem = apply_verbatim_fixes(text, rec.get("findings"))
         if problem:
@@ -228,7 +232,7 @@ def editor_stamp(post=POST, ledger=LEDGER, editor=EDITOR, claims=CLAIMS, apply_f
             mt = os.path.getmtime(editor)
             open(post, "w").write(new)
             os.utime(post, (mt, mt))    # read text plus the editor's own words: not newer than its verdict
-    data = load(ledger)
+            fixed.append(_sha_file(post))
     read = {"post": _sha_file(post), "claims": _sha_file(claims)}
     reads = data.setdefault("editor_reads", [])
     if read not in reads:
@@ -499,6 +503,13 @@ def _self_test():
         assert open(post).read() == "82 percent say yes. It can recover costs.\n#Alaska"
         assert editor_read(load(ledger), open(post).read(), claims), "the fixed text was not stamped"
         assert editor_stamp(post, ledger, editor, claims)[0] == 0, "a plain re-stamp of the fixed text refused"
+        # a fix that contains its own line is never applied twice
+        open(post, "w").write("82 percent say yes. It recovers costs.\n#Alaska")
+        json.dump({"ship": True, "findings": [{"line": "costs.", "fix": "most costs."}]}, open(editor, "w"))
+        os.utime(post, (os.path.getmtime(editor) - 5,) * 2)
+        assert editor_stamp(post, ledger, editor, claims, apply_fixes=True)[0] == 0
+        assert editor_stamp(post, ledger, editor, claims, apply_fixes=True)[0] == 0
+        assert open(post).read() == "82 percent say yes. It recovers most costs.\n#Alaska", open(post).read()
         # a hand edit on top is still unread
         open(post, "w").write("82 percent say yes. It can recover most costs.\n#Alaska")
         os.utime(post, (os.path.getmtime(editor) + 5,) * 2)
