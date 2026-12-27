@@ -228,32 +228,43 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const boxIn = ease(f, b(2), 14);
   const lean = easeIO(f, b(4), 18) * (1 - easeIO(f, b(28) - 6, 10));
   const bump = Math.max(0, Math.sin(clamp01((f - b(28)) / 10) * Math.PI));
-  const stampK = ease(f, b(5) - 8, 8);
-  const awake = ease(f, b(5), 10);
+    const awake = ease(f, b(5), 10);
   const exitK = easeIO(f, b(6), 16);
   const cam = {z: lerp(1, 1.12, easeIO(f, b(4), 90)), fx: 540, fy: lerp(940, 900, easeIO(f, 0, 120))};
   return (
     <Frame p={p} cam={cam} overlay={<>
-      <text x={540} y={500} textAnchor="middle" fontFamily="Fraunces" fontWeight={900} fontSize={92} fill={C.paper} stroke={INK} strokeWidth={6} paintOrder="stroke"
+      <text x={540} y={600} textAnchor="middle" fontFamily="Fraunces" fontWeight={900} fontSize={92} fill={C.paper} stroke={INK} strokeWidth={6} paintOrder="stroke"
         opacity={ease(f, 0, 8)}>STILL IN THE BOX</text>
-      <Plate text="PLANNING AWARD" y={1230} x={330} p={ease(f, b(5), 10)} tone="orange" />
+      <Plate text="PLANNING AWARD" y={670} x={300} p={ease(f, b(5), 6)} tone="orange" />
     </>}>
       <RainDesk f={f} variant={0} />
       <BoxPanel x={620} y={700} w={360} h={480} />
       <Divider x={600} y0={640} y1={1260} shiver={settle(f, b(28) + 4, 6, 5)} />
-      <g opacity={card}><AwardCard x={330} y={900 - 60 * (1 - card)} s={lerp(1.15, 1, card)} rot={-3 + settle(f, b(1) + 8, 3)} glow={lean} /></g>
+      <g opacity={card}><AwardCard x={300} y={820 - 60 * (1 - card)} s={lerp(1.0, 0.85, card)} rot={-3 + settle(f, b(1) + 8, 3)} glow={lean} /></g>
       {exitK < 1 && boxIn > 0.01 && <g clipPath="url(#s1panel)">
         <defs><clipPath id="s1panel"><rect x={628} y={640} width={360} height={540} /></clipPath></defs>
         <WatchBox x={800 + 260 * exitK - 22 * lean - 14 * bump} y={1150 + 200 * (1 - boxIn)} f={f} scale={0.95} mood={exitK > 0 ? 'sheepish' : lean > 0.3 ? 'curious' : 'eager'}
           look={-1} lidStrain={6 * (1 - lean)} bump={-bump} sq={settle(f, b(2) + 12, 0.6, 4)} />
       </g>}
-      <g opacity={ease(f, b(5) - 14, 8)}>
-        <Dotty x={330} y={1240} f={f} scale={0.62} mood={awake > 0.5 ? 'wobble' : 'flat'} band={C.lichen} labels={DOTTY_LABELS} sq={settle(f, b(5), 0.5, 4)} look={1} />
+      {/* Dotty lies asleep on the desk beside the card (rows bare: the box is in frame); the stamp strikes her and she sits up */}
+      <g opacity={ease(f, b(5) - 16, 8)}>
+        <IdleFigure f={f} x={300} footY={1172} h={240} seed={11} cues={[b(5), b(6)]} act>
+          <g transform={`rotate(${lerp(82, 0, ease(f, b(5) + 2, 12))} 300 1172)`}>
+            <Dotty x={300} y={1172} f={f} scale={0.5} mood={awake > 0.5 ? 'wobble' : 'flat'} band={C.lichen} labels={['', '', '']} sq={settle(f, b(5), 0.6, 4)} look={1} id="dt1" />
+          </g>
+        </IdleFigure>
       </g>
-      {stampK > 0.01 && f < b(5) + 14 && <g transform={`translate(330 ${1060 - 260 * (1 - stampK)})`}>
-        <rect x={-46} y={-80} width={92} height={70} rx={10} fill={C.orange} stroke={INK} strokeWidth={4} />
-        <rect x={-14} y={-140} width={28} height={64} rx={8} fill={C.cedar} stroke={INK} strokeWidth={4} />
+      {f > b(5) - 16 && f < b(5) + 22 && <g opacity={1 - ease(f, b(5) + 12, 8)} transform={`translate(0 ${-200 * ease(f, b(5) + 10, 12)})`}>
+        <StrikeProp f={f} at={b(5)} px={430} py={1150} lift={120} windup={10} squash={0.18}>
+          <g transform="translate(430 1150)">
+            <rect x={-50} y={-74} width={100} height={70} rx={10} fill={C.orange} stroke={INK} strokeWidth={5} />
+            <rect x={-56} y={-10} width={112} height={12} rx={3} fill={C.orangeD} stroke={INK} strokeWidth={4} />
+            <rect x={-15} y={-140} width={30} height={68} rx={8} fill={C.cedar} stroke={INK} strokeWidth={4} />
+            <circle cx={0} cy={-146} r={24} fill={C.cedarL} stroke={INK} strokeWidth={4} />
+          </g>
+        </StrikeProp>
       </g>}
+      {f >= b(5) && f < b(5) + 10 && <circle cx={430} cy={1152} r={20 + 70 * ease(f, b(5), 10)} fill="none" stroke={INK} strokeWidth={4} opacity={1 - ease(f, b(5), 10)} />}
     </Frame>
   );
 };
@@ -265,12 +276,17 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const pin = ease(f, b(8), 10);
   const ring = clamp01((f - b(8) - 8) / 30);
   const jump = ease(f, b(7) + 10, 16);
-  const cam = {z: lerp(0.8, 1.05, crane), fx: 540, fy: lerp(1000, 930, crane)};
+  const cam = {z: lerp(1.3, 1.02, crane), fx: 540, fy: lerp(1000, 930, crane)};
+  const dx = lerp(260, 360, jump), dy = lerp(700, 1060, jump) - 120 * Math.sin(jump * Math.PI);
+  const splash = clamp01((f - b(7) - 26) / 22);
   return (
-    <Frame p={p} cam={cam} bg={C.water} overlay={<Plate displayLines={['PARTNER · KETCHIKAN', 'INDIAN COMMUNITY']} y={1170} x={540} p={ease(f, b(9), 10)} />}>
+    <Frame p={p} cam={cam} bg={C.water} overlay={<Plate text="PARTNER · KETCHIKAN INDIAN COMMUNITY" displayLines={['PARTNER · KETCHIKAN', 'INDIAN COMMUNITY']} y={1170} x={540} p={ease(f, b(9), 10)} />}>
       <PanhandleMap f={f} cx={600} cy={900} pin={pin} ring={ring} />
-      <Dotty x={lerp(260, 360, jump)} y={lerp(700, 1060, jump) - 120 * Math.sin(jump * Math.PI)} f={f} scale={0.5} mood={f > b(9) ? 'proud' : 'curious'} band={C.lichen}
-        labels={DOTTY_LABELS} armR={f > b(9) + 10 ? 70 : 12} look={1} />
+      {splash > 0 && splash < 1 && [0, 1].map((i) => <ellipse key={i} cx={360} cy={1066} rx={(40 + 140 * splash) * (1 - i * 0.35)} ry={(14 + 40 * splash) * (1 - i * 0.35)} fill="none" stroke={C.aqua} strokeWidth={5} opacity={1 - splash} />)}
+      <IdleFigure f={f} x={dx} footY={dy} h={240} seed={21} cues={[b(8), b(9)]} act>
+        <Dotty x={dx} y={dy} f={f} scale={0.5} mood={f > b(9) ? 'proud' : 'curious'} band={C.lichen}
+          labels={DOTTY_LABELS} armR={lerp(12, 70, ease(f, b(9) + 8, 12))} look={1} sq={settle(f, b(7) + 26, 0.6, 4)} id="dt2" />
+      </IdleFigure>
     </Frame>
   );
 };
@@ -480,7 +496,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const d1 = pt(0), d2 = pt(1), pq = pt(pulseT);
   return (
     <Frame p={p} cam={cam} bg={C.water} overlay={
-      <Plate displayLines={['FAR FROM CARE ·', 'LITTLE INFO TILL NEXT VISIT']} y={560} x={730} p={ease(f, b(22) + 8, 6)} size={30} />}>
+      <Plate text="FAR FROM CARE · LITTLE INFO TILL NEXT VISIT" displayLines={['FAR FROM CARE ·', 'LITTLE INFO TILL NEXT VISIT']} y={560} x={730} p={ease(f, b(22) + 8, 6)} size={30} />}>
       <PanhandleMap f={f} cx={RA[0] - 40} cy={RA[1] - 10} pin={1} label={0} />
       {/* the painted map lies on the cedar desk: its deckled paper edge and the table beyond, top and bottom */}
       {[{y: 250, dir: -1}, {y: 1690, dir: 1}].map(({y, dir}, k) => {
