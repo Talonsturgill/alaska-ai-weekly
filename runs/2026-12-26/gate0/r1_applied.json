@@ -1,0 +1,25 @@
+{
+ "round_applied": 1,
+ "board": "scripts/board_1226.py -> out/dispatch/storyboard.json/md (Gate 0A PASS after)",
+ "art_direction_revision": 2,
+ "vo_changed": {
+  "line_9": "The proposal says many rural patients live far from care, and clinicians often have little information until the next appointment. (c9 spoken verbatim, 0C S5)",
+  "line_10": "So this award pays for the asking. Not the watch. (0B button hold)",
+  "caption_split_after": [
+   "far from care,"
+  ]
+ },
+ "decisions": [
+  "b3 (0B cut vs 0C plant on b3): the repeated lid gag is cut (0B) and the lean with the plant glow (key 4) moves to 'Carolina', about 3 s into line 0 (0C timing). Both critics' aims are met with one gag, not two.",
+  "b2 plate: none. 'COMPANY SAYS' alone and 'COMPANY SAYS \u00b7 2025' are not claims on_screen strings (ruling), and the full c15 string on frame 1 would name the device on the tease arm's frame 1 (0D's option refused). The c15 card with a separate 2025 tag lands only at b18.",
+  "b8: KETCHIKAN is the map's gazetteer label through geo_check, never a plate (0B and 0D agree).",
+  "Odometer: 0B's housing jolt with the wheel locked on 0 is taken over 0C's backward overshoot, because no frame then shows a sliver of any other digit (the ruling's strictest reading). A legible 0 holds 0.3 s before the spin.",
+  "Silence: 0B placement, the bed drops to 0 at the clunk just before 'enrolled' and holds 0 to 0.85 s after the ding, which also covers 0C's clean 0.5 s after the ding. The conform after synth must confirm line 7 starts at least 0.5 s after the ding.",
+  "b19 'state file' (0C plate STATE FILE \u00b7 NO DEVICE NAMED refused, it is not a claims on_screen string): the state file is drawn as the c4 award card, the state's file row, sliding in under the 0 with a blank device line, and the question stamp lands beside that blank line at the console port where a short dashed line ends, clear of the pulse (0B). No water in the box frame (both).",
+  "S5: 0C's VO option is taken so the c9 chip stays verbatim per the ruling; 0B's world is taken, a ruled ribbon on the map water from a visit dot at the pin to a far hollow ring, pulse trailing short (new beat key 27).",
+  "Tick consequences (0B): a readiness grid, two blank speech bubbles (new beat key 25 on 'recovery', which splits b11's hold), a clinic marker, two hollow aqua rings. Empty chairs refused, they read as absence or loss in a recovery story (wording_rules, no patient characters).",
+  "The +2 badge is replaced by two hollow pale aqua rings on open water, never on land (0D). The line draws out of the fourth tick (0D CARRY) and plugs into the console port at the S4 boot (0B carry); the pulse never enters, per the ruling.",
+  "b18 box tiptoe with the card over its eyes (0B) plus new beat key 26 on 'dashboard', the card's arrow bouncing off the divider with a clank (0C, the claim never crosses).",
+  "b23 button: the PLANNING AWARD stamp is the large legible plate, the c4 card face smaller beneath, two separate strings (0C, ruling)."
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "gate": "0E",
+ "round": 1,
+ "ship": true,
+ "retelling": "Alaska has made a preliminary award of about $245,000 to OpiAID, a North Carolina tech company. But it is a planning award, not a program. Therefore the money pays for OpiAID to plan with Ketchikan Indian Community: a readiness assessment, listening sessions with people in recovery, and a care model built with local clinicians, followed by connectivity tests in Ketchikan and two outlying communities. Because this is only planning, no patients are enrolled. But in 2025 OpiAID's CEO described a watch that sends biometric data to a clinician dashboard, and the state file names no device. The proposal justifies the work because many rural patients live far from care. Therefore what Alaska is paying for is the asking (assessment, listening, testing), not the watch.",
+ "actors": [
+  {
+   "name": "Alaska (the state)",
+   "who": "The funder making the preliminary award of about $245,000; its file on the award names no device"
+  },
+  {
+   "name": "OpiAID",
+   "who": "A North Carolina tech company receiving the preliminary planning award"
+  },
+  {
+   "name": "OpiAID's CEO",
+   "who": "Unnamed executive who in 2025 described a watch sending biometric data to a clinician dashboard"
+  },
+  {
+   "name": "Ketchikan Indian Community",
+   "who": "A federally recognized tribal government that OpiAID proposes to plan with"
+  },
+  {
+   "name": "People in recovery",
+   "who": "Participants in the listening sessions"
+  },
+  {
+   "name": "Local clinicians",
+   "who": "Partners in building the care model"
+  }
+ ],
+ "question": "What is Alaska actually buying with its roughly $245,000 award to OpiAID?",
+ "lost_at": null
+}

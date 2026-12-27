@@ -1,0 +1,39 @@
+{
+ "gate": "0E",
+ "round": 2,
+ "ship": true,
+ "retelling": "Alaska has made a preliminary award of about $245,000 to OpiAID, a North Carolina tech company. But it is a planning award, not a purchase of technology, because what OpiAID proposes is to plan with Ketchikan Indian Community: a readiness assessment, listening sessions with people in recovery, a care model built with local clinicians, and then connectivity tests in Ketchikan and two outlying communities. Therefore no patients are enrolled. But in 2025 OpiAID's CEO described a watch that sends biometric data to a clinician dashboard, so a reader might assume the state is buying that watch. But the state file names no device. The proposal's stated reason is that many rural patients live far from care and clinicians often know little until the next appointment. Therefore the award pays for finding out what is needed (the asking), not for the watch.",
+ "actors": [
+  {
+   "name": "Alaska (the state)",
+   "who": "The buyer. It is making the preliminary award of about $245,000, and its file is the record the piece checks against."
+  },
+  {
+   "name": "OpiAID",
+   "who": "A North Carolina tech company that receives the preliminary award and proposes the planning work."
+  },
+  {
+   "name": "OpiAID's CEO",
+   "who": "Not named. In 2025 described a watch that sends biometric data to a clinician dashboard."
+  },
+  {
+   "name": "Ketchikan Indian Community",
+   "who": "A federally recognized tribal government that OpiAID proposes to plan with."
+  },
+  {
+   "name": "People in recovery",
+   "who": "The people who will be heard in the listening sessions."
+  },
+  {
+   "name": "Local clinicians",
+   "who": "The people who will help build the care model. The proposal says clinicians often know little about patients until the next appointment."
+  },
+  {
+   "name": "Rural patients",
+   "who": "The proposal's problem: many of them live far from care."
+  }
+ ],
+ "question": "What is Alaska actually paying for with its roughly $245,000 award to OpiAID: the watch, or something else?",
+ "lost_at": null,
+ "notes": "This passes with no line where I had to guess. One small soft spot is that the narration never says what 'recovery' means. The care area comes only from the company name and context, and is never stated outright. Line 12 (the proposal's rural-care problem) lands a little abruptly right after 'names no device'. The closing line resolves it, but you could add a short bridge such as 'The stated reason:' to make the causal link explicit. Neither of these blocked the retelling."
+}

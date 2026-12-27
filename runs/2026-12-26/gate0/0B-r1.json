@@ -1,0 +1,51 @@
+{
+ "gate": "0B",
+ "round": 1,
+ "ship": false,
+ "fixes": [
+  {
+   "where": "S2 to S3 (push-in, thread travel)",
+   "fix": "This cut fails the on-screen test. Both frames show the same map, pin and Dotty, just closer, so it's a zoom and not a new world. Make S3 open on Dotty's own page, top-down and full frame, with her four rows as lanes. Hold the rise for b14: the camera pulls back off the page and shows it lying on the Ketchikan pin, then the line draws off. That turns the scale reveal into a real return to the map."
+  },
+  {
+   "where": "S4 to S5 (whip-pan)",
+   "fix": "S5 is the S4 console again, pushed in, and the whip 'along the dashed line across the water' has no water to run along in a console world. Make S5 a distinct world. Lay the empty visit strip as a long ruled ribbon on the map water, high and macro, from a visit dot at the Ketchikan pin to an unnamed +2 dot, with the pulse trailing short of the far dot and the c9 card on the ribbon. 'Far from care' then reads as distance with the sound off."
+  },
+  {
+   "where": "S4 b19",
+   "fix": "The 'rippling water where the counter was' puts map material in a box frame, which breaks the ruling, and the counter vanishes with no beat. Keep the 0 and its plate visible on the right. Land the question stamp beside the console's input port where a short dashed line ends, not on top of the pulse, so it doesn't read as a stall stamp."
+  },
+  {
+   "where": "S3 b10 to b13",
+   "fix": "These are four identical tick beats over a held portrait, which is the slideshow tell, and b11 holds 3.5 s on one tick. Give each tick an object consequence on the page or the pin (no people): a readiness grid fills, two empty chairs face each other, a small clinic marker seats, the +2 dots light. Cut b11 to about 2 s and give the time to b14, which gets under 1 s for a line drawing out across water and needs about 2 s to read."
+  },
+  {
+   "where": "S1 b3",
+   "fix": "b3 repeats b2's gag (lid strains, tape snaps). Cut it and start b4's lean on 'So what is Alaska buying?' straight from b2. That's 8 s of box comedy before the planning award lands, which is too much for a sub-minute hook."
+  },
+  {
+   "where": "S4 b15 to b16, odometer",
+   "fix": "Hold a legible 0 for about 0.3 s before the spin. 'One overshoot bounce' risks a wheel rolling past 0 and showing an edge of 1. Make the bounce a jolt of the whole housing, with the wheel locked on 0."
+  },
+  {
+   "where": "S4 b18",
+   "fix": "This holds 4.5 s on one card pinning while the box sits still. Give the box business under the c15 VO. It rises on tiptoe to be read, and the card pins over its eyes so it has to peer out under the 2025 tag. It stays sealed."
+  },
+  {
+   "where": "audio_arc",
+   "fix": "The silence (31.41 s) falls after the payoff, but it belongs right before the payoff word. Drop the bed to 0 as the wheels clunk, just before 'enrolled'. Then add a 0.3 s hold before 'not the watch' in the button."
+  },
+  {
+   "where": "b8 plate KETCHIKAN, b2 plate COMPANY SAYS · 2025",
+   "fix": "Neither string is in claims on_screen. Make KETCHIKAN a gazetteer map label, not a plate. Draw the b2 panel as a 'COMPANY SAYS' header plus a separate 2025 date tag, and keep the full c15 string for b18."
+  },
+  {
+   "where": "S3 to S4 (fui-boot, thread build)",
+   "fix": "Name what carries across the cut. Have the dashed line run off the map edge into the console's port, and the console boots as the pulse enters. Without that, the build is a stock boot."
+  },
+  {
+   "where": "verdict notes",
+   "fix": "Divergence is real. This film is a divider-split desk, a map and a console, against 12-25's dollhouse cutaway and 12-24's exploded phone, with no relabel risk. The button 'pays for the asking, not the watch' pays the 'So what is Alaska buying?' hook, and the loopback rhymes with frame one. The rehook at 31 s is good. Dotty's stillness in b9 is a chosen beat and passes. It fails only on the two zoom cuts, the box-frame water and the tick metronome."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "criteria": [
+  {
+   "name": "Hook / scroll-stop",
+   "score": 8.3,
+   "weight": 0.2,
+   "notes": "Unchanged from round 2, byte-identical above the fold. above_fold follows the pattern: line 1 (73 chars) gives the number, then 'preliminary planning', then 'No patients are enrolled', and line 2 opens on the take inside 140 chars. The stall and the stake are the same beat, though. 'No patients are enrolled' is a correction of a framing the reader never saw (ADN's 'equip'), so it lands as a flat fact rather than tension. Line 2's 'should have to earn its place' is cut off at the fold ('Health tech in rural Al'). It's level with the 8.57 Flock anchor's opener, below the 9.2 hive anchor's 'clever. It is also still paper.'"
+  },
+  {
+   "name": "Point of view / take",
+   "score": 8.5,
+   "weight": 0.18,
+   "notes": "Take stated flat with no 'my read': 'This award is for questions, not a device. Health tech in rural Alaska should have to earn its place this way.' The close 'If the answer turns out to be no, that should count as a result' is the arguable edge. Splitting line 18 into two sentences sharpens the close a little but doesn't change the position, so the score holds. It's stronger than the Flock anchor's flat take and short of the hive anchor's test-the-claim structure."
+  },
+  {
+   "name": "Substance & specificity",
+   "score": 8.4,
+   "weight": 0.16,
+   "notes": "Unchanged text. Specifics: $245,477, December 22nd, OpiAID in North Carolina, project NORTH, Ketchikan Indian Community, the four planning tasks, Ketchikan plus two outlying communities, and the 2025 CEO description with the overdose limiter. Each traces to a claim: c1, c4, c5, c7, c8, c9, c10 to c13, c14, c15, c17. Thin spots: no RHTP context (34 projects, $12.2M, c2 and c3 are available), and the four-task list restates the film rather than adding anything non-obvious."
+  },
+  {
+   "name": "Readability & restraint",
+   "score": 8.3,
+   "weight": 0.12,
+   "notes": "Up 0.1 for the line 18 split. The old 22-word run-on, with 'and if' carrying two clauses, is now two clean sentences. 2.86 commas per 100 words, no emoji, bold or bullets, 1,607 chars, in the sweet spot. The line 8 block is still dense: three sentences, the first 33 words long. The bare four-line task list scans well."
+  },
+  {
+   "name": "Engagement design (CTA + comment-bait)",
+   "score": 8.3,
+   "weight": 0.12,
+   "notes": "Unchanged. The closing question is specific and tied to the take ('signal and trust before any tool was worth discussing') and invites a multi-sentence answer. Its audience is narrow, though: 'If you've run remote care in rural Alaska' shuts out most readers, which caps it below 9."
+  },
+  {
+   "name": "Brand voice & accuracy",
+   "score": 8.6,
+   "weight": 0.12,
+   "notes": "Unchanged substance. Every house rule is clean on a fresh scan: no first person, no colons, semicolons or dashes, no sentence-initial But, ordinal 'December 22nd', no pays/paid, no pilot/rollout/deploy/implementation, 'notified' as c1 requires, tribe named in full as the partner OpiAID proposes to plan with (c7), product words attributed to the CEO and dated 2025 with 'The state file names no device' (c15), and c17's limiter rides with it. c16 is left out. Person-first throughout. Analytical and honest about limits."
+  },
+  {
+   "name": "Hashtag craft",
+   "score": 8.4,
+   "weight": 0.1,
+   "notes": "Up from 8.0, the round 3 target. #DigitalHealth replaces the generic #HealthcareInnovation as the broad tag (>500K) and is truer to a remote monitoring story. #SubstanceUseDisorder replaces the weak #RecoveryCare and names the clinical population exactly (c8). The mix is now #DigitalHealth (broad), #Alaska (broad to mid), #RuralHealth (mid), #RemotePatientMonitoring (mid to niche) and #SubstanceUseDisorder (mid). All five are true to this post. It still has no true niche tag under 50K that only this post owns, such as #Ketchikan or #RuralHealthTransformation, so it's a 'little lopsided' toward mid and broad rather than a deliberate 10."
+  }
+ ],
+ "hard_fails": [],
+ "weighted_total": 8.4,
+ "threshold": 8.5,
+ "ship": false,
+ "weakest_criterion": "Hook / scroll-stop",
+ "one_sentence_fix": "Rebuild line 1 so the stall and the stake are separate beats, number then a concrete contrast the reader feels (e.g. '$245,477 for Ketchikan, and not one watch or one patient in it.'), and swap #RemotePatientMonitoring or #DigitalHealth for a true niche tag like #Ketchikan to finish the broad/mid/niche mix."
+}

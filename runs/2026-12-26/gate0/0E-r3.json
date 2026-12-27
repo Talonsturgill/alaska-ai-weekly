@@ -1,0 +1,34 @@
+{
+ "gate": "0E",
+ "round": 3,
+ "ship": true,
+ "retelling": "OpiAID, a North Carolina tech company, has a preliminary award of about $245,000, BUT the money isn't for building or deploying anything, BECAUSE it's a planning award. THEREFORE the work is all groundwork with Ketchikan Indian Community: a readiness assessment, listening sessions with people in recovery, designing a care model with local clinicians, and connectivity tests in Ketchikan and two outlying communities. THEREFORE no patients are enrolled. BUT in 2025 OpiAID's CEO described a watch feeding a clinician dashboard, which a viewer might assume this money pays for. BUT the state file names no device. The proposal does name the problem: clinicians often know little until the next appointment. THEREFORE the award pays for the asking (the listening and planning), not the watch.",
+ "actors": [
+  {
+   "name": "OpiAID",
+   "who": "A North Carolina tech company, the recipient of the preliminary award of about $245,000"
+  },
+  {
+   "name": "Ketchikan Indian Community",
+   "who": "A federally recognized tribal government that OpiAID proposes to plan with"
+  },
+  {
+   "name": "OpiAID's CEO",
+   "who": "Described a watch feeding a clinician dashboard in 2025. Not named."
+  },
+  {
+   "name": "The state (via 'the state file')",
+   "who": "Implied source of the award record. The text never names the state or the agency."
+  },
+  {
+   "name": "People in recovery",
+   "who": "The people the listening sessions are for. The text never says what they're recovering from."
+  },
+  {
+   "name": "Local clinicians",
+   "who": "Help design the care model. Per the proposal, they often know little until the next appointment."
+  }
+ ],
+ "question": "What is OpiAID's roughly $245,000 Ketchikan award actually paying for: the watch, or something else?",
+ "lost_at": null
+}

@@ -1,0 +1,20 @@
+{
+ "ship": false,
+ "round": 2,
+ "findings": [
+  {
+   "line": 8,
+   "risk": "The claim says clinicians 'have little information until the next appointment'. The trim changed that to 'know little' and cut the far-from-care clause, which was the context. Heard aloud, 'clinicians often know little' can sound like the proposal is calling clinicians uninformed or not competent. The source only says they get little patient information between visits. The verb says more than c9 does. The fix keeps the same word count and puts the meaning back on information reaching the clinician. The attribution to the proposal stays.",
+   "fix": "The proposal says clinicians often hear little until the next appointment."
+  }
+ ],
+ "wording_waivers": {
+  "c4": "'About two hundred forty-five thousand dollars, preliminary' is faithful. The fact check allows 'about $245,000' in speech. $245,477 stays the on-screen figure, and 'preliminary' is kept.",
+  "c10": "'a readiness assessment' leaves out 'community'. The scope doesn't change, because line 3 names the community partner just before.",
+  "c13": "'connectivity tests' for 'connectivity testing' means the same thing. The two communities are not named.",
+  "c15": "'described a watch feeding a clinician dashboard' is a faithful short form of the CEO's description (biometric data 'uploaded to their profile in the decision support dashboard'). 'Feeding' is not stronger than 'uploaded to'. The line credits the CEO, gives the 2025 date in the past tense, and its own clause 'but the state file names no device' keeps the watch out of Ketchikan.",
+  "c6": "'Not the watch' in line 9 and 'the state file names no device' in line 7 are supported. Project Type is Planning, c15 requires that no device is named, and the angle's falsifiability search of row BP2F-PL-069 found no device. Neither calls the award a pilot, rollout or deployment.",
+  "c9": "If the line 8 fix is applied, 'hear little' faithfully stands for 'have little information', and 'The proposal says' keeps the attribution. Cutting 'many rural patients live far from care' narrows the line without overstating it. The on-screen card FAR FROM CARE · LITTLE INFO TILL NEXT VISIT matches the source."
+ },
+ "notes": "I checked every other row against its cited claims. Lines 0 to 7 and 9 are clean on verbs, tense, scope, attribution, person-first language, the unnamed +2 communities and the no-sequencing rule ('Then' is gone). Ketchikan Indian Community is named in full with its descriptor. The script has no colons, dashes, semicolons, 'cannot', gap, matters or pattern. The hyphens in the spelled-out numbers are not dashes. The hook ('So what is the award for?') and the outro ('So this award is for the asking.') use the same act and the same verb. Only one figure appears, at the open, so no count is phrased two ways."
+}

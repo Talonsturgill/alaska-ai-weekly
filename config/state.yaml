@@ -10,7 +10,7 @@ dispatch_seconds_band:
 - 45
 dispatch_vo_words_band:
 - 99
-- 110
+- 109
 dispatch_delivered_max_seconds: 59.9
 dispatch_history:
 - date: 2026-06-24
@@ -5277,3 +5277,68 @@ dispatch_history:
       warm pool on one chair in a dim gym
     metaphor: a school as a dollhouse of mostly shut lids, the few open ones opened
       by their own teacher's handwriting, while the district's marker hovers unwritten
+- date: '2026-12-26'
+  topic: OpiAID (North Carolina tech company) notified December 22nd of a $245,477
+    preliminary planning award, project NORTH, in the Alaska Department of Health's
+    Rural Health Transformation Program Year 2 first round (34 projects, about $12.2
+    million), proposed with Ketchikan Indian Community to plan whether wearables and
+    remote monitoring could help Southeast Alaska clinicians follow patients in opioid
+    and substance use disorder treatment between visits. Planning award, no patients
+    enrolled.
+  slug: still-in-the-box
+  key_entities:
+  - OpiAID
+  - NORTH
+  - Ketchikan Indian Community
+  - Ketchikan
+  - Rural Health Transformation Program
+  - RHTP
+  - Alaska Department of Health
+  - David Reeser
+  - remote patient monitoring
+  - opioid recovery
+  archetype: ''
+  palette: 'Rain teal #B9CDC9, cedar #7A5C44, slate water #3E5A55, lichen #6C8A3E,
+    salmonberry orange #F7913A lit boxes, charcoal #2B3033 box, pale aqua #C8F1EA
+    pulse, cedar-black #14201E'
+  voice: Gemini Sulafat
+  stance: curious
+  angle: This award is for the asking, not the watch, and no patients are enrolled,
+    so the planning (readiness, listening, connectivity tests) is the whole of what
+    the state has funded so far.
+  hero: Dotty
+  cast:
+  - Dotty
+  - WatchBox
+  - Odometer
+  - AlaskaOutline
+  - HeldTravel
+  - IdleFigure
+  - StrikeProp
+  - EndCredits
+  - CaptionBar
+  composition:
+    pov: top-down-map
+    motion_vector: horizontal-traverse
+    hero_treatment: single-organic-hero
+    layout: map-territory
+    register: a faced planning form lighting its rows on a rain-grey Southeast map
+      while a sealed product box waits behind a divider
+    palette: 'Rain teal #B9CDC9, cedar #7A5C44, slate water #3E5A55, lichen #6C8A3E,
+      salmonberry orange #F7913A lit boxes, charcoal #2B3033 box, pale aqua #C8F1EA
+      pulse, cedar-black #14201E'
+    camera_strategy: an eye-level push on a rain-window desk split by an ink divider,
+      a crane down onto a painted panhandle map, a top-down page that pulls back to
+      show it lying on the pin and rises over the channels, an eye-level console insert
+      the line plugs into that a divider splits into a two-up, a whip back out along
+      the line to a high macro ribbon on the map water, then the frame-one desk matched
+    light_story: 'a hopeful arc in bright soft Southeast daylight through a rain-streaked
+      window and a warm amber desk lamp pooling on the table. S1 to S4 sit in grey
+      rain with the window key at 0.8 and the lamp at #FFC98A, verdant lichen islands,
+      one saturated salmonberry orange accent for the planning and a pale aqua pulse
+      that never arrives. At S6 the rain thins, a pale break #F3F6EC opens in the
+      window''s upper third, the key rises to 0.95 and the lamp pool warms from #FFC98A
+      to #FFD39A'
+    metaphor: the asking as a form lighting its own rows on the map and a signal line
+      still being tested across the water, the product as a sealed box kept on the
+      other side of a divider

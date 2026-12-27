@@ -1,0 +1,19 @@
+{
+ "ship": true,
+ "round": 4,
+ "findings": [],
+ "wording_waivers": {
+  "c4": "Row 0 is unchanged. 'About two hundred forty-five thousand dollars, preliminary' is the allowed spoken form, and $245,477 stays on screen.",
+  "c6": "Unchanged and still supported. Row 7 says 'the state file names no device', row 9 says 'Not the watch', and no row calls the award a pilot, rollout or deployment. 'So what's it for?' in row 1 is the same question as before, shortened, and 'it' clearly means the row 0 award.",
+  "c7": "Cutting 'federally recognized' from row 3 is accepted against the angle's wording rule because of the timing limit. The tribe is still named in full as Ketchikan Indian Community. 'A tribal government' is accurate and describes what it is without characterizing it. 'Proposes to plan with' is the state file's wording, so nothing implies endorsement or a request, and OpiAID stays the awardee.",
+  "c10": "Row 4 now reads 'a readiness assessment' without 'community'. The scope is still clear because row 3 names the community partner just before it.",
+  "c11": "'Listening sessions with people in recovery' is the source's wording and uses person-first language.",
+  "c12": "The care model clause is cut from the film. It isn't a must-ship claim, and 'includes' signals the list is incomplete, so rows 4 and 5 don't claim to be all of the plan. Removing it doesn't rank the tasks. It can go in the post copy.",
+  "c13": "Row 5 is unchanged. 'Connectivity tests' means the same as connectivity testing, and the two communities stay unnamed.",
+  "c15": "Row 7 is unchanged. It credits the CEO, keeps the 2025 date, and 'but the state file names no device' keeps the watch out of Ketchikan.",
+  "c9": "Row 8 is unchanged. It uses the claim's own wording, and 'The proposal says' keeps the attribution."
+ },
+ "notes": "The script is 98 words with no colons, semicolons, dashes, 'cannot', gap, matters or pattern. In the first two and last two rows, the hook question 'So what's it for?' is answered by 'So this award is for the asking. Not the watch.' Row 8 still reads as the proposal's stated need and doesn't suggest the watch has been chosen. Rows 0, 2 and 5 to 9 are word for word the same as round 3.",
+ "script_sha256": "116151121cce6333dec09b4e39243e1ece573db9cdfa0ff0c02bab68c405322b",
+ "claims_sha256": "90e452cc27f47b5080a49e6930444e3370337bf7174bee155a82f82634c89561"
+}

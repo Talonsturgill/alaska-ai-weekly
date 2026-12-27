@@ -1,0 +1,73 @@
+{
+ "thesis": "The preliminary $245,477 planning award pays OpiAID to plan with Ketchikan Indian Community through a readiness assessment, listening sessions with people in recovery, a care model with local clinicians and connectivity testing in Ketchikan and two outlying communities, with no patients enrolled, so the watch and the company's algorithm are a question this award asks, not a tool it buys.",
+ "falsifiability": "False if the state award row BP2F-PL-069 names a device, enrolls patients, funds a pilot or rollout, or puts the watch or an algorithm ahead of the planning steps. Analyst 3 searched the parsed primary row (out/dispatch/research/rhtp_opiaid_row.txt, every field) for AI, artificial intelligence, algorithm, machine learning, watch, Samsung, smartwatch, dashboard, pilot, deploy, rollout, implement and enroll. None turned up except 'with no patients enrolled', Project Type is Planning and the App ID prefix is PL. ADN (December 24th) and WHQR (February 13th, 2025) were fetched and searched too, WHQR never mentions Alaska or Ketchikan. A later implementation award putting a device in patients' hands would be a new story, not a refutation of this one.",
+ "one_point": "This award pays for the asking, not the watch. No patients are enrolled.",
+ "proof_fact": "c14",
+ "supporting_facts": [
+  "c4 with c6, the hook number and its kind. One preliminary award, $245,477 from the state file, to OpiAID, a North Carolina tech company, and it's a planning award, not an implementation award.",
+  "c14, the proof. No patients are enrolled. Must ship, and it corrects ADN's equip framing without naming ADN.",
+  "c10 to c13 with c7, the order of operations. OpiAID proposes to plan with Ketchikan Indian Community, and the plan is a readiness assessment, listening sessions with people in recovery, a care model with local clinicians and connectivity tests in Ketchikan and two outlying communities. Connectivity is the moving Alaska picture (graft from analyst 1)."
+ ],
+ "credit_up_front": "Credit the plan with what the state file lists and no more. It asks people in recovery and local clinicians before anything is built and tests whether the signal reaches. Never credit it with an outcome, a device choice or a result.",
+ "fair_counterpoint": "OpiAID already sells a watch and dashboard it says runs on its own withdrawal algorithm (c15, company, 2025), so this planning is done by a company with a product, and nothing yet shows that product fits Southeast Alaska. The other side of the same beat (graft from analyst 2) is that the proposal names a real problem, rural patients far from care and clinicians with little information until the next appointment (c9, attributed to the proposal), which remote monitoring could help with if the planning holds up. Drawn as ONE beat in the turn, the sealed watch box sits in its own COMPANY SAYS · 2025 panel off the map, with no KETCHIKAN text on it, while a question-mark stamp hangs over the dotted signal line to the clinician dashboard.",
+ "valence": "hopeful",
+ "valence_defense": "A measured win of method, held to the order of operations and not the device. Alaska is funding readiness, listening sessions and connectivity testing before enrolling anyone, which is the careful order for remote care where distance and coverage are real. It isn't celebratory, nothing has been shown to work here and the AI claim is the company's alone. It isn't cautionary, nothing in the file is a warning sign. All three analysts landed on hopeful in the cross-challenge, and it breaks up two curious films in a row.",
+ "who_it_serves": "Clinicians in Southeast Alaska and patients in treatment, who per the proposal often go without information between visits (c9), and Alaska readers and health staff weighing how Rural Health Transformation dollars get spent.",
+ "peg": "The state notified the first Year 2 RHTP awards on December 22nd (c1, state file), ADN reported the round December 24th. Say notified, never announced or paid.",
+ "opener": "A preliminary $245,477 Alaska award to a North Carolina tech company is about Ketchikan. No patients are enrolled. It pays for the asking.",
+ "hero_image": "A planning document on a stylized Southeast Alaska map at a Ketchikan pin with a +2 badge ticks off four boxes (READINESS ASSESSMENT, LISTENING SESSIONS, CARE MODEL · LOCAL CLINICIANS, CONNECTIVITY TESTS · KETCHIKAN + 2) while a signal bar flickers along a dotted line to a clinician dashboard whose enrolled counter reads 0. Off the map, a characterized smartwatch waits sealed in its box under COMPANY SAYS · 2025.",
+ "human_voices": "None in the film. No patient characters, no people in recovery depicted, no Ketchikan Indian Community statement exists. The faces are the characterized watch box, the planning document and the dashboard. q1 (Reeser, attributed, WHQR 2025) is post copy at most.",
+ "cross_challenge": "One round, all three converged on analyst 3's sequence angle with c14 as proof and valence hopeful. Analyst 1 withdrew its connectivity thesis (c13 is one task in four, and its thesis used 'only') and grafted the signal bar picture. Analyst 2 withdrew its record angle as the same point with a correction attached, moved from curious to hopeful, and grafted the 0 enrolled counter, its c9 counterpoint and the rule that $247,000 and equip go in post copy only. Analysts 2 and 3 both struck from analyst 1 'the right first move', 'the step most likely to break' and 'before any device reaches a patient' as inferences no claim carries. Analyst 1 flagged that analyst 3's thesis is long for 43 seconds, so the film carries the one_point and the thesis stays the plan of record.",
+ "runner_ups": [
+  {
+   "angle": "a1 capability, the award makes the right first move by testing connectivity before any device reaches a patient",
+   "lost_because": "it ranks one of four planning tasks above the others with no claim behind the ranking, 'before any device reaches a patient' assumes a future the file doesn't state, and its thesis used 'only'. Its connectivity picture survives as the film's moving Alaska beat"
+  },
+  {
+   "angle": "a2 record, this is a planning award with no patients enrolled, not a device handed out in Ketchikan",
+   "lost_because": "it's the same point framed as a correction of ADN's equip wording, which viewers never saw, so a sub-minute film built on that negation reads as a scold. Its counter, its c9 counterpoint and its post copy correction survive"
+  }
+ ],
+ "wording_rules": [
+  "Ketchikan Indian Community in full every time, a federally recognized tribal government, never KIC alone on first reference, never a bloc noun. OpiAID is the awardee and proposes to plan with the tribe. Never endorsed, requested, wants or will adopt",
+  "On screen $245,477 from the state file, always with preliminary nearby. Never $247,000 anywhere in the film",
+  "Planning award, never pilot, rollout, deploy or implementation as what this is (c6 on_screen_none)",
+  "No patients are enrolled (c14) must air, spoken or shown",
+  "Every product word (watch, Samsung Galaxy Watch, dashboard, biometric data, algorithm) is the company's or Reeser's, dated 2025. The state file names no device, so the watch never sits next to a Ketchikan label and its card never carries KETCHIKAN (c15)",
+  "c16 (only working algorithm) stays out of the film. ONLY never appears on screen. If any algorithm beat airs, c17 (not designed to predict an overdose, per Reeser) rides with it in the post",
+  "Never say or imply the watch predicts or prevents overdoses",
+  "c9 attributed to the proposal, never stated as our finding",
+  "The two outlying communities are never named, show +2",
+  "Person-first, people in recovery and patients in treatment. No addict, abuser, clean or dirty. No patient characters, no depiction of withdrawal or use, humor only on the watch, document or dashboard objects",
+  "No advocacy lines about consulting or compensating the tribe, the file already lists listening sessions and a readiness assessment, report them plainly",
+  "No ranking of the four planning tasks, no 'right first move', no 'most likely to break', no prediction of a sale or an implementation award",
+  "Notified December 22nd, never announced publicly or paid. No colons, dashes or semicolons, can't never cannot, banned words gap, matters, pattern and their plurals"
+ ],
+ "film_facts": [
+  "c4",
+  "c6",
+  "c7",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14",
+  "c15",
+  "c9"
+ ],
+ "post_copy_facts": [
+  "c1",
+  "c2",
+  "c3",
+  "c5",
+  "c8",
+  "c16 (attributed, with c17)",
+  "c17",
+  "c18",
+  "c19",
+  "c20",
+  "q1",
+  "the neutral note that the state file lists $245,477 as a preliminary planning award with no patients enrolled, no dunk on ADN"
+ ],
+ "must_ship_note": "claims.json marks c4, c6, c7 and c14 must_ship. c4 and c6 are the hook, c7 names the partner in the plan beat, c14 is the proof."
+}

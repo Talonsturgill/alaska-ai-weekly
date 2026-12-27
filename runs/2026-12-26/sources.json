@@ -1,0 +1,63 @@
+{
+  "run_date": "2026-12-26",
+  "title": "Still in the Box",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Alaska Rural Health Transformation Program awards notice, Year 2 (notified December 22nd)",
+      "outlet": "Alaska Department of Health",
+      "credit": "ALASKA DEPARTMENT OF HEALTH",
+      "url": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+      "claims": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14"
+      ],
+      "used_in_film": true
+    },
+    {
+      "id": "s2",
+      "title": "Alaska begins awarding second year of Rural Health Transformation funding (December 23rd)",
+      "outlet": "Anchorage Daily News",
+      "credit": "ANCHORAGE DAILY NEWS",
+      "url": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+      "claims": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c7",
+        "c8",
+        "c18",
+        "c19",
+        "c20"
+      ],
+      "used_in_film": true
+    },
+    {
+      "id": "s3",
+      "title": "OpiAID's CEO describes its watch and clinician dashboard (February 13th, 2025)",
+      "outlet": "WHQR",
+      "credit": "WHQR",
+      "url": "https://www.whqr.org/local/2025-02-13/opiaid-aims-to-revolutionize-opioid-treatment-with-compassion-and-smart-technology",
+      "claims": [
+        "c4",
+        "c15",
+        "c16",
+        "c17"
+      ],
+      "used_in_film": true
+    }
+  ]
+}

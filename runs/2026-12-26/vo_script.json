@@ -1,0 +1,89 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "About two hundred forty-five thousand dollars, preliminary, to OpiAID, a North Carolina tech company.",
+      "claims": [
+        "c4"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "So what's it for?",
+      "claims": [
+        "c4",
+        "c6"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "A planning award.",
+      "claims": [
+        "c6"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "OpiAID proposes to plan with Ketchikan Indian Community, a tribal government.",
+      "claims": [
+        "c7"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "Planning includes a readiness assessment and listening sessions with people in recovery.",
+      "claims": [
+        "c10",
+        "c11"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "And connectivity tests in Ketchikan and two outlying communities.",
+      "claims": [
+        "c13"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "No patients are enrolled.",
+      "claims": [
+        "c14"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "In twenty twenty-five, OpiAID's CEO described a watch feeding a clinician dashboard, but the state file names no device.",
+      "claims": [
+        "c15",
+        "c6"
+      ]
+    },
+    {
+      "idx": 8,
+      "text": "The proposal says clinicians often have little information until the next appointment.",
+      "claims": [
+        "c9"
+      ]
+    },
+    {
+      "idx": 9,
+      "text": "So this award is for the asking. Not the watch.",
+      "claims": [
+        "c6",
+        "c14"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "two hundred forty-five thousand dollars": "$245,000",
+    "twenty twenty-five": "2025"
+  },
+  "caption_quotes": [],
+  "pronunciation": {
+    "OpiAID": "OH-pee-aid, said as one word, never spelled out"
+  },
+  "caption_split_after": [
+    "little information"
+  ]
+}

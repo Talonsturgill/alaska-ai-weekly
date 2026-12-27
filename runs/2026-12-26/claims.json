@@ -1,0 +1,392 @@
+{
+  "run_date": "2026-12-26",
+  "story_id": "2026-12-26-opiaid-ketchikan-rhtp-planning",
+  "fact_check_verdict": "SAFE-WITH-LABELS. The state awards file (row BP2F-PL-069, xlsx URL re-fetched and it resolves as a 109.7KB Office Open XML workbook) is the primary source and governs every number on screen. Always say $245,477 or about $245,000, never ADN's $247,000. Always say preliminary and planning. Never repeat ADN's framing that the award will equip members of Ketchikan Indian Community with wearable devices, because the state file says planning only, with no patients enrolled. Always present Ketchikan Indian Community as the partner OpiAID proposes to plan with, never as the recipient, applicant or endorser. Everything about what OpiAID's product is or does (Samsung Galaxy Watch, biometric data, decision support dashboard, withdrawal algorithm) is a company description from a February 13th, 2025 WHQR interview with CEO David Reeser and must be attributed to the company or to Reeser. The state file never says AI or algorithm. Use the frame of remote monitoring, which the company says runs on its algorithm. Never say OpiAID has the only working withdrawal algorithm as fact. Never say or imply the watch predicts or prevents overdoses. Drop the claim that OrthoAlaska's $1,606,300 award is the largest of the round, because ADN reports $1.7 million for Tanana Chiefs Conference in the same announcement. No second independent source for the product was reachable (opiaid.com fails DNS in this session and must be allowed in network settings to check it, and kictribe.org returned 403).",
+  "claims": [
+    {
+      "id": "c1",
+      "status": "confirmed",
+      "spoken": "On December 22nd, the Alaska Department of Health notified the first Year 2 awards in its Rural Health Transformation Program.",
+      "on_screen": "RHTP YEAR 2 · NOTIFIED DECEMBER 22ND",
+      "source": "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+      "second_source": "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+      "verbatim_source": "Funding Cycle 'Year 2 - Fall Cycle', Notification Date datetime(2026, 12, 22)",
+      "requires": [
+        "Say notified, not announced publicly or paid"
+      ],
+      "note": "ADN (published December 24th) doesn't give the December 22nd date. The date comes from the state file only, and that's enough because it's primary.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c2",
+      "status": "confirmed",
+      "spoken": "The first Year 2 round has 34 projects.",
+      "on_screen": "34 PROJECTS · FIRST ROUND",
+      "source": "state xlsx (row count, year2 rows 34)",
+      "second_source": "ADN",
+      "verbatim_source": "The first-round spending is divided among 34 projects",
+      "requires": [],
+      "note": "State parse and ADN agree.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c3",
+      "status": "confirmed",
+      "spoken": "Together they total about $12.2 million.",
+      "on_screen": "$12.2M · 34 AWARDS",
+      "source": "state xlsx sum $12,151,966.91",
+      "second_source": "ADN",
+      "verbatim_source": "the state had awarded $12 million out of the second-year allotment",
+      "requires": [
+        "Use $12.2 million from the state file, or say about $12 million"
+      ],
+      "note": "ADN rounds down. Both are consistent.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c4",
+      "status": "confirmed",
+      "spoken": "One preliminary award, $245,477, goes to OpiAID, a North Carolina tech company.",
+      "on_screen": "$245,477 · OPIAID · PRELIMINARY",
+      "source": "state xlsx row BP2F-PL-069, Award Amount (Preliminary) 245477",
+      "second_source": "ADN (a North Carolina-based tech company called OpiAID), WHQR (a data science company based in Wilmington)",
+      "verbatim_source": "$247,000 for a a North Carolina-based tech company called OpiAID",
+      "requires": [
+        "The on-screen figure must be $245,477 from the state file",
+        "Always include preliminary",
+        "Never show $247,000"
+      ],
+      "note": "ADN's $247,000 is a rounding or reporting difference. The state file governs.",
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false,
+        "on_screen_none": [
+          "$247,000",
+          "247,000"
+        ]
+      }
+    },
+    {
+      "id": "c5",
+      "status": "confirmed",
+      "spoken": "The project is called NORTH, Navigating Opportunities for Recovery with Technology and Healthcare.",
+      "on_screen": "PROJECT NORTH",
+      "source": "state xlsx row BP2F-PL-069",
+      "second_source": "",
+      "verbatim_source": "NORTH: Navigating Opportunities for Recovery with Technology and Healthcare",
+      "requires": [
+        "In spoken copy, use a comma in place of the title's colon"
+      ],
+      "note": "Primary only.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c6",
+      "status": "confirmed",
+      "spoken": "It's a planning award, not an implementation award.",
+      "on_screen": "PLANNING AWARD",
+      "source": "state xlsx, Project Type 'Planning', App ID prefix PL",
+      "second_source": "",
+      "verbatim_source": "Planning",
+      "requires": [
+        "Never call it a pilot, rollout or deployment"
+      ],
+      "note": "ADN's 'equip members' wording suggests deployment, and the primary contradicts it.",
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false,
+        "on_screen_none": [
+          "PILOT",
+          "ROLLOUT",
+          "DEPLOY"
+        ]
+      }
+    },
+    {
+      "id": "c7",
+      "status": "confirmed",
+      "spoken": "OpiAID proposes to plan the work with Ketchikan Indian Community.",
+      "on_screen": "PARTNER · KETCHIKAN INDIAN COMMUNITY",
+      "source": "state xlsx",
+      "second_source": "ADN names Ketchikan Indian Community",
+      "verbatim_source": "OpiAID proposes to plan with Ketchikan Indian Community; Organization Type 'Vendor Partnering with an Alaskan Healthcare or Community Organization'",
+      "requires": [
+        "OpiAID is the awardee and the tribe is the named partner",
+        "Never imply the tribe endorsed or commented"
+      ],
+      "note": "kictribe.org returned 403. No KIC statement was found.",
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c8",
+      "status": "confirmed",
+      "spoken": "The question is whether wearable devices and remote monitoring could help clinicians in Southeast Alaska follow how patients in treatment for opioid and other substance use disorders are doing between visits.",
+      "on_screen": "WEARABLES · REMOTE MONITORING · BETWEEN VISITS",
+      "source": "state xlsx project summary",
+      "second_source": "ADN (wearable devices)",
+      "verbatim_source": "how wearable devices and remote monitoring tools could help clinicians in Southeast Alaska follow how patients in treatment for opioid and other substance use disorders are doing between visits",
+      "requires": [
+        "Keep 'could', since it's a planning question and not a result"
+      ],
+      "note": "",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c9",
+      "status": "confirmed",
+      "spoken": "The proposal says many rural patients live far from care, and clinicians often have little information until the next appointment.",
+      "on_screen": "PROPOSAL SAYS · FAR FROM CARE · LITTLE INFO TILL NEXT VISIT",
+      "source": "state xlsx project summary",
+      "second_source": "",
+      "verbatim_source": "Many rural patients live far from care, and clinicians often have little information until the next appointment",
+      "requires": [
+        "Attribute it to the proposal or project summary"
+      ],
+      "note": "This is the applicant's framing as summarized by the state.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c10",
+      "status": "confirmed",
+      "spoken": "Planning includes a community readiness assessment.",
+      "on_screen": "READINESS ASSESSMENT",
+      "source": "state xlsx",
+      "second_source": "",
+      "verbatim_source": "Planning includes a community readiness assessment",
+      "requires": [],
+      "note": "",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c11",
+      "status": "confirmed",
+      "spoken": "It includes listening sessions with people in recovery.",
+      "on_screen": "LISTENING SESSIONS",
+      "source": "state xlsx",
+      "second_source": "",
+      "verbatim_source": "listening sessions with people in recovery",
+      "requires": [
+        "Use person-first language, people in recovery"
+      ],
+      "note": "",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c12",
+      "status": "confirmed",
+      "spoken": "It includes designing a care model with local clinicians.",
+      "on_screen": "CARE MODEL · LOCAL CLINICIANS",
+      "source": "state xlsx",
+      "second_source": "",
+      "verbatim_source": "design of a care model with local clinicians",
+      "requires": [],
+      "note": "",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c13",
+      "status": "confirmed",
+      "spoken": "It includes connectivity testing in Ketchikan and two outlying communities.",
+      "on_screen": "CONNECTIVITY TESTS · KETCHIKAN + 2",
+      "source": "state xlsx",
+      "second_source": "",
+      "verbatim_source": "connectivity testing in Ketchikan and two outlying communities",
+      "requires": [
+        "Don't name the two communities, because the file doesn't"
+      ],
+      "note": "Service Area is Ketchikan Gateway Borough.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c14",
+      "status": "confirmed",
+      "spoken": "No patients are enrolled.",
+      "on_screen": "NO PATIENTS ENROLLED",
+      "source": "state xlsx",
+      "second_source": "",
+      "verbatim_source": "with no patients enrolled",
+      "requires": [
+        "This must be spoken or shown, because it corrects ADN's equip framing"
+      ],
+      "note": "",
+      "contract": {
+        "must_ship": true,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c15",
+      "status": "labeled",
+      "spoken": "In 2025, OpiAID's CEO described its product as a Samsung Galaxy Watch that sends biometric data to a decision support dashboard for clinicians.",
+      "on_screen": "COMPANY SAYS · WATCH TO CLINICIAN DASHBOARD",
+      "source": "https://www.whqr.org/local/2025-02-13/opiaid-aims-to-revolutionize-opioid-treatment-with-compassion-and-smart-technology",
+      "second_source": "",
+      "verbatim_source": "the biometric data is then uploaded to their profile in the decision support dashboard; OpiAID has distributed 15 Samsung Galaxy Watches to clients and patients at Coastal Horizons; David Reeser, the founder and CEO of OpiAID",
+      "requires": [
+        "Attribute it to the company or its CEO, with the 2025 date",
+        "Never say this watch will be used in Ketchikan, because the state file names no device",
+        "KETCHIKAN never appears on the company claim card or in the WatchBox panel (card-scoped: moved out of contract.on_screen_none on 2026-12-26 because that contract is film-wide and must_ship c7 and c13 carry KETCHIKAN by design)"
+      ],
+      "note": "This is a single company-sourced description. No second source resolved (opiaid.com fails DNS in this session).",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c16",
+      "status": "labeled",
+      "spoken": "Its CEO, David Reeser, has claimed it's the only working algorithm in the world that detects and quantifies withdrawal.",
+      "on_screen": "CEO CLAIM · WITHDRAWAL ALGORITHM",
+      "source": "WHQR",
+      "second_source": "",
+      "verbatim_source": "We have the only working algorithm in the world that is able to detect withdrawal and quantify the level of withdrawal an individual is experiencing and confirm medication dosing",
+      "requires": [
+        "Always frame it as Reeser's claim",
+        "Never state it as fact",
+        "Never show 'only in the world' unattributed on screen"
+      ],
+      "note": "An unverified superlative. Cutting it is the safer choice, and if it's kept it needs explicit attribution.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false,
+        "on_screen_none": [
+          "ONLY"
+        ]
+      }
+    },
+    {
+      "id": "c17",
+      "status": "labeled",
+      "spoken": "Reeser has said the watches aren't designed to predict an overdose.",
+      "on_screen": "NOT BUILT TO PREDICT OVERDOSE",
+      "source": "WHQR",
+      "second_source": "",
+      "verbatim_source": "The watches are not designed to predict an overdose, Reeser said.",
+      "requires": [
+        "Attribute it to Reeser"
+      ],
+      "note": "This is a useful limiter, so keep it if c15 or c16 airs.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c18",
+      "status": "confirmed",
+      "spoken": "Alaska's Year 2 allotment from the program is $272.6 million.",
+      "on_screen": "$272.6M · YEAR 2",
+      "source": "ADN",
+      "second_source": "",
+      "verbatim_source": "The state received $272.6 million in the second year of the Rural Health Transformation Program.",
+      "requires": [
+        "Attribute it to ADN or the state"
+      ],
+      "note": "ADN is a single independent news source. It's reliable but not primary.",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c19",
+      "status": "confirmed",
+      "spoken": "The state received 384 ideas from 217 organizations in an October application window.",
+      "on_screen": "384 IDEAS · 217 ORGS",
+      "source": "ADN",
+      "second_source": "",
+      "verbatim_source": "The Department of Health said it received 384 ideas from 217 organizations ... during a monthlong application window in October",
+      "requires": [
+        "Attribute it to the Department of Health via ADN"
+      ],
+      "note": "",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    },
+    {
+      "id": "c20",
+      "status": "confirmed",
+      "spoken": "Another application window is scheduled in the spring.",
+      "on_screen": "NEXT WINDOW · SPRING",
+      "source": "ADN",
+      "second_source": "",
+      "verbatim_source": "Another application window is scheduled in the spring.",
+      "requires": [],
+      "note": "",
+      "contract": {
+        "must_ship": false,
+        "on_screen_verbatim": false
+      }
+    }
+  ],
+  "quotes": [
+    {
+      "id": "q1",
+      "status": "confirmed-with-trim",
+      "speaker": "David Reeser, founder and CEO of OpiAID",
+      "verbatim_source": "\"The power behind this is that it allows us to personalize treatment,\" he said.",
+      "use": "The power behind this is that it allows us to personalize treatment",
+      "note": "The page ends the quote with a comma, not a period. The words are exact. Attribute it to Reeser, WHQR, February 13th, 2025."
+    },
+    {
+      "id": "q2",
+      "status": "confirmed-truncated",
+      "speaker": "David Reeser",
+      "verbatim_source": "\"We have the only working algorithm in the world that is able to detect withdrawal and quantify the level of withdrawal an individual is experiencing and confirm medication dosing,\" Reeser said.",
+      "use": "If used, it must be marked as truncated (end with an ellipsis) or quoted in full. It's an unverified superlative, so it must read as his claim.",
+      "note": "The page sentence continues past 'level of withdrawal'. Stripping it is recommended unless it's clearly attributed."
+    }
+  ],
+  "cut": [
+    {
+      "id": "c21",
+      "reason": "ADN reports a $1.7 million Tanana Chiefs Conference award in the same round, so OrthoAlaska's $1,606,300 isn't the largest."
+    },
+    {
+      "id": "ADN $247,000 figure",
+      "reason": "It conflicts with the primary state file ($245,477). The state file governs."
+    },
+    {
+      "id": "ADN 'equip members of the Ketchikan Indian Community with wearable devices' framing",
+      "reason": "It's contradicted by the primary, which describes planning only with no patients enrolled."
+    }
+  ],
+  "cultural": "Name the tribe in full every time as Ketchikan Indian Community, a federally recognized tribal government. Never use KIC alone on first reference, never a bloc noun, and never 'Natives want' or 'the tribe wants wearables'. No KIC statement exists on any fetched page (kictribe.org returned 403), so never imply endorsement, demand or adoption beyond the state file's wording that OpiAID proposes to plan with Ketchikan Indian Community. The state file never says AI or algorithm, so the fair frame is remote monitoring, which the company says runs on its algorithm. Opioid recovery is sensitive. Use no patient characters, no depiction of anyone in withdrawal or using, no stigma words (addict, abuser, clean, dirty), and use person-first language ('people in recovery', 'patients in treatment'). Any humor stays on the characterized watch or dashboard object, never on people in recovery or on the community. Recommending in copy that the tribe be consulted and compensated is editorializing the file doesn't support. The file already lists listening sessions and a community readiness assessment, so report those plainly as the plan and don't add advocacy lines.",
+  "skeptic_notes": "The xlsx URL resolves as a valid workbook but couldn't be re-parsed in this session, so the 34-row count, the $12,151,966.91 sum and the 5 planning awards rest on the prior parse in /home/user/alaska-ai-weekly/out/dispatch/research/rhtp_opiaid_row.txt, cross-checked against ADN (34 projects, $12 million, average about $357,000, which works out to about $12.1 to 12.2 million). The ADN URL path is dated December 23rd but the page says Published December 24, 2026. All product claims come from one company-sourced 2025 interview with OpiAID's CEO. No independent confirmation of the device, its accuracy or any FDA status was found. opiaid.com fails DNS here and has to be allowed in the session's network settings before it can be checked. WHQR describes a North Carolina deployment at Coastal Horizons (15 watches), not anything in Alaska. Don't conflate that with this planning award."
+}
