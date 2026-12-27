@@ -1,0 +1,44 @@
+{
+ "gate": "0C",
+ "mode": "pre",
+ "round": 1,
+ "ship": false,
+ "fixes": [
+  {
+   "where": "b16 to b17, audio arc silence",
+   "fix": "The planned silence runs 31.412 to 31.912, but b17's slide sfx and VO line 7 start at 31.65. That cuts the beat of silence after the ding to about 0.24 s. Start line 7 and b17 at 32.0 or later, so a clean 0.5 s of silence follows the ding."
+  },
+  {
+   "where": "b16 odometer overshoot",
+   "fix": "As written, an overshoot bounce past 0 rolls the wheel toward 1, and the top of the 1 shows in the window. That breaks the binding rule. Make the overshoot travel backward, so the sliver that shows is a 9, or mask the window to the 0 cell during the bounce."
+  },
+  {
+   "where": "b4 open-loop plant (6.35 s, about 5.3 s after re-time)",
+   "fix": "The promise lands late against the 3 s plant. Move the plant glow and the lean toward the card onto b3, at about 3 s, so the box strains at the money while line 0 is still being read. Or trim line 0 so 'So what is Alaska buying?' starts by about 3.5 s."
+  },
+  {
+   "where": "b19, 'But the state file names no device'",
+   "fix": "The spoken subject is the state file, and nothing on screen draws it. Plate is none. Add a plate under the question stamp: STATE FILE · NO DEVICE NAMED. Also take the rippling water out of the console frame and use plain console ground. Water plus the dashed line beside the box reads as the map sharing the box's frame."
+  },
+  {
+   "where": "b18 to b19 hold (4.5 s, the longest gap)",
+   "fix": "After 'described a watch' the claim card swings and then hangs, so the frame sits dead. Add one beat at 'clinician dashboard' that moves the story. The claim card's arrow tips toward the divider and bounces off it, and the divider holds, so the company's claim never crosses to the state side. Give it a sound from a family other than snap or stamp, for example thud."
+  },
+  {
+   "where": "S5, b21 to b22 say-it-show-it",
+   "fix": "The VO says only 'far from care', but the picture (the empty strip between two visit dots) and the card's LITTLE INFO TILL NEXT VISIT illustrate a half nobody speaks. Either add 'and clinicians get little information until the next visit', which costs about 2 s and fits under 53 s, or cut the card to FAR FROM CARE and draw the distance as the long dashed run."
+  },
+  {
+   "where": "b5 to b6, box and Dotty share frame 1",
+   "fix": "Keep Dotty's four rows as bare unlabeled lines until the box has exited at b6, so no row text appears while the box is on screen. Or have the box start its scoot on the stamp strike."
+  },
+  {
+   "where": "b23 button fold",
+   "fix": "The cover plate repeats the c4 money card, while the line pays 'the asking'. Make the coral PLANNING AWARD stamp impression the legible plate on the folded cover. Keep $245,477 · PRELIMINARY smaller beneath it."
+  },
+  {
+   "where": "re-time check",
+   "fix": "On the 0.83 compression the rehook (b16) lands at about 25.9 s, just inside the 25 to 38 s window. After synthesis, confirm it is still at 25 s or later. Extending line 9 per the S5 fix helps."
+  }
+ ]
+}

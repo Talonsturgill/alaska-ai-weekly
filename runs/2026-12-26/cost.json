@@ -1,0 +1,452 @@
+{
+ "transcript_usd": 81.85,
+ "cli_total_usd": null,
+ "outside_transcripts_usd": null,
+ "price_rows_to_check": [],
+ "unpriced_models": [],
+ "calls": 1144,
+ "main_context": {
+  "peak": 302345,
+  "mean": 158805,
+  "compactions": [
+   {
+    "at": "2026-12-27T06:10:22.968Z",
+    "pre_tokens": 303626,
+    "post_tokens": 23770,
+    "trigger": "auto"
+   }
+  ]
+ },
+ "by_phase": {
+  "before first phase": {
+   "calls": 27,
+   "usd": 2.37,
+   "input": 52,
+   "write_5m": 97771,
+   "write_1h": 119309,
+   "read": 2122558,
+   "output": 8305,
+   "thinking": 918,
+   "web_search": 0
+  },
+  "research": {
+   "calls": 124,
+   "usd": 7.04,
+   "input": 246,
+   "write_5m": 582012,
+   "write_1h": 34232,
+   "read": 9922894,
+   "output": 78014,
+   "thinking": 17434,
+   "web_search": 0
+  },
+  "pick": {
+   "calls": 58,
+   "usd": 3.05,
+   "input": 116,
+   "write_5m": 171702,
+   "write_1h": 18722,
+   "read": 4928466,
+   "output": 39487,
+   "thinking": 6702,
+   "web_search": 0
+  },
+  "factcheck": {
+   "calls": 6,
+   "usd": 0.25,
+   "input": 11,
+   "write_5m": 17197,
+   "write_1h": 0,
+   "read": 497026,
+   "output": 3008,
+   "thinking": 773,
+   "web_search": 0
+  },
+  "angle": {
+   "calls": 41,
+   "usd": 3.22,
+   "input": 85,
+   "write_5m": 251605,
+   "write_1h": 25646,
+   "read": 3015461,
+   "output": 35577,
+   "thinking": 6916,
+   "web_search": 0
+  },
+  "directors": {
+   "calls": 93,
+   "usd": 10.03,
+   "input": 189,
+   "write_5m": 872386,
+   "write_1h": 38518,
+   "read": 10893086,
+   "output": 125217,
+   "thinking": 67944,
+   "web_search": 0
+  },
+  "gate0": {
+   "calls": 183,
+   "usd": 14.28,
+   "input": 355,
+   "write_5m": 962502,
+   "write_1h": 91578,
+   "read": 20511111,
+   "output": 172323,
+   "thinking": 73431,
+   "web_search": 0
+  },
+  "voice": {
+   "calls": 101,
+   "usd": 5.14,
+   "input": 192,
+   "write_5m": 335907,
+   "write_1h": 9202,
+   "read": 9901788,
+   "output": 62422,
+   "thinking": 15919,
+   "web_search": 0
+  },
+  "build": {
+   "calls": 138,
+   "usd": 9.89,
+   "input": 283,
+   "write_5m": 333276,
+   "write_1h": 26534,
+   "read": 25373635,
+   "output": 86215,
+   "thinking": 30235,
+   "web_search": 0
+  },
+  "panel": {
+   "calls": 200,
+   "usd": 15.66,
+   "input": 471,
+   "write_5m": 1588424,
+   "write_1h": 46009,
+   "read": 19514101,
+   "output": 146284,
+   "thinking": 45982,
+   "web_search": 0
+  },
+  "caption": {
+   "calls": 152,
+   "usd": 10.11,
+   "input": 313,
+   "write_5m": 855541,
+   "write_1h": 39145,
+   "read": 11721027,
+   "output": 103856,
+   "thinking": 28959,
+   "web_search": 0
+  },
+  "deliver": {
+   "calls": 16,
+   "usd": 0.56,
+   "input": 31,
+   "write_5m": 11504,
+   "write_1h": 1587,
+   "read": 1694599,
+   "output": 4288,
+   "thinking": 468,
+   "web_search": 0
+  },
+  "retro": {
+   "calls": 5,
+   "usd": 0.27,
+   "input": 9,
+   "write_5m": 15590,
+   "write_1h": 0,
+   "read": 576693,
+   "output": 3838,
+   "thinking": 219,
+   "web_search": 0
+  }
+ },
+ "by_agent": {
+  "main": {
+   "calls": 110,
+   "usd": 14.24,
+   "input": 236,
+   "write_5m": 0,
+   "write_1h": 450482,
+   "read": 17017860,
+   "output": 49136,
+   "thinking": 4120,
+   "web_search": 0
+  },
+  "film-runner": {
+   "calls": 692,
+   "usd": 42.29,
+   "input": 1347,
+   "write_5m": 3071048,
+   "write_1h": 0,
+   "read": 86224363,
+   "output": 484068,
+   "thinking": 148750,
+   "web_search": 0,
+   "spawns": 22
+  },
+  "researcher": {
+   "calls": 130,
+   "usd": 6.83,
+   "input": 266,
+   "write_5m": 654763,
+   "write_1h": 0,
+   "read": 8943994,
+   "output": 88145,
+   "thinking": 21319,
+   "web_search": 0,
+   "spawns": 7
+  },
+  "validator": {
+   "calls": 14,
+   "usd": 0.65,
+   "input": 28,
+   "write_5m": 55415,
+   "write_1h": 0,
+   "read": 264294,
+   "output": 16044,
+   "thinking": 1853,
+   "web_search": 0,
+   "spawns": 2
+  },
+  "writer": {
+   "calls": 33,
+   "usd": 4.62,
+   "input": 74,
+   "write_5m": 593586,
+   "write_1h": 0,
+   "read": 2270646,
+   "output": 59894,
+   "thinking": 40977,
+   "web_search": 0,
+   "spawns": 5
+  },
+  "scorer": {
+   "calls": 69,
+   "usd": 5.5,
+   "input": 176,
+   "write_5m": 667135,
+   "write_1h": 0,
+   "read": 3592555,
+   "output": 72020,
+   "thinking": 26826,
+   "web_search": 0,
+   "spawns": 8
+  },
+  "editor": {
+   "calls": 45,
+   "usd": 3.04,
+   "input": 102,
+   "write_5m": 422969,
+   "write_1h": 0,
+   "read": 763369,
+   "output": 38544,
+   "thinking": 17784,
+   "web_search": 0,
+   "spawns": 13
+  },
+  "storyboard-critic": {
+   "calls": 19,
+   "usd": 1.87,
+   "input": 38,
+   "write_5m": 251429,
+   "write_1h": 0,
+   "read": 509632,
+   "output": 25783,
+   "thinking": 17337,
+   "web_search": 0,
+   "spawns": 4
+  },
+  "flow-critic": {
+   "calls": 26,
+   "usd": 2.38,
+   "input": 74,
+   "write_5m": 324710,
+   "write_1h": 0,
+   "read": 925645,
+   "output": 28645,
+   "thinking": 14544,
+   "web_search": 0,
+   "spawns": 4
+  },
+  "vo-director": {
+   "calls": 6,
+   "usd": 0.43,
+   "input": 12,
+   "write_5m": 54362,
+   "write_1h": 0,
+   "read": 160087,
+   "output": 6555,
+   "thinking": 2390,
+   "web_search": 0,
+   "spawns": 1
+  }
+ },
+ "by_model": {
+  "claude-opus-5-6": {
+   "calls": 110,
+   "usd": 14.24,
+   "input": 236,
+   "write_5m": 0,
+   "write_1h": 450482,
+   "read": 17017860,
+   "output": 49136,
+   "thinking": 4120,
+   "web_search": 0
+  },
+  "claude-opus-5-5": {
+   "calls": 1034,
+   "usd": 67.61,
+   "input": 2117,
+   "write_5m": 6095417,
+   "write_1h": 0,
+   "read": 103654585,
+   "output": 819698,
+   "thinking": 291780,
+   "web_search": 0
+  }
+ },
+ "phase_marks": [
+  {
+   "phase": "research",
+   "t": 1798347885.548228,
+   "at": "2026-12-27T05:04:45+00:00"
+  },
+  {
+   "phase": "research",
+   "t": 1798348498.873157,
+   "at": "2026-12-27T05:14:58+00:00"
+  },
+  {
+   "phase": "pick",
+   "t": 1798348498.914955,
+   "at": "2026-12-27T05:14:58+00:00"
+  },
+  {
+   "phase": "factcheck",
+   "t": 1798348943.994793,
+   "at": "2026-12-27T05:22:23+00:00"
+  },
+  {
+   "phase": "pick",
+   "t": 1798348976.65282,
+   "at": "2026-12-27T05:22:56+00:00"
+  },
+  {
+   "phase": "angle",
+   "t": 1798349013.776286,
+   "at": "2026-12-27T05:23:33+00:00"
+  },
+  {
+   "phase": "angle",
+   "t": 1798349302.93386,
+   "at": "2026-12-27T05:28:22+00:00"
+  },
+  {
+   "phase": "directors",
+   "t": 1798349339.223896,
+   "at": "2026-12-27T05:28:59+00:00"
+  },
+  {
+   "phase": "directors",
+   "t": 1798349850.000791,
+   "at": "2026-12-27T05:37:30+00:00"
+  },
+  {
+   "phase": "gate0",
+   "t": 1798350329.647535,
+   "at": "2026-12-27T05:45:29+00:00"
+  },
+  {
+   "phase": "gate0",
+   "t": 1798350649.41644,
+   "at": "2026-12-27T05:50:49+00:00"
+  },
+  {
+   "phase": "voice",
+   "t": 1798351840.154496,
+   "at": "2026-12-27T06:10:40+00:00"
+  },
+  {
+   "phase": "voice",
+   "t": 1798352265.956189,
+   "at": "2026-12-27T06:17:45+00:00"
+  },
+  {
+   "phase": "build",
+   "t": 1798352964.900932,
+   "at": "2026-12-27T06:29:24+00:00"
+  },
+  {
+   "phase": "panel",
+   "t": 1798356667.470831,
+   "at": "2026-12-27T07:31:07+00:00"
+  },
+  {
+   "phase": "panel",
+   "t": 1798356885.718062,
+   "at": "2026-12-27T07:34:45+00:00"
+  },
+  {
+   "phase": "panel",
+   "t": 1798358862.162448,
+   "at": "2026-12-27T08:07:42+00:00"
+  },
+  {
+   "phase": "panel",
+   "t": 1798359103.574297,
+   "at": "2026-12-27T08:11:43+00:00"
+  },
+  {
+   "phase": "caption",
+   "t": 1798359186.941413,
+   "at": "2026-12-27T08:13:06+00:00"
+  },
+  {
+   "phase": "caption",
+   "t": 1798359444.425505,
+   "at": "2026-12-27T08:17:24+00:00"
+  },
+  {
+   "phase": "caption",
+   "t": 1798359534.081307,
+   "at": "2026-12-27T08:18:54+00:00"
+  },
+  {
+   "phase": "caption",
+   "t": 1798359796.699645,
+   "at": "2026-12-27T08:23:16+00:00"
+  },
+  {
+   "phase": "caption",
+   "t": 1798359920.157904,
+   "at": "2026-12-27T08:25:20+00:00"
+  },
+  {
+   "phase": "caption",
+   "t": 1798360112.918782,
+   "at": "2026-12-27T08:28:32+00:00"
+  },
+  {
+   "phase": "caption",
+   "t": 1798360222.850767,
+   "at": "2026-12-27T08:30:22+00:00"
+  },
+  {
+   "phase": "deliver",
+   "t": 1798360229.062787,
+   "at": "2026-12-27T08:30:29+00:00"
+  },
+  {
+   "phase": "retro",
+   "t": 1798360499.052806,
+   "at": "2026-12-27T08:34:59+00:00"
+  }
+ ],
+ "run_id": "2026-12-26",
+ "session": "930d7c3c-5e52-5a06-9991-0626346ea1f9",
+ "remote_session": "session_0169DKhiikUtj5hVA7cit6ZN",
+ "generated_at": "2026-12-27T08:35:38+00:00",
+ "line": "The calls in this run's transcripts cost $81.85 up to this report, $14.24 in the main loop and $67.61 in subagents. Claude Code's own compaction and permission calls are not in them and are counted in the session total. Costliest phases were panel at $15.66, gate0 at $14.28, caption at $10.11. The main context peaked at 302K tokens with 1 compaction."
+}

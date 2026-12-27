@@ -1,0 +1,32 @@
+{
+ "gate": "0C",
+ "mode": "pre",
+ "round": 2,
+ "ship": true,
+ "fixes": [
+  {
+   "where": "S4 screen direction (b17 to b21) against S1 and S6",
+   "fix": "In S1 and S6 the card and Dotty sit left of the divider and the box sits right (x620 to 980). S4 flips that: the box panel is at x60 to 520, the divider slides in from the left, and the odometer, award card and stamp are on the right. The company's side swaps sides mid-film and swaps back in the button. Mirror S4 to match: the divider slides in from the right, the box rises in the right panel, and the odometer, NO PATIENTS ENROLLED, the award card row, the question stamp and the console port move into the left half."
+  },
+  {
+   "where": "b16 odometer stop",
+   "fix": "The housing jolt with the wheel locked landed. Also spec the stop as a hard snap from blur straight to a locked 0, with no deceleration frames. A slowing wheel passes a readable 9 or 1 cell on its way to 0."
+  },
+  {
+   "where": "b16 to b17 silence after the ding (round 1 fix not on the board)",
+   "fix": "Line 7 and b17 still start at 31.65, about 0.59 s after the beat onset, and the plate stamp and the ding sit inside that window. Don't leave this to the conform. Put a 0.6 s pause after line 6 in the synth, and anchor b17 and line 7 to at least ding + 0.6 s. Then the bed's zero, which runs to ding + 0.85, sits on real silence."
+  },
+  {
+   "where": "b18 to b19 dead hold (round 1 fix landed late)",
+   "fix": "The clank beat (key 26) sits on 'dashboard' at 37.95, only 0.45 s before b20, so 33.9 to 37.95 is still a 4 s hold with one card swing. Re-anchor key 26 to 'biometric data' (about 35.8) to split the hold in two."
+  },
+  {
+   "where": "b3 plant timing",
+   "fix": "On 'Carolina' the lean and glow land at about 4.5 s real. Anchor b3 on 'preliminary' instead (about 3 s), so the promise is planted near 3 s and the push carries on through 'So what is Alaska buying?'"
+  },
+  {
+   "where": "S5 ribbon far end (b22, b24)",
+   "fix": "The far end reuses a hollow pale aqua ring, the same mark as the +2 connectivity communities. That ties c9 to Ketchikan's two outlying communities, and nothing draws 'until the next appointment'. Make the far end a second visit dot (the next appointment). The pulse then trails off short of that dot, which draws the spoken half while it is said."
+  }
+ ]
+}

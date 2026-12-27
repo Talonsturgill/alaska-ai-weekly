@@ -1,0 +1,67 @@
+{
+  "total": 44.04,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "About two hundred forty-five thousand dollars, preliminary, to OpiAID, a North Carolina tech company.",
+      "start": 0.0,
+      "end": 6.2
+    },
+    {
+      "idx": 1,
+      "text": "So what's it for?",
+      "start": 6.82,
+      "end": 7.64
+    },
+    {
+      "idx": 2,
+      "text": "A planning award.",
+      "start": 8.42,
+      "end": 9.14
+    },
+    {
+      "idx": 3,
+      "text": "OpiAID proposes to plan with Ketchikan Indian Community, a tribal government.",
+      "start": 9.86,
+      "end": 14.28
+    },
+    {
+      "idx": 4,
+      "text": "Planning includes a readiness assessment and listening sessions with people in recovery.",
+      "start": 15.08,
+      "end": 19.3
+    },
+    {
+      "idx": 5,
+      "text": "And connectivity tests in Ketchikan and two outlying communities.",
+      "start": 19.3,
+      "end": 23.54
+    },
+    {
+      "idx": 6,
+      "text": "No patients are enrolled.",
+      "start": 24.42,
+      "end": 25.7
+    },
+    {
+      "idx": 7,
+      "text": "In twenty twenty-five, OpiAID's CEO described a watch feeding a clinician dashboard, but the state file names no device.",
+      "start": 25.7,
+      "end": 34.3
+    },
+    {
+      "idx": 8,
+      "text": "The proposal says clinicians often have little information until the next appointment.",
+      "start": 35.38,
+      "end": 39.58
+    },
+    {
+      "idx": 9,
+      "text": "So this award is for the asking. Not the watch.",
+      "start": 40.42,
+      "end": 44.04
+    }
+  ]
+}

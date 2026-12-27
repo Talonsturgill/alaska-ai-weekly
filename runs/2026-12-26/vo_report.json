@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 0,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.985,
+    "heard": "About $245,000, preliminary, to OPAID, a North Carolina tech company. So what's it for? A planning award. OPAID proposes to plan with Ketchikan Indian community, a tribal government. Planning includes a readiness assessment and listening sessions with people in recovery, and connectivity tests in Ketchikan and two outlying communities. No patients are enrolled. In 2025, OPAID's CEO described a watch feeding a clinician dashboard, but the state file names no device. The proposal says clinicians often have little information until the next appointment. So this award is for the asking. Not the watch.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.03,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 8.41,
+        "voiced_frac": 0.55,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 44.48,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 44.48,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 3 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (1 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 12,
+    "seconds": 9.1,
+    "runtime_s": 44.04,
+    "share": 0.2066,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.08
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.985,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.985,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.985,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

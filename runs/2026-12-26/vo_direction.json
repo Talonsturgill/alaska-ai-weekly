@@ -1,0 +1,115 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: warm, quietly hopeful about a careful method (valence hopeful, the method not the device), never celebratory and never sour. People are spoken of plainly and respectfully, the tribe played straight, no wit at anyone's expense. Pace: the generated brisk runtime-anchored paragraph for forty-three seconds, verbatim. Rests: exactly two inline [short pause] tags. The one after 'No patients are enrolled.' at the end of row 6 is the one long rest of the read (row 7 must start at least 0.6 s after the ding on 'enrolled'). The second sits inside row 9 between 'the asking.' and 'Not the watch.' (about 0.3 s). No other pauses added, 11 sentences. Row 7's comma before 'but the state file names no device' is a turn in the voice, not a full stop. OpiAID is said OH-pee-aid, one word, carried in the pronunciations map, never in the transcript.",
+ "pronunciations": {
+  "OpiAID": "OH-pee-aid, one word, never spelled out"
+ },
+ "style_prompt": "Style: warm, natural and conversational, quietly hopeful about a careful plan, never celebratory and never sour. Open with a bright, forward lean on the dollar figure, ask the question honestly, then answer it with a small lift. Walk the planning list warmly and plainly. Say the line about no patients enrolled simply and gently, then take the marked short pause after it, the one long rest of the read. Give the comma before the state file naming no device a turn in the voice, a lift, not a stop. Keep the proposal line grounded. Close warm and direct, holding the marked short pause before the last three words. Speak of people plainly and with respect; any half-smile belongs only to the watch.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line (thousand, for, planning, with, listening, connectivity, No, device, little, asking); let numbers land.",
+ "lines": [
+  {
+   "idx": 0,
+   "text": "About two hundred forty-five thousand dollars, preliminary, to OpiAID, a North Carolina tech company.",
+   "intent": "hook",
+   "emphasis": "thousand",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The number is the hook; a bright forward lean lands it cleanly, with 'preliminary' tucked in as an even aside."
+  },
+  {
+   "idx": 1,
+   "text": "So what's it for?",
+   "intent": "hook",
+   "emphasis": "for",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The open question the button answers; a genuine, slightly softer curiosity so it reads as a question, not a jab."
+  },
+  {
+   "idx": 2,
+   "text": "A planning award.",
+   "intent": "reveal",
+   "emphasis": "planning",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The short answer gets a small hopeful lift, setting the method as the subject of the film."
+  },
+  {
+   "idx": 3,
+   "text": "OpiAID proposes to plan with Ketchikan Indian Community, a tribal government.",
+   "intent": "setup",
+   "emphasis": "with",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Even and respectful; leaning on 'with' frames the tribe as the partner in the plan, played straight."
+  },
+  {
+   "idx": 4,
+   "text": "Planning includes a readiness assessment and listening sessions with people in recovery.",
+   "intent": "setup",
+   "emphasis": "listening",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The method itself, the hopeful core; a warm brisk walk through the list keeps motion, person-first."
+  },
+  {
+   "idx": 5,
+   "text": "And connectivity tests in Ketchikan and two outlying communities.",
+   "intent": "setup",
+   "emphasis": "connectivity",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "A settle after the list; the Alaska picture of distance and signal, said plainly."
+  },
+  {
+   "idx": 6,
+   "text": "No patients are enrolled. [short pause]",
+   "intent": "stakes",
+   "emphasis": "No",
+   "energy": 2,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "The proof fact, grounded and gentle; the trailing pause is the one long rest so the ding and silent bed breathe before row 7."
+  },
+  {
+   "idx": 7,
+   "text": "In twenty twenty-five, OpiAID's CEO described a watch feeding a clinician dashboard, but the state file names no device.",
+   "intent": "reveal",
+   "emphasis": "device",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The turn; the energy jumps from the hush, the year lands cleanly, and the comma turns in the voice into the plain fact."
+  },
+  {
+   "idx": 8,
+   "text": "The proposal says clinicians often have little information until the next appointment.",
+   "intent": "stakes",
+   "emphasis": "little",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The real problem the plan asks about, attributed and warm, a settle after the turn."
+  },
+  {
+   "idx": 9,
+   "text": "So this award is for the asking. [short pause] Not the watch.",
+   "intent": "button",
+   "emphasis": "asking",
+   "energy": 3,
+   "tags": [
+    "[short pause]"
+   ],
+   "pause_before": false,
+   "why": "Answers row 1 with the same act; warm and direct, the hold lets Dotty fold on 'asking' before the box salutes on 'watch'."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty. Neutral American accent, light and natural, not announcer-y.\n### DIRECTOR'S NOTES\nStyle: warm, natural and conversational, quietly hopeful about a careful plan, never celebratory and never sour. Open with a bright, forward lean on the dollar figure, ask the question honestly, then answer it with a small lift. Walk the planning list warmly and plainly. Say the line about no patients enrolled simply and gently, then take the marked short pause after it, the one long rest of the read. Give the comma before the state file naming no device a turn in the voice, a lift, not a stop. Keep the proposal line grounded. Close warm and direct, holding the marked short pause before the last three words. Speak of people plainly and with respect; any half-smile belongs only to the watch.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line (thousand, for, planning, with, listening, connectivity, No, device, little, asking); let numbers land.\nTranscript:\nAbout two hundred forty-five thousand dollars, preliminary, to OpiAID, a North Carolina tech company.\nSo what's it for?\nA planning award.\nOpiAID proposes to plan with Ketchikan Indian Community, a tribal government.\nPlanning includes a readiness assessment and listening sessions with people in recovery.\nAnd connectivity tests in Ketchikan and two outlying communities.\nNo patients are enrolled. [short pause]\nIn twenty twenty-five, OpiAID's CEO described a watch feeding a clinician dashboard, but the state file names no device.\nThe proposal says clinicians often have little information until the next appointment.\nSo this award is for the asking. [short pause] Not the watch."
+}

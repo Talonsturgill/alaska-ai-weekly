@@ -1,0 +1,27 @@
+{
+ "gate": "0B",
+ "round": 2,
+ "ship": true,
+ "fixes": [
+  {
+   "where": "S4 b15",
+   "fix": "Cut 'runs in off the map edge'. S4 must contain no map at all, because the box joins this frame at b17 and the camera trucks across it. The dashed line enters from the left frame edge over plain sage console ground and plugs into the port. Not a single map pixel, channel colour or ring goes in the console world."
+  },
+  {
+   "where": "b2 and b17 beat text",
+   "fix": "Replace 'its own cool grey COMPANY SAYS panel' with 'its own plain cool grey panel, no words on it'. hook.frame1 already says wordless, but the beat text names the panel, and a renderer can print that name as a label. 'COMPANY SAYS' on its own isn't a claims on_screen string. The only words the panel ever carries are the c15 card and its 2025 tag at b18."
+  },
+  {
+   "where": "S4 b19 to b20",
+   "fix": "Make the blank device line read muted. At b19 the claim card's arrow aims across the divider at the award card's blank line and bounces off. At b20 the question stamp thunks at that exact aim point. Without this a viewer sees a '?' beside an unlabeled line, and 'names no device' is lost."
+  },
+  {
+   "where": "S5 b22 to b24",
+   "fix": "S5 repeats b14's picture, a line across map water with a pulse that never arrives, so silent-first it adds nothing. Make the ribbon read c9's second half. Run it from a visit dot at the pin to a second visit dot at the far end. Between them sit evenly ruled tick marks that stay hollow and grey as the c9 card pops on. At b24 the pulse leaves the first dot and fades before the first tick, not near the far end. Now the shot reads 'nothing arrives between visits', not 'the signal fails again'."
+  },
+  {
+   "where": "S6 b25 to b26 and audio_arc",
+   "fix": "Land the fold (b25) on 'asking'. Put the 0.3 s hold in audio_arc as an explicit bed or VO gap before 'Not the watch' (only the period implies it now). Land the box's salute (b26) on 'watch'. After that, keep motion to the last frame: the rain thins and the pale window break opens through tail_s, so the 4.8 s estimated hold isn't one fold over a static frame."
+  }
+ ]
+}

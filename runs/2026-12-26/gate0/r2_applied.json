@@ -1,0 +1,35 @@
+{
+ "round_applied": 2,
+ "note": "0B, 0C, 0D round 2 all ship:true, every named fix applied, no third read, no gate0_open.json notes (none were ship:false).",
+ "vo_changed (0F r1, all four fixes verbatim)": {
+  "1": "So what is the award for?",
+  "4": "...and designing a care model with local clinicians.",
+  "5": "And connectivity tests in Ketchikan and two outlying communities.",
+  "10": "So this award is for the asking. Not the watch."
+ },
+ "caption_split_after": [
+  "readiness assessment,",
+  "far from care,"
+ ],
+ "0E_reread": "owed after the trim, see trim entry",
+ "decisions": [
+  "S4 mirrored (0C): the company keeps the right side in S1, S4 and S6. Divider slides in from the right, box panel x560 to 1020, odometer, award card, question stamp and console port in the left half.",
+  "0D's S4 c15 card coordinates (x80 to 500 y1150 to 1300, under the box panel) conflict with the board's b18 gag (card pinned over the box's eyes, 0B r1) and with the mirror. Taken: card at the panel top on the right x580 to 1000 y640 to 790, two rows, caps >= 34 px, 2025 tag x920 to 1000 y600 to 640 at its top-right edge; box panel y620 to 1120 per 0D. 0D's aims (coordinates exist, caps floor, clear of the caption top) all hold.",
+  "0B b19/b20 (keys 26, 19): the award card now slides in on 'biometric' (key 26, which 0C re-anchored there), so the claim's arrow aims at its blank device line and bounces off the divider, and the question stamp (key 19, line 8) thunks on that exact aim point. The award card plate moved from key 19 to key 26.",
+  "S5 far end is a second cream visit dot (0B and 0C agree); the pulse fades before the first hollow grey tick (0B's stricter reading, also short of the dot per 0C). Aqua is now licensed only to the pulse and the S3 rings.",
+  "Odometer stop (0C): hard snap from blur to a locked 0, no deceleration frames, housing jolt kept.",
+  "Silence after the ding (0C): audio_arc.vo_gaps line 6 after 'enrolled.' 0.6 s, carried into the vo-director brief as a [short pause]; conform must confirm line 7 start >= ding + 0.6 s.",
+  "S6 (0B): fold anchored on 'asking', salute on 'watch', 0.3 s vo_gap plus bed nodes before 'Not the watch', rain thins and the window break opens through tail_s.",
+  "Plant (0C): key 4 on 'preliminary'. Two new beats fill the gaps it opened: key 28 on 'Carolina' (box bumps the divider, it holds, creak; sets up key 26), key 29 on 'appointment.' (second visit dot lands, tick).",
+  "0D: rings south-west of the pin over Clarence Strait and Dixon Entrance by point-in-water test (about x330 y760, x400 y1100), rim to neutral pearl #F2F5F1, figure-ground text fixed plus 1.5 px ink #22302C outline on cedar, S6 stated. art_direction.json rev 3."
+ ],
+ "trim_after_0F_r1 (coordinator, length)": {
+  "why": "120 words, 49.3 s predicted, outside 99 to 110 words and 40 to 45 s",
+  "now": "108 words, 10 rows, 11 sentences, 44.5 s predicted",
+  "row7": "old rows 7+8 merged: In twenty twenty-five, OpiAID's CEO described a watch feeding a clinician dashboard, but the state file names no device.",
+  "row8": "The proposal says clinicians often know little until the next appointment. (far-from-care half cut; c9 card string unchanged)",
+  "row9": "the button",
+  "board": "keys 19/20 moved to line 7 ('but','device'), key 26 on 'feeding', S5 keys on line 8 (key 22 card on 'proposal'), S6 keys on line 9; caption_split_after now only 'readiness assessment,'",
+  "0E": "re-read owed (the reason line changed), brief gate0-0E-editor-3.md"
+ }
+}

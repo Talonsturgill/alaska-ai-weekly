@@ -1,0 +1,22 @@
+$245,477 for preliminary planning in Ketchikan. No patients are enrolled.
+This award is for questions, not a device. Health tech in rural Alaska should have to earn its place this way.
+
+On December 22nd the Alaska Department of Health notified OpiAID of this preliminary planning award. OpiAID is a North Carolina tech company, and it calls the project NORTH.
+
+OpiAID proposes to plan the work with Ketchikan Indian Community, a tribal government.
+
+The question is whether wearable devices and remote monitoring could help clinicians in Southeast Alaska follow how patients in treatment for opioid and other substance use disorders are doing between visits. The proposal says many rural patients live far from care. It says clinicians often have little information until the next appointment.
+
+In 2025 OpiAID's CEO described the company's product as a Samsung Galaxy Watch that sends biometric data to a decision support dashboard for clinicians. He also said the watches aren't designed to predict an overdose. The state file names no device.
+
+The planning includes four tasks.
+A community readiness assessment.
+Listening sessions with people in recovery.
+A care model designed with local clinicians.
+Connectivity testing in Ketchikan and two outlying communities.
+
+None of that is hardware, and none of it enrolls a patient. If the answer turns out to be no, that should count as a result.
+
+If you've run remote care in rural Alaska, what did you have to learn about signal and trust before any tool was worth discussing?
+
+#DigitalHealth #Alaska #RuralHealth #RemotePatientMonitoring #SubstanceUseDisorder

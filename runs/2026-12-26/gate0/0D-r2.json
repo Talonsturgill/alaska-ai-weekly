@@ -1,0 +1,27 @@
+{
+ "gate": "0D",
+ "round": 2,
+ "ship": true,
+ "fixes": [
+  {
+   "where": "composition.safe_area S3 rings + casting.supporting (akgeo rings)",
+   "fix": "The ring positions x760 y760 and x900 y640 sit north-east of the pin at x560 y880. On a north-up Southeast crop that is Revillagigedo, Behm Canal and the Misty Fjords mainland, which is land, and so is the binding c13 never-on-land rule. Drop the fixed pixels. Place both rings with an akProject point-in-water test, south-west of the pin over Clarence Strait and Dixon Entrance (about x330 y760 and x400 y1100, inside x120 to 980 y560 to 1250), at least 60 px from any coastline. Have geo_check assert both are water."
+  },
+  {
+   "where": "light.executors.rim + accent_registry",
+   "fix": "The rim is #C8F1EA, the same pale aqua the registry licenses only to the never-resolving pulse and the hollow rings. That would put the pulse color on Dotty, the WatchBox foil, the pin and the bezel in every shot. Change RimLight to neutral pearl #F2F5F1, w 2, on the same edges, so aqua means only the signal that never arrives. The r1 note asked for #C8F1EA, and that note was wrong."
+  },
+  {
+   "where": "light.key_fill_rim FIGURE-GROUND",
+   "fix": "The stale text reads 'dark cedar and the channel teal'. Replace it with 'weathered cedar #7A5C44 and slate water #3E5A55'. Keep a 1.5 px ink #22302C outline on Dotty whenever she sits on the cedar, because cream on the lighter cedar loses edge contrast at thumbnail size."
+  },
+  {
+   "where": "composition.safe_area S4 two-up",
+   "fix": "Add the c15 card and its 2025 tag, which have no coordinates yet. Place the c15 ClaimChip at x80 to 500 y1150 to 1300 (two rows, caps at least 34 px) under the box panel. Pull the box panel to y620 to 1120 so the card clears the panel and the 1336 caption top. Put the 2025 tag glyph at x420 to 500 y1110 to 1150, touching the card's top-right edge. The b26 arrow bounces off the divider at x540 y1000."
+  },
+  {
+   "where": "composition.safe_area S6",
+   "fix": "State S6 explicitly. Place the PLANNING AWARD stamp plate x120 to 560 y780 to 900 (caps at least 48 px), the c4 card face x120 to 520 y920 to 1100 beneath it, and the box salute inside x620 to 980 y700 to 1180. Put the window break #F3F6EC at y420 to 560 so it lands inside the 1:1 crop."
+  }
+ ]
+}

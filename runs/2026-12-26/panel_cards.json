@@ -1,0 +1,332 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.3,
+    "reason": "filmstrip_a_cream_award_card_with_a_spruce_ink_1.jpg: frame 0.2s opens on the title, the $245,477 card and an EMPTY right panel. The WatchBox only pops in at 1.16s (sfx_hits), so the first second has no character in it. From f002.1.jpg on, the hook works: the number comes first, there is a character, and filmstrip_action_the_watchbox_3.jpg shows a hard lean and the cut-in. The 'Not the watch.' ending pays off the title. Same score as round 1."
+   },
+   "Illustration craft & detail": {
+    "score": 7.5,
+    "reason": "The WatchBox has good form shading, a rim on the foil band and a contact shadow (f002.1.jpg, f031.2.jpg). The brass odometer and console carry material cues: screws, knobs, vents (f027.1.jpg). Dotty is a gradient page with a curl and a paperclip. The map is flat green fill with a soft vignette and no edge shading (f010.4.jpg, f022.9.jpg). Dotty's legs and arms are thin stick lines, so her finish sits a step below the box's. Even but not lush."
+   },
+   "Motion & animation craft": {
+    "score": 7.0,
+    "reason": "filmstrip_a_cedar_black_map_pin_with_a_cream_h_9.jpg: the pin drops with a real squash (frame 3) and an expanding ring. filmstrip_a_salmonberry_orange_rubber_stamp_6.jpg: the stamp winds up and lifts on an arc. filmstrip_action_dotty_s_page_12.jpg: eyes open and blink and the pencil arm swings. filmstrip_the_watchbox_28.jpg: arm raise and settle. Against that: in filmstrip_action_dotty_back_on_the_rain_window_desk_27.jpg Dotty is missing in frame 1 and the award folder pops in by frame 2, which reads as a swap rather than a performed fold. The claim-card beat filmstrip_an_ink_outlined_claim_card_with_a_se_19.jpg measures only 8.4% and the pulse beat 8.6% (motion.json). Up 0.1: the film moved (S1 lean and press, S2 splash and pin squash)."
+   },
+   "Composition & staging": {
+    "score": 6.9,
+    "reason": "Strong hierarchy on the desk and console shots (f027.1.jpg, f031.2.jpg). Flaws: in f006.2.jpg the divider rod runs up through the title between IN and THE. In f022.9.jpg and f023.9.jpg Dotty's small page covers the Ketchikan pin, and the bottom 30% of the frame is empty water. In f035.4.jpg the lower 35% is dead below the caption and the pin head covers Dotty's feet. In f039.6.jpg the label plate cuts off Dotty's right side. In f047.9.jpg and f056.3.jpg a large oval light-pool edge is plainly visible behind the credits band."
+   },
+   "Color & grade": {
+    "score": 7.8,
+    "reason": "A warm amber rain window against slate-teal map water and a sage console: a fresh, story-fit world that isn't default blue. Grade and vignette are cohesive (contact_square.jpg). The soft pools work in S5 but show a hard-ish oval in the credits (f047.9.jpg)."
+   },
+   "Typography & captions": {
+    "score": 7.3,
+    "reason": "Mono captions are legible at phone size and track cues (caption_cues.json, 16 cues). The title now has real word spacing (f002.1.jpg). The caption plate sits at a fixed y and the type is static. In f039.6.jpg the plate 'PROPOSAL SAYS \u00b7 / FAR FROM CARE \u00b7 / LITTLE INFO TILL NEXT VISIT' leaves dangling separators at two line ends. In f009.4.jpg the divider rod runs into the top edge of the caption plate. Down 0.1."
+   },
+   "Sound design & mix": {
+    "score": 7.0,
+    "reason": "audio_report.json: I -13.89, TP -3.29, speech priority passes at an 18 dB margin, 28 SFX hits in hero, standard and texture tiers, plus air and rain ambience. One gap at 6.2s reads -50.4 dBFS, close to dead air. VO gaps and music are locked this round."
+   },
+   "VO\u2013illustration sync & entertainment": {
+    "score": 7.3,
+    "reason": "Beats land on the words: the stamp on 'planning award' (8.43s), the pin on 'Ketchikan', row boxes light per task (f018.8.jpg), the 0 locks on 'No patients' (25.36s). Watchable and wry, but the map middle (19 to 24s, f023.9.jpg, with no caption during the 0.88s gap) sags."
+   },
+   "Accuracy & sourcing": {
+    "score": 8.5,
+    "reason": "On screen it is $245,477 with OPIAID \u00b7 PRELIMINARY (c4), and $247,000 never appears. PLANNING AWARD (c6), PARTNER \u00b7 KETCHIKAN INDIAN COMMUNITY (c7), NO PATIENTS ENROLLED (c14), and COMPANY SAYS WATCH TO CLINICIAN DASHBOARD with a separate 2025 tag (c15, attributed). The device line is blank and 'state file names no device' is said. There is no KETCHIKAN on the claim card. The credits list all three sources. The product rests on WHQR alone, and the film labels it as such."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 8.2,
+    "reason": "The tribe is named in full as 'a tribal government' with no implied endorsement (f014.6.jpg). Person-first 'people in recovery'. No patient figures. The humor stays on the box and the page. The Southeast map reads true. One ring for an outlying community sits at the tip off Revillagigedo, which is vague but plausible (f023.9.jpg)."
+   },
+   "Writing & post quality": {
+    "score": 8.2,
+    "reason": "vo_script.txt is tight, plain and number-first, with no banned words, straight quotes and no dashes. The closing turn 'So this award is for the asking. Not the watch.' is even-handed. Post copy is not in this pack."
+   }
+  },
+  "weighted_total": 7.48,
+  "concrete_defects": [
+   {
+    "axis": "Composition & staging",
+    "where": "f006.2.jpg t=6.2s",
+    "defect": "The divider rod rises through the title and cuts between IN and THE.",
+    "fix": "Cap the rod's top below the title baseline, about y=640, or put the title on a layer above the rod."
+   },
+   {
+    "axis": "Composition & staging",
+    "where": "f022.9.jpg / f023.9.jpg t=22.9-23.9s",
+    "defect": "Dotty's page covers the Ketchikan pin it is meant to sit beside, and the bottom 30% of the frame is empty water.",
+    "fix": "Offset the page left of the pin and move the map and rings down about 250px so the outlying-community rings fill the lower third."
+   },
+   {
+    "axis": "Composition & staging",
+    "where": "f039.6.jpg t=39.6s",
+    "defect": "The PROPOSAL SAYS plate overlaps and cuts off Dotty's right side.",
+    "fix": "Move the plate right and up, or slide Dotty about 60px left, so the page silhouette stays whole."
+   },
+   {
+    "axis": "Composition & staging",
+    "where": "f035.4.jpg t=35.4s",
+    "defect": "The lower 35% of the frame is dead under the caption, and the pin head covers Dotty's feet.",
+    "fix": "Lower the map so the ribbon start enters the lower third, and let Dotty stand behind the pin rather than on it."
+   },
+   {
+    "axis": "Motion & animation craft",
+    "where": "filmstrip_action_dotty_back_on_the_rain_window_desk_27.jpg 42.08-43.71s",
+    "defect": "Dotty is absent at the beat start and the closed award folder pops in, so the 'folds herself shut' action is not performed on screen.",
+    "fix": "Keep Dotty in frame at 42.0s and animate a 6 to 8 frame fold, page closing on its spine with a squash, into the folder state."
+   },
+   {
+    "axis": "Typography & captions",
+    "where": "f039.6.jpg t=39.6s",
+    "defect": "The label wraps with trailing '\u00b7' separators at two line ends.",
+    "fix": "When the label wraps, drop any separator that falls at a line end."
+   },
+   {
+    "axis": "Color & grade",
+    "where": "f047.9.jpg / f056.3.jpg credits",
+    "defect": "A large oval light pool shows a visible edge behind the credits band.",
+    "fix": "Feather the credits-scene radial pool, or fade it out under the credits dim."
+   },
+   {
+    "axis": "Typography & captions",
+    "where": "f009.4.jpg t=9.4s",
+    "defect": "The divider rod bottom runs into the top border of the caption plate.",
+    "fix": "End the rod above y=1320 in shot 1 framings."
+   },
+   {
+    "axis": "Sound design & mix",
+    "where": "audio_report.json gap at 6.2s",
+    "defect": "The 0.62s gap measures -50.4 dBFS, close to dead air, after the creak.",
+    "fix": "Let the rain ambience swell or the creak tail ring through 6.2 to 6.8s."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.8,
+    "reason": "f002.1 and filmstrip_a_cream_award_card_with_a_spruce_ink_1: the number ($245,477 card) and a character sealed in its box are on screen from frame 0 under the title, and the stamp SFX hits at 0.01s. filmstrip_action_the_watchbox_3 and filmstrip_the_watchbox_4: the box leans and strains toward the card inside the first 5s, which is a real pattern interrupt. 'So what's it for?' at 6.82s re-hooks. Docked because the open holds a static title lockup for the first ~1.5s, with a 1.0s VO gap at 1.9s (audio_report), and the ending (filmstrip_the_watchbox_28) settles rather than loops. Roughly level with the 8.2 anchor's road-edge open, a touch slower in its first second."
+   },
+   "Illustration craft & detail": {
+    "score": 8.1,
+    "reason": "f002.1, f009.4, f043.8: the rain-window desk has layered planes (misted mountains, rain streaks, window frame, cedar desk with plank lines, mug with contact shadow and steam, pencil with a cast shadow). The WatchBox has a rim highlight on its left edge, a shaded lid, a foil band and a soft floor shadow. Dotty's page has a warm gradient, a curled corner and a paperclip, so the characters are at finish parity with the props. f027.1 and f031.2: the console has brass with rivets, faders, jacks and cable swags. Better finished than the f004.8 anchor (8). Held below 8.5 because the map land in f010.4, f014.6 and f035.4 is a near-flat green fill with no rim or AO along the coast, the WatchBox arms are flat unshaded strokes, and the console's lower panel in f027.1 is a large plain area."
+   },
+   "Motion & animation craft": {
+    "score": 7.6,
+    "reason": "motion.json and the strips: real character acting throughout. The box leans, tilts and bumps (filmstrip_the_watchbox_4, 48.0%). Its brows and eyes change from beat to beat (filmstrip_action_the_watchbox_22, 53.5%). Dotty lands with a splash ring (filmstrip_action_the_camera_8) and folds herself shut (filmstrip_action_dotty_back_on_the_rain_window_desk_27). There is a stamp wind-up arc (filmstrip_a_salmonberry_orange_rubber_stamp_6), an amber vent sweep and a tape-smoothing arm (filmstrip_the_watchbox_28). That is more performance than the 7.5 anchor's camera-only roll. Docked for three thin beats. Map pin beat 9 changes 2.9%. Pale aqua pulse beat 25 changes 8.6%, and in its strip the pulse is barely readable: the change is mostly camera drift, with Dotty held on the ribbon without visible breath. Claim card beat 19 changes 8.4%, with the box near-still."
+   },
+   "Composition & staging": {
+    "score": 7.3,
+    "reason": "Hero hierarchy is clear in f027.1, f031.2 and f043.8 (counter left, box right, divider between). Concrete flaws: (1) in f006.2 and the last frame of filmstrip_action_the_watchbox_3, the divider rod runs up through the title and cuts the 'T' of THE; (2) in f009.4 the award card's bottom edge overlaps the top of Dotty's head; (3) in f039.6 the PROPOSAL SAYS plate covers Dotty's right side; (4) in f022.9 and f023.9 the page sits over the Ketchikan pin head, and the top ~25% of the frame is empty water. Below the f073.2 anchor's clean two-column read (8)."
+   },
+   "Color & grade": {
+    "score": 8.2,
+    "reason": "f002.1 and f043.8: a warm amber-to-sage rain-window gradient with soft light pools. f010.4 and f018.8: a spruce chalkboard-map world with a vignette. f027.1: a sage clinician console. Salmonberry orange accents (PLANNING AWARD, row boxes, odometer jack) tie the three worlds together. It isn't blue by default, it suits a quiet rainy Ketchikan desk, and the grade is cohesive with vignette and haze. On par with the 8.2 anchor."
+   },
+   "Typography & captions": {
+    "score": 7.6,
+    "reason": "caption_cues.json has 16 cues and they match vo_script.txt word for word. The JetBrains caption plate is legible at phone size in every still. The Fraunces italic 'Ketchikan' label (f010.4) and the mono plates are used with intent. Docked because the f039.6 plate wraps with dangling trailing separators ('PROPOSAL SAYS \u00b7' / 'FAR FROM CARE \u00b7'), the title is a heavy outlined display serif that collides with the divider rod (f006.2), and the type is mostly static: plates drop in, with little kinetic treatment."
+   },
+   "Sound design & mix": {
+    "score": 7.3,
+    "reason": "audio_report.json: I -13.89 against a -14 target, TP -3.29, speech priority passes with an 18 dB margin, and music sits about 39 to 41 dB under the voice. 27 motivated SFX hits in hero, standard and texture tiers (stamp, pop, creak, clank, chime, whoosh). Rain and air ambience beds run under the VO gaps. The MacLeod 'Dreams Become Real' credit is on the card (f047.9). Above the 7.0 anchor for layering. Docked because the gap at 6.2s measures -50.4 dBFS, nearly dead in the hook. The locked gap share and music level were not scored."
+   },
+   "VO\u2013illustration sync & entertainment": {
+    "score": 7.9,
+    "reason": "Picture lands on the words: 'No patients are enrolled' with the locked 0 odometer (f027.1), 'names no device' with the blank DEVICE line and ? stamp (f031.2, filmstrip_a_cedar_black_question_mark_stamp_21), 'listening sessions' with row two lighting (f018.8), 'two outlying communities' with two rings (f023.9), 'until the next appointment' with the visit ribbon (f039.6), and 'Not the watch' with the box sealing itself (f043.8). The WatchBox's impatience is genuinely funny. Not quite gripping through shot 5's ribbon."
+   },
+   "Accuracy & sourcing": {
+    "score": 8.5,
+    "reason": "Every on-screen figure is the primary state-file $245,477 (c4), with PRELIMINARY on every card. The caption's 'About $245,000' follows c4's allowance, and $247,000 appears nowhere. PLANNING AWARD (c6), NO PATIENTS ENROLLED (c14), PARTNER \u00b7 KETCHIKAN INDIAN COMMUNITY (c7) and KETCHIKAN + 2 with the two communities unnamed (c13) are all on screen. The product claim is attributed: 'COMPANY SAYS' plus a 2025 tag (c15, f031.2). The c9 proposal rationale is attributed and gives the fair counterpoint. The credits list the three sources in sources.json. Docked because the product description rests on one company interview (c15 is labeled, not double-sourced), and the closing 'for the asking' can read as a snide 'free money' idiom rather than a neutral line."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 8.3,
+    "reason": "Ketchikan Indian Community is named in full as 'a tribal government' (f014.6, caption 13.58s), framed only as the partner OpiAID proposes to plan with, with no endorsement implied. There are no patient characters, the language is person-first ('people in recovery'), and the humor stays on the WatchBox and Dotty, per the claims.json cultural block. Southern Southeast map and rain-window desk read local. Slightly generic in that the map coastline is stylized and Ketchikan's placement can't be verified at this scale."
+   },
+   "Writing & post quality": {
+    "score": 7.8,
+    "reason": "vo_script.txt is tight, number-first and plain. 'So what's it for?' is an earned turn. No em dashes, no banned words, and 'can't' is not at issue. Docked for 'So this award is for the asking': 'for the asking' idiomatically means 'free to whoever asks', which undercuts the even-handed frame. The plate's informal 'TILL' is a minor slip. Post copy was not in the pack I was given."
+   }
+  },
+  "weighted_total": 7.86,
+  "concrete_defects": [
+   {
+    "axis": "Composition & staging",
+    "where": "f006.2 (6.2s); filmstrip_action_the_watchbox_3 last frame (~5.0s); f002.1 (rod top just under the title)",
+    "defect": "The divider rod's top end rises into the STILL IN THE BOX title and cuts through the 'T' of THE.",
+    "fix": "Cap the divider's top y below the title's bounding box (or z-order the title above the rod with a cream knockout stroke) for the whole of shot 1."
+   },
+   {
+    "axis": "Composition & staging",
+    "where": "f009.4 (9.4s)",
+    "defect": "The award card's bottom edge overlaps the top of Dotty's head and paperclip, crowding her face.",
+    "fix": "Drop Dotty about 60px, or raise and scale the award card so there's clear air between card and character."
+   },
+   {
+    "axis": "Composition & staging",
+    "where": "f039.6 (39.6s); filmstrip_the_pale_aqua_pulse_25",
+    "defect": "The PROPOSAL SAYS plate covers Dotty's right side and arm.",
+    "fix": "Move the plate to the empty water band lower right (around y 900 to 1100), clear of the character."
+   },
+   {
+    "axis": "Typography & captions",
+    "where": "f039.6 (39.6s)",
+    "defect": "The plate wraps with trailing separators at line ends ('PROPOSAL SAYS \u00b7', 'FAR FROM CARE \u00b7'), which reads as broken.",
+    "fix": "When a plate wraps, drop the middle-dot separators at line breaks (one phrase per line, no trailing \u00b7)."
+   },
+   {
+    "axis": "Composition & staging",
+    "where": "f022.9 and f023.9 (22.9s to 23.9s)",
+    "defect": "The page card sits over the Ketchikan pin head, and the top quarter of the frame is empty water.",
+    "fix": "Offset the page card left of the pin and frame the pull-back about 200px higher so the map fills the upper band."
+   },
+   {
+    "axis": "Motion & animation craft",
+    "where": "filmstrip_the_pale_aqua_pulse_25 (37.4s to 37.7s), filmstrip_the_second_visit_dot_at_the_ribbon_s_26",
+    "defect": "The named action (the pulse leaving the dot and fading) is barely visible, and Dotty is held on the ribbon with no breath or weight shift (8.6% and 9.7% change).",
+    "fix": "Make the pulse a larger, higher-contrast aqua ring travelling 2 to 3 tick marks, and give Dotty her idle breath cycle and a head turn following it."
+   },
+   {
+    "axis": "Motion & animation craft",
+    "where": "filmstrip_a_cedar_black_map_pin_with_a_cream_h_9 (11.8s to 12.0s)",
+    "defect": "Only 2.9% change across the window. The pin beat reads as a hold apart from the impact frames.",
+    "fix": "Add a post-landing settle wobble on the pin, plus a Dotty glance or lean toward it during the hold."
+   },
+   {
+    "axis": "Sound design & mix",
+    "where": "audio_report gap_beds at 6.2s (0.62s)",
+    "defect": "The gap measures -50.4 dBFS, nearly dead air inside the hook.",
+    "fix": "Lift the rain and air bed (or let the creak SFX tail ring) through the 6.2s gap to about -30 dBFS like the other gaps."
+   },
+   {
+    "axis": "Writing & post quality",
+    "where": "caption_cues 40.42s, vo_script line 10",
+    "defect": "'So this award is for the asking' can read as 'free money to whoever asks', which sours the even-handed frame.",
+    "fix": "Script is locked this round. Next run, use a neutral close ('So this award pays for the asking') or keep the line and clarify it in post copy."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": {
+    "score": 7.5,
+    "reason": "f002.1: frame 1 already has the title, the $245,477 RHTP card and a money caption, and the box character pops in at 1.16s (sfx_hits). filmstrip_a_cream_award_card_with_a_spruce_ink_1 (0.07-0.33s) changes only in grade and steam, so the first 0.3s is a still title plate. There is no object moving at frame 0. The 'So what's it for?' question at 6.82s and the 'Not the watch.' return to the box (filmstrip_the_watchbox_28) make it loop-friendly. The anchor 8.2 opened on a moving road roll; this one opens on a static plate."
+   },
+   "Illustration craft & detail": {
+    "score": 7.8,
+    "reason": "Above the anchor's plain flat crate. The WatchBox has a gradient body, a rim highlight down its left edge, a pewter band and a contact shadow (f002.1, f045.5). The desk has wood planks, cast shadows under the mug and pencil, and rain streaks with misted peaks in the window. The console has a brass odometer with screws and bezels (f027.1). Uneven in places. Dotty's arms and legs are thin unshaded stick lines while the props carry thick ink and form shading (f010.4, f035.4). The map land is a near-flat green fill. On the pull-back the cream pin head sticks out from behind Dotty's page as a stray half-disc (f022.9, f023.9)."
+   },
+   "Motion & animation craft": {
+    "score": 7.4,
+    "reason": "Real acting. In filmstrip_action_the_watchbox_3 the box leans and tilts with squash. filmstrip_a_salmonberry_orange_rubber_stamp_6 has a stamp wind-up. filmstrip_action_a_cedar_black_map_pin_with_a_cream_h_9 has expanding landing rings. filmstrip_action_the_watchbox_22 has a blink. filmstrip_the_watchbox_28 has an arm raise to smooth the tape. Dotty gestures through the plate beat, and the console vents sweep. Defects: (1) filmstrip_action_dotty_back_on_the_rain_window_desk_27 frame 1 (42.08s) has no Dotty at all, though filmstrip_action_the_second_visit_dot_at_the_ribbon_s_26 shows her standing at ~41.3s. Her folded cover then appears at about twice her body size by frame 2, which reads as a swap rather than a fold. (2) filmstrip_action_a_brass_name_plate_10 holds the map and plate nearly static for about 2s, with only Dotty's arm moving. No motion blur appears on any fast move."
+   },
+   "Composition & staging": {
+    "score": 7.3,
+    "reason": "The caption band sits at a consistent height and the hero reads in every frame. Flaws: the black divider pole crosses the 'THE' of the title (f006.2) and runs down into the caption plate's top edge (f009.4). The RHTP card is cropped off the left edge (f006.2). On the map frames the top ~40% is empty slate (f022.9, f023.9) and the lower half is empty (f035.4). The upper left of f039.6 is crowded: the pin, Dotty and the label plate overlap, and the plate covers her right arm. Below the anchor 8 for hierarchy, roughly equal on clarity."
+   },
+   "Color & grade": {
+    "score": 8.0,
+    "reason": "Three worlds that suit a quiet Ketchikan story: amber rain-window desk, spruce/teal map and sage console (contact_square.jpg). Not default blue. The finish is soft: vignettes, window light gradients and radial pools (f002.1, f031.2). Cohesive across cuts. On par with the anchor's 8.2, slightly less distinctive."
+   },
+   "Typography & captions": {
+    "score": 7.6,
+    "reason": "JetBrains Mono captions are large, high-contrast and legible muted. They are built from forced alignment, and the 16 cues in caption_cues.json match vo_script.txt. 'Ketchikan' is set in an italic serif on the map. The outlined serif title is now properly word-spaced (f002.1). Slips: the label in f039.6 ends lines with dangling ' \u00b7' separators ('PROPOSAL SAYS \u00b7', 'FAR FROM CARE \u00b7'). 'COMPANY SAYS WATCH TO CLINICIAN DASHBOARD' (f031.2) reads like a telegram. The type is mostly static plates. Under the anchor's 8.2."
+   },
+   "Sound design & mix": {
+    "score": 7.4,
+    "reason": "audio_report.json: I -13.89, TP -3.29, speech priority passes with an 18 dB margin, 30 tiered SFX hits tied to on-screen actions, and synthesized rain and air ambience. No dead-air gaps. Music credited. The gap at 6.2s measures -50.4 dBFS, almost silent beside a -28.5 median, so the bed drops out there. The gap at 1.9s sits only 1.9 dB under the voice. Layered beyond the anchor's 7.0, but the ambience is synthesized noise."
+   },
+   "VO\u2013illustration sync & entertainment": {
+    "score": 7.9,
+    "reason": "The picture rides the voice. The stamp lands on 'planning award' (8.43s). The pin drops on 'Ketchikan' (11.7s). Each checklist row lights as it is named (filmstrip_action_dotty_s_page_14). The 0 locks on 'No patients' (25.36s). The question stamp lands on 'no device' (32.22s). The ribbon stretches on 'until the next appointment' (f039.6). The box answers 'Not the watch.' The WatchBox gives the piece a personality. Entertaining, not quite gripping."
+   },
+   "Accuracy & sourcing": {
+    "score": 8.6,
+    "reason": "Every on-screen figure comes from the primary state xlsx (claims.json c4, c6, c7, c13, c14): $245,477 with PRELIMINARY, PLANNING AWARD, partner framing, KETCHIKAN + 2, NO PATIENTS ENROLLED. The device description is attributed to the company with a 2025 tag (f031.2, c15). It rests on a single company-sourced interview, but it is labeled. ADN's $247,000 never appears. The honest turn is present: the proposal's stated need is given fairly at 35-40s. The closing 'Not the watch' is mildly interpretive but supported by 'the state file names no device'."
+   },
+   "Alaska authenticity & cultural respect": {
+    "score": 8.2,
+    "reason": "Ketchikan rain on the window, a Southeast map, and the tribe named in full as a partner OpiAID 'proposes to plan with' (f014.6). No endorsement implied, no people in recovery shown, person-first language ('people in recovery'), and the humor stays on the box. The VO says 'a tribal government' without 'federally recognized', which the claims.json cultural block uses as the model naming. I can't verify the island geography from the stills (geo_check owns it)."
+   },
+   "Writing & post quality": {
+    "score": 8.2,
+    "reason": "vo_script.txt is tight and declarative with a real turn ('So what's it for?') and a crisp closer ('So this award is for the asking. Not the watch.'). No banned words, no dashes, contractions used, 2025 kept because it is a different year. The on-screen plates are clipped ('LITTLE INFO TILL NEXT VISIT', 'COMPANY SAYS WATCH TO...'). Post copy is not in the evidence pack, so the LinkedIn hook was not graded."
+   }
+  },
+  "weighted_total": 7.77,
+  "concrete_defects": [
+   {
+    "axis": "Motion & animation craft",
+    "where": "filmstrip_action_dotty_back_on_the_rain_window_desk_27.jpg, 42.08-42.4s (vs filmstrip_action_the_second_visit_dot_at_the_ribbon_s_26.jpg ~41.3s)",
+    "defect": "Dotty is standing at ~41.3s, absent at 42.08s, then replaced by a folded cover about twice her size. It reads as a pop and swap, not a fold.",
+    "fix": "Animate the fold on her own body at her own scale (cover hinges down over her face, with squash and settle), then scale the closed cover up over 6-8 eased frames. Or start the shot with her closed cover already at final size and her eyes visible."
+   },
+   {
+    "axis": "Illustration craft & detail",
+    "where": "f022.9.jpg / f023.9.jpg, 21.9-23.9s",
+    "defect": "On the pull-back the cream map pin head pokes out from behind Dotty's page as a stray half-disc stuck to her right edge.",
+    "fix": "Offset the pin so its head clears the page at the end frame, or lay the page beside the pin, or hide the pin while the page sits on it."
+   },
+   {
+    "axis": "Illustration craft & detail",
+    "where": "f010.4.jpg, f035.4.jpg, f039.6.jpg",
+    "defect": "Dotty's arms and legs are thin unshaded single strokes, behind the thick-ink, form-shaded props around her.",
+    "fix": "Give the limbs the house ink weight (outline plus a shaded fill) and put shaded fills on the hand and foot discs."
+   },
+   {
+    "axis": "Composition & staging",
+    "where": "f006.2.jpg (6.2s), f009.4.jpg (9.4s)",
+    "defect": "The divider pole crosses the 'THE' of the title and its foot dips into the caption plate's top border. The RHTP card is cropped off the left edge in the cut-in.",
+    "fix": "Start the pole below the title baseline, end it above the caption band (y < 1320), and keep the card inside the 9:16 safe margin in the cut-in."
+   },
+   {
+    "axis": "Composition & staging",
+    "where": "f022.9.jpg, f023.9.jpg, f035.4.jpg",
+    "defect": "Large empty slate fields: the top ~40% on the connectivity pull-back and the lower half on the whip-in.",
+    "fix": "Frame the pull-back so the land mass and rings fill the upper third, or lift the subject group toward the optical centre."
+   },
+   {
+    "axis": "Typography & captions",
+    "where": "f039.6.jpg, 38.3-40.1s",
+    "defect": "The label plate ends lines with dangling ' \u00b7' separators.",
+    "fix": "When a plate wraps, break at the separators and drop the separator at line ends."
+   },
+   {
+    "axis": "Sound design & mix",
+    "where": "audio_report.json gap at 6.2s",
+    "defect": "The bed drops to -50.4 dBFS in a 0.62s gap, a near-dropout against a -28.5 dBFS gap median.",
+    "fix": "Keep the rain and air ambience un-ducked in VO gaps so the floor stays near -35 dBFS."
+   },
+   {
+    "axis": "Hook & retention",
+    "where": "filmstrip_a_cream_award_card_with_a_spruce_ink_1.jpg, 0.07-0.33s",
+    "defect": "The opening frames are a static title plate. The box appears only at 1.16s.",
+    "fix": "Bring the box's first motion (a lid twitch or eyes darting to the card) into the first 6 frames."
+   },
+   {
+    "axis": "Motion & animation craft",
+    "where": "filmstrip_action_a_brass_name_plate_10.jpg, 12.7-15.0s",
+    "defect": "The map, pin and plate hold nearly static for about 2s, with only Dotty's arm moving.",
+    "fix": "Add a slow drift on the map layer and a settle on the name plate, plus a Dotty blink or weight shift."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "divider rod rises through the title at 6.2 s and its foot touches the caption plate at 9.4 s (j1 j2 j3)",
+  "S3 page covers the Ketchikan pin with empty water below or above, 22.9 to 23.9 s (j1 j2 j3)",
+  "PROPOSAL SAYS plate covers Dotty's right side and wraps with trailing separators, 39.6 s (j1 j2 j3)",
+  "Dotty missing at the S6 beat start, folder pops in, 42.08 s (j1 j3)",
+  "0.62 s gap at -50.4 dBFS at 6.2 s (j1 j2 j3)",
+  "credits radial pool edge visible (j1)",
+  "pin and plate hold near static 11.8 to 15.0 s (j2 j3)",
+  "pale aqua pulse barely visible 37.4 s (j2)",
+  "Dotty limbs thin unshaded strokes (j3)",
+  "opening frames a static title plate until 1.16 s (j3)"
+ ]
+}

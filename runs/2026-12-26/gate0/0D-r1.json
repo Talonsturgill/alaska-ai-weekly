@@ -1,0 +1,47 @@
+{
+ "gate": "0D",
+ "round": 1,
+ "ship": false,
+ "fixes": [
+  {
+   "where": "palette.roles.accent + palette.divergence",
+   "fix": "Salmonberry coral #F2704E as Dotty's tick ink falls between 12-18's tomato #D9482B (also Dotty's row ink, so same hero, same red-family marks) and 12-23's salmon-pink #F58B7C. Move it to a true salmonberry orange, #F7913A with a #C8661A shade. In divergence, state the comparison against 12-18 tomato honestly."
+  },
+  {
+   "where": "palette.roles.ground (map water, table)",
+   "fix": "Channel teal #2F5753 is almost the same as 12-11's teal-ink lockers #2F5560 and sits next to 12-23's #2E6E66, and 12-23 is not listed in divergence. Shift the water to a grey-green slate #3E5A55 at lower saturation (or to #35504F), and add 12-23 to divergence. The hemlock table #4E3A2C over a cream Dotty repeats 12-18's walnut-under-Dotty. Lighten it to a weathered cedar #7A5C44 so S1 and S6 can't read as her last film."
+  },
+  {
+   "where": "light (add light_story)",
+   "fix": "The film needs a declared arc, and it should read as hopeful. S1 through S4 sit in grey rain with the window at 0.8. At S6 the rain thins and a pale break #F3F6EC opens in the window's upper third, the key rises to 0.95 and the lamp pool warms #FFC98A to #FFD39A. Today 'a touch lighter' is a default, not a story."
+  },
+  {
+   "where": "light.executors",
+   "fix": "Name callable params the way 12-22 did, not a 'soft daylight preset'. DayGrade sunX 0.12, sunY 0.22, sunIntensity 0.5, bounce #B08A6A at 0.3. A scene-local lamp pool, radial #FFC98A at 0.5, core x760 y980, r 520. RimLight w 2 #C8F1EA on Dotty's right edge, the WatchBox foil, the pin and the GroundStation bezel. ContactShadow #14201E at 0.45. FormGradients bases {cream, lichen, charcoal, pewter, slate water, sage}. Stage3D z values per shot (window -600, table/map -200, hero 0). S4/S5 screen_glow #E6F4EF at 0.25 over 200 px. AccentRegistry licenses: orange to the ticks, stamp and pencil only; charcoal and pewter to the WatchBox only; aqua to the pulse only."
+  },
+  {
+   "where": "casting.net_new",
+   "fix": "Distinguish WatchBox from PetrelDock (kit.tsx, a cold slate box with a lidOpen lid) as well as from RenewalParcel. WatchBox is a retail sleeve box with a tape seal and no hinge, and it never opens. State that it has no `open` param at all, only lidStrain 0..8 px clamped by the tape."
+  },
+  {
+   "where": "beats b2, b8, b18 plates",
+   "fix": "Plate text must come from claims.json on_screen. 'COMPANY SAYS · 2025' and 'KETCHIKAN' are not on_screen strings. For b2, use the c15 string in full. For b8, show no plate and let the pin speak. Draw the 2025 as a tag glyph, or add '· 2025' to c15 on_screen in claims.json before the build."
+  },
+  {
+   "where": "S3 / composition.signature_shot",
+   "fix": "The two unnamed dots, placed on real islands, imply which communities they are (c13: don't name them). Draw them as two hollow pale-aqua rings on open water off the coast, never on land. Start the line from the fourth orange tick itself, so the tick visibly becomes the line (a CARRY). Then the signature image is the asking turning into the test, not a generic map with a dashed route."
+  },
+  {
+   "where": "composition.safe_area",
+   "fix": "Add coordinates for the shots that lack them. S2: pin x560 y880, PARTNER plate x600-1000 y940-1040. S3: the line stays inside y560-1250 and x120-980, rings at about x760 y760 and x900 y640. S4: when the divider lands, the odometer moves to center x790 y860 with digits at 90 px or more. S5: strip x160-920 y760-900, c9 chip y980-1100. Confirm that no c13 plate is visible in the S4 two-up (c15 forbids KETCHIKAN in that frame)."
+  },
+  {
+   "where": "shape_language",
+   "fix": "Dotty is also a rectangle. Give her the soft side explicitly: 18 px corner radius, a curled lower corner and a paper bow on breathe. Give the WatchBox 2 px hard bevels and a sharp pewter specular line, so the soft-against-hard contrast reads at thumbnail size."
+  },
+  {
+   "where": "S2 map",
+   "fix": "Confirm that AlaskaOutline/akProject draws the Revillagigedo coastline at this crop, labels through geo_check. Map borders and islands stay plain painted geometry with no formline-like ornament."
+  }
+ ]
+}

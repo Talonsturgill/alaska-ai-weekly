@@ -1,0 +1,106 @@
+{
+ "run_date": "2026-12-26",
+ "window_days": 10,
+ "window_note": "story_gate window 10; last shipped 2026-12-25",
+ "bills_json": {
+  "last_success": "2026-12-26T23:40:34Z",
+  "moved": [],
+  "note": "quiet day, no major bill move"
+ },
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "evidence": "4 round-one researchers, out/dispatch/research/research-1..4.json (science, energy/defense, rural/Native/wildcard, agency/legislature). Fresh: OpiAID RHTP award. Repeats: Petersburg moratorium (12-08 film), AIDEA Houston withdrawal (12-24 roundup). Dropped: JBER AI CSAM sentencing (unsuited to a characterized cartoon film, sensitive victims)."
+  },
+  {
+   "rung": "outlet_index_sweep",
+   "attempted": true,
+   "evidence": "Runner WebFetch 12-27: alaskapublic.org/news (Dec 24 to 27, only AI-adjacent item Petersburg), krbd.org (nothing on KIC/OpiAID/AI), ADN RHTP Year 2 article re-read. Researchers swept kyuk, alaskabeacon, adn, alaskasnewssource, ktoo, newsminer, juneauempire, alaska-native-news, uaf.edu, krbd."
+  },
+  {
+   "rung": "widened_window",
+   "attempted": true,
+   "evidence": "RHTP awards file all cycles parsed (python -I): Alaska Stroke Coalition AI imaging network $3,156,626 covered by the 11-26 film; ANTHC wearable vitals pilot and Alaska Maritime Physicians wearable monitoring are Year 1 (August/September) with no AI named, held."
+  },
+  {
+   "rung": "carried_leads",
+   "attempted": true,
+   "evidence": "runs/2026-12-23..25 candidates.json: CFC26 Caltech/MIT sonar salmon-counting benchmark (12-25 runner-up) carried as BACKUP; IJCH Alaska Native AI health symposium (epub May) held, old; FAA Part 108 BVLOS held."
+  },
+  {
+   "rung": "primary_source_mining",
+   "attempted": true,
+   "evidence": "Alaska Department of Health RHTP awards notice xlsx (health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx), row BP2F-PL-069 OpiAID; agency-ai.json unreviewed empty; coverage.json updates empty; bills.json moved empty; NSF api AK awards 12/10 to 12/26 (research-1, no AI)."
+  },
+  {
+   "rung": "follow_up",
+   "attempted": true,
+   "evidence": "Petersburg final 5 to 2 vote and SEAPA refusal: follow-up to the 12-08 film, 12 days old, outside the 5-day override, no AI named. AIDEA withdrawal already in the 12-24 roundup."
+  },
+  {
+   "rung": "pegged_explainer",
+   "attempted": true,
+   "evidence": "Floor available: how wearable remote monitoring for addiction recovery works, pegged to the 12-22 OpiAID award. Not needed, the OpiAID lead is itself in window."
+  }
+ ],
+ "candidates": [
+  {
+   "headline": "$245,477 to plan, with Ketchikan Indian Community, whether wearables and remote monitoring can help clinicians follow people in opioid recovery between visits (OpiAID, RHTP Year 2, notified December 22nd)",
+   "status": "LOCKED",
+   "found_at_rung": "primary_source_mining",
+   "date": "2026-12-22",
+   "story_guard": "clear",
+   "dedupe": "FRESH",
+   "sources": [
+    "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+    "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+    "https://www.whqr.org/local/2025-02-13/opiaid-aims-to-revolutionize-opioid-treatment-with-compassion-and-smart-technology"
+   ],
+   "notes": "State file says $245,477 PLANNING award, no patients enrolled; ADN says $247,000 (unresolved, state file governs). AI is OpiAID's own 2025 claim via WHQR. Same program as the 12-22 OrthoAlaska film but a different recipient and technology; story_guard clear. Cultural stakes: KIC is a tribal government; no Native characterization, no bloc framing; the hero is the watch/dashboard.",
+   "validator": "out/dispatch/research/validator-1.json SAFE-WITH-LABELS, 20 claims in out/dispatch/claims.json"
+  },
+  {
+   "headline": "Caltech and MIT CFC26 sonar salmon-counting benchmark with Kenai and Nushagak video",
+   "status": "BACKUP, validator-2 SAFE-WITH-LABELS, not used (no December hook, no Alaska actor)",
+   "found_at_rung": "carried_leads",
+   "date": "2026-10-15 paper, 2026-12-11 carried",
+   "story_guard": "clear",
+   "notes": "12-25 runner-up. Weaknesses: no Alaska actor named, provenance of Alaska video unestablished, register close to the 12-23 NOAA echosounder film."
+  },
+  {
+   "headline": "Petersburg data center moratorium adopted 5 to 2; SEAPA refuses direct sale",
+   "status": "REJECTED",
+   "reason": "follow-up to the 12-08 film, no AI named, outside override window"
+  },
+  {
+   "headline": "AIDEA withdraws Houston land application, ADL 234762 closed",
+   "status": "REJECTED",
+   "reason": "in the 12-24 weekly roundup"
+  },
+  {
+   "headline": "Former JBER soldier sentenced to 15 years for AI-altered child abuse images",
+   "status": "REJECTED",
+   "reason": "victims are local children; unsuited to a characterized 2.5D cartoon film"
+  },
+  {
+   "headline": "Alaska Stroke Coalition AI imaging network, $3.16 million",
+   "status": "REJECTED",
+   "reason": "covered by the 11-26 film"
+  }
+ ],
+ "locked_story": {
+  "headline": "$245,477 to plan, with Ketchikan Indian Community, whether wearables and remote monitoring can help clinicians follow people in opioid recovery between visits (OpiAID, RHTP Year 2, notified December 22nd)",
+  "story_id": "2026-12-26-opiaid-ketchikan-rhtp-planning",
+  "date": "2026-12-22",
+  "found_at_rung": "primary_source_mining",
+  "sources": [
+   "https://health.alaska.gov/media/tcvker5a/ak_rhtp_awardsnotice_2026.xlsx",
+   "https://www.adn.com/politics/2026/12/23/alaska-begins-awarding-second-year-rural-health-transformation-funding/",
+   "https://www.whqr.org/local/2025-02-13/opiaid-aims-to-revolutionize-opioid-treatment-with-compassion-and-smart-technology"
+  ],
+  "dedupe": "FRESH",
+  "story_guard": "clear"
+ },
+ "lock_note": "Locked 2026-12-26 after Phase 2. State xlsx governs ($245,477, planning, no patients enrolled). Validator-1 cultural notes are binding."
+}
