@@ -32,6 +32,7 @@ It changes no threshold. `rubric.ship_threshold` and `max_revision_cycles` are r
 config/linkedin_caption_rubric.yaml and never written.
 
     python3 scripts/caption_rounds.py editor-stamp   # after the editor's claims read, BEFORE each scorer
+    python3 scripts/caption_rounds.py editor-stamp --apply-fixes   # same, applying its word-for-word fixes
     python3 scripts/caption_rounds.py record --card out/dispatch/caption_card.json   # after each scorer card
     python3 scripts/caption_rounds.py status       # the target, the diff for the next scorer, STOP or GO
     python3 scripts/caption_rounds.py brief        # BEFORE the first draft: Hook pattern + lowest criteria
@@ -174,8 +175,37 @@ EDITOR_REMEDY = ("give the editor agent post.txt and claims.json, have it write 
                  "\"fix\": \"...\"}]}, apply its fixes, then run `caption_rounds.py editor-stamp`")
 
 
-def editor_stamp(post=POST, ledger=LEDGER, editor=EDITOR, claims=CLAIMS):
-    """Bind the editor's ship verdict to the current post.txt and claims.json. (0, msg) or (1, msg)."""
+def apply_verbatim_fixes(text, findings):
+    """(new_text, applied, problem). Each finding's `line` must occur exactly once in text and is
+    replaced by its `fix`; a finding with no fix is advice and is skipped. Any `line` that is not
+    found word for word, or is found twice, is a problem and nothing is applied."""
+    out, applied = text, 0
+    for f in findings or []:
+        if not isinstance(f, dict) or not str(f.get("fix") or "").strip():
+            continue
+        line, fix = str(f.get("line") or ""), str(f["fix"])
+        if not line.strip():
+            return text, 0, f"a finding carries a fix {fix[:60]!r} but no `line` quoting the words it replaces"
+        n = out.count(line)
+        if n != 1:
+            return text, 0, (f"the finding's line {line[:60]!r} occurs {n} times in post.txt, so its fix is not a "
+                             "word-for-word replacement")
+        out = out.replace(line, fix, 1)
+        applied += 1
+    return out, applied, None
+
+
+def editor_stamp(post=POST, ledger=LEDGER, editor=EDITOR, claims=CLAIMS, apply_fixes=False):
+    """Bind the editor's ship verdict to the current post.txt and claims.json. (0, msg) or (1, msg).
+
+    APPLY THE EDITOR'S OWN WORDS (machine pass 2026-12-27; queue editor-stamp-verbatim-fix 12-26 and
+    caption-editor-stamp-verbatim-fixes 12-22). A ship verdict with a word-for-word fix could not be
+    applied and stamped, because any post.txt newer than the verdict is refused, so 12-22 (rounds 1 and 2)
+    and 12-26 (read 3) each paid an extra editor read for text the editor had already written. With
+    `apply_fixes`, on the post.txt the editor read (not newer than its verdict), this replaces each
+    finding's quoted `line` with its `fix`, writes post.txt and binds the stamp to the result. The fixed
+    text is the read text plus the editor's own verbatim words, so it is read. A line that is not
+    quoted exactly once refuses, as does any hand edit, and the run re-reads as before."""
     try:
         rec = json.load(open(editor))
     except (OSError, ValueError):
@@ -186,14 +216,31 @@ def editor_stamp(post=POST, ledger=LEDGER, editor=EDITOR, claims=CLAIMS):
         return 1, f"editor-stamp: {post} is missing"
     if os.path.getmtime(editor) < os.path.getmtime(post):
         return 1, ("editor-stamp: post.txt changed after the editor's verdict was written; a rewrite the editor "
-                   f"has not read is not stamped. {EDITOR_REMEDY}")
+                   f"has not read is not stamped. Apply its verbatim fixes with `editor-stamp --apply-fixes` on "
+                   f"the text it read instead of by hand. {EDITOR_REMEDY}")
+    applied = 0
     data = load(ledger)
+    fixed = data.setdefault("editor_fixed", [])
+    # a text this command already produced is never fixed again (a fix that contains its own line would
+    # otherwise compound on a second call and stamp words the editor never wrote)
+    if apply_fixes and _sha_file(post) not in fixed:
+        text = open(post).read()
+        new, applied, problem = apply_verbatim_fixes(text, rec.get("findings"))
+        if problem:
+            return 1, f"editor-stamp --apply-fixes: {problem}; post.txt is unchanged. {EDITOR_REMEDY}"
+        if applied:
+            mt = os.path.getmtime(editor)
+            open(post, "w").write(new)
+            os.utime(post, (mt, mt))    # read text plus the editor's own words: not newer than its verdict
+            fixed.append(_sha_file(post))
     read = {"post": _sha_file(post), "claims": _sha_file(claims)}
     reads = data.setdefault("editor_reads", [])
     if read not in reads:
         reads.append(read)
     save(data, ledger)
-    return 0, f"editor-stamp: the editor's ship verdict is bound to post.txt {read['post'][:12]}"
+    tail = (f", after applying {applied} verbatim fix(es); rerun GATE A (caption_check.py) on the new post.txt"
+            if applied else "")
+    return 0, f"editor-stamp: the editor's ship verdict is bound to post.txt {read['post'][:12]}{tail}"
 
 
 def editor_read(data, text, claims=CLAIMS):
@@ -445,6 +492,36 @@ def _self_test():
         except ValueError:
             pass
         open(claims, "w").write('{"claims": [{"id": "c17"}]}')
+        # 12-26 (editor-stamp-verbatim-fix): the editor's own word-for-word fix is applied and stamped
+        open(post, "w").write("82 percent say yes. It would recover costs.\n#Alaska")
+        json.dump({"ship": True, "findings": [{"line": "It would recover costs.", "claim": "c17", "risk": "verb",
+                                               "fix": "It can recover costs."}, {"line": "x", "risk": "advice"}]},
+                  open(editor, "w"))
+        os.utime(post, (os.path.getmtime(editor) - 5,) * 2)
+        code, msg = editor_stamp(post, ledger, editor, claims, apply_fixes=True)
+        assert code == 0 and "1 verbatim fix" in msg, msg
+        assert open(post).read() == "82 percent say yes. It can recover costs.\n#Alaska"
+        assert editor_read(load(ledger), open(post).read(), claims), "the fixed text was not stamped"
+        assert editor_stamp(post, ledger, editor, claims)[0] == 0, "a plain re-stamp of the fixed text refused"
+        # a fix that contains its own line is never applied twice
+        open(post, "w").write("82 percent say yes. It recovers costs.\n#Alaska")
+        json.dump({"ship": True, "findings": [{"line": "costs.", "fix": "most costs."}]}, open(editor, "w"))
+        os.utime(post, (os.path.getmtime(editor) - 5,) * 2)
+        assert editor_stamp(post, ledger, editor, claims, apply_fixes=True)[0] == 0
+        assert editor_stamp(post, ledger, editor, claims, apply_fixes=True)[0] == 0
+        assert open(post).read() == "82 percent say yes. It recovers most costs.\n#Alaska", open(post).read()
+        # a hand edit on top is still unread
+        open(post, "w").write("82 percent say yes. It can recover most costs.\n#Alaska")
+        os.utime(post, (os.path.getmtime(editor) + 5,) * 2)
+        assert editor_stamp(post, ledger, editor, claims, apply_fixes=True)[0] == 1, "a hand edit was stamped"
+        # a fix whose line is not quoted exactly is refused and post.txt is left alone
+        open(post, "w").write("82 percent say yes. It would recover costs.\n#Alaska")
+        json.dump({"ship": True, "findings": [{"line": "It will recover costs.", "fix": "It can recover costs."}]},
+                  open(editor, "w"))
+        os.utime(post, (os.path.getmtime(editor) - 5,) * 2)
+        code, msg = editor_stamp(post, ledger, editor, claims, apply_fixes=True)
+        assert code == 1 and "occurs 0 times" in msg, msg
+        assert open(post).read() == "82 percent say yes. It would recover costs.\n#Alaska"
         os.remove(ledger)
 
         # the 10-11 shape: Hook is the weighted shortfall; hashtags a little low too
@@ -527,12 +604,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("action", choices=["record", "status", "brief", "verify", "editor-stamp"])
     ap.add_argument("--card")
+    ap.add_argument("--apply-fixes", action="store_true",
+                    help="editor-stamp: apply each finding's verbatim fix to the post.txt the editor read, then stamp")
     a = ap.parse_args()
     try:
         if a.action == "brief":
             return brief()
         if a.action == "editor-stamp":
-            code, msg = editor_stamp()
+            code, msg = editor_stamp(apply_fixes=a.apply_fixes)
             print(msg)
             return code
         if a.action == "verify":

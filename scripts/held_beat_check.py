@@ -521,7 +521,27 @@ def rig_working(tag, attrs):
         strength = _num(attrs, "strength")
         if strength is not None and strength < WORKING_STRENGTH:
             return False
+        if blanket_rig(attrs):
+            return False
     return True
+
+
+# A BLANKET RIG IS NOT A TREATMENT (machine pass 2026-12-27; queue held-figure-motion, repeat 11).
+# Every episode from Ep1211 to Ep1226 wraps each shot's whole picture in one
+# <HeldTravel x={0} y={0} w={1080} h={1920} mode="cast" strength={0.3}> inside its Frame component, so
+# treated_shots read every shot as rigged and --gate never failed a HELD strip. On Ep1226 held_plan named
+# S2's map pin HELD at 2.2 percent solved before the render, it stayed a NOTE behind that blanket, and j2 and
+# j3 named the same S2 pin and plate near static at 11.8 to 15.0 s. A light cast over the whole frame
+# moves no object; the remedy the gate asks for is a rig on the held thing. A HeldTravel whose literal box
+# covers BLANKET_SHARE of the 1080 x 1920 frame or more still renders, but no longer excuses a held strip.
+FRAME_AREA = 1080 * 1920
+BLANKET_SHARE = 0.5
+
+
+def blanket_rig(attrs):
+    """True for a HeldTravel whose literal w and h cover BLANKET_SHARE of the frame or more."""
+    w, h = _num(attrs, "w"), _num(attrs, "h")
+    return w is not None and h is not None and w * h >= BLANKET_SHARE * FRAME_AREA
 
 
 def loose_travels(source_text):
@@ -791,14 +811,17 @@ def _self_test():
           "const S5: React.FC<SceneProps> = ({p}) => <g><HeldTravel f={p.f} x={1} y={1} w={2} h={2} strength={0.2} rx={20} /></g>;\n"
           "const S6: React.FC<SceneProps> = ({p}) => <g><HeldProp f={p.f} px={1} py={1} w={2} h={2} gain={0.5}><Desk f={p.f} /></HeldProp></g>;\n"
           "const S7: React.FC<SceneProps> = ({p}) => <g><HeldTravel f={p.f} x={1} y={1} w={2} h={2} mode=\"shadow\" path={[0, 1].map((i) => [i, i])} strength={0.3} /></g>;\n"
-          "const S8: React.FC<SceneProps> = ({p}) => <g><HeldProp f={p.f} px={1} py={1} w={2} h={2} gain={2.5}><Desk f={p.f} /></HeldProp></g>;\n")
+          "const S8: React.FC<SceneProps> = ({p}) => <g><HeldProp f={p.f} px={1} py={1} w={2} h={2} gain={2.5}><Desk f={p.f} /></HeldProp></g>;\n"
+          "const Frame: React.FC<{p: SP}> = ({p, children}) => <svg><HeldTravel f={p.f} x={0} y={0} w={1080} h={1920} mode=\"cast\" strength={0.3} seed={p.from}>{children}</HeldTravel></svg>;\n"
+          "const S9: React.FC<SceneProps> = ({p}) => <Frame p={p}><Desk f={p.f} /></Frame>;\n")
     with tempfile.NamedTemporaryFile("w", suffix=".tsx", delete=False) as fh:
         fh.write(ep)
     try:
         rig = treated_shots(fh.name)
     finally:
         os.remove(fh.name)
-    assert rig == {1: True, 2: False, 3: True, 4: True, 5: False, 6: False, 7: True, 8: True}, \
+    # S9 is the Ep1211 to Ep1226 shape: a frame-wide cast in Frame is a blanket, not a treatment
+    assert rig == {1: True, 2: False, 3: True, 4: True, 5: False, 6: False, 7: True, 8: True, 9: False}, \
         f"treated_shots read {rig}"
     lt = loose_travels(ep + "<HeldTravel f={f} x={1} y={1} w={2} h={2} mode=\"sweep\"><Desk f={f} /></HeldTravel>\n"
                        "<HeldTravel f={f} x={1} y={1} w={2} h={2} clipD=\"M0 0\" />\n"
@@ -1077,7 +1100,8 @@ def main_source(argv):
             print(f"UNTREATED: {len(low)} of {measured} strips HELD under {a.held_floor:g}% before the render, "
                   f"and shot(s) {', '.join(f'S{s}' for s in bare)} carry no HeldTravel or HeldProp at working strength: "
                   + ", ".join(f"S{shot} {name} {pct:.1f}" for name, _b, shot, _t, pct in low if shot in bare)
-                  + f" (a strength under {WORKING_STRENGTH:g} or a gain between 0 and 1 is a token and does not count; "
+                  + f" (a strength under {WORKING_STRENGTH:g} or a gain between 0 and 1 is a token, and a HeldTravel over "
+                  f"half the frame or more, like a cast in the Frame component, is a blanket: neither counts; "
                   f"{REMEDY}; gain={{0}} on the rig if the stillness is the point)")
             worst = max(worst, 1)
             continue

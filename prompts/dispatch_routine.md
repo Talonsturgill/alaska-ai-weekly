@@ -1869,7 +1869,10 @@ THE EDITOR READS EVERY ROUND BEFORE ITS SCORER (12-07: the caption cleared round
 editor hard-blocked a definition beside a vendor claim and a close that contradicted c17). Give the
 editor post.txt and claims.json; it writes `out/dispatch/editor_caption.json` {"ship", "findings"}
 checking every sentence against the claim it rests on (verbs, scope, who acts, adjacency); apply its
-fixes, then `python3 scripts/caption_rounds.py editor-stamp`. `record` refuses a round the editor
+fixes, then `python3 scripts/caption_rounds.py editor-stamp`. When the verdict is ship with
+word-for-word fixes (each finding quotes its `line` exactly and gives the `fix`), run
+`python3 scripts/caption_rounds.py editor-stamp --apply-fixes` on the text it read instead of
+editing by hand: it applies them and stamps without another read (12-22, 12-26), then rerun GATE A. `record` refuses a round the editor
 has not read, and `verify` refuses a final post.txt edited after its last read.
 BEFORE the first draft, run `python3 scripts/caption_rounds.py brief` and write its Hook pattern
 and its three lowest shipped criteria into that draft (10-31, 11-01 and 11-02 each cleared 8.5 by

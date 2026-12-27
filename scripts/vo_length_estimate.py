@@ -132,6 +132,13 @@ PACE_TAKES = [
     # was not kept (out/ is scratch); its sentence count is the 12-05 convention, 8, and a miscount
     # of one moves the prediction about 0.4 s against the 8 s miss below.
     (126, 8, 51.9, ("BRISK", 43), "2026-12-11 first script, rejected take (queue vo-pace-170-not-read)"),
+    # 2026-12-26 synth round 1 (queue vo-rate-over-pace): the 109-word, 11-sentence script was
+    # estimated at 44.8 s and its six takes ran 47.3 to 53.6 s, none in the 40 to 45 band, so the run
+    # trimmed to 98 words and paid a fourth 0F read. Only the shipped take reaches runs/, so this row is
+    # how the scale learns that read. ONE row, the round's shortest take (47.3 s, the rough-cut take the
+    # worklog logged; 47.8, 49.2 and 53.6 are the others left on disk), because every archive row is the
+    # take best-of-N selected, and the question this tool answers is whether one take lands in band.
+    (109, 11, 47.3, ("BRISK", 43), "2026-12-26 round 1, shortest of six takes (worklog), none in band"),
 ]
 # Sentences are 8 for every 12-05 take: the script kept its eight lines through each trim
 # (vo_patch_lines replaces a line in its slot). A sentence costs about half a second, so a miscount

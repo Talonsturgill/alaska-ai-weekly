@@ -325,6 +325,11 @@ AMB_LEVEL = 0.045
 # ambience bus keeps this gain (unity: the room goes on), so the breath is never digital quiet (the
 # post-mix DIP FLOOR check below fails a dip window under audio_report's dead-air floor).
 AMB_DIP_GAIN = 1.0
+# The DIP FLOOR fails this far ABOVE the dead-air floor (machine pass 2026-12-27; queue
+# dip-floor-test-margin-vs-mixer-gate). tests/test_mix_dip_floor.py has always held the breath at
+# DEAD_AIR_DBFS + 5, while this gate failed only under DEAD_AIR_DBFS, so the 12-25 mix (-51.4 dBFS)
+# passed at mix time and failed the local test days later. One margin, held where the mix is made.
+DIP_FLOOR_MARGIN_DB = 5.0
 
 # THE BED HAS TO BE THE WORLD ON SCREEN (machine pass 2026-10-25; queue: no-ambient-bed-in-mix,
 # location-ambience-beds). On 10-25 all three seats capped Sound at 7.0 to 7.3 for "no continuous
@@ -1190,11 +1195,12 @@ def main():
         _seg = _mono[int((dip0 + EDGE_S) * 16000):int((dip1 - EDGE_S) * 16000)] if _mono is not None else []
         if len(_seg):
             _db = 20 * math.log10(max(float(_np.sqrt(_np.mean(_np.square(_seg, dtype=_np.float64)))), 1e-9))
+            _floor = DEAD_AIR_DBFS + DIP_FLOOR_MARGIN_DB
             print(f"dispatch_mix: DIP FLOOR silence dip window {dip0:.2f}-{dip1:.2f}s measures {_db:.1f} dBFS "
-                  f"(dead-air floor {DEAD_AIR_DBFS:g})")
-            if _db < DEAD_AIR_DBFS:
-                raise SystemExit(f"dispatch_mix: DIP FLOOR FAIL, the pre-payoff breath is digital quiet "
-                                 f"({_db:.1f} dBFS < {DEAD_AIR_DBFS:g}); raise AMB_DIP_GAIN or the board's "
+                  f"(dead-air floor {DEAD_AIR_DBFS:g}, gate {_floor:g})")
+            if _db < _floor:
+                raise SystemExit(f"dispatch_mix: DIP FLOOR FAIL, the pre-payoff breath is near digital quiet "
+                                 f"({_db:.1f} dBFS < {_floor:g}); raise AMB_DIP_GAIN or the board's "
                                  f"audio_arc.ambience / ambience_level so the room plays through it")
     priority["master_sha256"] = audio_sha(master)
     json.dump(priority, open(report_path, "w"), indent=2, allow_nan=False)

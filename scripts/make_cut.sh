@@ -150,6 +150,10 @@ step claims_contract   2 python3 scripts/claims_contract_check.py
 # editor reads and cost a fifth round. Every plate and separator tag maps to a claim (prop, on_screen, board
 # annotation or segment by segment), and a hedge or quantifier its claims never say fails.
 step plate_claims      2 python3 scripts/plate_claims_check.py
+# Machine pass 2026-12-27 (queue plate-wrap-separator, repeat 2): Ep1226 S7 shipped PROPOSAL SAYS · /
+# FAR FROM CARE · with a middot hanging at each line end, named by all three seats. A wrapped plate breaks
+# AT its separators and drops them; the gate prints the corrected displayLines to paste.
+step plate_wrap        2 python3 scripts/plate_wrap_check.py
 # Machine pass 2026-10-23, a repeat offender (10-02, 10-23 four cuts running). A label behind a
 # character, under a quote card, or past the frame after a push-in passed every gate above,
 # because each models one source relationship and none models a label against ART or reads the

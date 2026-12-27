@@ -1,21 +1,37 @@
 {
  "last_pass": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "shipped": [
-   "plate-claim-map (repeat 1): new plate_claims_check.py maps every plate and tag to claim ids and fails an unmapped plate or a hedge its claims never say, make_cut source gate, inside storyboard_check (Gate 0A) and --angle before Phase 4; catches Ep1225 round 4 and the 12-25 angle (0ba4a551)",
-   "release-at-cap-known-false-round: ship_gate snapshot --withdraw; release-at-cap skips a withdrawn round, check refuses a verdict bound to one, four new tests (46cb3d7b)",
-   "plate-text-swap-mid-shot: repeat_text_check advisory SWAP note, names Ep1225 S6 (d71b0223)"
+   "plate-wrap-separator (repeat 2): new plate_wrap_check.py make_cut source gate fails a wrapped *Lines entry that ends or starts on a separator and prints the corrected split; fails Ep1226 line 562 (93a8e670)",
+   "music-under-speech-level dead-air gap + dip-floor-test-margin-vs-mixer-gate: speech_priority counts a window as narration only within 40 dB of the take's p90, 18 dB margin unchanged; 12-26 remix gap -50.4 to -25.9 dBFS; dispatch_mix DIP FLOOR fails at dead air + 5 (92a1c1b2)",
+   "held-figure-motion (repeat 11): a HeldTravel over half the frame (the Frame cast in Ep1211 to Ep1226) no longer counts as treating a held strip; held_plan --gate fails Ep1226 S2 (41f10c2a)",
+   "editor-stamp-verbatim-fix + caption-editor-stamp-verbatim-fixes: caption_rounds.py editor-stamp --apply-fixes applies only the editor's quoted line -> fix on the text it read and stamps; verification added a guard so a fix is never applied twice (91ad28a7 + verify commit)",
+   "vo-rate-over-pace: vo_length_estimate learns the 12-26 round 1 take (109 words, 47.3 s), that script now predicts 45.5 s, out of band before a synth (3d7f7d63)"
   ],
   "not_done": [
-   "held-figure-motion (repeat 10, second escalation): the next film records head_travel_px and idle_px per held hero in figure_plan.json, then a floor",
-   "empty-top-third composition (repeat 4): calibrate a per-frame structure-free strip on the 12-16 to 12-25 masters before it can fail",
-   "caption-scorer-hair-under-bar (repeat 12): owner's bar, left alone",
-   "dip-floor-test-margin-vs-mixer-gate: tests/test_mix_dip_floor.py fails on the 12-25 inputs (-51.4 vs -50), also on clean main, queued",
-   "caption-stamp-binds-on-screen-edits"
+   "held-figure-motion figure half: head travel still doesn't predict a held call, no figure floor; next check the next film's held_plan UNTREATED list against its panel",
+   "plate-over-hero-bbox: label_footprint notes a plate box over the hero's figure_plan.json box (queued 12-27)",
+   "caption-rounds-flat-plateau, divider-through-text-band, music-under-speech-level 12-24 (bed relative to the voice): five-item cap",
+   "caption-stamp-binds-on-screen-edits, empty-top-third composition"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-26",
+   "shipped": [
+    "plate-claim-map (repeat 1): new plate_claims_check.py maps every plate and tag to claim ids and fails an unmapped plate or a hedge its claims never say, make_cut source gate, inside storyboard_check (Gate 0A) and --angle before Phase 4; catches Ep1225 round 4 and the 12-25 angle (0ba4a551)",
+    "release-at-cap-known-false-round: ship_gate snapshot --withdraw; release-at-cap skips a withdrawn round, check refuses a verdict bound to one, four new tests (46cb3d7b)",
+    "plate-text-swap-mid-shot: repeat_text_check advisory SWAP note, names Ep1225 S6 (d71b0223)"
+   ],
+   "not_done": [
+    "held-figure-motion (repeat 10, second escalation): the next film records head_travel_px and idle_px per held hero in figure_plan.json, then a floor",
+    "empty-top-third composition (repeat 4): calibrate a per-frame structure-free strip on the 12-16 to 12-25 masters before it can fail",
+    "caption-scorer-hair-under-bar (repeat 12): owner's bar, left alone",
+    "dip-floor-test-margin-vs-mixer-gate: tests/test_mix_dip_floor.py fails on the 12-25 inputs (-51.4 vs -50), also on clean main, queued",
+    "caption-stamp-binds-on-screen-edits"
+   ]
+  },
   {
    "date": "2026-12-24",
    "shipped": [
