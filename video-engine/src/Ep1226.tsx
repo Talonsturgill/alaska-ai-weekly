@@ -3,6 +3,7 @@ import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame
 import {z} from 'zod';
 import {GradeLayer} from './lib/lighting';
 import {HeldTravel} from './lib/heldidle';
+import {IdleFigure} from './lib/figureidle';
 import {VoiceProvider, useVoice} from './lib/voice';
 import {cameraKick, kickTransform} from './lib/camera';
 import {EndCredits} from './lib/EndCredits';
@@ -333,22 +334,82 @@ const S4: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ S5 the long ribbon
+// Whipped back out of the console port along the dashed line onto the map water. The line lands flat as a ruled ribbon from
+// visit dot 1 at the Ketchikan pin to visit dot 2 (the next appointment), running diagonally away across the open water. Dotty
+// (the planning form, so the proposal's own words) stands on the first dot reading the stretch; the aqua pulse keeps leaving
+// dot 1 and dies before the first hollow tick.
+const RA = [250, 760], RB = [860, 1250];
+const RLEN = Math.hypot(RB[0] - RA[0], RB[1] - RA[1]);
+const RN = [-(RB[1] - RA[1]) / RLEN, (RB[0] - RA[0]) / RLEN];
+const RIB_TICKS = [0.2, 0.34, 0.48, 0.62, 0.76];
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const whip = easeIO(f, 0, 14);
-  const pulse = clamp01((f - b(27)) / 30);
-  const dot2 = ease(f, b(29), 10);
-  const cam = {z: lerp(1.6, 1.0, whip), fx: lerp(300, 540, whip), fy: 900};
+  const lay = easeIO(f, 2, 22);
+  const t27 = b(27), t29 = b(29);
+  const dot2 = ease(f, t29, 10);
+  const ring2 = clamp01((f - t29 - 4) / 14);
+  const cam = {z: lerp(1.6, 1.0, whip) * lerp(1, 1.05, easeIO(f, 14, 150)), fx: lerp(300, 550, whip), fy: lerp(1100, 960, whip)};
+  // a point on the ribbon at t (0 dot 1, 1 dot 2), offset o px along its normal, rippling on the water
+  const pt = (t: number, o = 0) => {
+    const w = 6 * Math.sin(t * 9 - f / 9);
+    return [RA[0] + (RB[0] - RA[0]) * t + RN[0] * (o + w), RA[1] + (RB[1] - RA[1]) * t + RN[1] * (o + w)];
+  };
+  const P = (q: number[]) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`;
+  const N = 24;
+  const edge = (o: number, t0: number, t1: number) => Array.from({length: N + 1}).map((_, i) => P(pt(lerp(t0, t1, i / N), o)));
+  const strip = `M${edge(-40, 0, lay).join(' L')} L${edge(40, lay, 0).join(' L')} Z`;
+  const cyc = f >= t27 ? ((f - t27) % 40) / 40 : -1;
+  const pulseT = cyc >= 0 ? Math.min(1, cyc * 1.6) * (RIB_TICKS[0] - 0.06) : 0;
+  const pulseA = cyc >= 0 ? Math.max(0, 1 - cyc * 1.7) : 0;
+  const lookFar = easeIO(f, t29 - 10, 12);
+  const mist = (i: number) => ((f * (1.6 + i * 0.5) + i * 420) % 1700) - 350;
+  const d1 = pt(0), d2 = pt(1), pq = pt(pulseT);
   return (
-    <Frame p={p} cam={cam} bg={C.water} overlay={<Plate displayLines={['FAR FROM CARE ·', 'LITTLE INFO TILL NEXT VISIT']} y={1100} p={ease(f, b(22), 10)} size={30} />}>
-      <rect x={-600} y={-600} width={2400} height={3200} fill={C.water} />
-      {Array.from({length: 12}).map((_, i) => <path key={i} d={`M-600,${300 + i * 120 + 6 * Math.sin(f / 30 + i)} q900,30 2400,0`} stroke={C.waterL} strokeWidth={3} fill="none" opacity={0.45} />)}
-      <rect x={140} y={790} width={800} height={90} rx={12} fill={C.paper} stroke={INK} strokeWidth={5} opacity={0.95} />
-      <line x1={180} y1={835} x2={900} y2={835} stroke={INK} strokeWidth={4} strokeDasharray="14 10" />
-      {[300, 420, 540, 660, 780].map((tx) => <line key={tx} x1={tx} y1={812} x2={tx} y2={858} stroke={C.grey} strokeWidth={6} strokeLinecap="round" />)}
-      <circle cx={180} cy={835} r={22} fill={C.orange} stroke={INK} strokeWidth={4} />
-      {pulse > 0 && pulse < 1 && <circle cx={lerp(180, 290, pulse)} cy={835} r={12} fill={C.aqua} opacity={1 - pulse} />}
-      {dot2 > 0.01 && <circle cx={900} cy={835 - 40 * (1 - dot2)} r={22} fill={C.orange} stroke={INK} strokeWidth={4} opacity={dot2} />}
+    <Frame p={p} cam={cam} bg={C.water} overlay={
+      <Plate displayLines={['FAR FROM CARE ·', 'LITTLE INFO TILL NEXT VISIT']} y={560} x={730} p={ease(f, b(22) + 8, 6)} size={30} />}>
+      <PanhandleMap f={f} cx={RA[0] - 40} cy={RA[1] - 10} pin={1} label={0} />
+      {/* the painted map lies on the cedar desk: its deckled paper edge and the table beyond, top and bottom */}
+      {[{y: 250, dir: -1}, {y: 1690, dir: 1}].map(({y, dir}, k) => {
+        const edgeD = Array.from({length: 23}).map((_, i) => `${-60 + i * 55},${y + dir * (6 * Math.sin(i * 1.7) + 4 * Math.sin(i * 3.1))}`).join(' L');
+        const far = dir < 0 ? -400 : 2400;
+        return <g key={k}>
+          <path d={`M-60,${far} L${edgeD} L1150,${far} Z`} fill={C.cedar} />
+          {[0, 1, 2, 3].map((i) => <path key={i} d={`M-60,${y + dir * (40 + i * 52)} q600,${dir * (14 - i * 5)} 1220,0`} stroke={C.cedarD} strokeWidth={3} fill="none" opacity={0.55} />)}
+          <path d={`M${edgeD}`} stroke={C.paperD} strokeWidth={10} fill="none" />
+          <path d={`M${edgeD}`} stroke={INK} strokeWidth={4} fill="none" transform={`translate(0 ${dir * 6})`} opacity={0.6} />
+        </g>;
+      })}
+      <ellipse cx={880} cy={140} rx={420} ry={190} fill={C.lamp} opacity={0.22 + 0.04 * Math.sin(f / 13)} />
+      {/* the dashed line, back out of the console port from the bottom edge, rising onto dot 1 */}
+      <path d={`M60,1640 C80,1300 120,980 ${RA[0]},${RA[1]}`} stroke={INK} strokeWidth={6} fill="none" strokeDasharray="18 12" strokeDashoffset={-f * 1.5} />
+      {/* the ribbon's shadow on the water, then the ruled paper strip, drawn on from dot 1 to the far end */}
+      <path d={strip} fill="#000" opacity={0.25} transform="translate(10 14)" />
+      <path d={strip} fill={C.paper} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d={`M${edge(30, 0, lay).join(' L')}`} stroke={C.paperD} strokeWidth={9} fill="none" />
+      <path d={`M${edge(0, 0.04, Math.max(0.04, lay - 0.04)).join(' L')}`} stroke={INK} strokeWidth={4} fill="none" strokeDasharray="14 10" />
+      {RIB_TICKS.map((tt, i) => lay > tt + 0.02 && (() => { const c = pt(tt); const ang = Math.atan2(RB[1] - RA[1], RB[0] - RA[0]) * 180 / Math.PI;
+        return <rect key={i} x={-8} y={-26} width={16} height={52} rx={8} fill={C.paper} stroke={C.grey} strokeWidth={5} transform={`translate(${c[0]} ${c[1]}) rotate(${ang})`} />; })())}
+      {/* visit dot 1, the pulse leaving it */}
+      <circle cx={d1[0]} cy={d1[1]} r={36} fill={C.paper} stroke={INK} strokeWidth={7} />
+      <circle cx={d1[0]} cy={d1[1]} r={15} fill={C.orange} stroke={INK} strokeWidth={3} />
+      {pulseA > 0.01 && <g opacity={pulseA}>
+        <circle cx={pq[0]} cy={pq[1]} r={17} fill={C.aqua} stroke={INK} strokeWidth={3} />
+        <circle cx={pq[0]} cy={pq[1]} r={32 + 30 * cyc} fill="none" stroke={C.aqua} strokeWidth={4} opacity={0.7} />
+      </g>}
+      {/* visit dot 2, the next appointment, drops in at the far end, its ink ring closing */}
+      {dot2 > 0.01 && <g transform={`translate(${d2[0]} ${d2[1] - 200 * (1 - dot2)})`}>
+        <ellipse cx={6} cy={200 * (1 - dot2) + 30} rx={30 * dot2} ry={8} fill="#000" opacity={0.25 * dot2} />
+        <circle r={36} fill={C.paper} stroke={INK} strokeWidth={7} strokeDasharray={230} strokeDashoffset={230 * (1 - ring2)} />
+        <circle r={15} fill={C.orange} stroke={INK} strokeWidth={3} />
+        {ring2 > 0 && ring2 < 1 && <circle r={40 + 60 * ring2} fill="none" stroke={C.paper} strokeWidth={4} opacity={1 - ring2} />}
+      </g>}
+      {[0, 1, 2, 3].map((i) => <ellipse key={i} cx={mist(i)} cy={760 + i * 240} rx={280} ry={50} fill={C.rain} opacity={0.15} />)}
+      {/* Dotty on dot 1, reading down the stretch; her eyes and arm travel to the far dot when it lands */}
+      <IdleFigure f={f} x={d1[0] - 4} footY={d1[1] - 26} h={330} seed={51} cues={[t27, t29]} act>
+        <Dotty x={d1[0] - 4} y={d1[1] - 26} f={f} scale={0.68} mood={f >= t29 ? 'wary' : 'read'} band={C.lichen} labels={DOTTY_LABELS} fill={3}
+          look={0.4 + 0.6 * lookFar} armR={lerp(12, 34, lookFar)} lean={6 * lookFar} id="dt5" />
+      </IdleFigure>
     </Frame>
   );
 };
