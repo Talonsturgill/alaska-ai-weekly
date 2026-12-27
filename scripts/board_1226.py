@@ -17,7 +17,7 @@ OUT = ROOT / "out" / "dispatch"
 LINES = base.LINES
 
 W = lambda w, n=1: (w, n)
-DOTTY = "DOTTY, the faced cream planning form with a lichen header band, a paperclip, two dot eyes and four tick rows"
+DOTTY = "DOTTY, the faced cream planning form with a lichen header band, a paperclip, two dot eyes and three tick rows"
 BOX = ("the WatchBox, a sealed matte charcoal product box with a pewter foil band, two dot eyes and a clear tape seal, "
        "never opened and never showing a watch")
 PANEL = "its own plain cool grey panel, no words on it, behind a thick ink divider, with no map, no pin and no place name in it"
@@ -40,7 +40,7 @@ B = [
   "bumps its side against the divider once, curious, and the divider holds with a soft thud while the card stays put on the cedar",
   "curious", "", "the box bounces back and blinks", ""),
  (5, 2, 0.0, "stamp", "a salmonberry orange rubber stamp",
-  "winds up, drops and strikes a cream form lying asleep beside the card, and " + DOTTY + " sits up wide awake, her four rows bare unlabeled lines with no text on them while the box is in frame",
+  "winds up, drops and strikes a cream form lying asleep beside the card, and " + DOTTY + " sits up wide awake, her three rows bare unlabeled lines with no text on them while the box is in frame",
   "startled", "PLANNING AWARD", "an ink puff and her paperclip springs", ""),
  (6, 2, W("award"), "scrape", "the WatchBox",
   "scoots off behind its divider and out of frame right like a kid told to wait outside, and the panel slides shut",
@@ -54,7 +54,7 @@ B = [
  (9, 3, W("Community"), "clunk", "a brass name plate",
   "sets into the map beside the pin with weight, played straight, and Dotty steps up beside it, stands still, then lifts her pencil-stub arm",
   "steady", "PARTNER · KETCHIKAN INDIAN COMMUNITY", "a glint runs across the brass", ""),
- (10, 4, 0.0, "pencil", "Dotty's own page, seen straight down and filling the frame, her four rows laid out as lanes",
+ (10, 4, 0.0, "pencil", "Dotty's own page, seen straight down and filling the frame, her three rows laid out as lanes",
   "takes the pencil stroke that started on the map, row one ticks in salmonberry orange and a small readiness grid in that row's margin fills square by square",
   "focused", "READINESS ASSESSMENT", "her paperclip bobs at the top edge", ""),
  (11, 4, W("listening"), "tick", "Dotty's page",
@@ -63,14 +63,11 @@ B = [
  (25, 4, W("recovery"), "pop", "two blank speech-bubble outlines",
   "open in row two's margin, facing each other, empty and plain",
   "warm", "", "the bubbles settle with a small bob", ""),
- (12, 4, W("care"), "scribble", "Dotty's page",
-  "ticks row three and a small clinic marker, a cream house shape with a sage door, seats in that row's margin",
-  "proud", "CARE MODEL · LOCAL CLINICIANS", "her paperclip swings", ""),
  (13, 5, 0.0, "tap", "Dotty's page",
-  "strikes the fourth row and two small hollow pale aqua rings drop into its margin and land with a bounce",
+  "strikes the third row and two small hollow pale aqua rings drop into its margin and land with a bounce",
   "beaming", "CONNECTIVITY TESTS · KETCHIKAN + 2", "the rings blink once", ""),
  (14, 5, W("Ketchikan"), "riser", "the camera",
-  "pulls back and rises off the page to show it lying on the map at the Ketchikan pin, as " + LINE + " draws out of the fourth orange tick itself, off the page edge, past two hollow pale aqua rings on open water off the coast and never on land, and on toward the map's edge, the pulse flickering at mid-water and never arriving",
+  "pulls back and rises off the page to show it lying on the map at the Ketchikan pin, as " + LINE + " draws out of the third orange tick itself, off the page edge, past two hollow pale aqua rings on open water off the coast and never on land, and on toward the map's edge, the pulse flickering at mid-water and never arriving",
   "wonder", "", "the pulse wobbles and keeps trying", ""),
  (15, 6, 0.0, "ratchet", "a brass odometer on a sage clinician console",
   "boots up as the dashed line enters from the left frame edge over plain sage console ground, no map pixel, no channel colour and no ring anywhere in this world, and plugs into the console's port at the lower left, the pulse still short of it, then shows a legible 0 for a beat and spins its wheels like a slot machine in a motion blur, no digit legible",
@@ -116,7 +113,7 @@ B = [
 
 PLATE_AT = {i: "on-object" for i in range(1, 40)}
 CLAIM_MAP = {1: ["c4"], 2: ["c15"], 4: ["c4"], 28: ["narration"], 29: ["c9"], 5: ["c6"], 6: ["c6"], 7: ["narration"], 8: ["c7"], 9: ["c7"],
-             10: ["c10"], 11: ["c11"], 25: ["c11"], 12: ["c12"], 13: ["c13"], 14: ["c13"], 15: ["c14"], 16: ["c14"], 17: ["c14", "c15"],
+             10: ["c10"], 11: ["c11"], 25: ["c11"], 13: ["c13"], 14: ["c13"], 15: ["c14"], 16: ["c14"], 17: ["c14", "c15"],
              18: ["c15"], 26: ["c4", "c15"], 19: ["c15", "c6"], 20: ["c15"], 21: ["c9"], 22: ["c9"], 27: ["c9"], 23: ["c6", "c4"], 24: ["c6", "c14"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
@@ -125,8 +122,8 @@ S = [
   "Frame one, the $245,477 · OPIAID · PRELIMINARY card slaps onto a cedar desk by a rain window while across a hard divider a sealed WatchBox hops into its plain cool grey panel and its tape twangs the lid shut, then a PLANNING AWARD stamp wakes Dotty and the box scoots off behind its divider"),
  (2, 3, "wide-establish", "wide", "overhead", "southeast-map-table", "top-down-map", "map-territory", "radial-emanate", "landscape-as-subject", "carried-element", "carry", "The partner on the map",
   "Straight down on a painted map of the southern panhandle, the Ketchikan pin drops by its gazetteer label with a ring on the water and the PARTNER · KETCHIKAN INDIAN COMMUNITY plate sets beside it, played straight, Dotty standing by and lifting her pencil"),
- (3, 4, "data-panel", "medium", "overhead", "planning-page", "top-down-document", "list-lanes", "vertical-rise", "single-organic-hero", "match-action", "match", "Four ticks, then the line",
-  "The signature, top down on Dotty's own page, each tick in file order leaves an object in its margin, a readiness grid, two blank speech bubbles, a clinic marker, two aqua rings, then the camera pulls back to show the page on the Ketchikan pin as a dashed signal line draws out of the fourth tick past two hollow rings on open water, its pulse flickering and never arriving"),
+ (3, 4, "data-panel", "medium", "overhead", "planning-page", "top-down-document", "list-lanes", "vertical-rise", "single-organic-hero", "match-action", "match", "Three ticks, then the line",
+  "The signature, top down on Dotty's own page, each tick in file order leaves an object in its margin, a readiness grid, two blank speech bubbles, two aqua rings, then the camera pulls back to show the page on the Ketchikan pin as a dashed signal line draws out of the fourth tick past two hollow rings on open water, its pulse flickering and never arriving"),
  (4, 6, "push-detail", "insert", "eye", "clinician-console", "instrument-screen", "fullbleed-split", "horizontal-traverse", "instrument-as-subject", "fui-boot", "carry", "Zero, then the box",
   "The rehook and the turn, the dashed line enters from the left edge and plugs into the console and it boots, an odometer holds 0, spins and snaps to a locked 0 over NO PATIENTS ENROLLED with a ding into silence, a hard divider slides in from the right and the sealed box rises in its panel on the right, peeks at the 0 and deflates, the COMPANY SAYS · WATCH TO CLINICIAN DASHBOARD card pins over its eyes, the $245,477 · OPIAID · PRELIMINARY award card slides in on the left with a blank device line, the claim's arrow aims at that blank and bounces off the divider, and a question stamp thunks on the blank exactly where it aimed"),
  (5, 8, "alt-vantage", "close", "high", "southeast-map-water", "high-macro", "ribbon-across-water", "horizontal-traverse", "data-as-subject", "whip-pan", "travel", "The long ribbon",
@@ -139,14 +136,14 @@ AMBIENT = {1: "rain on the window and a soft room tone", 2: "rain on the window 
            4: "rain on the window and a faint console hum", 5: "rain on the window and a low channel breeze", 6: "rain on the window, thinning, and a soft room tone"}
 CENTER = {1: "the headline y450 to 600, the award card x120 to 520 y760 to 1040, the ink divider at x600 y640 to 1260, the WatchBox panel x620 to 980 y700 to 1180, then Dotty x160 to 480 y860 to 1260 with the stamp landing at x320 y980",
           2: "the painted panhandle x40 to 1040 y480 to 1400, the Ketchikan pin at x560 y880, the PARTNER plate x600 to 1000 y940 to 1040, Dotty at x300 y980",
-          3: "Dotty's page x100 to 980 y560 to 1300 with her four lanes y700 to 1180 and the margin objects at x760 to 940, then the aerial with the page on the pin at x560 y900, the line inside x120 to 980 y560 to 1250, the two hollow rings south-west of the pin over Clarence Strait and Dixon Entrance at about x330 y760 and x400 y1100, placed by an akProject point-in-water test at least 60 px from any coastline, never on land",
+          3: "Dotty's page x100 to 980 y560 to 1300 with her three lanes y700 to 1180 and the margin objects at x760 to 940, then the aerial with the page on the pin at x560 y900, the line inside x120 to 980 y560 to 1250, the two hollow rings south-west of the pin over Clarence Strait and Dixon Entrance at about x330 y760 and x400 y1100, placed by an akProject point-in-water test at least 60 px from any coastline, never on land",
           4: "the odometer x200 to 880 y760 to 1000 with digits at 90 px or more, the plate y1040 to 1120, the dashed line entering at the left frame edge into the console port at x110 y1190, no map in this world, then the divider sliding in from the right to x540, the box panel on the right x560 to 1020 y620 to 1120, the c15 claim card pinned at the panel top x580 to 1000 y640 to 790 in two rows with caps at 34 px or more and its 2025 tag x920 to 1000 y600 to 640 at its top-right edge, the odometer moved to the left half at x290 y860 with digits at 90 px or more, the award card two rows x70 to 510 y960 to 1140 with its blank device line at y1100, the arrow bouncing off the divider at x540 y920, the question stamp at x400 y1100 on the blank device line, no c13 plate and no KETCHIKAN in this frame",
           5: "the ribbon x160 to 920 y760 to 900, the first visit dot at x180 y830, five evenly ruled hollow grey ticks x300 to 780, the second visit dot at x900 y830, the pulse fading before x300, the claim card y980 to 1100",
           6: "the divider at x600, Dotty folded x120 to 560 y760 to 1180 with the PLANNING AWARD stamp plate x120 to 560 y780 to 900 (caps at 48 px or more) and the c4 card face x120 to 520 y920 to 1100 beneath it, the WatchBox salute x620 to 980 y700 to 1180, the pale window break #F3F6EC at y420 to 560 in the empty headline zone"}
 HERO = {
  1: ("award card + WatchBox + plain cool panel + ink divider + orange stamp + Dotty", "primary the card and the box 55%, secondary the stamp and Dotty 30%, tertiary the rain window 15%"),
  2: ("painted Southeast map + gazetteer label + Ketchikan pin + brass PARTNER plate + Dotty", "primary the pin and plate 50%, secondary the map 35%, tertiary Dotty 15%"),
- 3: ("Dotty's page + four tick lanes + margin grid, bubbles, clinic marker and rings + dashed signal line + panhandle channels + two hollow rings", "primary the page and its ticks 50%, secondary the dashed line 35%, tertiary the channels 15%"),
+ 3: ("Dotty's page + three tick lanes + margin grid, bubbles and rings + dashed signal line + panhandle channels + two hollow rings", "primary the page and its ticks 50%, secondary the dashed line 35%, tertiary the channels 15%"),
  4: ("odometer + clinician console + plate + ink divider + WatchBox + claim card + award card + question stamp", "primary the odometer then the box 50%, secondary the claim card 30%, tertiary the stamp and award card 20%"),
  5: ("map water + ruled ribbon + two visit dots + hollow grey ticks + pale aqua pulse + claim card", "primary the long ribbon 50%, secondary the claim card 30%, tertiary the pulse 20%"),
  6: ("folded Dotty + PLANNING AWARD stamp + award card face + ink divider + WatchBox", "primary folded Dotty 45%, secondary the saluting box 40%, tertiary the rain window 15%"),
@@ -166,10 +163,10 @@ def BOARD_HEAD(b_at, end, ad, tr):
     return {
         "run_date": "2026-12-26", "slug": "still-in-the-box", "title": "Still in the Box",
         "concept": ("A preliminary $245,477 Rural Health Transformation planning award, notified December 22nd in the state file (row BP2F-PL-069), goes to OpiAID, a North "
-                    "Carolina tech company, to plan with Ketchikan Indian Community, a federally recognized tribal government. Planning includes a readiness assessment, "
-                    "listening sessions with people in recovery, a care model with local clinicians and connectivity tests in Ketchikan and two outlying communities, and "
+                    "Carolina tech company, to plan with Ketchikan Indian Community, a tribal government. Planning includes a readiness assessment and "
+                    "listening sessions with people in recovery, plus connectivity tests in Ketchikan and two outlying communities, and "
                     "no patients are enrolled. In 2025 OpiAID's CEO described a watch feeding a clinician dashboard, but the state file names no device. "
-                    "The one point, this award is for the asking, not the watch. Drawn as Dotty, a faced planning form, ticking her four rows on a Southeast map, while "
+                    "The one point, this award is for the asking, not the watch. Drawn as Dotty, a faced planning form, ticking her three rows on a Southeast map, while "
                     "the company's watch box stays sealed in its own panel behind a divider. No people drawn, no Native iconography, the tribe named in full and played "
                     "straight, humor only on the box, the form and the counter."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end + 2.0, 2),
@@ -197,7 +194,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
                  "headline": "STILL IN THE BOX", "name": "Alaska", "motion_by_s": 0.2,
                  "loopback": "The last beat settles on the frame-one desk, the card face on Dotty's folded cover left of the divider and the sealed box saluting right of it, so the end frame is the first frame with the box at peace."},
         "open_loop": {"plant_t": b_at(4), "pay_t": b_at(23), "plant_glow_s": 0.5, "plant_sfx": "tap",
-                      "what": "The sealed box leaning toward the money asks what Alaska is buying. The middle shows the four planning rows, the line still being tested and the counter at 0, the turn shows the company's watch and that the state file names no device, and the button answers, the asking, not the watch"},
+                      "what": "The sealed box leaning toward the money asks what Alaska is buying. The middle shows the three planning rows, the line still being tested and the counter at 0, the turn shows the company's watch and that the state file names no device, and the button answers, the asking, not the watch"},
         "throughline": {"object": "the WatchBox's tape seal", "lands_in_button": "the box smooths its own tape flat and salutes, still sealed",
                         "states": [
                             {"at_s": b_at(2), "state": "T0 twangs the lid shut in the cold open"},
@@ -205,7 +202,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
                             {"at_s": b_at(17), "state": "T2 sags as the box deflates at the 0"},
                             {"at_s": b_at(24), "state": "T3 smoothed flat, sealed, saluting"}]},
         "reveals": [
-            {"t": b_at(14), "type": "scale-pullback", "what": "the camera rises off Dotty's fourth tick over the southern panhandle as the dashed signal line draws out across the water", "hold_s": 0.8},
+            {"t": b_at(14), "type": "scale-pullback", "what": "the camera rises off Dotty's third tick over the southern panhandle as the dashed signal line draws out across the water", "hold_s": 0.8},
             {"t": b_at(17), "type": "mask-wipe", "what": "a hard ink divider slides in over the counter and reveals the sealed box in its panel", "hold_s": 0.5}],
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 3, "offset": 0.0, "level": 1.05}, {"at_s": round(b_at(15) - 0.3, 3), "level": 0.5},
