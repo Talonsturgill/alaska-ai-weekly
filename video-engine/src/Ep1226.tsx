@@ -93,7 +93,7 @@ const Frame: React.FC<{p: SP; cam: Cam; overlay?: React.ReactNode; bg?: string; 
 
 // ------------------------------------------------------------------ shared set pieces
 /** the rain-window desk: a window with streaking rain and a hemlock silhouette, a cedar table, a warm lamp pool */
-const RainDesk: React.FC<{f: number; deskY?: number; lamp?: string; breakK?: number; rain?: number}> = ({f, deskY = 1180, lamp = C.lamp, breakK = 0, rain = 1}) => (
+const RainDesk: React.FC<{f: number; deskY?: number; lamp?: string; breakK?: number; rain?: number; variant?: number}> = ({f, deskY = 1180, lamp = C.lamp, breakK = 0, rain = 1, variant = -1}) => (
   <g>
     <defs>
       <linearGradient id="rdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.rain} /><stop offset="1" stopColor={C.rainD} /></linearGradient>
@@ -115,7 +115,24 @@ const RainDesk: React.FC<{f: number; deskY?: number; lamp?: string; breakK?: num
     })}
     <rect x={-200} y={deskY - 40} width={1480} height={1000} fill="url(#rdTable)" stroke={INK} strokeWidth={6} />
     {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-200,${deskY + 30 + i * 70} q600,${18 - i * 6} 1480,0`} stroke={C.cedarD} strokeWidth={3} fill="none" opacity={0.5} />)}
-    <rect x={-200} y={-200} width={1480} height={2400} fill="url(#rdLamp)" />
+    {variant >= 0 && <g>
+      {/* the near desk under the caption: a mug with its steam, a pencil and a paperclip, moved per shot */}
+      <g transform={`translate(${variant ? 820 : 180} 1640)`}>
+        <ellipse cx={0} cy={96} rx={120} ry={26} fill="#000" opacity={0.3} />
+        <path d="M-90,-40 L-80,90 Q0,112 80,90 L90,-40 Z" fill="#C7D3CF" stroke={INK} strokeWidth={6} />
+        <ellipse cx={0} cy={-40} rx={90} ry={22} fill="#5A3B26" stroke={INK} strokeWidth={6} />
+        <path d="M88,-10 q60,0 50,50 q-8,36 -56,30" fill="none" stroke={INK} strokeWidth={14} />
+        {[0, 1, 2].map((i) => <path key={i} d={`M${-30 + i * 30},-70 q${16 * Math.sin(f / 14 + i)},-40 0,-80 q${-16 * Math.sin(f / 17 + i)},-40 0,-80`} stroke="#EAF3F1" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.35 + 0.15 * Math.sin(f / 11 + i)} />)}
+      </g>
+      <g transform={`translate(${variant ? 260 : 700} ${variant ? 1790 : 1760}) rotate(${variant ? 8 : -12})`}>
+        <ellipse cx={20} cy={22} rx={190} ry={12} fill="#000" opacity={0.25} />
+        <rect x={-170} y={-14} width={300} height={28} rx={6} fill={C.brass} stroke={INK} strokeWidth={5} />
+        <rect x={110} y={-14} width={34} height={28} fill={C.orange} stroke={INK} strokeWidth={5} />
+        <path d="M-170,-14 L-216,0 L-170,14 Z" fill={C.paperD} stroke={INK} strokeWidth={4} />
+      </g>
+      <path d={`M${variant ? 560 : 420},1580 l0,50 a12,12 0 0 0 24,0 l0,-42 a8,8 0 0 0 -16,0 l0,36`} stroke={C.grey} strokeWidth={5} fill="none" transform={`rotate(${variant ? -60 : 40} ${variant ? 570 : 430} 1600)`} />
+    </g>}
+    <rect x={-200} y={-200} width={1480} height={2400} fill="url(#rdLamp)" /> {/* caption-band-ok */}
   </g>
 );
 
@@ -221,7 +238,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
         opacity={ease(f, 0, 8)}>STILL IN THE BOX</text>
       <Plate text="PLANNING AWARD" y={1230} x={330} p={ease(f, b(5), 10)} tone="orange" />
     </>}>
-      <RainDesk f={f} />
+      <RainDesk f={f} variant={0} />
       <BoxPanel x={620} y={700} w={360} h={480} />
       <Divider x={600} y0={640} y1={1260} shiver={settle(f, b(28) + 4, 6, 5)} />
       <g opacity={card}><AwardCard x={330} y={900 - 60 * (1 - card)} s={lerp(1.15, 1, card)} rot={-3 + settle(f, b(1) + 8, 3)} glow={lean} /></g>
@@ -511,22 +528,54 @@ const S5: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ S6 folded, sealed
+// The frame-one desk again. Dotty (rows bare, the box is in frame) folds shut on "asking": she narrows to an edge and her
+// cover opens out, the orange PLANNING AWARD stamp impression large across it and the c4 card face clipped beneath, her eyes
+// now closed and content in the band. Across the divider the box smooths its tape and salutes on "watch"; the rain thins,
+// the window break opens and the lamp warms through the tail.
+const COVER = {x0: 120, x1: 560, y0: 760, y1: 1180};
+const DottyCover: React.FC<{f: number}> = ({f}) => {
+  const cx = (COVER.x0 + COVER.x1) / 2, w = COVER.x1 - COVER.x0;
+  return (
+    <g>
+      <rect x={COVER.x0 + 12} y={COVER.y0 + 16} width={w} height={COVER.y1 - COVER.y0} rx={14} fill="#000" opacity={0.28} />
+      <rect x={COVER.x0} y={COVER.y0} width={w} height={COVER.y1 - COVER.y0} rx={14} fill={C.paper} stroke={INK} strokeWidth={6} />
+      <rect x={COVER.x0 + 10} y={COVER.y0 + 60} width={w - 20} height={COVER.y1 - COVER.y0 - 72} rx={8} fill="none" stroke={C.paperD} strokeWidth={4} />
+      <path d={`M${COVER.x0},${COVER.y0 + 14} a14,14 0 0 1 14,-14 L${COVER.x1 - 14},${COVER.y0} a14,14 0 0 1 14,14 L${COVER.x1},${COVER.y0 + 50} L${COVER.x0},${COVER.y0 + 50} Z`} fill={C.lichen} stroke={INK} strokeWidth={6} />
+      {[-1, 1].map((sd) => <path key={sd} d={`M${cx + sd * 46 - 16},${COVER.y0 + 26} q16,14 32,0`} stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />)}
+      <path d={`M${COVER.x1 - 90},${COVER.y0 - 30} l0,62 a12,12 0 0 0 24,0 l0,-52 a8,8 0 0 0 -16,0 l0,44`} stroke={C.grey} strokeWidth={5} fill="none" />
+      <g transform={`rotate(-4 ${cx} 840)`}>
+        <rect x={cx - 214} y={800} width={428} height={80} rx={10} fill="none" stroke={C.orange} strokeWidth={6} />
+        <text x={cx} y={856} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={46} fill={C.orange} opacity={0.92 + 0.05 * Math.sin(f / 17)}>PLANNING AWARD</text>
+      </g>
+      <AwardCard x={340} y={998} s={0.68} />
+    </g>
+  );
+};
+
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const fold = easeIO(f, b(23), 14);
+  const tF = b(23) - 4;
+  const u = clamp01((f - tF) / 14);
   const salute = ease(f, b(24), 12);
+  const smooth = easeIO(f, b(24) - 14, 12);
   const brk = easeIO(f, b(24), 60);
   const lamp = brk > 0.5 ? C.lamp2 : C.lamp;
+  const cx = (COVER.x0 + COVER.x1) / 2;
   return (
-    <Frame p={p} cam={{z: 1.04, fx: 540, fy: 920}} warm={0.06 + 0.05 * brk} overlay={<Plate text="PLANNING AWARD" y={1230} x={300} p={ease(f, b(23), 10)} tone="orange" />}>
-      <RainDesk f={f} lamp={lamp} breakK={brk} rain={1 - 0.6 * brk} />
+    <Frame p={p} cam={{z: lerp(1.04, 1.08, easeIO(f, 0, 200)), fx: 540, fy: 920}} warm={0.06 + 0.05 * brk}>
+      <RainDesk f={f} lamp={lamp} breakK={brk} rain={1 - 0.6 * brk} variant={1} />
       <BoxPanel x={620} y={700} w={360} h={480} />
       <Divider x={600} y0={640} y1={1260} />
-      <AwardCard x={300} y={1080} s={0.7} />
-      <g transform={`translate(300 ${900}) scale(${lerp(1, 0.9, fold)} 1)`}>
-        <Dotty x={0} y={70} f={f} scale={0.6} mood={fold > 0.5 ? 'beam' : 'proud'} band={C.lichen} labels={DOTTY_LABELS} fill={3} />
-      </g>
-      <WatchBox x={800} y={1150} f={f} scale={0.95} mood={salute > 0.5 ? 'proud' : 'quiet'} salute={salute} look={-1} />
+      <IdleFigure f={f} x={cx} footY={COVER.y1} h={420} seed={61} cues={[b(23), b(24)]} act>
+        {u < 0.5 ? (
+          <g transform={`translate(${cx} 0) scale(${1 - 2 * u} 1) translate(${-cx} 0)`}>
+            <Dotty x={cx} y={COVER.y1} f={f} scale={0.8} mood="proud" band={C.lichen} labels={['', '', '']} fill={3} look={0.6} id="dt6" />
+          </g>
+        ) : (
+          <g transform={`translate(${cx} 0) scale(${2 * u - 1} 1) translate(${-cx} 0)`}><DottyCover f={f} /></g>
+        )}
+      </IdleFigure>
+      <WatchBox x={800} y={1150} f={f} scale={0.95} mood={salute > 0.5 ? 'proud' : 'quiet'} salute={salute} look={-1} lidStrain={2 * (1 - smooth)} sq={settle(f, b(24), 0.4, 5)} />
     </Frame>
   );
 };

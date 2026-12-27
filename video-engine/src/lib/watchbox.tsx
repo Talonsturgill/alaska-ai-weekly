@@ -45,10 +45,10 @@ export const WatchBox: React.FC<{
           <path d="M0,0 Q-30,20 -34,58" stroke={WB.ink} strokeWidth={22} strokeLinecap="round" fill="none" />
           <path d="M0,0 Q-30,20 -34,58" stroke={WB.charcoalL} strokeWidth={14} strokeLinecap="round" fill="none" />
         </g>
-        <g transform={`translate(${w / 2 - 6} ${-h * 0.45}) rotate(${-armR - 60})`}>
+        {salute <= 0.01 && <g transform={`translate(${w / 2 - 6} ${-h * 0.45}) rotate(${armR})`}>
           <path d="M0,0 Q30,20 34,58" stroke={WB.ink} strokeWidth={22} strokeLinecap="round" fill="none" />
           <path d="M0,0 Q30,20 34,58" stroke={WB.charcoalL} strokeWidth={14} strokeLinecap="round" fill="none" />
-        </g>
+        </g>}
         {/* body */}
         <path d={`M${-w / 2},0 L${-w / 2 - sag},${-h + lid} L${w / 2 + sag},${-h + lid} L${w / 2},0 Z`} fill={`url(#${gid}b)`} stroke={WB.ink} strokeWidth={5} strokeLinejoin="round" />
         <rect x={-w / 2 + 10} y={-h + lid + 10} width={16} height={h - lid - 24} rx={6} fill="#fff" opacity={0.06} />
@@ -80,6 +80,11 @@ export const WatchBox: React.FC<{
           <path d={mood === 'deflated' ? 'M-14,36 Q0,28 14,36' : mood === 'proud' || mood === 'eager' ? 'M-16,30 Q0,44 16,30' : mood === 'sheepish' ? 'M-12,34 Q2,30 12,36' : 'M-10,34 L10,34'}
             stroke={WB.ink} strokeWidth={4} fill="none" strokeLinecap="round" />
         </g>
+        {/* the salute: the right stub arm comes round IN FRONT of the body and up to the lid edge */}
+        {salute > 0.01 && <g transform={`translate(${w / 2 - 10} ${-h * 0.45}) rotate(${armR}) scale(${1 + 0.85 * salute})`}>
+          <path d="M0,0 Q30,20 34,58" stroke={WB.ink} strokeWidth={22 / (1 + 0.85 * salute)} strokeLinecap="round" fill="none" />
+          <path d="M0,0 Q30,20 34,58" stroke={WB.charcoalL} strokeWidth={14 / (1 + 0.85 * salute)} strokeLinecap="round" fill="none" />
+        </g>}
       </g>
     </g>
   );
