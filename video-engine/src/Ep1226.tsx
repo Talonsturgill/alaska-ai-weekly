@@ -118,20 +118,23 @@ const RainDesk: React.FC<{f: number; deskY?: number; lamp?: string; breakK?: num
   </g>
 );
 
-/** the c4 award card, the state's file row. `blank` shows the device line, empty, `glow` lifts the figure */
+/** the c4 award card, the state's file row (c4's approved string, split into its two printed rows). `blank` shows the device
+ *  line, empty, `glow` lifts the figure, `muted` dims the dashed blank once the question stamp sits on it */
+const C4_ROW = '$245,477 · OPIAID · PRELIMINARY';
+const [C4_FIG, C4_SUB] = [C4_ROW.split(' · ')[0], C4_ROW.split(' · ').slice(1).join(' · ')];
 const AwardCard: React.FC<{x: number; y: number; s?: number; rot?: number; glow?: number; blank?: number; muted?: number}> = ({x, y, s = 1, rot = 0, glow = 0, blank = 0, muted = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <rect x={-196} y={-112} width={400} height={240} rx={10} fill="#000" opacity={0.3} />
-    <rect x={-200} y={-120} width={400} height={240} rx={10} fill={C.paper} stroke={INK} strokeWidth={5} />
-    <rect x={-188} y={-108} width={376} height={216} rx={6} fill="none" stroke={C.water} strokeWidth={2.5} />
+    <rect x={-194} y={-110} width={400} height={260} rx={10} fill="#000" opacity={0.3} />
+    <rect x={-200} y={-120} width={400} height={260} rx={10} fill={C.paper} stroke={INK} strokeWidth={5} />
+    <rect x={-188} y={-108} width={376} height={236} rx={6} fill="none" stroke={C.water} strokeWidth={2.5} />
     <rect x={-188} y={-108} width={376} height={34} fill={C.lichen} opacity={0.9} />
-    <text x={0} y={-83} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={C.paper} letterSpacing={2}>STATE FILE · RHTP YEAR 2</text>
+    <text x={0} y={-83} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={C.paper} letterSpacing={2}>RHTP YEAR 2</text>
     {glow > 0 && <ellipse cx={0} cy={-18} rx={170} ry={44} fill={C.lamp2} opacity={0.6 * glow} />}
-    <text x={0} y={0} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={62} fill={INK}>$245,477</text>
-    <text x={0} y={44} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.water} letterSpacing={1.5}>OPIAID · PRELIMINARY</text>
+    <text x={0} y={0} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={62} fill={INK}>{C4_FIG}</text>
+    <text x={0} y={44} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.water} letterSpacing={1.5}>{C4_SUB}</text>
     {blank > 0 && <g opacity={blank}>
-      <text x={-170} y={92} fontFamily={MONO} fontWeight={800} fontSize={20} fill={C.water}>DEVICE</text>
-      <line x1={-80} y1={94} x2={170} y2={94} stroke={INK} strokeWidth={3} strokeDasharray="10 8" opacity={1 - 0.5 * muted} />
+      <text x={-170} y={112} fontFamily={MONO} fontWeight={800} fontSize={20} fill={C.water}>DEVICE</text>
+      <line x1={-80} y1={114} x2={170} y2={114} stroke={INK} strokeWidth={3} strokeDasharray="10 8" opacity={1 - 0.5 * muted} />
     </g>}
   </g>
 );
@@ -152,10 +155,10 @@ const Divider: React.FC<{x: number; y0: number; y1: number; shiver?: number}> = 
   </g>
 );
 
-const QStamp: React.FC<{x: number; y: number; k: number; f: number; a: number}> = ({x, y, k, f, a}) => k <= 0.01 ? null : (
+const QStamp: React.FC<{x: number; y: number; k: number; f: number; a: number; r?: number}> = ({x, y, k, f, a, r = 58}) => k <= 0.01 ? null : (
   <g transform={`translate(${x} ${y - 160 * (1 - k)}) scale(${1 + 0.25 * (1 - k)}) rotate(${-8 + settle(f, a + 8, 4, 6)})`} opacity={Math.min(1, k * 2)}>
-    <circle r={58} fill="none" stroke={INK} strokeWidth={7} opacity={0.9} />
-    <text x={0} y={30} textAnchor="middle" fontFamily="Fraunces" fontWeight={900} fontSize={88} fill={INK}>?</text>
+    <circle r={r} fill={C.paper} fillOpacity={0.55} stroke={INK} strokeWidth={7} opacity={0.95} />
+    <text x={0} y={r * 0.52} textAnchor="middle" fontFamily="Fraunces" fontWeight={900} fontSize={r * 1.5} fill={INK}>?</text>
   </g>
 );
 
@@ -291,44 +294,95 @@ const S3: React.FC<SceneProps> = ({p}) => {
 };
 
 // ------------------------------------------------------------------ S4 zero, then the box
+// Laid out from CENTER[4]: a wide brass counter on a sage clinician console, then the divider slides to x 540 and the
+// counter moves to the left half (digits at 93 px), the c4 card slides in under it with its blank device line, the box rises
+// on the right under the three-row claim card, the claim's arrow bounces off the divider, and the ? stamp lands on the blank.
+const ODO = {S: 150, w: 600, h: 300};
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const boot = ease(f, b(15) + 6, 10);
+  const boot = ease(f, b(15) + 4, 10);
   const locked = f >= b(16);
-  const jolt = settle(f, b(16), 10, 4);
-  const div = easeIO(f, b(17), 16);
+  const jolt = settle(f, b(16), 12, 4);
+  const div = easeIO(f, b(17), 18);
   const boxUp = ease(f, b(17) + 12, 16);
   const deflate = easeIO(f, b(17) + 40, 18);
   const claim = ease(f, b(18), 12);
-  const award = ease(f, b(26) - 10, 14);
-  const arrow = clamp01((f - b(26)) / 8);
+  const toe = ease(f, b(18) - 6, 12);
+  const award = ease(f, b(26) - 12, 14);
+  const arrow = clamp01((f - b(26) + 2) / 8);
+  const bounce = settle(f, b(26) + 6, 26, 5);
   const stamp = ease(f, b(19) - 6, 8);
-  const odoX = lerp(540, 290, div);
-  const spin = locked ? 0 : (f * 0.9) % 10;
-  const cam = {z: 1, fx: 540, fy: 940};
+  const odoX = lerp(540, 290, div), odoY = lerp(860, 800, div), odoS = lerp(1, 0.62, div);
+  const spin = locked ? 0 : f < b(15) + 14 ? 0 : (f * 0.9) % 10;
+  const blur = !locked && f >= b(15) + 14 ? 1 : 0;
+  const cam = {z: lerp(1, 1.04, easeIO(f, 0, 320)), fx: 540, fy: 940};
+  const lineIn = easeIO(f, 0, 18);
+  const pulseX = lerp(-40, 70, ((f % 46) / 46));
+  const boxY = 1100 + 260 * (1 - boxUp) - 54 * toe;
+  const mood = f > b(20) ? 'quiet' : f > b(26) ? 'sheepish' : f > b(18) ? 'curious' : deflate > 0.5 ? 'deflated' : 'curious';
   return (
     <Frame p={p} cam={cam} bg={C.sage} overlay={<>
-      <Plate text="NO PATIENTS ENROLLED" y={lerp(1080, 1210, div)} x={odoX} p={ease(f, b(16), 8)} size={div > 0.5 ? 26 : 34} />
+      <Plate text="NO PATIENTS ENROLLED" y={lerp(1080, 952, div)} x={odoX} p={ease(f, b(16), 6)} size={Math.round(lerp(34, 26, div))} />
     </>}>
-      <rect x={-200} y={-200} width={1480} height={2400} fill={C.sage} />
-      <rect x={60} y={600} width={960} height={640} rx={26} fill={C.sageD} stroke={INK} strokeWidth={6} opacity={0.6} />
-      <path d={`M-40,1190 L${lerp(-40, 110, clamp01((f - 0) / 20))},1190`} stroke={INK} strokeWidth={5} strokeDasharray="16 12" />
-      <circle cx={110} cy={1190} r={14} fill={C.paper} stroke={INK} strokeWidth={4} />
-      <g transform={`translate(${odoX + jolt} ${880}) scale(${lerp(1, 0.8, div)})`} opacity={boot}>
-        <rect x={-150} y={-110} width={300} height={220} rx={26} fill={C.brass} stroke={INK} strokeWidth={6} />
-        <Odometer x={0} y={0} value={spin} digits={1} size={110} id="s4od" commas={false} fg={C.paper} bg={INK} />
+      <rect x={-200} y={-200} width={1480} height={2400} fill={C.sage} /> {/* caption-band-ok */}
+      {/* the console's back wall: a vent grille and a drooping cable bundle fill the top band */}
+      {Array.from({length: 7}).map((_, i) => <rect key={i} x={160 + i * 110} y={250} width={70} height={14} rx={7} fill={C.sageD} stroke={INK} strokeWidth={3} />)}
+      {[0, 1, 2].map((i) => <path key={i} d={`M-40,${120 + i * 24} C300,${300 + i * 30 + 6 * Math.sin(f / 30 + i)} 700,${300 + i * 26} 1120,${140 + i * 20}`} stroke={[C.cedarD, INK, C.water][i]} strokeWidth={10} fill="none" strokeLinecap="round" />)}
+      <rect x={60} y={430} width={960} height={870} rx={26} fill={C.sageD} stroke={INK} strokeWidth={6} />
+      <rect x={84} y={454} width={912} height={822} rx={18} fill="none" stroke={C.sage} strokeWidth={3} opacity={0.7} />
+      {/* the console's control rail: sliders that drift and toggle caps, no words */}
+      <rect x={110} y={474} width={860} height={104} rx={16} fill="#5F7360" stroke={INK} strokeWidth={4} />
+      {Array.from({length: 6}).map((_, i) => { const ky = 526 + 22 * Math.sin(f / (23 + i * 4) + i * 1.3);
+        return <g key={i}><line x1={160 + i * 66} y1={492} x2={160 + i * 66} y2={560} stroke={INK} strokeWidth={5} strokeLinecap="round" />
+          <rect x={146 + i * 66} y={ky - 10} width={28} height={20} rx={5} fill={C.panel} stroke={INK} strokeWidth={3} /></g>; })}
+      {Array.from({length: 4}).map((_, i) => <g key={i}><circle cx={640 + i * 82} cy={526} r={26} fill={C.panelD} stroke={INK} strokeWidth={4} />
+        <circle cx={640 + i * 82} cy={526} r={11} fill={i === 1 ? C.orange : '#2B3033'} opacity={i === 1 ? 0.6 + 0.4 * Math.sin(f / 9) : 1} /></g>)}
+      {/* the console front under the caption: vent slots and feet */}
+      <rect x={40} y={1300} width={1000} height={700} fill="#5F7360" stroke={INK} strokeWidth={6} /> {/* caption-band-ok */}
+      {Array.from({length: 12}).map((_, i) => <rect key={i} x={120 + (i % 6) * 140} y={1560 + Math.floor(i / 6) * 70} width={100} height={16} rx={8} fill="#3F4F41" />)}
+      {/* the dashed line enters at the left frame edge and plugs into the port; its pulse dies short of it */}
+      <path d={`M-40,1262 L${lerp(-40, 110, lineIn)},1262`} stroke={INK} strokeWidth={6} strokeDasharray="16 12" />
+      <circle cx={pulseX} cy={1262} r={9} fill={C.aqua} opacity={0.9 * (1 - (f % 46) / 46)} />
+      <rect x={92} y={1242} width={40} height={40} rx={8} fill={C.panelD} stroke={INK} strokeWidth={4} />
+      <circle cx={112} cy={1262} r={8} fill={INK} />
+      {/* the counter: a wide brass instrument, the window at its centre */}
+      <g transform={`translate(${odoX + jolt} ${odoY}) scale(${odoS})`} opacity={boot}>
+        <ellipse cx={0} cy={ODO.h / 2 + 14} rx={ODO.w * 0.46} ry={16} fill="#000" opacity={0.25} />
+        <rect x={-ODO.w / 2} y={-ODO.h / 2} width={ODO.w} height={ODO.h} rx={30} fill={C.brass} stroke={INK} strokeWidth={7} />
+        <rect x={-ODO.w / 2 + 16} y={-ODO.h / 2 + 14} width={ODO.w - 32} height={22} rx={11} fill={C.lamp2} opacity={0.35} />
+        <rect x={-ODO.w / 2 + 12} y={ODO.h / 2 - 34} width={ODO.w - 24} height={20} rx={10} fill={C.brassD} opacity={0.5} />
+        {[-1, 1].map((sd) => <g key={sd}>
+          <circle cx={sd * (ODO.w / 2 - 70)} cy={0} r={46} fill={C.brassD} stroke={INK} strokeWidth={5} />
+          <circle cx={sd * (ODO.w / 2 - 70)} cy={0} r={30} fill={C.brass} stroke={INK} strokeWidth={3} />
+          <line x1={sd * (ODO.w / 2 - 70)} y1={0} x2={sd * (ODO.w / 2 - 70) + 22 * Math.cos(f / (14 + sd * 3))} y2={22 * Math.sin(f / (14 + sd * 3))} stroke={INK} strokeWidth={5} strokeLinecap="round" />
+        </g>)}
+        {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], i) => <circle key={i} cx={sx * (ODO.w / 2 - 22)} cy={sy * (ODO.h / 2 - 22)} r={7} fill={C.brassD} stroke={INK} strokeWidth={2} />)}
+        <g style={{filter: blur ? 'blur(11px)' : undefined, opacity: blur ? 0.85 : 1}}>
+          <Odometer x={0} y={-(ODO.S * 1.45 + 14) / 2} value={spin} digits={1} size={ODO.S} id="s4od" commas={false} fg={C.paper} bg={INK} />
+        </g>
       </g>
-      {div > 0.01 && <Divider x={lerp(1200, 540, div)} y0={600} y1={1260} shiver={settle(f, b(26) + 6, 7, 5)} />}
-      {div > 0.01 && <BoxPanel x={lerp(1220, 560, div)} y={620} w={460} h={560} />}
-      {boxUp > 0.01 && <g clipPath="url(#s4p)"><defs><clipPath id="s4p"><rect x={570} y={560} width={440} height={610} /></clipPath></defs>
-        <WatchBox x={790} y={1150 + 260 * (1 - boxUp) - 30 * ease(f, b(18), 12)} f={f} scale={0.9} tiptoe={ease(f, b(18) - 6, 12) * (1 - deflate * 0.2)}
-          mood={f > b(20) ? 'quiet' : f > b(26) ? 'sheepish' : deflate > 0.5 ? 'deflated' : 'curious'} deflate={deflate * (1 - ease(f, b(18), 10))} look={-1} />
+      {div > 0.01 && <BoxPanel x={lerp(1220, 560, div)} y={620} w={460} h={500} />}
+      {boxUp > 0.01 && <g clipPath="url(#s4p)"><defs><clipPath id="s4p"><rect x={574} y={560} width={432} height={546} /></clipPath></defs>
+        <WatchBox x={790} y={boxY} f={f} scale={0.9} tiptoe={toe * (1 - deflate * 0.2)} mood={mood} deflate={deflate * (1 - toe)} look={-1}
+          sq={settle(f, b(17) + 28, 0.5, 4)} bump={settle(f, b(26) + 6, 0.6, 5)} />
       </g>}
-      <ClaimCard x={790} y={720} k={claim} lines={['COMPANY SAYS', 'WATCH TO CLINICIAN DASHBOARD']} tag="2025" s={0.62} />
-      {arrow > 0 && <path d={`M620,780 Q${lerp(600, 560, arrow)},${lerp(800, 900, arrow)} ${lerp(600, 548, arrow) + settle(f, b(26) + 8, 18, 5)},${lerp(820, 940, arrow)}`}
-        stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />}
-      <g opacity={award}><AwardCard x={290} y={lerp(1280, 1080, award)} s={0.95} blank={award} muted={stamp} /></g>
-      <QStamp x={330} y={1140} k={stamp} f={f} a={b(19)} />
+      {div > 0.01 && <Divider x={lerp(1200, 540, div)} y0={600} y1={1260} shiver={settle(f, b(26) + 6, 8, 5)} />}
+      {/* the c15 claim card, three rows at 34 px, pinned to the panel top, its 2025 tag at the top-right corner */}
+      {claim > 0.01 && <g transform={`translate(790 ${723 - 120 * (1 - claim)}) rotate(${settle(f, b(18) + 10, 3, 6)})`} opacity={Math.min(1, claim * 1.6)}>
+        <rect x={-204} y={-75} width={416} height={166} rx={8} fill="#000" opacity={0.3} />
+        <rect x={-208} y={-83} width={416} height={166} rx={8} fill={C.paper} stroke={INK} strokeWidth={4} />
+        {['COMPANY SAYS', 'WATCH TO CLINICIAN', 'DASHBOARD'].map((l, i) => <text key={i} x={0} y={-83 + 11 + 48 * (i + 0.5) + 12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={34} fill={INK}>{l}</text>)}
+        <circle cx={0} cy={-90} r={9} fill={C.orangeD} stroke={INK} strokeWidth={3} />
+        <g transform="translate(170 -103)"><rect x={-40} y={-20} width={80} height={40} rx={6} fill={C.water} stroke={INK} strokeWidth={3} />
+          <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.paper}>2025</text></g>
+      </g>}
+      {/* the claim's arrow aims across at the blank device line and bounces off the divider */}
+      {arrow > 0 && <g>
+        <path d={`M600,790 Q${lerp(590, 572, arrow)},${lerp(820, 880, arrow)} ${lerp(590, 562, arrow) + bounce},${lerp(830, 920, arrow)}`} stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
+        <path d={`M0,0 l18,-10 l0,20 Z`} fill={INK} transform={`translate(${lerp(590, 562, arrow) + bounce} ${lerp(830, 920, arrow)}) rotate(${150 + bounce})`} />
+      </g>}
+      <g opacity={award}><AwardCard x={290} y={lerp(1300, 1090, award)} s={0.9} blank={award} muted={stamp} /></g>
+      <QStamp x={300} y={1193} k={stamp} f={f} a={b(19)} r={42} />
     </Frame>
   );
 };
