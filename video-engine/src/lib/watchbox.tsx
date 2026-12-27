@@ -5,7 +5,7 @@ import React from 'react';
 // but not chosen: it is always sealed (no `open` param by design, only `lidStrain` 0..8 px of the lid pushing at the tape).
 // Origin is the contact point (bottom centre). Moods eager/curious/sheepish/deflated/quiet/proud. `tiptoe` lifts it off its
 // shadow, `deflate` sags the sides and tape, `salute` raises the right stub arm to the lid, `peek` 0..1 hides the box behind a
-// panel edge below `peekY` (the caller clips), `look` -1..1 moves the pupils, `bump` a sideways squash.
+// panel edge below `peekY` (the caller clips), `look` -1..1 moves the pupils, `bump` a sideways squash, `eyes` 0..1 a cued blink.
 export const WB = {w: 220, h: 250, lid: 46, charcoal: '#2B3033', charcoalL: '#3D4448', charcoalD: '#1C2023', pewter: '#A7ADB0',
   pewterL: '#D3D7D8', tape: '#C9B98F', tapeD: '#9F9068', ink: '#14201E', eye: '#F4F1E6'};
 
@@ -13,23 +13,23 @@ export type WatchBoxMood = 'eager' | 'curious' | 'sheepish' | 'deflated' | 'quie
 
 export const WatchBox: React.FC<{
   x: number; y: number; f: number; scale?: number; mood?: WatchBoxMood; look?: number; lidStrain?: number; tiptoe?: number;
-  deflate?: number; salute?: number; bump?: number; sq?: number; shadow?: boolean; ph?: number; id?: string;
+  deflate?: number; salute?: number; bump?: number; sq?: number; shadow?: boolean; ph?: number; id?: string; eyes?: number;
 }> = ({x, y, f, scale = 1, mood = 'eager', look = 0, lidStrain = 0, tiptoe = 0, deflate = 0, salute = 0, bump = 0, sq = 0,
-  shadow = true, ph = 0, id = 'wb'}) => {
+  shadow = true, ph = 0, id = 'wb', eyes = 1}) => {
   const {w, h, lid} = WB;
   const breath = 1 + 0.014 * Math.sin(f / 19 + ph);
   const sway = 1.2 * Math.sin(f / 37 + ph) + bump * 6;
   const lift = tiptoe * 26 + (mood === 'eager' ? 3 * Math.abs(Math.sin(f / 9 + ph)) : 0);
   const sy = breath * (1 - 0.08 * deflate) * (1 - sq * 0.12);
   const sx = (1 + 0.05 * deflate) * (1 + sq * 0.1) * (1 + Math.abs(bump) * 0.04);
-  const blink = Math.sin(f / 47 + ph * 3) > 0.976 ? 0.15 : 1;
+  const blink = Math.sin(f / 47 + ph * 3) > 0.976 ? 0.15 : Math.max(0.15, Math.min(1, eyes));
   const eyeH = 26 * blink * (mood === 'sheepish' ? 0.7 : mood === 'deflated' ? 0.55 : mood === 'quiet' ? 0.85 : 1);
   const lidUp = Math.max(0, Math.min(8, lidStrain)) * (0.7 + 0.3 * Math.sin(f / 3.1));
   const gid = `${id}${Math.round(x)}`;
   const px = look * 8, py = mood === 'deflated' ? 6 : mood === 'sheepish' ? 4 : mood === 'curious' ? -3 : 0;
   const brow = mood === 'deflated' ? 8 : mood === 'sheepish' ? 5 : mood === 'curious' ? -6 : mood === 'proud' ? -3 : 0;
   const armR = -30 - salute * 118, armL = 24 + (mood === 'eager' ? 14 * Math.sin(f / 7 + ph) : 0) + deflate * 18;
-  const sag = deflate * 6;
+  const sag = deflate * 12;
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       {shadow && <ellipse cx={0} cy={4} rx={w * 0.56 * (1 - tiptoe * 0.25)} ry={14 * (1 - tiptoe * 0.3)} fill="#000" opacity={0.3 - tiptoe * 0.12} />}
