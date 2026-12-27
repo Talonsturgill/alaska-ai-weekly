@@ -41,6 +41,26 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const settle = (f: number, a: number, amp = 1, k = 5) => (f < a ? 0 : amp * Math.exp(-(f - a) / k) * Math.sin((f - a) / 1.7));
 const drop = (f: number, a: number, d = 10) => 1 - ease(f, a, d);
 
+/** a soft light or mist pool: a radial gradient with a full falloff, never a hard-edged ellipse */
+const SoftPool: React.FC<{id: string; cx: number; cy: number; rx: number; ry: number; color: string; a: number}> = ({id, cx, cy, rx, ry, color, a}) => (
+  <g>
+    <defs><radialGradient id={id} cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={color} stopOpacity={a} /><stop offset="0.5" stopColor={color} stopOpacity={a * 0.45} /><stop offset="1" stopColor={color} stopOpacity={0} /></radialGradient></defs>
+    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={`url(#${id})`} />
+  </g>
+);
+
+/** the painted map's deckled paper edge lying on the cedar desk, at y, toward dir (-1 up, 1 down) */
+const MapEdge: React.FC<{y: number; dir: number}> = ({y, dir}) => {
+  const edgeD = Array.from({length: 23}).map((_, i) => `${-60 + i * 55},${y + dir * (6 * Math.sin(i * 1.7) + 4 * Math.sin(i * 3.1))}`).join(' L');
+  const far = dir < 0 ? -400 : 2400;
+  return <g>
+    <path d={`M-60,${far} L${edgeD} L1150,${far} Z`} fill={C.cedar} />
+    {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M-60,${y + dir * (40 + i * 52)} q600,${dir * (14 - i * 5)} 1220,0`} stroke={C.cedarD} strokeWidth={3} fill="none" opacity={0.55} />)}
+    <path d={`M${edgeD}`} stroke={C.paperD} strokeWidth={10} fill="none" />
+    <path d={`M${edgeD}`} stroke={INK} strokeWidth={4} fill="none" transform={`translate(0 ${dir * 6})`} opacity={0.6} />
+  </g>;
+};
+
 type SP = {f: number; from: number; dur: number; b: (id: number) => number; kicks: number[]; bt: (id: number) => number; acc: number; end?: number};
 type SceneProps = {p: SP};
 
@@ -92,30 +112,9 @@ const Frame: React.FC<{p: SP; cam: Cam; overlay?: React.ReactNode; bg?: string; 
 };
 
 // ------------------------------------------------------------------ shared set pieces
-/** the rain-window desk: a window with streaking rain and a hemlock silhouette, a cedar table, a warm lamp pool */
-const RainDesk: React.FC<{f: number; deskY?: number; lamp?: string; breakK?: number; rain?: number; variant?: number}> = ({f, deskY = 1180, lamp = C.lamp, breakK = 0, rain = 1, variant = -1}) => (
+/** the near desk under the caption: a mug with its steam, a pencil and a paperclip, moved per shot */
+const NearDesk: React.FC<{f: number; variant: number}> = ({f, variant}) => (
   <g>
-    <defs>
-      <linearGradient id="rdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.rain} /><stop offset="1" stopColor={C.rainD} /></linearGradient>
-      <radialGradient id="rdLamp" cx="0.2" cy="0.1" r="0.9"><stop offset="0" stopColor={lamp} stopOpacity={0.75} /><stop offset="1" stopColor={lamp} stopOpacity={0} /></radialGradient>
-      <linearGradient id="rdTable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.cedarL} /><stop offset="1" stopColor={C.cedarD} /></linearGradient>
-    </defs>
-    <rect x={-200} y={-200} width={1480} height={deskY + 200} fill="#5F6B68" />
-    <rect x={60} y={160} width={960} height={deskY - 260} rx={8} fill="url(#rdSky)" stroke={INK} strokeWidth={10} />
-    {breakK > 0 && <ellipse cx={700} cy={300} rx={420 * breakK} ry={150 * breakK} fill={C.breakSky} opacity={0.8 * breakK} />}
-    <path d="M60,880 L180,620 L260,760 L360,560 L470,780 L560,640 L700,820 L820,600 L1020,860 L1020,920 L60,920 Z" fill={C.waterL} opacity={0.55} />
-    {[160, 300, 820, 940].map((tx, i) => (
-      <path key={i} d={`M${tx},${deskY - 100} l-50,0 l50,-120 l-40,0 l40,-110 l-30,0 l30,-110 l30,110 l-30,0 l40,110 l-40,0 l50,120 Z`} fill="#3F5650" opacity={0.75} />
-    ))}
-    <line x1={540} y1={160} x2={540} y2={deskY - 100} stroke={INK} strokeWidth={10} />
-    {Array.from({length: 26}).map((_, i) => {
-      const x = 80 + ((i * 137) % 920), sp = 4 + (i % 5);
-      const y = 170 + (((f * sp + i * 97) % (deskY - 300)));
-      return <line key={i} x1={x} y1={y} x2={x - 2} y2={y + 26 + (i % 3) * 10} stroke="#EAF3F1" strokeWidth={2.5} opacity={0.45 * rain} strokeLinecap="round" />;
-    })}
-    <rect x={-200} y={deskY - 40} width={1480} height={1000} fill="url(#rdTable)" stroke={INK} strokeWidth={6} />
-    {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-200,${deskY + 30 + i * 70} q600,${18 - i * 6} 1480,0`} stroke={C.cedarD} strokeWidth={3} fill="none" opacity={0.5} />)}
-    {variant >= 0 && <g>
       {/* the near desk under the caption: a mug with its steam, a pencil and a paperclip, moved per shot */}
       <g transform={`translate(${variant ? 820 : 180} 1640)`}>
         <ellipse cx={0} cy={96} rx={120} ry={26} fill="#000" opacity={0.3} />
@@ -131,7 +130,37 @@ const RainDesk: React.FC<{f: number; deskY?: number; lamp?: string; breakK?: num
         <path d="M-170,-14 L-216,0 L-170,14 Z" fill={C.paperD} stroke={INK} strokeWidth={4} />
       </g>
       <path d={`M${variant ? 560 : 420},1580 l0,50 a12,12 0 0 0 24,0 l0,-42 a8,8 0 0 0 -16,0 l0,36`} stroke={C.grey} strokeWidth={5} fill="none" transform={`rotate(${variant ? -60 : 40} ${variant ? 570 : 430} 1600)`} />
+  </g>
+);
+
+/** the rain-window desk: a window with streaking rain and a hemlock silhouette, a cedar table, a warm lamp pool */
+const RainDesk: React.FC<{f: number; deskY?: number; lamp?: string; breakK?: number; rain?: number; variant?: number}> = ({f, deskY = 1180, lamp = C.lamp, breakK = 0, rain = 1, variant = -1}) => (
+  <g>
+    <defs>
+      <linearGradient id="rdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.rain} /><stop offset="1" stopColor={C.rainD} /></linearGradient>
+      <radialGradient id="rdLamp" cx="0.2" cy="0.1" r="0.9"><stop offset="0" stopColor={lamp} stopOpacity={0.75} /><stop offset="1" stopColor={lamp} stopOpacity={0} /></radialGradient>
+      <linearGradient id="rdTable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.cedarL} /><stop offset="1" stopColor={C.cedarD} /></linearGradient>
+    </defs>
+    <rect x={-200} y={-200} width={1480} height={deskY + 200} fill="#5F6B68" />
+    <rect x={60} y={160} width={960} height={deskY - 260} rx={8} fill="url(#rdSky)" stroke={INK} strokeWidth={10} />
+    {breakK > 0 && <g>
+      <defs><radialGradient id="rdBreak" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={C.breakSky} stopOpacity={0.85} /><stop offset="0.55" stopColor={C.breakSky} stopOpacity={0.4} /><stop offset="1" stopColor={C.breakSky} stopOpacity={0} /></radialGradient>
+        <clipPath id="rdWin"><rect x={65} y={165} width={950} height={deskY - 270} rx={6} /></clipPath></defs>
+      <ellipse cx={700} cy={330} rx={520 * breakK} ry={230 * breakK} fill="url(#rdBreak)" opacity={breakK} clipPath="url(#rdWin)" />
     </g>}
+    <path d="M60,880 L180,620 L260,760 L360,560 L470,780 L560,640 L700,820 L820,600 L1020,860 L1020,920 L60,920 Z" fill={C.waterL} opacity={0.55} />
+    {[160, 300, 820, 940].map((tx, i) => (
+      <path key={i} d={`M${tx},${deskY - 100} l-50,0 l50,-120 l-40,0 l40,-110 l-30,0 l30,-110 l30,110 l-30,0 l40,110 l-40,0 l50,120 Z`} fill="#3F5650" opacity={0.75} />
+    ))}
+    <line x1={540} y1={160} x2={540} y2={deskY - 100} stroke={INK} strokeWidth={10} />
+    {Array.from({length: 26}).map((_, i) => {
+      const x = 80 + ((i * 137) % 920), sp = 4 + (i % 5);
+      const y = 170 + (((f * sp + i * 97) % (deskY - 300)));
+      return <line key={i} x1={x} y1={y} x2={x - 2} y2={y + 26 + (i % 3) * 10} stroke="#EAF3F1" strokeWidth={2.5} opacity={0.45 * rain} strokeLinecap="round" />;
+    })}
+    <rect x={-200} y={deskY - 40} width={1480} height={1000} fill="url(#rdTable)" stroke={INK} strokeWidth={6} />
+    {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-200,${deskY + 30 + i * 70} q600,${18 - i * 6} 1480,0`} stroke={C.cedarD} strokeWidth={3} fill="none" opacity={0.5} />)}
+    {variant >= 0 && <NearDesk f={f} variant={variant} />}
     <rect x={-200} y={-200} width={1480} height={2400} fill="url(#rdLamp)" /> {/* caption-band-ok */}
   </g>
 );
@@ -147,7 +176,7 @@ const AwardCard: React.FC<{x: number; y: number; s?: number; rot?: number; glow?
     <rect x={-188} y={-108} width={376} height={236} rx={6} fill="none" stroke={C.water} strokeWidth={2.5} />
     <rect x={-188} y={-108} width={376} height={34} fill={C.lichen} opacity={0.9} />
     <text x={0} y={-83} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={C.paper} letterSpacing={2}>RHTP YEAR 2</text>
-    {glow > 0 && <ellipse cx={0} cy={-18} rx={170} ry={44} fill={C.lamp2} opacity={0.6 * glow} />}
+    {glow > 0 && <SoftPool id="acGlow" cx={0} cy={-8} rx={210} ry={50} color={C.lamp2} a={0.75 * glow} />}
     <text x={0} y={0} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={62} fill={INK}>{C4_FIG}</text>
     <text x={0} y={44} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.water} letterSpacing={1.5}>{C4_SUB}</text>
     {blank > 0 && <g opacity={blank}>
@@ -200,7 +229,7 @@ const ClaimCard: React.FC<{x: number; y: number; k: number; lines: string[]; tag
 /** the southern panhandle map, drawn from the akgeo coastline at a scale that frames Revillagigedo Island */
 const MAPW = 9000;
 const KET = akProject(-131.6461, 55.3422, {w: MAPW});
-const PanhandleMap: React.FC<{f: number; cx: number; cy: number; pin?: number; ring?: number; label?: number}> = ({f, cx, cy, pin = 0, ring = 0, label = 1}) => {
+const PanhandleMap: React.FC<{f: number; cx: number; cy: number; pin?: number; ring?: number; label?: number; pinSq?: number}> = ({f, cx, cy, pin = 0, ring = 0, label = 1, pinSq = 0}) => {
   const ox = cx - KET[0], oy = cy - KET[1];
   return (
     <g>
@@ -210,7 +239,7 @@ const PanhandleMap: React.FC<{f: number; cx: number; cy: number; pin?: number; r
       {ring > 0 && ring < 1 && [0, 1].map((i) => <circle key={i} cx={cx} cy={cy} r={(30 + 240 * ring) * (1 - 0.4 * i)} fill="none" stroke={C.aqua} strokeWidth={10 - 4 * i} opacity={1 - ring} />)}
       <circle cx={cx} cy={cy} r={9} fill={INK} />
       <text x={cx + 26} y={cy + 52} fontFamily="Fraunces" fontWeight={700} fontStyle="italic" fontSize={34} fill={C.paper} opacity={label}>Ketchikan</text>
-      {pin > 0.01 && <g transform={`translate(${cx} ${cy - 360 * (1 - pin)}) scale(2)`}>
+      {pin > 0.01 && <g transform={`translate(${cx} ${cy - 360 * (1 - pin)}) scale(${2 * (1 + 0.22 * pinSq)} ${2 * (1 - 0.28 * pinSq)})`}>
         <ellipse cx={4} cy={2} rx={16} ry={6} fill="#000" opacity={0.35 * pin} />
         <line x1={0} y1={0} x2={0} y2={-70} stroke={INK} strokeWidth={6} />
         <circle cx={0} cy={-78} r={20} fill={C.paper} stroke={INK} strokeWidth={5} />
@@ -226,25 +255,37 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const card = ease(f, b(1), 10);
   const boxIn = ease(f, b(2), 14);
-  const lean = easeIO(f, b(4), 18) * (1 - easeIO(f, b(28) - 6, 10));
+  // the box leans hard at the divider on 'preliminary', bumps it on 'Carolina', then presses its face flat to it on the question
+  const lean = easeIO(f, b(4), 14) * (1 - easeIO(f, b(30) + 26, 10));
   const bump = Math.max(0, Math.sin(clamp01((f - b(28)) / 10) * Math.PI));
-    const awake = ease(f, b(5), 10);
+  const press = easeIO(f, b(30), 7) * (1 - easeIO(f, b(30) + 20, 8));
+  const bow = -26 * press + settle(f, b(30) + 26, 14, 4) - 12 * bump;
+  const awake = ease(f, b(5), 10);
   const exitK = easeIO(f, b(6), 16);
-  const cam = {z: lerp(1, 1.12, easeIO(f, b(4), 90)), fx: 540, fy: lerp(940, 900, easeIO(f, 0, 120))};
+  // one reframe: a cut-in on the box and the divider at the bump, back out for the stamp
+  const cutIn = f >= b(28) && f < b(30) + 30 ? 1 - easeIO(f, b(30) + 22, 8) : 0;
+  const cam = {z: lerp(lerp(1, 1.12, easeIO(f, b(4), 90)), 1.26, cutIn), fx: lerp(540, 565, cutIn), fy: lerp(lerp(940, 900, easeIO(f, 0, 120)), 960, cutIn)};
+  const dart = press > 0.2 ? (Math.sin((f - b(30)) / 2.2) > 0 ? -1 : -0.2) : -1;
+  const stampOut = easeIO(f, b(5) + 10, 14);
+  const stampDip = Math.sin(clamp01((f - b(5) - 6) / 4) * Math.PI) * 14 * (1 - stampOut);
   return (
     <Frame p={p} cam={cam} overlay={<>
       <text x={540} y={600} textAnchor="middle" fontFamily="Fraunces" fontWeight={900} fontSize={92} fill={C.paper} stroke={INK} strokeWidth={6} paintOrder="stroke"
-        opacity={ease(f, 0, 8)}>STILL IN THE BOX</text>
+        letterSpacing={3} style={{wordSpacing: '0.38em'}} opacity={ease(f, 0, 8)}>STILL IN THE BOX</text>
       <Plate text="PLANNING AWARD" y={670} x={300} p={ease(f, b(5), 6)} tone="orange" />
     </>}>
       <RainDesk f={f} variant={0} />
       <BoxPanel x={620} y={700} w={360} h={480} />
-      <Divider x={600} y0={640} y1={1260} shiver={settle(f, b(28) + 4, 6, 5)} />
-      <g opacity={card}><AwardCard x={300} y={820 - 60 * (1 - card)} s={lerp(1.0, 0.85, card)} rot={-3 + settle(f, b(1) + 8, 3)} glow={lean} /></g>
+      <g transform={`translate(${settle(f, b(28) + 4, 6, 5)} 0)`}>
+        <path d={`M600,640 Q${600 + bow * 2},950 600,1260`} stroke={INK} strokeWidth={28} fill="none" strokeLinecap="round" />
+        <path d={`M594,652 Q${594 + bow * 2},950 594,1248`} stroke="#fff" strokeWidth={5} fill="none" opacity={0.12} />
+      </g>
+      <g opacity={card}><AwardCard x={300} y={820 - 60 * (1 - card)} s={lerp(1.0, 0.85, card)} rot={-3 + settle(f, b(1) + 8, 3) + 2 * press} glow={Math.max(lean, press)} /></g>
       {exitK < 1 && boxIn > 0.01 && <g clipPath="url(#s1panel)">
-        <defs><clipPath id="s1panel"><rect x={628} y={640} width={360} height={540} /></clipPath></defs>
-        <WatchBox x={800 + 260 * exitK - 22 * lean - 14 * bump} y={1150 + 200 * (1 - boxIn)} f={f} scale={0.95} mood={exitK > 0 ? 'sheepish' : lean > 0.3 ? 'curious' : 'eager'}
-          look={-1} lidStrain={6 * (1 - lean)} bump={-bump} sq={settle(f, b(2) + 12, 0.6, 4)} />
+        <defs><clipPath id="s1panel"><rect x={588 + bow} y={640} width={400} height={540} /></clipPath></defs>
+        <WatchBox x={800 + 260 * exitK - 46 * lean - 14 * bump - 40 * press} y={1150 + 200 * (1 - boxIn)} f={f} scale={0.95}
+          mood={exitK > 0 ? 'sheepish' : press > 0.2 ? 'curious' : lean > 0.3 ? 'curious' : 'eager'}
+          look={dart} lidStrain={6 * (1 - lean)} bump={-bump - 1.6 * lean - 1.2 * press} tiptoe={0.35 * press} sq={settle(f, b(2) + 12, 0.6, 4) - 0.5 * press} />
       </g>}
       {/* Dotty lies asleep on the desk beside the card (rows bare: the box is in frame); the stamp strikes her and she sits up */}
       <g opacity={ease(f, b(5) - 16, 8)}>
@@ -254,7 +295,8 @@ const S1: React.FC<SceneProps> = ({p}) => {
           </g>
         </IdleFigure>
       </g>
-      {f > b(5) - 16 && f < b(5) + 22 && <g opacity={1 - ease(f, b(5) + 12, 8)} transform={`translate(0 ${-200 * ease(f, b(5) + 10, 12)})`}>
+      {/* the stamp strikes, dips, then lifts out of frame up and to the right on an eased arc (never a fade) */}
+      {f > b(5) - 16 && stampOut < 1 && <g transform={`translate(${380 * stampOut} ${stampDip - 1500 * stampOut + 160 * Math.sin(stampOut * Math.PI)}) rotate(${24 * stampOut} 520 1150)`}>
         <StrikeProp f={f} at={b(5)} px={520} py={1150} lift={120} windup={10} squash={0.2}>
           <g transform="translate(520 1150) scale(1.3)">
             <rect x={-50} y={-74} width={100} height={70} rx={10} fill={C.orange} stroke={INK} strokeWidth={5} />
@@ -274,19 +316,32 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const crane = easeIO(f, 0, 40);
   const pin = ease(f, b(8) - 4, 9);
+  const pinHit = f >= b(8) + 5 ? Math.exp(-(f - b(8) - 5) / 3) * Math.cos((f - b(8) - 5) / 1.4) : 0;
   const ring = clamp01((f - b(8) - 2) / 26);
-  const jump = ease(f, b(7) + 10, 16);
-  const cam = {z: lerp(1.3, 1.02, crane), fx: 540, fy: lerp(1000, 930, crane)};
+  // Dotty is already in the air at the cut and lands on the channel water a beat after it, with a splash
+  const jump = ease(f, -10, 12);
+  const MY = 100;
+  const cam = {z: lerp(1.3, 1.02, crane), fx: 540, fy: lerp(1080, 1010, crane)};
   const step8 = easeIO(f, b(8) - 4, 8), step9 = easeIO(f, b(9) - 4, 8);
-  const dx = lerp(260, 360, jump) - 110 * step8 - 10 * step9, dy = lerp(700, 1060, jump) - 120 * Math.sin(jump * Math.PI) - 40 * Math.sin(step8 * Math.PI) + 80 * step9 - 30 * Math.sin(step9 * Math.PI);
-  const splash = clamp01((f - b(7) - 26) / 22);
+  const shift = 7 * Math.sin(f / 14);
+  const dx = lerp(260, 360, jump) - 110 * step8 - 10 * step9 + shift, dy = MY + lerp(700, 1060, jump) - 120 * Math.sin(jump * Math.PI) - 40 * Math.sin(step8 * Math.PI) + 80 * step9 - 30 * Math.sin(step9 * Math.PI);
+  const splash = clamp01((f - 2) / 24);
+  const seat = ease(f, b(9), 10);
+  const plateRot = settle(f, b(9) + 8, 3.5, 5);
+  const plateDrop = -30 * (1 - seat) + 6 * settle(f, b(9) + 8, 1, 4);
   return (
-    <Frame p={p} cam={cam} bg={C.water} overlay={<Plate text="PARTNER · KETCHIKAN INDIAN COMMUNITY" displayLines={['PARTNER · KETCHIKAN', 'INDIAN COMMUNITY']} y={1170} x={540} p={ease(f, b(9), 10)} />}>
-      <PanhandleMap f={f} cx={600} cy={900} pin={pin} ring={ring} />
-      {splash > 0 && splash < 1 && [0, 1].map((i) => <ellipse key={i} cx={360} cy={1066} rx={(40 + 140 * splash) * (1 - i * 0.35)} ry={(14 + 40 * splash) * (1 - i * 0.35)} fill="none" stroke={C.aqua} strokeWidth={5} opacity={1 - splash} />)}
-      <IdleFigure f={f} x={dx} footY={dy} h={240} seed={21} cues={[b(8), b(9)]} act>
-        <Dotty x={dx} y={dy} f={f} scale={0.5} mood={f > b(9) ? 'proud' : 'curious'} band={C.lichen}
-          labels={DOTTY_LABELS} armR={lerp(12, 70, ease(f, b(9) + 8, 12))} look={1} sq={settle(f, b(7) + 26, 0.6, 4)} id="dt2" />
+    <Frame p={p} cam={cam} bg={C.water} overlay={<g transform={`translate(0 ${plateDrop}) rotate(${plateRot} 540 1170)`}>
+      <Plate text="PARTNER · KETCHIKAN INDIAN COMMUNITY" displayLines={['PARTNER · KETCHIKAN', 'INDIAN COMMUNITY']} y={1170} x={540} p={seat} /></g>}>
+      <PanhandleMap f={f} cx={600} cy={900 + MY} pin={pin} ring={ring} pinSq={pinHit} />
+      <MapEdge y={1610} dir={1} />
+      <NearDesk f={f} variant={1} />
+      {splash > 0 && splash < 1 && <g>
+        {[0, 1, 2].map((i) => <ellipse key={i} cx={360} cy={1066 + MY} rx={(40 + 170 * splash) * (1 - i * 0.3)} ry={(14 + 50 * splash) * (1 - i * 0.3)} fill="none" stroke={C.aqua} strokeWidth={9 - 2 * i} opacity={1 - splash} />)}
+        {[-1, -0.4, 0.4, 1].map((d, i) => <circle key={i} cx={360 + d * 90 * splash} cy={1066 + MY - 90 * Math.sin(splash * Math.PI) * (1 - Math.abs(d) * 0.3)} r={9 - 4 * splash} fill={C.aqua} stroke={INK} strokeWidth={2} opacity={1 - splash} />)}
+      </g>}
+      <IdleFigure f={f} x={dx} footY={dy} h={240} seed={21} cues={[b(8), b(9)]} act gain={1.6}>
+        <Dotty x={dx} y={dy} f={f} scale={0.5} mood={f > b(9) ? 'proud' : 'curious'} band={C.lichen} lean={4 * Math.sin(f / 21) + 6 * ease(f, b(8) - 6, 8) * (1 - step9)}
+          labels={DOTTY_LABELS} armR={lerp(12, 70, ease(f, b(9) + 8, 12))} look={0.6 + 0.4 * ease(f, b(8) - 8, 6)} sq={settle(f, 2, 0.8, 4) + 0.12 * Math.sin(f / 9)} id="dt2" />
       </IdleFigure>
     </Frame>
   );
@@ -312,7 +367,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const tipY = PG_ROWS[cur] + st.dy;
   const lookRow = (cur - 1) * 0.8;
   const t3 = toW(392, PG_ROWS[2] - 6);
-  const L = (u: number) => { const c = [520, 1560], e = [1200, 1420], v = 1 - u; return [v * v * t3[0] + 2 * v * u * c[0] + u * u * e[0], v * v * t3[1] + 2 * v * u * c[1] + u * u * e[1]]; };
+  const L = (u: number) => { const c = [500, 1460], e = [930, 1290], v = 1 - u; return [v * v * t3[0] + 2 * v * u * c[0] + u * u * e[0], v * v * t3[1] + 2 * v * u * c[1] + u * u * e[1]]; };
   const lineD = Array.from({length: 31}).map((_, i) => L((i / 30) * line)).map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
   const pu = line * (0.55 + 0.05 * Math.sin(f / 5));
   const pq = L(pu);
@@ -330,6 +385,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {rings.map((q, i) => line > [0.48, 0.74][i] && <circle key={i} cx={q[0]} cy={q[1] - 50} r={28} fill="none" stroke={C.aqua} strokeWidth={6} opacity={0.9} />)}
         <path d={lineD} stroke={INK} strokeWidth={5} fill="none" strokeDasharray="16 12" />
         <circle cx={pq[0]} cy={pq[1]} r={11} fill={C.aqua} stroke={INK} strokeWidth={2} opacity={0.6 + 0.4 * Math.sin(f / 3)} />
+        {line >= 1 && <circle cx={L(1)[0]} cy={L(1)[1]} r={14} fill={C.water} stroke={INK} strokeWidth={5} />}
       </g>}
       <g transform={`translate(${pcx} ${pcy}) scale(${ps}) translate(-540 ${-PG.cy})`}>
         <rect x={PG.x0 + 14} y={PG.y0 + 18} width={420} height={480} rx={10} fill="#000" opacity={0.3} />
@@ -344,9 +400,11 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <path d={`M640,${PG.y0 - 30 + 4 * Math.sin(f / 7)} l0,62 a12,12 0 0 0 24,0 l0,-52 a8,8 0 0 0 -16,0 l0,44`} stroke={C.grey} strokeWidth={5} fill="none" />
         {PG_ROWS.map((ry, i) => (
           <g key={i}>
+            {/* the row's box lights up as its task is named (a lit box, never a check: nothing here is done yet) */}
             <rect x={360} y={ry - 26} width={52} height={52} rx={6} fill={C.paper} stroke={INK} strokeWidth={4} />
+            {ticks[i] > 0 && <rect x={366} y={ry - 20} width={40} height={40} rx={4} fill={C.orange} opacity={0.35 + 0.5 * ticks[i] + 0.08 * Math.sin(f / 6 + i)} />}
+            {ticks[i] > 0 && ticks[i] < 1 && <rect x={360 - 14 * ticks[i]} y={ry - 26 - 14 * ticks[i]} width={52 + 28 * ticks[i]} height={52 + 28 * ticks[i]} rx={8} fill="none" stroke={C.orange} strokeWidth={4} opacity={1 - ticks[i]} />}
             <text x={430} y={ry + 12} fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK}>{DOTTY_LABELS[i]}</text>
-            {ticks[i] > 0 && <path d={`M368,${ry} l14,16 l26,-34`} stroke={C.orange} strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray={80} strokeDashoffset={80 * (1 - ticks[i])} />}
           </g>
         ))}
         {/* margin objects: the readiness grid, two blank speech bubbles, two hollow aqua rings */}
@@ -385,15 +443,15 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const claim = ease(f, b(18), 12);
   const toe = ease(f, b(18) - 6, 12);
   const award = ease(f, b(26) - 12, 14);
-  const arrow = clamp01((f - b(26) + 2) / 8);
-  const bounce = settle(f, b(26) + 6, 26, 5);
+  // the claim's arrow shoots out of the card toward the blank device line, strikes the divider at x 554 and recoils, never crossing
+  const AO = [640, 652], AD = [-310 / 625, 543 / 625], AHIT = (640 - 556) / (310 / 625);
+  const hit = b(26) + 4;
+  const aLen = f < b(26) - 2 ? 0 : f < hit ? AHIT * Easing.in(Easing.quad)(clamp01((f - b(26) + 2) / 6)) : AHIT - 26 + 26 * Math.exp(-(f - hit) / 5) * Math.cos((f - hit) / 1.6);
   const stamp = ease(f, b(19) - 6, 8);
   const odoX = lerp(540, 290, div), odoY = lerp(860, 800, div), odoS = lerp(1, 0.62, div);
-  const spin = locked ? 0 : f < b(15) + 14 ? 0 : (f * 0.9) % 10;
-  const blur = !locked && f >= b(15) + 14 ? 1 : 0;
+  // the wheel only ever shows its 0: it shudders in its window before the lock (no roll, no other digit ever on the wheel)
+  const shud = !locked && f >= b(15) + 14 ? 7 * Math.sin(f * 2.1) * (0.5 + 0.5 * Math.sin(f / 3)) : 0;
   const cam = {z: lerp(1, 1.04, easeIO(f, 0, 320)), fx: 540, fy: 940};
-  const lineIn = easeIO(f, 0, 18);
-  const pulseX = lerp(-40, 70, ((f % 46) / 46));
   const boxY = 1100 + 260 * (1 - boxUp) - 54 * toe;
   const mood = f > b(20) ? 'quiet' : f > b(26) ? 'sheepish' : f > b(18) ? 'curious' : deflate > 0.5 ? 'deflated' : 'curious';
   return (
@@ -416,11 +474,9 @@ const S4: React.FC<SceneProps> = ({p}) => {
       {/* the console front under the caption: vent slots and feet */}
       <rect x={40} y={1300} width={1000} height={700} fill="#5F7360" stroke={INK} strokeWidth={6} /> {/* caption-band-ok */}
       {Array.from({length: 12}).map((_, i) => <rect key={i} x={120 + (i % 6) * 140} y={1560 + Math.floor(i / 6) * 70} width={100} height={16} rx={8} fill="#3F4F41" />)}
-      {/* the dashed line enters at the left frame edge and plugs into the port; its pulse dies short of it */}
-      <path d={`M-40,1262 L${lerp(-40, 110, lineIn)},1262`} stroke={INK} strokeWidth={6} strokeDasharray="16 12" />
-      <circle cx={pulseX} cy={1262} r={9} fill={C.aqua} opacity={0.9 * (1 - (f % 46) / 46)} />
-      <rect x={92} y={1242} width={40} height={40} rx={8} fill={C.panelD} stroke={INK} strokeWidth={4} />
-      <circle cx={112} cy={1262} r={8} fill={INK} />
+      {/* a slow amber status sweep runs along the console's vent slots, the console idling */}
+      {(() => { const sx = 60 + ((f * 9) % 1100); return <rect x={sx - 90} y={1548} width={180} height={98} rx={20} fill={C.lamp2} opacity={0.22 + 0.06 * Math.sin(f / 5)} />; })()}
+      {Array.from({length: 6}).map((_, i) => <circle key={i} cx={170 + i * 148} cy={1700} r={9} fill={Math.floor(f / 8) % 6 === i ? C.orange : '#2B3033'} stroke={INK} strokeWidth={2} />)}
       {/* the counter: a wide brass instrument, the window at its centre */}
       <g transform={`translate(${odoX + jolt} ${odoY}) scale(${odoS})`} opacity={boot} data-overlap="ok">
         <ellipse cx={0} cy={ODO.h / 2 + 14} rx={ODO.w * 0.46} ry={16} fill="#000" opacity={0.25} />
@@ -433,18 +489,19 @@ const S4: React.FC<SceneProps> = ({p}) => {
           <line x1={sd * (ODO.w / 2 - 70)} y1={0} x2={sd * (ODO.w / 2 - 70) + 22 * Math.cos(f / (14 + sd * 3))} y2={22 * Math.sin(f / (14 + sd * 3))} stroke={INK} strokeWidth={5} strokeLinecap="round" />
         </g>)}
         {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], i) => <circle key={i} cx={sx * (ODO.w / 2 - 22)} cy={sy * (ODO.h / 2 - 22)} r={7} fill={C.brassD} stroke={INK} strokeWidth={2} />)}
-        <g style={{filter: blur ? 'blur(11px)' : undefined, opacity: blur ? 0.85 : 1}}>
-          <Odometer x={0} y={-(ODO.S * 1.45 + 14) / 2} value={spin} digits={1} size={ODO.S} id="s4od" commas={false} fg={C.paper} bg={INK} />
+        <g transform={`translate(0 ${shud})`}>
+          <Odometer x={0} y={-(ODO.S * 1.45 + 14) / 2} value={0} digits={1} size={ODO.S} id="s4od" commas={false} fg={C.paper} bg={INK} />
         </g>
       </g>
       {div > 0.01 && <BoxPanel x={lerp(1220, 560, div)} y={620} w={460} h={500} />}
       {boxUp > 0.01 && <g clipPath="url(#s4p)"><defs><clipPath id="s4p"><rect x={574} y={560} width={432} height={546} /></clipPath></defs>
-        <WatchBox x={790} y={boxY} f={f} scale={0.9} tiptoe={toe * (1 - deflate * 0.2)} mood={mood} deflate={deflate * (1 - toe)} look={-1}
-          sq={settle(f, b(17) + 28, 0.5, 4)} bump={settle(f, b(26) + 6, 0.6, 5)} />
+        <WatchBox x={790} y={boxY} f={f} scale={0.9} tiptoe={toe * (1 - deflate * 0.2)} mood={mood} deflate={deflate * (1 - toe)} look={f > b(18) && f < b(26) ? 0.2 : -1}
+          sq={settle(f, b(17) + 28, 0.5, 4) + 0.7 * deflate * (1 - toe) * (1 - ease(f, b(17) + 58, 10) * 0.5)} bump={settle(f, hit, 0.6, 5)}
+          eyes={(f >= b(18) + 12 && f < b(18) + 16) || (f >= b(20) && f < b(20) + 4) ? 0.1 : 1} />
       </g>}
-      {div > 0.01 && <Divider x={lerp(1200, 540, div)} y0={600} y1={1260} shiver={settle(f, b(26) + 6, 8, 5)} />}
+      {div > 0.01 && <Divider x={lerp(1200, 540, div)} y0={600} y1={1260} shiver={settle(f, hit, 9, 5)} />}
       {/* the c15 claim card, three rows at 34 px, pinned to the panel top, its 2025 tag at the top-right corner */}
-      {claim > 0.01 && <g transform={`translate(790 ${723 - 120 * (1 - claim)}) rotate(${settle(f, b(18) + 10, 3, 6)})`} opacity={Math.min(1, claim * 1.6)}>
+      {claim > 0.01 && <g transform={`translate(790 ${585 - 120 * (1 - claim)}) rotate(${settle(f, b(18) + 10, 3, 6)}) scale(0.85)`} opacity={Math.min(1, claim * 1.6)}>
         <rect x={-204} y={-75} width={416} height={166} rx={8} fill="#000" opacity={0.3} />
         <rect x={-208} y={-83} width={416} height={166} rx={8} fill={C.paper} stroke={INK} strokeWidth={4} />
         {['COMPANY SAYS', 'WATCH TO CLINICIAN', 'DASHBOARD'].map((l, i) => <text key={i} x={0} y={-83 + 11 + 48 * (i + 0.5) + 12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={34} fill={INK}>{l}</text>)}
@@ -453,9 +510,12 @@ const S4: React.FC<SceneProps> = ({p}) => {
           <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.paper}>2025</text></g>
       </g>}
       {/* the claim's arrow aims across at the blank device line and bounces off the divider */}
-      {arrow > 0 && <g>
-        <path d={`M600,790 Q${lerp(590, 572, arrow)},${lerp(820, 880, arrow)} ${lerp(590, 562, arrow) + bounce},${lerp(830, 920, arrow)}`} stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
-        <path d={`M0,0 l18,-10 l0,20 Z`} fill={INK} transform={`translate(${lerp(590, 562, arrow) + bounce} ${lerp(830, 920, arrow)}) rotate(${150 + bounce})`} />
+      {aLen > 1 && <g>
+        <line x1={AO[0]} y1={AO[1]} x2={AO[0] + AD[0] * (aLen - 12)} y2={AO[1] + AD[1] * (aLen - 12)} stroke={INK} strokeWidth={8} strokeLinecap="round" />
+        <path d="M0,0 L-26,-14 L-26,14 Z" fill={INK} transform={`translate(${AO[0] + AD[0] * aLen} ${AO[1] + AD[1] * aLen}) rotate(${Math.atan2(AD[1], AD[0]) * 180 / Math.PI})`} />
+      </g>}
+      {f >= hit && f < hit + 8 && <g transform={`translate(${AO[0] + AD[0] * AHIT} ${AO[1] + AD[1] * AHIT})`} opacity={1 - (f - hit) / 8}>
+        {[0, 1, 2, 3, 4, 5].map((i) => <line key={i} x1={0} y1={0} x2={(20 + 4 * (f - hit)) * Math.cos(i * 1.05 + 0.3)} y2={(20 + 4 * (f - hit)) * Math.sin(i * 1.05 + 0.3)} stroke={INK} strokeWidth={5} strokeLinecap="round" />)}
       </g>}
       <g opacity={award}><AwardCard x={290} y={lerp(1300, 1090, award)} s={0.9} blank={award} muted={stamp} /></g>
       <QStamp x={300} y={1193} k={stamp} f={f} a={b(19)} r={42} />
@@ -481,7 +541,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const ring2 = clamp01((f - t29) / 14);
   const step = easeIO(f, t27 - 4, 9);
   const kick = f >= t29 + 2 ? Math.exp(-(f - t29 - 2) / 16) : 0;
-  const cam = {z: lerp(1.6, 1.0, whip) * lerp(1, 1.05, easeIO(f, 14, 150)), fx: lerp(300, 550, whip), fy: lerp(1100, 960, whip)};
+  const cam = {z: lerp(1.6, 1.0, whip) * lerp(1, 1.05, easeIO(f, 14, 150)), fx: lerp(330, 550, whip), fy: lerp(800, 960, whip)};
   // a point on the ribbon at t (0 dot 1, 1 dot 2), offset o px along its normal, rippling on the water
   const pt = (t: number, o = 0) => {
     const w = 6 * Math.sin(t * 9 - f / 9) + 22 * kick * Math.sin(t * 14 + (f - t29) / 2.2);
@@ -499,22 +559,12 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const d1 = pt(0), d2 = pt(1), pq = pt(pulseT);
   return (
     <Frame p={p} cam={cam} bg={C.water} overlay={
-      <Plate text="FAR FROM CARE · LITTLE INFO TILL NEXT VISIT" displayLines={['FAR FROM CARE ·', 'LITTLE INFO TILL NEXT VISIT']} y={560} x={730} p={ease(f, b(22) + 8, 6)} size={30} />}>
+      <Plate text="PROPOSAL SAYS · FAR FROM CARE · LITTLE INFO TILL NEXT VISIT" displayLines={['PROPOSAL SAYS ·', 'FAR FROM CARE ·', 'LITTLE INFO TILL NEXT VISIT']} y={560} x={730} p={ease(f, b(22) + 8, 6)} size={30} />}>
       <PanhandleMap f={f} cx={RA[0] - 40} cy={RA[1] - 10} pin={1} label={0} />
       {/* the painted map lies on the cedar desk: its deckled paper edge and the table beyond, top and bottom */}
-      {[{y: 250, dir: -1}, {y: 1690, dir: 1}].map(({y, dir}, k) => {
-        const edgeD = Array.from({length: 23}).map((_, i) => `${-60 + i * 55},${y + dir * (6 * Math.sin(i * 1.7) + 4 * Math.sin(i * 3.1))}`).join(' L');
-        const far = dir < 0 ? -400 : 2400;
-        return <g key={k}>
-          <path d={`M-60,${far} L${edgeD} L1150,${far} Z`} fill={C.cedar} />
-          {[0, 1, 2, 3].map((i) => <path key={i} d={`M-60,${y + dir * (40 + i * 52)} q600,${dir * (14 - i * 5)} 1220,0`} stroke={C.cedarD} strokeWidth={3} fill="none" opacity={0.55} />)}
-          <path d={`M${edgeD}`} stroke={C.paperD} strokeWidth={10} fill="none" />
-          <path d={`M${edgeD}`} stroke={INK} strokeWidth={4} fill="none" transform={`translate(0 ${dir * 6})`} opacity={0.6} />
-        </g>;
-      })}
-      <ellipse cx={880} cy={140} rx={420} ry={190} fill={C.lamp} opacity={0.22 + 0.04 * Math.sin(f / 13)} />
-      {/* the dashed line, back out of the console port from the bottom edge, rising onto dot 1 */}
-      <path d={`M60,1640 C80,1300 120,980 ${RA[0]},${RA[1]}`} stroke={INK} strokeWidth={6} fill="none" strokeDasharray="18 12" strokeDashoffset={-f * 1.5} />
+      <MapEdge y={250} dir={-1} />
+      <MapEdge y={1690} dir={1} />
+      <SoftPool id="s5lamp" cx={880} cy={140} rx={520} ry={260} color={C.lamp} a={0.3 + 0.04 * Math.sin(f / 13)} />
       {/* the ribbon's shadow on the water, then the ruled paper strip, drawn on from dot 1 to the far end */}
       <path d={strip} fill="#000" opacity={0.25} transform="translate(10 14)" />
       <path d={strip} fill={C.paper} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
@@ -536,10 +586,10 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <circle r={15} fill={C.orange} stroke={INK} strokeWidth={3} />
         {ring2 > 0 && ring2 < 1 && <circle r={40 + 150 * ring2} fill="none" stroke={C.paper} strokeWidth={4} opacity={1 - ring2} />}
       </g>}
-      {[0, 1, 2, 3].map((i) => <ellipse key={i} cx={mist(i)} cy={760 + i * 240} rx={280} ry={50} fill={C.rain} opacity={0.15} />)}
+      {[0, 1, 2, 3].map((i) => <SoftPool key={i} id={`s5m${i}`} cx={mist(i)} cy={760 + i * 240} rx={320} ry={70} color={C.rain} a={0.16} />)}
       {/* Dotty on dot 1, reading down the stretch; her eyes and arm travel to the far dot when it lands */}
       <IdleFigure f={f} x={d1[0] - 4 + 120 * step} footY={d1[1] - 26 + 96 * step - 40 * Math.sin(step * Math.PI)} h={330} seed={51} cues={[t27, t29]} act>
-        <Dotty x={d1[0] - 4 + 120 * step} y={d1[1] - 26 + 96 * step - 40 * Math.sin(step * Math.PI)} f={f} scale={0.68} mood={f >= t29 ? 'wary' : 'read'} band={C.lichen} labels={DOTTY_LABELS} fill={3}
+        <Dotty x={d1[0] - 4 + 120 * step} y={d1[1] - 26 + 96 * step - 40 * Math.sin(step * Math.PI)} f={f} scale={0.68} mood={f >= t29 ? 'wary' : 'read'} band={C.lichen} labels={DOTTY_LABELS} fill={0}
           look={0.4 + 0.6 * lookFar} armR={lerp(12, 34, lookFar)} lean={6 * lookFar} id="dt5" />
       </IdleFigure>
     </Frame>
@@ -575,8 +625,11 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const tF = b(23) - 4;
   const u = clamp01((f - tF) / 14);
-  const salute = ease(f, b(24), 12);
-  const smooth = easeIO(f, b(24) - 14, 12);
+  // the salute: a wind-up dip, the arm overshooting past the lid edge, then a settle; the tape smoothing lands with a squash
+  const salute = f < b(24) ? 0 : clamp01((f - b(24)) / 7) * (1 + 0.22 * Math.exp(-(f - b(24) - 7) / 5) * Math.cos(Math.max(0, f - b(24) - 7) / 1.8));
+  const windup = Math.sin(clamp01((f - b(24) + 7) / 7) * Math.PI) * (f < b(24) ? 1 : 0);
+  const smooth = easeIO(f, b(24) - 20, 10);
+  const smoothHit = settle(f, b(24) - 10, 0.5, 4);
   const brk = easeIO(f, b(24), 60);
   const lamp = brk > 0.5 ? C.lamp2 : C.lamp;
   const cx = (COVER.x0 + COVER.x1) / 2;
@@ -588,13 +641,14 @@ const S6: React.FC<SceneProps> = ({p}) => {
       <IdleFigure f={f} x={cx} footY={COVER.y1} h={420} seed={61} cues={[b(23), b(24)]} act>
         {u < 0.5 ? (
           <g transform={`translate(${cx} 0) scale(${1 - 2 * u} 1) translate(${-cx} 0)`}>
-            <Dotty x={cx} y={COVER.y1} f={f} scale={0.8} mood="proud" band={C.lichen} labels={['', '', '']} fill={3} look={0.6} id="dt6" />
+            <Dotty x={cx} y={COVER.y1} f={f} scale={0.8} mood="proud" band={C.lichen} labels={['', '', '']} fill={0} look={0.6} id="dt6" />
           </g>
         ) : (
           <g transform={`translate(${cx} 0) scale(${2 * u - 1} 1) translate(${-cx} 0)`}><DottyCover f={f} /></g>
         )}
       </IdleFigure>
-      <WatchBox x={800} y={1150} f={f} scale={0.95} mood={salute > 0.5 ? 'proud' : 'quiet'} salute={salute} look={-1} lidStrain={2 * (1 - smooth)} sq={settle(f, b(24), 0.4, 5)} />
+      <WatchBox x={800} y={1150} f={f} scale={0.95} mood={salute > 0.5 ? 'proud' : 'quiet'} salute={salute} look={-1} lidStrain={2 * (1 - smooth)}
+        sq={0.55 * windup + smoothHit + settle(f, b(24) + 7, 0.35, 5)} tiptoe={0.3 * Math.sin(clamp01((f - b(24)) / 10) * Math.PI)} />
     </Frame>
   );
 };
