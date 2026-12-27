@@ -85,31 +85,31 @@ B = [
  (18, 7, W("described"), "clip", "an ink-outlined claim card with a separate 2025 date tag",
   "pins onto the top of the box's panel as the box rises on tiptoe to be read, so the card lands over its eyes and it has to peer out under the 2025 tag, still sealed",
   "sheepish", "COMPANY SAYS · WATCH TO CLINICIAN DASHBOARD", "the card swings once", ""),
- (26, 7, W("biometric"), "clank", "the claim card's arrow",
+ (26, 7, W("feeding"), "clank", "the claim card's arrow",
   "as the award card slides in under the 0 in the left half as the state's file row, its device line blank, the arrow tips across, aimed straight at that blank device line, and bounces off the divider, which holds, so the company's claim never crosses to the other side",
   "stubborn", "$245,477 · OPIAID · PRELIMINARY", "the divider shivers and stills", ""),
- (19, 8, 0.0, "thunk", "a cedar-black question-mark stamp",
+ (19, 7, W("but"), "thunk", "a cedar-black question-mark stamp",
   "thunks down in the left half on plain console ground at the arrow's exact aim point, on the award card's blank device line, so the blank reads as muted with nothing named, beside the console port where the short dashed line ends, well clear of the pulse",
   "unsure", "", "the stamp lifts a hair and settles", ""),
- (20, 8, W("device"), "hush", "the WatchBox",
+ (20, 7, W("device"), "hush", "the WatchBox",
   "holds still in its panel, sealed, its eyes on the question stamp across the divider",
   "quiet", "", "the blank device line stays blank", ""),
- (21, 9, 0.0, "whoosh", "the camera",
+ (21, 8, 0.0, "whoosh", "the camera",
   "whips back out of the console port along the dashed line onto the map water, high and macro, where the line drops and settles flat on the open water as a long ruled ribbon from a cream visit dot with an ink ring at the Ketchikan pin's edge to a second identical visit dot at the far end, the next appointment, with evenly ruled hollow grey tick marks between them and no aqua ring anywhere",
   "wistful", "", "mist drifts across the ribbon", ""),
- (22, 9, W("far"), "pop", "an ink-outlined claim card",
+ (22, 8, W("proposal"), "pop", "an ink-outlined claim card",
   "pops onto the ribbon partway out, the long ruled stretch running on past it, every tick mark between the two visit dots staying hollow and grey",
   "earnest", "FAR FROM CARE · LITTLE INFO TILL NEXT VISIT", "the ribbon ripples under the card", ""),
- (27, 9, W("clinicians"), "shimmer", "the pale aqua pulse",
+ (27, 8, W("clinicians"), "shimmer", "the pale aqua pulse",
   "leaves the first visit dot and fades out before the first tick mark, the whole ruled stretch to the second visit dot left empty, so nothing arrives between visits",
   "wistful", "", "the pulse fades and starts again from the first dot", ""),
- (29, 9, W("appointment."), "tick", "the second visit dot at the ribbon's far end",
+ (29, 8, W("appointment."), "tick", "the second visit dot at the ribbon's far end",
   "lands at the far end with a small bounce as the next appointment, its ink ring closing, the hollow ticks before it still unreached",
   "patient", "", "the ribbon settles on the water", ""),
- (23, 10, W("asking"), "fold", "Dotty, back on the rain-window desk",
+ (23, 9, W("asking"), "fold", "Dotty, back on the rain-window desk",
   "folds herself shut so only her cover shows, the orange PLANNING AWARD stamp impression large and legible with the award card face smaller beneath it, her rows hidden inside",
   "content", "PLANNING AWARD", "her paperclip clicks shut", ""),
- (24, 10, W("watch"), "swish", "the WatchBox",
+ (24, 9, W("watch"), "swish", "the WatchBox",
   "across the divider smooths its own tape flat and salutes with a stub arm, still sealed, as the frame settles on the opening composition, then through the tail the rain thins and the pale window break opens and the lamp pool warms, motion to the last frame",
   "proud", "", "rain streaks run down the window", ""),
 ]
@@ -129,9 +129,9 @@ S = [
   "The signature, top down on Dotty's own page, each tick in file order leaves an object in its margin, a readiness grid, two blank speech bubbles, a clinic marker, two aqua rings, then the camera pulls back to show the page on the Ketchikan pin as a dashed signal line draws out of the fourth tick past two hollow rings on open water, its pulse flickering and never arriving"),
  (4, 6, "push-detail", "insert", "eye", "clinician-console", "instrument-screen", "fullbleed-split", "horizontal-traverse", "instrument-as-subject", "fui-boot", "carry", "Zero, then the box",
   "The rehook and the turn, the dashed line enters from the left edge and plugs into the console and it boots, an odometer holds 0, spins and snaps to a locked 0 over NO PATIENTS ENROLLED with a ding into silence, a hard divider slides in from the right and the sealed box rises in its panel on the right, peeks at the 0 and deflates, the COMPANY SAYS · WATCH TO CLINICIAN DASHBOARD card pins over its eyes, the $245,477 · OPIAID · PRELIMINARY award card slides in on the left with a blank device line, the claim's arrow aims at that blank and bounces off the divider, and a question stamp thunks on the blank exactly where it aimed"),
- (5, 9, "alt-vantage", "close", "high", "southeast-map-water", "high-macro", "ribbon-across-water", "horizontal-traverse", "data-as-subject", "whip-pan", "travel", "The long ribbon",
+ (5, 8, "alt-vantage", "close", "high", "southeast-map-water", "high-macro", "ribbon-across-water", "horizontal-traverse", "data-as-subject", "whip-pan", "travel", "The long ribbon",
   "Whipped back out along the dashed line onto the map water, a long ruled ribbon from a visit dot at the pin to a second visit dot, the next appointment, with hollow grey ticks between, the FAR FROM CARE · LITTLE INFO TILL NEXT VISIT card pops onto it and the pulse fades before the first tick, so nothing arrives between visits"),
- (6, 10, "two-up", "medium", "eye", "rain-window-desk", "eye-level-immersive", "fullbleed-split", "push-in-only", "dual-subject", "match-cut", "match", "Folded, sealed",
+ (6, 9, "two-up", "medium", "eye", "rain-window-desk", "eye-level-immersive", "fullbleed-split", "push-in-only", "dual-subject", "match-cut", "match", "Folded, sealed",
   "Back on the frame-one desk under a thinning rain, Dotty folds to her cover, the PLANNING AWARD stamp large over the award card face, and across the divider the sealed box smooths its tape and salutes, the opening frame again, then the rain thins and a pale window break opens through the tail"),
 ]
 
@@ -168,7 +168,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "concept": ("A preliminary $245,477 Rural Health Transformation planning award, notified December 22nd in the state file (row BP2F-PL-069), goes to OpiAID, a North "
                     "Carolina tech company, to plan with Ketchikan Indian Community, a federally recognized tribal government. Planning includes a readiness assessment, "
                     "listening sessions with people in recovery, a care model with local clinicians and connectivity tests in Ketchikan and two outlying communities, and "
-                    "no patients are enrolled. In 2025 OpiAID's CEO described a watch sending biometric data to a clinician dashboard, but the state file names no device. "
+                    "no patients are enrolled. In 2025 OpiAID's CEO described a watch feeding a clinician dashboard, but the state file names no device. "
                     "The one point, this award is for the asking, not the watch. Drawn as Dotty, a faced planning form, ticking her four rows on a Southeast map, while "
                     "the company's watch box stays sealed in its own panel behind a divider. No people drawn, no Native iconography, the tribe named in full and played "
                     "straight, humor only on the box, the form and the counter."),
@@ -210,10 +210,10 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 1.0}, {"line": 3, "offset": 0.0, "level": 1.05}, {"at_s": round(b_at(15) - 0.3, 3), "level": 0.5},
             {"at_s": round(b_at(16) - 0.35, 3), "level": 0.0}, {"at_s": round(b_at(16) + 0.85, 3), "level": 0.0},
-            {"line": 7, "offset": 0.0, "level": 0.6}, {"line": 9, "offset": 0.0, "level": 0.8}, {"line": 10, "offset": 0.0, "level": 1.0}, {"at_s": round(b_at(23) + 0.2, 3), "level": 0.85}, {"at_s": round(b_at(23) + 0.5, 3), "level": 1.0},
+            {"line": 7, "offset": 0.0, "level": 0.6}, {"line": 8, "offset": 0.0, "level": 0.8}, {"line": 9, "offset": 0.0, "level": 1.0}, {"at_s": round(b_at(23) + 0.2, 3), "level": 0.85}, {"at_s": round(b_at(23) + 0.5, 3), "level": 1.0},
             {"from_end": 0.25, "level": 0.0}],
             "build_steps": 3, "dip_at": round(b_at(15) - 0.3, 3), "riser_at": round(b_at(14), 3), "silence_at": round(b_at(16) - 0.35, 3),
-            "payoff_at": b_at(16), "vo_gaps": [{"line": 6, "after": "enrolled.", "s": 0.6, "why": "silence after the ding, line 7 starts at least ding + 0.6 s"}, {"line": 10, "after": "asking.", "s": 0.3, "why": "the hold between the fold on 'asking' and the salute on 'watch'"}],
+            "payoff_at": b_at(16), "vo_gaps": [{"line": 6, "after": "enrolled.", "s": 0.6, "why": "silence after the ding, line 7 starts at least ding + 0.6 s"}, {"line": 9, "after": "asking.", "s": 0.3, "why": "the hold between the fold on 'asking' and the salute on 'watch'"}],
             "button_pattern": "callback", "button_sfx": "a soft swish as the box salutes, not the frame-1 slam", "extra_dips": [], "ambience": ["rain"]},
     }
 
