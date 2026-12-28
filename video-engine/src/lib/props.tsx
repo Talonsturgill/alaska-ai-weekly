@@ -358,13 +358,165 @@ const BRASS = '#a8763e';
 const BRASS_D = '#7c5628';
 const DIAL = '#f7f1df';
 
+// -----------------------------------------------------------------------------
+// TallyCounter `face` (NET-NEW 2026-12-27, "Which Way It Leans", Clicky). The clicker as a
+// characterized MACHINE counter: the dial becomes a round sonar lens (nickel rim, pale caustic
+// glass) with two ink dot eyes, lids and one brow behind the glass and a small mouth line, the
+// count window sits below the lens, and a nickel-hubbed arc gauge on the crown (its arc rising
+// above the silhouette) carries a cobalt needle with a bone outline: value -1 (screen-left end,
+// gaugeLabels[0]) to +1 (screen-right end, gaugeLabels[1]), needleLen 0.35 (stub) to 1 (full arc
+// radius) and on up to 2.6 (a pointer reaching past the body). The plunger moves to the right
+// shoulder so the gauge owns the crown. Act it with objectAct (lib/objectact.ts): pass the
+// ObjectAct as `act` and its lean, lift, squash, look, widen, brow and blink drive the body,
+// eyes and lids. lensGlow 0..1 brightens the glass (the caller draws its scan bars from
+// lensOrigin()). press 0..1 squashes the body on a click.
+// -----------------------------------------------------------------------------
+export type TallyMood = 'grin' | 'beam' | 'flicker' | 'sweat' | 'wince' | 'look';
+export interface TallyActLike {lean: number; lift: number; sx: number; sy: number; lookMix: number; lookDir: number; saccade: number; wide: number; brow: number; blink: boolean}
+/** where the lens centre sits in the counter's local frame (multiply by s and add x, y) */
+export const TALLY_LENS = {x: 0, y: -8, r: 40};
+/** the crown gauge hub in the counter's local frame */
+export const TALLY_GAUGE = {x: 0, y: -66, r: 50};
+
+const COBALT = '#2E5FD0';
+const COBALT_D = '#1F3F92';
+const LENS = '#9DB9C4';
+const NICKEL = '#A9B2B8';
+const BONE = '#EFE7D8';
+
+const TallyFace: React.FC<{
+  f: number; uid: string; count: string; mood: TallyMood; eyeDir: number; brow: number; sweatBead: number;
+  lensGlow: number; needle: number; needleLen: number; gaugeLabels: [string, string]; act?: TallyActLike; press: number;
+}> = ({f, uid, count, mood, eyeDir, brow, sweatBead, lensGlow, needle, needleLen, gaugeLabels, act, press}) => {
+  const tB = tones(BRASS);
+  const L = TALLY_LENS, G = TALLY_GAUGE;
+  const look = Math.max(-1, Math.min(1, eyeDir * (1 - (act?.lookMix ?? 0)) + (act ? act.lookDir * act.lookMix + act.saccade : 0)));
+  const wide = act?.wide ?? 0;
+  // a blink every ~3 s when no act drives it
+  const ownBlink = ((f + 37) % 97) < 4;
+  const blink = act ? act.blink : ownBlink;
+  const lid = blink ? 1 : Math.max(0, Math.min(1, (mood === 'beam' ? 0.42 : mood === 'wince' ? 0.7 : mood === 'sweat' ? 0.12 : mood === 'look' ? 0.05 : 0.22) - 0.25 * wide));
+  const browTilt = brow * 14 + (act?.brow ?? 0) * -0.6 + (mood === 'sweat' ? 10 : mood === 'wince' ? -12 : 0);
+  const ex = look * 9, ey = (mood === 'flicker' ? 2 * Math.sin(f * 1.3) : 0);
+  const eyeR = mood === 'look' ? 7.5 : 6.5 + 1.5 * wide;
+  const v = Math.max(-1, Math.min(1, needle));
+  const nAng = v * 62; // degrees from straight up, negative toward the left end
+  const nLen = G.r * Math.max(0.35, Math.min(2.6, needleLen));
+  const quiver = 0.9 * Math.sin(f / 2.3) * (1 - Math.abs(v)) + 0.6 * Math.sin(f / 3.1);
+  const sq = Math.max(0, Math.min(1, press));
+  return (
+    <g transform={`scale(${1 + 0.08 * sq} ${1 - 0.1 * sq})`}>
+      <FormGradient id={`${uid}_b`} t={tB} />
+      <defs>
+        <radialGradient id={`${uid}_lens`} cx="0.38" cy="0.32" r="0.75">
+          <stop offset="0" stopColor="#E2EEF2" stopOpacity={0.95} />
+          <stop offset="0.45" stopColor={LENS} />
+          <stop offset="1" stopColor="#5F7F8C" />
+        </radialGradient>
+        <clipPath id={`${uid}_lc`}><circle cx={L.x} cy={L.y} r={L.r - 3} /></clipPath>
+      </defs>
+      <ContactShadow cx={0} cy={66} rx={52} ry={10} opacity={0.3} blur={8} />
+      {/* crown arc gauge: a nickel arc plate rising above the silhouette, UNDER left and OVER right */}
+      <g transform={`translate(${G.x} ${G.y})`}>
+        <path d={`M${-G.r - 14},8 A${G.r + 14},${G.r + 14} 0 0 1 ${G.r + 14},8 L${G.r - 6},14 A${G.r - 6},${G.r - 6} 0 0 0 ${-G.r + 6},14 Z`}
+          fill={NICKEL} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        <path d={`M${-G.r - 6},2 A${G.r + 6},${G.r + 6} 0 0 1 ${G.r + 6},2`} fill="none" stroke="#E4E9EB" strokeWidth={3} opacity={0.8} />
+        {[-62, -41, -21, 0, 21, 41, 62].map((a) => (
+          <line key={a} x1={0} y1={-(G.r + 8)} x2={0} y2={-(G.r - 2) + (a === 0 ? -4 : 0)} stroke={a === 0 ? COBALT_D : INK} strokeWidth={a === 0 ? 4 : 3}
+            transform={`rotate(${a})`} opacity={0.85} />
+        ))}
+        {[0, 1].map((k) => (
+          <g key={k} transform={`translate(${(k ? 1 : -1) * (G.r + 22) * 0.883} ${-(G.r + 22) * 0.469}) rotate(${(k ? 1 : -1) * 62})`}>
+            <text x={0} y={0} textAnchor="middle" fontFamily="Arial Black, Arial, sans-serif" fontWeight={900} fontSize={13} fill={INK}
+              stroke={BONE} strokeWidth={3} paintOrder="stroke" letterSpacing={0.5}>{gaugeLabels[k]}</text>
+          </g>
+        ))}
+        {/* the needle: bone outline, cobalt core, proud of the silhouette */}
+        <g transform={`rotate(${nAng + quiver})`}>
+          <path d={`M-5,4 L0,${-nLen} L5,4 Z`} fill={BONE} stroke={BONE} strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M-3.5,3 L0,${-nLen + 3} L3.5,3 Z`} fill={COBALT} stroke={COBALT_D} strokeWidth={1.2} />
+        </g>
+        <circle r={9} fill={NICKEL} stroke={INK} strokeWidth={4} />
+        <circle r={3} cx={-2} cy={-2} fill="#fff" opacity={0.7} />
+      </g>
+      {/* plunger on the right flank, clear of the crown gauge */}
+      <g transform="rotate(84)">
+        <rect x={-10} y={-88} width={20} height={26} rx={8} fill={BRASS_D} stroke={INK} strokeWidth={5} />
+        <rect x={-6} y={-84} width={5} height={16} rx={2} fill="#D9A75A" opacity={0.7} />
+      </g>
+      <path d="M-6,22 a30,30 0 1 0 12,0" fill="none" stroke={BRASS_D} strokeWidth={12} opacity={0.9} transform="translate(0 34)" />
+      {/* brass housing with a nickel bezel */}
+      <circle r={62} fill={`url(#${uid}_b)`} stroke={INK} strokeWidth={7} />
+      <RimLight d="M-58,-20 a62,62 0 0 1 34,-38" w={4} opacity={0.7} />
+      {Array.from({length: 18}).map((_, i) => {
+        const a = (i / 18) * Math.PI * 2;
+        return <line key={i} x1={Math.cos(a) * 56} y1={Math.sin(a) * 56} x2={Math.cos(a) * 61} y2={Math.sin(a) * 61} stroke={BRASS_D} strokeWidth={2.5} opacity={0.7} />;
+      })}
+      {[[-44, -40], [44, -40], [-46, 40], [46, 40]].map(([sx, sy], i) => (
+        <g key={i}><circle cx={sx} cy={sy} r={4.5} fill={NICKEL} stroke={INK} strokeWidth={2} /><line x1={sx - 3} y1={sy} x2={sx + 3} y2={sy} stroke={INK} strokeWidth={1.5} /></g>
+      ))}
+      {/* the sonar lens: nickel rim, caustic glass, the face behind it */}
+      <circle cx={L.x} cy={L.y} r={L.r + 5} fill={NICKEL} stroke={INK} strokeWidth={5} />
+      <circle cx={L.x} cy={L.y} r={L.r} fill={`url(#${uid}_lens)`} stroke={INK} strokeWidth={3} />
+      {lensGlow > 0.01 && <circle cx={L.x} cy={L.y} r={L.r - 2} fill="#EAF6FA" opacity={0.45 * Math.min(1, lensGlow)} />}
+      <g clipPath={`url(#${uid}_lc)`}>
+        {[0, 1, 2].map((i) => <circle key={i} cx={L.x} cy={L.y} r={12 + i * 11 + ((f / 3) % 11)} fill="none" stroke="#E8F3F6" strokeWidth={1.5} opacity={0.25} />)}
+        {[-1, 1].map((sd) => {
+          const cx = L.x + sd * 15 + ex, cy = L.y - 6 + ey;
+          return (
+            <g key={sd}>
+              <circle cx={cx} cy={cy} r={eyeR} fill={INK} />
+              <circle cx={cx - 2} cy={cy - 2.5} r={1.8} fill="#fff" opacity={0.9} />
+              {/* lid: a brass-shade cover from above */}
+              {lid > 0.02 && <rect x={cx - eyeR - 2} y={cy - eyeR - 2} width={eyeR * 2 + 4} height={(eyeR * 2 + 4) * lid} fill="#6F8E9A" stroke={INK} strokeWidth={1.5} />}
+            </g>
+          );
+        })}
+        {/* one brow, over the right eye */}
+        <line x1={L.x + 7 + ex} y1={L.y - 20} x2={L.x + 25 + ex} y2={L.y - 20} stroke={INK} strokeWidth={4} strokeLinecap="round"
+          transform={`rotate(${browTilt} ${L.x + 16 + ex} ${L.y - 20})`} />
+        {/* mouth line */}
+        {mood === 'grin' || mood === 'beam'
+          ? <path d={`M${L.x - 13},${L.y + 12} Q${L.x},${L.y + (mood === 'beam' ? 26 : 21)} ${L.x + 13},${L.y + 12}`} fill={mood === 'beam' ? INK : 'none'} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+          : mood === 'wince'
+            ? <path d={`M${L.x - 12},${L.y + 16} l6,-3 l6,3 l6,-3 l6,3`} fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" />
+            : mood === 'sweat'
+              ? <path d={`M${L.x - 11},${L.y + 18} Q${L.x},${L.y + 11} ${L.x + 11},${L.y + 18}`} fill="none" stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+              : <ellipse cx={L.x} cy={L.y + 16} rx={mood === 'look' ? 4 : 8} ry={mood === 'look' ? 4 : 2} fill={INK} />}
+      </g>
+      <path d={`M${L.x - 26},${L.y - 22} a34,34 0 0 1 22,-14`} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.65} />
+      {/* count window below the lens */}
+      <rect x={-30} y={38} width={60} height={20} rx={4} fill={BONE} stroke={INK} strokeWidth={4} />
+      <text x={0} y={53} textAnchor="middle" fontFamily="Arial Black, Arial, sans-serif" fontWeight={900} fontSize={15} fill={INK} letterSpacing={2}>{count}</text>
+      {sweatBead > 0.02 && (
+        <path d={`M${-50},${-30 + 14 * sweatBead} q6,10 0,15 q-6,-5 0,-15`} fill="#DDEFF5" stroke={INK} strokeWidth={2} opacity={Math.min(1, sweatBead * 2)}
+          transform={`translate(${-10 * sweatBead} 0)`} />
+      )}
+    </g>
+  );
+};
+
 export const TallyCounter: React.FC<{
   x: number; y: number; s?: number; f: number;
   variant?: 'clicker' | 'odometer';
   count?: string; spin?: number; roll?: number; tag?: string;
-}> = ({x, y, s = 1, f, variant = 'clicker', count = '0001', spin = 1, roll = 0, tag}) => {
+  /** 2026-12-27: the sonar-lens face (see TallyFace above); the rest of these props act it */
+  face?: boolean; mood?: TallyMood; eyeDir?: number; brow?: number; sweatBead?: number; lensGlow?: number;
+  needle?: number; needleLen?: number; gaugeLabels?: [string, string]; act?: TallyActLike; press?: number;
+}> = ({x, y, s = 1, f, variant = 'clicker', count = '0001', spin = 1, roll = 0, tag,
+  face = false, mood = 'grin', eyeDir = 0, brow = 0, sweatBead = 0, lensGlow = 0, needle = 0, needleLen = 0.4,
+  gaugeLabels = ['UNDER', 'OVER'], act, press = 0}) => {
   const tB = tones(BRASS);
-  const uid = `tally${Math.round(x)}_${Math.round(y)}_${variant}`;
+  const uid = `tally${Math.round(x)}_${Math.round(y)}_${variant}${face ? 'f' : ''}`;
+  if (variant === 'clicker' && face) {
+    const lean = act?.lean ?? 0, lift = act?.lift ?? 0, sx = act?.sx ?? 1, sy = act?.sy ?? 1;
+    return (
+      <g transform={`translate(${x},${y + lift * s}) scale(${s}) translate(0 62) rotate(${lean}) scale(${sx} ${sy}) translate(0 -62)`}>
+        <TallyFace f={f} uid={uid} count={count} mood={mood} eyeDir={eyeDir} brow={brow} sweatBead={sweatBead} lensGlow={lensGlow}
+          needle={needle} needleLen={needleLen} gaugeLabels={gaugeLabels} act={act} press={press} />
+      </g>
+    );
+  }
   if (variant === 'clicker') {
     const k = Math.max(0, Math.min(1, spin));
     // needle whirls fast early, settles hard at the end (eased lock)

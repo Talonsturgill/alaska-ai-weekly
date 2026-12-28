@@ -1,0 +1,704 @@
+import React from 'react';
+import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {z} from 'zod';
+import {GradeLayer, DayGrade, ContactShadow, RimLight} from './lib/lighting';
+import {VoiceProvider, useVoice} from './lib/voice';
+import {cameraKick, kickTransform} from './lib/camera';
+import {EndCredits} from './lib/EndCredits';
+import {assertCropSafe} from './lib/cropsafe';
+import {CaptionBar} from './lib/captions';
+import {MONO, monoW} from './lib/prospect';
+import {TallyCounter, TALLY_LENS, TallyActLike} from './lib/props';
+import {objectAct} from './lib/objectact';
+import {Salmon} from './lib/fauna';
+import {ScalePans} from './lib/fiber';
+import {AlaskaOutline, akProject} from './lib/akgeo';
+import {FishingBoat} from './lib/vehicles';
+import {Hand, thumbDetent} from './lib/hand';
+import {IDS} from './Ep1227Ids';
+
+// Which Way It Leans, 2026-12-27. art_direction.json rev 3, storyboard.json conformed to the voice (46.0 s story).
+// CFC26 (NeurIPS poster December 11th): eleven sonar sites, four in Alaska (three Kenai, one Nushagak). The old score
+// nMAE treats overs and unders alike (b26), two new scores track which way a count drifts (b11), the models tended to
+// undercount fish moving in the main direction of the run, worst at sites in British Columbia and California (b10, b9).
+// Kenai most stable on nMAE and nMANE (b8), still needing human correction (b14). The b20 stake (S3) never shares a frame
+// with Clicky, a tile or a test plate. Alaska's sites are NEVER drawn free of the lean (Kenai markers small, never zero).
+// Hero CLICKY = TallyCounter clicker + the net-new `face` option (lib/props.tsx). Cobalt means the sign of the error only.
+//
+// Layout of this file, one section per shot, so each shot can be polished on its own: SHARED (palette, plate, frame,
+// water set, scan bars, sockeye, Clicky, coast chart, tilt markers), then S1 .. S7, then the episode.
+const W = 1080, H = 1920;
+const CAPTION_TOP = 1336;
+const CAP_GUARD = CAPTION_TOP - 36;
+const C = {
+  ink: '#10202E', silt: '#4A6878', haze: '#6F8C99', caustic: '#9DB9C4', sockeye: '#C23B3B', sockeyeD: '#8E2626',
+  brass: '#A8742F', brassD: '#7A5220', brassL: '#D9A75A', bone: '#EFE7D8', boneD: '#D7CBB4', grid: '#C9BDA6', nickel: '#A9B2B8',
+  kelp: '#5E6B3A', kelpD: '#3F4A28', cobalt: '#2E5FD0', cobaltD: '#1F3F92', cobaltL: '#5A86F0', gravel: '#3A3F3B', stone: '#565C55',
+  umber: '#5A4A36', lamp: '#FFE3B5', shelfLamp: '#FFD28A', sky: '#E4E9EA', sleeve: '#26303A', rim: '#C9D2D6',
+};
+const INK = C.ink;
+
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const EZ = Easing.bezier(0.2, 1.16, 0.3, 1);
+const ease = (f: number, a: number, d = 18) => interpolate(f, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EZ});
+const easeIO = (f: number, a: number, d = 24) => interpolate(f, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const settle = (f: number, a: number, amp = 1, k = 5) => (f < a ? 0 : amp * Math.exp(-(f - a) / k) * Math.sin((f - a) / 1.7));
+
+type SP = {f: number; from: number; dur: number; b: (id: number) => number; kicks: number[]; bt: (id: number) => number; acc: number; end?: number};
+type SceneProps = {p: SP};
+
+const SVG: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>{children}</svg>
+);
+
+// ================================================================== SHARED
+/** THE PLATE: river ink at 92 percent, a 1.5 px bone border, bone mono type, sized to its string by arithmetic.
+ *  tone 'dir' sets the type in lifted cobalt, for a direction word only. */
+const Plate: React.FC<{text?: string; displayLines?: string[]; x?: number; y: number; size?: number; p?: number; maxW?: number; tone?: 'ink' | 'dir'}> =
+({text, displayLines, x = 540, y, size = 40, p = 1, maxW = 1020, tone = 'ink'}) => {
+  const ls = displayLines ?? [text ?? ''];
+  const w = Math.min(maxW, Math.max(...ls.map((l) => monoW(l, size))) + 56);
+  const h = ls.length * (size + 16) + 14;
+  const yy = Math.min(y, CAP_GUARD - h / 2);
+  assertCropSafe(ls.join(' '), yy - h / 2, yy + h / 2);
+  const k = clamp01(p);
+  const fr = useCurrentFrame();
+  if (k <= 0.01) return null;
+  const xx = Math.max(w / 2 + 12, Math.min(1080 - w / 2 - 12, x));
+  const sc = (0.88 + 0.12 * Math.min(1, k * 1.15)) * (1 + 0.01 * Math.sin(fr / 11 + x * 0.01));
+  return (
+    <g opacity={Math.min(1, k * 1.7)} transform={`translate(${xx} ${yy}) scale(${sc})`}>
+      <rect x={-w / 2 + 6} y={-h / 2 + 8} width={w} height={h} rx={6} fill="#000" opacity={0.35} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={6} fill={INK} fillOpacity={0.92} stroke={C.bone} strokeWidth={1.5} />
+      {ls.map((l, i) => (
+        <text key={i} x={0} y={-h / 2 + 7 + (size + 16) * (i + 0.5) + size * 0.36} textAnchor="middle" fontFamily={MONO} fontWeight={800}
+          fontSize={size} letterSpacing={1.5} fill={tone === 'dir' ? C.cobaltL : C.bone}>{l}</text>
+      ))}
+    </g>
+  );
+};
+
+type Grade = 'underwater' | 'kenai_overcast' | 'bench_lamp' | 'shelf_lamp';
+// art_direction.json light.executors, read straight across
+const DG: Record<Grade, {sky: string; bounce: string; amount: number; floor: number; haze: number; sunX: number; sunY: number; sunIntensity: number}> = {
+  underwater: {sky: '#9DB9C4', bounce: '#4A6878', amount: 0.8, floor: 0.55, haze: 0.45, sunX: 220, sunY: 260, sunIntensity: 0.6},
+  kenai_overcast: {sky: '#E4E9EA', bounce: '#B8B2A0', amount: 0.7, floor: 0.6, haze: 0.4, sunX: 540, sunY: 300, sunIntensity: 0.25},
+  bench_lamp: {sky: '#F4E6CC', bounce: '#FFE3B5', amount: 0.75, floor: 0.5, haze: 0.15, sunX: 860, sunY: 380, sunIntensity: 0.85},
+  shelf_lamp: {sky: '#10202E', bounce: '#FFD28A', amount: 0.8, floor: 0.35, haze: 0.1, sunX: 120, sunY: 980, sunIntensity: 0.7},
+};
+const GL: Record<Grade, {warmth: number; vignette: number; bloom: number; grain: number}> = {
+  underwater: {warmth: 0.05, vignette: 0.22, bloom: 0.18, grain: 0.05},
+  kenai_overcast: {warmth: 0.0, vignette: 0.18, bloom: 0.08, grain: 0.05},
+  bench_lamp: {warmth: 0.22, vignette: 0.26, bloom: 0.14, grain: 0.05},
+  shelf_lamp: {warmth: 0.28, vignette: 0.42, bloom: 0.2, grain: 0.05},
+};
+
+type Cam = {z: number; fx: number; fy: number};
+const Frame: React.FC<{p: SP; cam: Cam; grade: Grade; sun?: number; overlay?: React.ReactNode; bg?: string; children: React.ReactNode}> =
+({p, cam, grade, sun, overlay, bg = C.silt, children}) => {
+  const jl = kickTransform(p.f, cameraKick(p.f, p.from, p.dur, p.kicks));
+  const zz = Math.max(0.2, cam.z);
+  const d = DG[grade], g = GL[grade];
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', inset: 0, background: bg}} />
+      <div style={{position: 'absolute', inset: 0, transform: `translate(${jl.x + 2 * Math.sin(p.f / 23)}px, ${jl.y + 3 * Math.sin(p.f / 17 + 1)}px) translate(${540 - cam.fx * zz}px, ${960 - cam.fy * zz}px) scale(${zz})`, transformOrigin: '0 0'}}>
+        <SVG>{children}</SVG>
+      </div>
+      <SVG><DayGrade f={p.f} {...d} sunIntensity={sun ?? d.sunIntensity} amount={d.amount * 0.5} /></SVG>
+      <GradeLayer f={p.f} bloom={g.bloom} vignette={g.vignette} grain={g.grain} warmth={g.warmth} />
+      {overlay && <SVG>{overlay}</SVG>}
+    </AbsoluteFill>
+  );
+};
+
+/** the side-on underwater set: sunlit haze far plane, soft diagonal caustic shafts kept out of x520 to 680, motes and
+ *  current streaks drifting right to left, river ink only near the bed, a gravel bed and the near ledge Clicky sits on */
+const LANE = {y0: 700, y1: 1060};
+const BARS = [566, 600, 634];
+const WaterSet: React.FC<{f: number; id: string; dim?: number}> = ({f, id, dim = 0}) => (
+  <g>
+    <defs>
+      <linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#8FAAB5" />
+        <stop offset="0.22" stopColor={C.haze} />
+        <stop offset="0.55" stopColor={C.silt} />
+        <stop offset="0.8" stopColor="#2A4352" />
+        <stop offset="1" stopColor={INK} />
+      </linearGradient>
+      <linearGradient id={`${id}shaft`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={C.caustic} stopOpacity={0.3 * (1 - 0.6 * dim)} />
+        <stop offset="1" stopColor={C.caustic} stopOpacity={0} />
+      </linearGradient>
+    </defs>
+    <rect x={-400} y={-400} width={1880} height={2720} fill={`url(#${id}w)`} /> {/* caption-band-ok */}
+    {/* the sunlit surface seen from below, rippling */}
+    <path d={`M-400,300 ${Array.from({length: 24}).map((_, i) => `Q${-360 + i * 80},${290 + 10 * Math.sin(f / 9 + i)} ${-320 + i * 80},300`).join(' ')} L1480,-400 L-400,-400 Z`} fill="#B9CFD7" opacity={0.55} />
+    {/* soft diagonal caustic shafts falling right, none in the bar band x520 to 680 */}
+    {[60, 250, 410, 760, 920].map((x0, i) => (
+      <path key={i} d={`M${x0 - 40},300 L${x0 + 40},300 L${x0 + 150 + 20 * Math.sin(f / 30 + i)},1250 L${x0 + 40 + 20 * Math.sin(f / 30 + i)},1250 Z`}
+        fill={`url(#${id}shaft)`} opacity={0.7 + 0.3 * Math.sin(f / 21 + i * 1.7)} />
+    ))}
+    {/* far ridge of the river bed */}
+    <path d="M-400,1180 Q100,1120 400,1160 Q760,1200 1480,1130 L1480,2400 L-400,2400 Z" fill="#22394A" opacity={0.85} />
+    {/* motes and current streaks drift right to left */}
+    {Array.from({length: 34}).map((_, i) => {
+      const x = ((1500 - ((f * (1.4 + (i % 4) * 0.5) + i * 173) % 1700)) - 200);
+      const y = 360 + ((i * 251) % 900);
+      return <circle key={i} cx={x} cy={y + 6 * Math.sin(f / 19 + i)} r={1.5 + (i % 3)} fill="#E4EEF1" opacity={0.35} />;
+    })}
+    {Array.from({length: 9}).map((_, i) => {
+      const x = 1300 - ((f * 6 + i * 260) % 1700);
+      const y = 420 + i * 95;
+      return <path key={`s${i}`} d={`M${x},${y} l-90,0`} stroke="#DCE8EC" strokeWidth={2} opacity={0.22} strokeLinecap="round" />;
+    })}
+    {/* gravel bed and the near ledge */}
+    <path d="M-400,1250 Q200,1210 600,1236 Q900,1256 1480,1226 L1480,2400 L-400,2400 Z" fill={C.gravel} />
+    {Array.from({length: 26}).map((_, i) => (
+      <ellipse key={i} cx={-60 + i * 48 + 10 * Math.sin(i * 3.1)} cy={1262 + (i % 3) * 16} rx={20 + (i % 4) * 6} ry={9 + (i % 3) * 3} fill={C.stone} stroke={INK} strokeWidth={2.5} />
+    ))}
+    <rect x={-400} y={1300} width={1880} height={1100} fill={INK} opacity={0.55} /> {/* caption-band-ok */}
+  </g>
+);
+
+/** Clicky's scan bars: hard-edged pale caustic verticals at 45 percent with a nickel edge and nickel tick caps,
+ *  joined to the lens by a faint 15 percent projection wedge. flick 0..1 brightens the middle bar (the b2 / b21 flicker). */
+const ScanBars: React.FC<{f: number; lens: [number, number]; flick?: number; glow?: number}> = ({f, lens, flick = 0, glow = 1}) => (
+  <g>
+    <path d={`M${lens[0]},${lens[1]} L${BARS[0] - 8},${LANE.y1} L${BARS[BARS.length - 1] + 8},${LANE.y1} Z`} fill={C.caustic} opacity={0.15 * glow} />
+    {BARS.map((x, i) => (
+      <g key={i}>
+        <rect x={x - 6} y={LANE.y0} width={12} height={LANE.y1 - LANE.y0} fill={C.caustic}
+          opacity={(0.45 + 0.04 * Math.sin(f / 5 + i)) * glow + (i === 1 ? 0.45 * flick : 0)} stroke={C.nickel} strokeWidth={1} />
+        <rect x={x - 11} y={LANE.y0 - 8} width={22} height={8} fill={C.nickel} stroke={INK} strokeWidth={2} />
+        <rect x={x - 11} y={LANE.y1} width={22} height={8} fill={C.nickel} stroke={INK} strokeWidth={2} />
+      </g>
+    ))}
+  </g>
+);
+
+/** one sockeye look for every fish: Salmon v3 ocean phase with a crimson flank wash */
+const Sockeye: React.FC<{x: number; y: number; s?: number; f: number; facing?: 1 | -1; swim?: number}> = ({x, y, s = 0.8, f, facing = 1, swim = 1}) => (
+  <g>
+    <Salmon x={x} y={y} scale={s} f={f} facing={facing} spawning={false} swim={swim} caustics />
+    <ellipse cx={x - facing * 10 * s} cy={y + 8 * s} rx={92 * s} ry={14 * s} fill={C.sockeye} opacity={0.35} />
+  </g>
+);
+
+/** a fish swimming the lane: x at frame f for a fish that crosses x=cross at frame t, speed px a frame (sign = direction) */
+const swimX = (f: number, t: number, v: number, cross = 600) => cross + v * (f - t);
+
+/** Clicky: the TallyCounter clicker with its sonar-lens face. cues drive objectAct. */
+const CLICKY_S = 2.1;
+const Clicky: React.FC<{f: number; x: number; y: number; s?: number; cues?: number[]; toward?: number[]; mood?: 'grin' | 'beam' | 'flicker' | 'sweat' | 'wince' | 'look';
+  count: string; needle: number; needleLen?: number; eyeDir?: number; sweat?: number; glow?: number; press?: number; brow?: number}> =
+({f, x, y, s = CLICKY_S, cues = [], toward, mood = 'grin', count, needle, needleLen = 0.45, eyeDir = 0, sweat = 0, glow = 0.6, press = 0, brow = 0}) => {
+  const act = objectAct(f, cues, {toward, seed: Math.round(x)}) as TallyActLike;
+  return (
+    <TallyCounter x={x} y={y} s={s} f={f} face mood={mood} count={count} needle={needle} needleLen={needleLen} eyeDir={eyeDir}
+      sweatBead={sweat} lensGlow={glow} press={press} brow={brow} act={act} />
+  );
+};
+const lensAt = (x: number, y: number, s = CLICKY_S): [number, number] => [x + TALLY_LENS.x * s, y + TALLY_LENS.y * s];
+
+/** the bone coast chart, California to Alaska: silt blue Pacific on the left, kelp olive land, Alaska from akgeo */
+const AKFIT = {x: 40, y: 470, w: 600};
+const KENAI_P = akProject(-151.06, 60.49, AKFIT);
+const NUSH_P = akProject(-157.8, 59.15, AKFIT);
+type Tile = {id: string; x: number; y: number; lean: number; label?: string; ak?: boolean};
+// heights: Table 7 nMANE (Balanced Sampling ID), illustrative, no numbers (art_direction.json marker_basis)
+const TILES: Tile[] = [
+  {id: 'nushagak', x: 150, y: 640, lean: 0.12, ak: true},
+  {id: 'kenaiL', x: 300, y: 600, lean: 0.1, ak: true},
+  {id: 'kenaiC', x: 420, y: 600, lean: -0.08, ak: true},
+  {id: 'kenaiR', x: 540, y: 600, lean: 0.1, ak: true},
+  {id: 'chemainus', x: 780, y: 900, lean: 1.0, label: 'BRITISH COLUMBIA'},
+  {id: 'nanaimo', x: 910, y: 860, lean: 0.45},
+  {id: 'elwha', x: 790, y: 1050, lean: 0.35},
+  {id: 'dungeness', x: 920, y: 1030, lean: 0},
+  {id: 'klamath', x: 780, y: 1190, lean: 0.25},
+  {id: 'eel', x: 900, y: 1230, lean: 0.95, label: 'CALIFORNIA'},
+  {id: 'mad', x: 1000, y: 1170, lean: 0.25},
+];
+const TILE = 104;
+const BC = TILES[4];
+
+const RiverTile: React.FC<{t: Tile; f: number; k: number; lit?: number}> = ({t, f, k, lit = 0}) => {
+  if (k <= 0.01) return null;
+  const drop = 1 - k;
+  return (
+    <g transform={`translate(${t.x} ${t.y - 120 * drop}) rotate(${-6 * drop})`} opacity={Math.min(1, k * 2)}>
+      <ContactShadow cx={0} cy={TILE / 2 + 6} rx={TILE * 0.55} ry={8} opacity={0.35} blur={3} />
+      <rect x={-TILE / 2 - 6} y={-TILE / 2 - 6} width={TILE + 12} height={TILE + 12} rx={8} fill={C.bone} stroke={INK} strokeWidth={4} />
+      <rect x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE} rx={4} fill={INK} />
+      <rect x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE * 0.45} rx={4} fill={C.silt} opacity={0.75} />
+      {[0, 1].map((i) => <path key={i} d={`M${-TILE / 2 + 8},${-6 + i * 22 + 3 * Math.sin(f / 9 + i + t.x)} q${TILE / 4},-6 ${TILE / 2 - 8},0 q${TILE / 4},6 ${TILE / 2 - 8},0`} stroke={C.caustic} strokeWidth={2.5} fill="none" opacity={0.5} />)}
+      {lit > 0.01 && <rect x={-TILE / 2 - 10} y={-TILE / 2 - 10} width={TILE + 20} height={TILE + 20} rx={10} fill="none" stroke={C.brassL} strokeWidth={6} opacity={lit} />}
+    </g>
+  );
+};
+
+/** a tilt marker on a tile: a cobalt post leaning toward UNDER (screen-left) by its lean, height by its size; a level dash at 0 */
+const TiltMarker: React.FC<{t: Tile; k: number; f: number}> = ({t, k, f}) => {
+  if (k <= 0.01) return null;
+  const mag = Math.abs(t.lean);
+  const top: [number, number] = [t.x, t.y - TILE / 2 - 8];
+  if (mag < 0.01) {
+    return <g opacity={k}><rect x={top[0] - 26} y={top[1] - 14} width={52} height={8} rx={4} fill={C.cobalt} stroke={C.bone} strokeWidth={2} /></g>;
+  }
+  const len = (24 + 150 * mag) * k;
+  const ang = Math.sign(t.lean) * -(14 + 22 * Math.min(1, mag)) + 1.2 * Math.sin(f / 7 + t.x);
+  return (
+    <g transform={`translate(${top[0]} ${top[1]}) rotate(${ang})`}>
+      <rect x={-6} y={-len} width={12} height={len} rx={5} fill={C.cobalt} stroke={C.bone} strokeWidth={2} />
+      <path d={`M-14,${-len + 4} L0,${-len - 18} L14,${-len + 4} Z`} fill={C.cobalt} stroke={C.bone} strokeWidth={2} />
+    </g>
+  );
+};
+
+const CoastChart: React.FC<{f: number; deal: (i: number) => number; lit?: number; markers?: number; labels?: number; pins?: (i: number) => number}> =
+({f, deal, lit = 0, markers = 0, labels = 0, pins}) => (
+  <g>
+    <rect x={-400} y={-400} width={1880} height={2720} fill={C.boneD} /> {/* caption-band-ok */}
+    <rect x={40} y={440} width={1000} height={900} rx={10} fill={C.bone} stroke={INK} strokeWidth={5} />
+    {/* Pacific */}
+    <path d="M44,444 L700,444 L690,780 Q640,860 690,940 Q650,1010 700,1080 Q660,1150 700,1220 Q680,1290 720,1336 L44,1336 Z" fill={C.silt} opacity={0.85} />
+    {Array.from({length: 7}).map((_, i) => <path key={i} d={`M70,${860 + i * 66} q120,${-8 + 4 * Math.sin(f / 20 + i)} 240,0 t240,0`} stroke={C.caustic} strokeWidth={2} fill="none" opacity={0.35} />)}
+    {/* the lower coast, land east of the shore */}
+    <path d="M700,760 L1036,760 L1036,1336 L720,1336 Q680,1290 700,1220 Q660,1150 700,1080 Q650,1010 690,940 Q640,860 690,780 Z" fill={C.kelp} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    <AlaskaOutline x={AKFIT.x} y={AKFIT.y} w={AKFIT.w} fill={C.kelp} stroke={INK} strokeWidth={3} shadow={4} shadowColor={C.kelpD} />
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <line key={i} x1={44 + i * 125} y1={444} x2={44 + i * 125} y2={1336} stroke={C.grid} strokeWidth={1.5} opacity={0.35} />)}
+    {TILES.map((t, i) => <RiverTile key={t.id} t={t} f={f} k={deal(i)} lit={t.ak ? lit : 0} />)}
+    {pins && TILES.filter((t) => t.ak).map((t, i) => {
+      const k = pins(i);
+      if (k <= 0.01) return null;
+      const lab = t.id === 'nushagak' ? 'NUSHAGAK' : 'KENAI';
+      return (
+        <g key={t.id} transform={`translate(${t.x} ${t.y - TILE / 2 - 30 - 80 * (1 - k)}) scale(${1 + 0.2 * Math.sin(k * Math.PI)})`} opacity={Math.min(1, k * 2)}>
+          <circle r={14} fill={C.brass} stroke={INK} strokeWidth={4} />
+          <circle r={4} cx={-4} cy={-4} fill="#fff" opacity={0.7} />
+          <text x={0} y={-24} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={INK} stroke={C.bone} strokeWidth={6} paintOrder="stroke">{lab}</text>
+        </g>
+      );
+    })}
+    {TILES.map((t) => <TiltMarker key={`m${t.id}`} t={t} k={markers} f={f} />)}
+    {labels > 0.01 && TILES.filter((t) => t.label).map((t) => (
+      <text key={`l${t.id}`} x={t.x - 70} y={t.y + TILE / 2 + 44} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={INK}
+        stroke={C.bone} strokeWidth={7} paintOrder="stroke" opacity={labels}>{t.label}</text>
+    ))}
+  </g>
+);
+
+// ================================================================== S1 the one that slipped by
+// Clicky grins on its ledge and clicks each sockeye through the bars; one drafts in another's slipstream and coasts
+// past unclicked (lands by 1.2 s), Clicky's eyes flicker after it late, then it beams at a tidy total, needle one notch UNDER.
+const CK = {x: 270, y: 1170};
+const S1_FISH: {t: number; y: number; click: boolean; s?: number}[] = [
+  {t: 4, y: 800, click: true},
+  {t: 26, y: 890, click: true},     // the leader of the drafting pair
+  {t: 33, y: 905, click: false, s: 0.72}, // the drafter, tucked in its slipstream
+  {t: 70, y: 960, click: true},
+  {t: 108, y: 820, click: true},
+];
+const S1: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const v = 15;
+  const clicks = S1_FISH.filter((x) => x.click).map((x) => x.t);
+  const n = clicks.filter((t) => f >= t).length;
+  const press = clicks.reduce((m, t) => Math.max(m, f >= t && f < t + 6 ? 1 - (f - t) / 6 : 0), 0);
+  const flick = clamp01(1 - Math.abs(f - 33) / 5);
+  const miss = f > 36 && f < 60;
+  const beam = f >= b(3);
+  return (
+    <Frame p={p} cam={{z: lerp(1.0, 1.05, easeIO(f, 0, 140)), fx: 540, fy: 960}} grade="underwater" bg={C.silt} overlay={
+      <g>
+        <text x={540} y={505} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone} stroke={INK} strokeWidth={10} paintOrder="stroke">ONE FISH SLIPS</text>
+        <text x={540} y={585} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone} stroke={INK} strokeWidth={10} paintOrder="stroke">PAST THE CLICK</text>
+      </g>}>
+      <WaterSet f={f} id="w1" />
+      <ScanBars f={f} lens={lensAt(CK.x, CK.y)} flick={flick} />
+      {S1_FISH.map((x, i) => <Sockeye key={i} x={swimX(f, x.t, v)} y={x.y} s={x.s ?? 0.8} f={f + i * 7} swim={x.click ? 1 : 0.25} />)}
+      <Clicky f={f} x={CK.x} y={CK.y} cues={[b(2) + 8, b(3)]} toward={[1, 1]} mood={beam ? 'beam' : miss ? 'flicker' : 'grin'}
+        count={String(412 + n).padStart(4, '0')} needle={-0.2 + 0.04 * Math.sin(f / 9)} eyeDir={miss ? 1 : 0.4} press={press} />
+    </Frame>
+  );
+};
+
+// ================================================================== S2 eleven windows
+// The cutaway flips face down into a card in the bench corner and stays there; eleven river tiles deal off a separate
+// stack onto the coast chart; four light on the Alaska outline; the plate lands on "four"; pins drop on "Alaska's".
+const S2: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const flip = easeIO(f, 0, 14);
+  const deal = (i: number) => ease(f, b(5) + i * 3, 10);
+  const lit = ease(f, b(6), 10);
+  const pins = (i: number) => ease(f, b(23) + i * 6, 10);
+  return (
+    <Frame p={p} cam={{z: lerp(1.08, 1.0, easeIO(f, 0, 60)), fx: 540, fy: 900}} grade="bench_lamp" bg={C.boneD} overlay={
+      <Plate text="4 OF 11 SITES IN ALASKA · KENAI · NUSHAGAK" displayLines={['4 OF 11 SITES IN ALASKA', 'KENAI · NUSHAGAK']} y={985} x={360} size={38} p={ease(f, b(6), 8)} />}>
+      <CoastChart f={f} deal={deal} lit={lit} pins={pins} />
+      {/* the flipped cutaway: a face-down card in the bench corner */}
+      <g transform={`translate(${lerp(540, 130, flip)} ${lerp(960, 1290, flip)}) scale(${lerp(1, 0.13, flip)} ${lerp(1, 0.13, flip) * Math.abs(Math.cos(flip * Math.PI))})`}>
+        <rect x={-540} y={-500} width={1080} height={1000} rx={30} fill={flip > 0.5 ? C.boneD : C.silt} stroke={INK} strokeWidth={30} />
+        {flip > 0.5 && <path d="M-400,-360 L400,360 M400,-360 L-400,360" stroke={C.grid} strokeWidth={30} opacity={0.6} />}
+      </g>
+      {/* the separate tile stack the tiles deal from */}
+      <g transform="translate(960 1290)">
+        {[0, 1, 2].map((i) => <rect key={i} x={-56} y={-56 - i * 7} width={112} height={112} rx={8} fill={C.bone} stroke={INK} strokeWidth={4} opacity={deal(10) < 1 || i === 0 ? 1 : 0.3} />)}
+      </g>
+      <Clicky f={f} x={560} y={1235} s={1.25} cues={[b(4) + 4, b(6)]} toward={[-1, -1]} mood={lit > 0.5 ? 'beam' : 'look'}
+        count="0416" needle={-0.2} eyeDir={-0.4} brow={-0.4} />
+    </Frame>
+  );
+};
+
+// ================================================================== S3 what the count is for (the stake, played straight)
+// A daylight overcast Kenai bank, a bone work boat at its line, a faceless sonar housing, the ADF&G plate, then the float
+// line pays out and stops hard at a bone marker buoy. No Clicky, no tile, no test plate in this world.
+const S3: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const pay = easeIO(f, b(22), 22);
+  const taut = settle(f, b(22) + 22, 6, 6);
+  const buoyX = 330, buoyY = 1030;
+  const boat = {x: 760, y: 990};
+  return (
+    <Frame p={p} cam={{z: lerp(1.0, 1.07, easeIO(f, 0, 130)), fx: 560, fy: 960}} grade="kenai_overcast" sun={0.25} bg={C.sky} overlay={
+      <Plate text="ADF&G · KENAI RM 19 SONAR · RUN SIZE · FISHING LIMITS" displayLines={['ADF&G', 'KENAI RM 19 SONAR', 'RUN SIZE · FISHING LIMITS']} y={1240} size={38} p={ease(f, b(8), 8)} />}>
+      <rect x={-400} y={-400} width={1880} height={1200} fill={C.sky} />
+      {/* far mountains */}
+      <path d="M-100,700 L120,470 L260,610 L420,420 L600,620 L760,480 L940,640 L1180,500 L1180,760 L-100,760 Z" fill="#B7C2C6" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M120,470 L170,520 L140,530 Z M420,420 L470,470 L440,480 Z M760,480 L800,520 L770,530 Z" fill="#F4F6F6" />
+      {/* spruce bank */}
+      <rect x={-200} y={720} width={1480} height={70} fill={C.kelpD} />
+      {Array.from({length: 22}).map((_, i) => {
+        const x = -60 + i * 56, h = 110 + (i * 37) % 70;
+        return <path key={i} d={`M${x},760 l-28,0 l28,${-h * 0.45} l-20,0 l20,${-h * 0.35} l-12,0 l12,${-h * 0.2} l12,${h * 0.2} l-12,0 l20,${h * 0.35} l-20,0 l28,${h * 0.45} Z`} fill={i % 3 ? C.kelp : C.kelpD} stroke={INK} strokeWidth={3} strokeLinejoin="round" />;
+      })}
+      {/* the river, milky silt blue, the current running right to left */}
+      <rect x={-200} y={780} width={1480} height={460} fill={C.silt} />
+      <rect x={-200} y={780} width={1480} height={120} fill={C.haze} opacity={0.6} />
+      {Array.from({length: 12}).map((_, i) => {
+        const x = 1200 - ((f * 3 + i * 170) % 1500);
+        return <path key={i} d={`M${x},${820 + (i % 6) * 66} l-70,0`} stroke={C.sky} strokeWidth={3} opacity={0.45} strokeLinecap="round" />;
+      })}
+      {/* float line off the stern to the buoy */}
+      <path d={`M${boat.x - 150},${boat.y - 20} Q${lerp(boat.x - 150, buoyX, 0.5)},${boat.y + 20 - taut} ${lerp(boat.x - 150, buoyX, pay)},${buoyY - 10}`} stroke={C.bone} strokeWidth={4} fill="none" />
+      {Array.from({length: 7}).map((_, i) => {
+        const u = (i + 1) / 8;
+        if (u > pay) return null;
+        return <ellipse key={i} cx={lerp(boat.x - 150, buoyX, u)} cy={lerp(boat.y - 10, buoyY - 10, u) + 8} rx={9} ry={6} fill={C.bone} stroke={INK} strokeWidth={2.5} />;
+      })}
+      <g transform={`translate(${buoyX} ${buoyY + 5 * Math.sin(f / 9) - taut})`}>
+        <ellipse cx={0} cy={36} rx={44} ry={8} fill={INK} opacity={0.3} />
+        <path d="M-30,30 Q-34,-40 0,-56 Q34,-40 30,30 Z" fill={C.bone} stroke={INK} strokeWidth={5} />
+        <rect x={-32} y={-10} width={64} height={16} fill={INK} />
+        <ellipse cx={0} cy={-56} rx={14} ry={6} fill={C.nickel} stroke={INK} strokeWidth={3} />
+      </g>
+      <FishingBoat x={boat.x} y={boat.y} scale={1.1} f={f} facing={1} heave={0.6} hull={C.bone} />
+      {/* near bank: gravel and the faceless sonar housing */}
+      <path d="M-200,1120 Q300,1080 620,1130 Q900,1170 1280,1120 L1280,1700 L-200,1700 Z" fill={C.stone} stroke={INK} strokeWidth={4} />
+      {Array.from({length: 18}).map((_, i) => <ellipse key={i} cx={-40 + i * 66} cy={1170 + (i % 3) * 18} rx={22} ry={9} fill={C.gravel} opacity={0.8} />)}
+      <g transform="translate(250 1110)">
+        <ContactShadow cx={0} cy={70} rx={110} ry={12} opacity={0.4} />
+        <path d="M-70,70 L-40,-10 M70,70 L40,-10 M0,70 L0,-10" stroke={INK} strokeWidth={8} />
+        <rect x={-90} y={-80} width={180} height={80} rx={10} fill="#8C979C" stroke={INK} strokeWidth={6} />
+        <rect x={-78} y={-70} width={156} height={14} rx={4} fill="#B4BEC2" opacity={0.8} />
+        <rect x={90} y={-64} width={40} height={48} rx={6} fill="#6E787C" stroke={INK} strokeWidth={5} />
+        <path d="M-60,-80 l0,-40 l20,0" stroke={INK} strokeWidth={5} fill="none" />
+      </g>
+    </Frame>
+  );
+};
+
+// ================================================================== S4 the fold
+// A steel tape case slams onto the bench's zero, the tape pays out UNDER left and OVER right, folds so both land on one
+// mark under two stacked grade tags (NMAE), snaps open into a cobalt minus-to-plus line, a two-pan scale rolls in,
+// HOW FAR OFF flips to WHICH WAY and Clicky's needle twitches further toward UNDER.
+const TAPE = {x: 540, y: 980, reach: 380};
+const GradeTag: React.FC<{x: number; y: number; text: string; rot?: number}> = ({x, y, text, rot = 0}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <ContactShadow cx={0} cy={36} rx={70} ry={8} opacity={0.4} blur={4} />
+    <path d="M-70,-30 L50,-30 L74,0 L50,30 L-70,30 Z" fill={C.nickel} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    <circle cx={46} cy={0} r={7} fill={C.bone} stroke={INK} strokeWidth={3} />
+    <text x={-14} y={11} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={30} fill={INK}>{text}</text>
+  </g>
+);
+const S4: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const slam = ease(f, 0, 8);
+  const out = easeIO(f, b(10), 16);
+  const fold = easeIO(f, b(11), 10);
+  const open = ease(f, b(12), 10);
+  const reach = TAPE.reach * (open > 0 ? open : out * (1 - fold));
+  const tag1 = ease(f, b(11) + 10, 8), tag2 = ease(f, b(11) + 24, 8);
+  const scaleIn = ease(f, b(12) + 6, 22);
+  const flipT = clamp01((f - b(13)) / 10);
+  const token = flipT < 0.5 ? 'HOW FAR OFF' : 'WHICH WAY';
+  const twitch = f >= b(13) ? -0.45 + settle(f, b(13), 0.12, 4) : -0.2;
+  const tabsAt = (sd: number) => TAPE.x + sd * reach;
+  return (
+    <Frame p={p} cam={{z: 1.02, fx: lerp(520, 600, easeIO(f, 0, 250)), fy: 960}} grade="bench_lamp" bg={C.bone} overlay={
+      <g>
+        <Plate text="NMAE · OVER AND UNDER COUNTED THE SAME" displayLines={['NMAE', 'OVER AND UNDER COUNTED THE SAME']} y={560} size={40} p={ease(f, b(11) + 6, 8) * (1 - ease(f, b(12), 6))} />
+        <Plate text="NEW METRICS · NMNE · NMANE" y={540} size={44} p={ease(f, b(12) + 4, 8) * (1 - ease(f, b(13), 6))} />
+        <Plate text="HOW FAR OFF · WHICH WAY" displayLines={['HOW FAR OFF', 'WHICH WAY']} y={540} size={44} tone="dir" p={ease(f, b(13) + 4, 8)} />
+      </g>}>
+      {/* the bone bench, ruled grid, warm lamp pool from upper right */}
+      <rect x={-400} y={-400} width={1880} height={2720} fill={C.bone} /> {/* caption-band-ok */}
+      {Array.from({length: 30}).map((_, i) => <line key={i} x1={-400} y1={i * 80} x2={1480} y2={i * 80} stroke={C.grid} strokeWidth={2} opacity={0.5} />)}
+      {Array.from({length: 22}).map((_, i) => <line key={`v${i}`} x1={i * 80 - 300} y1={-400} x2={i * 80 - 300} y2={2400} stroke={C.grid} strokeWidth={2} opacity={0.35} />)}
+      <ellipse cx={820} cy={700} rx={700} ry={520} fill={C.lamp} opacity={0.35} />
+      {/* zero mark */}
+      <line x1={TAPE.x} y1={TAPE.y - 70} x2={TAPE.x} y2={TAPE.y + 70} stroke={INK} strokeWidth={4} strokeDasharray="10 8" />
+      {/* the open tape: cobalt minus-to-plus line once it snaps open */}
+      {open > 0.01 && <g>
+        <rect x={TAPE.x - reach} y={TAPE.y - 9} width={reach * 2} height={18} fill={C.cobalt} stroke={C.cobaltD} strokeWidth={3} />
+        <text x={TAPE.x - reach - 30} y={TAPE.y + 16} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={52} fill={C.cobaltD}>-</text>
+        <text x={TAPE.x + reach + 30} y={TAPE.y + 18} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={52} fill={C.cobaltD}>+</text>
+      </g>}
+      {open <= 0.01 && reach > 4 && <g>
+        <ContactShadow cx={TAPE.x} cy={TAPE.y + 24} rx={reach} ry={6} opacity={0.3} blur={4} />
+        <rect x={TAPE.x - reach} y={TAPE.y - 12} width={reach * 2} height={24} fill="#C9CDBF" stroke={INK} strokeWidth={3} />
+        {Array.from({length: Math.floor(reach / 16)}).map((_, i) => [-1, 1].map((sd) => <line key={`${i}${sd}`} x1={TAPE.x + sd * i * 16} y1={TAPE.y - 12} x2={TAPE.x + sd * i * 16} y2={TAPE.y - 12 + (i % 5 === 4 ? 14 : 8)} stroke={INK} strokeWidth={2} />))}
+      </g>}
+      {/* UNDER and OVER tabs ride the blade ends; on the fold both land on the one mark */}
+      {out > 0.05 && open <= 0.01 && [-1, 1].map((sd) => (
+        <g key={sd} transform={`translate(${tabsAt(sd)} ${TAPE.y - 54})`}>
+          <rect x={-62} y={-24} width={124} height={44} rx={6} fill={C.bone} stroke={INK} strokeWidth={4} />
+          <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={30} fill={INK}>{sd < 0 ? 'UNDER' : 'OVER'}</text>
+        </g>
+      ))}
+      {/* the nickel tape case at zero */}
+      <g transform={`translate(${TAPE.x} ${TAPE.y - 200 * (1 - slam)}) scale(${1 + 0.12 * settle(f, 8, 1, 3)} ${1 - 0.12 * settle(f, 8, 1, 3)})`}>
+        <ContactShadow cx={0} cy={70} rx={80} ry={10} opacity={0.45} blur={4} />
+        <rect x={-70} y={-64} width={140} height={128} rx={26} fill={C.nickel} stroke={INK} strokeWidth={6} />
+        <circle r={34} fill="#C3CAD0" stroke={INK} strokeWidth={4} />
+        <circle r={10} fill={INK} />
+        <RimLight d="M-60,-40 a30,30 0 0 1 30,-20" w={4} />
+      </g>
+      {tag1 > 0.01 && <GradeTag x={TAPE.x} y={TAPE.y - 140 - 120 * (1 - tag1)} text="NMAE" rot={-4} />}
+      {tag2 > 0.01 && <GradeTag x={TAPE.x} y={TAPE.y - 146 - 120 * (1 - tag2)} text="NMAE" rot={-4 + 2 * settle(f, b(11) + 32, 1, 4)} />}
+      {/* the two-pan scale rolls in, UNDER left, OVER right */}
+      {scaleIn > 0.01 && <ScalePans x={lerp(1300, 800, scaleIn)} y={1290} s={0.62} tilt={0.1 * Math.sin(f / 13)} f={f} labels={['UNDER', 'OVER']} />}
+      {/* the token flips edge-on over the scale */}
+      {f >= b(13) - 2 && <g transform={`translate(800 ${800}) scale(${Math.abs(Math.cos(flipT * Math.PI))} 1)`}>
+        <rect x={-150} y={-40} width={300} height={80} rx={40} fill={C.bone} stroke={INK} strokeWidth={5} />
+        <text x={0} y={13} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={36} fill={flipT < 0.5 ? INK : C.cobaltD}>{token}</text>
+      </g>}
+      <Clicky f={f} x={240} y={1170} s={1.9} cues={[b(9) + 4, b(10), b(12), b(13)]} toward={[1, 1, 1, 1]}
+        mood={f >= b(12) ? 'sweat' : 'grin'} count="0416" needle={twitch} eyeDir={0.6} />
+    </Frame>
+  );
+};
+
+// ================================================================== S5 which way it leans (signature)
+// A crowd streams left to right past Clicky; two drift right to left and are clicked cleanly; on the slam the scale bottoms
+// at UNDER while the folded nMAE tape lies still and the needle pins UNDER, the light dips; then one continuous pull-out
+// shrinks the cutaway into the British Columbia tile of the coast chart where most tiles lean UNDER.
+const S5_CROWD = [0, 9, 16, 25, 31, 40, 52, 58, 67, 75, 84, 92, 101, 108, 118, 126, 134, 145];
+const S5: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const tSlam = b(15), tPull = b(16);
+  const pull = easeIO(f, tPull - 6, 50);
+  const slam = ease(f, tSlam, 8);
+  const dimK = clamp01(slam) * (1 - pull);
+  const v = 16;
+  const crowd = S5_CROWD.map((t, i) => ({t: t + 6, y: 740 + ((i * 97) % 300), click: i % 3 === 0}));
+  const drift = [{t: 30, y: 760}, {t: 96, y: 1000}];
+  const clicks = [...crowd.filter((c) => c.click).map((c) => c.t), ...drift.map((d) => d.t)];
+  const n = clicks.filter((t) => f >= t).length;
+  const press = clicks.reduce((m, t) => Math.max(m, f >= t && f < t + 5 ? 1 - (f - t) / 5 : 0), 0);
+  const needle = f < tSlam ? -0.45 - 0.3 * easeIO(f, 0, tSlam) : -1;
+  const tilt = f < tSlam ? 0.15 + 0.2 * easeIO(f, 0, tSlam) : 1 - 0.06 * settle(f, tSlam, 1, 5);
+  // the pull-out: the whole cutaway shrinks into the BC tile
+  const sc = lerp(1, TILE / 1080, pull);
+  const clipY = lerp(0, 420, pull), clipH = lerp(1920, 1080, pull);
+  const tx = lerp(0, BC.x - TILE / 2, pull), ty = lerp(0, BC.y - TILE / 2 - 420 * sc, pull);
+  return (
+    <Frame p={p} cam={{z: 1, fx: 540, fy: 960}} grade={pull > 0.6 ? 'bench_lamp' : 'underwater'} sun={lerp(0.6, 0.45, dimK)} bg={C.boneD} overlay={
+      <g>
+        <Plate text="HIDDEN BIAS · UPSTREAM VS DOWNSTREAM" displayLines={['HIDDEN BIAS', 'UPSTREAM VS DOWNSTREAM']} y={530} size={42} p={ease(f, 4, 8) * (1 - ease(f, tSlam - 6, 6))} />
+        <Plate text="UNDERCOUNTS THE MAIN RUN" y={520} size={44} p={ease(f, tSlam + 2, 6) * (1 - ease(f, tPull + 10, 6))} />
+        <Plate text="WORST · BRITISH COLUMBIA · CALIFORNIA" displayLines={['WORST', 'BRITISH COLUMBIA · CALIFORNIA']} y={470} size={38} p={ease(f, tPull + 40, 8)} />
+      </g>}>
+      {pull > 0.01 && <CoastChart f={f} deal={() => 1} markers={ease(f, tPull + 30, 20)} labels={ease(f, tPull + 40, 10)} />}
+      <g transform={`translate(${tx} ${ty}) scale(${sc})`}>
+        <defs><clipPath id="s5clip"><rect x={0} y={clipY} width={1080} height={clipH} /></clipPath></defs>
+        <g clipPath="url(#s5clip)">
+          <WaterSet f={f} id="w5" dim={dimK} />
+          <ScanBars f={f} lens={lensAt(CK.x, CK.y)} flick={0} glow={1 - 0.3 * dimK} />
+          {crowd.map((c, i) => <Sockeye key={i} x={swimX(f, c.t, v)} y={c.y} s={0.66} f={f + i * 5} />)}
+          {drift.map((d, i) => <Sockeye key={`d${i}`} x={swimX(f, d.t, -6)} y={d.y} s={0.6} f={f + i * 9} facing={-1} swim={0.3} />)}
+          <g transform={`translate(0 ${0})`}>
+            {/* the folded nMAE tape lies still on the ledge */}
+            <g transform="translate(620 1270)">
+              <ContactShadow cx={0} cy={22} rx={70} ry={7} opacity={0.6} blur={6} />
+              <rect x={-50} y={-30} width={100} height={52} rx={14} fill={C.nickel} stroke={INK} strokeWidth={4} />
+              <rect x={-14} y={-62} width={28} height={36} fill="#C9CDBF" stroke={INK} strokeWidth={3} />
+              <text x={0} y={8} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={22} fill={INK}>NMAE</text>
+            </g>
+            <ScalePans x={850} y={1300} s={0.5} tilt={tilt} f={f} labels={['UNDER', 'OVER']} />
+          </g>
+          <Clicky f={f} x={CK.x} y={CK.y} cues={[tSlam]} toward={[1]} mood={f >= tSlam ? 'sweat' : 'flicker'} count={String(431 + n).padStart(4, '0')}
+            needle={needle} eyeDir={0.7} sweat={f >= tSlam ? clamp01((f - tSlam) / 20) : 0.2} press={press} />
+        </g>
+        {pull > 0.05 && <rect x={0} y={clipY} width={1080} height={clipH} fill="none" stroke={C.bone} strokeWidth={lerp(2, 50, pull)} />}
+      </g>
+    </Frame>
+  );
+};
+
+// ================================================================== S6 stable, still checked
+// A dark river ink shelf raked by one low brass lamp from screen-left; the three Kenai tiles stand as tall glass river
+// windows, their bubble levels slide in and settle near center, trembling; the middle one drifts and re-settles; then a
+// human hand in a plain charcoal-navy sleeve comes down and clicks Clicky's count forward on real detents.
+const WIN = [{x: 70, w: 300}, {x: 390, w: 300}, {x: 710, w: 300}];
+const S6: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const slide = (i: number) => easeIO(f, b(17) + i * 4, 18);
+  const settleK = easeIO(f, b(18), 20);
+  const midDrift = Math.sin(clamp01((f - b(24)) / 24) * Math.PI) * 0.35;
+  const handIn = easeIO(f, b(19) - 6, 18);
+  const tClick = b(19) + 14;
+  const dt = f >= tClick ? thumbDetent(f - tClick, 2.2) : {turns: 0, press: 0, drag: 0, lift: 0, phase: 0};
+  const turns = Math.min(4, Math.floor(dt.turns));
+  const press = f >= tClick && turns < 4 ? dt.press : 0;
+  const ck = {x: 540, y: 1180, s: 1.6};
+  // plunger tip in frame coords (the plunger sits rotated 48 degrees on the right shoulder)
+  const plA = (84 - 90) * Math.PI / 180;
+  const plunger: [number, number] = [ck.x + Math.cos(plA) * 88 * ck.s, ck.y + Math.sin(plA) * 88 * ck.s];
+  return (
+    <Frame p={p} cam={{z: lerp(1.04, 1.0, easeIO(f, 0, 80)), fx: 540, fy: 940}} grade="shelf_lamp" bg={INK} overlay={
+      <g>
+        <Plate text="KENAI · MOST STABLE SITES" y={530} size={42} p={ease(f, b(18) + 4, 8) * (1 - ease(f, b(19), 6))} />
+        <Plate text="HUMAN IN THE LOOP" y={540} size={44} p={ease(f, b(19) + 10, 8)} />
+      </g>}>
+      <rect x={-400} y={-400} width={1880} height={2720} fill={INK} /> {/* caption-band-ok */}
+      <ellipse cx={80} cy={980} rx={900} ry={520} fill={C.shelfLamp} opacity={0.16} />
+      {/* the brass-edged shelf */}
+      <rect x={-200} y={1020} width={1480} height={34} fill={C.brass} stroke={INK} strokeWidth={4} />
+      <rect x={-200} y={1054} width={1480} height={600} fill="#0B1620" />
+      {WIN.map((w, i) => {
+        const tremble = 0.06 * Math.sin(f / 3.3 + i * 2) + 0.03 * Math.sin(f / 1.9 + i);
+        const off = (i === 1 ? midDrift : 0) + lerp(i === 0 ? -1 : 1, (i === 1 ? -0.08 : 0.07), settleK) * (1 - slide(i) * 0) ;
+        const bub = slide(i) * (off + tremble);
+        const vx = w.x + w.w / 2 + bub * (w.w / 2 - 40);
+        return (
+          <g key={i}>
+            <ContactShadow cx={w.x + w.w / 2 + 40} cy={1024} rx={w.w * 0.6} ry={10} opacity={0.6} />
+            <rect x={w.x} y={640} width={w.w} height={370} rx={10} fill="#16303F" stroke={C.nickel} strokeWidth={4} opacity={0.92} />
+            <rect x={w.x + 8} y={760} width={w.w - 16} height={240} fill={C.silt} opacity={0.75} />
+            {[0, 1, 2].map((j) => <path key={j} d={`M${w.x + 14},${800 + j * 60 + 4 * Math.sin(f / 10 + j + i)} q${w.w / 4},-8 ${w.w / 2 - 14},0 t${w.w / 2 - 14},0`} stroke={C.caustic} strokeWidth={2.5} fill="none" opacity={0.45} />)}
+            <path d={`M${w.x + 4},650 L${w.x + 4},1000`} stroke={C.shelfLamp} strokeWidth={4} opacity={0.7} />
+            {/* the bubble level on the top edge */}
+            <rect x={w.x + 20} y={606} width={w.w - 40} height={34} rx={17} fill={C.caustic} stroke={INK} strokeWidth={4} />
+            <rect x={w.x + 12} y={602} width={16} height={42} rx={4} fill={C.brass} stroke={INK} strokeWidth={3} />
+            <rect x={w.x + w.w - 28} y={602} width={16} height={42} rx={4} fill={C.brass} stroke={INK} strokeWidth={3} />
+            {[-22, 22].map((d) => <line key={d} x1={w.x + w.w / 2 + d} y1={608} x2={w.x + w.w / 2 + d} y2={638} stroke={C.cobalt} strokeWidth={3} />)}
+            {slide(i) > 0.01 && <ellipse cx={vx} cy={623} rx={18} ry={10} fill="#F2F8FA" stroke={INK} strokeWidth={2} opacity={0.95} />}
+          </g>
+        );
+      })}
+      <Clicky f={f} x={ck.x} y={ck.y} s={ck.s} cues={[b(18), b(24), b(19) + 14]} toward={[-1, 1, 1]}
+        mood={f >= tClick ? 'wince' : settleK > 0.5 ? 'grin' : 'look'} count={String(437 + turns).padStart(4, '0')} needle={-0.25} eyeDir={midDrift > 0.05 ? 0.2 : -0.3} press={press} />
+      {handIn > 0.01 && (
+        <g transform={`translate(0 ${-500 * (1 - handIn)})`}>
+          <Hand f={f} x={plunger[0]} y={plunger[1]} s={1.15} angle={70} grip="thumb" detent={f >= tClick && turns < 4 ? 2.2 : 0}
+            sleeve={C.sleeve} cuff={C.sleeve} skin="#D9A988" arm={600} shadow />
+        </g>
+      )}
+    </Frame>
+  );
+};
+
+// ================================================================== S7 which way (the button)
+// Back in the frame-one cutaway the same drafting sockeye returns on Clicky's UNDER side; Clicky stops grinning, looks,
+// and its needle extends from a stub into a full line swung to UNDER, pointing at the fish, under the WHICH WAY token.
+const S7: React.FC<SceneProps> = ({p}) => {
+  const {f, b} = p;
+  const fishX = lerp(-200, 170, easeIO(f, 0, b(21) + 4));
+  const ext = easeIO(f, b(21), 14);
+  const look = f >= b(21) - 6;
+  return (
+    <Frame p={p} cam={{z: lerp(1.05, 1.0, easeIO(f, 0, 120)), fx: 540, fy: 960}} grade="underwater" sun={0.6 + 0.15 * ext} bg={C.silt} overlay={
+      <g>
+        <Plate text="WHICH WAY" y={640} size={56} tone="dir" p={ease(f, b(21) + 4, 8)} />
+      </g>}>
+      <WaterSet f={f} id="w7" />
+      <ScanBars f={f} lens={lensAt(CK.x, CK.y)} flick={clamp01(1 - Math.abs(f - b(21)) / 6)} />
+      {/* a brighter sunlit shaft on the drafting fish */}
+      <path d={`M${fishX - 60},300 L${fishX + 40},300 L${fishX + 120},1000 L${fishX - 60},1000 Z`} fill={C.caustic} opacity={0.25 * ext} />
+      <Sockeye x={fishX} y={880} s={0.72} f={f} swim={0.3} />
+      <Clicky f={f} x={CK.x} y={CK.y} cues={[b(21)]} toward={[-1]} mood={look ? 'look' : 'grin'} count="0416"
+        needle={lerp(-0.2, -0.85, ext)} needleLen={lerp(0.45, 2.4, ext)} eyeDir={look ? -1 : 0.3} brow={look ? -0.6 : 0} />
+    </Frame>
+  );
+};
+
+// ================================================================== EPISODE
+const SHOTS: Record<number, React.FC<SceneProps>> = {1: S1, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7};
+const SHOT_ORDER = [1, 2, 3, 4, 5, 6, 7];
+
+type Beat = {id: number; at: number; label: string};
+const Shot: React.FC<{n: number; from: number; dur: number; beats: Beat[]; kicks: number[]; end?: number}> = ({n, from, dur, beats, kicks, end}) => {
+  const f = useCurrentFrame();
+  const b = (id: number) => {
+    const x = beats.find((y) => y.id === (IDS[id] ?? id));
+    return x ? Math.round(x.at * 30) - from : 0;
+  };
+  const bt = (id: number) => {
+    const x = beats.find((y) => y.id === (IDS[id] ?? id));
+    return x ? Math.round(x.at * 30) : 0;
+  };
+  const voice = useVoice();
+  const Comp = SHOTS[n];
+  const p = {f, from, dur, b, kicks, bt, acc: voice.accentAt(from + f), end: end ?? dur};
+  return Comp ? <Comp p={p} /> : null;
+};
+
+const captions = z.array(z.object({t: z.number(), d: z.number(), text: z.string()}));
+
+export const ep1227Schema = z.object({
+  captions: captions.default([]),
+  scenes: z.array(z.object({from: z.number(), dur: z.number()})).optional(),
+  total: z.number().optional(),
+  beats: z.array(z.object({id: z.number(), at: z.number(), label: z.string()})).optional(),
+  kicks: z.array(z.number()).optional(),
+  mouth: z.array(z.number()).optional(),
+  accents: z.array(z.object({frame: z.number(), word: z.string(), energy: z.number().optional(), lineIdx: z.number().optional()})).optional(),
+  credits: z.object({music: z.string(), sources: z.array(z.string()), site: z.string(), seconds: z.number(), frames: z.number()}).optional(),
+});
+type Props = z.infer<typeof ep1227Schema>;
+
+const FontStyles = () => (
+  <style>{`@font-face{font-family:Fraunces;src:url('${staticFile('fonts/Fraunces-Var.ttf')}') format('truetype');font-weight:100 900;font-display:block;}@font-face{font-family:'JetBrains Mono';src:url('${staticFile('fonts/JetBrainsMono-Bold.ttf')}') format('truetype');font-weight:700 800;font-display:block;}`}</style>
+);
+
+export const Ep1227: React.FC<Props> = ({captions: cues = [], scenes, beats, kicks = [], credits, mouth = [], accents = []}) => {
+  const starts = [0, 4.92, 10.74, 15.18, 23.78, 33.64, 41.5, 46.0].map((x) => Math.round(x * 30));
+  const slots = scenes ?? starts.slice(0, -1).map((from, i) => ({from, dur: starts[i + 1] - from}));
+  const end = slots[slots.length - 1].from + slots[slots.length - 1].dur;
+  const bs = beats ?? [];
+  const last = slots[slots.length - 1];
+  return (
+    <VoiceProvider data={{fps: 30, mouth, accents}}>
+      <AbsoluteFill style={{backgroundColor: C.silt}}>
+        <FontStyles />
+        {slots.map((s, i) => (
+          <Sequence key={i} from={s.from} durationInFrames={s.dur} name={`S${i + 1}`}>
+            <Shot n={SHOT_ORDER[i]} from={s.from} dur={s.dur} beats={bs} kicks={kicks} />
+          </Sequence>
+        ))}
+        <Sequence from={0} durationInFrames={end}><CaptionBar cues={cues} bar={INK} ink={C.bone} /></Sequence>
+        {credits && (
+          <Sequence name="CREDITS" from={end} durationInFrames={credits.frames}>
+            <EndCredits data={credits} durationInFrames={credits.frames}
+              backdropDim={0.42} backdrop={<Sequence from={-last.dur}><Shot n={SHOT_ORDER[slots.length - 1]} from={last.from} dur={last.dur + credits.frames} end={last.dur} beats={bs} kicks={kicks} /></Sequence>} />
+          </Sequence>
+        )}
+      </AbsoluteFill>
+    </VoiceProvider>
+  );
+};
+void W; void H; void RimLight;
