@@ -1,0 +1,309 @@
+{
+  "edition_id": "2026-12-27",
+  "profile": "alaska_ai",
+  "checked_utc": "2026-12-28T09:37Z",
+  "not_connected": {
+    "discord": "no Discord account on profile alaska_ai"
+  },
+  "caption_audit": "run --hours 30: 0 fixed, 0 need the writer",
+  "deliveries": [
+    {
+      "manifest": "linkedin",
+      "platform": "linkedin",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "009a49e189bd497e9a1ebeb097553ada",
+      "request_id": "90efe8ce90574e11a2538f2516bd8583",
+      "scheduled_utc": "2026-12-28T23:00:00Z",
+      "scheduled_alaska": "2026-12-28 14:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "6e243db1e99bf0617eb6dbe06d864abfa3dc1b29d6666e9660f74d379ad75c19",
+      "media": [
+        {
+          "file": "dispatch_square.mp4",
+          "sha256": "34c87bdbd2db99fd9e04ba58a5821b9e2f4f8fcc7e383b6626b5cffd8b1d4e95"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "facebook",
+      "platform": "facebook",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "c93efa6b591546e1adf966abb9a1a692",
+      "request_id": "437b68d900074650921a88ebccde1f63",
+      "scheduled_utc": "2026-12-28T18:00:00Z",
+      "scheduled_alaska": "2026-12-28 09:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "f6f5c6219c29e52fc309687549b781c1c8755fd0a4cfd94dc4e16d557ae8c13e",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "instagram",
+      "platform": "instagram",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "e6f17c699e5f4c7c914c98b2272a0b3c",
+      "request_id": "1205ee7d18ea425592c8a7a5e308b7aa",
+      "scheduled_utc": "2026-12-28T21:00:00Z",
+      "scheduled_alaska": "2026-12-28 12:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "3e102005bcc1095e2262e525985473092ab01ec54377c13fc951824ed8d967a4",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "tiktok",
+      "platform": "tiktok",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "67c53e7188304dabac0ff0a27b62f23d",
+      "request_id": "16c512a1ffc84c95958f5e5e6f10179d",
+      "scheduled_utc": "2026-12-29T00:00:00Z",
+      "scheduled_alaska": "2026-12-28 15:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "a807513eceef4d561c38143e557061949073a7d4fe9531cfd5723c1d65b71e85",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "youtube",
+      "platform": "youtube",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "114d9994a4be4cfca90c2857dcd4a754",
+      "request_id": "c5ca39a664ac46d7b08d418a216c72bb",
+      "scheduled_utc": "2026-12-28T16:00:00Z",
+      "scheduled_alaska": "2026-12-28 07:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "45e607de80e6de3928ae942f460080ee0e438259ff6ac6df42981dba4c0f559e",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "ig_story_0",
+      "platform": "instagram",
+      "placement": "story",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "258a3858d9ae44f0871bd9df2f4f2cb4",
+      "request_id": "a66ae4fc863446fbbfbb079c3079b28b",
+      "scheduled_utc": "2026-12-28T21:01:00Z",
+      "scheduled_alaska": "2026-12-28 12:01 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "59ba7efb876d926a8fbdca0046010d793a178451ff7448c00b8209591f7bfb30",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "fb_story_0",
+      "platform": "facebook",
+      "placement": "story",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "92b61381ebbe4248a487944589223337",
+      "request_id": "0c84ee86993e4015aa8929baaed63252",
+      "scheduled_utc": "2026-12-28T18:01:00Z",
+      "scheduled_alaska": "2026-12-28 09:01 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "700c5d09fec9bd4ead95ec4c69c46a8a7cef73524af5c144e7c1a59ca899d86b",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "x0",
+      "platform": "x",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "a1d701680cac442f9c43d9244794a0cb",
+      "request_id": "3d485595f9be4389b05bdfd6a1067ef6",
+      "scheduled_utc": "2026-12-28T18:00:00Z",
+      "scheduled_alaska": "2026-12-28 09:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "7ba94991f34481e33b7cd8e49d0e5a02c89eb8175b382e538005465b559e9690",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "x1",
+      "platform": "x",
+      "placement": "feed",
+      "segment_index": 1,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "9ebe556b8dff4f6eaef6ab0b167edb17",
+      "request_id": "52900796a4c846ba91188b879544b797",
+      "scheduled_utc": "2026-12-28T15:30:00Z",
+      "scheduled_alaska": "2026-12-28 06:30 AKST",
+      "endpoint": "/upload_text",
+      "fingerprint": "9282c14d2bdec1834b554e78d88cdb38cc14dd865ebb0f729e4593cc3b2b833f",
+      "media": [],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "x2",
+      "platform": "x",
+      "placement": "feed",
+      "segment_index": 2,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "e440860295be4560b5354d47b2e33825",
+      "request_id": "b6e01d44f4e346ebb9ff89542d0eef8b",
+      "scheduled_utc": "2026-12-29T01:15:00Z",
+      "scheduled_alaska": "2026-12-28 16:15 AKST",
+      "endpoint": "/upload_text",
+      "fingerprint": "02301787bf5b8e5f21a98bd5a43c7d8a44ebda36d850b7ce1bc1950f11651aca",
+      "media": [],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "threads",
+      "platform": "threads",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "2a91e2f4fabf42caa434e9257f8c06fc",
+      "request_id": "2a7a1d34e0e14f36a40fdd85418775a1",
+      "scheduled_utc": "2026-12-28T19:00:00Z",
+      "scheduled_alaska": "2026-12-28 10:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "c58da11151f2830745db54b54f25332fcd3baf3b8816689205f5da61e9b1adbc",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "bluesky",
+      "platform": "bluesky",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "b327583b3a8f4a908b55ee973172b468",
+      "request_id": "6d4f938afcd0487ca89d8eff3db3ef5a",
+      "scheduled_utc": "2026-12-29T06:00:00Z",
+      "scheduled_alaska": "2026-12-28 21:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "d803457b1cc28536f39a4595c5a571c449fcfd9429e2c483ebd0169bfd259a01",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "pinterest",
+      "platform": "pinterest",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "064a901ae0b64df88241630d03d570e8",
+      "request_id": "4f48a7e82bf347f8afaf1086bb798785",
+      "scheduled_utc": "2026-12-29T04:00:00Z",
+      "scheduled_alaska": "2026-12-28 19:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "d041b05f4bdd9b4d32d5bc597a492764d5065f0d5d7adeb70e5860bc6a125d22",
+      "media": [
+        {
+          "file": "dispatch_master_pinterest.mp4",
+          "sha256": "c4367d713dd41c0c8c669eb5a1fd504688f3ec62aed8698728a40a592ae8b96f"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    },
+    {
+      "manifest": "telegram",
+      "platform": "telegram",
+      "placement": "feed",
+      "segment_index": 0,
+      "status": "SCHEDULED",
+      "http_status": 202,
+      "job_id": "235981f7fde94360be2832c2b1601eb7",
+      "request_id": "abf2be521f9b46beb88bc8bc6d8f6558",
+      "scheduled_utc": "2026-12-28T22:00:00Z",
+      "scheduled_alaska": "2026-12-28 13:00 AKST",
+      "endpoint": "/upload",
+      "fingerprint": "f38f342b3f771ae81b89ee3ec847a4f3062691775e863834924010fefe7977ca",
+      "media": [
+        {
+          "file": "dispatch_master.mp4",
+          "sha256": "ee9b0e03387be61d07cf07d0fa60acbfe88a11e61583b3558d96ec525b1afc67"
+        }
+      ],
+      "story_guard": "clear",
+      "job_status_read": "queued, scheduler pending"
+    }
+  ]
+}
