@@ -210,7 +210,10 @@ def BOARD_HEAD(b_at, end, ad, tr):
             {"line": 6, "offset": 0.0, "level": 0.8}, {"line": 7, "offset": 0.0, "level": 1.0}, {"from_end": 0.25, "level": 0.0}],
             "build_steps": 3, "dip_at": round(b_at(14) - 0.3, 3), "riser_at": round(b_at(14), 3), "silence_at": round(b_at(15) - 0.3, 3),
             "payoff_at": b_at(15), "vo_gaps": [],
-            "button_pattern": "callback", "button_sfx": "a soft chime as Clicky's needle points at UNDER and the fish, not the frame-1 click", "extra_dips": [], "ambience": []},
+            "button_pattern": "callback", "button_sfx": "a soft chime as Clicky's needle points at UNDER and the fish, not the frame-1 click", "extra_dips": [],
+            # panel r1 (j1 sound): the room was never heard. A low river room tone under the film, ducked under every line
+            # by speech_priority so it surfaces in the gaps, and the music alone down about 6 dB in the two longest gaps
+            "ambience": ["room"], "music_ducks": [[32.64, 33.64, 0.5], [40.6, 41.5, 0.5]]},
     }
 
 

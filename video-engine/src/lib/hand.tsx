@@ -216,6 +216,10 @@ export interface HandProps {
   shadow?: boolean;
   /** 2026-12-25: a knit sleeve (rib lines, heather flecks, a tall ribbed cuff, a cast shadow), off by default */
   knit?: boolean;
+  /** 2026-12-28 (thumb grip): two fold creases across the sleeve and a lit rim along its upper edge, off by default */
+  fold?: boolean;
+  /** the rim colour the fold option paints along the sleeve's lit edge */
+  rimColor?: string;
   children?: React.ReactNode;
 }
 
@@ -359,13 +363,13 @@ const TripodHand: React.FC<{f: number; x: number; y: number; s: number; rot: num
 export const Hand: React.FC<HandProps> = ({
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, grip = 'tool', curl, press = 0,
   gain = 1, seed = 0, skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300,
-  side = 1, shadow = true, children, write = 0, detent = 0, knit = false,
+  side = 1, shadow = true, children, write = 0, detent = 0, knit = false, fold = false, rimColor = '#C9D2D6',
 }) => {
   if (grip === 'tripod') {
     return <TripodHand f={f} x={x} y={y} s={s} rot={angle} write={write} armLen={arm} skin={skin} sleeve={sleeve} cuff={cuff || sleeve} seed={seed}>{children}</TripodHand>;
   }
   if (grip === 'thumb') {
-    return <ThumbHand {...{f, x, y, s, angle, cues, fps, strength, curl, press, gain, seed, skin, sleeve, cuff, ink, arm, side, shadow, detent}}>{children}</ThumbHand>;
+    return <ThumbHand {...{f, x, y, s, angle, cues, fps, strength, curl, press, gain, seed, skin, sleeve, cuff, ink, arm, side, shadow, detent, fold, rimColor}}>{children}</ThumbHand>;
   }
   const act = handAction(f, cues, fps, strength);
   const hold = handHold(f, seed, act.phase >= 0 && act.phase <= 1 ? gain * 0.3 : gain, fps);
@@ -434,6 +438,22 @@ export const Hand: React.FC<HandProps> = ({
               <path d={`M ${q(C0, -38)} L ${q(E, -50)} L ${q(E, 50)} L ${q(C0, 38)} Z`} fill={tSleeve.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
               <path d={`M ${q([C0[0] + ax * 12, C0[1] + ay * 12], -26)} L ${q(E, -34)}`} stroke={tSleeve.key} strokeWidth={10} opacity={0.7} />
               <path d={`M ${q([C0[0] + ax * 12, C0[1] + ay * 12], 26)} L ${q(E, 36)}`} stroke={tSleeve.shade} strokeWidth={12} opacity={0.8} />
+            {fold && (
+              <g>
+                {/* the lit rim along the sleeve's upper edge, then two soft fold creases across it */}
+                <path d={`M ${q([C0[0] + ax * 10, C0[1] + ay * 10], -39)} L ${q(E, -49)}`} stroke={rimColor} strokeWidth={4} opacity={0.85} strokeLinecap="round" />
+                {[0.22, 0.4].map((u, i) => {
+                  const m: V = [C0[0] + ax * arm * u, C0[1] + ay * arm * u];
+                  const m2: V = [m[0] + ax * 26, m[1] + ay * 26];
+                  return (
+                    <g key={i}>
+                      <path d={`M ${q(m, -40)} Q ${q(m2, 0)} ${q(m, 42)}`} stroke={tSleeve.shade} strokeWidth={9} fill="none" opacity={0.75} strokeLinecap="round" />
+                      <path d={`M ${q([m[0] - ax * 6, m[1] - ay * 6], -36)} Q ${q([m2[0] - ax * 6, m2[1] - ay * 6], 0)} ${q([m[0] - ax * 6, m[1] - ay * 6], 20)}`} stroke={tSleeve.key} strokeWidth={4} fill="none" opacity={0.6} strokeLinecap="round" />
+                    </g>
+                  );
+                })}
+              </g>
+            )}
               {[70, 140].map((dd) => {
                 const m: V = [W0[0] + ax * dd, W0[1] + ay * dd];
                 return <path key={dd} d={`M ${q(m, -18)} Q ${q([m[0] - ax * 8, m[1] - ay * 8], 0)} ${q(m, 22)}`} stroke={tSleeve.shade} strokeWidth={3} fill="none" />;
@@ -549,6 +569,7 @@ export const Hand: React.FC<HandProps> = ({
 const ThumbHand: React.FC<Omit<HandProps, 'grip' | 'write'>> = ({
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, curl, press = 0, gain = 1, seed = 0,
   skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300, side = 1, shadow = true, detent = 0, children,
+  fold = false, rimColor = '#C9D2D6',
 }) => {
   const act = handAction(f, cues, fps, strength * 0.5);
   const hold = handHold(f, seed, act.phase >= 0 && act.phase <= 1 ? gain * 0.3 : gain, fps);

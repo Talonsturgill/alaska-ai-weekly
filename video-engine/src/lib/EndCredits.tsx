@@ -81,9 +81,9 @@ export const BACKDROP_BAND = 0.97;
 //     backdrop={<Sequence from={-last.dur}><Shot n={..} from={last.from} dur={last.dur} .. /></Sequence>} />
 // Omitted, the card renders exactly as before, so no shipped episode changes.
 export const EndCredits: React.FC<{data: CreditsData; durationInFrames: number; paperDesk?: boolean; srcMax?: number; musicMax?: number;
-  backdrop?: React.ReactNode; backdropDim?: number}> = ({
+  backdrop?: React.ReactNode; backdropDim?: number; bloom?: boolean}> = ({
   data, durationInFrames, paperDesk = false, srcMax: srcMaxProp, musicMax: musicMaxProp,
-  backdrop, backdropDim = 0.55,
+  backdrop, backdropDim = 0.55, bloom = true,
 }) => {
   // CREDITS TYPE TOO SMALL AT PHONE SIZE (2026-11-13, all three judges; also 10-31 and 11-12).
   // Sources were capped at 22px, about 5px tall in a 270px-wide feed thumbnail. A prop wins, then
@@ -164,9 +164,10 @@ export const EndCredits: React.FC<{data: CreditsData; durationInFrames: number; 
             viewer decides whether to follow. The room the film just left is lit by a hunting
             generator, so the credits are lit by the same bus: one slow bloom crossing the
             ground, under everything, changing nothing that has to be read. */}
-        <ellipse cx={W / 2 + Math.sin(f / 74) * 300} cy={640 + Math.cos(f / 96) * 260}
+        {/* bloom={false} (Ep1227, panel r1): over a live backdrop that already moves, the bloom read as a grey ellipse */}
+        {bloom && <ellipse cx={W / 2 + Math.sin(f / 74) * 300} cy={640 + Math.cos(f / 96) * 260}
                  rx={640} ry={430} fill="#3A2F22"
-                 opacity={0.16 + 0.06 * Math.sin(f / 41)} />
+                 opacity={0.16 + 0.06 * Math.sin(f / 41)} />}
 
         {/* September 12 keeps its opened notebook on the desk through the credits.
             Only the loose paper corners and bookmark move; every attribution stays
