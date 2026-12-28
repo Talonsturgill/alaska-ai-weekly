@@ -13,6 +13,7 @@ import {objectAct} from './lib/objectact';
 import {Salmon} from './lib/fauna';
 import {ScalePans} from './lib/fiber';
 import {Hand} from './lib/hand';
+import {plateSeq} from './lib/plateseq';
 import {IDS} from './Ep1227Ids';
 import {Stage3D, Plane, PERSPECTIVE} from './lib/stage3d';
 import {COAST_BANDS, COAST_DEPTH, COAST_INTL, COAST_ADMIN, COAST_LAND, COAST_RIVERS, COAST_SITES, coastProject} from './Ep1227Coast';
@@ -316,8 +317,8 @@ const CountWindow: React.FC<{f: number; lens: [number, number]; flash?: number; 
       {corner(CWIN.x0, CWIN.y0, 1, 1, glow)}{corner(CWIN.x1, CWIN.y0, -1, 1, glow)}{corner(CWIN.x0, CWIN.y1, 1, -1, glow)}{corner(CWIN.x1, CWIN.y1, -1, -1, glow)}
       {/* the window's own tag: this is the machine's count window */}
       {tag && <g transform={`translate(${CWIN.x1 - 4} ${CWIN.y1 + 26})`} opacity={glow}>
-        <rect x={-112} y={-22} width={112} height={42} rx={5} fill={C.nickel} stroke={INK} strokeWidth={3} />
-        <text x={-56} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={30} fill={INK}>COUNT</text>
+        <rect x={-128} y={-22} width={128} height={42} rx={5} fill={C.nickel} stroke={INK} strokeWidth={3} />
+        <text x={-64} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={30} fill={INK}>COUNT</text>
       </g>}
       {/* side ticks: the gate's ruler */}
       {Array.from({length: 9}).map((_, i) => <line key={`k${i}`} x1={CWIN.x1 + 4} x2={CWIN.x1 + (i % 2 ? 12 : 20)} y1={CWIN.y0 + 30 + i * 40} y2={CWIN.y0 + 30 + i * 40} stroke={C.nickel} strokeWidth={3} opacity={0.8 * glow} />)}
@@ -625,8 +626,8 @@ const S1: React.FC<SceneProps> = ({p}) => {
   return (
     <UnderFrame p={p} cam={cam} far={<FarWater f={f} id="w1" />} near={<NearWater f={f} id="n1" />} overlay={
       <g>
-        <text x={540} y={466} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone} stroke={INK} strokeWidth={11} paintOrder="stroke">ONE FISH SLIPS</text>
-        <text x={540} y={540} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone} stroke={INK} strokeWidth={11} paintOrder="stroke">PAST THE CLICK</text>
+        <text x={540} y={500} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone} stroke={INK} strokeWidth={11} paintOrder="stroke">ONE FISH SLIPS</text>
+        <text x={540} y={574} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone} stroke={INK} strokeWidth={11} paintOrder="stroke">PAST THE CLICK</text>
       </g>}>
       <MidWater f={f} />
       <CountWindow f={f} lens={lensAt(CK.x, CK.y, CK_S)} flash={flash} glow={0.9 + 0.1 * flash} />
@@ -664,7 +665,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const sc = 1400 / (1400 - 220 * push);
   const cam = {
     x: lerp(0, 330 - 540 - (400 - 540) / sc, push),
-    y: lerp(0, 620 - 960 - (600 - 960) / sc, push) + 20 * (1 - easeIO(f, 0, 60)),
+    y: lerp(0, 655 - 960 - (600 - 960) / sc, push) + 20 * (1 - easeIO(f, 0, 60)),
     z: 220 * push - 60 * easeIO(f, 0, 40),
     rotX: -5 * easeIO(f, 2, 22) * (1 - easeIO(f, 50, 50)),
   };
@@ -708,10 +709,10 @@ const S2: React.FC<SceneProps> = ({p}) => {
               transform: `translate(${cardX}px, ${cardY}px) translateZ(${40 * lift}px) scale(${cardS}) rotateY(${-180 * flip}deg)`, transformOrigin: '50% 50%'}}>
               {face(<g><g transform={`translate(540 960) scale(${S1_END_K}) translate(${-540 - S1_END_CAM.x} ${-960 - S1_END_CAM.y})`}>
                 <FarWater f={f} id="w2" /><MidWater f={f} /><CountWindow f={f} lens={lensAt(CK.x, CK.y, CK_S)} glow={0.9 * (1 - flip)} /></g>
-                <rect x={0} y={0} width={1080} height={1920} fill="none" stroke={C.bone} strokeWidth={lerp(0, 60, flip)} /></g>, false)}
+                <rect data-band="ok" x={0} y={0} width={1080} height={1920} fill="none" stroke={C.bone} strokeWidth={lerp(0, 60, flip)} /></g>, false)}
               {face(<g>
-                <rect x={0} y={0} width={1080} height={1920} rx={40} fill={C.boneD} stroke={INK} strokeWidth={40} />
-                <rect x={90} y={90} width={900} height={1740} rx={20} fill="none" stroke={C.brass} strokeWidth={24} />
+                <rect data-band="ok" x={0} y={0} width={1080} height={1920} rx={40} fill={C.boneD} stroke={INK} strokeWidth={40} />
+                <rect data-band="ok" x={90} y={90} width={900} height={1740} rx={20} fill="none" stroke={C.brass} strokeWidth={24} />
                 {Array.from({length: 9}).map((_, i) => <path key={i} d={`M${120 + i * 100},140 L${120 + i * 100 - 300},1780`} stroke={C.grid} strokeWidth={16} opacity={0.7} />)}
               </g>, true)}
             </div>
@@ -730,7 +731,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
       <SVG><DayGrade f={f} {...d} amount={d.amount * 0.35} /></SVG>
       <GradeLayer f={f} bloom={g.bloom * 0.6} vignette={g.vignette} grain={g.grain} warmth={g.warmth * 0.6} />
       <SVG>
-        <Plate text="4 OF 11 SITES IN ALASKA · KENAI · NUSHAGAK" displayLines={['4 OF 11 SITES', 'IN ALASKA', 'KENAI · NUSHAGAK']} x={262} y={872} size={40} p={ease(f, b(6), 8)} />
+        <Plate text="4 OF 11 SITES IN ALASKA · KENAI · NUSHAGAK" displayLines={['4 OF 11 SITES', 'IN ALASKA', 'KENAI · NUSHAGAK']} x={290} y={872} size={40} p={ease(f, b(6), 8)} />
       </SVG>
     </AbsoluteFill>
   );
@@ -929,7 +930,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
                 <stop offset="0" stopColor={C.haze} /><stop offset="0.35" stopColor="#5D7B8A" /><stop offset="1" stopColor={C.silt} />
               </linearGradient>
             </defs>
-            <rect x={-900} y={756} width={2900} height={1100} fill="url(#s3water)" />
+            <rect data-band="ok" x={-900} y={756} width={2900} height={1100} fill="url(#s3water)" />
             {/* the spruce bank's reflection, broken by the current */}
             {Array.from({length: 7}).map((_, i) => (
               <rect key={i} x={-900} y={760 + i * 9} width={2900} height={5} fill={C.kelpD} opacity={0.32 - i * 0.04}
@@ -999,8 +1000,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
 // it snaps open into a cobalt minus-to-plus line, a big two-pan scale rolls in, NMNE and NMANE land on "two scores",
 // HOW FAR OFF flips to WHICH WAY and Clicky's needle twitches further toward UNDER. Lamp-lit bench with real objects.
 const TAPE = {x: 540, y: 820, reach: 490, hw: 90, h: 80, mark: 390};
-const GradeTag: React.FC<{x: number; y: number; text: string; rot?: number; s?: number}> = ({x, y, text, rot = 0, s = 1}) => (
-  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+const GradeTag: React.FC<{x: number; y: number; text: string; rot?: number; s?: number; stacked?: boolean}> = ({x, y, text, rot = 0, s = 1, stacked = false}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} data-overlap={stacked ? 'ok' : undefined} data-hidden={stacked ? 'ok' : undefined}>
     <ContactShadow cx={0} cy={36} rx={70} ry={8} opacity={0.4} blur={4} />
     <path d="M-74,-30 L50,-30 L76,0 L50,30 L-74,30 Z" fill={C.nickel} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
     <path d="M-68,-24 L46,-24" stroke="#E4E9EB" strokeWidth={3} opacity={0.8} />
@@ -1028,6 +1029,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const tagsOff = ease(f, b(12), 8);
   const scaleIn = ease(f, b(12) + 6, 24);
   const tTwo = Math.round((20.44 - 15.18) * 30);
+  // the three bench plates share one band, so each retires before the next lands
+  const S4_PL = [b(11) + 12, tTwo, b(13) + 4];
   const flipT = clamp01((f - b(13)) / 10);
   const token = flipT < 0.5 ? 'HOW FAR OFF' : 'WHICH WAY';
   const twitch = f >= b(13) ? -0.45 + settle(f, b(13), 0.14, 4) : f >= b(12) ? -0.25 - 0.05 * settle(f, b(12), 1, 4) : -0.12;
@@ -1068,9 +1071,9 @@ const S4: React.FC<SceneProps> = ({p}) => {
   return (
     <Frame3D p={p} cam={{x: lerp(-18, 18, truck), z: 70 * truck}} grade="bench_lamp" bg={C.bone} overlay={
       <g>
-        <Plate text="NMAE · OVER AND UNDER COUNTED THE SAME" displayLines={['NMAE', 'OVER AND UNDER COUNTED THE SAME']} y={500} size={40} p={ease(f, b(11) + 12, 8) * (1 - ease(f, b(12), 6))} />
-        <Plate text="NEW METRICS · NMNE · NMANE" displayLines={['NEW METRICS', 'NMNE · NMANE']} y={500} size={46} p={ease(f, tTwo, 8) * (1 - ease(f, b(13), 6))} />
-        <Plate text="HOW FAR OFF · WHICH WAY" displayLines={['HOW FAR OFF', 'WHICH WAY']} y={500} size={46} tone="dir" p={ease(f, b(13) + 4, 8)} />
+        <Plate text="NMAE · OVER AND UNDER COUNTED THE SAME" displayLines={['NMAE', 'OVER AND UNDER COUNTED THE SAME']} y={500} size={40} p={plateSeq(f, S4_PL, 0, {inDur: 8})} />
+        <Plate text="NEW METRICS · NMNE · NMANE" displayLines={['NEW METRICS', 'NMNE · NMANE']} y={500} size={46} p={plateSeq(f, S4_PL, 1, {inDur: 8})} />
+        <Plate text="HOW FAR OFF · WHICH WAY" displayLines={['HOW FAR OFF', 'WHICH WAY']} y={500} size={46} tone="dir" p={plateSeq(f, S4_PL, 2, {inDur: 8})} />
       </g>}
       layers={[
         {z: 60, node: (
@@ -1080,7 +1083,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
                 <stop offset="0" stopColor="#FFF1D6" /><stop offset="0.45" stopColor={C.bone} /><stop offset="1" stopColor="#BFB29A" />
               </radialGradient>
             </defs>
-            <rect x={-700} y={-700} width={2480} height={3320} fill="url(#s4pool)" />
+            <rect data-band="ok" x={-700} y={-700} width={2480} height={3320} fill="url(#s4pool)" />
             {Array.from({length: 40}).map((_, i) => <line key={i} x1={-700} y1={-400 + i * 80} x2={1780} y2={-400 + i * 80} stroke={C.grid} strokeWidth={2} opacity={0.45} />)}
             {Array.from({length: 32}).map((_, i) => <line key={`v${i}`} x1={-700 + i * 80} y1={-700} x2={-700 + i * 80} y2={2620} stroke={C.grid} strokeWidth={2} opacity={0.3} />)}
             {/* the bench's own wear: a coffee ring, an old pencil line */}
@@ -1164,8 +1167,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
               </g>
             )}
             {/* two identical NMAE tags drop onto the one mark, held long enough to read */}
-            {tag1 > 0.01 && tagsOff < 0.99 && <GradeTag x={overAt[0] - 14} y={652 - 160 * (1 - tag1) - 300 * tagsOff} s={1.35} text="NMAE" rot={-4} />}
-            {tag2 > 0.01 && tagsOff < 0.99 && <GradeTag x={overAt[0] - 11} y={642 - 160 * (1 - tag2) - 300 * tagsOff} s={1.35} text="NMAE" rot={-3 + 2 * settle(f, b(11) + 34, 1, 4)} />}
+            {tag1 > 0.01 && tagsOff < 0.99 && <GradeTag x={overAt[0] - 14} y={652 - 160 * (1 - tag1) - 300 * tagsOff} s={1.35} text="NMAE" rot={-4} stacked />}
+            {tag2 > 0.01 && tagsOff < 0.99 && <GradeTag x={overAt[0] - 11} y={642 - 160 * (1 - tag2) - 300 * tagsOff} s={1.35} text="NMAE" rot={-3 + 2 * settle(f, b(11) + 34, 1, 4)} stacked />}
             {/* the big two-pan scale rolls in, UNDER left and OVER right, its tags sized to read */}
             {scaleIn > 0.01 && (() => {
               const sx = lerp(1500, 690, scaleIn), sy = 1290, ss = 0.78;
@@ -1196,7 +1199,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
                 <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={46} fill={flipT < 0.5 ? INK : C.cobaltD}>{token}</text>
               </g>
             )}
-            <Clicky f={f} x={160} y={1160} s={1.7} cues={[b(9) + 4, b(10), b(11) + 12, b(12), b(13)]} toward={[1, 1, 1, 1, 1]}
+            <Clicky f={f} x={215} y={1160} s={1.7} cues={[b(9) + 4, b(10), b(11) + 12, b(12), b(13)]} toward={[1, 1, 1, 1, 1]}
               mood={f >= b(12) ? 'sweat' : f >= b(11) + 12 ? 'beam' : 'grin'} count="0416" needle={twitch} eyeDir={f >= b(11) && f < b(12) ? 0.9 : 0.6} />
           </g>)},
         {z: -180, node: (
@@ -1313,6 +1316,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const tSlam = b(15);
   const tPull = Math.max(b(16) - 18, tSlam + 60);
+  const S5_PL = [4, tSlam + 2];
   const pull = easeIO(f, tPull, 56);
   const slam = ease(f, tSlam, 8);
   const dimK = clamp01(slam) * (1 - easeIO(f, tPull, 24));
@@ -1356,7 +1360,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           {S5_DRIFT.map(([t, y], i) => <Sockeye key={`d${i}`} x={swimX(f, t, -6)} y={640 + (y - 640) * 0.8} s={0.95} f={f + i * 9} facing={-1} swim={0.3} />)}
           <PlusOnes f={f} clicks={clicks} />
           {/* the folded nMAE tape lies still on the ledge */}
-          <g transform="translate(110 1262)">
+          <g transform="translate(165 1262)">
             <ContactShadow cx={0} cy={36} rx={96} ry={9} opacity={0.6} blur={6} />
             <rect x={-74} y={-40} width={148} height={76} rx={18} fill={C.nickel} stroke={INK} strokeWidth={5} />
             <rect x={-66} y={-34} width={40} height={64} rx={10} fill="#C9D2D6" opacity={0.6} />
@@ -1376,9 +1380,9 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </SVG>
       )}
       <SVG>
-        <Plate text="HIDDEN BIAS · UPSTREAM VS DOWNSTREAM" displayLines={['HIDDEN BIAS', 'UPSTREAM VS DOWNSTREAM']} y={500} size={44} p={ease(f, 4, 8) * (1 - ease(f, tSlam - 6, 6))} />
-        <Plate text="UNDERCOUNTS THE MAIN RUN" y={500} size={46} p={ease(f, tSlam + 2, 6) * (1 - ease(f, tPull + 6, 6))} />
-        <Plate text="WORST · BRITISH COLUMBIA · CALIFORNIA" displayLines={['WORST', 'BRITISH COLUMBIA', 'CALIFORNIA']} x={262} y={1150} size={40} p={ease(f, tPull + 30, 8)} />
+        <Plate text="HIDDEN BIAS · UPSTREAM VS DOWNSTREAM" displayLines={['HIDDEN BIAS', 'UPSTREAM VS DOWNSTREAM']} y={500} size={44} p={plateSeq(f, S5_PL, 0, {inDur: 8, gap: 7, end: tPull + 12})} />
+        <Plate text="UNDERCOUNTS THE MAIN RUN" y={500} size={46} p={plateSeq(f, S5_PL, 1, {inDur: 8, gap: 7, end: tPull + 12})} />
+        <Plate text="WORST · BRITISH COLUMBIA · CALIFORNIA" displayLines={['WORST', 'BRITISH COLUMBIA', 'CALIFORNIA']} x={290} y={1150} size={40} p={ease(f, tPull + 30, 8)} />
       </SVG>
     </AbsoluteFill>
   );
@@ -1467,17 +1471,18 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const away = 340 * (1 - handK);
   const mood = f >= tContact ? 'wince' : driftU > 0 && driftU < 1 ? 'look' : settleK > 0.5 ? 'grin' : 'look';
   const crane = easeIO(f, 0, p.dur);
+  const S6_PL = [b(18) + 4, b(19) + 10];
   return (
     <Frame3D p={p} cam={{y: lerp(-60, 10, crane), rotX: lerp(-4, 0, crane)}} grade="shelf_lamp" bg={INK} overlay={
       <g>
-        <Plate text="KENAI · MOST STABLE SITES" y={486} size={44} p={ease(f, b(18) + 4, 8) * (1 - ease(f, b(19), 6))} />
-        <Plate text="HUMAN IN THE LOOP" y={486} size={48} p={ease(f, b(19) + 10, 8)} />
+        <Plate text="KENAI · MOST STABLE SITES" y={502} size={44} p={plateSeq(f, S6_PL, 0, {inDur: 8})} />
+        <Plate text="HUMAN IN THE LOOP" y={502} size={48} p={plateSeq(f, S6_PL, 1, {inDur: 8})} />
       </g>}
       layers={[
         {z: 520, node: (
           <g>
             {/* the back wall: dark river ink boards, an upper shelf of ledgers caught at the edge of the lamp */}
-            <rect x={-900} y={-900} width={2880} height={3800} fill={INK} />
+            <rect data-band="ok" x={-900} y={-900} width={2880} height={3800} fill={INK} />
             {Array.from({length: 22}).map((_, i) => <line key={i} x1={-700 + i * 120} y1={-900} x2={-700 + i * 120} y2={2900} stroke="#0A1620" strokeWidth={5} />)}
             <rect x={-900} y={318} width={2880} height={26} fill={C.brassD} stroke="#081018" strokeWidth={3} />
             {Array.from({length: 18}).map((_, i) => {
@@ -1545,7 +1550,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
             {/* the brass-edged shelf and the dark cabinet under it, down past the frame */}
             <rect x={-700} y={1060} width={2480} height={40} fill={C.brass} stroke={INK} strokeWidth={4} />
             <rect x={-700} y={1064} width={2480} height={8} fill={C.shelfLamp} opacity={0.5} />
-            <rect x={-700} y={1100} width={2480} height={1500} fill="#0B1620" />
+            <rect data-band="ok" x={-700} y={1100} width={2480} height={1500} fill="#0B1620" />
             <rect x={-700} y={1100} width={2480} height={60} fill="#000" opacity={0.35} />
             {[[180, 1560], [900, 1560]].map(([kx, ky], i) => (
               <g key={i}><rect x={kx - 160} y={ky - 120} width={320} height={240} rx={8} fill="none" stroke="#1B3140" strokeWidth={5} />
@@ -1554,12 +1559,13 @@ const S6: React.FC<SceneProps> = ({p}) => {
             {/* Clicky: the lib counter, with its own plunger masked so the one drawn here can travel in under the thumb */}
             <defs>
               <mask id="s6plmask" maskUnits="userSpaceOnUse" x={-500} y={-500} width={2080} height={2920}>
-                <rect x={-500} y={-500} width={2080} height={2920} fill="#fff" />
+                <rect data-band="ok" x={-500} y={-500} width={2080} height={2920} fill="#fff" />
                 <g transform={T}><g transform="rotate(84)"><rect x={-17} y={-97} width={34} height={31} fill="#000" /></g></g>
               </mask>
             </defs>
+            {/* the lib count window stays blank: RollCount below is this shot's count, rolling 0437 to 0440 on the clicks */}
             <g mask="url(#s6plmask)">
-              <TallyCounter x={ck.x} y={ck.y} s={ck.s} f={f} face mood={mood} count={String(Math.floor(countV)).padStart(4, '0')} needle={needle} needleLen={0.45}
+              <TallyCounter x={ck.x} y={ck.y} s={ck.s} f={f} face mood={mood} count="" needle={needle} needleLen={0.45}
                 eyeDir={driftU > 0 && driftU < 1 ? 0.15 : settleK > 0.5 ? -0.2 : -0.5} sweatBead={0} lensGlow={0.5} press={sq} brow={f >= tContact ? -0.3 : 0} act={act} />
             </g>
             <g transform={T}>
@@ -1581,10 +1587,10 @@ const S6: React.FC<SceneProps> = ({p}) => {
           <g>
             {/* the low brass lamp at the left edge, its shade raking light across the shelf */}
             <defs><linearGradient id="s6beam" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor={C.shelfLamp} stopOpacity={0.3} /><stop offset="1" stopColor={C.shelfLamp} stopOpacity={0} />
+              <stop offset="0" stopColor={C.shelfLamp} stopOpacity={1} /><stop offset="1" stopColor={C.shelfLamp} stopOpacity={0} />
             </linearGradient></defs>
             <filter id="s6bblur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="40" /></filter>
-            <path d="M60,780 L1000,520 L1000,1140 L60,900 Z" fill="url(#s6beam)" filter="url(#s6bblur)" opacity={0.8} />
+            <path d="M60,780 L1000,520 L1000,1140 L60,900 Z" fill="url(#s6beam)" filter="url(#s6bblur)" opacity={0.24} />
             <path d="M-120,1200 L20,1080 L16,880" stroke={INK} strokeWidth={20} fill="none" strokeLinejoin="round" />
             <path d="M-120,1200 L20,1080 L16,880" stroke={C.brass} strokeWidth={11} fill="none" strokeLinejoin="round" />
             <g transform="translate(36 830) rotate(-100)">
@@ -1618,7 +1624,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
   return (
     <UnderFrame p={p} cam={cam} sun={0.6 + 0.15 * ext} far={<FarWater f={f} id="w7" />} near={<NearWater f={f} id="n7" />} overlay={
       <g>
-        <Plate text="WHICH WAY" y={505} size={62} tone="dir" p={ease(f, b(21) + 4, 8)} />
+        <Plate text="WHICH WAY" y={510} size={62} tone="dir" p={ease(f, b(21) + 4, 8)} />
       </g>}>
       <MidWater f={f} />
       <CountWindow f={f} lens={lensAt(CK.x, CK.y, CK_S)} flash={0} glow={0.9} />
