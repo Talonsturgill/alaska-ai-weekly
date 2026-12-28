@@ -7,6 +7,18 @@ back on if a later run regresses. Newest first.
 
 ---
 
+## 2026-12-28 - Weekly machine pass (after the 12-27 film) - SHIPPED
+
+- held_plan samples the holds between beats and fails any strip under 2 percent (9f499a1). It flags the 12-27 S5 chart hold.
+- dispatch_mix fails a music duck the music stem doesn't feel (af29e42). The 12-27 duck at 32.64 s rose 4.9 dB and now fails.
+- Gate 0F refuses a verdict carrying a runner's ship_basis (0f66dc5).
+- 7eb2e8b kept, with a paraphrased claim still owing its hedge (fd627ab).
+- The email footer says only that the email is an unsent draft. It said "not sent or posted" while posts were scheduled.
+- Open: static credits tail, repeat 5. Next step is an EndCredits look-dev stand.
+- Verified by the main session: every listed test and self-test passes, model guard clean.
+
+---
+
 ## 2026-10-07 - "The Fortune Ball Has No AI Number" (Alaska Dept. of Labor October jobs forecast) - SHIPPED
 
 **Status: SHIPPED.** Panel of 3 judges 7.03, 7.2, 7.2, median 7.2 against the 7.0 bar, ship gate PASS. Flow critic still said revise (late-film energy, repeated die interior). The LinkedIn caption scored 8.0 to 8.42 across 25 rounds and never cleared its 8.5 threshold, disclosed in the email.

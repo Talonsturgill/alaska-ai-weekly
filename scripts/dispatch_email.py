@@ -489,7 +489,7 @@ def render(post, poster_html, vids, voice, music, sources, score, note, temporar
   <div class="post" style="{S['copy']}">{comment_html}</div>
 
   {run_notes_html}
-  <div class="foot" style="{S['foot']}">Draft only &middot; not sent or posted. {esc(note)}</div>
+  <div class="foot" style="{S['foot']}">Email draft only &middot; not sent. {esc(note)}</div>
 </div></body></html>"""
 
 def load_cost_line(path):
