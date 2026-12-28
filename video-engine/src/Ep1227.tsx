@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {z} from 'zod';
-import {GradeLayer, DayGrade, ContactShadow, RimLight} from './lib/lighting';
+import {GradeLayer, DayGrade, ContactShadow, RimLight, FormGradient, tones} from './lib/lighting';
 import {VoiceProvider, useVoice} from './lib/voice';
 import {cameraKick, kickTransform} from './lib/camera';
 import {EndCredits} from './lib/EndCredits';
@@ -12,8 +12,7 @@ import {TallyCounter, TALLY_LENS, TALLY_GAUGE, TallyActLike} from './lib/props';
 import {objectAct} from './lib/objectact';
 import {Salmon} from './lib/fauna';
 import {ScalePans} from './lib/fiber';
-import {FishingBoat} from './lib/vehicles';
-import {Hand, thumbDetent} from './lib/hand';
+import {Hand} from './lib/hand';
 import {IDS} from './Ep1227Ids';
 import {Stage3D, Plane, PERSPECTIVE} from './lib/stage3d';
 import {COAST_BANDS, COAST_DEPTH, COAST_INTL, COAST_ADMIN, COAST_LAND, COAST_RIVERS, COAST_SITES, coastProject} from './Ep1227Coast';
@@ -95,25 +94,6 @@ const GL: Record<Grade, {warmth: number; vignette: number; bloom: number; grain:
   shelf_lamp: {warmth: 0.28, vignette: 0.42, bloom: 0.2, grain: 0.05},
 };
 
-type Cam = {z: number; fx: number; fy: number};
-const Frame: React.FC<{p: SP; cam: Cam; grade: Grade; sun?: number; overlay?: React.ReactNode; bg?: string; children: React.ReactNode}> =
-({p, cam, grade, sun, overlay, bg = C.silt, children}) => {
-  const jl = kickTransform(p.f, cameraKick(p.f, p.from, p.dur, p.kicks));
-  const zz = Math.max(0.2, cam.z);
-  const d = DG[grade], g = GL[grade];
-  return (
-    <AbsoluteFill>
-      <div style={{position: 'absolute', inset: 0, background: bg}} />
-      <div style={{position: 'absolute', inset: 0, transform: `translate(${jl.x + 2 * Math.sin(p.f / 23)}px, ${jl.y + 3 * Math.sin(p.f / 17 + 1)}px) translate(${540 - cam.fx * zz}px, ${960 - cam.fy * zz}px) scale(${zz})`, transformOrigin: '0 0'}}>
-        <SVG>{children}</SVG>
-      </div>
-      <SVG><DayGrade f={p.f} {...d} sunIntensity={sun ?? d.sunIntensity} amount={d.amount * 0.5} /></SVG>
-      <GradeLayer f={p.f} bloom={g.bloom} vignette={g.vignette} grain={g.grain} warmth={g.warmth} />
-      {overlay && <SVG>{overlay}</SVG>}
-    </AbsoluteFill>
-  );
-};
-
 /** THE UNDERWATER SET (S1, S5, S7), polish round 1: a real Stage3D camera over three planes.
  *  FAR (z 700): sunlit haze, the surface seen from below with its bright window, soft caustic shafts falling right
  *  (kept out of the count window's band), a dim distant school and the far bed ridge.
@@ -122,7 +102,6 @@ const Frame: React.FC<{p: SP; cam: Cam; grade: Grade; sun?: number; overlay?: Re
  *  Every plane is authored in screen coordinates at camera rest (Layer compensates its depth scale), so the key
  *  plates sit where the art direction puts them and the camera adds true parallax on top.
  *  The key action fits the centre 1:1 square (y 420 to 1500); the 9:16 above and below is real water world. */
-const LANE = {y0: 620, y1: 960};
 /** the machine's count window, projected from Clicky's lens */
 const CWIN = {x0: 700, x1: 860, y0: 615, y1: 980};
 const WIN_X = (CWIN.x0 + CWIN.x1) / 2;
@@ -624,6 +603,9 @@ const CoastChart: React.FC<{f: number; deal: (i: number) => number; lit?: number
 // no +1. Clicky's eyes flicker after it, late, then it beams at a tidy total, needle one notch toward UNDER.
 // Frame one is the S7 last frame (the loop): the pair at PAIR, camera at rest.
 const S1_V = 18;
+/** S1's camera at its last frame, so the S2 card face starts as exactly that frame */
+const S1_END_CAM = {x: 36, y: 24, z: 120};
+const S1_END_K = PERSPECTIVE / (PERSPECTIVE - S1_END_CAM.z);
 const S1_FISH: {t: number; y: number; click: boolean; s?: number; swim?: number}[] = [
   {t: (WIN_X - PAIR.leadX) / S1_V, y: PAIR.leadY, click: true},              // the leader of the drafting pair
   {t: (WIN_X - PAIR.draftX) / S1_V, y: PAIR.draftY, click: false, swim: 0.18}, // the drafter, tucked in its slipstream
@@ -639,7 +621,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const late = f >= 46 && f < 66;
   const beam = f >= b(3);
   const m = easeIO(f, 0, 148);
-  const cam = {x: 36 * m, y: 24 * m, z: 120 * m};
+  const cam = {x: S1_END_CAM.x * m, y: S1_END_CAM.y * m, z: S1_END_CAM.z * m};
   return (
     <UnderFrame p={p} cam={cam} far={<FarWater f={f} id="w1" />} near={<NearWater f={f} id="n1" />} overlay={
       <g>
@@ -688,7 +670,8 @@ const S2: React.FC<SceneProps> = ({p}) => {
   };
   // Clicky hops off the flipping cutaway onto the chart: anticipation squash, an arc, a landing squash
   const hop = easeIO(f, 8, 16);
-  const ck = {x: lerp(CK.x, S2_CK.x, hop), y: lerp(CK.y, S2_CK.y, hop) - 150 * Math.sin(Math.PI * hop), s: lerp(CLICKY_S, S2_CK.s, hop)};
+  const ck0 = {x: 540 + (CK.x - S1_END_CAM.x - 540) * S1_END_K, y: 960 + (CK.y - S1_END_CAM.y - 960) * S1_END_K, s: CK_S * S1_END_K};
+  const ck = {x: lerp(ck0.x, S2_CK.x, hop), y: lerp(ck0.y, S2_CK.y, hop) - 150 * Math.sin(Math.PI * hop), s: lerp(ck0.s, S2_CK.s, hop)};
   const squash = 1 - 0.12 * clamp01(1 - Math.abs(f - 7) / 3) - 0.14 * clamp01(1 - Math.abs(f - 25) / 4);
   const jl = kickTransform(f, cameraKick(f, p.from, p.dur, p.kicks));
   const d = DG.bench_lamp, g = GL.bench_lamp;
@@ -723,7 +706,8 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <Plane z={-6}>
             <div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d',
               transform: `translate(${cardX}px, ${cardY}px) translateZ(${40 * lift}px) scale(${cardS}) rotateY(${-180 * flip}deg)`, transformOrigin: '50% 50%'}}>
-              {face(<g><WaterSet f={f} id="w2" /><ScanBars f={f} lens={lensAt(CK.x, CK.y)} glow={1 - flip} />
+              {face(<g><g transform={`translate(540 960) scale(${S1_END_K}) translate(${-540 - S1_END_CAM.x} ${-960 - S1_END_CAM.y})`}>
+                <FarWater f={f} id="w2" /><MidWater f={f} /><CountWindow f={f} lens={lensAt(CK.x, CK.y, CK_S)} glow={0.9 * (1 - flip)} /></g>
                 <rect x={0} y={0} width={1080} height={1920} fill="none" stroke={C.bone} strokeWidth={lerp(0, 60, flip)} /></g>, false)}
               {face(<g>
                 <rect x={0} y={0} width={1080} height={1920} rx={40} fill={C.boneD} stroke={INK} strokeWidth={40} />
@@ -758,7 +742,6 @@ const S2: React.FC<SceneProps> = ({p}) => {
 // cable up the bank to a weatherproof box with a solar panel), the ADF&G plate, then the float line pays out and stops
 // hard at a bone marker buoy on "limits". One push in. No Clicky, no tile, no test plate in this world.
 
-import {FormGradient, tones} from "./lib/lighting";
 
 /** runner c local depth stage (S3, S4, S6): ONE camera over planes at real z, authored in screen coordinates.
  *  Each plane is pre-scaled by (P + z) / P so at camera rest it draws exactly where it was authored, and the camera
@@ -1049,7 +1032,6 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const token = flipT < 0.5 ? 'HOW FAR OFF' : 'WHICH WAY';
   const twitch = f >= b(13) ? -0.45 + settle(f, b(13), 0.14, 4) : f >= b(12) ? -0.25 - 0.05 * settle(f, b(12), 1, 4) : -0.12;
   const tabsK = out * (1 - clamp01(open * 3));
-  const steel = (k: number) => (k > 0 ? C.cobalt : '#CDD2C6');
   const truck = easeIO(f, 0, p.dur);
   const ticks = Array.from({length: Math.floor((TAPE.reach - TAPE.hw) / 24) + 1}).map((_, i) => TAPE.hw + 12 + i * 24);
   const Blade: React.FC<{side: number}> = ({side}) => {
@@ -1455,7 +1437,6 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const P = 30 / S6_RATE;
   const clicking = f >= tContact && f < tContact + 3 * P - 1;
   const fd = Math.max(0, f - tContact + 0.6 * P);
-  const dt = thumbDetent(fd, S6_RATE);
   const cyc = fd / P;
   const u = cyc - Math.floor(cyc);
   // plunger travel: a smooth push peaking inside the detent window, only while clicking
@@ -1648,7 +1629,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
       {/* the drafter, ringed in cobalt as the needle finds it */}
       {grow > 0.02 && <ellipse cx={draftX + 10} cy={PAIR.draftY + 4} rx={200 * (0.8 + 0.2 * grow)} ry={70 * (0.8 + 0.2 * grow)} fill="none" stroke={C.cobaltL}
         strokeWidth={6} strokeDasharray="22 14" strokeDashoffset={-f * 2} opacity={0.85 * grow} />}
-      <Clicky f={f} x={CK.x} y={CK.y} s={CK_S} cues={[b(21)]} toward={[-1]} mood={look ? 'look' : 'grin'} count="0416"
+      <Clicky f={f} x={CK.x} y={CK.y} s={CK_S} cues={[b(21)]} toward={[-1]} mood={look ? 'look' : 'grin'} count="0440"
         needle={lerp(-0.08, aim, ext)} needleLen={lerp(0.6, 2.3, grow)} eyeDir={look ? -1 : 0.3} brow={look ? 0.7 : -0.5} glow={0.6} />
     </UnderFrame>
   );
