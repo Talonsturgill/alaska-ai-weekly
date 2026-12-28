@@ -167,6 +167,30 @@ def duck_rows(samples, sr, ducks, words=None):
     return rows
 
 
+# A DUCK THE MUSIC DOESN'T FEEL IS NOT A DUCK (weekly pass 2026-12-28; queue music-duck-stem-rises). On Ep1227
+# the 32.64 to 33.64 s duck at gain 0.5 measured the delivered mix down 8.7 dB (the VO had stopped) while the
+# music stem itself ROSE 4.9 dB against the second before, because the track swelled there; j1 and the editor
+# heard no hush. The gain is applied; the window sits on a phrase louder than the one before it. A duck has to
+# fall at least DUCK_MIN_SHARE of its planned depth (capped at DUCK_CAP_DB) on the music stem alone.
+DUCK_CAP_DB = 12.0
+DUCK_TOL_DB = 3.0
+
+
+def duck_shortfalls(rows):
+    """[(row, needed_db)] for music-stem duck rows whose drop is under min(planned, DUCK_CAP_DB) - DUCK_TOL_DB.
+    A row with no measure is not judged."""
+    out = []
+    for r in rows:
+        drop = r.get("drop_db")
+        if drop is None:
+            continue
+        planned = DUCK_CAP_DB if not r.get("gain_db") and r.get("gain") == 0 else min(-(r.get("gain_db") or 0.0), DUCK_CAP_DB)
+        need = round(max(0.0, planned - DUCK_TOL_DB), 1)
+        if need > 0 and drop < need:
+            out.append((r, need))
+    return out
+
+
 def duck_note(rows):
     """One sentence per duck for the pack, derived from the rows, never typed."""
     out = []
