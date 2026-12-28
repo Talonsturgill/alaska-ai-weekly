@@ -354,60 +354,259 @@ const S2: React.FC<SceneProps> = ({p}) => {
 };
 
 // ================================================================== S3 what the count is for (the stake, played straight)
-// A daylight overcast Kenai bank, a bone work boat at its line, a faceless sonar housing, the ADF&G plate, then the float
-// line pays out and stops hard at a bone marker buoy. No Clicky, no tile, no test plate in this world.
+// A daylight overcast Kenai bank in real depth: sky, snow peaks, a spruce bank, moving milky silt blue water, a bone work
+// boat with a nickel waterline stripe at its line, a faceless sonar station on a bank mount (submerged head on a pipe rail,
+// cable up the bank to a weatherproof box with a solar panel), the ADF&G plate, then the float line pays out and stops
+// hard at a bone marker buoy on "limits". One push in. No Clicky, no tile, no test plate in this world.
+
+import {FormGradient, tones} from "./lib/lighting";
+
+/** runner c local depth stage (S3, S4, S6): ONE camera over planes at real z, authored in screen coordinates.
+ *  Each plane is pre-scaled by (P + z) / P so at camera rest it draws exactly where it was authored, and the camera
+ *  (dolly z, boom y, truck x, tilt rotX) then moves every plane by its own depth: parallax is arithmetic, not tuning. */
+const P3 = 1400;
+type Cam3 = {x?: number; y?: number; z?: number; rotX?: number};
+type Layer = {z: number; node: React.ReactNode};
+const Frame3D: React.FC<{p: SP; cam: Cam3; grade: Grade; sun?: number; overlay?: React.ReactNode; bg?: string; layers: Layer[]}> =
+({p, cam, grade, sun, overlay, bg = C.silt, layers}) => {
+  const jl = kickTransform(p.f, cameraKick(p.f, p.from, p.dur, p.kicks));
+  const d = DG[grade], g = GL[grade];
+  const {x = 0, y = 0, z = 0, rotX = 0} = cam;
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', inset: 0, background: bg}} />
+      <div style={{position: 'absolute', inset: 0, overflow: 'hidden', perspective: `${P3}px`, perspectiveOrigin: '50% 50%',
+        transform: `translate(${jl.x + 2 * Math.sin(p.f / 23)}px, ${jl.y + 3 * Math.sin(p.f / 17 + 1)}px)`}}>
+        <div style={{position: 'absolute', inset: 0, width: W, height: H, transformStyle: 'preserve-3d',
+          transform: `translateZ(${z}px) rotateX(${-rotX}deg) translateX(${-x}px) translateY(${-y}px)`}}>
+          {layers.map((l, i) => (
+            <div key={i} style={{position: 'absolute', inset: 0, width: W, height: H, transformStyle: 'preserve-3d',
+              transform: `translateZ(${-l.z}px) scale(${(P3 + l.z) / P3})`, transformOrigin: '50% 50%'}}>
+              <SVG>{l.node}</SVG>
+            </div>
+          ))}
+        </div>
+      </div>
+      <SVG><DayGrade f={p.f} {...d} sunIntensity={sun ?? d.sunIntensity} amount={d.amount * 0.5} /></SVG>
+      <GradeLayer f={p.f} bloom={g.bloom} vignette={g.vignette} grain={g.grain} warmth={g.warmth} />
+      {overlay && <SVG>{overlay}</SVG>}
+    </AbsoluteFill>
+  );
+};
+
+/** the Kenai work boat, drawn here so it carries no crimson: bone hull, nickel waterline stripe, bone wheelhouse,
+ *  nickel rails, a grey net reel aft, a stern cleat the float line leaves from. Stern is local x -170. */
+const KenaiBoat: React.FC<{x: number; y: number; s?: number; f: number; tug?: number}> = ({x, y, s = 1, f, tug = 0}) => {
+  const t = tones(C.bone);
+  const rock = 1.8 * Math.sin(f / 16) - 2.5 * tug;
+  const lift = 3 * Math.sin(f / 13);
+  return (
+    <g transform={`translate(${x} ${y + lift}) scale(${s}) rotate(${rock})`}>
+      <FormGradient id="s3hull" t={t} />
+      {/* reflection and wake on the water */}
+      <ellipse cx={0} cy={22} rx={200} ry={14} fill={INK} opacity={0.22} />
+      <path d={`M190,${10} q30,4 60,0 M210,${20} q40,5 80,-2`} stroke="#DCE6E9" strokeWidth={3} fill="none" opacity={0.6} strokeLinecap="round" />
+      {/* hull */}
+      <path d="M-175,-46 L170,-56 Q205,-54 214,-30 L190,8 Q60,20 -150,14 Q-176,6 -175,-46 Z" fill="url(#s3hull)" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-170,-6 Q30,4 196,-4" stroke={C.nickel} strokeWidth={9} fill="none" />
+      <path d="M-170,-6 Q30,4 196,-4" stroke={INK} strokeWidth={1.5} fill="none" opacity={0.5} transform="translate(0 5)" />
+      <path d="M-168,-40 L172,-50" stroke="#FFFFFF" strokeWidth={3} opacity={0.6} />
+      <path d="M150,-54 Q200,-52 210,-30 L188,4 Q170,6 150,8 Q172,-20 150,-54 Z" fill={t.shade} opacity={0.45} />
+      {/* rub rail and stanchions */}
+      <path d="M-172,-50 L172,-60" stroke={INK} strokeWidth={5} />
+      {Array.from({length: 7}).map((_, i) => <line key={i} x1={-150 + i * 48} y1={-50 - i * 1.4} x2={-150 + i * 48} y2={-84 - i * 1.4} stroke={C.nickel} strokeWidth={4} />)}
+      <path d="M-152,-84 L140,-92" stroke={C.nickel} strokeWidth={4} />
+      {/* wheelhouse */}
+      <path d="M20,-58 L24,-150 Q26,-162 40,-162 L128,-164 Q142,-164 144,-150 L150,-60 Z" fill={C.bone} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+      <path d="M132,-160 L144,-150 L150,-60 L136,-60 Z" fill={C.boneD} />
+      <rect x={14} y={-176} width={140} height={16} rx={4} fill={C.nickel} stroke={INK} strokeWidth={4} />
+      {[40, 78, 112].map((wx, i) => <rect key={i} x={wx} y={-142} width={26} height={30} rx={3} fill="#9FB4BD" stroke={INK} strokeWidth={3.5} />)}
+      {[40, 78, 112].map((wx, i) => <path key={`g${i}`} d={`M${wx + 4},${-138} l10,0 l-10,14 Z`} fill="#fff" opacity={0.5} />)}
+      {/* mast, antenna, boom */}
+      <line x1={84} y1={-176} x2={84} y2={-250} stroke={INK} strokeWidth={6} />
+      <line x1={64} y1={-232} x2={104} y2={-232} stroke={INK} strokeWidth={4} />
+      <line x1={-60} y1={-56} x2={-60} y2={-170} stroke={INK} strokeWidth={7} />
+      <line x1={-60} y1={-160} x2={-160} y2={-90} stroke={INK} strokeWidth={5} />
+      <line x1={-60} y1={-170} x2={84} y2={-236} stroke={C.nickel} strokeWidth={2.5} />
+      {/* net reel aft, grey and nickel */}
+      <g transform="translate(-112,-82)">
+        <circle r={28} fill="#7E878C" stroke={INK} strokeWidth={5} />
+        <circle r={18} fill="#5D666B" stroke={INK} strokeWidth={4} />
+        <g transform={`rotate(${f * 2})`}>{[0, 60, 120].map((a) => <line key={a} x1={0} y1={-16} x2={0} y2={16} stroke={C.nickel} strokeWidth={3} transform={`rotate(${a})`} />)}</g>
+      </g>
+      {/* stern cleat */}
+      <rect x={-178} y={-60} width={16} height={10} rx={3} fill={C.nickel} stroke={INK} strokeWidth={3} />
+      {/* skipper's silhouette in the wheelhouse, no face */}
+      <path d="M92,-112 q0,-20 14,-20 q14,0 14,20 Z" fill={C.sleeve} opacity={0.85} />
+    </g>
+  );
+};
+
+/** the faceless sonar station: a grey sonar head with a flat dark window on a steel pipe rail at the waterline,
+ *  its cable climbing the bank to a weatherproof box on a post with a small solar panel. */
+const SonarStation: React.FC<{f: number}> = ({f}) => (
+  <g>
+    {/* the bank mount: two steel pipe rails driven into the gravel, running down into the water */}
+    <path d="M70,1150 L330,1078" stroke={INK} strokeWidth={14} strokeLinecap="round" />
+    <path d="M70,1150 L330,1078" stroke="#8E989D" strokeWidth={8} strokeLinecap="round" />
+    <path d="M110,1176 L360,1100" stroke={INK} strokeWidth={14} strokeLinecap="round" />
+    <path d="M110,1176 L360,1100" stroke="#A4AEB2" strokeWidth={8} strokeLinecap="round" />
+    {[[120, 1136, 150, 1162], [220, 1108, 252, 1134]].map(([a, b2, c, d], i) => <line key={i} x1={a} y1={b2} x2={c} y2={d} stroke={INK} strokeWidth={6} />)}
+    {/* the sonar head at the end of the rail, half under the surface */}
+    <g transform={`translate(352 1086) rotate(${-14 + 0.6 * Math.sin(f / 11)})`}>
+      <rect x={-34} y={-26} width={86} height={52} rx={10} fill="#7F898E" stroke={INK} strokeWidth={5} />
+      <rect x={44} y={-22} width={16} height={44} rx={3} fill="#2B3A44" stroke={INK} strokeWidth={4} />
+      <rect x={-26} y={-20} width={60} height={8} rx={3} fill="#B4BEC2" opacity={0.8} />
+      <rect x={-48} y={-14} width={16} height={28} rx={4} fill="#5E676C" stroke={INK} strokeWidth={4} />
+    </g>
+    {/* the surface laps over the submerged half of the head */}
+    <path d={`M300,${1094 + 3 * Math.sin(f / 7)} q30,-6 60,0 t60,0 L430,1140 L300,1140 Z`} fill={C.silt} opacity={0.72} />
+    <path d={`M300,${1094 + 3 * Math.sin(f / 7)} q30,-6 60,0 t60,0`} stroke="#DCE6E9" strokeWidth={3} fill="none" opacity={0.8} />
+    {/* cable up the bank to the box */}
+    <path d="M300,1092 C250,1110 200,1120 170,1080 S150,980 150,960" stroke={INK} strokeWidth={6} fill="none" />
+    {/* the post, the weatherproof box and the solar panel */}
+    <rect x={142} y={880} width={16} height={290} fill="#6E787C" stroke={INK} strokeWidth={4} />
+    <ContactShadow cx={150} cy={1172} rx={60} ry={9} opacity={0.4} />
+    <g transform="translate(150 930)">
+      <rect x={-62} y={-50} width={124} height={100} rx={8} fill="#9AA4A9" stroke={INK} strokeWidth={6} />
+      <rect x={-54} y={-42} width={108} height={14} rx={3} fill="#C4CCD0" opacity={0.85} />
+      <line x1={-62} y1={10} x2={62} y2={10} stroke={INK} strokeWidth={2.5} opacity={0.6} />
+      <rect x={42} y={-12} width={12} height={22} rx={3} fill="#6E787C" stroke={INK} strokeWidth={3} />
+      <circle cx={-40} cy={32} r={5} fill="#6E787C" stroke={INK} strokeWidth={2} />
+      <circle cx={40} cy={32} r={5} fill="#6E787C" stroke={INK} strokeWidth={2} />
+    </g>
+    <g transform="translate(150 852) rotate(-18)">
+      <rect x={-70} y={-12} width={140} height={22} fill="#2B3A44" stroke={INK} strokeWidth={5} />
+      {[-35, 0, 35].map((xx) => <line key={xx} x1={xx} y1={-12} x2={xx} y2={10} stroke={C.nickel} strokeWidth={2} opacity={0.7} />)}
+      <path d="M-66,-8 L-20,-8" stroke="#E4E9EA" strokeWidth={3} opacity={0.6} />
+    </g>
+    <line x1={150} y1={862} x2={150} y2={882} stroke={INK} strokeWidth={6} />
+  </g>
+);
+
 const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const pay = easeIO(f, b(22), 22);
-  const taut = settle(f, b(22) + 22, 6, 6);
-  const buoyX = 330, buoyY = 1030;
-  const boat = {x: 760, y: 990};
+  // the line pays out accelerating and stops hard on "limits" (13.94 s), then the buoy dunks and the line rings
+  const tLim = Math.round((13.94 - 10.74) * 30);
+  const t0 = tLim - 26;
+  const u = clamp01((f - t0) / (tLim - t0));
+  const pay = f < t0 ? 0 : u * u * (1.6 - 0.6 * u);
+  const hit = f >= tLim ? Math.exp(-(f - tLim) / 7) : 0;
+  const ring = f >= tLim ? 7 * Math.exp(-(f - tLim) / 9) * Math.sin((f - tLim) / 1.6) : 0;
+  const buoy = {x: 310, y: 958};
+  const boat = {x: 790, y: 1000, s: 1.15};
+  const stern: [number, number] = [boat.x - 170 * boat.s, boat.y - 56 * boat.s];
+  const endX = lerp(stern[0], buoy.x + 28, pay), endY = lerp(stern[1], buoy.y - 8, pay);
+  const sag = 26 * (1 - pay) + 10 - 8 * hit + ring;
+  const push = easeIO(f, 0, p.dur);
+  // water streak field: perspective, faster and bigger toward the near bank
+  const streaks = Array.from({length: 34}).map((_, i) => {
+    const row = i % 10, depth = row / 9;
+    const y = 790 + depth * 400 + ((i * 37) % 18);
+    const v = 1.2 + depth * 3.4;
+    const len = 30 + depth * 90;
+    const x = 1300 - ((f * v + i * 211) % 1700);
+    return {x, y, len, w: 1.5 + depth * 2.5, o: 0.28 + 0.3 * depth};
+  });
   return (
-    <Frame p={p} cam={{z: lerp(1.0, 1.07, easeIO(f, 0, 130)), fx: 560, fy: 960}} grade="kenai_overcast" sun={0.25} bg={C.sky} overlay={
-      <Plate text="ADF&G · KENAI RM 19 SONAR · RUN SIZE · FISHING LIMITS" displayLines={['ADF&G', 'KENAI RM 19 SONAR', 'RUN SIZE · FISHING LIMITS']} y={1240} size={38} p={ease(f, b(8), 8)} />}>
-      <rect x={-400} y={-400} width={1880} height={1200} fill={C.sky} />
-      {/* far mountains */}
-      <path d="M-100,700 L120,470 L260,610 L420,420 L600,620 L760,480 L940,640 L1180,500 L1180,760 L-100,760 Z" fill="#B7C2C6" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-      <path d="M120,470 L170,520 L140,530 Z M420,420 L470,470 L440,480 Z M760,480 L800,520 L770,530 Z" fill="#F4F6F6" />
-      {/* spruce bank */}
-      <rect x={-200} y={720} width={1480} height={70} fill={C.kelpD} />
-      {Array.from({length: 22}).map((_, i) => {
-        const x = -60 + i * 56, h = 110 + (i * 37) % 70;
-        return <path key={i} d={`M${x},760 l-28,0 l28,${-h * 0.45} l-20,0 l20,${-h * 0.35} l-12,0 l12,${-h * 0.2} l12,${h * 0.2} l-12,0 l20,${h * 0.35} l-20,0 l28,${h * 0.45} Z`} fill={i % 3 ? C.kelp : C.kelpD} stroke={INK} strokeWidth={3} strokeLinejoin="round" />;
-      })}
-      {/* the river, milky silt blue, the current running right to left */}
-      <rect x={-200} y={780} width={1480} height={460} fill={C.silt} />
-      <rect x={-200} y={780} width={1480} height={120} fill={C.haze} opacity={0.6} />
-      {Array.from({length: 12}).map((_, i) => {
-        const x = 1200 - ((f * 3 + i * 170) % 1500);
-        return <path key={i} d={`M${x},${820 + (i % 6) * 66} l-70,0`} stroke={C.sky} strokeWidth={3} opacity={0.45} strokeLinecap="round" />;
-      })}
-      {/* float line off the stern to the buoy */}
-      <path d={`M${boat.x - 150},${boat.y - 20} Q${lerp(boat.x - 150, buoyX, 0.5)},${boat.y + 20 - taut} ${lerp(boat.x - 150, buoyX, pay)},${buoyY - 10}`} stroke={C.bone} strokeWidth={4} fill="none" />
-      {Array.from({length: 7}).map((_, i) => {
-        const u = (i + 1) / 8;
-        if (u > pay) return null;
-        return <ellipse key={i} cx={lerp(boat.x - 150, buoyX, u)} cy={lerp(boat.y - 10, buoyY - 10, u) + 8} rx={9} ry={6} fill={C.bone} stroke={INK} strokeWidth={2.5} />;
-      })}
-      <g transform={`translate(${buoyX} ${buoyY + 5 * Math.sin(f / 9) - taut})`}>
-        <ellipse cx={0} cy={36} rx={44} ry={8} fill={INK} opacity={0.3} />
-        <path d="M-30,30 Q-34,-40 0,-56 Q34,-40 30,30 Z" fill={C.bone} stroke={INK} strokeWidth={5} />
-        <rect x={-32} y={-10} width={64} height={16} fill={INK} />
-        <ellipse cx={0} cy={-56} rx={14} ry={6} fill={C.nickel} stroke={INK} strokeWidth={3} />
-      </g>
-      <FishingBoat x={boat.x} y={boat.y} scale={1.1} f={f} facing={1} heave={0.6} hull={C.bone} />
-      {/* near bank: gravel and the faceless sonar housing */}
-      <path d="M-200,1120 Q300,1080 620,1130 Q900,1170 1280,1120 L1280,1700 L-200,1700 Z" fill={C.stone} stroke={INK} strokeWidth={4} />
-      {Array.from({length: 18}).map((_, i) => <ellipse key={i} cx={-40 + i * 66} cy={1170 + (i % 3) * 18} rx={22} ry={9} fill={C.gravel} opacity={0.8} />)}
-      <g transform="translate(250 1110)">
-        <ContactShadow cx={0} cy={70} rx={110} ry={12} opacity={0.4} />
-        <path d="M-70,70 L-40,-10 M70,70 L40,-10 M0,70 L0,-10" stroke={INK} strokeWidth={8} />
-        <rect x={-90} y={-80} width={180} height={80} rx={10} fill="#8C979C" stroke={INK} strokeWidth={6} />
-        <rect x={-78} y={-70} width={156} height={14} rx={4} fill="#B4BEC2" opacity={0.8} />
-        <rect x={90} y={-64} width={40} height={48} rx={6} fill="#6E787C" stroke={INK} strokeWidth={5} />
-        <path d="M-60,-80 l0,-40 l20,0" stroke={INK} strokeWidth={5} fill="none" />
-      </g>
-    </Frame>
+    <Frame3D p={p} cam={{z: 170 * push, y: -10 * push}} grade="kenai_overcast" sun={0.25} bg={C.sky} overlay={
+      <Plate text="ADF&G · KENAI RM 19 SONAR · RUN SIZE · FISHING LIMITS" displayLines={['ADF&G', 'KENAI RM 19 SONAR', 'RUN SIZE · FISHING LIMITS']} x={540} y={560} size={40} p={ease(f, b(8), 8)} />}
+      layers={[
+        {z: 2600, node: (
+          <g>
+            <defs>
+              <linearGradient id="s3sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#CDD5D8" /><stop offset="0.6" stopColor={C.sky} /><stop offset="1" stopColor="#EEF1F1" />
+              </linearGradient>
+            </defs>
+            <rect x={-1400} y={-1400} width={3900} height={2600} fill="url(#s3sky)" />
+            {/* overcast cloud banks drifting */}
+            {[[-200, 160, 520], [380, 250, 620], [900, 120, 560], [-500, 330, 700], [600, 380, 520]].map(([cx, cy, rw], i) => (
+              <ellipse key={i} cx={cx - (f * 0.25 * (1 + i * 0.2)) % 200} cy={cy} rx={rw} ry={46 + i * 6} fill="#F4F6F6" opacity={0.55} />
+            ))}
+          </g>)},
+        {z: 1500, node: (
+          <g>
+            <path transform="translate(0 70)" d="M-700,640 L-420,420 L-260,520 L-60,300 L120,470 L260,380 L420,250 L600,430 L760,320 L940,470 L1120,340 L1320,480 L1700,400 L1700,700 L-700,700 Z" fill="#AEB9BE" stroke="#5B6A72" strokeWidth={3} strokeLinejoin="round" />
+            <path transform="translate(0 70)" d="M-60,300 L-10,350 L-40,346 L-70,360 Z M420,250 L478,310 L446,304 L410,322 L392,286 Z M760,320 L806,366 L770,362 Z M1120,340 L1168,388 L1130,384 Z" fill="#F7F9F9" />
+            <path transform="translate(0 70)" d="M-700,600 Q-300,560 0,610 Q400,660 800,600 Q1200,560 1700,620 L1700,700 L-700,700 Z" fill="#9BA8AD" opacity={0.8} />
+          </g>)},
+        {z: 700, node: (
+          <g>
+            <rect x={-900} y={730} width={2900} height={60} fill={C.kelpD} />
+            {Array.from({length: 46}).map((_, i) => {
+              const x = -640 + i * 52 + ((i * 29) % 17), h = 130 + ((i * 37) % 90), sway = 1.5 * Math.sin(f / 24 + i);
+              return <path key={i} d={`M${x},760 l-26,0 l${26 + sway},${-h * 0.45} l-18,0 l${18 + sway},${-h * 0.35} l-11,0 l${11 + sway},${-h * 0.2} l${11 - sway},${h * 0.2} l-11,0 l${18 - sway},${h * 0.35} l-18,0 l${26 - sway},${h * 0.45} Z`}
+                fill={i % 3 ? C.kelp : C.kelpD} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />;
+            })}
+          </g>)},
+        {z: 320, node: (
+          <g>
+            <defs>
+              <linearGradient id="s3water" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor={C.haze} /><stop offset="0.35" stopColor="#5D7B8A" /><stop offset="1" stopColor={C.silt} />
+              </linearGradient>
+            </defs>
+            <rect x={-900} y={756} width={2900} height={1100} fill="url(#s3water)" />
+            {/* the spruce bank's reflection, broken by the current */}
+            {Array.from({length: 7}).map((_, i) => (
+              <rect key={i} x={-900} y={760 + i * 9} width={2900} height={5} fill={C.kelpD} opacity={0.32 - i * 0.04}
+                transform={`translate(${6 * Math.sin(f / 9 + i)} 0)`} />
+            ))}
+            {streaks.map((s, i) => <path key={i} d={`M${s.x},${s.y} q${-s.len / 2},${-3} ${-s.len},0`} stroke="#E4EEF0" strokeWidth={s.w} opacity={s.o} fill="none" strokeLinecap="round" />)}
+            {/* glints */}
+            {Array.from({length: 14}).map((_, i) => {
+              const x = 1200 - ((f * 2.2 + i * 157) % 1500), y = 800 + ((i * 83) % 360);
+              return <ellipse key={`g${i}`} cx={x} cy={y} rx={6 + (i % 3) * 3} ry={1.8} fill="#FFFFFF" opacity={0.35 + 0.3 * Math.sin(f / 4 + i)} />;
+            })}
+          </g>)},
+        {z: 220, node: (
+          <g>
+            {/* the float line off the stern, its floats appearing as it pays out */}
+            {pay > 0.01 && <path d={`M${stern[0]},${stern[1]} Q${(stern[0] + endX) / 2},${(stern[1] + endY) / 2 + sag} ${endX},${endY}`} stroke={C.bone} strokeWidth={4} fill="none" />}
+            {Array.from({length: 8}).map((_, i) => {
+              const uu = (i + 1) / 9;
+              if (uu > pay) return null;
+              const k = uu / Math.max(0.01, pay);
+              const px = lerp(stern[0], endX, k), py = lerp(stern[1], endY, k) + sag * 4 * k * (1 - k) * 0.5 + 10;
+              return <ellipse key={i} cx={px} cy={py + 2 * Math.sin(f / 6 + i)} rx={10} ry={6} fill={C.bone} stroke={INK} strokeWidth={2.5} />;
+            })}
+            {/* the bone marker buoy: one river ink band, a nickel top ring; it dunks and bobs as the line goes taut */}
+            <g transform={`translate(${buoy.x + 6 * hit} ${buoy.y + 4 * Math.sin(f / 9) + 14 * hit}) rotate(${10 * hit + 3 * Math.sin(f / 13)})`}>
+              <ellipse cx={0} cy={34} rx={56 + 20 * hit} ry={9} fill="none" stroke="#E4EEF0" strokeWidth={3} opacity={0.4 + 0.5 * hit} />
+              <ellipse cx={0} cy={32} rx={44} ry={8} fill={INK} opacity={0.3} />
+              <path d="M-32,30 Q-36,-44 0,-60 Q36,-44 32,30 Z" fill={C.bone} stroke={INK} strokeWidth={5} />
+              <path d="M18,-40 Q30,-10 26,26 L32,30 Q36,-44 0,-60 Z" fill={C.boneD} />
+              <rect x={-34} y={-12} width={68} height={18} fill={INK} />
+              <ellipse cx={0} cy={-60} rx={15} ry={6} fill={C.nickel} stroke={INK} strokeWidth={3} />
+              <path d="M-20,-40 Q-24,-10 -22,16" stroke="#fff" strokeWidth={4} opacity={0.5} fill="none" />
+            </g>
+            <KenaiBoat x={boat.x} y={boat.y} s={boat.s} f={f} tug={hit} />
+          </g>)},
+        {z: 0, node: (
+          <g transform="translate(0 70)">
+            {/* the near bank: gravel down to well below the frame bottom, so nothing pale shows at any push */}
+            <path d="M-900,1130 Q-200,1096 200,1128 Q620,1160 900,1120 Q1300,1090 2000,1124 L2000,2900 L-900,2900 Z" fill={C.stone} stroke={INK} strokeWidth={4} />
+            <path d="M-900,1180 Q300,1160 1000,1186 Q1500,1196 2000,1176 L2000,2900 L-900,2900 Z" fill="#4E544E" />
+            {Array.from({length: 40}).map((_, i) => (
+              <ellipse key={i} cx={-120 + i * 36 + ((i * 53) % 25)} cy={1150 + ((i * 41) % 200)} rx={10 + (i % 4) * 6} ry={5 + (i % 3) * 3} fill={i % 2 ? C.gravel : '#6A7069'} stroke={INK} strokeWidth={2} />
+            ))}
+            {/* the waterline lapping the near bank */}
+            <path d={`M-900,${1128 + 3 * Math.sin(f / 8)} Q-200,${1092 + 3 * Math.sin(f / 8 + 1)} 200,${1124} Q620,${1156 + 3 * Math.sin(f / 7)} 900,1118 Q1300,1088 2000,1122`} stroke="#DCE6E9" strokeWidth={4} fill="none" opacity={0.75} />
+            <g transform="translate(100 1110) scale(1.25) translate(-70 -1180)"><SonarStation f={f} /></g>
+          </g>)},
+        {z: -260, node: (
+          <g>
+            {/* foreground: a dark boulder and sedge, out of focus, framing the bottom of the 9:16 */}
+            <path d="M-120,1980 Q-60,1560 220,1520 Q420,1510 470,1700 L520,2200 L-120,2200 Z" fill="#3E443F" stroke={INK} strokeWidth={6} />
+            <path d="M40,1580 Q200,1540 330,1600" stroke="#6A7069" strokeWidth={10} fill="none" opacity={0.6} strokeLinecap="round" />
+            <path d="M760,2100 Q820,1640 1020,1600 Q1200,1590 1240,1800 L1240,2200 Z" fill="#363C37" stroke={INK} strokeWidth={6} />
+            {Array.from({length: 16}).map((_, i) => {
+              const bx = (i < 8 ? -40 + i * 34 : 860 + (i - 8) * 34), h = 260 + ((i * 47) % 160), sw = 10 * Math.sin(f / 20 + i);
+              return <path key={i} d={`M${bx},1720 q${8 + sw / 2},${-h / 2} ${18 + sw},${-h}`} stroke={i % 2 ? C.kelp : C.kelpD} strokeWidth={9} fill="none" strokeLinecap="round" />;
+            })}
+          </g>)},
+      ]} />
   );
 };
 
