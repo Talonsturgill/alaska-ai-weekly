@@ -38,7 +38,7 @@ B = [
  (2, 0, W("fish"), "swish", "one " + FISH,
   "tucks in tight in the slipstream of another like a drafting road cyclist and coasts through the scan bars with no click, a brief pale caustic flicker on the bar it passes, and Clicky's eyes flicker after it a beat too late",
   "oblivious", "", "Clicky blinks and keeps grinning", ""),
- (3, 0, 0.75, "ding", "Clicky",
+ (3, 0, W("way"), "ding", "Clicky",
   "beams as its count window settles on a tidy total, while the cobalt needle on the arc on its crown sits tipped one clear notch toward UNDER and nobody notices",
   "proud", "", "the needle quivers once", ""),
  (4, 1, 0.0, "flip", "the whole underwater cutaway",
@@ -84,7 +84,7 @@ B = [
   "slams hard toward UNDER as several sockeye in the crowd moving with the run slip past unclicked, the drifting few still clicked cleanly, while the folded nMAE tape beside it lies perfectly still on its one mark, Clicky's cobalt needle pins hard over at UNDER and Clicky clicks faster and faster, one sweat bead flying off its bezel, as the water's light dims and its caustics flatten",
   "panicked", "UNDERCOUNTS THE MAIN RUN", "the UNDER pan bounces at the bottom of its swing",
   "rehook: the scale slams to UNDER while the folded tape lies still"),
- (16, 5, W("worst"), "shimmer", "the camera",
+ (16, 5, W("British"), "shimmer", "the camera",
   "pulls straight back in one continuous move as the light recovers, so the cutaway shrinks into the British Columbia tile of a bone coast chart of eleven river-ink tiles, most tiles carrying a cobalt tilt marker leaning toward UNDER at varied heights, the markers labelled BRITISH COLUMBIA and CALIFORNIA rising tallest, one unlabelled tile with a dead-level marker so most, not all, lean, the Kenai and Nushagak markers small and near level but never flat, one Kenai marker tipped a hair toward OVER (Table 7 Kenai-Channel nMANE +0.030)",
   "stunned", "WORST · BRITISH COLUMBIA · CALIFORNIA", "the tall markers wobble and settle", ""),
  (17, 6, 0.0, "slide", "the three Kenai tiles",
@@ -165,10 +165,10 @@ def BOARD_HEAD(b_at, end, ad, tr):
     return {
         "run_date": "2026-12-27", "slug": "which-way-it-leans", "title": "Which Way It Leans",
         "concept": ("A new fish counting benchmark, CFC26 (a NeurIPS poster on December 11th), is built on eleven sonar sites, four in Alaska, three on the Kenai and one "
-                    "on the Nushagak. The usual score, nMAE, treats overcounting and undercounting the same, which can hide bias, so two new scores, nMNE and nMANE, track "
+                    "on the Nushagak. The old score, nMAE, treats overcounting and undercounting the same, which can hide bias, so two new scores, nMNE and nMANE, track "
                     "which way a count drifts. With them the researchers found a hidden upstream versus downstream bias, the models tended to undercount fish moving "
-                    "in the main direction of the run, worst in British Columbia and California. The Kenai sites were the most stable on nMAE and nMANE, and automated "
-                    "counts still need significant correction by people. Alaska Fish and Game says Kenai sonar helps set fishing limits. The one point, an AI fish count can lean one way "
+                    "in the main direction of the run, worst at sites in British Columbia and California. The Kenai sites were the most stable on nMAE and nMANE, and automated "
+                    "methods still need significant correction by people. Alaska Fish and Game says Kenai sonar helps set fishing limits. The one point, an AI fish count can lean one way "
                     "and look right, and the new scores catch the lean. Drawn as Clicky, a brass tally clicker with a sonar-lens face and an UNDER and OVER needle, in a side-on underwater cutaway, a bench where a "
                     "tape folds and a scale reads which way, a coast chart of eleven tiles, and a dark lamp-raked shelf of bubble levels. No people drawn but one hand, no Native iconography, no agency logo."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end + 2.0, 2),
