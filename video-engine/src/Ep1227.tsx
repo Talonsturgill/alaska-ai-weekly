@@ -12,10 +12,11 @@ import {TallyCounter, TALLY_LENS, TallyActLike} from './lib/props';
 import {objectAct} from './lib/objectact';
 import {Salmon} from './lib/fauna';
 import {ScalePans} from './lib/fiber';
-import {AlaskaOutline, akProject} from './lib/akgeo';
 import {FishingBoat} from './lib/vehicles';
 import {Hand, thumbDetent} from './lib/hand';
 import {IDS} from './Ep1227Ids';
+import {Stage3D, Plane} from './lib/stage3d';
+import {COAST_BANDS, COAST_DEPTH, COAST_INTL, COAST_ADMIN, COAST_LAND, COAST_RIVERS, COAST_SITES, coastProject} from './Ep1227Coast';
 
 // Which Way It Leans, 2026-12-27. art_direction.json rev 3, storyboard.json conformed to the voice (46.0 s story).
 // CFC26 (NeurIPS poster December 11th): eleven sonar sites, four in Alaska (three Kenai, one Nushagak). The old score
@@ -202,93 +203,217 @@ const Clicky: React.FC<{f: number; x: number; y: number; s?: number; cues?: numb
 };
 const lensAt = (x: number, y: number, s = CLICKY_S): [number, number] => [x + TALLY_LENS.x * s, y + TALLY_LENS.y * s];
 
-/** the bone coast chart, California to Alaska: silt blue Pacific on the left, kelp olive land, Alaska from akgeo */
-const AKFIT = {x: 40, y: 470, w: 600};
-const KENAI_P = akProject(-151.06, 60.49, AKFIT);
-const NUSH_P = akProject(-157.8, 59.15, AKFIT);
-type Tile = {id: string; x: number; y: number; lean: number; label?: string; ak?: boolean};
-// heights: Table 7 nMANE (Balanced Sampling ID), illustrative, no numbers (art_direction.json marker_basis)
-const TILES: Tile[] = [
-  {id: 'nushagak', x: 150, y: 640, lean: 0.12, ak: true},
-  {id: 'kenaiL', x: 300, y: 600, lean: 0.1, ak: true},
-  {id: 'kenaiC', x: 420, y: 600, lean: -0.08, ak: true},
-  {id: 'kenaiR', x: 540, y: 600, lean: 0.1, ak: true},
-  {id: 'chemainus', x: 780, y: 900, lean: 1.0, label: 'BRITISH COLUMBIA'},
-  {id: 'nanaimo', x: 910, y: 860, lean: 0.45},
-  {id: 'elwha', x: 790, y: 1050, lean: 0.35},
-  {id: 'dungeness', x: 920, y: 1030, lean: 0},
-  {id: 'klamath', x: 780, y: 1190, lean: 0.25},
-  {id: 'eel', x: 900, y: 1230, lean: 0.95, label: 'CALIFORNIA'},
-  {id: 'mad', x: 1000, y: 1170, lean: 0.25},
+/** THE COAST CHART (polish r1, runner b): the real Pacific coast from the Nushagak to northern California, one
+ *  continuous land, projected once from public-domain Natural Earth coast and borders and AWS terrain relief by
+ *  scripts/coast_1227.py into Ep1227Coast.ts (Albers conic 48/60 N, 2.62 km a px). A handsome paper chart: pale
+ *  printed water with shelf and deep-water tints and water-lining, warm paper land with Tanaka-lit relief bands, a
+ *  conic graticule, dashed borders, the big rivers in silt. Pins sit at their true lon/lat; tiles fan out over open
+ *  water on ink leader lines so none overlap. Only KENAI, NUSHAGAK, BRITISH COLUMBIA and CALIFORNIA are ever named. */
+type Tile = {id: string; x: number; y: number; lean: number; label?: string; ak?: boolean; pin: [number, number]; deal: number};
+// lean: Table 7 nMANE (Balanced Sampling ID), sign + = UNDER. Drawn illustratively, never numbered (marker_basis).
+const NMANE: Record<string, number> = {
+  nushagak: 0.028, kenaiL: 0.033, kenaiC: -0.030, kenaiR: 0.021, chemainus: 1.0, nanaimo: 0.113, elwha: 0.094,
+  dungeness: 0, klamath: 0.046, mad: 0.027, eel: 0.8,
+};
+const KP = COAST_SITES.kenai;
+const KPIN: Record<string, [number, number]> = {kenaiL: [KP[0] - 6, KP[1] + 3], kenaiC: [KP[0], KP[1] - 5], kenaiR: [KP[0] + 6, KP[1] + 3]};
+const pinOf = (id: string): [number, number] => KPIN[id] ?? COAST_SITES[id];
+// tile centres over open water (Gulf of Alaska and the Pacific shelf), dealt south to north so Alaska lands last
+const TILE_AT: [string, number, number, number, string?][] = [
+  ['nushagak', 130, 690, 7],
+  ['kenaiL', 275, 650, 8],
+  ['kenaiC', 395, 650, 9],
+  ['kenaiR', 515, 650, 10],
+  ['chemainus', 800, 770, 5, 'BRITISH COLUMBIA'],
+  ['nanaimo', 660, 905, 6],
+  ['elwha', 790, 1000, 4],
+  ['dungeness', 935, 828, 3],
+  ['klamath', 890, 1120, 2],
+  ['eel', 615, 1262, 0, 'CALIFORNIA'],
+  ['mad', 770, 1200, 1],
 ];
+const TILES: Tile[] = TILE_AT.map(([id, x, y, deal, label]) => ({id, x, y, deal, label, lean: NMANE[id], ak: id === 'nushagak' || id.startsWith('kenai'), pin: pinOf(id)}));
 const TILE = 104;
 const BC = TILES[4];
 
-const RiverTile: React.FC<{t: Tile; f: number; k: number; lit?: number}> = ({t, f, k, lit = 0}) => {
-  if (k <= 0.01) return null;
-  const drop = 1 - k;
-  return (
-    <g transform={`translate(${t.x} ${t.y - 120 * drop}) rotate(${-6 * drop})`} opacity={Math.min(1, k * 2)}>
-      <ContactShadow cx={0} cy={TILE / 2 + 6} rx={TILE * 0.55} ry={8} opacity={0.35} blur={3} />
-      <rect x={-TILE / 2 - 6} y={-TILE / 2 - 6} width={TILE + 12} height={TILE + 12} rx={8} fill={C.bone} stroke={INK} strokeWidth={4} />
-      <rect x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE} rx={4} fill={INK} />
-      <rect x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE * 0.45} rx={4} fill={C.silt} opacity={0.75} />
-      {[0, 1].map((i) => <path key={i} d={`M${-TILE / 2 + 8},${-6 + i * 22 + 3 * Math.sin(f / 9 + i + t.x)} q${TILE / 4},-6 ${TILE / 2 - 8},0 q${TILE / 4},6 ${TILE / 2 - 8},0`} stroke={C.caustic} strokeWidth={2.5} fill="none" opacity={0.5} />)}
-      {lit > 0.01 && <rect x={-TILE / 2 - 10} y={-TILE / 2 - 10} width={TILE + 20} height={TILE + 20} rx={10} fill="none" stroke={C.brassL} strokeWidth={6} opacity={lit} />}
-    </g>
-  );
+const CH = {
+  water: '#C9D9DC', shelf: '#B4CBD1', deep: '#97B3BD', wline: '#E3ECEC', paper: '#EDE4D0',
+  land: ['#E2D7BC', '#D3C7A3', '#C2B48C', '#AE9F78', '#978A68', '#F1ECE0'], coast: '#2B3A44', river: '#6E8E9C', grat: '#6F8C99',
 };
-
-/** a tilt marker on a tile: a cobalt post leaning toward UNDER (screen-left) by its lean, height by its size; a level dash at 0 */
-const TiltMarker: React.FC<{t: Tile; k: number; f: number}> = ({t, k, f}) => {
-  if (k <= 0.01) return null;
-  const mag = Math.abs(t.lean);
-  const top: [number, number] = [t.x, t.y - TILE / 2 - 8];
-  if (mag < 0.01) {
-    return <g opacity={k}><rect x={top[0] - 26} y={top[1] - 14} width={52} height={8} rx={4} fill={C.cobalt} stroke={C.bone} strokeWidth={2} /></g>;
+const graticule = (() => {
+  const ls: string[] = [];
+  for (let lat = 30; lat <= 75; lat += 5) {
+    const pts = Array.from({length: 61}, (_, i) => coastProject(-190 + i * 1.5, lat));
+    ls.push('M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' L'));
   }
-  const len = (24 + 150 * mag) * k;
-  const ang = Math.sign(t.lean) * -(14 + 22 * Math.min(1, mag)) + 1.2 * Math.sin(f / 7 + t.x);
-  return (
-    <g transform={`translate(${top[0]} ${top[1]}) rotate(${ang})`}>
-      <rect x={-6} y={-len} width={12} height={len} rx={5} fill={C.cobalt} stroke={C.bone} strokeWidth={2} />
-      <path d={`M-14,${-len + 4} L0,${-len - 18} L14,${-len + 4} Z`} fill={C.cobalt} stroke={C.bone} strokeWidth={2} />
-    </g>
-  );
-};
+  for (let lon = -190; lon <= -100; lon += 10) {
+    const pts = Array.from({length: 31}, (_, i) => coastProject(lon, 25 + i * 1.7));
+    ls.push('M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' L'));
+  }
+  return ls.join(' ');
+})();
 
-const CoastChart: React.FC<{f: number; deal: (i: number) => number; lit?: number; markers?: number; labels?: number; pins?: (i: number) => number}> =
-({f, deal, lit = 0, markers = 0, labels = 0, pins}) => (
+/** the chart paper itself, drawn once per frame; static apart from a faint grain shimmer */
+const ChartPaper: React.FC<{id: string}> = ({id}) => (
   <g>
-    <rect x={-400} y={-400} width={1880} height={2720} fill={C.boneD} /> {/* caption-band-ok */}
-    <rect x={40} y={440} width={1000} height={900} rx={10} fill={C.bone} stroke={INK} strokeWidth={5} />
-    {/* Pacific */}
-    <path d="M44,444 L700,444 L690,780 Q640,860 690,940 Q650,1010 700,1080 Q660,1150 700,1220 Q680,1290 720,1336 L44,1336 Z" fill={C.silt} opacity={0.85} />
-    {Array.from({length: 7}).map((_, i) => <path key={i} d={`M70,${860 + i * 66} q120,${-8 + 4 * Math.sin(f / 20 + i)} 240,0 t240,0`} stroke={C.caustic} strokeWidth={2} fill="none" opacity={0.35} />)}
-    {/* the lower coast, land east of the shore */}
-    <path d="M700,760 L1036,760 L1036,1336 L720,1336 Q680,1290 700,1220 Q660,1150 700,1080 Q650,1010 690,940 Q640,860 690,780 Z" fill={C.kelp} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    <AlaskaOutline x={AKFIT.x} y={AKFIT.y} w={AKFIT.w} fill={C.kelp} stroke={INK} strokeWidth={3} shadow={4} shadowColor={C.kelpD} />
-    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <line key={i} x1={44 + i * 125} y1={444} x2={44 + i * 125} y2={1336} stroke={C.grid} strokeWidth={1.5} opacity={0.35} />)}
-    {TILES.map((t, i) => <RiverTile key={t.id} t={t} f={f} k={deal(i)} lit={t.ak ? lit : 0} />)}
-    {pins && TILES.filter((t) => t.ak).map((t, i) => {
-      const k = pins(i);
-      if (k <= 0.01) return null;
-      const lab = t.id === 'nushagak' ? 'NUSHAGAK' : 'KENAI';
-      return (
-        <g key={t.id} transform={`translate(${t.x} ${t.y - TILE / 2 - 30 - 80 * (1 - k)}) scale(${1 + 0.2 * Math.sin(k * Math.PI)})`} opacity={Math.min(1, k * 2)}>
-          <circle r={14} fill={C.brass} stroke={INK} strokeWidth={4} />
-          <circle r={4} cx={-4} cy={-4} fill="#fff" opacity={0.7} />
-          <text x={0} y={-24} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={INK} stroke={C.bone} strokeWidth={6} paintOrder="stroke">{lab}</text>
+    <defs>
+      <clipPath id={`${id}land`}><path d={COAST_LAND} /></clipPath>
+      <filter id={`${id}grain`} x="0" y="0" width="1" height="1">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={7} />
+        <feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0.09 0" />
+      </filter>
+      <radialGradient id={`${id}vig`} cx="0.5" cy="0.45" r="0.75">
+        <stop offset="0.6" stopColor="#000" stopOpacity={0} />
+        <stop offset="1" stopColor="#3A2E1E" stopOpacity={0.22} />
+      </radialGradient>
+    </defs>
+    <rect x={-420} y={-560} width={1920} height={3040} fill={CH.water} /> {/* caption-band-ok */}
+    <path d={COAST_DEPTH[0]} fill={CH.shelf} fillRule="evenodd" />
+    <path d={COAST_DEPTH[1]} fill={CH.deep} fillRule="evenodd" />
+    {/* water-lining, the engraved chart's ripple off every shore */}
+    {[34, 22, 12].map((w, i) => <path key={i} d={COAST_LAND} fill="none" stroke={i % 2 ? CH.water : CH.wline} strokeWidth={w} strokeLinejoin="round" opacity={0.9} />)}
+    <path d={graticule} fill="none" stroke={CH.grat} strokeWidth={1.4} opacity={0.38} strokeDasharray="2 5" />
+    {/* land with Tanaka-lit relief: each band casts a soft shadow south-east and catches light north-west */}
+    <path d={COAST_LAND} fill={CH.land[0]} />
+    <g clipPath={`url(#${id}land)`}>
+      {COAST_BANDS.map((d, i) => (
+        <g key={i}>
+          <path d={d} fill="#4B3A22" opacity={0.2} transform="translate(1.6 2.2)" fillRule="evenodd" />
+          <path d={d} fill="#FFFDF4" opacity={0.45} transform="translate(-1 -1.4)" fillRule="evenodd" />
+          <path d={d} fill={CH.land[i + 1]} fillRule="evenodd" />
         </g>
-      );
-    })}
-    {TILES.map((t) => <TiltMarker key={`m${t.id}`} t={t} k={markers} f={f} />)}
-    {labels > 0.01 && TILES.filter((t) => t.label).map((t) => (
-      <text key={`l${t.id}`} x={t.x - 70} y={t.y + TILE / 2 + 44} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={INK}
-        stroke={C.bone} strokeWidth={7} paintOrder="stroke" opacity={labels}>{t.label}</text>
-    ))}
+      ))}
+      <path d={COAST_RIVERS} fill="none" stroke={CH.river} strokeWidth={1.8} strokeLinecap="round" opacity={0.85} />
+    </g>
+    <path d={COAST_ADMIN} fill="none" stroke={INK} strokeWidth={1.4} strokeDasharray="6 5" opacity={0.35} />
+    <path d={COAST_INTL} fill="none" stroke={INK} strokeWidth={2.6} strokeDasharray="12 5 3 5" opacity={0.6} />
+    <path d={COAST_LAND} fill="none" stroke={CH.coast} strokeWidth={1.7} strokeLinejoin="round" />
+    <rect x={-420} y={-560} width={1920} height={3040} filter={`url(#${id}grain)`} /> {/* caption-band-ok */}
+    <rect x={-420} y={-560} width={1920} height={3040} fill={`url(#${id}vig)`} /> {/* caption-band-ok */}
   </g>
 );
+
+/** the near tile corner point a leader line runs to from the pin */
+const leaderEnd = (t: Tile): [number, number] => {
+  const dx = t.pin[0] - t.x, dy = t.pin[1] - t.y;
+  const k = (TILE / 2 + 6) / Math.max(Math.abs(dx), Math.abs(dy), 1);
+  return [t.x + dx * Math.min(1, k), t.y + dy * Math.min(1, k)];
+};
+
+const RiverTile: React.FC<{t: Tile; f: number; k: number; lit?: number; from?: [number, number]}> = ({t, f, k, lit = 0, from}) => {
+  if (k <= 0.01) return null;
+  // dealt with weight: lifted off the stack (or dropped from above the paper), it flies high and big with its shadow
+  // far and soft, lands, squashes and settles
+  const air = 1 - clamp01(k);
+  const sc = 1 + 0.55 * Math.sin(Math.PI * clamp01(k)) * (from ? 1 : 0) + (from ? 0 : 0.55 * air * air) - 0.7 * Math.max(0, k - 1);
+  const ox = from ? (from[0] - t.x) * air : -90 * air;
+  const oy = from ? (from[1] - t.y) * air - 160 * Math.sin(Math.PI * clamp01(k)) : -260 * air * air;
+  const sh = 6 + 40 * air;
+  return (
+    <g>
+      <ellipse cx={t.x + 8 + 30 * air} cy={t.y + TILE / 2 + 8 + 20 * air} rx={TILE * 0.55 * (1 + air)} ry={10 + 12 * air} fill="#2A2116" opacity={0.3 * (1 - 0.6 * air)} style={{filter: `blur(${sh / 6}px)`}} />
+      <g transform={`translate(${t.x + ox} ${t.y + oy}) rotate(${-14 * air}) scale(${sc})`} opacity={Math.min(1, k * 3)}>
+        <rect x={-TILE / 2 - 7} y={-TILE / 2 - 7} width={TILE + 14} height={TILE + 14} rx={8} fill={C.bone} stroke={INK} strokeWidth={4} />
+        <rect x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE} rx={4} fill={INK} />
+        <rect x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE * 0.5} rx={4} fill={C.silt} />
+        <rect x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE * 0.16} rx={4} fill={C.haze} />
+        {[0, 1].map((i) => <path key={i} d={`M${-TILE / 2 + 8},${-4 + i * 24 + 3 * Math.sin(f / 9 + i + t.x)} q${TILE / 4},-6 ${TILE / 2 - 8},0 q${TILE / 4},6 ${TILE / 2 - 8},0`} stroke={C.caustic} strokeWidth={3} fill="none" opacity={0.6} />)}
+        <path d={`M${-TILE / 2},${TILE / 2 - 14} q${TILE / 3},-10 ${TILE},-4 L${TILE / 2},${TILE / 2} L${-TILE / 2},${TILE / 2} Z`} fill={C.gravel} />
+        {lit > 0.01 && (
+          <g opacity={lit}>
+            <rect x={-TILE / 2 - 13} y={-TILE / 2 - 13} width={TILE + 26} height={TILE + 26} rx={11} fill="none" stroke={C.brassL} strokeWidth={7} />
+            <rect x={-TILE / 2 - 18} y={-TILE / 2 - 18} width={TILE + 36} height={TILE + 36} rx={14} fill="none" stroke={C.lamp} strokeWidth={6} opacity={0.35 + 0.15 * Math.sin(f / 6 + t.x)} />
+            <rect x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE * 0.5} rx={4} fill={C.caustic} opacity={0.35} />
+          </g>
+        )}
+      </g>
+    </g>
+  );
+};
+
+/** a tilt marker on a tile: a cobalt post leaning toward UNDER (screen-left) or OVER (right) from the tile's top,
+ *  height and tilt both rising with |nMANE|, small but never flat unless the value is exactly zero (a level dash). */
+const markerShape = (t: Tile) => {
+  const mag = Math.abs(t.lean);
+  const h = 0.06 + 0.94 * Math.pow(mag, 0.6);
+  return {len: 34 + 176 * h, ang: Math.sign(t.lean) * -(7 + 26 * h)};
+};
+const markerTop = (t: Tile): [number, number] => {
+  const {len, ang} = markerShape(t);
+  const a = (ang * Math.PI) / 180;
+  return [t.x + Math.sin(a) * (len + 18), t.y - TILE / 2 - 8 - Math.cos(a) * (len + 18)];
+};
+const TiltMarker: React.FC<{t: Tile; k: number; f: number}> = ({t, k, f}) => {
+  if (k <= 0.01) return null;
+  const top: [number, number] = [t.x, t.y - TILE / 2 - 8];
+  if (Math.abs(t.lean) < 0.001) {
+    return <g opacity={k}><rect x={top[0] - 30} y={top[1] - 14} width={60} height={10} rx={5} fill={C.cobalt} stroke={C.bone} strokeWidth={2.5} /></g>;
+  }
+  const {len: L, ang: A} = markerShape(t);
+  const len = L * k;
+  const ang = A * Math.min(1, k * 1.1) + 1.0 * Math.sin(f / 7 + t.x);
+  return (
+    <g transform={`translate(${top[0]} ${top[1]}) rotate(${ang})`}>
+      <ellipse cx={0} cy={2} rx={16} ry={6} fill={C.cobaltD} stroke={C.bone} strokeWidth={2} />
+      <rect x={-7} y={-len} width={14} height={len} rx={6} fill={C.cobalt} stroke={C.bone} strokeWidth={2.5} />
+      <rect x={-3} y={-len + 6} width={4} height={Math.max(0, len - 12)} rx={2} fill={C.cobaltL} opacity={0.7} />
+      <path d={`M-16,${-len + 5} L0,${-len - 20} L16,${-len + 5} Z`} fill={C.cobalt} stroke={C.bone} strokeWidth={2.5} strokeLinejoin="round" />
+    </g>
+  );
+};
+
+const PinHead: React.FC<{x: number; y: number; k: number; r?: number}> = ({x, y, k, r = 13}) => {
+  if (k <= 0.01) return null;
+  const drop = 1 - clamp01(k);
+  return (
+    <g transform={`translate(${x} ${y - 70 * drop * drop}) scale(${1 + 0.25 * Math.sin(clamp01(k) * Math.PI)})`} opacity={Math.min(1, k * 2.5)}>
+      <path d={`M0,0 L0,${-r * 1.9}`} stroke={INK} strokeWidth={3} />
+      <circle cy={-r * 1.9} r={r} fill={C.brass} stroke={INK} strokeWidth={3.5} />
+      <circle cx={-r * 0.3} cy={-r * 2.2} r={r * 0.3} fill="#fff" opacity={0.7} />
+    </g>
+  );
+};
+
+const ChartLabel: React.FC<{x: number; y: number; text: string; k: number; anchor?: 'start' | 'middle' | 'end'; size?: number}> = ({x, y, text, k, anchor = 'middle', size = 36}) =>
+  k <= 0.01 ? null : (
+    <text x={x} y={y} textAnchor={anchor} fontFamily={MONO} fontWeight={900} fontSize={size} letterSpacing={1.5} fill={INK}
+      stroke={C.bone} strokeWidth={8} paintOrder="stroke" strokeLinejoin="round" opacity={Math.min(1, k * 1.5)}>{text}</text>
+  );
+
+const CoastChart: React.FC<{f: number; deal: (i: number) => number; lit?: number; markers?: number; labels?: number; pins?: (i: number) => number; stack?: [number, number]}> =
+({f, deal, lit = 0, markers = 0, labels = 0, pins, stack}) => {
+  const ak = TILES.filter((t) => t.ak);
+  const kenaiK = pins ? pins(1) : 0, nushK = pins ? pins(0) : 0;
+  return (
+    <g>
+      <ChartPaper id="cc" />
+      {/* every site's true spot: a small ink ring, with an ink leader to its tile once the tile is down */}
+      {TILES.map((t, i) => {
+        const k = clamp01(deal(i) * 1.6 - 0.6);
+        if (k <= 0.01) return null;
+        const [ex, ey] = leaderEnd(t);
+        const lx = lerp(t.pin[0], ex, k), ly = lerp(t.pin[1], ey, k);
+        return (
+          <g key={`ld${t.id}`}>
+            <path d={`M${t.pin[0]},${t.pin[1]} L${lx},${ly}`} stroke={C.bone} strokeWidth={6} strokeLinecap="round" opacity={0.8} />
+            <path d={`M${t.pin[0]},${t.pin[1]} L${lx},${ly}`} stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
+            <circle cx={t.pin[0]} cy={t.pin[1]} r={5.5} fill={C.bone} stroke={INK} strokeWidth={2.6} />
+          </g>
+        );
+      })}
+      {TILES.map((t, i) => <RiverTile key={t.id} t={t} f={f} k={deal(i)} lit={t.ak ? lit : 0} from={stack} />)}
+      {/* the Alaska pins: one brass pin on Nushagak, three set close on the Kenai, one KENAI label for the three */}
+      {pins && ak.map((t, i) => <PinHead key={`p${t.id}`} x={t.pin[0]} y={t.pin[1]} k={pins(i)} r={t.id === 'nushagak' ? 13 : 10} />)}
+      <ChartLabel x={KP[0] + 22} y={KP[1] - 46} text="KENAI" k={kenaiK} anchor="start" />
+      <ChartLabel x={30} y={COAST_SITES.nushagak[1] - 56} text="NUSHAGAK" k={nushK} anchor="start" />
+      {TILES.map((t) => <TiltMarker key={`m${t.id}`} t={t} k={markers} f={f} />)}
+      {TILES.filter((t) => t.label).map((t) => {
+        const [mx, my] = markerTop(t);
+        return <ChartLabel key={`l${t.id}`} x={Math.max(200, Math.min(880, mx))} y={my - 18} text={t.label!} k={labels} />;
+      })}
+    </g>
+  );
+};
 
 // ================================================================== S1 the one that slipped by
 // Clicky grins on its ledge and clicks each sockeye through the bars; one drafts in another's slipstream and coasts
@@ -326,30 +451,96 @@ const S1: React.FC<SceneProps> = ({p}) => {
 };
 
 // ================================================================== S2 eleven windows
-// The cutaway flips face down into a card in the bench corner and stays there; eleven river tiles deal off a separate
-// stack onto the coast chart; four light on the Alaska outline; the plate lands on "four"; pins drop on "Alaska's".
+// One continuous Stage3D move. The cutaway Clicky stands in front of lifts off the chart, flips face down over its long
+// edge and lands as a small card in the corner; Clicky hops down onto the chart's southern water. Eleven river tiles
+// deal off a separate stack one after another, south to north, each landing with weight on a leader to its true site;
+// the four in Alaska light on "four" with the plate, the brass pins drop on "Alaska's", and the camera pushes toward
+// Alaska. No fish, no miss and no test plate in this world.
+const S2_CARD = {x: 72, y: 1180, s: 0.1};
+const S2_STACK: [number, number] = [478, 1238];
+const S2_CK = {x: 245, y: 1240, s: 1.7};
 const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const flip = easeIO(f, 0, 14);
-  const deal = (i: number) => ease(f, b(5) + i * 3, 10);
+  // shrink and lift first, then turn over on the long edge, then travel down into the corner and land
+  const shrink = easeIO(f, 1, 12);
+  const flip = easeIO(f, 7, 16);
+  const go = easeIO(f, 9, 18);
+  const lift = Math.sin(Math.PI * flip);
+  const order = TILES.map((t) => t.deal);
+  const deal = (i: number) => ease(f, b(5) - 4 + order[i] * 4, 12);
   const lit = ease(f, b(6), 10);
-  const pins = (i: number) => ease(f, b(23) + i * 6, 10);
+  const pins = (i: number) => ease(f, b(23) + i * 5, 10);
+  const push = easeIO(f, b(23) + 10, Math.max(30, p.dur - b(23) - 10));
+  const sc = 1400 / (1400 - 220 * push);
+  const cam = {
+    x: lerp(0, 330 - 540 - (400 - 540) / sc, push),
+    y: lerp(0, 620 - 960 - (600 - 960) / sc, push) + 20 * (1 - easeIO(f, 0, 60)),
+    z: 220 * push - 60 * easeIO(f, 0, 40),
+    rotX: -5 * easeIO(f, 2, 22) * (1 - easeIO(f, 50, 50)),
+  };
+  // Clicky hops off the flipping cutaway onto the chart: anticipation squash, an arc, a landing squash
+  const hop = easeIO(f, 8, 16);
+  const ck = {x: lerp(CK.x, S2_CK.x, hop), y: lerp(CK.y, S2_CK.y, hop) - 150 * Math.sin(Math.PI * hop), s: lerp(CLICKY_S, S2_CK.s, hop)};
+  const squash = 1 - 0.12 * clamp01(1 - Math.abs(f - 7) / 3) - 0.14 * clamp01(1 - Math.abs(f - 25) / 4);
+  const jl = kickTransform(f, cameraKick(f, p.from, p.dur, p.kicks));
+  const d = DG.bench_lamp, g = GL.bench_lamp;
+  const cardX = lerp(0, S2_CARD.x - 540, go), cardY = lerp(0, S2_CARD.y - 960, go) - 60 * lift, cardS = lerp(1, 0.34, shrink) * lerp(1, S2_CARD.s / 0.34, go);
+  const face = (child: React.ReactNode, back: boolean) => (
+    <div style={{position: 'absolute', inset: 0, backfaceVisibility: 'hidden', transform: back ? 'rotateY(180deg)' : undefined}}>
+      <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>{child}</svg>
+    </div>
+  );
   return (
-    <Frame p={p} cam={{z: lerp(1.08, 1.0, easeIO(f, 0, 60)), fx: 540, fy: 900}} grade="bench_lamp" bg={C.boneD} overlay={
-      <Plate text="4 OF 11 SITES IN ALASKA · KENAI · NUSHAGAK" displayLines={['4 OF 11 SITES IN ALASKA', 'KENAI · NUSHAGAK']} y={985} x={360} size={38} p={ease(f, b(6), 8)} />}>
-      <CoastChart f={f} deal={deal} lit={lit} pins={pins} />
-      {/* the flipped cutaway: a face-down card in the bench corner */}
-      <g transform={`translate(${lerp(540, 130, flip)} ${lerp(960, 1290, flip)}) scale(${lerp(1, 0.13, flip)} ${lerp(1, 0.13, flip) * Math.abs(Math.cos(flip * Math.PI))})`}>
-        <rect x={-540} y={-500} width={1080} height={1000} rx={30} fill={flip > 0.5 ? C.boneD : C.silt} stroke={INK} strokeWidth={30} />
-        {flip > 0.5 && <path d="M-400,-360 L400,360 M400,-360 L-400,360" stroke={C.grid} strokeWidth={30} opacity={0.6} />}
-      </g>
-      {/* the separate tile stack the tiles deal from */}
-      <g transform="translate(960 1290)">
-        {[0, 1, 2].map((i) => <rect key={i} x={-56} y={-56 - i * 7} width={112} height={112} rx={8} fill={C.bone} stroke={INK} strokeWidth={4} opacity={deal(10) < 1 || i === 0 ? 1 : 0.3} />)}
-      </g>
-      <Clicky f={f} x={560} y={1235} s={1.25} cues={[b(4) + 4, b(6)]} toward={[-1, -1]} mood={lit > 0.5 ? 'beam' : 'look'}
-        count="0416" needle={-0.2} eyeDir={-0.4} brow={-0.4} />
-    </Frame>
+    <AbsoluteFill style={{background: CH.paper}}>
+      <div style={{position: 'absolute', inset: 0, transform: `translate(${jl.x}px, ${jl.y}px)`}}>
+        <Stage3D camera={cam} background={CH.paper}>
+          <Plane z={0}>
+            <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+              <CoastChart f={f} deal={deal} lit={lit} pins={pins} stack={S2_STACK} />
+              {/* the separate stack the tiles deal from, thinning as it deals */}
+              {[0, 1, 2, 3].map((i) => {
+                const left = TILES.filter((_, j) => deal(j) < 0.05).length;
+                if (i >= Math.ceil(left / 3) + (left > 0 ? 1 : 0)) return null;
+                return (
+                  <g key={i} transform={`translate(${S2_STACK[0] + i * 2} ${S2_STACK[1] - i * 7})`}>
+                    {i === 0 && <ellipse cx={8} cy={TILE / 2 + 8} rx={TILE * 0.6} ry={10} fill="#2A2116" opacity={0.3} />}
+                    <rect x={-TILE / 2 - 7} y={-TILE / 2 - 7} width={TILE + 14} height={TILE + 14} rx={8} fill={C.bone} stroke={INK} strokeWidth={4} />
+                    <path d={`M${-TILE / 2 + 10},${-TILE / 2 + 10} L${TILE / 2 - 10},${TILE / 2 - 10} M${TILE / 2 - 10},${-TILE / 2 + 10} L${-TILE / 2 + 10},${TILE / 2 - 10}`} stroke={C.grid} strokeWidth={3} />
+                  </g>
+                );
+              })}
+            </svg>
+          </Plane>
+          {/* the cutaway as a real card: it lifts, flips face down over its long edge and lands in the corner */}
+          <Plane z={-6}>
+            <div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d',
+              transform: `translate(${cardX}px, ${cardY}px) translateZ(${40 * lift}px) scale(${cardS}) rotateY(${-180 * flip}deg)`, transformOrigin: '50% 50%'}}>
+              {face(<g><WaterSet f={f} id="w2" /><ScanBars f={f} lens={lensAt(CK.x, CK.y)} glow={1 - flip} />
+                <rect x={0} y={0} width={1080} height={1920} fill="none" stroke={C.bone} strokeWidth={lerp(0, 60, flip)} /></g>, false)}
+              {face(<g>
+                <rect x={0} y={0} width={1080} height={1920} rx={40} fill={C.boneD} stroke={INK} strokeWidth={40} />
+                <rect x={90} y={90} width={900} height={1740} rx={20} fill="none" stroke={C.brass} strokeWidth={24} />
+                {Array.from({length: 9}).map((_, i) => <path key={i} d={`M${120 + i * 100},140 L${120 + i * 100 - 300},1780`} stroke={C.grid} strokeWidth={16} opacity={0.7} />)}
+              </g>, true)}
+            </div>
+          </Plane>
+          <Plane z={-70}>
+            <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+              <ContactShadow cx={S2_CK.x} cy={S2_CK.y + 100 * S2_CK.s * 0.62} rx={110 * hop} ry={14} opacity={0.35 * hop} blur={5} />
+              <g transform={`translate(${ck.x} ${ck.y}) scale(${1 / squash} ${squash}) translate(${-ck.x} ${-ck.y})`}>
+                <Clicky f={f} x={ck.x} y={ck.y} s={ck.s} cues={[b(5) + 6, b(6)]} toward={[1, -1]} mood={lit > 0.5 ? 'beam' : 'look'}
+                  count="0416" needle={-0.2 + 0.05 * Math.sin(f / 8)} eyeDir={lit > 0.3 ? -0.8 : 0.5} brow={lit > 0.5 ? 0.3 : -0.3} />
+              </g>
+            </svg>
+          </Plane>
+        </Stage3D>
+      </div>
+      <SVG><DayGrade f={f} {...d} amount={d.amount * 0.35} /></SVG>
+      <GradeLayer f={f} bloom={g.bloom * 0.6} vignette={g.vignette} grain={g.grain} warmth={g.warmth * 0.6} />
+      <SVG>
+        <Plate text="4 OF 11 SITES IN ALASKA · KENAI · NUSHAGAK" displayLines={['4 OF 11 SITES', 'IN ALASKA', 'KENAI · NUSHAGAK']} x={262} y={872} size={40} p={ease(f, b(6), 8)} />
+      </SVG>
+    </AbsoluteFill>
   );
 };
 
@@ -520,7 +711,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
       <g>
         <Plate text="HIDDEN BIAS · UPSTREAM VS DOWNSTREAM" displayLines={['HIDDEN BIAS', 'UPSTREAM VS DOWNSTREAM']} y={530} size={42} p={ease(f, 4, 8) * (1 - ease(f, tSlam - 6, 6))} />
         <Plate text="UNDERCOUNTS THE MAIN RUN" y={520} size={44} p={ease(f, tSlam + 2, 6) * (1 - ease(f, tPull + 10, 6))} />
-        <Plate text="WORST · BRITISH COLUMBIA · CALIFORNIA" displayLines={['WORST', 'BRITISH COLUMBIA · CALIFORNIA']} y={492} size={38} p={ease(f, tPull + 40, 8)} />
+        <Plate text="WORST · BRITISH COLUMBIA · CALIFORNIA" displayLines={['WORST', 'BRITISH COLUMBIA', 'CALIFORNIA']} x={262} y={1150} size={40} p={ease(f, tPull + 40, 8)} />
       </g>}>
       {pull > 0.01 && <CoastChart f={f} deal={() => 1} markers={ease(f, tPull + 30, 20)} labels={ease(f, tPull + 40, 10)} />}
       <g transform={`translate(${tx} ${ty}) scale(${sc})`}>
