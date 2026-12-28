@@ -520,7 +520,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
       <g>
         <Plate text="HIDDEN BIAS · UPSTREAM VS DOWNSTREAM" displayLines={['HIDDEN BIAS', 'UPSTREAM VS DOWNSTREAM']} y={530} size={42} p={ease(f, 4, 8) * (1 - ease(f, tSlam - 6, 6))} />
         <Plate text="UNDERCOUNTS THE MAIN RUN" y={520} size={44} p={ease(f, tSlam + 2, 6) * (1 - ease(f, tPull + 10, 6))} />
-        <Plate text="WORST · BRITISH COLUMBIA · CALIFORNIA" displayLines={['WORST', 'BRITISH COLUMBIA · CALIFORNIA']} y={470} size={38} p={ease(f, tPull + 40, 8)} />
+        <Plate text="WORST · BRITISH COLUMBIA · CALIFORNIA" displayLines={['WORST', 'BRITISH COLUMBIA · CALIFORNIA']} y={492} size={38} p={ease(f, tPull + 40, 8)} />
       </g>}>
       {pull > 0.01 && <CoastChart f={f} deal={() => 1} markers={ease(f, tPull + 30, 20)} labels={ease(f, tPull + 40, 10)} />}
       <g transform={`translate(${tx} ${ty}) scale(${sc})`}>
