@@ -901,65 +901,216 @@ const S5: React.FC<SceneProps> = ({p}) => {
 };
 
 // ================================================================== S6 stable, still checked
-// A dark river ink shelf raked by one low brass lamp from screen-left; the three Kenai tiles stand as tall glass river
-// windows, their bubble levels slide in and settle near center, trembling; the middle one drifts and re-settles; then a
-// human hand in a plain charcoal-navy sleeve comes down and clicks Clicky's count forward on real detents.
-const WIN = [{x: 70, w: 300}, {x: 390, w: 300}, {x: 710, w: 300}];
+// A dark river ink shelf at night under one low brass lamp raking from screen-left (a different world from S4's bright
+// bench). The three Kenai tiles stand as tall glass river windows, each with a brass-capped bubble level on top. The
+// bubbles slide in and settle near centre and never go perfectly still; the middle one drifts and re-settles on "and a
+// new one". Then a human hand in a plain charcoal-navy sleeve comes in along the plunger axis, and its thumb presses
+// Clicky's plunger itself on contact (grip 'thumb', thumbDetent timing): each click drives the plunger in, Clicky
+// squashes and the count digits roll FORWARD. Clicky's needle quivers toward UNDER at about 39.5 to 40 s.
+const WIN = [{x: 56, w: 300}, {x: 390, w: 300}, {x: 724, w: 300}];
+const WIN_Y0 = 614, WIN_Y1 = 1050, VIAL_Y = 552;
+const S6_CK = {x: 450, y: 1096, s: 2.2};
+const S6_RATE = 2.2;
+/** the count window, odometer style: digits roll upward (forward) by the fractional part of v */
+const RollCount: React.FC<{v: number; uid: string}> = ({v, uid}) => {
+  const n = Math.floor(v), fr = v - n;
+  const digits = 4;
+  return (
+    <g>
+      <defs><clipPath id={uid}><rect x={-28} y={40} width={56} height={16} rx={3} /></clipPath></defs>
+      <rect x={-30} y={38} width={60} height={20} rx={4} fill={C.bone} stroke={INK} strokeWidth={4} />
+      <g clipPath={`url(#${uid})`}>
+        {Array.from({length: digits}).map((_, i) => {
+          const k = digits - 1 - i, pw = Math.pow(10, k);
+          const d = Math.floor(n / pw) % 10;
+          const rolls = k === 0 || (n % pw) === pw - 1;
+          const off = rolls ? fr : 0;
+          const cx = -19.5 + i * 13;
+          return (
+            <g key={i} transform={`translate(0 ${-off * 16})`}>
+              <text x={cx} y={53} textAnchor="middle" fontFamily="Arial Black, Arial, sans-serif" fontWeight={900} fontSize={15} fill={INK}>{d}</text>
+              <text x={cx} y={69} textAnchor="middle" fontFamily="Arial Black, Arial, sans-serif" fontWeight={900} fontSize={15} fill={INK}>{(d + 1) % 10}</text>
+            </g>
+          );
+        })}
+      </g>
+      <rect x={-28} y={40} width={56} height={5} fill="#000" opacity={0.12} />
+    </g>
+  );
+};
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const slide = (i: number) => easeIO(f, b(17) + i * 4, 18);
+  const rise = (i: number) => ease(f, i * 3, 14);
+  const slide = (i: number) => easeIO(f, 4 + i * 4, 20);
   const settleK = easeIO(f, b(18), 20);
-  const midDrift = Math.sin(clamp01((f - b(24)) / 24) * Math.PI) * 0.35;
-  const handIn = easeIO(f, b(19) - 6, 18);
-  const tClick = b(19) + 14;
-  const dt = f >= tClick ? thumbDetent(f - tClick, 2.2) : {turns: 0, press: 0, drag: 0, lift: 0, phase: 0};
-  const turns = Math.min(4, Math.floor(dt.turns));
-  const press = f >= tClick && turns < 4 ? dt.press : 0;
-  const ck = {x: 540, y: 1180, s: 1.6};
-  // plunger tip in frame coords (the plunger sits rotated 48 degrees on the right shoulder)
-  const plA = (84 - 90) * Math.PI / 180;
-  const plunger: [number, number] = [ck.x + Math.cos(plA) * 88 * ck.s, ck.y + Math.sin(plA) * 88 * ck.s];
+  // "and a new one": the middle bubble drifts off centre and re-settles with a soft tap
+  const tNew = Math.round((36.06 - 33.64) * 30);
+  const driftU = clamp01((f - tNew) / 30);
+  const midDrift = Math.sin(driftU * Math.PI) * 0.42 * (driftU < 1 ? 1 : 0) + (f >= tNew + 30 ? 0.05 * settle(f, tNew + 30, 1, 4) : 0);
+  // the hand: in along the plunger axis, contact, then three thumb clicks on detents
+  const tIn = b(19) - 4;
+  const tContact = b(19) + 10;
+  const P = 30 / S6_RATE;
+  const clicking = f >= tContact && f < tContact + 3 * P - 1;
+  const fd = Math.max(0, f - tContact + 0.6 * P);
+  const dt = thumbDetent(fd, S6_RATE);
+  const cyc = fd / P;
+  const u = cyc - Math.floor(cyc);
+  // plunger travel: a smooth push peaking inside the detent window, only while clicking
+  const bump = clicking ? Math.max(0, 1 - Math.abs(u - 0.66) / 0.16) : 0;
+  const travel = 15 * Math.min(1, bump * 1.4);
+  // each press starts a digit roll on contact: the count reads 437, then rolls forward 438, 439, 440
+  const countV = 437 + [0, 1, 2].reduce((m, k) => m + clamp01((f - (tContact + k * P)) / 6), 0);
+  // the needle quivers once toward UNDER at about 39.5 to 40 s
+  const tQ0 = Math.round((39.5 - 33.64) * 30), tQ1 = Math.round((40.05 - 33.64) * 30);
+  const qEnv = f >= tQ0 && f <= tQ1 + 8 ? Math.sin(clamp01((f - tQ0) / (tQ1 + 8 - tQ0)) * Math.PI) : 0;
+  const needle = -0.25 - qEnv * (0.16 + 0.1 * Math.sin((f - tQ0) * 1.4));
+  // Clicky's act, computed here so the plunger, the mask and the thumb share its transform
+  const ck = S6_CK;
+  const act = objectAct(f, [b(18), tNew + 4, tContact], {toward: [-1, 1, 1], seed: Math.round(ck.x), gain: f >= tContact - 6 ? 0.35 : 1}) as TallyActLike;
+  const sq = 0.5 * bump;
+  const T = `translate(${ck.x},${ck.y + act.lift * ck.s}) scale(${ck.s}) translate(0 62) rotate(${act.lean}) scale(${act.sx} ${act.sy}) translate(0 -62) scale(${1 + 0.08 * sq} ${1 - 0.1 * sq})`;
+  const toWorld = (lx: number, ly: number): [number, number] => {
+    let x = lx * (1 + 0.08 * sq), y = ly * (1 - 0.1 * sq);
+    x *= act.sx; y = (y - 62) * act.sy;
+    const r = (act.lean * Math.PI) / 180;
+    const xr = x * Math.cos(r) - y * Math.sin(r), yr = x * Math.sin(r) + y * Math.cos(r);
+    return [ck.x + xr * ck.s, ck.y + act.lift * ck.s + (yr + 62) * ck.s];
+  };
+  const pa = (84 * Math.PI) / 180;
+  const tipL = (88 - travel);
+  const tip = toWorld(Math.sin(pa) * tipL, -Math.cos(pa) * tipL);
+  const handK = easeIO(f, tIn, tContact - tIn);
+  const away = 340 * (1 - handK);
+  const mood = f >= tContact ? 'wince' : driftU > 0 && driftU < 1 ? 'look' : settleK > 0.5 ? 'grin' : 'look';
+  const crane = easeIO(f, 0, p.dur);
   return (
-    <Frame p={p} cam={{z: lerp(1.04, 1.0, easeIO(f, 0, 80)), fx: 540, fy: 940}} grade="shelf_lamp" bg={INK} overlay={
+    <Frame3D p={p} cam={{y: lerp(-60, 10, crane), rotX: lerp(-4, 0, crane)}} grade="shelf_lamp" bg={INK} overlay={
       <g>
-        <Plate text="KENAI · MOST STABLE SITES" y={530} size={42} p={ease(f, b(18) + 4, 8) * (1 - ease(f, b(19), 6))} />
-        <Plate text="HUMAN IN THE LOOP" y={540} size={44} p={ease(f, b(19) + 10, 8)} />
-      </g>}>
-      <rect x={-400} y={-400} width={1880} height={2720} fill={INK} /> {/* caption-band-ok */}
-      <ellipse cx={80} cy={980} rx={900} ry={520} fill={C.shelfLamp} opacity={0.16} />
-      {/* the brass-edged shelf */}
-      <rect x={-200} y={1020} width={1480} height={34} fill={C.brass} stroke={INK} strokeWidth={4} />
-      <rect x={-200} y={1054} width={1480} height={600} fill="#0B1620" />
-      {WIN.map((w, i) => {
-        const tremble = 0.06 * Math.sin(f / 3.3 + i * 2) + 0.03 * Math.sin(f / 1.9 + i);
-        const off = (i === 1 ? midDrift : 0) + lerp(i === 0 ? -1 : 1, (i === 1 ? -0.08 : 0.07), settleK) * (1 - slide(i) * 0) ;
-        const bub = slide(i) * (off + tremble);
-        const vx = w.x + w.w / 2 + bub * (w.w / 2 - 40);
-        return (
-          <g key={i}>
-            <ContactShadow cx={w.x + w.w / 2 + 40} cy={1024} rx={w.w * 0.6} ry={10} opacity={0.6} />
-            <rect x={w.x} y={640} width={w.w} height={370} rx={10} fill="#16303F" stroke={C.nickel} strokeWidth={4} opacity={0.92} />
-            <rect x={w.x + 8} y={760} width={w.w - 16} height={240} fill={C.silt} opacity={0.75} />
-            {[0, 1, 2].map((j) => <path key={j} d={`M${w.x + 14},${800 + j * 60 + 4 * Math.sin(f / 10 + j + i)} q${w.w / 4},-8 ${w.w / 2 - 14},0 t${w.w / 2 - 14},0`} stroke={C.caustic} strokeWidth={2.5} fill="none" opacity={0.45} />)}
-            <path d={`M${w.x + 4},650 L${w.x + 4},1000`} stroke={C.shelfLamp} strokeWidth={4} opacity={0.7} />
-            {/* the bubble level on the top edge */}
-            <rect x={w.x + 20} y={606} width={w.w - 40} height={34} rx={17} fill={C.caustic} stroke={INK} strokeWidth={4} />
-            <rect x={w.x + 12} y={602} width={16} height={42} rx={4} fill={C.brass} stroke={INK} strokeWidth={3} />
-            <rect x={w.x + w.w - 28} y={602} width={16} height={42} rx={4} fill={C.brass} stroke={INK} strokeWidth={3} />
-            {[-22, 22].map((d) => <line key={d} x1={w.x + w.w / 2 + d} y1={608} x2={w.x + w.w / 2 + d} y2={638} stroke={C.cobalt} strokeWidth={3} />)}
-            {slide(i) > 0.01 && <ellipse cx={vx} cy={623} rx={18} ry={10} fill="#F2F8FA" stroke={INK} strokeWidth={2} opacity={0.95} />}
-          </g>
-        );
-      })}
-      <Clicky f={f} x={ck.x} y={ck.y} s={ck.s} cues={[b(18), b(24), b(19) + 14]} toward={[-1, 1, 1]}
-        mood={f >= tClick ? 'wince' : settleK > 0.5 ? 'grin' : 'look'} count={String(437 + turns).padStart(4, '0')} needle={-0.25} eyeDir={midDrift > 0.05 ? 0.2 : -0.3} press={press} />
-      {handIn > 0.01 && (
-        <g transform={`translate(0 ${-500 * (1 - handIn)})`}>
-          <Hand f={f} x={plunger[0]} y={plunger[1]} s={1.15} angle={70} grip="thumb" detent={f >= tClick && turns < 4 ? 2.2 : 0}
-            sleeve={C.sleeve} cuff={C.sleeve} skin="#D9A988" arm={600} shadow />
-        </g>
-      )}
-    </Frame>
+        <Plate text="KENAI · MOST STABLE SITES" y={486} size={44} p={ease(f, b(18) + 4, 8) * (1 - ease(f, b(19), 6))} />
+        <Plate text="HUMAN IN THE LOOP" y={486} size={48} p={ease(f, b(19) + 10, 8)} />
+      </g>}
+      layers={[
+        {z: 520, node: (
+          <g>
+            {/* the back wall: dark river ink boards, an upper shelf of ledgers caught at the edge of the lamp */}
+            <rect x={-900} y={-900} width={2880} height={3800} fill={INK} />
+            {Array.from({length: 22}).map((_, i) => <line key={i} x1={-700 + i * 120} y1={-900} x2={-700 + i * 120} y2={2900} stroke="#0A1620" strokeWidth={5} />)}
+            <rect x={-900} y={318} width={2880} height={26} fill={C.brassD} stroke="#081018" strokeWidth={3} />
+            {Array.from({length: 18}).map((_, i) => {
+              const bx = -300 + i * 70 + ((i * 37) % 20), hh = 150 + ((i * 53) % 70);
+              return <rect key={i} x={bx} y={318 - hh} width={52 + (i % 3) * 8} height={hh} rx={3} fill={i % 3 ? '#1B3140' : '#26303A'} stroke="#081018" strokeWidth={3} />;
+            })}
+            <filter id="s6wblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="60" /></filter>
+            <ellipse cx={60} cy={860} rx={760} ry={560} fill={C.shelfLamp} opacity={0.14} filter="url(#s6wblur)" />
+          </g>)},
+        {z: 120, node: (
+          <g>
+            <defs>
+              <linearGradient id="s6rake" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor={C.shelfLamp} stopOpacity={0.26} /><stop offset="0.55" stopColor={C.shelfLamp} stopOpacity={0.05} /><stop offset="1" stopColor={C.shelfLamp} stopOpacity={0} />
+              </linearGradient>
+              <linearGradient id="s6river" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor={C.haze} /><stop offset="0.3" stopColor={C.silt} /><stop offset="0.7" stopColor="#2F4C5C" /><stop offset="1" stopColor="#1A2E3B" />
+              </linearGradient>
+            </defs>
+            {WIN.map((w, i) => {
+              const k = rise(i);
+              const tremble = 0.05 * Math.sin(f / 3.1 + i * 2) + 0.035 * Math.sin(f / 1.7 + i * 1.3) + 0.02 * Math.sin(f / 0.9 + i);
+              const rest = i === 1 ? -0.07 : i === 0 ? 0.08 : 0.06;
+              const from = i === 0 ? -1 : 1;
+              const off = lerp(from, rest, settleK > 0 ? Math.max(slide(i) * 0.7, settleK) : slide(i) * 0.7) + (i === 1 ? midDrift : 0);
+              const bubX = w.x + w.w / 2 + Math.max(-1, Math.min(1, off + tremble * slide(i))) * (w.w / 2 - 62);
+              const dy = 80 * (1 - k);
+              return (
+                <g key={i} transform={`translate(0 ${dy})`} opacity={Math.min(1, k * 1.5)}>
+                  <ContactShadow cx={w.x + w.w / 2 + 50} cy={WIN_Y1 + 6} rx={w.w * 0.62} ry={12} opacity={0.7} />
+                  {/* the glass river window */}
+                  <rect x={w.x} y={WIN_Y0} width={w.w} height={WIN_Y1 - WIN_Y0} rx={8} fill="url(#s6river)" stroke={INK} strokeWidth={6} />
+                  {[0, 1, 2, 3].map((j) => <path key={j} d={`M${w.x + 10},${WIN_Y0 + 110 + j * 58 + 5 * Math.sin(f / 10 + j + i)} q${w.w / 4},-9 ${w.w / 2 - 10},0 t${w.w / 2 - 10},0`} stroke={C.caustic} strokeWidth={3} fill="none" opacity={0.5} />)}
+                  {Array.from({length: 7}).map((_, j) => {
+                    const mx = w.x + w.w - ((f * (1.2 + (j % 3) * 0.5) + j * 61 + i * 40) % w.w);
+                    return <circle key={`m${j}`} cx={mx} cy={WIN_Y0 + 60 + ((j * 71 + i * 29) % 260)} r={2 + (j % 2)} fill="#E4EEF1" opacity={0.45} />;
+                  })}
+                  <path d={`M${w.x + 6},${WIN_Y1 - 50} Q${w.x + w.w / 2},${WIN_Y1 - 70} ${w.x + w.w - 6},${WIN_Y1 - 46} L${w.x + w.w - 6},${WIN_Y1 - 6} L${w.x + 6},${WIN_Y1 - 6} Z`} fill={C.gravel} />
+                  {Array.from({length: 8}).map((_, j) => <ellipse key={`g${j}`} cx={w.x + 24 + j * 36} cy={WIN_Y1 - 30 + (j % 2) * 8} rx={13} ry={6} fill={C.stone} stroke={INK} strokeWidth={2} />)}
+                  {/* glass: a diagonal reflection and the lamp's rake from the left, a lit left edge */}
+                  <path d={`M${w.x + 30},${WIN_Y0 + 6} L${w.x + 90},${WIN_Y0 + 6} L${w.x + 20},${WIN_Y0 + 200} L${w.x + 6},${WIN_Y0 + 200} Z`} fill="#FFFFFF" opacity={0.14} />
+                  <rect x={w.x} y={WIN_Y0} width={w.w} height={WIN_Y1 - WIN_Y0} fill="url(#s6rake)" />
+                  <path d={`M${w.x + 4},${WIN_Y0 + 8} L${w.x + 4},${WIN_Y1 - 8}`} stroke={C.shelfLamp} strokeWidth={5} opacity={0.8} />
+                  <rect x={w.x - 6} y={WIN_Y1 - 4} width={w.w + 12} height={16} rx={4} fill={C.brass} stroke={INK} strokeWidth={4} />
+                  {/* the bubble level on the top edge: big enough to read the bubble against the two cobalt ticks */}
+                  <rect x={w.x + 14} y={VIAL_Y - 4} width={w.w - 28} height={62} rx={10} fill={C.brassD} stroke={INK} strokeWidth={4} />
+                  <rect x={w.x + 34} y={VIAL_Y + 6} width={w.w - 68} height={42} rx={21} fill={C.caustic} stroke={INK} strokeWidth={4} />
+                  <rect x={w.x + 44} y={VIAL_Y + 10} width={w.w - 88} height={8} rx={4} fill="#E8F3F6" opacity={0.7} />
+                  {[-1, 1].map((sd) => <line key={sd} x1={w.x + w.w / 2 + sd * 40} y1={VIAL_Y + 8} x2={w.x + w.w / 2 + sd * 40} y2={VIAL_Y + 46} stroke={C.cobalt} strokeWidth={6} />)}
+                  {slide(i) > 0.01 && (
+                    <g>
+                      <ellipse cx={bubX} cy={VIAL_Y + 27} rx={30} ry={14} fill="#F6FBFC" stroke={INK} strokeWidth={3} />
+                      <ellipse cx={bubX - 9} cy={VIAL_Y + 22} rx={10} ry={4} fill="#FFFFFF" />
+                    </g>
+                  )}
+                  <rect x={w.x + 14} y={VIAL_Y - 4} width={22} height={62} rx={5} fill={C.brass} stroke={INK} strokeWidth={3} />
+                  <rect x={w.x + w.w - 36} y={VIAL_Y - 4} width={22} height={62} rx={5} fill={C.brass} stroke={INK} strokeWidth={3} />
+                  <path d={`M${w.x + 18},${VIAL_Y} L${w.x + 18},${VIAL_Y + 54}`} stroke={C.shelfLamp} strokeWidth={3} opacity={0.8} />
+                </g>
+              );
+            })}
+          </g>)},
+        {z: 0, node: (
+          <g>
+            {/* the brass-edged shelf and the dark cabinet under it, down past the frame */}
+            <rect x={-700} y={1060} width={2480} height={40} fill={C.brass} stroke={INK} strokeWidth={4} />
+            <rect x={-700} y={1064} width={2480} height={8} fill={C.shelfLamp} opacity={0.5} />
+            <rect x={-700} y={1100} width={2480} height={1500} fill="#0B1620" />
+            <rect x={-700} y={1100} width={2480} height={60} fill="#000" opacity={0.35} />
+            {[[180, 1560], [900, 1560]].map(([kx, ky], i) => (
+              <g key={i}><rect x={kx - 160} y={ky - 120} width={320} height={240} rx={8} fill="none" stroke="#1B3140" strokeWidth={5} />
+                <circle cx={kx} cy={ky - 60} r={14} fill={C.brassD} stroke={INK} strokeWidth={4} /><circle cx={kx - 4} cy={ky - 64} r={4} fill={C.shelfLamp} opacity={0.7} /></g>
+            ))}
+            {/* Clicky: the lib counter, with its own plunger masked so the one drawn here can travel in under the thumb */}
+            <defs>
+              <mask id="s6plmask" maskUnits="userSpaceOnUse" x={-500} y={-500} width={2080} height={2920}>
+                <rect x={-500} y={-500} width={2080} height={2920} fill="#fff" />
+                <g transform={T}><g transform="rotate(84)"><rect x={-17} y={-97} width={34} height={31} fill="#000" /></g></g>
+              </mask>
+            </defs>
+            <g mask="url(#s6plmask)">
+              <TallyCounter x={ck.x} y={ck.y} s={ck.s} f={f} face mood={mood} count={String(Math.floor(countV)).padStart(4, '0')} needle={needle} needleLen={0.45}
+                eyeDir={driftU > 0 && driftU < 1 ? 0.15 : settleK > 0.5 ? -0.2 : -0.5} sweatBead={0} lensGlow={0.5} press={sq} brow={f >= tContact ? -0.3 : 0} act={act} />
+            </g>
+            <g transform={T}>
+              <g transform="rotate(84)">
+                <rect x={-10} y={-88 + travel} width={20} height={26 - travel + 4} rx={8} fill={C.brassD} stroke={INK} strokeWidth={5} />
+                <rect x={-6} y={-84 + travel} width={5} height={Math.max(4, 16 - travel)} rx={2} fill={C.brassL} opacity={0.7} />
+              </g>
+              <RollCount v={countV} uid="s6roll" />
+            </g>
+            {/* the hand: thumb pad on the plunger tip, riding it in on every click */}
+            {handK > 0.01 && (
+              <g transform={`translate(${away} ${-away * 0.1})`}>
+                <Hand f={fd} x={tip[0] + 2} y={tip[1]} s={1.2} angle={92} grip="thumb" detent={clicking ? S6_RATE : 0}
+                  press={clicking ? bump : 0.15} sleeve={C.sleeve} cuff={C.sleeve} skin="#D9A988" arm={640} shadow />
+              </g>
+            )}
+          </g>)},
+        {z: -140, node: (
+          <g>
+            {/* the low brass lamp at the left edge, its shade raking light across the shelf */}
+            <defs><linearGradient id="s6beam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor={C.shelfLamp} stopOpacity={0.3} /><stop offset="1" stopColor={C.shelfLamp} stopOpacity={0} />
+            </linearGradient></defs>
+            <filter id="s6bblur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="40" /></filter>
+            <path d="M60,780 L1000,520 L1000,1140 L60,900 Z" fill="url(#s6beam)" filter="url(#s6bblur)" opacity={0.8} />
+            <path d="M-120,1200 L20,1080 L16,880" stroke={INK} strokeWidth={20} fill="none" strokeLinejoin="round" />
+            <path d="M-120,1200 L20,1080 L16,880" stroke={C.brass} strokeWidth={11} fill="none" strokeLinejoin="round" />
+            <g transform="translate(36 830) rotate(-100)">
+              <path d="M-80,40 L-46,-46 L46,-46 L80,40 Z" fill={C.brass} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+              <path d="M-40,-38 L40,-38" stroke={C.brassL} strokeWidth={6} />
+              <ellipse cx={0} cy={42} rx={78} ry={13} fill="#FFF0C8" stroke={INK} strokeWidth={4} />
+            </g>
+          </g>)},
+      ]} />
   );
 };
 
