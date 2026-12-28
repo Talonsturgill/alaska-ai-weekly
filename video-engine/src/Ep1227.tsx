@@ -611,83 +611,235 @@ const S3: React.FC<SceneProps> = ({p}) => {
 };
 
 // ================================================================== S4 the fold
-// A steel tape case slams onto the bench's zero, the tape pays out UNDER left and OVER right, folds so both land on one
-// mark under two stacked grade tags (NMAE), snaps open into a cobalt minus-to-plus line, a two-pan scale rolls in,
-// HOW FAR OFF flips to WHICH WAY and Clicky's needle twitches further toward UNDER.
-const TAPE = {x: 540, y: 980, reach: 380};
-const GradeTag: React.FC<{x: number; y: number; text: string; rot?: number}> = ({x, y, text, rot = 0}) => (
-  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+// The film's mechanism, filling the frame. A double steel tape case slams onto the bench's zero, the blades pay out
+// UNDER left and OVER right across the whole bench, then the UNDER blade swings up and over and lands flat on the OVER
+// blade so UNDER 3 and OVER 3 sit on one mark, two NMAE grade tags drop onto that mark and it holds. On "So they added"
+// it snaps open into a cobalt minus-to-plus line, a big two-pan scale rolls in, NMNE and NMANE land on "two scores",
+// HOW FAR OFF flips to WHICH WAY and Clicky's needle twitches further toward UNDER. Lamp-lit bench with real objects.
+const TAPE = {x: 540, y: 820, reach: 490, hw: 90, h: 80, mark: 390};
+const GradeTag: React.FC<{x: number; y: number; text: string; rot?: number; s?: number}> = ({x, y, text, rot = 0, s = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <ContactShadow cx={0} cy={36} rx={70} ry={8} opacity={0.4} blur={4} />
-    <path d="M-70,-30 L50,-30 L74,0 L50,30 L-70,30 Z" fill={C.nickel} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    <circle cx={46} cy={0} r={7} fill={C.bone} stroke={INK} strokeWidth={3} />
+    <path d="M-74,-30 L50,-30 L76,0 L50,30 L-74,30 Z" fill={C.nickel} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M-68,-24 L46,-24" stroke="#E4E9EB" strokeWidth={3} opacity={0.8} />
+    <circle cx={48} cy={0} r={7} fill={C.bone} stroke={INK} strokeWidth={3} />
     <text x={-14} y={11} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={30} fill={INK}>{text}</text>
   </g>
 );
+/** a point on a blade at distance d from the case centre. side -1 is the folding UNDER blade, th its fold angle 0..PI. */
+const bladePt = (d: number, side: number, th: number, lift: number): [number, number] => {
+  if (side > 0) return [TAPE.x + d, TAPE.y];
+  return [TAPE.x - d * Math.cos(th), TAPE.y - d * Math.sin(th) * 0.42 - lift];
+};
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const slam = ease(f, 0, 8);
   const out = easeIO(f, b(10), 16);
-  const fold = easeIO(f, b(11), 10);
-  const open = ease(f, b(12), 10);
-  const reach = TAPE.reach * (open > 0 ? open : out * (1 - fold));
-  const tag1 = ease(f, b(11) + 10, 8), tag2 = ease(f, b(11) + 24, 8);
-  const scaleIn = ease(f, b(12) + 6, 22);
+  const foldK = easeIO(f, b(11), 12);
+  const fold = Math.min(1, foldK + 0.04 * settle(f, b(11) + 12, 1, 3));
+  const open = f >= b(12) ? Math.min(1.08, ease(f, b(12), 9)) : 0;
+  const th = Math.PI * (open > 0 ? Math.max(0, 1 - open) : fold);
+  const lift = 20 * (open > 0 ? Math.max(0, 1 - open) : foldK);
+  const reach = TAPE.hw + (TAPE.reach - TAPE.hw) * out;
+  const cob = clamp01(open * 1.2);
+  const tag1 = ease(f, b(11) + 14, 8), tag2 = ease(f, b(11) + 26, 8);
+  const tagsOff = ease(f, b(12), 8);
+  const scaleIn = ease(f, b(12) + 6, 24);
+  const tTwo = Math.round((20.44 - 15.18) * 30);
   const flipT = clamp01((f - b(13)) / 10);
   const token = flipT < 0.5 ? 'HOW FAR OFF' : 'WHICH WAY';
-  const twitch = f >= b(13) ? -0.45 + settle(f, b(13), 0.12, 4) : -0.2;
-  const tabsAt = (sd: number) => TAPE.x + sd * reach;
-  return (
-    <Frame p={p} cam={{z: 1.02, fx: lerp(520, 600, easeIO(f, 0, 250)), fy: 960}} grade="bench_lamp" bg={C.bone} overlay={
+  const twitch = f >= b(13) ? -0.45 + settle(f, b(13), 0.14, 4) : f >= b(12) ? -0.25 - 0.05 * settle(f, b(12), 1, 4) : -0.12;
+  const tabsK = out * (1 - clamp01(open * 3));
+  const steel = (k: number) => (k > 0 ? C.cobalt : '#CDD2C6');
+  const truck = easeIO(f, 0, p.dur);
+  const ticks = Array.from({length: Math.floor((TAPE.reach - TAPE.hw) / 24) + 1}).map((_, i) => TAPE.hw + 12 + i * 24);
+  const Blade: React.FC<{side: number}> = ({side}) => {
+    const th2 = side < 0 ? th : 0, lf = side < 0 ? lift : 0;
+    const a = bladePt(TAPE.hw - 6, side, th2, lf), e = bladePt(reach, side, th2, lf);
+    const hh = TAPE.h / 2;
+    const face = cob > 0.01 ? C.cobalt : '#D9DDD2';
+    return (
       <g>
-        <Plate text="NMAE · OVER AND UNDER COUNTED THE SAME" displayLines={['NMAE', 'OVER AND UNDER COUNTED THE SAME']} y={560} size={40} p={ease(f, b(11) + 6, 8) * (1 - ease(f, b(12), 6))} />
-        <Plate text="NEW METRICS · NMNE · NMANE" y={540} size={44} p={ease(f, b(12) + 4, 8) * (1 - ease(f, b(13), 6))} />
-        <Plate text="HOW FAR OFF · WHICH WAY" displayLines={['HOW FAR OFF', 'WHICH WAY']} y={540} size={44} tone="dir" p={ease(f, b(13) + 4, 8)} />
-      </g>}>
-      {/* the bone bench, ruled grid, warm lamp pool from upper right */}
-      <rect x={-400} y={-400} width={1880} height={2720} fill={C.bone} /> {/* caption-band-ok */}
-      {Array.from({length: 30}).map((_, i) => <line key={i} x1={-400} y1={i * 80} x2={1480} y2={i * 80} stroke={C.grid} strokeWidth={2} opacity={0.5} />)}
-      {Array.from({length: 22}).map((_, i) => <line key={`v${i}`} x1={i * 80 - 300} y1={-400} x2={i * 80 - 300} y2={2400} stroke={C.grid} strokeWidth={2} opacity={0.35} />)}
-      <ellipse cx={820} cy={700} rx={700} ry={520} fill={C.lamp} opacity={0.35} />
-      {/* zero mark */}
-      <line x1={TAPE.x} y1={TAPE.y - 70} x2={TAPE.x} y2={TAPE.y + 70} stroke={INK} strokeWidth={4} strokeDasharray="10 8" />
-      {/* the open tape: cobalt minus-to-plus line once it snaps open */}
-      {open > 0.01 && <g>
-        <rect x={TAPE.x - reach} y={TAPE.y - 9} width={reach * 2} height={18} fill={C.cobalt} stroke={C.cobaltD} strokeWidth={3} />
-        <text x={TAPE.x - reach - 30} y={TAPE.y + 16} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={52} fill={C.cobaltD}>-</text>
-        <text x={TAPE.x + reach + 30} y={TAPE.y + 18} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={52} fill={C.cobaltD}>+</text>
-      </g>}
-      {open <= 0.01 && reach > 4 && <g>
-        <ContactShadow cx={TAPE.x} cy={TAPE.y + 24} rx={reach} ry={6} opacity={0.3} blur={4} />
-        <rect x={TAPE.x - reach} y={TAPE.y - 12} width={reach * 2} height={24} fill="#C9CDBF" stroke={INK} strokeWidth={3} />
-        {Array.from({length: Math.floor(reach / 16)}).map((_, i) => [-1, 1].map((sd) => <line key={`${i}${sd}`} x1={TAPE.x + sd * i * 16} y1={TAPE.y - 12} x2={TAPE.x + sd * i * 16} y2={TAPE.y - 12 + (i % 5 === 4 ? 14 : 8)} stroke={INK} strokeWidth={2} />))}
-      </g>}
-      {/* UNDER and OVER tabs ride the blade ends; on the fold both land on the one mark */}
-      {out > 0.05 && open <= 0.01 && [-1, 1].map((sd) => (
-        <g key={sd} transform={`translate(${tabsAt(sd)} ${TAPE.y - 54})`}>
-          <rect x={-62} y={-24} width={124} height={44} rx={6} fill={C.bone} stroke={INK} strokeWidth={4} />
-          <text x={0} y={10} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={30} fill={INK}>{sd < 0 ? 'UNDER' : 'OVER'}</text>
-        </g>
-      ))}
-      {/* the nickel tape case at zero */}
-      <g transform={`translate(${TAPE.x} ${TAPE.y - 200 * (1 - slam)}) scale(${1 + 0.12 * settle(f, 8, 1, 3)} ${1 - 0.12 * settle(f, 8, 1, 3)})`}>
-        <ContactShadow cx={0} cy={70} rx={80} ry={10} opacity={0.45} blur={4} />
-        <rect x={-70} y={-64} width={140} height={128} rx={26} fill={C.nickel} stroke={INK} strokeWidth={6} />
-        <circle r={34} fill="#C3CAD0" stroke={INK} strokeWidth={4} />
-        <circle r={10} fill={INK} />
-        <RimLight d="M-60,-40 a30,30 0 0 1 30,-20" w={4} />
+        {side > 0 || th2 < 0.2 ? <ContactShadow cx={(a[0] + e[0]) / 2} cy={TAPE.y + hh + 6} rx={Math.abs(e[0] - a[0]) / 2} ry={7} opacity={0.35} blur={4} /> : null}
+        <path d={`M${a[0]},${a[1] - hh} L${e[0]},${e[1] - hh} L${e[0]},${e[1] + hh} L${a[0]},${a[1] + hh} Z`} fill={face} stroke={cob > 0.01 ? C.cobaltD : INK} strokeWidth={4} strokeLinejoin="round" />
+        <path d={`M${a[0]},${a[1] - hh + 6} L${e[0]},${e[1] - hh + 6}`} stroke="#FFFFFF" strokeWidth={3} opacity={0.6} />
+        {cob < 0.5 && ticks.filter((d) => d < reach - 4).map((d) => {
+          const q = bladePt(d, side, th2, lf);
+          const n = Math.round((d - TAPE.hw) / 24);
+          const major = n % 5 === 0 && n > 0;
+          return <line key={d} x1={q[0]} y1={q[1] - hh} x2={q[0]} y2={q[1] - hh + (major ? 26 : 14)} stroke={INK} strokeWidth={major ? 3.5 : 2} />;
+        })}
+        {cob < 0.5 && [1, 2, 3].map((k) => {
+          const d = TAPE.hw + k * 100;
+          if (d > reach - 20) return null;
+          const q = bladePt(d, side, th2, lf);
+          return <text key={k} x={q[0]} y={q[1] + 30} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={36} fill={INK}>{k}</text>;
+        })}
+        {/* the end hook */}
+        <rect x={e[0] - (side > 0 ? 0 : 12) * (th2 > Math.PI / 2 ? -1 : 1)} y={e[1] - hh - 8} width={12} height={TAPE.h + 16} rx={3} fill={face === C.cobalt ? C.cobaltD : C.brass} stroke={INK} strokeWidth={3} />
       </g>
-      {tag1 > 0.01 && <GradeTag x={TAPE.x} y={TAPE.y - 140 - 120 * (1 - tag1)} text="NMAE" rot={-4} />}
-      {tag2 > 0.01 && <GradeTag x={TAPE.x} y={TAPE.y - 146 - 120 * (1 - tag2)} text="NMAE" rot={-4 + 2 * settle(f, b(11) + 32, 1, 4)} />}
-      {/* the two-pan scale rolls in, UNDER left, OVER right */}
-      {scaleIn > 0.01 && <ScalePans x={lerp(1300, 800, scaleIn)} y={1290} s={0.62} tilt={0.1 * Math.sin(f / 13)} f={f} labels={['UNDER', 'OVER']} />}
-      {/* the token flips edge-on over the scale */}
-      {f >= b(13) - 2 && <g transform={`translate(800 ${800}) scale(${Math.abs(Math.cos(flipT * Math.PI))} 1)`}>
-        <rect x={-150} y={-40} width={300} height={80} rx={40} fill={C.bone} stroke={INK} strokeWidth={5} />
-        <text x={0} y={13} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={36} fill={flipT < 0.5 ? INK : C.cobaltD}>{token}</text>
+    );
+  };
+  // the tab on each blade at its mark: UNDER above the folding blade, OVER below the fixed one
+  const tabD = Math.min(TAPE.mark, reach - 20);
+  const underAt = bladePt(tabD, -1, th, lift), overAt = bladePt(tabD, 1, 0, 0);
+  const folded = fold > 0.98 && open <= 0;
+  return (
+    <Frame3D p={p} cam={{x: lerp(-18, 18, truck), z: 70 * truck}} grade="bench_lamp" bg={C.bone} overlay={
+      <g>
+        <Plate text="NMAE · OVER AND UNDER COUNTED THE SAME" displayLines={['NMAE', 'OVER AND UNDER COUNTED THE SAME']} y={500} size={40} p={ease(f, b(11) + 12, 8) * (1 - ease(f, b(12), 6))} />
+        <Plate text="NEW METRICS · NMNE · NMANE" displayLines={['NEW METRICS', 'NMNE · NMANE']} y={500} size={46} p={ease(f, tTwo, 8) * (1 - ease(f, b(13), 6))} />
+        <Plate text="HOW FAR OFF · WHICH WAY" displayLines={['HOW FAR OFF', 'WHICH WAY']} y={500} size={46} tone="dir" p={ease(f, b(13) + 4, 8)} />
       </g>}
-      <Clicky f={f} x={240} y={1170} s={1.9} cues={[b(9) + 4, b(10), b(12), b(13)]} toward={[1, 1, 1, 1]}
-        mood={f >= b(12) ? 'sweat' : 'grin'} count="0416" needle={twitch} eyeDir={0.6} />
-    </Frame>
+      layers={[
+        {z: 60, node: (
+          <g>
+            <defs>
+              <radialGradient id="s4pool" cx="0.66" cy="0.42" r="0.62">
+                <stop offset="0" stopColor="#FFF1D6" /><stop offset="0.45" stopColor={C.bone} /><stop offset="1" stopColor="#BFB29A" />
+              </radialGradient>
+            </defs>
+            <rect x={-700} y={-700} width={2480} height={3320} fill="url(#s4pool)" />
+            {Array.from({length: 40}).map((_, i) => <line key={i} x1={-700} y1={-400 + i * 80} x2={1780} y2={-400 + i * 80} stroke={C.grid} strokeWidth={2} opacity={0.45} />)}
+            {Array.from({length: 32}).map((_, i) => <line key={`v${i}`} x1={-700 + i * 80} y1={-700} x2={-700 + i * 80} y2={2620} stroke={C.grid} strokeWidth={2} opacity={0.3} />)}
+            {/* the bench's own wear: a coffee ring, an old pencil line */}
+            <circle cx={880} cy={1520} r={70} fill="none" stroke="#B9A988" strokeWidth={6} opacity={0.35} />
+            <path d="M80,1420 L420,1460" stroke="#8C8272" strokeWidth={2} opacity={0.4} />
+          </g>)},
+        {z: 0, node: (
+          <g>
+            {/* zero mark under the case and the mark where the fold lands */}
+            <line x1={TAPE.x} y1={TAPE.y - 120} x2={TAPE.x} y2={TAPE.y + 120} stroke={INK} strokeWidth={4} strokeDasharray="10 8" />
+            {folded && <line x1={overAt[0]} y1={TAPE.y - 150} x2={overAt[0]} y2={TAPE.y + 110} stroke={C.brassD} strokeWidth={5} strokeDasharray="12 6" opacity={ease(f, b(11) + 12, 6)} />}
+            {/* the field ledger, pencil and loupe on the bench (top), screws and a sockeye scale card (bottom) */}
+            <g transform="translate(150 300) rotate(-8)">
+              <ContactShadow cx={10} cy={130} rx={170} ry={14} opacity={0.35} blur={8} />
+              <rect x={-160} y={-110} width={320} height={230} rx={8} fill="#6F7F5A" stroke={INK} strokeWidth={5} />
+              <rect x={-150} y={-100} width={300} height={210} rx={6} fill={C.kelp} stroke={INK} strokeWidth={2} />
+              <rect x={-60} y={-40} width={140} height={60} rx={4} fill={C.bone} stroke={INK} strokeWidth={3} />
+              <line x1={-40} y1={-20} x2={60} y2={-20} stroke={INK} strokeWidth={3} opacity={0.5} />
+              <line x1={-40} y1={0} x2={40} y2={0} stroke={INK} strokeWidth={3} opacity={0.5} />
+              <rect x={-160} y={-110} width={22} height={230} fill="#55613F" stroke={INK} strokeWidth={3} />
+            </g>
+            <g transform="translate(560 250) rotate(14)">
+              <rect x={-160} y={-11} width={300} height={22} rx={4} fill={C.brassL} stroke={INK} strokeWidth={4} />
+              <path d="M140,-11 L182,0 L140,11 Z" fill={C.boneD} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+              <path d="M170,-3 L182,0 L170,3 Z" fill={INK} />
+              <rect x={-176} y={-11} width={20} height={22} rx={3} fill={C.nickel} stroke={INK} strokeWidth={3} />
+            </g>
+            <g transform="translate(940 1510)">
+              <ContactShadow cx={0} cy={64} rx={80} ry={10} opacity={0.35} />
+              <circle r={58} fill="#C9D6DA" stroke={C.brassD} strokeWidth={12} opacity={0.9} />
+              <circle r={58} fill="none" stroke={INK} strokeWidth={4} />
+              <path d="M-30,-30 a42,42 0 0 1 30,-14" stroke="#fff" strokeWidth={5} fill="none" opacity={0.7} />
+              <rect x={40} y={36} width={26} height={80} rx={8} fill={C.brassD} stroke={INK} strokeWidth={4} transform="rotate(-40)" />
+            </g>
+            {[[180, 1520], [240, 1560], [300, 1500]].map(([sx, sy], i) => (
+              <g key={i} transform={`translate(${sx} ${sy}) rotate(${i * 50})`}>
+                <circle r={13} fill={C.nickel} stroke={INK} strokeWidth={3} />
+                <line x1={-8} y1={0} x2={8} y2={0} stroke={INK} strokeWidth={3} />
+              </g>
+            ))}
+            {/* the fixed OVER blade, then the case, then the folding UNDER blade over everything once it rises */}
+            {reach > TAPE.hw + 2 && <Blade side={1} />}
+            {tabsK > 0.05 && (
+              <g transform={`translate(${overAt[0] - 8} ${overAt[1] + TAPE.h / 2 + 34})`} opacity={Math.min(1, tabsK * 2)}>
+                <rect x={-84} y={-30} width={168} height={58} rx={6} fill={C.bone} stroke={INK} strokeWidth={4} />
+                <path d="M0,-30 L0,-44" stroke={INK} strokeWidth={4} />
+                <text x={0} y={14} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={40} fill={INK}>OVER</text>
+              </g>
+            )}
+            <g transform={`translate(${TAPE.x} ${TAPE.y - 260 * (1 - slam)}) scale(${1 + 0.1 * settle(f, 8, 1, 3)} ${1 - 0.1 * settle(f, 8, 1, 3)})`}>
+              <ContactShadow cx={0} cy={96} rx={120} ry={14} opacity={0.5} blur={6} />
+              <rect x={-112} y={-92} width={224} height={184} rx={40} fill={cob > 0.5 ? '#8E9BB8' : C.nickel} stroke={INK} strokeWidth={7} />
+              <rect x={-98} y={-80} width={196} height={20} rx={8} fill="#D6DCE0" opacity={0.7} />
+              <circle r={52} fill="#C3CAD0" stroke={INK} strokeWidth={5} />
+              <circle r={52} fill="none" stroke="#E8EDEF" strokeWidth={3} opacity={0.7} transform="scale(0.85)" />
+              <circle r={14} fill={INK} />
+              <text x={0} y={80} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={30} fill={INK}>0</text>
+              <RimLight d="M-96,-60 a50,50 0 0 1 50,-28" w={5} />
+            </g>
+            {reach > TAPE.hw + 2 && <Blade side={-1} />}
+            {tabsK > 0.05 && (
+              <g transform={`translate(${underAt[0]} ${underAt[1] - TAPE.h / 2 - 34})`} opacity={Math.min(1, tabsK * 2)}>
+                <rect x={-96} y={-30} width={192} height={58} rx={6} fill={C.bone} stroke={INK} strokeWidth={4} />
+                <path d="M0,28 L0,40" stroke={INK} strokeWidth={4} />
+                <text x={0} y={14} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={40} fill={INK}>UNDER</text>
+              </g>
+            )}
+            {/* once open: the minus-to-plus line reads in cobalt */}
+            {cob > 0.05 && (
+              <g opacity={clamp01(cob)}>
+                <text x={TAPE.x - TAPE.reach + 40} y={TAPE.y + 20} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone}>-</text>
+                <text x={TAPE.x + TAPE.reach - 40} y={TAPE.y + 22} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone}>+</text>
+                {[-3, -2, -1, 1, 2, 3].map((k) => (
+                  <g key={k}>
+                    <line x1={TAPE.x + k * 120} y1={TAPE.y - 32} x2={TAPE.x + k * 120} y2={TAPE.y - 8} stroke={C.bone} strokeWidth={4} />
+                    <text x={TAPE.x + k * 120} y={TAPE.y + 24} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={30} fill={C.bone}>{k > 0 ? `+${k}` : `${k}`}</text>
+                  </g>
+                ))}
+                <text x={TAPE.x - 300} y={TAPE.y + 84} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={C.cobaltD}>UNDER</text>
+                <text x={TAPE.x + 300} y={TAPE.y + 84} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={C.cobaltD}>OVER</text>
+              </g>
+            )}
+            {/* two identical NMAE tags drop onto the one mark, held long enough to read */}
+            {tag1 > 0.01 && tagsOff < 0.99 && <GradeTag x={overAt[0] - 14} y={652 - 160 * (1 - tag1) - 300 * tagsOff} s={1.35} text="NMAE" rot={-4} />}
+            {tag2 > 0.01 && tagsOff < 0.99 && <GradeTag x={overAt[0] - 11} y={642 - 160 * (1 - tag2) - 300 * tagsOff} s={1.35} text="NMAE" rot={-3 + 2 * settle(f, b(11) + 34, 1, 4)} />}
+            {/* the big two-pan scale rolls in, UNDER left and OVER right, its tags sized to read */}
+            {scaleIn > 0.01 && (() => {
+              const sx = lerp(1500, 690, scaleIn), sy = 1290, ss = 0.78;
+              const tilt = 0.12 * Math.sin(f / 13) - 0.1 * settle(f, b(12) + 30, 1, 6);
+              const ang = (tilt * 16 * Math.PI) / 180;
+              const L = {x: sx - 270 * Math.cos(ang) * ss, y: sy + (-330 + 270 * Math.sin(ang)) * ss};
+              const R = {x: sx + 270 * Math.cos(ang) * ss, y: sy + (-330 - 270 * Math.sin(ang)) * ss};
+              return (
+                <g>
+                  <ScalePans x={sx} y={sy} s={ss} tilt={tilt} f={f} />
+                  {[[L, 'UNDER'], [R, 'OVER']].map(([q, lab], i) => {
+                    const pt = q as {x: number; y: number};
+                    return (
+                      <g key={i} transform={`translate(${pt.x} ${pt.y + 214})`}>
+                        <rect x={-92} y={-26} width={184} height={52} rx={6} fill={C.bone} stroke={INK} strokeWidth={4} />
+                        <text x={0} y={12} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={34} fill={INK}>{lab as string}</text>
+                      </g>
+                    );
+                  })}
+                </g>
+              );
+            })()}
+            {/* the token flips edge-on over the scale */}
+            {f >= b(13) - 2 && (
+              <g transform={`translate(690 ${975 - 30 * Math.sin(flipT * Math.PI)}) scale(${Math.max(0.04, Math.abs(Math.cos(flipT * Math.PI)))} 1)`}>
+                <ContactShadow cx={0} cy={56} rx={180} ry={10} opacity={0.3} />
+                <rect x={-210} y={-44} width={420} height={88} rx={44} fill={C.bone} stroke={flipT < 0.5 ? INK : C.cobaltD} strokeWidth={6} />
+                <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={46} fill={flipT < 0.5 ? INK : C.cobaltD}>{token}</text>
+              </g>
+            )}
+            <Clicky f={f} x={160} y={1160} s={1.7} cues={[b(9) + 4, b(10), b(11) + 12, b(12), b(13)]} toward={[1, 1, 1, 1, 1]}
+              mood={f >= b(12) ? 'sweat' : f >= b(11) + 12 ? 'beam' : 'grin'} count="0416" needle={twitch} eyeDir={f >= b(11) && f < b(12) ? 0.9 : 0.6} />
+          </g>)},
+        {z: -180, node: (
+          <g>
+            {/* the work lamp: brass arm from the top right, shade low over the bench */}
+            <path d="M1180,-200 L980,120 L860,250" stroke={INK} strokeWidth={22} fill="none" strokeLinejoin="round" />
+            <path d="M1180,-200 L980,120 L860,250" stroke={C.brass} strokeWidth={12} fill="none" strokeLinejoin="round" />
+            <circle cx={980} cy={120} r={16} fill={C.brassD} stroke={INK} strokeWidth={4} />
+            <g transform="translate(850 262) rotate(28)">
+              <path d="M-90,40 L-50,-40 L50,-40 L90,40 Z" fill={C.brass} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+              <path d="M-40,-34 L40,-34" stroke={C.brassL} strokeWidth={6} />
+              <ellipse cx={0} cy={42} rx={88} ry={14} fill="#FFF4D8" stroke={INK} strokeWidth={4} />
+            </g>
+          </g>)},
+        {z: -380, node: (
+          <g>
+            {/* a near steel rule, soft and out of focus, across the bottom corner */}
+            <defs><filter id="s4soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" /></filter></defs>
+            <g filter="url(#s4soft)" transform="translate(-60 1760) rotate(-9)">
+              <rect x={0} y={0} width={900} height={70} fill="#B9C0C4" stroke={INK} strokeWidth={5} />
+              {Array.from({length: 36}).map((_, i) => <line key={i} x1={20 + i * 24} y1={0} x2={20 + i * 24} y2={i % 5 === 0 ? 30 : 16} stroke={INK} strokeWidth={3} />)}
+            </g>
+          </g>)},
+      ]} />
   );
 };
 
