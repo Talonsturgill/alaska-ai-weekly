@@ -14,6 +14,7 @@ import {Salmon} from './lib/fauna';
 import {ScalePans} from './lib/fiber';
 import {Hand} from './lib/hand';
 import {plateSeq} from './lib/plateseq';
+import {HeldTravel} from './lib/heldidle';
 import {IDS} from './Ep1227Ids';
 import {Stage3D, Plane, PERSPECTIVE} from './lib/stage3d';
 import {COAST_BANDS, COAST_DEPTH, COAST_INTL, COAST_ADMIN, COAST_LAND, COAST_RIVERS, COAST_SITES, coastProject} from './Ep1227Coast';
@@ -587,7 +588,7 @@ const CoastChart: React.FC<{f: number; deal: (i: number) => number; lit?: number
       {TILES.map((t, i) => <RiverTile key={t.id} t={t} f={f} k={deal(i)} lit={t.ak ? lit : 0} from={stack} />)}
       {/* the Alaska pins: one brass pin on Nushagak, three set close on the Kenai, one KENAI label for the three */}
       {pins && ak.map((t, i) => <PinHead key={`p${t.id}`} x={t.pin[0]} y={t.pin[1]} k={pins(i)} r={t.id === 'nushagak' ? 13 : 10} />)}
-      <ChartLabel x={KP[0] + 22} y={KP[1] - 46} text="KENAI" k={kenaiK} anchor="start" />
+      <ChartLabel x={KP[0] + 34} y={KP[1] - 22} text="KENAI" k={kenaiK} anchor="start" />
       <ChartLabel x={30} y={COAST_SITES.nushagak[1] - 56} text="NUSHAGAK" k={nushK} anchor="start" />
       {TILES.map((t) => <TiltMarker key={`m${t.id}`} t={t} k={markers} f={f} />)}
       {TILES.filter((t) => t.label).map((t) => {
@@ -597,6 +598,26 @@ const CoastChart: React.FC<{f: number; deal: (i: number) => number; lit?: number
     </g>
   );
 };
+
+/** THE OPENING WHOOSH (S1 frame 0 and the S7 opening, so the loop frame stays the same): a big out-of-focus
+ *  sockeye in the NEAR plane streams through above the hook, with the run, left to right. At frame 0 it is just off
+ *  screen left, so S7's last frame (whoosh long gone) still matches S1's first. */
+const Whoosh: React.FC<{f: number; id: string}> = ({f, id}) => {
+  const x = -720 + 75 * f;
+  if (f < 0 || x > 1750) return null;
+  return (
+    <g opacity={0.9}>
+      <defs><filter id={`${id}wh`} x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation={6} /></filter></defs>
+      <g filter={`url(#${id}wh)`}><Sockeye x={x} y={250} s={3.4} f={f} swim={1.6} /></g>
+    </g>
+  );
+};
+/** Clicky with a travelling light pass masked to its own brass (held_plan's rig on the held hero) */
+const HeldClicky: React.FC<React.ComponentProps<typeof Clicky>> = (props) => (
+  <HeldTravel f={props.f} x={props.x - 75 * (props.s ?? CLICKY_S)} y={props.y - 160 * (props.s ?? CLICKY_S)} w={150 * (props.s ?? CLICKY_S)} h={215 * (props.s ?? CLICKY_S)} mode="sweep" seed={props.x}>
+    <Clicky {...props} />
+  </HeldTravel>
+);
 
 // ================================================================== S1 the one that slipped by
 // Clicky grins smugly on its ledge, its lens throwing a count window across the lane. Each sockeye swimming into the
@@ -624,7 +645,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const m = easeIO(f, 0, 148);
   const cam = {x: S1_END_CAM.x * m, y: S1_END_CAM.y * m, z: S1_END_CAM.z * m};
   return (
-    <UnderFrame p={p} cam={cam} far={<FarWater f={f} id="w1" />} near={<NearWater f={f} id="n1" />} overlay={
+    <UnderFrame p={p} cam={cam} far={<FarWater f={f} id="w1" />} near={<g><NearWater f={f} id="n1" /><Whoosh f={f} id="n1" /></g>} overlay={
       <g>
         <text x={540} y={500} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone} stroke={INK} strokeWidth={11} paintOrder="stroke">ONE FISH SLIPS</text>
         <text x={540} y={574} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={64} fill={C.bone} stroke={INK} strokeWidth={11} paintOrder="stroke">PAST THE CLICK</text>
@@ -634,7 +655,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
       {S1_FISH.map((x, i) => <Sockeye key={i} x={swimX(f, x.t, S1_V)} y={x.y} s={x.s ?? PAIR.s} f={f + i * 7} swim={x.swim ?? 1} wake={x.click}
         tag={tagAt(f, x.click ? Math.round(x.t - (NOSE - 40) / S1_V) : null)} />)}
       <PlusOnes f={f} clicks={clicks} />
-      <Clicky f={f} x={CK.x} y={CK.y} s={CK_S} cues={[48, b(3)]} toward={[1, 1]} mood={beam ? 'beam' : late ? 'flicker' : 'grin'}
+      <HeldClicky f={f} x={CK.x} y={CK.y} s={CK_S} cues={[48, b(3)]} toward={[1, 1]} mood={beam ? 'beam' : late ? 'flicker' : 'grin'}
         count={String(412 + n).padStart(4, '0')} needle={beam ? -0.24 + 0.03 * Math.sin(f / 9) : -0.08 + 0.03 * Math.sin(f / 9)} eyeDir={late ? 1 : 0.45}
         needleLen={0.6} brow={late ? 0.8 : beam ? -0.3 : -0.5} press={pressAt(f, clicks)} glow={0.6 + 0.4 * flash} />
     </UnderFrame>
@@ -721,7 +742,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
             <svg width={W} height={H} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
               <ContactShadow cx={S2_CK.x} cy={S2_CK.y + 100 * S2_CK.s * 0.62} rx={110 * hop} ry={14} opacity={0.35 * hop} blur={5} />
               <g transform={`translate(${ck.x} ${ck.y}) scale(${1 / squash} ${squash}) translate(${-ck.x} ${-ck.y})`}>
-                <Clicky f={f} x={ck.x} y={ck.y} s={ck.s} cues={[b(5) + 6, b(6)]} toward={[1, -1]} mood={lit > 0.5 ? 'beam' : 'look'}
+                <HeldClicky f={f} x={ck.x} y={ck.y} s={ck.s} cues={[b(5) + 6, b(6)]} toward={[1, -1]} mood={lit > 0.5 ? 'beam' : 'look'}
                   count="0416" needle={-0.2 + 0.05 * Math.sin(f / 8)} eyeDir={lit > 0.3 ? -0.8 : 0.5} brow={lit > 0.5 ? 0.3 : -0.3} />
               </g>
             </svg>
@@ -964,7 +985,9 @@ const S3: React.FC<SceneProps> = ({p}) => {
               <ellipse cx={0} cy={-60} rx={15} ry={6} fill={C.nickel} stroke={INK} strokeWidth={3} />
               <path d="M-20,-40 Q-24,-10 -22,16" stroke="#fff" strokeWidth={4} opacity={0.5} fill="none" />
             </g>
-            <KenaiBoat x={boat.x} y={boat.y} s={boat.s} f={f} tug={hit} />
+            <HeldTravel f={f} x={boat.x - 260 * boat.s} y={boat.y - 200 * boat.s} w={520 * boat.s} h={280 * boat.s} mode="shadow" seed={3}>
+              <KenaiBoat x={boat.x} y={boat.y} s={boat.s} f={f} tug={hit} />
+            </HeldTravel>
           </g>)},
         {z: 0, node: (
           <g transform="translate(0 70)">
@@ -1199,7 +1222,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
                 <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={46} fill={flipT < 0.5 ? INK : C.cobaltD}>{token}</text>
               </g>
             )}
-            <Clicky f={f} x={215} y={1160} s={1.7} cues={[b(9) + 4, b(10), b(11) + 12, b(12), b(13)]} toward={[1, 1, 1, 1, 1]}
+            <HeldClicky f={f} x={215} y={1160} s={1.7} cues={[b(9) + 4, b(10), b(11) + 12, b(12), b(13)]} toward={[1, 1, 1, 1, 1]}
               mood={f >= b(12) ? 'sweat' : f >= b(11) + 12 ? 'beam' : 'grin'} count="0416" needle={twitch} eyeDir={f >= b(11) && f < b(12) ? 0.9 : 0.6} />
           </g>)},
         {z: -180, node: (
@@ -1433,8 +1456,9 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const settleK = easeIO(f, b(18), 20);
   // "and a new one": the middle bubble drifts off centre and re-settles with a soft tap
   const tNew = Math.round((36.06 - 33.64) * 30);
-  const driftU = clamp01((f - tNew) / 30);
-  const midDrift = Math.sin(driftU * Math.PI) * 0.42 * (driftU < 1 ? 1 : 0) + (f >= tNew + 30 ? 0.05 * settle(f, tNew + 30, 1, 4) : 0);
+  // out in one move (monotonic through the beat's strip), a short hold, then back near centre with a soft tap
+  const driftU = clamp01((f - tNew) / 60);
+  const midDrift = 0.48 * easeIO(f, tNew, 36) * (1 - easeIO(f, tNew + 42, 22)) + (f >= tNew + 64 ? 0.05 * settle(f, tNew + 64, 1, 4) : 0);
   // the hand: in along the plunger axis, contact, then three thumb clicks on detents
   const tIn = b(19) - 4;
   const tContact = b(19) + 10;
@@ -1514,7 +1538,10 @@ const S6: React.FC<SceneProps> = ({p}) => {
                 <g key={i} transform={`translate(0 ${dy})`} opacity={Math.min(1, k * 1.5)}>
                   <ContactShadow cx={w.x + w.w / 2 + 50} cy={WIN_Y1 + 6} rx={w.w * 0.62} ry={12} opacity={0.7} />
                   {/* the glass river window */}
-                  <rect x={w.x} y={WIN_Y0} width={w.w} height={WIN_Y1 - WIN_Y0} rx={8} fill="url(#s6river)" stroke={INK} strokeWidth={6} />
+                  {/* a slow light pass travels across the glass, masked to it, so the windows are never a still */}
+                  <HeldTravel f={f} x={w.x} y={WIN_Y0} w={w.w} h={WIN_Y1 - WIN_Y0} rx={8} mode="sweep" seed={i + 1}>
+                    <rect x={w.x} y={WIN_Y0} width={w.w} height={WIN_Y1 - WIN_Y0} rx={8} fill="url(#s6river)" stroke={INK} strokeWidth={6} />
+                  </HeldTravel>
                   {[0, 1, 2, 3].map((j) => <path key={j} d={`M${w.x + 10},${WIN_Y0 + 110 + j * 58 + 5 * Math.sin(f / 10 + j + i)} q${w.w / 4},-9 ${w.w / 2 - 10},0 t${w.w / 2 - 10},0`} stroke={C.caustic} strokeWidth={3} fill="none" opacity={0.5} />)}
                   {Array.from({length: 7}).map((_, j) => {
                     const mx = w.x + w.w - ((f * (1.2 + (j % 3) * 0.5) + j * 61 + i * 40) % w.w);
@@ -1611,8 +1638,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
 const S7: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const arrive = Easing.out(Easing.cubic)(clamp01(f / 70));
-  const leadX = lerp(PAIR.leadX - 640, PAIR.leadX, arrive);
-  const draftX = lerp(PAIR.draftX - 560, PAIR.draftX, arrive);
+  const leadX = lerp(PAIR.leadX - 460, PAIR.leadX, arrive);
+  const draftX = lerp(PAIR.draftX - 400, PAIR.draftX, arrive);
   const ext = easeIO(f, b(21), 16);
   const grow = ease(f, b(21), 16);
   const look = f >= b(21) - 8;
@@ -1622,7 +1649,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const m = easeIO(f, 0, 135);
   const cam = {x: 0, y: 0, z: lerp(-120, 0, m)};
   return (
-    <UnderFrame p={p} cam={cam} sun={0.6 + 0.15 * ext} far={<FarWater f={f} id="w7" />} near={<NearWater f={f} id="n7" />} overlay={
+    <UnderFrame p={p} cam={cam} sun={0.6 + 0.15 * ext} far={<FarWater f={f} id="w7" />} near={<g><NearWater f={f} id="n7" /><Whoosh f={f} id="n7" /></g>} overlay={
       <g>
         <Plate text="WHICH WAY" y={510} size={62} tone="dir" p={ease(f, b(21) + 4, 8)} />
       </g>}>
@@ -1635,7 +1662,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
       {/* the drafter, ringed in cobalt as the needle finds it */}
       {grow > 0.02 && <ellipse cx={draftX + 10} cy={PAIR.draftY + 4} rx={200 * (0.8 + 0.2 * grow)} ry={70 * (0.8 + 0.2 * grow)} fill="none" stroke={C.cobaltL}
         strokeWidth={6} strokeDasharray="22 14" strokeDashoffset={-f * 2} opacity={0.85 * grow} />}
-      <Clicky f={f} x={CK.x} y={CK.y} s={CK_S} cues={[b(21)]} toward={[-1]} mood={look ? 'look' : 'grin'} count="0440"
+      <HeldClicky f={f} x={CK.x} y={CK.y} s={CK_S} cues={[b(21)]} toward={[-1]} mood={look ? 'look' : 'grin'} count="0440"
         needle={lerp(-0.08, aim, ext)} needleLen={lerp(0.6, 2.3, grow)} eyeDir={look ? -1 : 0.3} brow={look ? 0.7 : -0.5} glow={0.6} />
     </UnderFrame>
   );
