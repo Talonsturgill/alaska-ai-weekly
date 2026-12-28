@@ -5342,3 +5342,65 @@ dispatch_history:
     metaphor: the asking as a form lighting its own rows on the map and a signal line
       still being tested across the water, the product as a sealed box kept on the
       other side of a divider
+- date: '2026-12-27'
+  topic: CFC26, the Caltech Fish Counting 2026 sonar benchmark (arXiv 2610.22549,
+    NeurIPS poster December 11th), 11 sites with four in Alaska (three Kenai River,
+    one Nushagak), adds two direction scores (nMNE, nMANE) that show AI fish counts
+    leaning short in the main direction of the run where the usual nMAE hides it.
+    Same preprint as the 10-28 film, new angle (direction, not held-out rivers).
+  slug: which-way-it-leans
+  key_entities:
+  - CFC26
+  - Caltech Fish Counting
+  - sonar fish counting
+  - Kenai River
+  - Nushagak
+  - salmon sonar
+  - NeurIPS
+  - nMANE
+  - directional bias
+  - Alaska Department of Fish and Game
+  archetype: ''
+  palette: 'River ink navy #10202E, sunlit silt blue #4A6878, caustic #9DB9C4, saturated
+    sockeye crimson #C23B3B, warm tally brass #A8742F, bone #EFE7D8, nickel #A9B2B8,
+    verdant kelp olive #5E6B3A, direction cobalt #2E5FD0'
+  voice: Gemini Sulafat
+  stance: curious
+  angle: A sonar fish count can look fine on the usual error score and still lean
+    short, and CFC26, a public benchmark built partly on Kenai and Nushagak sonar,
+    adds two direction scores that catch the models undercounting fish moving with
+    the run.
+  hero: TallyCounter
+  cast:
+  - TallyCounter
+  - Salmon
+  - ScalePans
+  - Hand
+  - HeldTravel
+  - Stage3D
+  - EndCredits
+  - CaptionBar
+  composition:
+    pov: cross-section-cutaway
+    motion_vector: z-depth-pull
+    hero_treatment: single-object-hero
+    layout: stacked-layers
+    register: a cheerful sonar-lens brass clicker counting salmon under a summer river
+      while a bench tape and a two-pan scale find which way its count leans
+    palette: 'River ink navy #10202E, sunlit silt blue #4A6878, caustic #9DB9C4, saturated
+      sockeye crimson #C23B3B, warm tally brass #A8742F, bone #EFE7D8, nickel #A9B2B8,
+      verdant kelp olive #5E6B3A, direction cobalt #2E5FD0'
+    camera_strategy: a side-on underwater push on a fish lane, a page flip to a bench
+      and a crane down onto a coast chart of eleven tiles, a hard cut to an eye-level
+      daylight Kenai bank, a hard cut to a bench truck along a steel tape, the signature
+      pull-out from the fish lane to the whole coast chart, a hard cut to a dark lamp-raked
+      shelf of bubble levels, then the frame-one cutaway matched
+    light_story: a clear, bright arc. Clear sunlit summer water seen from below with
+      bright caustic shafts from upper left over a sunlit haze, a warm golden lamp-lit
+      bone bench where the lean shows, the underwater key dropping from 0.6 to 0.45
+      with flattened caustics at the rehook slam and recovering on the pull-out, and
+      one brighter sunlit shaft on the drafting fish in the button as Clicky turns
+      to look
+    metaphor: a count that leans one way as a cheerful clicker whose own needle leans
+      toward UNDER unnoticed, a folded tape that hides the sign of the error and a
+      two-pan scale that shows it

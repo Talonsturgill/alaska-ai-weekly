@@ -1,0 +1,116 @@
+{
+ "run_date": "2026-12-27",
+ "title": "Which Way It Leans",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "CFC26, a public sonar fish counting benchmark (arXiv 2610.22549, NeurIPS poster December 11th)",
+   "outlet": "arXiv (CFC26 paper)",
+   "credit": "ARXIV 2610.22549 \u00b7 CFC26 PAPER",
+   "url": "https://arxiv.org/html/2610.22549",
+   "also": [
+    "https://arxiv.org/abs/2610.22549"
+   ],
+   "claims": [
+    "b1",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b10",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b19",
+    "b25",
+    "b26",
+    "b27",
+    "b28",
+    "b29",
+    "b2",
+    "b3",
+    "b9"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s2",
+   "title": "CFC26 dataset and metric code (GitHub)",
+   "outlet": "GitHub, madivanhorn/CFC26",
+   "credit": "CFC26 CODE ON GITHUB",
+   "url": "https://github.com/madivanhorn/CFC26",
+   "also": [],
+   "claims": [
+    "b11"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s3",
+   "title": "NeurIPS 2026 poster listing for CFC26",
+   "outlet": "NeurIPS",
+   "credit": "NEURIPS 2026 POSTER",
+   "url": "https://neurips.cc/virtual/2026/poster/139843",
+   "also": [],
+   "claims": [
+    "b18"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s4",
+   "title": "Kenai River sonar site page",
+   "outlet": "Alaska Department of Fish and Game",
+   "credit": "ALASKA DEPT OF FISH AND GAME",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=sonar.site&site=3",
+   "also": [],
+   "claims": [
+    "b20"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s5",
+   "title": "Other ADF&G sonar site pages (site 17, site 8 Nushagak)",
+   "outlet": "Alaska Department of Fish and Game",
+   "credit": "ALASKA DEPT OF FISH AND GAME",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=sonar.site&site=17",
+   "also": [
+    "https://www.adfg.alaska.gov/index.cfm?adfg=sonar.site&site=8"
+   ],
+   "claims": [
+    "b21",
+    "b22"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s6",
+   "title": "ADF&G emergency order, Nushagak king salmon, 2026",
+   "outlet": "Alaska Department of Fish and Game",
+   "credit": "ALASKA DEPT OF FISH AND GAME",
+   "url": "https://www.adfg.alaska.gov/Static-sf/EONR/PDFs/2026/R2/EO%20Nushagak%20Kings%20CR.pdf",
+   "also": [],
+   "claims": [
+    "b23"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s7",
+   "title": "ADF&G Kenai king salmon FAQ (January 28th, 2014, background)",
+   "outlet": "Alaska Department of Fish and Game",
+   "credit": "ALASKA DEPT OF FISH AND GAME",
+   "url": "https://www.adfg.alaska.gov/static/fishing/pdfs/kenai_king_salmon_faqs_01282014.pdf",
+   "also": [],
+   "claims": [
+    "b24"
+   ],
+   "used_in_film": false
+  }
+ ]
+}

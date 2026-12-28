@@ -1,0 +1,72 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "An AI fish count can lean one way and look right.",
+      "claims": [
+        "b26"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "Researchers tested that on eleven sonar sites, four on Alaska's Kenai and Nushagak.",
+      "claims": [
+        "b1",
+        "b11"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "Alaska Fish and Game says Kenai sonar helps set fishing limits.",
+      "claims": [
+        "b20"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "The old score, en em ay ee, treats overcounts and undercounts alike.",
+      "claims": [
+        "b26"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "So they added two scores showing which way counts drift.",
+      "claims": [
+        "b11"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.",
+      "claims": [
+        "b9",
+        "b10"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "Kenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction.",
+      "claims": [
+        "b8",
+        "b14"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "When a count looks right, ask which way.",
+      "claims": [
+        "b11"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "en em ay ee": "nMAE"
+  },
+  "caption_quotes": [],
+  "pronunciation": {
+    "Nushagak": "NOO-shuh-gak",
+    "Kenai": "KEE-nye"
+  },
+  "caption_split_after": []
+}

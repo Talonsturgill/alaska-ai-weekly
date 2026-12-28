@@ -1,0 +1,106 @@
+{
+    "run_date": "2026-12-27",
+    "window_days": 10,
+    "bills_json": {
+        "url": "https://alaskaaihq.com/bills.json",
+        "last_success": "2026-12-27T23:48:45Z",
+        "moved": 0,
+        "note": "empty moved list, a normal quiet day"
+    },
+    "rungs": [
+        {
+            "rung": "in_window_sweep",
+            "attempted": true,
+            "candidates_found": 7,
+            "note": "researchers r1, r3, r4 across 2026-12-13 to 2026-12-27; beat 2 stopped by a model safeguard, not redone"
+        },
+        {
+            "rung": "widened_window",
+            "attempted": true,
+            "candidates_found": 2,
+            "note": "backups validated by validator 2"
+        }
+    ],
+    "candidates": [
+        {
+            "headline": "Fairbanks borough sets a January 14th hearing on Ordinance 2026-42, pausing permits for large data centers, with Air Force AI data center parcels at Eielson",
+            "rung": "in_window_sweep",
+            "date": "2026-12-22",
+            "source": "https://alaska.news/c/alaska-news/fairbanks-borough-could-stop-permitting-large-data-centers-as-soon-as-mid-january",
+            "verdict": "dropped",
+            "why": "UNLOCKED by the main session (final): dedupe REPEAT of the 2026-12-08 Petersburg data center moratorium film (both carry the distinctive entity 'data center moratorium', 19 days apart, same story to a viewer), and its only AI link is one lightly verified outlet. Claims moved to claims_backups.json."
+        },
+        {
+            "headline": "CLEAR biometric ID lanes open at Anchorage airport",
+            "rung": "in_window_sweep",
+            "date": "2026-12-21",
+            "verdict": "dropped",
+            "why": "story_guard REPEAT 12-24"
+        },
+        {
+            "headline": "Anchorage School Board committee holds draft AI policy",
+            "rung": "in_window_sweep",
+            "date": "2026-12-17",
+            "verdict": "dropped",
+            "why": "REPEAT of the 12-25 Fairbanks school AI policy film"
+        },
+        {
+            "headline": "SEAPA declines hydropower sale to Petersburg data center developer",
+            "rung": "in_window_sweep",
+            "date": "2026-12-21",
+            "verdict": "dropped",
+            "why": "follow-up on the 12-08 Petersburg film, no new AI step"
+        },
+        {
+            "headline": "Tanana Chiefs Conference $1.7 million Year 2 rural health award, AI scribe",
+            "rung": "in_window_sweep",
+            "date": "2026-12-24",
+            "verdict": "dropped",
+            "why": "same RHTP program as 12-22 and 12-26 films"
+        },
+        {
+            "headline": "Fairbanks op-ed asks for a standing state AI body",
+            "rung": "in_window_sweep",
+            "date": "2026-12-21",
+            "verdict": "held",
+            "why": "opinion piece, thinner than the lead"
+        },
+        {
+            "headline": "LiDAR drone and satellite images retrace the 1898 Chena River prospecting corridor",
+            "rung": "in_window_sweep",
+            "date": "2026-12-17",
+            "verdict": "dropped",
+            "why": "no ML"
+        },
+        {
+            "headline": "CFC26 sonar fish counting benchmark, 4 of 11 sites in Alaska (NeurIPS December 11th)",
+            "rung": "widened_window",
+            "date": "2026-12-11",
+            "source": "https://arxiv.org/abs/2610.22549",
+            "verdict": "LOCKED",
+            "why": "SAFE-WITH-LABELS (validator 2, factcheck/v2.json backups[1], 19 claims), real Alaska tie (Kenai x3, Nushagak x1 of 11 sites), genuine ML angle. Found at rung widened_window (NeurIPS poster December 11th, arXiv v1 October 15th, outside the 10 day window, new to this audience). dedupe FRESH, story_guard clear. Never framed as this week's news. Distinct from the 12-05 caribou counter film (different species, sensor, rivers and finding)."
+        },
+        {
+            "headline": "ML maps of toxic elements in Alaska red squirrels",
+            "rung": "widened_window",
+            "date": "2026-12-02",
+            "verdict": "dropped",
+            "why": "validator 2 UNSAFE, paper unreachable"
+        }
+    ],
+    "dedupe": {
+        "check": "FRESH",
+        "entities": "CFC26,Caltech Fish Counting,sonar fish counting,Kenai River,Nushagak,salmon sonar,NeurIPS",
+        "story_guard": "clear, nothing in the last 7 days tells this story",
+        "prior_lock": "FNSB Ordinance 2026-42 was DUP vs 2026-12-08 Petersburg; main session decision final, dropped as a repeat.",
+        "decision": "CFC26 is a distinct subject. Lead with the Kenai and Nushagak sonar."
+    },
+    "locked_story": {
+        "headline": "CFC26, a Caltech and MIT sonar fish counting benchmark, puts 4 of its 11 sites in Alaska (three on the Kenai, one on the Nushagak) and finds a hidden upstream versus downstream bias in AI counts",
+        "found_at_rung": "widened_window",
+        "date": "2026-12-11",
+        "source": "https://arxiv.org/abs/2610.22549",
+        "stance_hint": "open, earned in the angle room; recent stances skew curious, so rotate register if the facts allow",
+        "claims": "out/dispatch/claims.json (from factcheck/v2.json backups[1])"
+    }
+}

@@ -1,0 +1,11 @@
+{
+ "ship": true,
+ "findings": [
+  {
+   "line": "Fish and Game says managers rely heavily on its Kenai River Mile 19 sonar to judge when the sockeye run arrives, how big it is and how much fishing to allow.",
+   "claim": "b20",
+   "problem": "Adjacency risk under honesty rule 3. This line comes straight after 'Three of its Alaska sites sit on the Kenai', so a reader can take the Mile 19 sonar to be the benchmark's Kenai site, or think the CFC26 clips came from that ADF&G count. The film's Kenai pins carry no river mile. It isn't a break as written, since the attribution and the separate paragraph hold. Adding 'own' makes the agency's sonar plainly separate from the test at no cost. Comma count stays at 1, with no colon or dash.",
+   "fix": "Fish and Game says managers rely heavily on its own Kenai River Mile 19 sonar to judge when the sockeye run arrives, how big it is and how much fishing to allow."
+  }
+ ]
+}

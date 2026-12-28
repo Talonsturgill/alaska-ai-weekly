@@ -1,0 +1,81 @@
+{
+ "thesis": "A sonar fish count can look fine on the usual error score and still lean short, and CFC26, a public benchmark built partly on Kenai and Nushagak sonar, adds two direction scores that catch the models undercounting fish moving with the run.",
+ "falsifiability": "False if the setup with the best total error (nMAE) were also the least directionally biased at every site, so the direction scores told a counter nothing nMAE did not. The paper contradicts it: at Chemainus, British Columbia, the best nMAE (0.39) came with the worst directional error (nMANE -1.0) (b25, Section 5, Fig. 4), and Section 3.1.2 says nMAE treats over and under counting the same, which can obscure bias (b26). Analysts searched Tables 1 to 8, Appendices A.1 to A.6 and the references. Also false, as a framing, if the paper showed an agency running these models: Fish and Game appears only as ref 1, an internal review tool (b17).",
+ "one_point": "An AI fish count can lean one way without the usual score showing it, and a new benchmark built partly on Kenai and Nushagak sonar adds two scores that catch the lean.",
+ "proof_fact": "b10",
+ "supporting_facts": [
+  "b1, the Alaska tie and the hook number. Four of the 11 sonar sites are in Alaska, three on the Kenai and one on the Nushagak. Must ship.",
+  "b26 with b11, the mechanism. The old score nMAE treats overcounting and undercounting the same, which can hide bias, so the team added nMNE and nMANE to track drift in one direction.",
+  "b10 with b9, the proof. The models tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California. b9 and b10 ship together, and 'worst in British Columbia and California' is said in the same breath as the undercount so the lean is never heard as a Kenai finding."
+ ],
+ "stake": "Why a lean matters, at most ONE beat, before the paper's results and set off by a clear transition: b23 (on June 25th Fish and Game barred keeping king salmon in the Nushagak sport fishery after its Portage Creek sonar counted about 6,240 kings through June 24th, far short of the goal) or b20 (managers rely heavily on Kenai RM 19 sonar for run size and how much fishing to allow). Attributed on screen to ADF&G. NEVER say or imply the CFC26 footage or models came from, were used for, or touched these counts, and never say any agency uses CFC26. Sport fishery only, never 'all fishing closed', 'about' required.",
+ "credit_up_front": "Credit the paper for building a public test (dataset and code open, b19) that asks a counter which way it is wrong, and credit the Alaska sites for being in it. Never credit it with fixing, deploying or improving any Alaska count.",
+ "fair_counterpoint": "For Alaska this is a check, not an alarm. The worst bias turned up in British Columbia and California, the Kenai sites were the most stable across both scores (b8), which is stability and not zero error, and the work is a benchmark, not a counter in use, with counting still mostly done by hand and automated methods needing significant correction by people (b13, b14).",
+ "valence": "curious",
+ "valence_defense": "No Alaska count is shown wrong and nothing is deployed, so doom isn't earned. A checking tool isn't yet a win for anyone's season, so celebration isn't earned either. Curious is the honest register, a sharp question (which way is it wrong?) answered with a real mechanism. All three cross-challengers voted the mechanism angle with b10 as proof and curious valence. Recent stances skew curious, which the scorer weighs, but the facts set the valence.",
+ "who_it_serves": "People who build and evaluate automated sonar counters, and Alaskans who live by in-season counts on the Kenai and in Bristol Bay (commercial, sport, personal use and subsistence fishers) weighing what such tools would need to prove. No group is named on screen as a voice.",
+ "peg": "Presented as a NeurIPS poster on December 11th (b18), arXiv v1 October 15th. Never say it is this week's news.",
+ "opener": "Four of the 11 sonar sites in a new AI fish counting test are on Alaska rivers. The question it asks a counter isn't just how far off. It's which way.",
+ "hero_image": "An underwater sonar fan on a Kenai riverbank (b12, stationary ARIS) with salmon streaming upstream through it, a characterized tally counter clicking happily while a two-pan scale beside it tilts, fish going UP the river slipping past uncounted, and a second needle (DIRECTION) swinging hard to one side while the old nMAE dial sits calm.",
+ "human_voices": "None in the film. No real people quoted. The faces are the characterized counter, the scale or dials, and the salmon. No Native iconography or opinion. Fishers, if drawn, are generic and never framed as a bloc.",
+ "cross_challenge": "One round. x1 revised a1 toward a 'four Alaska sites, two new scores' thesis and voted it, runner-up a3. x2 revised a2 (lean hidden by the usual score) and voted it, runner-up a3. x3 revised a3 (a second question, which way) with b10 as proof, runner-up a2. All three landed on b10 as proof, the mechanism as the one movement and curious valence. The synthesis takes x2's one_point (fully claim-backed now that v3 confirmed b26), x3's 'which way' question as the hook's promise, and x1's b1 lead number. Struck by the room: 'steadiest', 'proving ground', 'biggest, densest' (b7 says larger and denser), 'solved problem', 'old score called it accurate', 'may never reach a season total'.",
+ "runner_ups": [
+  {
+   "angle": "a1 opportunity, Kenai as the proving ground (hopeful)",
+   "why_lost": "b8 is a stability ranking, not accuracy or readiness, and 'proving ground' leans toward ready. A.4 (b27) shows a Kenai-only model leaning about -0.65 at the Nushagak. b8 survives as the fair case."
+  },
+  {
+   "angle": "a3 a test, not a counter (curious)",
+   "why_lost": "Not lost so much as merged. Its 'test, not a counter' frame is the fair case and its 'which way' question is the hook. 'Solved problem' and 'called it accurate' were cut as unclaimed."
+  },
+  {
+   "angle": "Stake-led, a Nushagak closure on a sonar count",
+   "why_lost": "A second story. b23 is a strong why-it-matters picture but it isn't CFC26, and leading with it invites the viewer to think the AI made that count. It stays one attributed beat at most."
+  }
+ ],
+ "wording_rules": [
+  "Never say or imply the Alaska sites are free of the bias, and never 'most stable' as 'accurate' or 'ready'.",
+  "Say 'undercount' with 'worst in British Columbia and California' in the same line or the next.",
+  "Never 'AI missed a real Alaska season total'. The paper never compares to official totals.",
+  "Chemainus (b25) only with 'British Columbia', never beside a Kenai or Nushagak label.",
+  "b27 (about -0.65) and b28 (0.143 to 0.286) are post copy at most, never film beats.",
+  "b24 is background only.",
+  "No hedge or quantifier on a plate that its claim doesn't carry (plate_claims_check).",
+  "Never 'this week'. Never 'Fish and Game uses' CFC26 or these models."
+ ],
+ "film_facts": [
+  "b1",
+  "b26",
+  "b11",
+  "b9",
+  "b10",
+  "b8",
+  "b14"
+ ],
+ "optional_film_facts": [
+  "b23 or b20 (stake, one beat, attributed ADF&G)",
+  "b2",
+  "b12",
+  "b13"
+ ],
+ "post_copy_facts": [
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "b6",
+  "b7",
+  "b12",
+  "b13",
+  "b15",
+  "b16",
+  "b17",
+  "b18",
+  "b19",
+  "b20",
+  "b23",
+  "b25",
+  "b29"
+ ],
+ "must_ship_note": "b1 is must_ship. b9 ships with b10. b25 and b26 ship with b11. b28 ships with b15."
+}

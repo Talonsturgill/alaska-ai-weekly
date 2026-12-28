@@ -1,0 +1,1352 @@
+{
+  "run_date": "2026-12-27",
+  "slug": "which-way-it-leans",
+  "title": "Which Way It Leans",
+  "concept": "A new fish counting benchmark, CFC26 (a NeurIPS poster on December 11th), is built on eleven sonar sites, four in Alaska, three on the Kenai and one on the Nushagak. The old score, nMAE, treats overcounting and undercounting the same, which can hide bias, so two new scores, nMNE and nMANE, track which way a count drifts. With them the researchers found a hidden upstream versus downstream bias, the models tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California. The Kenai sites were the most stable on nMAE and nMANE, and automated methods still need significant correction by people. Alaska Fish and Game says Kenai sonar helps set fishing limits. The one point, an AI fish count can lean one way and look right, and the new scores catch the lean. Drawn as Clicky, a brass tally clicker with a sonar-lens face and an UNDER and OVER needle, in a side-on underwater cutaway, a bench where a tape folds and a scale reads which way, a coast chart of eleven tiles, and a dark lamp-raked shelf of bubble levels. No people drawn but one hand, no Native iconography, no agency logo.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 46.0,
+  "fingerprint": {
+    "pov": "cross-section-cutaway",
+    "motion_vector": "z-depth-pull",
+    "hero_treatment": "single-object-hero",
+    "layout": "stacked-layers",
+    "register": "a cheerful sonar-lens brass clicker counting salmon under a summer river while a bench tape and a two-pan scale find which way its count leans",
+    "palette": "River ink navy #10202E, sunlit silt blue #4A6878, caustic #9DB9C4, saturated sockeye crimson #C23B3B, warm tally brass #A8742F, bone #EFE7D8, nickel #A9B2B8, verdant kelp olive #5E6B3A, direction cobalt #2E5FD0",
+    "camera_strategy": "a side-on underwater push on a fish lane, a page flip to a bench and a crane down onto a coast chart of eleven tiles, a hard cut to an eye-level daylight Kenai bank, a hard cut to a bench truck along a steel tape, the signature pull-out from the fish lane to the whole coast chart, a hard cut to a dark lamp-raked shelf of bubble levels, then the frame-one cutaway matched",
+    "light_story": "a clear, bright arc. Clear sunlit summer water seen from below with bright caustic shafts from upper left over a sunlit haze, a warm golden lamp-lit bone bench where the lean shows, the underwater key dropping from 0.6 to 0.45 with flattened caustics at the rehook slam and recovering on the pull-out, and one brighter sunlit shaft on the drafting fish in the button as Clicky turns to look",
+    "metaphor": "a count that leans one way as a cheerful clicker whose own needle leans toward UNDER unnoticed, a folded tape that hides the sign of the error and a two-pan scale that shows it"
+  },
+  "signature_shot": 5,
+  "palette": "River ink navy #10202E, sunlit silt blue #4A6878, caustic #9DB9C4, saturated sockeye crimson #C23B3B, warm tally brass #A8742F, bone #EFE7D8, nickel #A9B2B8, verdant kelp olive #5E6B3A, direction cobalt #2E5FD0",
+  "divergence_note": "Against the last films: 12-26 a rain-window desk and a top-down Southeast map in rain teal #B9CDC9, cedar #7A5C44 and salmonberry orange, a faced planning form and a sealed box behind a divider. 12-25 a dollhouse school cutaway in apricot sun with brick, birch and a dove laptop. This film is side-on and underwater in river ink #10202E and sunlit silt blue #4A6878 with one warm life colour (sockeye crimson) and one cool accent that means only direction (cobalt #2E5FD0), its hero a brass clicker with a sonar-lens face, its motion fish working left to right against a right-to-left current and one long pull-out. Against 10-28 on this same preprint (top-down sonar fan, phosphor mint, orange echoes, gold center line, hero Wedge, held-out rivers): no fan, no mint, no orange or amber, no gold line, a new hero, and a new story, the direction of the error rather than the river it never saw.",
+  "treatment": {
+    "title": "Which Way It Leans",
+    "summary": "A new fish counting benchmark (CFC26, NeurIPS poster December 11th) is built on eleven sonar sites, four of them in Alaska, three on the Kenai and one on the Nushagak (b1). Its point is the sign of the error. The old score, nMAE, treats overcounts and undercounts the same, which can hide bias (b26), so two new scores, nMNE and nMANE, track which way a count drifts (b11). With them the researchers found a hidden upstream versus downstream bias (b9), the models tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California (b10, the proof). The Kenai sites were the most stable on nMAE and nMANE (b8), and automated methods still need significant correction by people (b14). Alaska Fish and Game says Kenai sonar helps set fishing limits (b20), the stake. Drawn as CLICKY, a brass tally clicker whose face is a sonar lens that throws the scan bars, with an UNDER and OVER needle on its crown, grinning through a side-on underwater cutaway while one sockeye drafts in another's slipstream and slips past the click by 1.2 s (the cold open, no place label), then a chart of eleven river tiles, a daylight Kenai bank with a float line stopping at a marker buoy, a bench where a steel tape folds UNDER and OVER onto one mark and a two-pan scale reads which way, the rehook where a crowd slips past and the scale slams to UNDER with Clicky's needle pinned, a coast pullback into the British Columbia tile where most tiles lean UNDER and British Columbia and California rise tallest, a dark lamp-raked shelf where the three Kenai tiles stand as glass windows whose bubble levels settle near center and keep trembling, a human hand clicking Clicky's count forward, and the same drafting fish in the button on Clicky's UNDER side as its needle points at UNDER and the fish together.",
+    "judge_reasoning": "Judge reasoning: Three of four pitchers ranked p2 first. It is the only pitch with a face that feels each beat and real people's season in frame. Revision fixed the worst claim risk (the miss sits in an unlabeled cutaway). The b20 stake runs before the results and is set off by DocumentFlip. b11 and b9 split into their own lines. The tape fold and the stacked stamp replace the bucket."
+  },
+  "angle": {
+    "thesis": "A sonar fish count can look fine on the usual error score and still lean short, and CFC26, a public benchmark built partly on Kenai and Nushagak sonar, adds two direction scores that catch the models undercounting fish moving with the run.",
+    "falsifiability": "False if the setup with the best total error (nMAE) were also the least directionally biased at every site, so the direction scores told a counter nothing nMAE did not. The paper contradicts it: at Chemainus, British Columbia, the best nMAE (0.39) came with the worst directional error (nMANE -1.0) (b25, Section 5, Fig. 4), and Section 3.1.2 says nMAE treats over and under counting the same, which can obscure bias (b26). Analysts searched Tables 1 to 8, Appendices A.1 to A.6 and the references. Also false, as a framing, if the paper showed an agency running these models: Fish and Game appears only as ref 1, an internal review tool (b17).",
+    "one_point": "An AI fish count can lean one way without the usual score showing it, and a new benchmark built partly on Kenai and Nushagak sonar adds two scores that catch the lean.",
+    "proof_fact": "b10",
+    "supporting_facts": [
+      "b1, the Alaska tie and the hook number. Four of the 11 sonar sites are in Alaska, three on the Kenai and one on the Nushagak. Must ship.",
+      "b26 with b11, the mechanism. The old score nMAE treats overcounting and undercounting the same, which can hide bias, so the team added nMNE and nMANE to track drift in one direction.",
+      "b10 with b9, the proof. The models tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California. b9 and b10 ship together, and 'worst in British Columbia and California' is said in the same breath as the undercount so the lean is never heard as a Kenai finding."
+    ],
+    "stake": "Why a lean matters, at most ONE beat, before the paper's results and set off by a clear transition: b23 (on June 25th Fish and Game barred keeping king salmon in the Nushagak sport fishery after its Portage Creek sonar counted about 6,240 kings through June 24th, far short of the goal) or b20 (managers rely heavily on Kenai RM 19 sonar for run size and how much fishing to allow). Attributed on screen to ADF&G. NEVER say or imply the CFC26 footage or models came from, were used for, or touched these counts, and never say any agency uses CFC26. Sport fishery only, never 'all fishing closed', 'about' required.",
+    "credit_up_front": "Credit the paper for building a public test (dataset and code open, b19) that asks a counter which way it is wrong, and credit the Alaska sites for being in it. Never credit it with fixing, deploying or improving any Alaska count.",
+    "fair_counterpoint": "For Alaska this is a check, not an alarm. The worst bias turned up in British Columbia and California, the Kenai sites were the most stable across both scores (b8), which is stability and not zero error, and the work is a benchmark, not a counter in use, with counting still mostly done by hand and automated methods needing significant correction by people (b13, b14).",
+    "valence": "curious",
+    "valence_defense": "No Alaska count is shown wrong and nothing is deployed, so doom isn't earned. A checking tool isn't yet a win for anyone's season, so celebration isn't earned either. Curious is the honest register, a sharp question (which way is it wrong?) answered with a real mechanism. All three cross-challengers voted the mechanism angle with b10 as proof and curious valence. Recent stances skew curious, which the scorer weighs, but the facts set the valence.",
+    "who_it_serves": "People who build and evaluate automated sonar counters, and Alaskans who live by in-season counts on the Kenai and in Bristol Bay (commercial, sport, personal use and subsistence fishers) weighing what such tools would need to prove. No group is named on screen as a voice.",
+    "peg": "Presented as a NeurIPS poster on December 11th (b18), arXiv v1 October 15th. Never say it is this week's news.",
+    "opener": "Four of the 11 sonar sites in a new AI fish counting test are on Alaska rivers. The question it asks a counter isn't just how far off. It's which way.",
+    "hero_image": "An underwater sonar fan on a Kenai riverbank (b12, stationary ARIS) with salmon streaming upstream through it, a characterized tally counter clicking happily while a two-pan scale beside it tilts, fish going UP the river slipping past uncounted, and a second needle (DIRECTION) swinging hard to one side while the old nMAE dial sits calm.",
+    "human_voices": "None in the film. No real people quoted. The faces are the characterized counter, the scale or dials, and the salmon. No Native iconography or opinion. Fishers, if drawn, are generic and never framed as a bloc.",
+    "cross_challenge": "One round. x1 revised a1 toward a 'four Alaska sites, two new scores' thesis and voted it, runner-up a3. x2 revised a2 (lean hidden by the usual score) and voted it, runner-up a3. x3 revised a3 (a second question, which way) with b10 as proof, runner-up a2. All three landed on b10 as proof, the mechanism as the one movement and curious valence. The synthesis takes x2's one_point (fully claim-backed now that v3 confirmed b26), x3's 'which way' question as the hook's promise, and x1's b1 lead number. Struck by the room: 'steadiest', 'proving ground', 'biggest, densest' (b7 says larger and denser), 'solved problem', 'old score called it accurate', 'may never reach a season total'.",
+    "runner_ups": [
+      {
+        "angle": "a1 opportunity, Kenai as the proving ground (hopeful)",
+        "why_lost": "b8 is a stability ranking, not accuracy or readiness, and 'proving ground' leans toward ready. A.4 (b27) shows a Kenai-only model leaning about -0.65 at the Nushagak. b8 survives as the fair case."
+      },
+      {
+        "angle": "a3 a test, not a counter (curious)",
+        "why_lost": "Not lost so much as merged. Its 'test, not a counter' frame is the fair case and its 'which way' question is the hook. 'Solved problem' and 'called it accurate' were cut as unclaimed."
+      },
+      {
+        "angle": "Stake-led, a Nushagak closure on a sonar count",
+        "why_lost": "A second story. b23 is a strong why-it-matters picture but it isn't CFC26, and leading with it invites the viewer to think the AI made that count. It stays one attributed beat at most."
+      }
+    ],
+    "wording_rules": [
+      "Never say or imply the Alaska sites are free of the bias, and never 'most stable' as 'accurate' or 'ready'.",
+      "Say 'undercount' with 'worst in British Columbia and California' in the same line or the next.",
+      "Never 'AI missed a real Alaska season total'. The paper never compares to official totals.",
+      "Chemainus (b25) only with 'British Columbia', never beside a Kenai or Nushagak label.",
+      "b27 (about -0.65) and b28 (0.143 to 0.286) are post copy at most, never film beats.",
+      "b24 is background only.",
+      "No hedge or quantifier on a plate that its claim doesn't carry (plate_claims_check).",
+      "Never 'this week'. Never 'Fish and Game uses' CFC26 or these models."
+    ],
+    "film_facts": [
+      "b1",
+      "b26",
+      "b11",
+      "b9",
+      "b10",
+      "b8",
+      "b14"
+    ],
+    "optional_film_facts": [
+      "b23 or b20 (stake, one beat, attributed ADF&G)",
+      "b2",
+      "b12",
+      "b13"
+    ],
+    "post_copy_facts": [
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "b6",
+      "b7",
+      "b12",
+      "b13",
+      "b15",
+      "b16",
+      "b17",
+      "b18",
+      "b19",
+      "b20",
+      "b23",
+      "b25",
+      "b29"
+    ],
+    "must_ship_note": "b1 is must_ship. b9 ships with b10. b25 and b26 ship with b11. b28 ships with b15."
+  },
+  "claim_map": {
+    "1": [
+      "b26"
+    ],
+    "2": [
+      "b26"
+    ],
+    "3": [
+      "b26"
+    ],
+    "4": [
+      "b1",
+      "b11"
+    ],
+    "5": [
+      "b1"
+    ],
+    "6": [
+      "b1"
+    ],
+    "23": [
+      "b1"
+    ],
+    "7": [
+      "b20"
+    ],
+    "8": [
+      "b20"
+    ],
+    "22": [
+      "b20"
+    ],
+    "9": [
+      "b26"
+    ],
+    "10": [
+      "b26"
+    ],
+    "11": [
+      "b26"
+    ],
+    "12": [
+      "b11"
+    ],
+    "13": [
+      "b11",
+      "b26"
+    ],
+    "14": [
+      "b9",
+      "b10"
+    ],
+    "15": [
+      "b10",
+      "b9"
+    ],
+    "16": [
+      "b10",
+      "b9"
+    ],
+    "17": [
+      "b8"
+    ],
+    "18": [
+      "b8"
+    ],
+    "24": [
+      "b8"
+    ],
+    "19": [
+      "b14"
+    ],
+    "20": [
+      "b11"
+    ],
+    "21": [
+      "b11"
+    ]
+  },
+  "hook": {
+    "pattern": "in-medias-res",
+    "arm": "tease",
+    "frame1": "Side-on under a clear sunlit summer river, chrome sockeye with a crimson flush working left to right against the current through pale scan bars thrown from the sonar-lens face of Clicky, a brass tally clicker grinning and clicking on a gravel ledge, one sockeye drafting in another's slipstream and slipping past unclicked by 1.2 s, the headline ONE FISH SLIPS PAST THE CLICK burned in above, no place named",
+    "headline": "ONE FISH SLIPS PAST THE CLICK",
+    "name": "",
+    "name_note": "frame one names no place by ruling, the tease is one fish slipping past the click",
+    "motion_by_s": 0.2,
+    "loopback": "The last beat settles on the frame-one cutaway, the same drafting sockeye in the lane and Clicky on its ledge, now looking at it with its needle extended to UNDER, pointing at the fish, so the end frame is the first frame with the question asked."
+  },
+  "open_loop": {
+    "plant_t": 0.95,
+    "pay_t": 43.19,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "swish",
+    "what": "A drafting sockeye slips past Clicky uncounted while it grins at a total that looks right. The middle shows the folded tape that can't see direction and the scale that can, the rehook shows the count leaning to UNDER, the fair case shows the Kenai bubbles settling near center and trembling while a hand clicks the count forward, and the button pays it when the same fish returns on Clicky's UNDER side and its needle points at UNDER and the fish together on ask which way"
+  },
+  "throughline": {
+    "object": "the cobalt needle on Clicky's UNDER and OVER arc (the sign of the error only)",
+    "lands_in_button": "the needle extends into a full line and swings to UNDER, pointing at the drafting fish",
+    "states": [
+      {
+        "at_s": 2.79,
+        "state": "T0 tipped one clear notch toward UNDER, unnoticed"
+      },
+      {
+        "at_s": 21.61,
+        "state": "T1 twitches further toward UNDER as WHICH WAY flips up"
+      },
+      {
+        "at_s": 27.13,
+        "state": "T2 pinned hard over as the scale slams to UNDER"
+      },
+      {
+        "at_s": 43.19,
+        "state": "T3 extends and points at UNDER and the drafting fish together, Clicky looking at last"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 6.29,
+      "type": "morph-to-chart",
+      "what": "the flipped cutaway card deals out eleven river tiles onto a coast chart from California to Alaska",
+      "hold_s": 0.6
+    },
+    {
+      "t": 31.19,
+      "type": "scale-pullback",
+      "what": "one continuous pull-out shrinks the fish lane into the British Columbia tile of the coast chart where most tiles lean UNDER and the British Columbia and California markers rise tallest",
+      "hold_s": 0.8
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "line": 3,
+        "offset": 0.0,
+        "level": 1.05
+      },
+      {
+        "at_s": 23.48,
+        "level": 0.6
+      },
+      {
+        "at_s": 26.83,
+        "level": 0.0
+      },
+      {
+        "at_s": 27.73,
+        "level": 0.4
+      },
+      {
+        "line": 6,
+        "offset": 0.0,
+        "level": 0.8
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.25,
+        "level": 0.0
+      }
+    ],
+    "build_steps": 3,
+    "dip_at": 23.48,
+    "riser_at": 23.78,
+    "silence_at": 26.83,
+    "payoff_at": 27.13,
+    "vo_gaps": [],
+    "button_pattern": "callback",
+    "button_sfx": "a soft chime as Clicky's needle points at UNDER and the fish, not the frame-1 click",
+    "extra_dips": [],
+    "ambience": [
+      "room"
+    ],
+    "music_ducks": [
+      [
+        32.64,
+        33.64,
+        0.5
+      ],
+      [
+        40.6,
+        41.5,
+        0.5
+      ]
+    ]
+  },
+  "shots": [
+    {
+      "title": "The one that slipped by",
+      "vo_line": 0,
+      "framing": "subject-portrait",
+      "scale": "close",
+      "height": "eye",
+      "stage": "river-cutaway",
+      "pov": "cross-section-cutaway",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "single-object-hero",
+      "camera": "dollyThrough",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "the headline y450 to 600, the fish lane y700 to 1060 across the frame with pale scan bars at x560 to 640 thrown from Clicky's lens, Clicky on the ledge x140 to 400 y1060 to 1300 (center x260 y1180), clear of the lane, the drafting pair crossing x500 to 760 at y880 in clear view",
+      "means": "Frame one, side-on under a clear summer river, Clicky grins on its ledge, its lens throwing pale scan bars across the lane, and clicks each sockeye swimming against the current, one sockeye drafts in another's slipstream and coasts past unclicked by 1.2 s, and Clicky beams at a tidy total with its needle tipped one notch toward UNDER, unnoticed",
+      "ambient": "an underwater river burble and soft bubbles",
+      "hero": {
+        "name": "Clicky (sonar lens face + UNDER/OVER arc needle + count window) + fish lane + scan bars + drafting sockeye + gravel ledge",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary Clicky's lens face, needle and count window and the drafting pair 70%, secondary the fish lane 20%, tertiary the sunlit haze 10%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-4.920"
+    },
+    {
+      "title": "Eleven windows",
+      "vo_line": 1,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "high",
+      "stage": "coast-chart",
+      "pov": "oblique-map",
+      "layout": "grid-modular",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "data-as-subject",
+      "camera": "craneDown",
+      "transition_in": "graphic-match",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the face-down card in the bench corner x60 to 200 y1300 to 1400, the coast chart x60 to 1020 y520 to 1440 with eleven tiles each about 120 px, Alaska's four lit tiles in the top band y540 to 820, the plate y860 to 980 x140 to 940, Clicky at the chart's southern edge x480 to 640 y1300 to 1440",
+      "means": "The cutaway flips face down into a card in the bench's corner and stays there, eleven river tiles deal off a separate stack onto a coast chart from California to Alaska, and four light on the Alaska outline, three KENAI and one NUSHAGAK, under 4 OF 11 SITES IN ALASKA \u00b7 KENAI \u00b7 NUSHAGAK, Clicky at the chart's southern edge",
+      "ambient": "a quiet room tone and paper settling",
+      "hero": {
+        "name": "face-down card + eleven river tiles + coast chart + Alaska outline + pins + Clicky",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the four lit Alaska tiles 50%, secondary the eleven tiles 35%, tertiary Clicky 15%"
+      },
+      "id": 2,
+      "start_s": 4.92,
+      "t": "4.920-10.740"
+    },
+    {
+      "title": "What the count is for",
+      "vo_line": 2,
+      "framing": "wide-establish",
+      "scale": "extreme-wide",
+      "height": "eye",
+      "stage": "kenai-bank",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "landscape-as-subject",
+      "camera": "dollyThrough",
+      "transition_in": "hard-cut",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the far mountains and spruce bank y420 to 760, the river y760 to 1200 with the work boat x560 to 960 y860 to 1080 and the marker buoy x300 to 360 y1020, the faceless sonar housing on the near bank x160 to 360 y1000 to 1180, the plate y1220 to 1320 x120 to 960",
+      "means": "A hard cut to a daylight Kenai bank, a work boat at a dock line and a faceless sonar housing, ADF&G \u00b7 KENAI RM 19 SONAR \u00b7 RUN SIZE \u00b7 FISHING LIMITS, then the boat's float line stops hard at a marker buoy, no Clicky and no test plate in this world",
+      "ambient": "river current and a boat engine idling at the bank",
+      "hero": {
+        "name": "Kenai bank + work boat + float line + marker buoy + faceless sonar housing + agency plate",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the plate and housing 45%, secondary the boat and buoy 35%, tertiary the bank 20%"
+      },
+      "id": 3,
+      "start_s": 10.74,
+      "t": "10.740-15.180"
+    },
+    {
+      "title": "The fold",
+      "vo_line": 3,
+      "framing": "data-panel",
+      "scale": "medium",
+      "height": "high",
+      "stage": "test-bench",
+      "pov": "exploded-diagram",
+      "layout": "single-object-void",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "truckAcross",
+      "transition_in": "hard-cut",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the bone plate filling the frame, the tape case at the center zero x540 y980, the tape running x140 to 940 at y980, the fold landing at x540, the grade tags landing at x540 y940, the plates y600 to 700, the scale rolling in at x620 to 960 y880 to 1260, Clicky x120 to 360 y1040 to 1280",
+      "means": "A hard cut to the bench as a steel tape case slams onto zero, the tape pays out UNDER and OVER and folds so both land on one mark under two stacked grade tags, NMAE \u00b7 OVER AND UNDER COUNTED THE SAME, then it snaps open into a cobalt minus-to-plus line, a two-pan scale rolls in, NEW METRICS \u00b7 NMNE \u00b7 NMANE, and HOW FAR OFF flips to WHICH WAY",
+      "ambient": "a quiet room tone and steel tape ticks",
+      "hero": {
+        "name": "steel tape case + UNDER and OVER tabs + stacked grade tags + two-pan scale + token + Clicky",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary the tape fold 50%, secondary the scale and token 35%, tertiary Clicky 15%"
+      },
+      "id": 4,
+      "start_s": 15.18,
+      "t": "15.180-23.780"
+    },
+    {
+      "title": "Which way it leans",
+      "vo_line": 5,
+      "framing": "alt-vantage",
+      "scale": "close",
+      "height": "low",
+      "stage": "river-cutaway",
+      "pov": "cross-section-cutaway",
+      "layout": "stacked-layers",
+      "motion_vector": "z-depth-pull",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "dollyThrough:reversed (p runs 1 to 0) so the camera pulls back from the fish lane to the coast chart",
+      "transition_in": "carried-element",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the fish lane y700 to 1060 full width, Clicky on the ledge x140 to 400 y1060 to 1300, the scale on the near ledge x700 to 980 y1070 to 1300, the folded tape at x560 to 680 y1270, the plates y450 to 640, then the pull-out to the chart x60 to 1020 y480 to 1460 with the British Columbia and California markers tallest at x520 to 760",
+      "means": "The signature, a crowd of sockeye streams past Clicky, the scale on the near ledge slams to UNDER as several slip past unclicked while the folded tape lies still and Clicky's needle pins at UNDER, then one continuous pull-out shrinks the cutaway into the British Columbia tile of the coast chart where most tiles lean UNDER and the BRITISH COLUMBIA and CALIFORNIA markers rise tallest, WORST \u00b7 BRITISH COLUMBIA \u00b7 CALIFORNIA",
+      "ambient": "an underwater river burble with a rising current",
+      "hero": {
+        "name": "sockeye crowd + Clicky + scale on the ledge + folded tape + coast chart + tilt markers",
+        "parts": 52,
+        "zones": 3,
+        "detail_note": "primary the slamming scale and Clicky's pinned needle 50%, secondary the crowd 30%, tertiary the tall labelled markers 20%"
+      },
+      "id": 5,
+      "start_s": 23.78,
+      "t": "23.780-33.640"
+    },
+    {
+      "title": "Stable, still checked",
+      "vo_line": 6,
+      "framing": "macro-closeup",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "lamp-bench",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "structure-as-subject",
+      "camera": "craneDown",
+      "transition_in": "hard-cut",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the three glass Kenai windows filling the frame x60 to 1020 y640 to 1000 on a dark shelf with their bubble levels along the top edges y620 to 660, the plate y1020 to 1120, Clicky below at x420 to 680 y1100 to 1320, the hand from the top edge down to Clicky, the plate HUMAN IN THE LOOP y520 to 600",
+      "means": "A hard cut to a dark lamp-raked shelf, a different world from the bright bench, where the three Kenai tiles stand as tall glass river windows, their bubble levels settle near center and keep trembling, the middle one drifts and re-settles, KENAI \u00b7 MOST STABLE SITES, then a human hand comes down and clicks Clicky's count forward, HUMAN IN THE LOOP",
+      "ambient": "a quiet night room tone, a lamp hum and glass ticks",
+      "hero": {
+        "name": "three glass Kenai windows + bubble levels + human hand + Clicky",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the trembling bubbles then the hand 55%, secondary Clicky 30%, tertiary the dark lamp-raked shelf 15%"
+      },
+      "id": 6,
+      "start_s": 33.64,
+      "t": "33.640-41.500"
+    },
+    {
+      "title": "Which way",
+      "vo_line": 7,
+      "framing": "macro-closeup",
+      "scale": "close",
+      "height": "eye",
+      "stage": "river-cutaway",
+      "pov": "cross-section-cutaway",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "single-object-hero",
+      "camera": "dollyThrough",
+      "transition_in": "match-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "as S1, the drafting pair entering at x180 to 440 y880 on Clicky's left, Clicky on the ledge x140 to 400 y1060 to 1300 turning to face it, the WHICH WAY token y600 to 700 above it",
+      "means": "Back in the frame-one cutaway the same drafting sockeye returns on Clicky's UNDER side, Clicky stops grinning, looks at it and its needle extends and swings to UNDER at the fish under WHICH WAY, the opening frame again",
+      "ambient": "an underwater river burble and soft bubbles",
+      "hero": {
+        "name": "Clicky + drafting sockeye + needle + WHICH WAY token",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Clicky turning and its needle 70%, secondary the drafting fish 20%, tertiary the token 10%"
+      },
+      "id": 7,
+      "start_s": 41.5,
+      "t": "41.500-46.000"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "An AI fish count can lean one way and look right.",
+      "phrase": "An AI fish count",
+      "shows": "CLICKY, a hand-held brass tally clicker with a nickel bezel whose face is a round sonar lens with two ink dot eyes and one brow, a bone count window below the lens, and on its crown just above the lens rim a nickel-hubbed gauge whose one arc face, at least 90 px wide, rises above the silhouette, its under end on screen-left and its over end on screen-right, with a short cobalt needle outlined in bone sits on the gravel ledge of a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it, and clicks each chrome sockeye with a crimson flush as it swims left to right against the current through the bars with visible tail effort, grinning, the count window ticking up with a squash on every click, under the burned-in headline",
+      "sfx": "click",
+      "means": "sits on the gravel ledge of a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it, and clicks each chrome sockeye with a crimson flush as it swims left to right against the current through the bars with visible tail effort, grinning, the count window ticking up with a squash on every click, under the burned-in headline",
+      "rehook": "",
+      "draw": {
+        "subject": "CLICKY, a hand-held brass tally clicker with a nickel bezel whose face is a round sonar lens with two ink dot eyes and one brow, a bone count window below the lens, and on its crown just above the lens rim a nickel-hubbed gauge whose one arc face, at least 90 px wide, rises above the silhouette, its under end on screen-left and its over end on screen-right, with a short cobalt needle outlined in bone",
+        "action": "sits on the gravel ledge of a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it, and clicks each chrome sockeye with a crimson flush as it swims left to right against the current through the bars with visible tail effort, grinning, the count window ticking up with a squash on every click, under the burned-in headline",
+        "emotion": "cheerful",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b26"
+      ],
+      "choreo": {
+        "primary": "CLICKY, a hand-held brass tally clicker with a nickel bezel whose face is a round sonar lens with two ink dot eyes and one brow, a bone count window below the lens, and on its crown just above the lens rim a nickel-hubbed gauge whose one arc face, at least 90 px wide, rises above the silhouette, its under end on screen-left and its over end on screen-right, with a short cobalt needle outlined in bone sits on the gravel ledge of a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it, and clicks each chrome sockeye with a crimson flush as it swims left to right against the current through the bars with visible tail effort, grinning, the count window ticking up with a squash on every click, under the burned-in headline",
+        "reaction": "bubbles rise off the ledge",
+        "ambient": "an underwater river burble and soft bubbles"
+      },
+      "t": "0.000-0.950",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 0.95,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.95
+      },
+      "offset": 0.95,
+      "vo": "An AI fish count can lean one way and look right.",
+      "phrase": "fish count can lean",
+      "shows": "one chrome sockeye with a crimson flush tucks in tight in the slipstream of another like a drafting road cyclist and coasts through the scan bars with no click, a brief pale caustic flicker on the bar it passes, and Clicky's eyes flicker after it a beat too late",
+      "sfx": "swish",
+      "means": "tucks in tight in the slipstream of another like a drafting road cyclist and coasts through the scan bars with no click, a brief pale caustic flicker on the bar it passes, and clicky's eyes flicker after it a beat too late",
+      "rehook": "",
+      "draw": {
+        "subject": "one chrome sockeye with a crimson flush",
+        "action": "tucks in tight in the slipstream of another like a drafting road cyclist and coasts through the scan bars with no click, a brief pale caustic flicker on the bar it passes, and Clicky's eyes flicker after it a beat too late",
+        "emotion": "oblivious",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b26"
+      ],
+      "choreo": {
+        "primary": "one chrome sockeye with a crimson flush tucks in tight in the slipstream of another like a drafting road cyclist and coasts through the scan bars with no click, a brief pale caustic flicker on the bar it passes, and Clicky's eyes flicker after it a beat too late",
+        "reaction": "Clicky blinks and keeps grinning",
+        "ambient": "an underwater river burble and soft bubbles"
+      },
+      "t": "0.950-2.790",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 2.79,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 2.79
+      },
+      "offset": 2.79,
+      "vo": "An AI fish count can lean one way and look right.",
+      "phrase": "way and look right.",
+      "shows": "Clicky beams as its count window settles on a tidy total, while the cobalt needle on the arc on its crown sits tipped one clear notch toward UNDER and nobody notices",
+      "sfx": "ding",
+      "means": "beams as its count window settles on a tidy total, while the cobalt needle on the arc on its crown sits tipped one clear notch toward under and nobody notices",
+      "rehook": "",
+      "draw": {
+        "subject": "Clicky",
+        "action": "beams as its count window settles on a tidy total, while the cobalt needle on the arc on its crown sits tipped one clear notch toward UNDER and nobody notices",
+        "emotion": "proud",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b26"
+      ],
+      "choreo": {
+        "primary": "Clicky beams as its count window settles on a tidy total, while the cobalt needle on the arc on its crown sits tipped one clear notch toward UNDER and nobody notices",
+        "reaction": "the needle quivers once",
+        "ambient": "an underwater river burble and soft bubbles"
+      },
+      "t": "2.790-4.920",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 2,
+      "at_s": 4.92,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Researchers tested that on eleven sonar sites, four on Alaska's Kenai and Nushagak.",
+      "phrase": "Researchers tested that on",
+      "shows": "the whole underwater cutaway flips over on its long edge like a page and lands face down as one small card in the corner of a bone bench, where it stays face down, and Clicky hops off it onto the bench",
+      "sfx": "flip",
+      "means": "flips over on its long edge like a page and lands face down as one small card in the corner of a bone bench, where it stays face down, and clicky hops off it onto the bench",
+      "rehook": "",
+      "draw": {
+        "subject": "the whole underwater cutaway",
+        "action": "flips over on its long edge like a page and lands face down as one small card in the corner of a bone bench, where it stays face down, and Clicky hops off it onto the bench",
+        "emotion": "curious",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b1",
+        "b11"
+      ],
+      "choreo": {
+        "primary": "the whole underwater cutaway flips over on its long edge like a page and lands face down as one small card in the corner of a bone bench, where it stays face down, and Clicky hops off it onto the bench",
+        "reaction": "a contact shadow squashes under the card",
+        "ambient": "a quiet room tone and paper settling"
+      },
+      "t": "4.920-6.290",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 6.29,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 1.37
+      },
+      "offset": 1.37,
+      "vo": "Researchers tested that on eleven sonar sites, four on Alaska's Kenai and Nushagak.",
+      "phrase": "eleven sonar sites, four",
+      "shows": "eleven small river tiles deal one by one off a separate stack onto a bone coast chart from California up past British Columbia to Alaska, each tile a tiny side-on river window in river ink with no fish missed in it, while Clicky stands at the chart's southern edge facing the whole coast",
+      "sfx": "pop",
+      "means": "deal one by one off a separate stack onto a bone coast chart from california up past british columbia to alaska, each tile a tiny side-on river window in river ink with no fish missed in it, while clicky stands at the chart's southern edge facing the whole coast",
+      "rehook": "",
+      "draw": {
+        "subject": "eleven small river tiles",
+        "action": "deal one by one off a separate stack onto a bone coast chart from California up past British Columbia to Alaska, each tile a tiny side-on river window in river ink with no fish missed in it, while Clicky stands at the chart's southern edge facing the whole coast",
+        "emotion": "impressed",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b1"
+      ],
+      "choreo": {
+        "primary": "eleven small river tiles deal one by one off a separate stack onto a bone coast chart from California up past British Columbia to Alaska, each tile a tiny side-on river window in river ink with no fish missed in it, while Clicky stands at the chart's southern edge facing the whole coast",
+        "reaction": "each tile drops a short contact shadow",
+        "ambient": "a quiet room tone and paper settling"
+      },
+      "t": "6.290-7.810",
+      "key": 5
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 7.81,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 2.89
+      },
+      "offset": 2.89,
+      "vo": "Researchers tested that on eleven sonar sites, four on Alaska's Kenai and Nushagak.",
+      "phrase": "four on Alaska's Kenai",
+      "shows": "four of the tiles on the Alaska outline light up together in the top band of the chart as the plate lands, while Clicky stays at the chart's southern edge and looks up at them, a plate reads 4 OF 11 SITES IN ALASKA \u00b7 KENAI \u00b7 NUSHAGAK",
+      "sfx": "bloom",
+      "means": "4 of 11 sites in alaska \u00b7 kenai \u00b7 nushagak",
+      "rehook": "",
+      "draw": {
+        "subject": "four of the tiles on the Alaska outline",
+        "action": "light up together in the top band of the chart as the plate lands, while Clicky stays at the chart's southern edge and looks up at them",
+        "emotion": "bright",
+        "annotation": "4 OF 11 SITES IN ALASKA \u00b7 KENAI \u00b7 NUSHAGAK"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b1"
+      ],
+      "choreo": {
+        "primary": "four of the tiles on the Alaska outline light up together in the top band of the chart as the plate lands, while Clicky stays at the chart's southern edge and looks up at them, a plate reads 4 OF 11 SITES IN ALASKA \u00b7 KENAI \u00b7 NUSHAGAK",
+        "reaction": "the lit tiles glow and settle",
+        "ambient": "a quiet room tone and paper settling"
+      },
+      "t": "7.810-8.470",
+      "key": 6
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 8.47,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 3.55
+      },
+      "offset": 3.55,
+      "vo": "Researchers tested that on eleven sonar sites, four on Alaska's Kenai and Nushagak.",
+      "phrase": "Alaska's Kenai and Nushagak.",
+      "shows": "pins on the four lit tiles drop one after another, three pinned KENAI along the Kenai River with no river mile marked and set well up from the mouth, and one pinned NUSHAGAK, each with a bounce, under the plate that stays up, a plate reads 4 OF 11 SITES IN ALASKA \u00b7 KENAI \u00b7 NUSHAGAK",
+      "sfx": "pin",
+      "means": "4 of 11 sites in alaska \u00b7 kenai \u00b7 nushagak",
+      "rehook": "",
+      "draw": {
+        "subject": "pins on the four lit tiles",
+        "action": "drop one after another, three pinned KENAI along the Kenai River with no river mile marked and set well up from the mouth, and one pinned NUSHAGAK, each with a bounce, under the plate that stays up",
+        "emotion": "bright",
+        "annotation": "4 OF 11 SITES IN ALASKA \u00b7 KENAI \u00b7 NUSHAGAK"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b1"
+      ],
+      "choreo": {
+        "primary": "pins on the four lit tiles drop one after another, three pinned KENAI along the Kenai River with no river mile marked and set well up from the mouth, and one pinned NUSHAGAK, each with a bounce, under the plate that stays up, a plate reads 4 OF 11 SITES IN ALASKA \u00b7 KENAI \u00b7 NUSHAGAK",
+        "reaction": "the pins wobble and settle",
+        "ambient": "a quiet room tone and paper settling"
+      },
+      "t": "8.470-10.740",
+      "key": 23
+    },
+    {
+      "id": 8,
+      "shot": 3,
+      "at_s": 10.74,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Alaska Fish and Game says Kenai sonar helps set fishing limits.",
+      "phrase": "Alaska Fish and Game",
+      "shows": "the picture hard cuts to a daylight overcast Kenai River bank in late summer, a bone-hulled work boat with a nickel waterline stripe idling at a dock line in the right-to-left current, milky silt blue water and kelp olive spruce with no teal and a plain grey sonar housing on the bank with no face, with no Clicky, no tile and no test plate anywhere in this world",
+      "sfx": "swell",
+      "means": "hard cuts to a daylight overcast kenai river bank in late summer, a bone-hulled work boat with a nickel waterline stripe idling at a dock line in the right-to-left current, milky silt blue water and kelp olive spruce with no teal and a plain grey sonar housing on the bank with no face, with no clicky, no tile and no test plate anywhere in this world",
+      "rehook": "",
+      "draw": {
+        "subject": "the picture",
+        "action": "hard cuts to a daylight overcast Kenai River bank in late summer, a bone-hulled work boat with a nickel waterline stripe idling at a dock line in the right-to-left current, milky silt blue water and kelp olive spruce with no teal and a plain grey sonar housing on the bank with no face, with no Clicky, no tile and no test plate anywhere in this world",
+        "emotion": "steady",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b20"
+      ],
+      "choreo": {
+        "primary": "the picture hard cuts to a daylight overcast Kenai River bank in late summer, a bone-hulled work boat with a nickel waterline stripe idling at a dock line in the right-to-left current, milky silt blue water and kelp olive spruce with no teal and a plain grey sonar housing on the bank with no face, with no Clicky, no tile and no test plate anywhere in this world",
+        "reaction": "the boat heaves on the swell",
+        "ambient": "river current and a boat engine idling at the bank"
+      },
+      "t": "10.740-11.290",
+      "key": 7
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 11.29,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.55
+      },
+      "offset": 0.55,
+      "vo": "Alaska Fish and Game says Kenai sonar helps set fishing limits.",
+      "phrase": "Fish and Game says",
+      "shows": "an agency plate sets onto the bank beside the faceless sonar housing with weight while the work boat rocks at its line, played straight, a plate reads ADF&G \u00b7 KENAI RM 19 SONAR \u00b7 RUN SIZE \u00b7 FISHING LIMITS",
+      "sfx": "clunk",
+      "means": "adf&g \u00b7 kenai rm 19 sonar \u00b7 run size \u00b7 fishing limits",
+      "rehook": "",
+      "draw": {
+        "subject": "an agency plate",
+        "action": "sets onto the bank beside the faceless sonar housing with weight while the work boat rocks at its line, played straight",
+        "emotion": "steady",
+        "annotation": "ADF&G \u00b7 KENAI RM 19 SONAR \u00b7 RUN SIZE \u00b7 FISHING LIMITS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b20"
+      ],
+      "choreo": {
+        "primary": "an agency plate sets onto the bank beside the faceless sonar housing with weight while the work boat rocks at its line, played straight, a plate reads ADF&G \u00b7 KENAI RM 19 SONAR \u00b7 RUN SIZE \u00b7 FISHING LIMITS",
+        "reaction": "a gull lifts off the boat's mast",
+        "ambient": "river current and a boat engine idling at the bank"
+      },
+      "t": "11.290-13.550",
+      "key": 8
+    },
+    {
+      "id": 10,
+      "shot": 3,
+      "at_s": 13.55,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 2.81
+      },
+      "offset": 2.81,
+      "vo": "Alaska Fish and Game says Kenai sonar helps set fishing limits.",
+      "phrase": "fishing limits.",
+      "shows": "the work boat pays out a float line off its stern that runs out and stops hard at a bone marker buoy with one river ink band and a nickel top ring, and the buoy bobs as the line goes taut, played straight",
+      "sfx": "splash",
+      "means": "pays out a float line off its stern that runs out and stops hard at a bone marker buoy with one river ink band and a nickel top ring, and the buoy bobs as the line goes taut, played straight",
+      "rehook": "",
+      "draw": {
+        "subject": "the work boat",
+        "action": "pays out a float line off its stern that runs out and stops hard at a bone marker buoy with one river ink band and a nickel top ring, and the buoy bobs as the line goes taut, played straight",
+        "emotion": "steady",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b20"
+      ],
+      "choreo": {
+        "primary": "the work boat pays out a float line off its stern that runs out and stops hard at a bone marker buoy with one river ink band and a nickel top ring, and the buoy bobs as the line goes taut, played straight",
+        "reaction": "the line sheds a string of drips",
+        "ambient": "river current and a boat engine idling at the bank"
+      },
+      "t": "13.550-15.180",
+      "key": 22
+    },
+    {
+      "id": 11,
+      "shot": 4,
+      "at_s": 15.18,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The old score, en em ay ee, treats overcounts and undercounts alike.",
+      "phrase": "The old score, en",
+      "shows": "a nickel steel tape case slams down onto the center zero mark of a lamp-lit bone bench on a hard cut, and Clicky hops up beside it",
+      "sfx": "thud",
+      "means": "slams down onto the center zero mark of a lamp-lit bone bench on a hard cut, and clicky hops up beside it",
+      "rehook": "",
+      "draw": {
+        "subject": "a nickel steel tape case",
+        "action": "slams down onto the center zero mark of a lamp-lit bone bench on a hard cut, and Clicky hops up beside it",
+        "emotion": "smug",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b26"
+      ],
+      "choreo": {
+        "primary": "a nickel steel tape case slams down onto the center zero mark of a lamp-lit bone bench on a hard cut, and Clicky hops up beside it",
+        "reaction": "the case's contact shadow squashes and settles",
+        "ambient": "a quiet room tone and steel tape ticks"
+      },
+      "t": "15.180-16.540",
+      "key": 9
+    },
+    {
+      "id": 12,
+      "shot": 4,
+      "at_s": 16.54,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 1.36
+      },
+      "offset": 1.36,
+      "vo": "The old score, en em ay ee, treats overcounts and undercounts alike.",
+      "phrase": "ee, treats overcounts and",
+      "shows": "the steel tape pays out both ways from the zero with a ratchet, an UNDER tab sliding left and an OVER tab sliding right, and Clicky leans to watch both",
+      "sfx": "ratchet",
+      "means": "pays out both ways from the zero with a ratchet, an under tab sliding left and an over tab sliding right, and clicky leans to watch both",
+      "rehook": "",
+      "draw": {
+        "subject": "the steel tape",
+        "action": "pays out both ways from the zero with a ratchet, an UNDER tab sliding left and an OVER tab sliding right, and Clicky leans to watch both",
+        "emotion": "smug",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b26"
+      ],
+      "choreo": {
+        "primary": "the steel tape pays out both ways from the zero with a ratchet, an UNDER tab sliding left and an OVER tab sliding right, and Clicky leans to watch both",
+        "reaction": "the tape blade wobbles as it extends",
+        "ambient": "a quiet room tone and steel tape ticks"
+      },
+      "t": "16.540-17.130",
+      "key": 10
+    },
+    {
+      "id": 13,
+      "shot": 4,
+      "at_s": 17.13,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 1.95
+      },
+      "offset": 1.95,
+      "vo": "The old score, en em ay ee, treats overcounts and undercounts alike.",
+      "phrase": "overcounts and undercounts alike.",
+      "shows": "the steel tape folds at its zero with a hard snap so both tabs land on the same single mark, a nickel grade tag drops onto that mark, and a second identical tag drops and lands exactly on top of the first, a plate reads NMAE \u00b7 OVER AND UNDER COUNTED THE SAME",
+      "sfx": "clink",
+      "means": "nmae \u00b7 over and under counted the same",
+      "rehook": "",
+      "draw": {
+        "subject": "the steel tape",
+        "action": "folds at its zero with a hard snap so both tabs land on the same single mark, a nickel grade tag drops onto that mark, and a second identical tag drops and lands exactly on top of the first",
+        "emotion": "satisfied",
+        "annotation": "NMAE \u00b7 OVER AND UNDER COUNTED THE SAME"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b26"
+      ],
+      "choreo": {
+        "primary": "the steel tape folds at its zero with a hard snap so both tabs land on the same single mark, a nickel grade tag drops onto that mark, and a second identical tag drops and lands exactly on top of the first, a plate reads NMAE \u00b7 OVER AND UNDER COUNTED THE SAME",
+        "reaction": "Clicky nods along, grinning",
+        "ambient": "a quiet room tone and steel tape ticks"
+      },
+      "t": "17.130-19.780",
+      "key": 11
+    },
+    {
+      "id": 14,
+      "shot": 4,
+      "at_s": 19.78,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "So they added two scores showing which way counts drift.",
+      "phrase": "So they added two",
+      "shows": "the steel tape snaps open into a full straight minus-to-plus line in cobalt, minus on the left, and a brass two-pan scale rolls in beside it with its left pan tagged UNDER and its right pan tagged OVER, and Clicky's grin drops, a plate reads NEW METRICS \u00b7 NMNE \u00b7 NMANE",
+      "sfx": "snap",
+      "means": "new metrics \u00b7 nmne \u00b7 nmane",
+      "rehook": "",
+      "draw": {
+        "subject": "the steel tape",
+        "action": "snaps open into a full straight minus-to-plus line in cobalt, minus on the left, and a brass two-pan scale rolls in beside it with its left pan tagged UNDER and its right pan tagged OVER, and Clicky's grin drops",
+        "emotion": "uneasy",
+        "annotation": "NEW METRICS \u00b7 NMNE \u00b7 NMANE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b11"
+      ],
+      "choreo": {
+        "primary": "the steel tape snaps open into a full straight minus-to-plus line in cobalt, minus on the left, and a brass two-pan scale rolls in beside it with its left pan tagged UNDER and its right pan tagged OVER, and Clicky's grin drops, a plate reads NEW METRICS \u00b7 NMNE \u00b7 NMANE",
+        "reaction": "the scale beam swings and settles",
+        "ambient": "a quiet room tone and steel tape ticks"
+      },
+      "t": "19.780-21.610",
+      "key": 12
+    },
+    {
+      "id": 15,
+      "shot": 4,
+      "at_s": 21.61,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 1.83
+      },
+      "offset": 1.83,
+      "vo": "So they added two scores showing which way counts drift.",
+      "phrase": "which way counts drift.",
+      "shows": "a bone token reading HOW FAR OFF flips edge-on over the scale and comes back round reading WHICH WAY, and the cobalt needle on Clicky's arc twitches further toward UNDER, a plate reads HOW FAR OFF \u00b7 WHICH WAY",
+      "sfx": "tick",
+      "means": "how far off \u00b7 which way",
+      "rehook": "",
+      "draw": {
+        "subject": "a bone token reading HOW FAR OFF",
+        "action": "flips edge-on over the scale and comes back round reading WHICH WAY, and the cobalt needle on Clicky's arc twitches further toward UNDER",
+        "emotion": "uneasy",
+        "annotation": "HOW FAR OFF \u00b7 WHICH WAY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b11",
+        "b26"
+      ],
+      "choreo": {
+        "primary": "a bone token reading HOW FAR OFF flips edge-on over the scale and comes back round reading WHICH WAY, and the cobalt needle on Clicky's arc twitches further toward UNDER, a plate reads HOW FAR OFF \u00b7 WHICH WAY",
+        "reaction": "the token spins to a stop",
+        "ambient": "a quiet room tone and steel tape ticks"
+      },
+      "t": "21.610-23.780",
+      "key": 13
+    },
+    {
+      "id": 16,
+      "shot": 5,
+      "at_s": 23.78,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.",
+      "phrase": "Split by upstream and",
+      "shows": "a crowd of chrome sockeye with a crimson flush streams left to right against the current through the scan bars of a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it past Clicky on its ledge, while two or three sockeye drift right to left with the current through the bars and are each clicked cleanly, so two directions are on screen, with the brass scale and the folded tape now set on the near gravel ledge with a nickel rim and a contact shadow, a plate reads HIDDEN BIAS \u00b7 UPSTREAM VS DOWNSTREAM",
+      "sfx": "riser",
+      "means": "hidden bias \u00b7 upstream vs downstream",
+      "rehook": "",
+      "draw": {
+        "subject": "a crowd of chrome sockeye with a crimson flush",
+        "action": "streams left to right against the current through the scan bars of a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it past Clicky on its ledge, while two or three sockeye drift right to left with the current through the bars and are each clicked cleanly, so two directions are on screen, with the brass scale and the folded tape now set on the near gravel ledge with a nickel rim and a contact shadow",
+        "emotion": "nervous",
+        "annotation": "HIDDEN BIAS \u00b7 UPSTREAM VS DOWNSTREAM"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b9",
+        "b10"
+      ],
+      "choreo": {
+        "primary": "a crowd of chrome sockeye with a crimson flush streams left to right against the current through the scan bars of a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it past Clicky on its ledge, while two or three sockeye drift right to left with the current through the bars and are each clicked cleanly, so two directions are on screen, with the brass scale and the folded tape now set on the near gravel ledge with a nickel rim and a contact shadow, a plate reads HIDDEN BIAS \u00b7 UPSTREAM VS DOWNSTREAM",
+        "reaction": "Clicky's clicks speed up",
+        "ambient": "an underwater river burble with a rising current"
+      },
+      "t": "23.780-27.130",
+      "key": 14
+    },
+    {
+      "id": 17,
+      "shot": 5,
+      "at_s": 27.13,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 3.35
+      },
+      "offset": 3.35,
+      "vo": "Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.",
+      "phrase": "undercount fish moving in",
+      "shows": "the brass scale slams hard toward UNDER as several sockeye in the crowd moving with the run slip past unclicked, the drifting few still clicked cleanly, while the folded nMAE tape beside it lies perfectly still on its one mark, Clicky's cobalt needle pins hard over at UNDER and Clicky clicks faster and faster, one sweat bead flying off its bezel, as the water's light dims and its caustics flatten, a plate reads UNDERCOUNTS THE MAIN RUN",
+      "sfx": "slam",
+      "means": "undercounts the main run",
+      "rehook": "rehook: the scale slams to UNDER while the folded tape lies still",
+      "draw": {
+        "subject": "the brass scale",
+        "action": "slams hard toward UNDER as several sockeye in the crowd moving with the run slip past unclicked, the drifting few still clicked cleanly, while the folded nMAE tape beside it lies perfectly still on its one mark, Clicky's cobalt needle pins hard over at UNDER and Clicky clicks faster and faster, one sweat bead flying off its bezel, as the water's light dims and its caustics flatten",
+        "emotion": "panicked",
+        "annotation": "UNDERCOUNTS THE MAIN RUN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b10",
+        "b9"
+      ],
+      "choreo": {
+        "primary": "the brass scale slams hard toward UNDER as several sockeye in the crowd moving with the run slip past unclicked, the drifting few still clicked cleanly, while the folded nMAE tape beside it lies perfectly still on its one mark, Clicky's cobalt needle pins hard over at UNDER and Clicky clicks faster and faster, one sweat bead flying off its bezel, as the water's light dims and its caustics flatten, a plate reads UNDERCOUNTS THE MAIN RUN",
+        "reaction": "the UNDER pan bounces at the bottom of its swing",
+        "ambient": "an underwater river burble with a rising current"
+      },
+      "kick": true,
+      "t": "27.130-31.190",
+      "key": 15
+    },
+    {
+      "id": 18,
+      "shot": 5,
+      "at_s": 31.19,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 7.41
+      },
+      "offset": 7.41,
+      "vo": "Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.",
+      "phrase": "British Columbia and California.",
+      "shows": "the camera pulls straight back in one continuous move as the light recovers, so the cutaway shrinks into the British Columbia tile of a bone coast chart of eleven river-ink tiles, most tiles carrying a cobalt tilt marker leaning toward UNDER at varied heights, the markers labelled BRITISH COLUMBIA and CALIFORNIA rising tallest, one unlabelled tile with a dead-level marker so most, not all, lean, the Kenai and Nushagak markers small and near level but never flat, one Kenai marker tipped a hair toward OVER (Table 7 Kenai-Channel nMANE +0.030), a plate reads WORST \u00b7 BRITISH COLUMBIA \u00b7 CALIFORNIA",
+      "sfx": "shimmer",
+      "means": "worst \u00b7 british columbia \u00b7 california",
+      "rehook": "",
+      "draw": {
+        "subject": "the camera",
+        "action": "pulls straight back in one continuous move as the light recovers, so the cutaway shrinks into the British Columbia tile of a bone coast chart of eleven river-ink tiles, most tiles carrying a cobalt tilt marker leaning toward UNDER at varied heights, the markers labelled BRITISH COLUMBIA and CALIFORNIA rising tallest, one unlabelled tile with a dead-level marker so most, not all, lean, the Kenai and Nushagak markers small and near level but never flat, one Kenai marker tipped a hair toward OVER (Table 7 Kenai-Channel nMANE +0.030)",
+        "emotion": "stunned",
+        "annotation": "WORST \u00b7 BRITISH COLUMBIA \u00b7 CALIFORNIA"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b10",
+        "b9"
+      ],
+      "choreo": {
+        "primary": "the camera pulls straight back in one continuous move as the light recovers, so the cutaway shrinks into the British Columbia tile of a bone coast chart of eleven river-ink tiles, most tiles carrying a cobalt tilt marker leaning toward UNDER at varied heights, the markers labelled BRITISH COLUMBIA and CALIFORNIA rising tallest, one unlabelled tile with a dead-level marker so most, not all, lean, the Kenai and Nushagak markers small and near level but never flat, one Kenai marker tipped a hair toward OVER (Table 7 Kenai-Channel nMANE +0.030), a plate reads WORST \u00b7 BRITISH COLUMBIA \u00b7 CALIFORNIA",
+        "reaction": "the tall markers wobble and settle",
+        "ambient": "an underwater river burble with a rising current"
+      },
+      "t": "31.190-33.640",
+      "key": 16
+    },
+    {
+      "id": 19,
+      "shot": 6,
+      "at_s": 33.64,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Kenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction.",
+      "phrase": "Kenai's sites were most",
+      "shows": "the three Kenai tiles stand upright on a hard cut as three tall glass river windows filling the frame on a dark river ink shelf at night, raked by one low brass lamp from screen-left, each with a brass-capped bubble level along its top edge, vials filled pale caustic with two cobalt centre ticks, the bubbles sliding in from the ends",
+      "sfx": "slide",
+      "means": "stand upright on a hard cut as three tall glass river windows filling the frame on a dark river ink shelf at night, raked by one low brass lamp from screen-left, each with a brass-capped bubble level along its top edge, vials filled pale caustic with two cobalt centre ticks, the bubbles sliding in from the ends",
+      "rehook": "",
+      "draw": {
+        "subject": "the three Kenai tiles",
+        "action": "stand upright on a hard cut as three tall glass river windows filling the frame on a dark river ink shelf at night, raked by one low brass lamp from screen-left, each with a brass-capped bubble level along its top edge, vials filled pale caustic with two cobalt centre ticks, the bubbles sliding in from the ends",
+        "emotion": "hopeful",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b8"
+      ],
+      "choreo": {
+        "primary": "the three Kenai tiles stand upright on a hard cut as three tall glass river windows filling the frame on a dark river ink shelf at night, raked by one low brass lamp from screen-left, each with a brass-capped bubble level along its top edge, vials filled pale caustic with two cobalt centre ticks, the bubbles sliding in from the ends",
+        "reaction": "lamp light glints along the glass",
+        "ambient": "a quiet night room tone, a lamp hum and glass ticks"
+      },
+      "t": "33.640-34.510",
+      "key": 17
+    },
+    {
+      "id": 20,
+      "shot": 6,
+      "at_s": 34.51,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.87
+      },
+      "offset": 0.87,
+      "vo": "Kenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction.",
+      "phrase": "most stable on the",
+      "shows": "the three bubbles settle near center, each a hair off it, and keep trembling without ever going still, a plate reads KENAI \u00b7 MOST STABLE SITES",
+      "sfx": "tap",
+      "means": "kenai \u00b7 most stable sites",
+      "rehook": "",
+      "draw": {
+        "subject": "the three bubbles",
+        "action": "settle near center, each a hair off it, and keep trembling without ever going still",
+        "emotion": "relieved",
+        "annotation": "KENAI \u00b7 MOST STABLE SITES"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b8"
+      ],
+      "choreo": {
+        "primary": "the three bubbles settle near center, each a hair off it, and keep trembling without ever going still, a plate reads KENAI \u00b7 MOST STABLE SITES",
+        "reaction": "Clicky, below the windows, peeks up and exhales",
+        "ambient": "a quiet night room tone, a lamp hum and glass ticks"
+      },
+      "t": "34.510-36.570",
+      "key": 18
+    },
+    {
+      "id": 21,
+      "shot": 6,
+      "at_s": 36.57,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 2.93
+      },
+      "offset": 2.93,
+      "vo": "Kenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction.",
+      "phrase": "new one, but automated",
+      "shows": "the middle Kenai bubble drifts a hair off center, then re-settles near center with a second soft tap while Clicky's eyes follow it, still never fully still",
+      "sfx": "shimmer",
+      "means": "drifts a hair off center, then re-settles near center with a second soft tap while clicky's eyes follow it, still never fully still",
+      "rehook": "",
+      "draw": {
+        "subject": "the middle Kenai bubble",
+        "action": "drifts a hair off center, then re-settles near center with a second soft tap while Clicky's eyes follow it, still never fully still",
+        "emotion": "relieved",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b8"
+      ],
+      "choreo": {
+        "primary": "the middle Kenai bubble drifts a hair off center, then re-settles near center with a second soft tap while Clicky's eyes follow it, still never fully still",
+        "reaction": "the vial glints in the lamp",
+        "ambient": "a quiet night room tone, a lamp hum and glass ticks"
+      },
+      "t": "36.570-37.550",
+      "key": 24
+    },
+    {
+      "id": 22,
+      "shot": 6,
+      "at_s": 37.55,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 3.91
+      },
+      "offset": 3.91,
+      "vo": "Kenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction.",
+      "phrase": "automated methods still need",
+      "shows": "a human hand in a plain charcoal-navy sleeve with no trim reaches down into the lamp light, holds Clicky still and with its thumb clicks the count window forward a few notches, each click landing on a real detent with a squash on Clicky, adding the fish that slipped by, the digits rolling up, and Clicky winces like a kid getting a cowlick smoothed, a plate reads HUMAN IN THE LOOP",
+      "sfx": "roll",
+      "means": "human in the loop",
+      "rehook": "",
+      "draw": {
+        "subject": "a human hand in a plain charcoal-navy sleeve with no trim",
+        "action": "reaches down into the lamp light, holds Clicky still and with its thumb clicks the count window forward a few notches, each click landing on a real detent with a squash on Clicky, adding the fish that slipped by, the digits rolling up, and Clicky winces like a kid getting a cowlick smoothed",
+        "emotion": "sheepish",
+        "annotation": "HUMAN IN THE LOOP"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b14"
+      ],
+      "choreo": {
+        "primary": "a human hand in a plain charcoal-navy sleeve with no trim reaches down into the lamp light, holds Clicky still and with its thumb clicks the count window forward a few notches, each click landing on a real detent with a squash on Clicky, adding the fish that slipped by, the digits rolling up, and Clicky winces like a kid getting a cowlick smoothed, a plate reads HUMAN IN THE LOOP",
+        "reaction": "the count digits roll up with a ratchet",
+        "ambient": "a quiet night room tone, a lamp hum and glass ticks"
+      },
+      "t": "37.550-41.500",
+      "key": 19
+    },
+    {
+      "id": 23,
+      "shot": 7,
+      "at_s": 41.5,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "When a count looks right, ask which way.",
+      "phrase": "When a count looks",
+      "shows": "the same drafting sockeye swims back into a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it tucked in another fish's slipstream, as in the first frame, entering on Clicky's left, the UNDER side, Clicky on its ledge",
+      "sfx": "bubble",
+      "means": "swims back into a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it tucked in another fish's slipstream, as in the first frame, entering on clicky's left, the under side, clicky on its ledge",
+      "rehook": "",
+      "draw": {
+        "subject": "the same drafting sockeye",
+        "action": "swims back into a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it tucked in another fish's slipstream, as in the first frame, entering on Clicky's left, the UNDER side, Clicky on its ledge",
+        "emotion": "quiet",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b11"
+      ],
+      "choreo": {
+        "primary": "the same drafting sockeye swims back into a side-on underwater cutaway of a clear sunlit summer river, the current drifting right to left, sunlit silt blue haze above and river ink only near the bed, soft diagonal caustic shafts kept clear of the bar band, hard-edged pale caustic scan bars with nickel tick caps that Clicky's lens throws up across the fish lane through a faint projection wedge, a gravel ledge in front, and no place label, no tile and no map anywhere in it tucked in another fish's slipstream, as in the first frame, entering on Clicky's left, the UNDER side, Clicky on its ledge",
+        "reaction": "bubbles rise off the ledge",
+        "ambient": "an underwater river burble and soft bubbles"
+      },
+      "t": "41.500-43.190",
+      "key": 20
+    },
+    {
+      "id": 24,
+      "shot": 7,
+      "at_s": 43.19,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 1.69
+      },
+      "offset": 1.69,
+      "vo": "When a count looks right, ask which way.",
+      "phrase": "ask which way.",
+      "shows": "Clicky stops grinning and turns its eyes to the drafting fish on its left, its cobalt needle, the AI's lean, extending from a stub into a full straight line that swings to UNDER, pointing at UNDER and at the uncounted fish together while the count window stays unchanged, as a bone token WHICH WAY settles above it, a pale caustic flicker on the bar the fish passes and a brighter sunlit shaft on the fish, then holds on the opening composition and loops to frame one, a plate reads WHICH WAY",
+      "sfx": "bell",
+      "means": "which way",
+      "rehook": "",
+      "draw": {
+        "subject": "Clicky",
+        "action": "stops grinning and turns its eyes to the drafting fish on its left, its cobalt needle, the AI's lean, extending from a stub into a full straight line that swings to UNDER, pointing at UNDER and at the uncounted fish together while the count window stays unchanged, as a bone token WHICH WAY settles above it, a pale caustic flicker on the bar the fish passes and a brighter sunlit shaft on the fish, then holds on the opening composition and loops to frame one",
+        "emotion": "thoughtful",
+        "annotation": "WHICH WAY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "b11"
+      ],
+      "choreo": {
+        "primary": "Clicky stops grinning and turns its eyes to the drafting fish on its left, its cobalt needle, the AI's lean, extending from a stub into a full straight line that swings to UNDER, pointing at UNDER and at the uncounted fish together while the count window stays unchanged, as a bone token WHICH WAY settles above it, a pale caustic flicker on the bar the fish passes and a brighter sunlit shaft on the fish, then holds on the opening composition and loops to frame one, a plate reads WHICH WAY",
+        "reaction": "the needle overshoots and settles, the water keeps moving to the last frame",
+        "ambient": "an underwater river burble and soft bubbles"
+      },
+      "t": "43.190-46.000",
+      "key": 21
+    }
+  ]
+}

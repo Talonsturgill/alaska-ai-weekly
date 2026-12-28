@@ -1,0 +1,24 @@
+{
+ "gate": "0B",
+ "round": 2,
+ "ship": true,
+ "fixes": [
+  {
+   "where": "beat b15 | shot 5",
+   "fix": "The plate reads UPSTREAM VS DOWNSTREAM but only one direction is drawn. Add two or three sockeye drifting right to left with the current through the bars, each clicked cleanly, so a muted viewer sees two directions and the misses land only in the crowd moving with the run. That also stops the picture from implying that 'upstream-bound' is the finding (ruling 1)."
+  },
+  {
+   "where": "beat b17 | shot 5",
+   "fix": "Following the claims.json b10 note, draw one non-Alaska, unlabelled tile (Dungeness) with a dead-level marker, so 'most, not all, lean UNDER' can be read in the frame. Keep the Kenai and Nushagak markers small, the one Kenai marker a hair toward OVER, and no numbers or site names beyond BRITISH COLUMBIA and CALIFORNIA."
+  },
+  {
+   "where": "beat b20 | shot 6",
+   "fix": "When you re-time after synth, anchor the hand's entry on 'automated counts' rather than 'human correction', so the stretch from b19 to b20 holds no more than about 3.5 s. Or let Clicky's needle quiver once toward UNDER at about 40 s, so the bench is visibly still owed a correction before the hand comes down."
+  },
+  {
+   "where": "beat b22 | shot 7",
+   "fix": "After the hand's forward correction, make the T3 needle's meaning plain. Draw the needle as the AI's lean (pointing at UNDER and at the uncounted fish together) and have the count window stay unchanged, so a muted viewer doesn't read the button as 'the correction failed'."
+  }
+ ],
+ "notes": "All ten round 1 fixes landed as specified. That covers the sonar-lens machine tell, the single UNDER/OVER arc, the slip at 0.94 s with an honest no-place hook, the face-down card, the hard cuts into S3 and S4, the float-line world event, the BC tile pull-out, the bubble-level bench and the forward click. Against 12-25 it is now clearly a different film, and these fixes are polish. The tightest stretch is S6 from 37.8 to 42.6 s, which is where to watch the real read."
+}

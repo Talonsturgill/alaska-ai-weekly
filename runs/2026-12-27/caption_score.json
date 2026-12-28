@@ -1,0 +1,53 @@
+{
+ "criteria": [
+  {
+   "name": "Hook / scroll-stop",
+   "score": 8.0,
+   "weight": 0.2,
+   "notes": "Scored on metrics.above_fold (93-char line 1, 46 chars of line 2 visible). The number lands first ('2 new scores'), Alaska gets in by word 15 ('Four of the 11 test sites are in Alaska') and line 2 opens on the take ('A score that only says how far off a count is ' cut at the fold), so 'see more' has real pull. Three things hold it at 8. Line 1 is number + mechanism + location with no stall and no stake: nothing above the fold says why a leaning count costs anyone anything, and the Kenai RM 19 fishing-limits stake sits in paragraph 3. '2' as a digit next to 'Four' spelled out reads like two styles in one line. 'Test sites' is softer than 'sonar sites'."
+  },
+  {
+   "name": "Point of view / take",
+   "score": 8.0,
+   "weight": 0.18,
+   "notes": "There's a real, arguable position, stated flat with no 'my read': 'Direction belongs on any AI count before it goes near a river.' It's backed up by 'Stable isn't the same as settled' and the close 'When a count looks right, ask which way.' But the take is about method. It never says what this means for Alaska's counts specifically (Kenai sonar sets fishing limits, so a count that leans undercounts the run managers act on), so it reads as an argument with explainer padding rather than an Alaska position. 'Before it goes near a river' is vague."
+  },
+  {
+   "name": "Substance & specificity",
+   "score": 8.5,
+   "weight": 0.16,
+   "notes": "Dense and accurate. It names CFC26, Caltech and MIT, three Kenai sites plus one Nushagak, ADF&G's Kenai River Mile 19 sonar and what it's for, nMAE versus nMNE and nMANE, why a symmetric score can hide bias, undercounting in the main direction of the run, worst in BC and California, Kenai most stable on the old score and a new one, and human correction still needed. It also says something non-obvious: a count can be close in size and still lean one way. Every figure is one the film carries (2 new scores, 4 of 11, three Kenai, one Nushagak, RM 19). No b4, b5, b16, b23 or b29 numbers leak in."
+  },
+  {
+   "name": "Readability & restraint",
+   "score": 8.0,
+   "weight": 0.12,
+   "notes": "1566 chars, inside the 1300 to 1900 sweet spot. Short paragraphs, 0 emoji, 0 bold, 0 bullets, 3.62 commas per 100 words. The ADF&G sentence (paragraph 3) runs about 160 chars and is the one dense block. 'Split by upstream and downstream,' is an awkward opener. The post closes twice: the film's line 'When a count looks right, ask which way.' and then the CTA, so one of them isn't earning its place. 'The hopeful part is the test itself.' is a slightly stock turn."
+  },
+  {
+   "name": "Engagement design (CTA + comment-bait)",
+   "score": 8.0,
+   "weight": 0.12,
+   "notes": "'If an AI fish count landed on your desk, what would you need to know about its lean before you'd act on it?' is specific, tied to the take and invites a substantive reply. It's second person, not 'tell me'. It's a bit hypothetical for most readers, and it doesn't give a practitioner (manager, biologist, ML engineer) a concrete decision to argue about, such as what lean they'd accept before setting a limit."
+  },
+  {
+   "name": "Brand voice & accuracy",
+   "score": 8.5,
+   "weight": 0.12,
+   "notes": "Analytical, pro-Alaska and honest about limits, and every binding rule is met. The bias is never pinned on Kenai or Nushagak, b9 ships with b10 (BC and California named), 'most stable' stays the paper's phrase and is qualified ('isn't the same as settled'), and ADF&G is attributed in its own sentence with no claim of use. nMAE is never called an average, 'the old score and a new one' is used correctly, there's no 'this week', no savior framing, no 'upstream-bound' and no first person. The punctuation scan is clean: no colon, semicolon, dash or hyphen-as-dash, and apostrophes are straight (it's, That's, isn't, you'd). No banned words, no 'cannot', no sentence-initial But. Small slips: the digit/word mix in line 1, 'its own' added to the ADF&G paraphrase, and 'Any team building a sonar counter can see which way its model leans' goes a little past b19's 'dataset and code are public'."
+  },
+  {
+   "name": "Hashtag craft",
+   "score": 8.5,
+   "weight": 0.1,
+   "notes": "Five tags at the end, all true to this post, in a deliberate mix: #MachineLearning (broad), #Fisheries and #ComputerVision (mid), #FisheriesScience and #KenaiRiver (niche). No lazy #Alaska #AI. #ComputerVision is the loosest fit for a sonar story, and #Sonar would be more exact."
+  }
+ ],
+ "hard_fails": [],
+ "hard_fail_checks": "None of the rubric's hard fails apply. caption_check.py passes (pass true, fails [], hook_len 93, line2_visible 46, chars 1566, 5 hashtags). First person 0 ('you' and 'your' are second person). Every claim traces to b1, b2, b8, b9, b10, b11, b14, b19, b20 and b26, and every number is in the video. There's a clear POV (line 2). No AI-tells or thought-leader filler, no savior framing, no Native subject named. The hook delivers: the post explains the two scores and the lean.",
+ "calculation": "(8.0x0.20)+(8.0x0.18)+(8.5x0.16)+(8.0x0.12)+(8.0x0.12)+(8.5x0.12)+(8.5x0.10) = 1.60+1.44+1.36+0.96+0.96+1.02+0.85 = 8.19",
+ "total": 8.19,
+ "threshold": 8.5,
+ "ship": false,
+ "top_fix": "Rebuild line 1 as number, then stall, then stake, and pull the Alaska stake above the fold. For example: '4 of 11 sites in an AI fish count test are in Alaska. The usual score hid which way counts lean.' Keep line 2's take as it is. Then cut one of the two closers: fold 'When a count looks right, ask which way.' into the CTA, or drop it, so the post ends on a single question. Tie that question to the Kenai stake, for example what lean a manager would accept before a count sets a fishing limit."
+}

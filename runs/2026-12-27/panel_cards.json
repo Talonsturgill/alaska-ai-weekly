@@ -1,0 +1,283 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.6,
+   "Illustration craft & detail": 7.6,
+   "Motion & animation craft": 7.2,
+   "Composition & staging": 7.5,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.8,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.6,
+   "Accuracy & sourcing": 8.4,
+   "Alaska authenticity & cultural respect": 7.8,
+   "Writing & post quality": 8.0
+  },
+  "weighted_total": 7.6,
+  "concrete_defects": [
+   {
+    "t": "32.47-33.59",
+    "shot": 5,
+    "element": "coast chart hold after the pull-back (filmstrip_change_at_32p60s, change_at_33p30s, both 0.9% changed)",
+    "problem": "The chart sits almost still for about 1.1 s, through the longest VO gap (1.0 s at 32.64). You can't see the 'two worst tiles pulse' in the strip, so the hold reads as a frozen plate and is the softest moment for retention.",
+    "fix": "Make the pulse on the Chemainus and Eel dials clearly visible (scale 1.0 to 1.08 and back, plus a small needle wobble and settle), or cut the hold by 0.5 s."
+   },
+   {
+    "t": "44.17-46.4",
+    "shot": 7,
+    "element": "tail after the last word",
+    "problem": "About 2.2 s of picture with no VO or caption before the credits. Clicky's eye turn takes the first ~0.8 s, then the frame idles (action_clicky_24 frames 4-8 nearly identical apart from the brow).",
+    "fix": "Trim the tail by about 0.8 s, or give the last beat a final settle (needle eases back and a count tick) so the loop seam lands on an action."
+   },
+   {
+    "t": "32.64-33.64",
+    "shot": 5,
+    "element": "music duck",
+    "problem": "audio_report music_ducks shows the mix dropping 8.7 dB but the music stem alone RISING 4.9 dB inside this duck (music_stem_drop_db -4.9). The duck is being done by other layers falling away, not by the music, so the intent of change 11 is only half there.",
+    "fix": "Apply the 0.5 gain to the music stem itself across 32.64-33.64, as already happens at 40.6 (stem drops 8.0 dB there)."
+   },
+   {
+    "t": "10.74-15.17",
+    "shot": 3,
+    "element": "Kenai bank sonar housing, mount and work boat (f014.6)",
+    "problem": "Improved (lit cobbles, driftwood, lit peaks), but the sonar housing and boat hull are still mostly single flat fills with one highlight band and a thin contact shadow. Their finish lags Clicky and the brass props, and the shot has no character life.",
+    "fix": "Add a key/fill split and AO under the housing and the boat waterline, plus a slow hull bob and a ripple ring where the transducer enters the water."
+   },
+   {
+    "t": "31.8-33.6",
+    "shot": 5,
+    "element": "BC tile holding the shrunken shot-5 cutaway (f033.1, tile under the BRITISH COLUMBIA label)",
+    "problem": "After the pull-back, one BC tile keeps a tiny picture-in-picture of the Clicky scene instead of the water window every other tile shows. At 360 px (f033.1_360w) it reads as clutter on the one tile the chart wants you to read as the worst lean.",
+    "fix": "Cross-fade that tile's thumbnail to the standard water window once the pull-back settles (by about 32.4 s)."
+   },
+   {
+    "t": "31.8-33.6",
+    "shot": 5,
+    "element": "dial needles at phone size (f033.1_360w)",
+    "problem": "At 360 px the 9-11 deg leans on Kenai-Left/Right and Nushagak can't be told apart from level, so the 'near level, small UNDER' distinction is lost. Only the two big leans read. Not a fact problem, because the key marks the chart as illustrative with no numbers.",
+    "fix": "Thicken the needles to about 1.5x and add a faint swept wedge from 12 o'clock to the needle on every dial, as the two worst already have."
+   },
+   {
+    "t": "46.4-56.3",
+    "shot": "credits",
+    "element": "credits panel (f047.9)",
+    "problem": "Readable and complete: site, sources, and the MacLeod 'Wallpaper' CC BY 4.0 credit are all present. But the panel is translucent and the ghost of Clicky's gauge, count window and COUNT bracket shows through behind the text. It looks muddy.",
+    "fix": "Make the credits panel opaque, or blur and darken the plate behind it."
+   },
+   {
+    "t": "whole film",
+    "shot": "all",
+    "element": "palette",
+    "problem": "Steel blue-grey carries the underwater shots, the map ocean and the night lab, so the film sits near the 'defaults to blue' line. The river subject justifies it and brass and crimson accents carry the identity, so this is not a blocker, but the grade is pleasant rather than distinctive.",
+    "fix": "Warm the S4 bench and S6 lab key light further toward brass and push the sockeye crimson a step, so the blue reads as a choice."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.6,
+   "Illustration craft & detail": 7.8,
+   "Motion & animation craft": 7.2,
+   "Composition & staging": 7.6,
+   "Color & grade": 7.8,
+   "Typography & captions": 8.0,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.6,
+   "Accuracy & sourcing": 8.4,
+   "Alaska authenticity & cultural respect": 7.8,
+   "Writing & post quality": 7.8
+  },
+  "weighted_total": 7.68,
+  "concrete_defects": [
+   {
+    "t": "32.0-33.6",
+    "shot": "5 (coast chart dials)",
+    "element": "the whole chart once the dials have landed",
+    "problem": "Close to a dead hold. motion.json measures 0.9% change at both 32.60 and 33.30 s, and filmstrip_action_the_camera_18 frames 4 to 8 look the same. This is the film's payoff chart and it sits still for about 1.6 s, across the 1.0 s VO gap at 32.64. The 'worst tiles pulse' is too faint to show up in the measurement or in the frames.",
+    "fix": "Make the BC and California dials move visibly in the hold: the needle overshoots toward UNDER and settles, and a wedge glow pulses at about 20% scale. Or cut 0.6 s out of the hold."
+   },
+   {
+    "t": "2.9-3.4",
+    "shot": "1 (hook)",
+    "element": "the fish against the ONE FISH SLIPS PAST THE CLICK plate",
+    "problem": "In filmstrip_action_clicky_3 frames 2 and 3 the leaping sockeye and its +1 tag pass over the word CLICK, so art sits on top of type in the first 4 seconds.",
+    "fix": "Lower the fish's path about 60 px, or draw the plate above the fish layer."
+   },
+   {
+    "t": "31.2-31.9",
+    "shot": "5 (camera pull-back)",
+    "element": "the nested underwater frame shrinking onto the chart",
+    "problem": "In f031.2 the inset frame's hard edge cuts through the Alaska coast and a half-covered tile at the left edge, under a caption about BC and California. For about half a second it reads as a layering glitch rather than a reveal. The scene also shrinks into the BC tile, which suggests the opening footage comes from that site.",
+    "fix": "Shorten the pull-back to under 0.4 s with a soft vignette edge on the inset, and land it on a neutral tile or on no tile."
+   },
+   {
+    "t": "37.6-41.0",
+    "shot": "6 (human in the loop)",
+    "element": "the human hand",
+    "problem": "The hand comes in from the right edge, floats beside Clicky, and never touches it or a vial in the frames shown (f039.6, f041.0). The correction is described rather than shown, and the hand's finish (cuff, knuckle shading) is plainer than the brass and glass around it.",
+    "fix": "Have the fingertip press Clicky's thumb button on each of the three clicks, with a contact shadow and a squash on the button, and add one more shading step to the hand."
+   },
+   {
+    "t": "0-46",
+    "shot": "all",
+    "element": "caption band against Clicky's brass ring",
+    "problem": "The caption band covers Clicky's ring, so the ring shows up only when no caption is on screen (clicky_3 frames 6-7, clicky_24 frames 4-8). It reads as a prop popping in and out.",
+    "fix": "Raise Clicky about 80 px wherever a caption is up, or crop the ring out of the design consistently."
+   },
+   {
+    "t": "4.1-4.9 / 22.9-23.8",
+    "shot": "1-2 / 4",
+    "element": "VO gaps",
+    "problem": "Gaps of 0.8 and 0.84 s are filled mostly by music. Sound layering is thin apart from the tick, ding and whoosh effects.",
+    "fix": "Add a motivated effect in each gap, such as the paper flip tail and the token spin whirr, to bridge the pause."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 7.6,
+   "Illustration craft & detail": 7.8,
+   "Motion & animation craft": 7.3,
+   "Composition & staging": 7.6,
+   "Color & grade": 7.8,
+   "Typography & captions": 7.8,
+   "Sound design & mix": 7.4,
+   "VO\u2013illustration sync & entertainment": 7.6,
+   "Accuracy & sourcing": 8.6,
+   "Alaska authenticity & cultural respect": 8.0,
+   "Writing & post quality": 8.0
+  },
+  "weighted_total": 7.74,
+  "concrete_defects": [
+   {
+    "t": "32.47-33.64",
+    "shot": "5 (coast chart hold)",
+    "element": "whole frame during the 1.0 s VO gap and music duck",
+    "problem": "Close to frozen: motion.json measures 0.9% change at 32.60 s and again at 33.30 s. Over about 1.1 s the only motion is a faint pulse on the two worst tiles that you can't see in the strip. With the narration stopped and the music ducked, this is the film's deadest moment, and it lands right on the payoff chart.",
+    "fix": "Give the hold a performance. Have the Chemainus and Eel needles do a visible overshoot-and-settle (about 4-6 deg) and pop a scale pulse on their tiles, or trim the hold to about 0.5 s and bring the S6 cut forward."
+   },
+   {
+    "t": "33.1",
+    "shot": "5",
+    "element": "BRITISH COLUMBIA label vs the dial tile below it",
+    "problem": "The baseline of the COLUMBIA line touches and slightly overlaps the top arc of the dial at about x 870-1000, y 690-720. Type sits on art at the exact spot the VO names.",
+    "fix": "Move the label up about 20 px or nudge that tile down so they have clear separation."
+   },
+   {
+    "t": "43.7-45.9",
+    "shot": "7 (end Clicky)",
+    "element": "cobalt needle",
+    "problem": "The needle runs far past its arc, out to the drafting fish, and cuts across the UNDER label so the R is hidden (reads 'UNDE'). It is meant as a pointer, but it collides with the gauge's own text on the closing frame.",
+    "fix": "Stop the needle at the arc rim and point to the fish with a separate dashed leader, or route the needle so it clears the label."
+   },
+   {
+    "t": "8.0-10.6",
+    "shot": "2 (tile map)",
+    "element": "right-edge river tiles",
+    "problem": "Two or three Lower-48/BC tiles are cut off by the right frame edge (around x 1020-1080 at y 750-1200). The 9:16 frame also leaves the bottom 20% as empty sea. The frame feels cramped on the right and empty at the bottom.",
+    "fix": "Pan or scale the chart about 8% left and down so every tile sits inside the safe area and the empty sea shrinks."
+   },
+   {
+    "t": "27.1-29.5",
+    "shot": "5 (crowd and scale)",
+    "element": "scale beam meeting Clicky's side knob",
+    "problem": "The left end of the beam joins Clicky's side knob, so it reads as one prop sprouting out of the character. The tangent muddies the silhouette at the hero beat (the stamp SFX).",
+    "fix": "Set the scale about 60 px right so it has its own stand and footprint, with a gap from Clicky's knob."
+   },
+   {
+    "t": "26.14-28.38",
+    "shot": "5",
+    "element": "caption cue 'the AI tended / to undercount fish moving'",
+    "problem": "Lopsided two-line break (a short first line), and the sentence is split across three cues, so the clause 'in the main direction of the run' sits alone.",
+    "fix": "Break as 'the AI tended to undercount / fish moving in the main direction of the run,' across two cues."
+   },
+   {
+    "t": "37.6-41.4",
+    "shot": "6 (human hand)",
+    "element": "hand performance",
+    "problem": "The hand beat reads small at phone size: in the strip the hand stays almost entirely at the right edge, and Clicky's reaction is just an eye change. The 'human correction' payoff has little physical weight.",
+    "fix": "Bring the hand further into frame onto Clicky's button, give each of the three clicks a visible squash on Clicky with the counter ticking, and add a contact shadow under the fingers."
+   },
+   {
+    "t": "0.0-2.0",
+    "shot": "1",
+    "element": "hook",
+    "problem": "The opening is clear and charming, but no stake is on screen in the first 2 s. The 'eleven sites / four in Alaska' number doesn't arrive until about 5 s.",
+    "fix": "Pull the 0422-to-0424 tick and the slipping fish into the first second, so the miss happens before the title plate settles."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "S5 coast chart hold 32.0 to 33.6 s reads near still, 0.9 percent change, the worst tile pulse is too faint (j1 j2 j3 flow)",
+  "S5 music stem rises 4.9 dB inside the 32.64 s duck instead of dropping (j1 editor)",
+  "S5 BRITISH COLUMBIA label sits on the level dial tile at 33.1 s (j3 editor)",
+  "S2 right-edge Lower 48 and BC tiles cut by the frame edge, 8.0 to 10.6 s (j3)",
+  "S6 hand beat reads small at phone size and never touches Clicky (j2 j3)",
+  "S7 tail idles about 2 s after the last word, needle crosses the UNDER label (j1 j3)",
+  "Kenai dials at 360 px read level, small UNDER lean lost (j1)"
+ ],
+ "editor": {
+  "ship": true,
+  "false_facts_or_plates": [],
+  "findings": [
+   {
+    "t": 33.1,
+    "shot": "S5 b18",
+    "problem": "The BRITISH COLUMBIA label sits directly on top of the straight-up dial (the level, Dungeness-basis tile) and only to the right of the furthest-UNDER BC tile, the one with the scene inset. At 360 px (f033.1_360w.jpg) the eye reads the label as naming the level dial, so for a moment 'worst at sites in British Columbia' lands on the one tile that shows no lean. The gold pulse on the two worst tiles (f032.6) helps, but the pulse is gone by 33.1 to 33.3.",
+    "fix": "Nudge the BRITISH COLUMBIA label up and to the left so it sits above or beside the pulsing furthest-UNDER tile and clear of the level dial's arc. Or keep it on the mainland and run a short leader to the BC worst tile, the same way CALIFORNIA sits by its pins. Re-shoot a still at about 33.1 s."
+   },
+   {
+    "t": 10.4,
+    "shot": "S2 b7",
+    "problem": "Carried from round 1, still unconfirmed from the raster. The three KENAI pins still cluster at the head of the inlet (about x315, y380 in f010.4), and the KENAI label now sits south-east of them on the peninsula. Changes.md says geo_check passed against GNIS, but at this scale the pins read nearer Anchorage than Soldotna.",
+    "fix": "No change needed if the geo_check log shows the pins at Soldotna-area coordinates in the house conic. If the pins were placed by hand, re-run scripts/geo_check.py on the S2 pin coordinates."
+   },
+   {
+    "t": 32.64,
+    "shot": "S5 gap",
+    "problem": "Changes.md item 11 says the music drops about 6 dB in the 32.64 s gap. audio_report music_ducks shows the music stem alone going UP 4.9 dB inside that window (-21.6 to -16.7 dBFS). The mix only drops because the VO stops. The 40.6 s duck works as described (stem down 8.0 dB). Minor, and there is no dead air.",
+    "fix": "Check the duck automation on the music stem for 32.64 to 33.64. A music swell there may be authored, in which case correct the change list. Otherwise apply the 0.5 gain to the stem."
+   },
+   {
+    "t": 45.9,
+    "shot": "S7 b24 to credits",
+    "problem": "The needle ease-back and the WHICH WAY fade in the last 0.4 s (changes.md item 10) aren't sampled. f045.5 still shows the full needle and the token, and the next sample is the credits at 46.4. The counter jumps 0440 to 0420 at the loop, which the change list admits. The credits card sits between, so the seam is soft.",
+    "fix": "No action unless another panelist sees a snap. Sample a still at about 46.2 s next round to confirm the ease."
+   }
+  ],
+  "notes": "The round 1 false plate is fixed. In f033.1 (full size and 360 px), every tile carries the same dial. Nushagak, and the left and right Kenai dials, sit small UNDER and are never flat. The middle Kenai dial (Kenai-Channel) tips a hair toward OVER. The straight-up dial matches Dungeness, the two furthest-UNDER dials are on the BC and California tiles, and the other non-Alaska dials sit small to mid UNDER (one mid, matching Nanaimo). The chart shows 11 dials and no numbers, which matches the binding b10 Table 7 basis. The single UNDER/OVER key reads at phone size, with UNDER in cobalt on the left, which matches the needle grammar taught on Clicky, the tape and the scale. The chart shows no Chemainus or Eel name, only BRITISH COLUMBIA and CALIFORNIA. Nothing on the chart implies that Alaska's sites are free of the lean. In S6 the plate reads KENAI \u00b7 MOST STABLE SITES over trembling, not-quite-centered bubbles. The plate never says accurate or ready, and the narration keeps 'on the old score and a new one' (b8 GATE0). The NEW METRICS \u00b7 NMNE \u00b7 NMANE plate is now sampled (f021.0) and matches b11, landing with 'So they added two scores'. The plate figures and the 13 cues match their claims: b1 4 OF 11 SITES IN ALASKA \u00b7 KENAI \u00b7 NUSHAGAK, b20 ADF&G \u00b7 KENAI RM 19 SONAR \u00b7 RUN SIZE \u00b7 FISHING LIMITS with on-screen attribution, b26 NMAE plate, and b10 line with BC and California. HUMAN IN THE LOOP is absent at 39.6 and present at 41.0, which fits the change list's landing at 39.74 s on 'human'. The hook is up from frame 0 (ONE FISH SLIPS PAST THE CLICK, drafting sockeye inside about 1.15 s). The S1 needle now drops one notch to UNDER after the 2.78 s ding and holds at 4.4, 10.4 and 21.0. The S7 button WHICH WAY sits with the needle full to UNDER on the drafting fish. The credits card is readable and complete: arXiv 2610.22549, CFC26 code on GitHub, ADF&G, and the MacLeod 'Wallpaper' CC BY 4.0 credit. Mix: I -13.63, TP -3.16, no dead air. The remaining findings are polish and don't block. I read changes.md after my own pass."
+ },
+ "flow": {
+  "ship": true,
+  "findings": [
+   {
+    "t": 32.0,
+    "cut_or_shot": "S5 chart hold, 32.0 to 33.64 s (over the 1.0 s VO gap at 32.64)",
+    "problem": "The round 2 change list says the two worst tiles pulse during the hold. The measurement doesn't show it: change_at_32p60s and change_at_33p30s each measure 0.9% change (peak delta 119 and 185). In filmstrip_action_the_camera_18, frames 4 to 8 look the same. So about 1.6 s of the signature reveal reads as a frozen still, and the -6 dB music duck in the gap makes that stillness easier to notice. The pull-out itself, cutaway into the BC tile with the dials landing, is still the best move in the film.",
+    "fix": "Make the pulse visible: a bone glow ring about 6 to 8 px that blooms and fades on the BRITISH COLUMBIA and CALIFORNIA dials, and the two worst needles nudge further toward UNDER and settle. Or trim the hold to about 0.6 s and cut to S6 earlier, then drop the music duck so the gap carries the bed."
+   },
+   {
+    "t": 45.6,
+    "cut_or_shot": "S7 last frame against frame one (loop seam)",
+    "problem": "The loop composition matches: same cutaway, Clicky on its ledge, a drafting pair entering on the left. The counter jump is smaller than in round 1 (0440 back to 0420). In filmstrip_action_clicky_24, though, the needle is still the full extended UNDER line at 45.59 s. The promised ease back to the stub happens only in the last 0.4 s, behind the fading WHICH WAY plate. That is too short to read, so on a replay the needle will still look like it snaps from the extended UNDER line back to the centred stub.",
+    "fix": "Start the needle's ease back to the stub about 0.8 s from the end, or move it under the dimmed credits backdrop (Clicky is visible there at 46.4 to 56.3 s) and roll the counter back there too, so frame one picks up an object that is already reset."
+   },
+   {
+    "t": 27.13,
+    "cut_or_shot": "S4 to S5 scale continuity (b17 slam)",
+    "problem": "Better than round 1: the beam is on a centre post, the tilt reads, and UNDER is low on the left. But the UNDER side still reads as a brass block or weight stack sitting on the ledge, not a hanging pan matching S4's two symmetric pans (compare f022.9 with f027.1). The 'UNDER pan drops onto a stop and bounces' reads as a beam tilt more than a pan bottoming out.",
+    "fix": "Polish: hang the S5 UNDER pan from chains like S4's, and let it land on a small nickel stop with one visible bounce on 'undercount'."
+   },
+   {
+    "t": 4.92,
+    "cut_or_shot": "S1 to S2 card flip, S2 to S3, S3 to S4, S5 to S6, S6 to S7",
+    "problem": "No defect. The flip carries Clicky onto the chart and the tile stack now reads as the deck the tiles deal from. The hard cut to the real Kenai bank is a planned change of register. The bench cut lands on 'old score' and the S4 case drop now has weight. The cut to the dark shelf lands on 'most stable'. The hand now acts through the 40.6 s gap: 0437 to 0439 to 0440, then withdraws, and that leads into the cut back to the river.",
+    "fix": "None."
+   }
+  ],
+  "notes": "Cut 2 has better flow than cut 1 and ships. Round 1 items fixed: the chart markers are now UNDER/OVER dials with one key, so 'most lean UNDER' reads in the film's own visual grammar. The duplicate HOW FAR OFF / WHICH WAY top plate is gone, so the token flip carries the turn by itself. The S4 opening has a real drop (9.3% and 11.1% change against 4.2% and 9.0% before). The hand no longer holds a dead pose at the end of S6. Counter, transcribed from the stills: 0420 (0.2 s), 0422 (2.1), 0424 (4.4, 6.2, 10.4, 18.7 to 22.9), 0430 to 0434 (27.2 to 29.5), 0436 (31.2), 0437 (35.4, 37.4), 0439 (39.6), 0440 (41.0, 43.7, 45.5). It runs one way and matches change 4. The loop jump back to 0420 is small. Throughline needle follows the board: a stub at frame one, tipped toward UNDER from the 2.8 s ding, twitching further at 21.6, pinned at 27 to 31 with the scale low on UNDER, and an extended line pointing at the drafting fish at 43.2. The hook is paid in the first 2 s (ONE FISH SLIPS PAST THE CLICK, the drafting pair, a smug Clicky). Every 5 s window has a motion event, a reveal or a turn in the argument. No dead air: all 9 gaps of 0.5 s or more carry bed at -23.1 to -41.3 dBFS. Main remaining weakness: the chart hold from 32.0 to 33.64 measures 0.9% change, so the pulse the change list promises isn't visible. Second: the needle reset at the loop seam is too short to read. Both are polish against a sound sequence. The credits card (46.4 to 56.3 s) is readable and complete: ALASKA.AI, the site, three sources, and the MacLeod 'Wallpaper' CC BY 4.0 credit. Evidence: /home/user/alaska-ai-weekly/out/evidence/contact_square.jpg, /home/user/alaska-ai-weekly/out/evidence/filmstrip_change_at_32p60s.jpg, /home/user/alaska-ai-weekly/out/evidence/filmstrip_action_the_camera_18.jpg, /home/user/alaska-ai-weekly/out/evidence/filmstrip_action_clicky_24.jpg, /home/user/alaska-ai-weekly/out/evidence/filmstrip_action_the_brass_scale_17.jpg, /home/user/alaska-ai-weekly/out/evidence/motion.json, /home/user/alaska-ai-weekly/out/evidence/audio_report.json."
+ }
+}

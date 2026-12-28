@@ -1,0 +1,22 @@
+2 new scores catch which way an AI fish count leans. Four of the 11 test sites are in Alaska.
+A score that only says how far off a count is hides which way it's off. Direction belongs on any AI count before it goes near a river.
+
+The benchmark is CFC26, built by researchers at Caltech and MIT. Three of its Alaska sites sit on the Kenai and one on the Nushagak.
+
+Fish and Game says managers rely heavily on its own Kenai River Mile 19 sonar to judge when the sockeye run arrives, how big it is and how much fishing to allow.
+
+The old score, nMAE, treats overcounting and undercounting the same. It tells you how far off a count runs, never which way. That's where bias can hide.
+
+So the researchers added two scores, nMNE and nMANE. They track whether total counts drift in one direction.
+
+Split by upstream and downstream, the models tended to undercount fish moving in the main direction of the run. The lean was worst at sites in British Columbia and California.
+
+The Kenai sites were the most stable on the old score and a new one. Stable isn't the same as settled. Automated methods still need significant human correction.
+
+The hopeful part is the test itself. The benchmark now scores direction, and its dataset and code are public. Any team building a sonar counter can see which way its model leans before anyone trusts the total.
+
+When a count looks right, ask which way.
+
+If an AI fish count landed on your desk, what would you need to know about its lean before you'd act on it?
+
+#MachineLearning #Fisheries #ComputerVision #FisheriesScience #KenaiRiver

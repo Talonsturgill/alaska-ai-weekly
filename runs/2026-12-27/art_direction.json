@@ -1,0 +1,218 @@
+{
+ "run_date": "2026-12-27",
+ "title": "Which Way It Leans",
+ "treatment": "A new fish counting benchmark (CFC26, NeurIPS poster December 11th) is built on eleven sonar sites, four of them in Alaska, three on the Kenai and one on the Nushagak (b1). Its point is the sign of the error. The old score, nMAE, treats overcounts and undercounts the same, which can hide bias (b26), so two new scores, nMNE and nMANE, track which way a count drifts (b11). With them the researchers found a hidden upstream versus downstream bias (b9), the models tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California (b10, the proof). The Kenai sites were the most stable on nMAE and nMANE (b8), and automated methods still need significant correction by people (b14). Alaska Fish and Game says Kenai sonar helps set fishing limits (b20), the stake. Drawn as CLICKY, a brass tally clicker whose face is a sonar lens that throws the scan bars, with an UNDER and OVER needle on its crown, grinning through a side-on underwater cutaway while one sockeye drafts in another's slipstream and slips past the click by 1.2 s (the cold open, no place label), then a chart of eleven river tiles, a daylight Kenai bank with a float line stopping at a marker buoy, a bench where a steel tape folds UNDER and OVER onto one mark and a two-pan scale reads which way, the rehook where a crowd slips past and the scale slams to UNDER with Clicky's needle pinned, a coast pullback into the British Columbia tile where most tiles lean UNDER and British Columbia and California rise tallest, a dark lamp-raked shelf where the three Kenai tiles stand as glass windows whose bubble levels settle near center and keep trembling, a human hand clicking Clicky's count forward, and the same drafting fish in the button on Clicky's UNDER side as its needle points at UNDER and the fish together.",
+ "palette": {
+  "roles": {
+   "sky": "the river's surface seen from below in late summer sun, a sunlit haze #6F8C99 grading down to sunlit silt blue #4A6878, bright caustic shafts #9DB9C4 at 30 percent, river ink #10202E only in the bottom third and in shadow. WHY: a side-on view under a clear, lit summer salmon river is where a fish slips by unseen, and no film this month has been underwater; this water is clear and sunlit, never murky, because the angle is hopeful",
+   "ground": "river ink #10202E water with a gravel bed #3A3F3B and bed stones #565C55 in the cutaways; on the bench a bone plate #EFE7D8 with a warm shade #D7CBB4 and a faint ruled grid #C9BDA6; the coast chart is bone paper with silt blue water #4A6878 and kelp olive #5E6B3A land. WHY: the measuring world is paper and steel on a bone bench, the counted world is dark water, so every cut says which world you are in. KENAI BANK (S3, pinned so it can't drift toward 12-26's teal): sky #E4E9EA, water sunlit silt blue #4A6878 with a milky #6F8C99 lift and no teal or green-blue, spruce and bank brush kelp olive #5E6B3A with a darker #3F4A28, gravel #565C55, FishingBoat hull bone #EFE7D8 with a nickel #A9B2B8 waterline stripe and no crimson trim, the marker buoy bone with a single river ink #10202E band and a nickel top ring. S6 SHELF: a dark river ink #10202E back wall and a brass-edged shelf, no bone plate, so S6 is a different world from S4's bright bone bench",
+   "hero": "Clicky in tally brass #A8742F with a shade #7A5220 and a highlight #D9A75A, a nickel #A9B2B8 bezel, a round sonar-lens face (nickel rim, a pale caustic #9DB9C4 glass with ink dot eyes and one brow behind it) that throws the scan bars, a bone count window below the lens, and on its crown, just above the lens rim, a nickel-hubbed arc gauge at least 90 px across at phone scale whose arc rises above the silhouette, its UNDER end on screen-left and OVER on screen-right, so the needle, the lens and the sweat bead read in one face-on frame, carrying a cobalt needle with a 2 px bone #EFE7D8 outline that sits proud of the silhouette. Tiers 70/20/10: the lens face, needle and count window carry 70, the brass body 20, the bezel screws and knurl 10. WHY: the lens is Clicky's machine tell, the bars come from it, so the miss is the machine's; the clicker is an old mechanical brass tool, warm against the water",
+   "accent": "direction cobalt #2E5FD0 (shade #1F3F92) means the sign of the error only, and appears on the needle, the tilt markers on the tiles, the open tape's minus-to-plus line and the WHICH WAY token, nowhere else. Every cobalt mark that sits on river ink uses the lifted tint #5A86F0. The scan bars are NOT cobalt, they are hard-edged verticals in pale caustic #9DB9C4 at 45 percent with a 1 px nickel #A9B2B8 edge and short nickel tick caps top and bottom, joined to Clicky's lens by a faint 15 percent projection wedge so they visibly come out of Clicky. The ambient caustic shafts stay soft, diagonal and falling right at 30 percent and are kept out of the x520 to 680 band, so the machine's count window never reads as sunlight, and the b2 and b21 flickers are a pale caustic brightening of one bar. Sockeye crimson #C23B3B (shade #8E2626) is the fish's flush and appears on nothing else, no cuff and no trim. WHY: the story is which way the error leans, so one colour means that and nothing else, and the fish are the one warm saturated life in the water",
+   "shadow": "river ink #10202E at 70 percent for contact shadows in the water and warm umber #5A4A36 at 45 percent on the bench, with a nickel #A9B2B8 rim on steel"
+  },
+  "mood": "clear, bright and a little wry. A cheerful counter in sunlit water, a warm bench that finds the lean, an honest close that is a check, not an alarm",
+  "divergence": "Against 12-26 (rain teal #B9CDC9, mist #DCE6E2, cedar table #7A5C44, slate-green spruce #56706A, salmonberry orange): no teal, no cedar, no orange, the water is river ink and sunlit silt blue. Against 12-25 (apricot #F6B98A, pale gold #FBE0AE, snow pink #F2D6CC, blue-grey #9FB0C2, no green): no apricot, gold or pink, the warmth is brass, and the one saturated warm is sockeye crimson. Against 10-28 on this same preprint (green-black water, phosphor mint, orange echoes, one pale gold center line): no mint, no orange or amber echo, no gold line, no top-down sonar fan; this water is side-on, ink navy, and its one cool accent means direction. The blue is not a default: cobalt is the film's subject (which way) and appears nowhere it doesn't mean direction. Against 12-24 (indigo blue-hour #232A5C, dial yellow): the dark here is a navy river ink #10202E held to the bottom third of the water under a sunlit silt blue haze, never a violet indigo field, and there is no yellow"
+ },
+ "light": {
+  "time_of_day": "late summer midday on a clear salmon river, seen from under the sunlit surface in the cutaways, an overcast summer noon on the Kenai bank in the stake, a warm overhead work lamp on the bright bone bench (S4), and a single low brass lamp raking from screen-left across a dark river ink shelf at night (S6, a different world from S4)",
+  "direction": "underwater, a soft top-left key through the surface with caustic shafts falling to the right; on the bench, a warm overhead lamp from upper right throwing short shadows down-left",
+  "key_fill_rim": "cutaway key #9DB9C4 at 0.6 from upper left through caustics, fill river ink at 0.3, a cool nickel rim #C9D2D6 on Clicky's bezel and a silver rim on each sockeye's back; bench key a warm lamp #FFE3B5 at 0.85, fill bone bounce at 0.4, nickel rim on the tape and the scale beam; Kenai bank a flat overcast key #E4E9EA, DayGrade sunIntensity 0.25 (the one number for this key), with soft shadows; S6 a low raking brass lamp #FFD28A from screen-left at 0.7 over a river ink shelf, fill 0.15, glass edge rims",
+  "depth": "three planes in every cutaway, a far plane of sunlit haze graded #4A6878 to #6F8C99 with slow drifting motes (this water is clear and lit, not dark), the mid fish lane y700 to 1060 crossed by the pale scan bars, and a near gravel ledge where Clicky sits; river ink #10202E only in the bottom third and the shadows. On the bench the plate, the props and a near soft-focus ruler edge; on the chart the paper, the raised tiles with contact shadows and the hovering tilt markers; on the S6 bench the glass windows, their bubble levels and a soft lamp falloff behind. lib/lighting.tsx executes the key, rim and contact shadows, stage3d Planes the parallax",
+  "light_story": "a clear, bright arc. Clear sunlit summer water from below, a warm golden lamp-lit bench where the lean shows, at the S5 slam the underwater key drops from 0.6 to 0.45 and the caustics flatten, recovering on the pull-out, a lamp-lit bench again for the Kenai bubble levels, and one brighter sunlit shaft on the drafting fish in the S7 button as Clicky turns to look",
+  "executors": {
+   "DayGrade": {
+    "underwater": {
+     "sky": "#9DB9C4",
+     "bounce": "#4A6878",
+     "amount": 0.8,
+     "floor": 0.55,
+     "haze": 0.45,
+     "sunX": 220,
+     "sunY": 260,
+     "sunIntensity": 0.6,
+     "rehook_sunIntensity": 0.45
+    },
+    "kenai_overcast": {
+     "sky": "#E4E9EA",
+     "bounce": "#B8B2A0",
+     "amount": 0.7,
+     "floor": 0.6,
+     "haze": 0.4,
+     "sunX": 540,
+     "sunY": 300,
+     "sunIntensity": 0.25
+    },
+    "bench_lamp": {
+     "sky": "#F4E6CC",
+     "bounce": "#FFE3B5",
+     "amount": 0.75,
+     "floor": 0.5,
+     "haze": 0.15,
+     "sunX": 860,
+     "sunY": 380,
+     "sunIntensity": 0.85
+    },
+    "shelf_lamp": {
+     "sky": "#10202E",
+     "bounce": "#FFD28A",
+     "amount": 0.8,
+     "floor": 0.35,
+     "haze": 0.1,
+     "sunX": 120,
+     "sunY": 980,
+     "sunIntensity": 0.7
+    }
+   },
+   "GradeLayer": {
+    "underwater": {
+     "warmth": 0.05,
+     "vignette": 0.22,
+     "bloom": 0.18,
+     "grain": 0.05
+    },
+    "kenai_overcast": {
+     "warmth": 0.0,
+     "vignette": 0.18,
+     "bloom": 0.08,
+     "grain": 0.05
+    },
+    "bench_lamp": {
+     "warmth": 0.22,
+     "vignette": 0.26,
+     "bloom": 0.14,
+     "grain": 0.05
+    },
+    "shelf_lamp": {
+     "warmth": 0.28,
+     "vignette": 0.42,
+     "bloom": 0.2,
+     "grain": 0.05
+    }
+   },
+   "RimLight": {
+    "w": 2,
+    "color": "#C9D2D6",
+    "opacity": 0.8,
+    "targets": [
+     "Clicky bezel and lens rim",
+     "each sockeye's back",
+     "the tape blade",
+     "the scale beam",
+     "the glass window edges in S6"
+    ]
+   },
+   "ContactShadow": {
+    "water": {
+     "color": "#10202E",
+     "opacity": 0.7,
+     "blur": 6
+    },
+    "bench": {
+     "color": "#5A4A36",
+     "opacity": 0.45,
+     "blur": 4
+    },
+    "chart": {
+     "color": "#5A4A36",
+     "opacity": 0.35,
+     "blur": 3
+    }
+   },
+   "FormGradients": {
+    "bases": {
+     "brass": "#A8742F",
+     "nickel": "#A9B2B8",
+     "bone": "#EFE7D8",
+     "riverInk": "#10202E",
+     "sockeye": "#C23B3B",
+     "kelpOlive": "#5E6B3A"
+    }
+   },
+   "Stage3D_z": {
+    "S1": {
+     "haze": -900,
+     "lane": -300,
+     "bars": -260,
+     "ledge_clicky": 0,
+     "headline": 120
+    },
+    "S2": {
+     "bench": -200,
+     "chart": -120,
+     "tiles": -80,
+     "pins": -40,
+     "clicky": 0,
+     "plate": 80
+    },
+    "S3": {
+     "mountains": -1200,
+     "spruce_bank": -700,
+     "river_boat_buoy": -350,
+     "near_bank_housing": 0,
+     "plate": 80
+    },
+    "S4": {
+     "bench": -200,
+     "tape_tags": -60,
+     "scale": -40,
+     "clicky": 0,
+     "ruler_edge": 140,
+     "plates": 80
+    },
+    "S5": {
+     "haze": -900,
+     "lane_crowd": -300,
+     "bars": -260,
+     "ledge_scale_tape": -20,
+     "clicky": 0,
+     "plates": 100,
+     "pullout_chart": -1600
+    },
+    "S6": {
+     "lamp_falloff": -600,
+     "glass_windows": -120,
+     "bubble_levels": -100,
+     "clicky": 0,
+     "hand": 60,
+     "plates": 90
+    },
+    "S7": {
+     "haze": -900,
+     "lane": -300,
+     "bars": -260,
+     "ledge_clicky": 0,
+     "token": 100
+    }
+   }
+  },
+  "per_shot": {
+   "S1": "underwater DayGrade, key #9DB9C4 at 0.6 from upper left through caustics, sunlit haze far plane, nickel rim on Clicky and silver rims on the sockeye",
+   "S2": "bench lamp DayGrade from upper right at 0.85 over the bone chart, umber contact shadows under every tile, the face-down card in the corner in shade",
+   "S3": "Kenai overcast DayGrade, flat key #E4E9EA at sunIntensity 0.25, soft shadows, no rim, played straight, in the pinned Kenai bank palette (no teal)",
+   "S4": "bench lamp DayGrade at 0.85, warm GradeLayer 0.22, nickel rim on the tape and the beam, short shadows down-left",
+   "S5": "underwater DayGrade, key drops 0.6 to 0.45 and caustics flatten at the slam, recovering as the pull-out begins. GRADE CROSSFADE: underwater DayGrade holds until the shrinking cutaway reaches about 40 percent of frame width, then crossfades to bench_lamp over the last 1.2 s of the move. The British Columbia tile window keeps the underwater grade at reduced amount (0.5), so the match still reads as the same water",
+   "S6": "shelf_lamp DayGrade, NOT S4's bench. A single low brass lamp from screen-left rakes across a dark river ink shelf, the three glass windows fill the frame edge to edge (x60 to 1020), long shadows to the right, rims on the glass edges, glints on the bubbles, the hand's sleeve lit from the side",
+   "S7": "underwater DayGrade as S1, plus one brighter caustic shaft (sunIntensity +0.15) on the drafting fish as Clicky turns"
+  }
+ },
+ "shape_language": "FLOWING CURVES AGAINST STRAIGHT RULES. The counted world is long S-curves, the river current drifting right to left, the sockeye bodies working against it, the drafting tuck. The measuring world is straight edges and pivots, the steel tape, the scale beam, the tile grid, the tilt markers and the bubble levels, and the sign of the error is always a straight cobalt line. Clicky is a circle (the lens and the body), the closed loop that counts without asking which way. Its needle sits on the crown arc above the lens, a short cobalt stub from b1, and it extends into a full straight line only in the button, pointing at UNDER and the fish",
+ "casting": {
+  "hero": "CLICKY, TallyCounter variant clicker (props.tsx), shelf hero, first time as hero, dedupe --hero TallyCounter FRESH, with a sonar-lens face so it reads as a machine counter, never the human counter's hand tool. The lens throws the scan bars, the needle and count window carry the story",
+  "supporting": "one sockeye look for every fish, Salmon v3 (fauna.tsx) in the OCEAN phase (chrome body, silver back rim) plus a crimson #C23B3B FormGradient flank wash at about 35 percent clipped to the body path, never spawn mode (its green head and hooked jaw would be a second look), no coho and no second species; TapeMeasure (lib/nib.tsx) for the nMAE fold; ScalePans (fiber.tsx) for UNDER (left) and OVER (right); two nickel grade tags drawn from the kit for the stacked gag (no rubber stamp); WestCoast, Pin (fiber.tsx) and AlaskaOutline (lib/akgeo.tsx) for the chart of eleven tiles, each tile window river ink #10202E so the S5 shrink reads as a match; RiverBG daylight (lib/biomes.tsx) and FishingBoat (vehicles.tsx) for the Kenai bank, stake only, FishingBoat hull bone with a nickel waterline stripe, with a float line and a bone marker buoy with one river ink #10202E band and a nickel top ring, drawn from kit primitives; three glass river windows with brass-capped bubble levels for S6, drawn in the scene from kit primitives, each vial filled pale caustic #9DB9C4 with two cobalt centre ticks (a bubble off centre is a lean); the articulated Hand (lib/hand.tsx) with grip=\"thumb\" and thumbDetent (the 12-24 engine advance), so each forward click lands on a real detent with a squash on Clicky, never a slide, in a plain charcoal-navy #26303A sleeve, no trim, no cobalt, no crimson; BoxLabel, StatBurst (kit.tsx) for plates",
+  "net_new": "A reusable face option on TallyCounter, `face`, a round sonar-lens face in the bezel above the count window with dot eyes, lids and one brow behind the glass, plus a crown-mounted arc gauge (on the top crown just above the lens rim, arc rising above the silhouette, UNDER screen-left, OVER screen-right) `needle` (UNDER and OVER ends, value -1 to 1, `needleLen` stub to full). Params, acted through objectAct (lib/objectact.ts): face (bool), mood (grin, beam, flicker, sweat, wince, look), eyeDir (-1 to 1), brow (-1 to 1), sweatBead (0 to 1), lensGlow (0 to 1, drives the scan bars), needle (-1 to 1), needleLen (0.35 to 1). objectAct drives b2 (flicker), b15 (sweat, needle -1), b19 (wince) and b21 (look, needleLen 1, needle toward UNDER). Registered in ASSET_MANIFEST.md with asset_index rerun in the same commit. The scan bars are drawn in the scene from kit primitives, not a new asset",
+  "avoid": "Odometer and the whole sonar kit (lib/sonar.tsx, 10-28), any top-down fan, DialGauge, Wedge, Lappy, Dotty, rubber stamps (12-24, 12-25, 12-26), an oatmeal cuff, coho, any crimson or navy work-jacket trim, any red or orange buoy, spawn-mode salmon, a gauge on Clicky's back, cobalt scan bars"
+ },
+ "motion_language": "The current drifts right to left, steadily, with particles, motes and caustics all moving right to left. The sockeye swim left to right against it with visible tail effort, and the drafting fish coasts in the leader's slipstream with its tail nearly still. (This is staging of a salmon river, never a claim about which direction the missed fish moved.) Clicky moves in springs, a squash on every click, a lean toward each fish, a flicker of the eyes on the miss, and its needle twitches with secondary overshoot. The bench moves mechanically, the tape case slams, the tape pays out with a ratchet and folds with a hard snap, the beam swings and settles with a damped overshoot, the bubbles slide in and tremble. Key hero moves with 180-degree motion blur, anticipation and overshoot: the drafting sockeye's slip past the click (by 1.2 s), the scale slam to UNDER (the rehook, the one camera kick), the hand clicking the count forward, and Clicky's turn to the fish in the button",
+ "composition": {
+  "focal": "Clicky on the near gravel ledge at about x260 y1180 in S1, S5 and S7, clear of the fish lane at y700 to 1060, the pale scan bars at x560 to 640 thrown up from its lens, so the drafting fish passes the bars in clear view with nothing in front of it; the lit Alaska tiles at the top of the chart in S2 with Clicky at the southern edge; the tape and the scale centered y800 to 1200 on the bench in S4; the three glass windows filling the frame x60 to 1020 y600 to 1040 on the dark shelf in S6",
+  "negative_space": "the open sunlit water above the fish lane in the cutaways, the bone plate around the tape fold, the empty Pacific water left of the coast chart",
+  "safe_area": "every hero action and plate inside y 420 to 1500 for the 1:1 square, nothing load-bearing below the caption top at y 1330 except the gravel ledge",
+  "signature_shot": "S5, the rehook. In the underwater cutaway a crowd of sockeye slips past Clicky while it clicks faster and sweats. The brass scale and the folded nMAE tape sit on the near gravel ledge, each with a nickel rim and a river ink contact shadow (scale x700 to 980 y1070 to 1300, its top clear of the lane bottom at y1060, tape x560 to 680 y1270, Clicky x140 to 400 y1060 to 1300, lane y700 to 1060, bars x560 to 640). The scale slams to UNDER with the camera's one kick while the folded tape lies still, the light dipping, and in one continuous pull-out the cutaway shrinks into the British Columbia tile of eleven river-ink tiles on the coast chart, where most tiles lean UNDER at varied heights and the British Columbia and California markers rise tallest. THE FROZEN FRAME a stranger remembers: Clicky sweating, its needle pinned hard over at UNDER, the UNDER pan bottomed, sockeye streaming past",
+  "scale_floor": "Clicky at least 260 px across whenever it acts, eyes at least 26 px; tile labels at least 34 px caps; plates at least 40 px caps",
+  "plates": "river-ink #10202E plates at 92 percent with a 1.5 px bone #EFE7D8 border and bone type, lifted cobalt #5A86F0 used on a plate only for a direction word"
+ },
+ "craft_advance": "None owed beyond the TallyCounter face option.",
+ "revision": 3,
+ "marker_basis": "Tilt markers are illustrative, no numbers on screen, heights from Table 7 nMANE (Balanced Sampling ID): Chemainus (BRITISH COLUMBIA label) and Eel (CALIFORNIA label) tallest UNDER, Nanaimo and Elwha small to mid UNDER, Klamath and Mad small UNDER, Kenai-Left, Kenai-Right and Nushagak small and near level UNDER (never flat), Kenai-Channel a hair toward OVER, Dungeness level. Ruling 6's 'Nushagak an ordinary mid lean' is not drawn: the paper groups Nushagak with the robust sites (claims.json b10 note). CHECKED 2026-12-28 for Gate 0C r2: Table 7 nMANE ID shows Kenai-Channel +0.030 (positive), so the one Kenai marker a hair toward OVER is kept; Dungeness 0.000 supports the one unlabelled dead-level tile.",
+ "gate0_r2": "0D r2 fixes 1 to 8 and both polish notes written in (crown gauge, hard scan bars vs soft caustics, bone buoy, pinned Kenai bank palette, ocean-phase sockeye with crimson wash, S5 grade crossfade, Hand thumb detent, sunlit negative space and cobalt vial ticks, scale y1070, Kenai key one number). S6 moved to a dark lamp-raked shelf so it is a different world from S4 (0C r2 note)."
+}

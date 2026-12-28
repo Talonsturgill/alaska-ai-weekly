@@ -1,0 +1,40 @@
+{
+ "gate": "0D",
+ "round": 2,
+ "ship": true,
+ "fixes": [
+  {
+   "where": "palette.roles.hero / throughline needle",
+   "fix": "Hero, storyboard b1 and net_new all put the arc gauge 'on its back', but Clicky is drawn face-on with the lens toward camera, so a gauge on its back can't be seen at the same time as the face. Mount the nickel-hubbed arc on Clicky's top crown, just above the lens rim, with the arc rising above the silhouette, UNDER on screen-left and OVER on screen-right. Then the needle, the lens and the sweat bead all read in one frame: S5's frozen frame and S7's point-at-the-fish both depend on it. Change 'on its back' to 'on its crown' everywhere."
+  },
+  {
+   "where": "palette.roles.accent / scan bars",
+   "fix": "The scan bars (#9DB9C4 at 35 percent) are nearly the same colour and opacity as the ambient caustic shafts (#9DB9C4 at 30 percent), so a stranger can't tell the machine's count window from sunlight, and the hook depends on seeing it. Keep the caustics soft, diagonal and falling right at 30 percent, and keep them out of the x520 to 680 band. Draw the bars as hard-edged verticals at 45 percent with the 1 px nickel edge and short nickel tick caps top and bottom, joined to the lens by a faint 15 percent projection wedge so they visibly come out of Clicky."
+  },
+  {
+   "where": "casting.supporting / Kenai bank buoy",
+   "fix": "The 'bone and red marker buoy' breaks the plan's own rule that crimson belongs only to the fish, and an orange-red would bring back 12-26's salmonberry. Make the buoy bone with a single river ink #10202E band and a nickel top ring."
+  },
+  {
+   "where": "palette.roles.ground / S3 Kenai bank",
+   "fix": "No palette is given for the Kenai bank, and RiverBG daylight plus the real Kenai's glacial turquoise would drift into 12-26's banned teal. Pin it: sky #E4E9EA, water sunlit silt blue #4A6878 with a milky #6F8C99 lift and no teal or green-blue, spruce and bank brush in kelp olive #5E6B3A with a darker #3F4A28, gravel #565C55, FishingBoat hull bone with a nickel waterline stripe and no crimson trim."
+  },
+  {
+   "where": "casting.supporting / Salmon look",
+   "fix": "State how 'chrome with a crimson flush' is executed on Salmon v3, which ships as ocean chrome or full spawn. Use the ocean phase (chrome, silver back rim) plus a crimson #C23B3B FormGradient flank wash at about 35 percent, clipped to the body path. Don't use spawn mode: its green head and hooked jaw would be a second look."
+  },
+  {
+   "where": "light.per_shot.S5",
+   "fix": "S5 starts underwater and ends on the bench-lamp chart in one continuous pull-out, so schedule the grade crossfade. Underwater DayGrade holds until the cutaway reaches about 40 percent of frame width, then crossfades to bench_lamp over the last 1.2 s of the move. The BC tile window keeps the underwater grade at reduced amount, so the match still reads as the same water."
+  },
+  {
+   "where": "casting.supporting / Hand (S6 b20)",
+   "fix": "Cast the click as Hand grip=\"thumb\" with thumbDetent (lib/hand.tsx, the 12-24 engine advance), so each forward click lands on a real detent with a squash on Clicky, not a slide. Keep the sleeve plain #26303A."
+  },
+  {
+   "where": "composition.negative_space / S6 bubble levels",
+   "fix": "Replace 'the open murk above the fish lane' with 'the open sunlit water above the fish lane', so the murk ruling holds everywhere. Give the S6 vials two cobalt centre ticks, because a bubble off centre is a lean, and fill the vials pale caustic #9DB9C4 so cobalt stays on direction only."
+  }
+ ],
+ "notes": "Every round 1 fix landed and checks out: the current runs right to left against left-to-right fish, the bars are off cobalt, the needle has its outline, hub and lifted tint, the executors and per-shot light are written, the light drop is underwater, the far plane is sunlit, S5 is staged in coordinates with its frozen frame named, the lane is clear of Clicky, there's one sockeye look and the sleeve is plain, and ASSET_INDEX confirms TallyCounter, Salmon, TapeMeasure, ScalePans, WestCoast, Pin, AlaskaOutline, RiverBG, FishingBoat and Hand. Ship is true on the condition that fixes 1 to 4 are written into the plan before any code. A needle a viewer can't see or bars that read as sunlight would sink the throughline and the hook, and all four are one-line paper edits. Polish: the scale's top (y1040) cuts 20 px into the lane bottom (y1060), so drop it to y1070, and the Kenai per-shot key of 0.8 doesn't match the DayGrade sunIntensity of 0.25, so pick one number."
+}
