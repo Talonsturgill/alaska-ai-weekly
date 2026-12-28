@@ -1217,6 +1217,15 @@ def main():
         for _r in _rows:
             print(f"dispatch_mix: music duck {_r['t0']:.2f}-{_r['t1']:.2f}s gain {_r['gain']:g}, music stem "
                   f"{_r['dbfs_inside']} dBFS inside vs {_r['dbfs_before']} before ({_r['drop_db']} dB drop)")
+        # the duck must be heard on the music itself (weekly pass 2026-12-28, audio_report.duck_shortfalls)
+        from audio_report import duck_shortfalls as _short
+        _bad = _short(_rows)
+        if _bad:
+            raise SystemExit("dispatch_mix: MUSIC DUCK SHORTFALL, the music stem doesn't fall where the board ducks it: "
+                             + "; ".join(f"{r['t0']:.2f}-{r['t1']:.2f}s gain {r['gain']:g} drops {r['drop_db']} dB "
+                                         f"against the second before (needs {need:g})" for r, need in _bad)
+                             + ". The track swells there: lower that duck's gain, or start the window before the "
+                               "swell, in storyboard audio_arc.music_ducks")
     elif os.path.exists(_ducks_path):
         os.remove(_ducks_path)
     pinterest_audio(voice_stem, background_stem)

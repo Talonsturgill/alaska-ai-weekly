@@ -1,22 +1,35 @@
 {
  "last_pass": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "shipped": [
-   "plate-wrap-separator (repeat 2): new plate_wrap_check.py make_cut source gate fails a wrapped *Lines entry that ends or starts on a separator and prints the corrected split; fails Ep1226 line 562 (93a8e670)",
-   "music-under-speech-level dead-air gap + dip-floor-test-margin-vs-mixer-gate: speech_priority counts a window as narration only within 40 dB of the take's p90, 18 dB margin unchanged; 12-26 remix gap -50.4 to -25.9 dBFS; dispatch_mix DIP FLOOR fails at dead air + 5 (92a1c1b2)",
-   "held-figure-motion (repeat 11): a HeldTravel over half the frame (the Frame cast in Ep1211 to Ep1226) no longer counts as treating a held strip; held_plan --gate fails Ep1226 S2 (41f10c2a)",
-   "editor-stamp-verbatim-fix + caption-editor-stamp-verbatim-fixes: caption_rounds.py editor-stamp --apply-fixes applies only the editor's quoted line -> fix on the text it read and stamps; verification added a guard so a fix is never applied twice (91ad28a7 + verify commit)",
-   "vo-rate-over-pace: vo_length_estimate learns the 12-26 round 1 take (109 words, 47.3 s), that script now predicts 45.5 s, out of band before a synth (3d7f7d63)"
+   "held-figure-motion (repeat 12): held_plan samples every hold of 1.5 s or more between beats, and a strip under 2 percent fails as STILL, rig or no rig; flags the Ep1227 S5 chart hold (9f499a1)",
+   "music-duck-stem-rises: dispatch_mix fails MUSIC DUCK SHORTFALL when the music stem doesn't fall where the board ducks it (af29e42)",
+   "runner-self-verdict: Gate 0F refuses a verdict carrying ship_basis, and a runner never writes a verdict field (0f66dc5)",
+   "claims-contract-spoken-scope-review: 7eb2e8b kept, a paraphrased claim still owes its hedge (fd627ab)",
+   "email footer no longer says 'not posted' on an edition whose posts are scheduled"
   ],
   "not_done": [
-   "held-figure-motion figure half: head travel still doesn't predict a held call, no figure floor; next check the next film's held_plan UNTREATED list against its panel",
-   "plate-over-hero-bbox: label_footprint notes a plate box over the hero's figure_plan.json box (queued 12-27)",
-   "caption-rounds-flat-plateau, divider-through-text-band, music-under-speech-level 12-24 (bed relative to the voice): five-item cap",
-   "caption-stamp-binds-on-screen-edits, empty-top-third composition"
+   "static-credits-dead-tail (repeat 5): EndCredits look-dev stand at backdropDim 0.42, 0.6 and 0.75, and a type-masked floor on the strip after the last word"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-27",
+   "shipped": [
+    "plate-wrap-separator (repeat 2): new plate_wrap_check.py make_cut source gate fails a wrapped *Lines entry that ends or starts on a separator and prints the corrected split; fails Ep1226 line 562 (93a8e670)",
+    "music-under-speech-level dead-air gap + dip-floor-test-margin-vs-mixer-gate: speech_priority counts a window as narration only within 40 dB of the take's p90, 18 dB margin unchanged; 12-26 remix gap -50.4 to -25.9 dBFS; dispatch_mix DIP FLOOR fails at dead air + 5 (92a1c1b2)",
+    "held-figure-motion (repeat 11): a HeldTravel over half the frame (the Frame cast in Ep1211 to Ep1226) no longer counts as treating a held strip; held_plan --gate fails Ep1226 S2 (41f10c2a)",
+    "editor-stamp-verbatim-fix + caption-editor-stamp-verbatim-fixes: caption_rounds.py editor-stamp --apply-fixes applies only the editor's quoted line -> fix on the text it read and stamps; verification added a guard so a fix is never applied twice (91ad28a7 + verify commit)",
+    "vo-rate-over-pace: vo_length_estimate learns the 12-26 round 1 take (109 words, 47.3 s), that script now predicts 45.5 s, out of band before a synth (3d7f7d63)"
+   ],
+   "not_done": [
+    "held-figure-motion figure half: head travel still doesn't predict a held call, no figure floor; next check the next film's held_plan UNTREATED list against its panel",
+    "plate-over-hero-bbox: label_footprint notes a plate box over the hero's figure_plan.json box (queued 12-27)",
+    "caption-rounds-flat-plateau, divider-through-text-band, music-under-speech-level 12-24 (bed relative to the voice): five-item cap",
+    "caption-stamp-binds-on-screen-edits, empty-top-third composition"
+   ]
+  },
   {
    "date": "2026-12-26",
    "shipped": [

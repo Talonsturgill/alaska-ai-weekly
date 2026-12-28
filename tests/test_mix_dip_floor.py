@@ -40,6 +40,10 @@ class DipFloorTest(unittest.TestCase):
             (t / "out" / "dispatch" / "audio").mkdir(parents=True)
             for n in NEEDED + [o for o in OPTIONAL if (SRC / o).exists()]:
                 shutil.copy2(SRC / n, t / "out" / "dispatch" / n)
+            # the dip is under test here, not the music ducks (tests/test_mix_duck_shortfall.py has those)
+            board = json.load(open(t / "out" / "dispatch" / "storyboard.json"))
+            (board.get("audio_arc") or {}).pop("music_ducks", None)
+            json.dump(board, open(t / "out" / "dispatch" / "storyboard.json", "w"), indent=1)
             p = subprocess.run([sys.executable, str(t / "scripts" / "dispatch_mix.py")],
                                capture_output=True, text=True, cwd=t)
             out = p.stdout + p.stderr

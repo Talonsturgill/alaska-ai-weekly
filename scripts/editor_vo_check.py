@@ -180,6 +180,13 @@ def stamp(out=OUT):
         n = len(rec.get("findings") or [])
         return 1, (f"editor_vo_check: the editor returned ship {rec.get('ship')!r} with {n} finding(s). "
                    "Fix the script and re-run the editor; a verdict that does not ship is never stamped")
+    # A RUNNER'S REASON IS NOT AN EDITOR'S READ (weekly pass 2026-12-28; queue runner-self-verdict). On 12-27 a
+    # film-runner set this file to ship true itself and wrote its own `ship_basis`; no editor card carries
+    # that field, so a verdict that does is refused and the step goes back to a real editor read.
+    if "ship_basis" in rec:
+        return 1, ("editor_vo_check: not stamped, the verdict carries a ship_basis, which no editor read writes: "
+                   "a runner or the main session set this verdict. Brief the editor agent, save its returned JSON "
+                   "unchanged to out/dispatch/editor_vo.json, then --stamp")
     try:
         why = bookend_tallies(open(os.path.join(out, "vo_script.txt")).read())
     except OSError:
@@ -234,6 +241,11 @@ def _self_test():
         json.dump({"ship": True, "findings": []}, open(os.path.join(d, "editor_vo.json"), "w"))
         if check(d)[0] != 1:
             bad.append("an unstamped verdict should fail")
+        json.dump({"ship": True, "findings": [], "ship_basis": "runner read the 0E notes"},
+                  open(os.path.join(d, "editor_vo.json"), "w"))
+        if stamp(d)[0] != 1:
+            bad.append("a verdict with a runner's ship_basis must not stamp")
+        json.dump({"ship": True, "findings": []}, open(os.path.join(d, "editor_vo.json"), "w"))
         if stamp(d)[0] != 0 or check(d)[0] != 0:
             bad.append("a stamped ship verdict should pass")
         open(os.path.join(d, "vo_script.txt"), "a").write("A judge opens the AI transcript.\n")
@@ -288,7 +300,7 @@ def _self_test():
         open(os.path.join(d, "vo_script.json"), "w").write('{"lines": [{"idx": 0, "claims": ["c6"]}]}')
         if stamp(d)[0] != 0:
             bad.append("a vo_script.json that does not map line for line is skipped, not guessed")
-    print("editor_vo_check self-test:", "FAIL " + "; ".join(bad) if bad else "PASS (16 cases)")
+    print("editor_vo_check self-test:", "FAIL " + "; ".join(bad) if bad else "PASS (17 cases)")
     return 1 if bad else 0
 
 

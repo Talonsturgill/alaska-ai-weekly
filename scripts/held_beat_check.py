@@ -164,6 +164,57 @@ def plan_windows(out_dir=os.path.join(REPO, "out", "dispatch")):
     return out, props
 
 
+# THE HOLD BETWEEN TWO BEATS (weekly pass 2026-12-28; queue held-figure-motion repeat 12 and
+# static-credits-dead-tail repeat 5). plan_windows measures 8 frames at each board beat and nothing between,
+# so the long hold after a beat's action is never measured before the panel. On Ep1227 all three seats and
+# the flow critic named the S5 coast chart near still at 32.0 to 33.6 s (0.9 percent on the master at 32.60
+# and 33.30 s), and j1 the 2.2 s idle picture after the last word (44.2 to 46.4 s, 0.6 percent); the source
+# plan's nearest windows were 31.26 (a camera move) and 33.71, and 43.26, so neither hold had a strip.
+# Every gap of HOLD_GAP seconds or more between planned windows, up to the end of the last shot (the
+# credits are not a shot and stay out of scope), now carries a window every HOLD_STEP seconds, slid off
+# shot boundaries, named hold_<t>s and attributed to the beat before it.
+HOLD_GAP = 1.5
+HOLD_STEP = 1.0
+STILL_FLOOR = FLOOR     # under 2 percent with the camera solved reads as a still with a caption (section 11)
+
+
+def hold_windows(windows, props, gap=HOLD_GAP, step=HOLD_STEP):
+    """[(name, beat, t0)] for windows inside every hold of `gap` s or more between the planned windows
+    [(name, beat, t0)], up to the last shot's end. A window that would straddle a cut is dropped."""
+    scenes = props.get("scenes") or []
+    if not scenes or not windows:
+        return []
+    win = 8 / 30.0
+    picture_end = max(sc["from"] + sc["dur"] for sc in scenes) / 30.0
+    bounds = sorted({sc["from"] / 30.0 for sc in scenes if sc.get("from")})
+    planned = sorted(windows, key=lambda w: w[2])
+    out = []
+    for i, (_n, beat, t0) in enumerate(planned):
+        nxt = planned[i + 1][2] if i + 1 < len(planned) else picture_end
+        t = t0 + win + step
+        while t + win <= nxt - 2 / 30.0 and t + win <= picture_end:
+            if not any(t - 1 / 30.0 < b < t + win + 1 / 30.0 for b in bounds):
+                out.append((f"hold_{t:.2f}s", beat, round(t, 3)))
+            t += step
+        if nxt - (t0 + win) < gap:
+            out = [w for w in out if not (t0 < w[2] < nxt)]
+    return out
+
+
+def still_strips(low, gain0_shots=(), floor=STILL_FLOOR):
+    """The HELD strips [(name, beat, shot, t0, pct)] under `floor`, rig or no rig, except a shot whose rig
+    says gain={0} (the stillness is the point)."""
+    return [x for x in low if x[4] < floor and x[2] not in set(gain0_shots)]
+
+
+def gain0_shots(source):
+    """{shot} for each S<n> whose body draws a rig with gain={0}."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from shot_map import scene_bodies
+    return {int(n[1:]) for n, body in scene_bodies(source).items()
+            if any(_num(a, "gain") == 0 for _t, a in _rig_tags(body))}
+
+
 def shot_at(props, t):
     f = t * 30.0
     for i, sc in enumerate(props.get("scenes") or []):
@@ -215,6 +266,7 @@ def source_held(source, props_path, floor=HELD_FLOOR, out_dir=os.path.join(REPO,
     import tempfile
     from PIL import Image
     windows, props = plan_windows(out_dir)
+    windows = windows + hold_windows(windows, props)
     try:
         os.remove(os.path.join(out_dir, "figure_plan.json"))   # never report a previous source's figures
     except OSError:
@@ -906,6 +958,20 @@ def _self_test():
     assert hero_travel(f0, [{"id": "idle-7", "pose": {"ox": 3.0, "oy": -596.0}}]) == 5.0
     assert hero_travel(f0, [{"id": "idle-8", "pose": {"ox": 3.0, "oy": -596.0}}]) is None
     assert hero_travel({"id": "idle-7"}, [{"id": "idle-7", "pose": {"ox": 1, "oy": 1}}]) is None
+    # 12-28 (held-figure-motion repeat 12): the Ep1227 holds the source plan never sampled get windows
+    hp = {"scenes": [{"from": 0, "dur": 713}, {"from": 713, "dur": 296}, {"from": 1009, "dur": 371}]}
+    hw = hold_windows([("the_brass_scale_17", 17, 27.2), ("the_camera_18", 18, 31.26),
+                       ("the_three_kenai_tiles_19", 19, 33.71), ("clicky_24", 24, 43.26)], hp)
+    starts = [w[2] for w in hw]
+    assert any(32.0 <= x <= 33.3 for x in starts), f"no window in the S5 chart hold: {starts}"
+    assert any(44.2 <= x <= 45.8 for x in starts), f"no window in the closing idle tail: {starts}"
+    assert all(x + 8 / 30.0 <= 46.0 for x in starts), f"a window past the last shot: {starts}"
+    assert not any(x < 33.63 < x + 8 / 30.0 + 1 / 30.0 for x in starts), f"a window across the 33.63 cut: {starts}"
+    assert hold_windows([("a", 1, 1.0), ("b", 2, 2.0)], {"scenes": [{"from": 0, "dur": 75}]}) == [], \
+        "a gap under HOLD_GAP got a hold window"
+    low_rows = [("hold_32.53s", 18, 5, 32.53, 0.9), ("x_7", 7, 2, 8.54, 3.2), ("hold_9.00s", 4, 4, 9.0, 1.1)]
+    assert still_strips(low_rows) == [low_rows[0], low_rows[2]], "STILL must take every strip under 2%"
+    assert still_strips(low_rows, {4}) == [low_rows[0]], "gain={0} on the shot excuses STILL"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
@@ -995,8 +1061,9 @@ def main_source(argv):
     ap.add_argument("--held-floor", type=float, default=HELD_FLOOR)
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--gate", action="store_true",
-                    help="make_cut's source gate: exit 1 ONLY for a held strip in a shot with no rig, or a held "
-                         "strip in the opening or closing window (BOOKEND HELD, rig or no rig); 0 otherwise "
+                    help="make_cut's source gate: exit 1 ONLY for a held strip in a shot with no rig, a held "
+                         "strip in the opening or closing window (BOOKEND HELD, rig or no rig), or a strip under "
+                         "2 percent anywhere (STILL, rig or no rig, holds between beats included); 0 otherwise "
                          "(held but treated mid-film, or not measurable, prints and passes)")
     a = ap.parse_args(argv)
     targets = a.targets
@@ -1087,6 +1154,17 @@ def main_source(argv):
                                                                      "vo_lines.json")))["lines"])
         except (OSError, ValueError, KeyError):
             vo_end = None
+        try:
+            quiet = gain0_shots(t)
+        except (OSError, ValueError):
+            quiet = set()
+        still = still_strips(low, quiet)
+        if still:
+            print(f"STILL: {len(still)} strip(s) under {STILL_FLOOR:g}% with the camera solved out before the render, "
+                  "rig or no rig (a rig that moves under 2 percent is not moving the picture): "
+                  + ", ".join(f"S{shot} {t0:.2f}s {name} {pct:.1f}" for name, _b, shot, t0, pct in still)
+                  + f" ({REMEDY}; gain={{0}} on the shot's rig if the stillness is the point)")
+            bookend_fail = True
         book = bookend_held(low, vo_end)
         if book:
             print(f"BOOKEND HELD: {len(book)} strip(s) in the first {OPEN_S:g} s or the last {CLOSE_S:g} s of the read "

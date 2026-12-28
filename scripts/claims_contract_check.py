@@ -458,6 +458,44 @@ def _report_prose(prose_only, total):
           "write it as one.")
 
 
+_STOP = set("""about after also among and are because been before being between both but can could did does
+doing down during each from further had has have having here into its itself just more most now only other
+our out over own same says said should some such than that the their theirs them then there these they this
+those through under until very was were what when where which while who whom why will with would your""".split())
+
+
+def _content_words(text):
+    return {w for w in _norm(text).lower().split() if len(w) >= 4 and w not in _STOP}
+
+
+def _figures(text):
+    """Numerals with a digit, commas dropped: '$600,000' -> '600000', '0.143' stays."""
+    out = set()
+    for f in re.findall(r"\d[\d,]*(?:\.\d+)?", text or ""):
+        f = f.rstrip(",").replace(",", "")
+        digits = f.replace(".", "")
+        if len(digits) >= 3 and not re.fullmatch(r"(19|20)\d\d", f):  # a year or a bare 10 is not distinctive
+            out.add(f)
+    return out
+
+
+def _vo_paraphrases(spoken, vo):
+    """Does some VO sentence carry this claim in other words? A distinctive figure from the claim (three or more
+    digits, not a year) spoken anywhere, or at least half of the claim's content words (and three or more) in one
+    sentence. Measured on the 12-27 archive: none of its 11 backup claims crosses either line (best 0.33)."""
+    words = _content_words(spoken)
+    figs = _figures(spoken)
+    if figs and figs & _figures(vo):
+        return True
+    if len(words) < 3:
+        return False
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", vo):
+        hit = words & _content_words(sentence)
+        if len(hit) >= 3 and len(hit) >= 0.5 * len(words):
+            return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--claims", default=os.path.join(REPO, "out", "dispatch", "claims.json"))
@@ -600,6 +638,13 @@ def main():
         # spoken_contains binds a claim the cut carries ("the VO line must carry this hedge"), like
         # on_screen_verbatim above (2026-12-27): a backup or post-copy-only claim the film neither speaks,
         # draws nor names has no VO line to carry anything.
+        # A PARAPHRASED LINE STILL CARRIES THE CLAIM (weekly pass 2026-12-28, reviewing 7eb2e8b). `in_cut`'s
+        # spoken test is an exact match of the claim's `spoken` sentence, and the case this check was written
+        # for (c1, 08-06: "SAY ROUGHLY", the VO said the figure flat) is a VO that rewords the claim and drops
+        # the hedge, so the exact match misses it and the narrowing would skip the very line that needs the
+        # hedge. A claim the VO paraphrases (its figure spoken, or half its content words in one sentence)
+        # is in the cut for spoken_contains.
+        in_cut = in_cut or _vo_paraphrases(c.get("spoken") or "", vo)
         if req.get("spoken_contains") and not in_cut:
             print(f"NOTE {cid}: spoken_contains not applied, the claim is not drawn, spoken, must_ship "
                   f"or named in {os.path.basename(eng_path)}")

@@ -1627,7 +1627,8 @@ no mood backgrounds, no 3D worlds, no flat single-tone fills, no glyphs that rea
   its cited claim's `requires` (12-05: "counted" where c6 said "say Fish and Game marked them"): a quoted
   `never 'X'` phrase on a citing line, or a short `say W` phrase no citing line carries. A required phrase
   the editor reads as said another way goes in `editor_vo.json` `wording_waivers` {claim id: reason};
-  a banned phrase is never waived.
+  a banned phrase is never waived. The verdict is the editor's own returned JSON, saved unchanged:
+  a runner never writes `ship` or a `ship_basis`, and `--stamp` refuses a verdict carrying one (12-27).
 
 ## PHASE 5: BUILD (Remotion + voice + aligned captions)  (`run_cost.py phase voice`, then `build`)
 

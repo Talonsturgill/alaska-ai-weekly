@@ -32,6 +32,11 @@ history, never what is built.
    `out/dispatch/briefs/<phase>-<step>-<agent>-<n>.md` exactly as the phase file says to brief it,
    including the no-spawn line, and stop there. The main session starts them and then starts a new
    runner at the step after, with their result paths.
+   A verdict is the agent's, never yours (12-27: a runner set the Gate 0F editor verdict to ship
+   true itself, with its own `ship_basis`, and the main session had to get a real editor read). You
+   copy an agent's returned JSON into its file unchanged; you never write or edit `ship`, `findings`,
+   `wording_waivers`, a score or a panel field in `editor_vo.json`, `editor_caption.json`, a panel
+   card or a verdict file. When a step needs a verdict you don't have, write the brief and SPAWN.
 5. Before you return, update the task table in `out/dispatch/WORKLOG.md` and add at most ten lines:
    the phase and step, what is done and locked with file names, decisions a later step needs, open
    problems.
