@@ -1365,7 +1365,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
             <text x={0} y={12} textAnchor="middle" fontFamily={MONO} fontWeight={900} fontSize={32} fill={INK}>NMAE</text>
           </g>
           <LedgeScale f={f} tilt={tilt} weights={weights} slamAt={tSlam} />
-          <Clicky f={f} x={CK5.x} y={CK5.y} s={CK_S} cues={[tSlam]} toward={[1]} mood={f >= tSlam ? 'sweat' : wn >= 2 ? 'flicker' : 'grin'} count={String(431 + n).padStart(4, '0')}
+          <Clicky f={f} x={CK5.x} y={CK5.y} s={CK_S} cues={[tSlam]} toward={[1]} mood={f >= tSlam ? 'sweat' : wn >= 2 ? 'flicker' : 'grin'} count={String(437 - clicks.length + n).padStart(4, '0')}
             needle={needle} needleLen={f < tSlam ? 0.6 + 0.2 * clamp01(wn / 3) : 1.15} eyeDir={0.7} sweat={f >= tSlam ? clamp01((f - tSlam) / 16) : 0} press={pressAt(f, clicks, 5)} glow={0.6 + 0.4 * flashAt(f, clicks)} />
         </UnderStage>
       </div>
