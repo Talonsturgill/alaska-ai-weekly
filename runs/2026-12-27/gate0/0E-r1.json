@@ -1,0 +1,64 @@
+{
+ "gate": "0E",
+ "round": 1,
+ "ship": false,
+ "retelling": "An AI fish count can look right overall but still lean one way. Because Alaska's Kenai sonar counts help set fishing limits, that lean has real stakes. But the usual accuracy score (an acronym spoken as letters) treats overcounts and undercounts the same, so it can't see the lean. Therefore a new test on eleven sonar sites, four of them on the Kenai and Nushagak, adds two scores that show which way the count drifts. Those scores show the AI tended to undercount fish going one direction (the line is unclear which), worst in British Columbia and California. The Kenai sites were the most stable, but people still have to correct the automated counts significantly. Therefore, when a count looks right, ask which way it leans.",
+ "actors": [
+  {
+   "name": "AI fish count",
+   "who": "automated software that counts fish from sonar"
+  },
+  {
+   "name": "new test",
+   "who": "an unnamed evaluation run on eleven sonar sites. The text never says who built it"
+  },
+  {
+   "name": "Kenai and Nushagak",
+   "who": "Alaska places, rivers going by context, holding four of the eleven sites"
+  },
+  {
+   "name": "Fish and Game",
+   "who": "guessed to be Alaska's state fish and wildlife agency. The text never says so. It runs the Kenai sonar and uses it to help set fishing limits"
+  },
+  {
+   "name": "en em ay ee",
+   "who": "the usual accuracy score. The text never expands the acronym or says what it measures beyond treating over and under the same"
+  },
+  {
+   "name": "two new scores",
+   "who": "measures of which direction the count drifts"
+  },
+  {
+   "name": "British Columbia and California",
+   "who": "where the other sites are, by inference. Their first mention is as the worst results"
+  },
+  {
+   "name": "people",
+   "who": "human reviewers who correct the automated counts"
+  }
+ ],
+ "question": "Can an AI fish count that looks accurate still be biased in one direction, and where does that happen?",
+ "lost_at": "The usual score en em ay ee treats overcounts and undercounts the same.",
+ "fixes": [
+  {
+   "line": "The usual score en em ay ee treats overcounts and undercounts the same.",
+   "fix": "The usual accuracy score averages the misses, so an overcount and an undercount look the same."
+  },
+  {
+   "line": "Fish and Game says its Kenai sonar helps set fishing limits.",
+   "fix": "Alaska's state Fish and Game department says its Kenai sonar helps set fishing limits."
+  },
+  {
+   "line": "Upstream versus downstream, the AI tended to undercount fish moving with the run, worst in British Columbia and California.",
+   "fix": "The AI tended to undercount fish swimming upstream with the run, and the drift was worst at the sites in British Columbia and California."
+  },
+  {
+   "line": "The Kenai sites were the most stable on both, but automated counts still need significant correction by people.",
+   "fix": "The Kenai sites were the most stable on both new scores, but people still have to correct the automated counts significantly."
+  },
+  {
+   "line": "A new test checks for that on eleven sonar sites, four on Alaska's Kenai and Nushagak.",
+   "fix": "Researchers built a test that checks for that lean on eleven sonar sites, four of them on Alaska's Kenai and Nushagak rivers."
+  }
+ ]
+}

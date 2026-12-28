@@ -1,0 +1,23 @@
+{
+ "ship": false,
+ "findings": [
+  {
+   "line": "The usual score, called en em ay ee, treats overcounts and undercounts alike.",
+   "risk": "Line 7 calls nMAE 'the old score', but this line calls it 'the usual score'. A listener can't tell that the two names mean the same metric, so the b8 phrase 'on the old score and a new one' loses what it points back to. b26 itself says 'The old score, nMAE'.",
+   "fix": "The old score, en em ay ee, treats overcounts and undercounts alike."
+  },
+  {
+   "line": "Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst in British Columbia and California.",
+   "risk": "Says more than the source. b10 names two sites, Chemainus and Eel, where the bias is 'especially large'. 'Worst in British Columbia and California' sounds like it covers every site in those regions, which would include Nanaimo, Klamath and Mad. The b10 spoken line says 'at sites in'.",
+   "fix": "Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California."
+  },
+  {
+   "line": "Kenai's sites were most stable on the old score and a new one, but automated counts still need significant human correction.",
+   "risk": "b14 is about 'current automated methods' and existing workflows in general. Coming right after 'Kenai's sites', 'automated counts' can be heard as the Kenai counts or the benchmark models needing correction. Changing one word keeps the claim at its source's scope. 'Most stable' and 'the old score and a new one' (nMAE and nMANE) stay as the paper says them.",
+   "fix": "Kenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction."
+  }
+ ],
+ "wording_waivers": {
+  "b26": "The narrator says nMAE as 'en em ay ee' and the captions print nMAE through caption_fixups. It is never called an average."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "gate": "0C",
+ "round": 2,
+ "ship": true,
+ "fixes": [
+  {
+   "where": "beat key 6 (id 6, 9.727s) / VO line 1",
+   "fix": "Land the 4 OF 11 SITES IN ALASKA · KENAI · NUSHAGAK plate on 'four' (about 9.0s, offset about 3.85s) and keep the Kenai and Nushagak pin bounces on 'Kenai and Nushagak'. Right now the film's must-ship hook number, an eight-word plate, is up for only 1.37s before the hard cut at 11.1s."
+  },
+  {
+   "where": "beat key 18 (id 19, 37.807 to 42.6s)",
+   "fix": "Add one small event at about 40.2s, on 'and a new one'. The middle Kenai bubble drifts a hair, then re-settles near center with a second soft tap while Clicky's eyes follow it. Without it the three bubbles tremble almost unchanged for 4.8s, the longest hold in the film."
+  },
+  {
+   "where": "beat key 16 (id 17) shows",
+   "fix": "Check 'one Kenai marker tipped a hair toward OVER' against Table 7 (claims.json b10 note). If the paper doesn't show a positive nMNE at a Kenai site, drop that clause and draw all three Kenai markers small toward UNDER, near level and never flat."
+  },
+  {
+   "where": "beat key 18 (id 19) plate",
+   "fix": "If plate_claims_check flags 'KENAI · MOST STABLE SITES' for dropping b8's scope, set it to KENAI · MOST STABLE · NMAE · NMANE, so 'most stable' stays tied to the two scores and never reads as 'accurate'."
+  }
+ ],
+ "notes": "All ten round 1 fixes landed. The hand (key 19, 42.6s on 'automated') clicks the count forward. T2 is drawn at 29.578s. The ADF&G plate holds 3.75s from 'Fish and Game'. The NMAE plate holds 1.85s from 'overcounts'. Key 16 labels BRITISH COLUMBIA and CALIFORNIA. T0 holds 1.29s. Key 18 is a tap, key 21 has the pale caustic flicker, and the new buoy beat (key 22) takes the 'fishing limits' line with S3 and S4 as hard build cuts. The arc, the 26.25 to 29.58s rehook (dip, riser, silence, slam) and the loop from the 0.936s plant to the 48.119s button are sound. Every VO line has a picture and every beat has a motivated sound. Polish: S4 and S6 are both described as a lamp-lit bone bench, so 0B should make the S6 bench clearly different (lamp color or angle, glass windows filling the frame) so the hard cut at 36.5s reads as a new world and not a return to the tape bench."
+}

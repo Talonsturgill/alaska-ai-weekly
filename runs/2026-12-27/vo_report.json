@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 1,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.978,
+    "heard": "An AI fish count can lean one way and look right. Researchers tested that on 11 sonar sites, four on Alaska's Kenai and Nushagak. Alaska Fish and Game says Kenai sonar helps set fishing limits. The old score, N-M-A-E, treats over counts and under counts alike. So they added two scores, showing which way counts drift. Split by upstream and downstream, the AI tended to under count fish moving in the main direction of the run, worst at sites in British Columbia and California. Kenai sites were most stable on the old score, and a new one, but automated methods still need significant human correction. When a count looks right, ask which way?",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.044,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 6.78,
+        "voiced_frac": 0.5,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 44.44,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 44.44,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (2 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 11,
+    "seconds": 7.62,
+    "runtime_s": 44.0,
+    "share": 0.1732,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.0
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.973,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.978,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.965,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

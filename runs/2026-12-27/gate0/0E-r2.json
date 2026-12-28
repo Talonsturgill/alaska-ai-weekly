@@ -1,0 +1,48 @@
+{
+ "gate": "0E",
+ "round": 2,
+ "ship": true,
+ "retelling": "An AI fish count can be biased in one direction and still look accurate, therefore researchers tested AI counts at eleven sonar sites, four of them on Alaska's Kenai and Nushagak, because Alaska Fish and Game says Kenai sonar helps set fishing limits. But the usual score (NMAE) treats overcounts and undercounts the same, therefore the researchers added two scores that show which way counts drift. Those scores showed the AI tended to undercount fish moving in the main direction of the run, worst in British Columbia and California. Kenai's sites were the most stable on the old score and one of the new ones, but automated counts there still need significant human correction, therefore when a count looks right, readers should ask which way it leans.",
+ "actors": [
+  {
+   "name": "AI fish count",
+   "who": "automated counting of fish from sonar, the thing being tested"
+  },
+  {
+   "name": "Researchers",
+   "who": "unnamed people who ran the test across eleven sonar sites and added the two new scores"
+  },
+  {
+   "name": "Kenai and Nushagak",
+   "who": "Alaska locations (rivers by implication) holding four of the eleven sonar sites"
+  },
+  {
+   "name": "Alaska Fish and Game",
+   "who": "the Alaska body that says Kenai sonar helps set fishing limits"
+  },
+  {
+   "name": "en em ay ee (NMAE)",
+   "who": "the usual accuracy score, which treats overcounts and undercounts alike; the letters are never expanded"
+  },
+  {
+   "name": "two scores",
+   "who": "the researchers' additions that show the direction counts drift"
+  },
+  {
+   "name": "British Columbia and California",
+   "who": "other sites among the eleven, where the undercount was worst"
+  }
+ ],
+ "question": "Can an AI fish count that scores well still be biased in one direction, and does that hold for Alaska's Kenai sonar used to set fishing limits?",
+ "lost_at": "",
+ "fixes": [
+  {
+   "line": "Upstream versus downstream, the AI tended to undercount fish moving in the main direction of the run, worst in British Columbia and California.",
+   "fix": "Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst in British Columbia and California."
+  },
+  {
+   "line": "The usual score en em ay ee treats overcounts and undercounts alike.",
+   "fix": "The usual score, called en em ay ee, treats overcounts and undercounts alike."
+  }
+ ]
+}

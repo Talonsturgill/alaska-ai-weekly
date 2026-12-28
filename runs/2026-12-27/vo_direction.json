@@ -1,0 +1,96 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: warm, natural and conversational, curious with a hopeful undertone, the register of someone who finds a smart fix genuinely interesting. Not alarmed, not selling. A half-smile on the hook's 'look right' and on 'alike'. Grounded and even on the Fish and Game line, played straight. The one lift of urgency is 'undercount' in the British Columbia line, then 'worst at sites in British Columbia and California' follows in the same breath so it never sounds like a Kenai finding. Settle warm and fair on the Kenai line, credit 'most stable' plainly, then 'still need' lands firm but kind. The button is direct to the listener, clean and warm, with a light callback lean on 'which way'. Pace: the runtime-anchored BRISK paragraph, verbatim, an easy breath at each period, no added pauses at commas. Vary the tone line to line so no two sentences sound the same.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: warm, natural, conversational, curious with a quietly hopeful undertone, like a public-radio host who finds a clever fix genuinely interesting. Never alarmed and never selling. A dry half-smile on \"look right\" in the first line and on \"alike\". Play the Fish and Game line straight and grounded. Give \"undercount\" the one real lift of urgency in the piece, then carry straight on through \"worst at sites in British Columbia and California\" in the same breath. Settle warm and fair on the Kenai line, crediting \"most stable\" plainly before \"still need\" lands firm but kind. Close direct to the listener, clean and warm, leaning lightly on \"which way\" as a callback. Spell \"en em ay ee\" as four crisp letters.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {
+  "Kenai": "KEE-nye",
+  "Nushagak": "NOO-shuh-gak"
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "An AI fish count [curious] can lean one way and look right.",
+   "intent": "hook",
+   "emphasis": "lean",
+   "energy": 4,
+   "tags": [
+    "[curious]"
+   ],
+   "pause_before": false,
+   "why": "The cold open plants the whole question, so it leans forward on 'lean' with a half-smile on 'look right', bright enough to pull but not alarmed."
+  },
+  {
+   "idx": 1,
+   "text": "Researchers tested that on eleven sonar sites, four on Alaska's Kenai and Nushagak.",
+   "intent": "stat",
+   "emphasis": "four",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The Alaska tie and must-ship number. Step down a notch from the hook and land 'four' cleanly as the plate lights the four tiles."
+  },
+  {
+   "idx": 2,
+   "text": "Alaska Fish and Game says Kenai sonar helps set fishing limits.",
+   "intent": "stakes",
+   "emphasis": "limits",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The one stake beat on a hard cut to the real bank, played straight and grounded, the lowest point of the setup so the mechanism can climb from it."
+  },
+  {
+   "idx": 3,
+   "text": "The old score, en em ay ee, [wry] treats overcounts and undercounts alike.",
+   "intent": "setup",
+   "emphasis": "alike",
+   "energy": 3,
+   "tags": [
+    "[wry]"
+   ],
+   "pause_before": false,
+   "why": "The flaw in the old score, said with a dry turn on 'alike' as the tape folds both tabs onto one mark, crisp letters on the acronym."
+  },
+  {
+   "idx": 4,
+   "text": "So they added two scores showing which way counts drift.",
+   "intent": "reveal",
+   "emphasis": "which",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The fix and the film's question, planted here as HOW FAR OFF flips to WHICH WAY. A lift in energy, leaning on 'which' so the button can call back to it."
+  },
+  {
+   "idx": 5,
+   "text": "Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.",
+   "intent": "reveal",
+   "emphasis": "undercount",
+   "energy": 5,
+   "tags": [],
+   "pause_before": false,
+   "why": "The rehook and proof. The peak of the arc lands on 'undercount' as the bed drops to silence and the scale slams, then runs on in one breath into British Columbia and California so the lean is never heard as Alaska's."
+  },
+  {
+   "idx": 6,
+   "text": "Kenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction.",
+   "intent": "stakes",
+   "emphasis": "still",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The fair case after the peak. Drop to a warm, settled register that credits 'most stable' plainly, then firm up on 'still need' as the hand clicks the count forward."
+  },
+  {
+   "idx": 7,
+   "text": "When a count looks right, ask which way.",
+   "intent": "button",
+   "emphasis": "which",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The callback button. Lift a notch from the fair case and say it straight to the listener, warm and clean, leaning on 'which way' to close the loop opened in the hook."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: warm, natural, conversational, curious with a quietly hopeful undertone, like a public-radio host who finds a clever fix genuinely interesting. Never alarmed and never selling. A dry half-smile on \"look right\" in the first line and on \"alike\". Play the Fish and Game line straight and grounded. Give \"undercount\" the one real lift of urgency in the piece, then carry straight on through \"worst at sites in British Columbia and California\" in the same breath. Settle warm and fair on the Kenai line, crediting \"most stable\" plainly before \"still need\" lands firm but kind. Close direct to the listener, clean and warm, leaning lightly on \"which way\" as a callback. Spell \"en em ay ee\" as four crisp letters.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nAn AI fish count [curious] can lean one way and look right.\nResearchers tested that on eleven sonar sites, four on Alaska's Kenai and Nushagak.\nAlaska Fish and Game says Kenai sonar helps set fishing limits.\nThe old score, en em ay ee, [wry] treats overcounts and undercounts alike.\nSo they added two scores showing which way counts drift.\nSplit by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.\nKenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction.\nWhen a count looks right, ask which way."
+}

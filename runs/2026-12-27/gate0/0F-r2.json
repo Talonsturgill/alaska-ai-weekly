@@ -1,0 +1,9 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "b26": "nMAE is spoken as 'en em ay ee' in line 4 and captioned as nMAE through caption_fixups. Line 4 never calls it an average, and 'treats overcounts and undercounts alike' tracks the source's 'treats over- and under-counting symmetrically'."
+ },
+ "script_sha256": "2556b66caf34c5735f13f70f997b93df7e2a9e5315a63dd73a1d8d1387951691",
+ "claims_sha256": "6c7c18ac0d7f63c85296be17bee7bfffa2ecda56e31cb0b6ff37271185e58682"
+}

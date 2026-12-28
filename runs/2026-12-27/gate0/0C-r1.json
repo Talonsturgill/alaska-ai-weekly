@@ -1,0 +1,48 @@
+{
+ "gate": "0C",
+ "round": 1,
+ "ship": false,
+ "fixes": [
+  {
+   "where": "beat b19 (42.725s)",
+   "fix": "The hand turns Clicky's count window FORWARD a few notches. Right now it thumbs the count back, which shows a person correcting an overcount, and the film's finding is an undercount. Also move the beat to about 40.2s so the hand lands on 'significant correction by people', not after line 7 has ended."
+  },
+  {
+   "where": "beat b15 (30.826s), throughline T2",
+   "fix": "Write the throughline state into b15's shows: 'Clicky's cobalt needle pins hard over toward UNDER as the scale slams'. The board declares T2 at 30.826s, but no beat draws the needle there, so the throughline skips its strongest state."
+  },
+  {
+   "where": "beat b8 (16.514s) / VO line 3",
+   "fix": "Land the ADF&G · KENAI RM 19 SONAR · RUN SIZE · FISHING LIMITS plate at about 13.0s, on 'Fish and Game'. At 16.5s it arrives after the line is spoken and is up for only 0.94s before the b9 page turn at 17.45s."
+  },
+  {
+   "where": "beats b10 and b11 / VO line 4",
+   "fix": "Pull b10 (tape pays out OVER and UNDER) to about 19.6s on 'treats overcounts' and b11 (fold, stacked tags, NMAE plate) to about 21.5s on 'the same'. Now the NMAE plate holds only 0.46s before b12 at 23.4s replaces it, and the fold is the film's whole mechanism."
+  },
+  {
+   "where": "beat b16 (33.463s) / VO line 6",
+   "fix": "Label the two tallest tilt markers on the chart BRITISH COLUMBIA and CALIFORNIA and set the plate WORST · BRITISH COLUMBIA · CALIFORNIA. The VO says 'worst in British Columbia and California' over a chart with no labels, so viewers can't tell which markers are tallest, and the wording rule needs BC and California seen next to the undercount."
+  },
+  {
+   "where": "beat b16 shows",
+   "fix": "Keep only the three KENAI markers small and near level, and give the NUSHAGAK marker an ordinary mid lean. 'The four Alaska markers stay small' extends b8 (Kenai most stable) to the Nushagak, which no fact supports (b27 shows a lean there)."
+  },
+  {
+   "where": "beat b16 shows",
+   "fix": "Change 'every tile leaning toward UNDER' to 'most tiles leaning toward UNDER, at varied heights'. b10 says the models tended to undercount, not that every site did."
+  },
+  {
+   "where": "beat b3 (4.682s)",
+   "fix": "Move b3 to about 3.9s so the tipped needle (T0) and the tidy total hold about 1.2s before the b4 flip at 5.15s. Today the throughline's first state is on screen for 0.47s."
+  },
+  {
+   "where": "beat b18 sfx",
+   "fix": "Cast the settling Kenai markers to a soft tick-settle instead of 'creak'. A creak doesn't fit small markers trembling near level, and the bench already uses tick for its other settles."
+  },
+  {
+   "where": "beat b21 (button)",
+   "fix": "As the needle swings upstream, give the drafting sockeye a single cobalt flicker on the scan bar it passes, the same flicker as b2. That ties the payoff visually to the plant at 2.341s, not only by the fish's position."
+  }
+ ],
+ "notes": "The arc is sound. The cold-open drafting fish (2.341s) pays off in the button (46.519s), a 44s loop. The rehook at 27.75 to 30.83s is a strong break: dip, riser, silence and slam, back in the frame-one world, with the still folded tape set against the slamming scale. Both reveals earn their place, and the pullback is the real signature. It doesn't ship this round, for two reasons: the hand corrects the count in the opposite direction to the finding, and three key plates or states (ADF&G, NMAE, T0) hold under a second, while the T2 needle state and the BC and California labels the VO names are missing from the picture."
+}

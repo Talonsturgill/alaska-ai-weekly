@@ -1,0 +1,598 @@
+{
+ "run_date": "2026-12-27",
+ "story": "CFC26 (Caltech Fish Counting 2026), a sonar fish counting AI benchmark with 4 of its 11 sites in Alaska (Kenai x3, Nushagak x1), NeurIPS poster December 11th",
+ "fact_check_verdict": "SAFE-WITH-LABELS. Passes the Alaska test: 4 of 11 deployments, three Kenai and one Nushagak. (1) Research benchmark; no agency shown using it; never say ADF&G uses it or that it counts Alaska salmon in production. (2) Directional bias is benchmark-wide, 'especially large at Chemainus and Eel' (BC, California); never pin it on Kenai or Nushagak; Kenai is 'the most stable'. (3) arXiv v1 October 15th, NeurIPS poster December 11th, both before December 13th: flag for dedupe and window review. (4) Kenai, not Kasilof.",
+ "pub_date": "2026-12-11",
+ "alaska_place_named": "Kenai River (Kenai-Channel, Kenai-Leftbank, Kenai-Rightbank), Nushagak",
+ "claims": [
+  {
+   "id": "b1",
+   "status": "confirmed",
+   "spoken": "Four of the 11 sonar sites in a new fish counting benchmark are in Alaska, three on the Kenai River and one on the Nushagak.",
+   "on_screen": "4 OF 11 SITES IN ALASKA · KENAI · NUSHAGAK",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "https://github.com/madivanhorn/CFC26",
+   "verbatim_source": "Alaskan deployments (Kenai, Nushagak) feature larger, denser populations",
+   "note": "Sites: Kenai-Channel, Kenai-Leftbank, Kenai-Rightbank, Nushagak. GitHub confirms Alaska but no river.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "Kenai",
+     "Nushagak"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "b2",
+   "status": "confirmed",
+   "spoken": "The benchmark is called CFC26, short for Caltech Fish Counting 2026.",
+   "on_screen": "CFC26 · CALTECH FISH COUNTING 2026",
+   "source": "https://arxiv.org/abs/2610.22549",
+   "second_source": "https://neurips.cc/virtual/2026/poster/139843",
+   "verbatim_source": "CFC26: Building Evaluations for Deployment in Sonar-Based Fish Counting",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b3",
+   "status": "confirmed",
+   "spoken": "It spans 11 sonar sites on nine salmon river systems from Alaska to Northern California.",
+   "on_screen": "11 SITES · 9 RIVER SYSTEMS",
+   "source": "https://arxiv.org/abs/2610.22549",
+   "second_source": "https://github.com/madivanhorn/CFC26",
+   "verbatim_source": "nine ecologically distinct river systems in Alaska, California, Washington, and British Columbia",
+   "note": "Abstract has 'from Alaska to Northern California'.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "b1"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b4",
+   "status": "confirmed",
+   "spoken": "The dataset holds 4,363 annotated sonar video clips.",
+   "on_screen": "4,363 SONAR CLIPS",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "https://github.com/madivanhorn/CFC26",
+   "verbatim_source": "In total, CFC26 contains 4,363 video clips, and over 1M annotated bounding boxes",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "4,363"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b5",
+   "status": "confirmed",
+   "spoken": "Those clips carry over a million boxes drawn around individual fish.",
+   "on_screen": "1,007,877 BOXES",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "https://github.com/madivanhorn/CFC26",
+   "verbatim_source": "over 1M annotated bounding boxes",
+   "note": "Table 1 total 1,007,877 came from a fetch model's table reading. Use 'over a million' in voice.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b6",
+   "status": "confirmed",
+   "spoken": "The 2022 version had 1,567 clips and 515,933 boxes, so the new set nearly triples the clips.",
+   "on_screen": "CFC22 · 1,567 CLIPS · 515,933 BOXES",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "https://github.com/madivanhorn/CFC26",
+   "verbatim_source": "expands CFC22 from 1,567 to 4,363 annotated videos ... from 515,933 to over 1M bounding boxes",
+   "note": "2.78x. 'Nearly triples', never 'triples'.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "b4"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b7",
+   "status": "confirmed",
+   "spoken": "The paper says the Alaska sites have larger and denser fish runs than the others.",
+   "on_screen": "ALASKA · LARGER, DENSER RUNS",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "Alaskan deployments (Kenai, Nushagak) feature larger, denser populations",
+   "note": "Primary only.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "b1"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b8",
+   "status": "confirmed",
+   "spoken": "The Kenai sites were the most stable across both of the paper's counting scores.",
+   "on_screen": "KENAI · MOST STABLE SITES",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "The Kenai locations are the most stable across both metrics.",
+   "note": "Model performance, not fish numbers. | GATE0 R1 PAPER CHECK (2026-12-28, arxiv.org/html/2610.22549 Section 5): 'both metrics' = nMAE and nMANE, NOT the two new scores. Verbatim: 'The Kenai locations are the most stable across both metrics. Kenai-Left and Kenai-Right have low nMAE across all training conditions, generally below 0.07 and 0.03 respectively, and nMANE remains close to zero.' So never say 'both new scores'. VO says 'on the old score and a new one'. Kenai-Channel is noisier (Table 7 nMAE 0.143 ID) so 'most stable' stays the paper's own group sentence, never 'accurate'.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "Kenai"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b9",
+   "status": "confirmed",
+   "spoken": "The researchers found a hidden bias in how the AI counted fish swimming upstream versus downstream.",
+   "on_screen": "HIDDEN BIAS · UPSTREAM VS DOWNSTREAM",
+   "source": "https://arxiv.org/abs/2610.22549",
+   "second_source": "https://github.com/madivanhorn/CFC26",
+   "verbatim_source": "we reveal previously-concealed directional bias in upstream vs downstream counts",
+   "note": "Benchmark-wide. Must ship with b10 so it isn't read as a Kenai flaw.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "upstream",
+     "downstream"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "b10"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b10",
+   "status": "confirmed",
+   "spoken": "The models tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.",
+   "on_screen": "UNDERCOUNTS THE MAIN RUN",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "indicating a tendency to undercount fish moving in the dominant direction",
+   "note": "Also: 'This directional bias is especially large at Chemainus and Eel.' Name no Alaska site here. | GATE0 R1 PAPER CHECK (2026-12-28): 'dominant direction' names no direction, VO says 'the main direction of the run'; never 'upstream-bound' as a finding. Verbatim: 'Across locations, nMANE is negative in most conditions, indicating a tendency to undercount fish moving in the dominant direction (Figure 4).' Marker basis (illustrative, no numbers on screen), Table 7 nMANE Balanced Sampling ID: Nushagak -0.028, Kenai-Right -0.021, Kenai-Left -0.033, Kenai-Channel +0.030, Elwha -0.094, Klamath -0.046, Mad -0.027, Nanaimo -0.113, Dungeness 0.000, Chemainus -1.000, Eel -0.800. Ruling 6's 'Nushagak an ordinary mid lean' is NOT supported. Verbatim: 'Some locations, such as Kenai-Left, Kenai-Right, Elwha, Klamath, and Nushagak, are robust across training conditions.' and A.4 'Although Nushagak is low-error under most conditions'. So Nushagak is drawn small and near level like the Kenai Left and Right markers (small UNDER lean, never zero), Kenai-Channel a small lean toward OVER, Dungeness level, Chemainus (British Columbia) and Eel (California) the two tallest UNDER, the rest small to mid UNDER. 'Most, not all, lean UNDER' holds (8 of 11 negative in the ID column). Labels BRITISH COLUMBIA and CALIFORNIA only, no Chemainus or Eel label.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "undercount"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "b9"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b11",
+   "status": "confirmed",
+   "spoken": "Two new scores, nMNE and nMANE, track whether total counts drift in one direction.",
+   "on_screen": "NEW METRICS · NMNE · NMANE",
+   "source": "https://github.com/madivanhorn/CFC26",
+   "second_source": "https://arxiv.org/abs/2610.22549",
+   "verbatim_source": "Two novel counting metrics — nMNE and nMANE — that detect directional bias in aggregate passage counts",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b12",
+   "status": "confirmed",
+   "spoken": "All the footage came from stationary ARIS sonar cameras on the riverbank.",
+   "on_screen": "ARIS SONAR · STATIONARY",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "All footage was captured using stationary ARIS Explorer systems.",
+   "note": "'On the riverbank' is a gloss; drop if stricter reading needed. No DIDSON.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "sonar"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b13",
+   "status": "confirmed",
+   "spoken": "The paper says today's sonar counting workflows are still mostly done by hand.",
+   "on_screen": "COUNTING · STILL MOSTLY MANUAL",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "Existing workflows with bespoke detection models still are predominantly manual.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b14",
+   "status": "confirmed",
+   "spoken": "Current automated methods still need significant correction by people.",
+   "on_screen": "HUMAN IN THE LOOP",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "require significant human-in-the-loop correction.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b15",
+   "status": "confirmed",
+   "spoken": "The test also scores models on whole rivers they never saw in training.",
+   "on_screen": "TESTED ON UNSEEN RIVERS",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "https://arxiv.org/abs/2610.22549",
+   "verbatim_source": "Out-of-distribution (OOD, held-out river): Entire locations are excluded during training and used only for evaluation.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b16",
+   "status": "confirmed",
+   "spoken": "The team added new annotated clips at the Kenai Channel site, 63 percent more than before.",
+   "on_screen": "KENAI-CHANNEL · +63% CLIPS",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "For Elwha and Kenai-Channel, we extend CFC22 with newly annotated clips, 25% and 63% extra clips, respectively.",
+   "note": "Percent more than CFC22 had at that site.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "Kenai"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b17",
+   "status": "labeled",
+   "spoken": "The only Alaska agency in the paper is Fish and Game, cited for an internal sonar review tool, not for these models.",
+   "on_screen": "ADF&G CITED · INTERNAL TOOL ONLY",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "Alaska Department of Fish and Game, Division of Commercial Fisheries and C. Pfisterer () Echotastic (internal use only).",
+   "note": "Reference list entry. Never say ADF&G uses or endorsed CFC26.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "not for these models"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b18",
+   "status": "confirmed",
+   "spoken": "The work was presented as a poster at NeurIPS on December 11th.",
+   "on_screen": "NEURIPS · DECEMBER 11TH",
+   "source": "https://neurips.cc/virtual/2026/poster/139843",
+   "second_source": "https://arxiv.org/abs/2610.22549",
+   "verbatim_source": "Friday, December 11, 2026, 10:00 AM to 1:00 PM EST",
+   "note": "arXiv v1 dated October 15th. Both before the window.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b19",
+   "status": "confirmed",
+   "spoken": "The authors are from Caltech and MIT, and the dataset and code are public.",
+   "on_screen": "CALTECH · MIT · OPEN DATA",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "https://github.com/madivanhorn/CFC26",
+   "verbatim_source": "The dataset and code are publicly available.",
+   "note": "Lead author Madison Van Horn. Also Sara Beery and Pietro Perona.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b20",
+   "status": "labeled",
+   "spoken": "Fish and Game says managers rely heavily on its Kenai River Mile 19 sonar to judge when the sockeye run arrives, how big it is and how much fishing to allow.",
+   "on_screen": "ADF&G · KENAI RM 19 SONAR · RUN SIZE · FISHING LIMITS",
+   "source": "https://www.adfg.alaska.gov/index.cfm?adfg=sonar.site&site=3",
+   "second_source": "none",
+   "verbatim_source": "In monitoring a fishery that is valuable to so many fishermen, fisheries managers rely heavily on the Kenai River Mile 19 sockeye sonar site. The site monitors the river's late-run sockeye and helps managers determine when the run has arrived, gauge how big it is and how much fishing can be allowed while ensuring enough fish make it upstream to spawn.",
+   "note": "Official ADF&G page. 'Escapement' is not on this page. Present only as what sonar counts on this river are for, never as CFC26 clips, and never say any agency uses CFC26.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "Fish and Game"
+    ],
+    "attribution_on_screen": "ADF&G",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b21",
+   "status": "labeled",
+   "spoken": "On the Kenai, Fish and Game now gauges king salmon numbers during the season from daily sonar estimates of large fish.",
+   "on_screen": "ADF&G · KENAI RM 14 · DAILY LARGE FISH ESTIMATES",
+   "source": "https://www.adfg.alaska.gov/index.cfm?adfg=sonar.site&site=17",
+   "second_source": "none",
+   "verbatim_source": "ADF&G now assesses king salmon abundance inseason based on daily estimates of large fish",
+   "note": "End of sentence not returned, use only these words. Present only as what sonar counts on this river are for, never as CFC26 clips, and never say any agency uses CFC26.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "Fish and Game"
+    ],
+    "attribution_on_screen": "ADF&G",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b22",
+   "status": "labeled",
+   "spoken": "Fish and Game built its Nushagak River sonar to estimate how many sockeye reach the spawning grounds, and biologists can use a partial count as an index to manage the fishery.",
+   "on_screen": "ADF&G · NUSHAGAK SONAR · SOCKEYE ESCAPEMENT",
+   "source": "https://www.adfg.alaska.gov/index.cfm?adfg=sonar.site&site=8",
+   "second_source": "none",
+   "verbatim_source": "The Nushagak River sonar site was designed to estimate sockeye escapement ... Fisheries biologists can also use a partial count as an index to manage the fishery",
+   "note": "Two separate sentences on the page. Also: 'the site's sonar only counts a proportion of the king salmon migrating past.' Page does not name Portage Creek. Present only as what sonar counts on this river are for, never as CFC26 clips, and never say any agency uses CFC26.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "Fish and Game"
+    ],
+    "attribution_on_screen": "ADF&G",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b23",
+   "status": "labeled",
+   "spoken": "On June 25th, Fish and Game barred keeping king salmon on the Nushagak after its sonar at Portage Creek counted about 6,240 kings through June 24th, far short of the goal.",
+   "on_screen": "EO 2-KS-2-35-26 · 6,240 KINGS PAST PORTAGE CREEK SONAR · RETENTION CLOSED",
+   "source": "https://www.adfg.alaska.gov/Static-sf/EONR/PDFs/2026/R2/EO%20Nushagak%20Kings%20CR.pdf",
+   "second_source": "none",
+   "verbatim_source": "Nushagak River king salmon were designated a stock of concern in 2022 and recent runs have continued to fall short of the 55,000 – 120,000 fish escapement goal. Through June 24, 2026, an estimated 6,240 king salmon have passed the sonar at Portage Creek. With current projections falling well below the escapement goal range, it is warranted to prohibit retention of king salmon in the Nushagak River king salmon sport fishery in an effort to achieve the escapement goal.",
+   "note": "Emergency Order No. 2-KS-2-35-26, issued at Dillingham June 25, effective June 28, expiring July 31, 2026. SPORT fishery only, Nushagak-Mulchatna drainage excluding the Wood River. Never say all fishing closed. 'About' required. June background used as stake, not news. Never imply CFC26 footage or models were involved. Present only as what sonar counts on this river are for, never as CFC26 clips, and never say any agency uses CFC26.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "6,240",
+     "Portage Creek",
+     "June 25th"
+    ],
+    "attribution_on_screen": "ADF&G EMERGENCY ORDER",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b24",
+   "status": "labeled",
+   "spoken": "In 2013, Fish and Game managed Kenai king salmon on sonar counts at River Mile 8.6.",
+   "on_screen": "BACKGROUND · 2013 · KENAI RM 8.6",
+   "source": "https://www.adfg.alaska.gov/static/fishing/pdfs/kenai_king_salmon_faqs_01282014.pdf",
+   "second_source": "none",
+   "verbatim_source": "ADF&G used the sonar counts at Kenai River Mile 8.6 to manage both the early and late run Kenai River king salmon returns in 2013.",
+   "note": "BACKGROUND ONLY, never a beat. Sonar has since moved.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b25",
+   "status": "labeled",
+   "spoken": "At Chemainus in British Columbia, the setup with the best total count error also had the worst directional error.",
+   "on_screen": "CHEMAINUS, B.C. · BEST NMAE 0.39 · NMANE MINUS 1.0",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "Balanced Sampling (ID) gives the best nMAE at this location, 0.39, but it also produces the worst directional error, with nMANE at −1.0.",
+   "note": "Not Alaska. Never next to a Kenai or Nushagak label. Context for b10 and b11.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "British Columbia"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "b11"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b26",
+   "status": "confirmed",
+   "spoken": "The old score, nMAE, treats overcounting and undercounting the same, which can hide bias.",
+   "on_screen": "NMAE · OVER AND UNDER COUNTED THE SAME",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "nMAE captures total error magnitude but treats over- and under-counting symmetrically, which can obscure bias.",
+   "note": "Section 3.1.2. | GATE0 R1 PAPER CHECK (2026-12-28, Section 3.1.2): nMAE is a normalized total, not an average of misses. Verbatim: 'nMAE aggregates absolute error over all clips, normalized by total ground-truth crossing volume.' So never say the score 'averages' the misses. VO says it 'treats overcounts and undercounts alike' (source: 'treats over- and under-counting symmetrically').",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "nMAE"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "b11"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b27",
+   "status": "labeled",
+   "spoken": "A model trained only on the Kenai Left Bank site had a directional error of about minus 0.65 at the Nushagak, and the authors say shared Alaska geography alone isn't enough.",
+   "on_screen": "KENAI ONLY TRAINING · NUSHAGAK · ABOUT MINUS 0.65",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "Although Nushagak is low-error under most conditions, Kenai-Leftbank Only produces a larger directional error of approximately −0.65. ... This shows that shared Alaskan geography alone is not sufficient for directional generalization; performance improves when training includes broader ecological and geographic diversity.",
+   "note": "Appendix A.4. Training-data experiment, not bias in real Nushagak counts. Keep 'low-error under most conditions' framing. Never an Alaska failure.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "trained only"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b28",
+   "status": "labeled",
+   "spoken": "At the Kenai Channel site, the model's count error doubled from 0.143 to 0.286 when that site was left out of training.",
+   "on_screen": "KENAI-CHANNEL · NMAE 0.143 SEEN · 0.286 UNSEEN",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "Table 7, Kenai-Channel: nMAE ID 0.143, OOD 0.286, Target 0.143; nMANE ID 0.030, OOD 0.000, Target 0.030; nMNE ID 0.032, OOD -0.129, Target 0.032",
+   "note": "Read through a fetch model from a split-header table, check layout against the PDF before use.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "0.143",
+     "0.286"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "b15"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "b29",
+   "status": "confirmed",
+   "spoken": "The paper says human counters typically disagree with each other by about 10 percent.",
+   "on_screen": "HUMAN COUNTERS · ABOUT 10% APART",
+   "source": "https://arxiv.org/html/2610.22549",
+   "second_source": "none",
+   "verbatim_source": "Based on informal discussions with fisheries practitioners, it is typical to expect counting errors on the order of 10% between annotators; this corresponds to an nMANE between -0.1 and 0.1.",
+   "note": "Appendix A.6. Informal practitioner discussion, not a measured study. Keep 'about' or 'typically'.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "10 percent"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  }
+ ],
+ "quotes": [
+  {
+   "text": "we reveal previously-concealed directional bias in upstream vs downstream counts",
+   "speaker": "CFC26 paper abstract",
+   "url": "https://arxiv.org/abs/2610.22549",
+   "verified": true
+  },
+  {
+   "text": "Alaskan deployments (Kenai, Nushagak) feature larger, denser populations",
+   "speaker": "CFC26 paper",
+   "url": "https://arxiv.org/html/2610.22549",
+   "verified": true
+  },
+  {
+   "text": "The Kenai locations are the most stable across both metrics.",
+   "speaker": "CFC26 paper",
+   "url": "https://arxiv.org/html/2610.22549",
+   "verified": true
+  }
+ ],
+ "cut": [
+  "Any Alaska agency uses these AI counters: no page says so",
+  "Kasilof: not named",
+  "Directional bias on Kenai or Nushagak counts",
+  "Video count stated in the abstract: comes from body and GitHub",
+  "DIDSON: all footage is ARIS Explorer",
+  "WA/CA/BC site findings as beats: context for b10 only",
+  "Kenai-Channel OOD nMNE -0.129 as a spoken beat (split-header table; pins undercount on Kenai)",
+  "CFC26 clips come from RM 19, RM 14 or Portage Creek (not stated anywhere)",
+  "Nushagak site page names Portage Creek (only the EO does)",
+  "RM 8.6 as current practice"
+ ],
+ "cultural": "Kenai and Nushagak (Bristol Bay) salmon runs feed commercial, sport, personal use and subsistence fisheries, and many Alaska Native communities depend on them. No tribal government or Native organization is named in any fetched source, so none is named on screen. Never present Native opinion as a bloc, no Native iconography, and no characterized-object humor applied to Native subjects. What ADF&G uses the counts for has NO source in this set yet (the angle room is asked to fetch an official ADF&G page).",
+ "skeptic_notes": "Honest research benchmark with a real Alaska tie, not a deployed Alaska system, and the bias isn't an Alaska failure. Don't frame as AI fixing Alaska salmon counts. Window risk as above. All five URLs resolved.",
+ "freshest_dated_fact": {
+  "date": "2026-12-11",
+  "what": "NeurIPS 2026 poster session (b18). arXiv v1 dated October 15th. No claim may say this is this week's news.",
+  "url": "https://neurips.cc/virtual/2026/poster/139843"
+ },
+ "source_validator": "factcheck/v2.json backups[1] + factcheck/v3.json (b20 to b29, stake and paper detail)",
+ "fact_check_verdict_v3": "SAFE-WITH-LABELS. (1) Neither paper nor dataset card maps any Kenai or Nushagak footage to an ADF&G site, nor says who provided it. Stake beats (b20 to b23) say only what sonar counts on these rivers are for, never that CFC26 clips are or show that, never that any agency uses CFC26. (2) Stake beats attributed on screen to ADF&G and separated from model-performance beats by a clear transition. (3) Chemainus named as British Columbia, never beside an Alaska label. (4) b27 is a training-data result, not bias in Nushagak counts. (5) b24 background only, never a beat."
+}

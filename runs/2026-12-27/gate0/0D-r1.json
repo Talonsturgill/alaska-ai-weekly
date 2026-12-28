@@ -1,0 +1,48 @@
+{
+ "gate": "0D",
+ "round": 1,
+ "ship": false,
+ "fixes": [
+  {
+   "where": "motion_language",
+   "fix": "Fix the river's direction. If the water moves left to right and the fish swim left to right, the fish are riding the current, which means downstream. That contradicts 'upstream with the run', and an Alaska fishing audience will notice. Drift the current, particles and caustics right to left, have the sockeye swim left to right against it with visible tail effort, and make the drafting fish coast in the leader's slipstream. Write that into motion_language and depth."
+  },
+  {
+   "where": "palette.roles.accent",
+   "fix": "Take cobalt off the scan bars and the b2 bar flicker. A count window isn't a direction, so this breaks the plan's own cobalt-means-direction rule. Draw the bars in pale caustic #9DB9C4 at 35 percent with a nickel edge, and keep cobalt for the needle, the tilt markers, the tape's minus-to-plus line and the WHICH WAY token only."
+  },
+  {
+   "where": "palette.roles.hero / throughline needle",
+   "fix": "The cobalt needle won't read on Clicky's brass. Measured luminance contrast is about 1.4:1, and cobalt on river ink #10202E is only about 2.9:1. The needle is the film's throughline, so give it a 2 px bone #EFE7D8 outline, sit it proud of the silhouette on a nickel hub, and use a lifted tint (about #5A86F0) for every cobalt mark that sits on river ink."
+  },
+  {
+   "where": "light",
+   "fix": "Add a callable executors block the way 12-25 and 12-26 had one. That means DayGrade sun x/y and intensity for each world (underwater, Kenai overcast, bench lamp), GradeLayer warmth, vignette, bloom and grain, RimLight width, colour and targets, ContactShadow colour and opacity, FormGradients bases {brass, nickel, bone, river ink, sockeye, kelp olive}, and Stage3D z for each plane in each shot. Add a per_shot light line for S1 to S7."
+  },
+  {
+   "where": "light.light_story",
+   "fix": "Move the rehook light drop. The light story dips 'the lamp' at the S5 slam, but S5 is underwater and has no lamp in it. Drop the underwater key from 0.6 to 0.45 and flatten the caustics for the slam, recover them on the pull-out, and keep the brighter shaft on the drafting fish for S7."
+  },
+  {
+   "where": "light.depth",
+   "fix": "Cut 'far murk'. The angle is hopeful, and three of seven shots sit on near-black navy. Make the far plane a sunlit haze graded #4A6878 to #6F8C99 with slow motes, keep #10202E only for the bottom third and the shadows, and say this water is clear and lit, not dark."
+  },
+  {
+   "where": "composition.signature_shot",
+   "fix": "Stage S5 on paper. The brass scale and steel tape are bench objects dropped into the water world, so either put them on the near gravel ledge with a nickel rim and contact shadow, or show them as a bone inset card at the lane's edge, and give coordinates for scale, tape, Clicky, lane and bars. Name the one frozen frame a stranger remembers: Clicky sweating, needle pinned hard over, UNDER pan bottomed, sockeye streaming past. Then make each chart tile's window river ink #10202E so the shrink-into-a-tile reads as a match."
+  },
+  {
+   "where": "composition.focal",
+   "fix": "Separate Clicky from the fish lane. Clicky at y980 sits inside the y760 to 1160 lane, so the b2 slip can happen behind its body. Put Clicky on the ledge at about x260 y1180, the lane at y700 to 1060 and the bars at about x560 to 640, so the drafting fish passes the bars in clear view with nothing in front of it."
+  },
+  {
+   "where": "casting.supporting",
+   "fix": "Settle the fish. The palette says saturated sockeye crimson, but casting says ocean-phase chrome with a crimson tint, and the coho add a second species nobody asked for. Use one sockeye look, chrome-bodied with a crimson flush, for every fish, and drop the coho. Take the crimson trim off the Hand's cuff, because crimson is the fish's licence: use a plain charcoal-navy #26303A cuff with no cobalt."
+  },
+  {
+   "where": "shape_language / casting.net_new",
+   "fix": "Fix the needle line in shape_language. It says Clicky only gains a straight line in the button, but the needle is visible from b1. Make it a short stub inside the silhouette that extends into a full straight line only in the button. List the face option's params too (face, mood grin/beam/flicker/sweat/wince/look, eyeDir, brow, sweatBead) so objectAct can act b2, b15, b19 and b21."
+  }
+ ],
+ "notes": "The palette really is fresh against 12-25, 12-26 and 10-28: side-on water instead of a top-down fan, and no mint, amber or gold line. The cast is on the shelf according to the 4.1a check; I couldn't grep ASSET_INDEX.md for TallyCounter with my read-only tool, so that is unconfirmed by me. It stays REVISE for four reasons: the current runs the wrong way for an upstream run, cobalt is spent on non-directional bars, the throughline needle has almost no luminance contrast, the light plan has no executors, and the signature shot isn't staged in coordinates. Also, #10202E is navy, not green-leaning as the 12-24 divergence note says; correct that line."
+}

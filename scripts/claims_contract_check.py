@@ -493,6 +493,17 @@ def main():
                                          for item in label_evidence + helper_evidence)
 
     vo = engine_text(a.vo)
+    # THE NARRATION AS WRITTEN, NOT AS RESPELLED FOR THE VOICE (2026-12-27). vo_script.txt carries the
+    # phonetic respelling the TTS reads ("en em ay ee"); vo_script.json `caption_fixups` maps it back to the
+    # real spelling every caption shows ("nMAE"). A spoken_contains token is matched against both, so a
+    # respelled term still binds, and a line that drops the term still fails.
+    _vsj = os.path.join(os.path.dirname(os.path.abspath(a.vo)), "vo_script.json")
+    if os.path.exists(_vsj):
+        try:
+            for _ph, _disp in (json.load(open(_vsj)).get("caption_fixups") or {}).items():
+                vo += "\n" + re.sub(rf"(?i)(?<![0-9A-Za-z]){re.escape(_ph)}(?![0-9A-Za-z])", _disp, engine_text(a.vo))
+        except (ValueError, OSError):
+            pass
     by_id = {c["id"]: c for c in claims}
 
     problems, checked, prose_only = [], 0, []
@@ -586,7 +597,13 @@ def main():
                 problems.append(f"{cid}: requires on_screen_verbatim, so the card must read "
                                 f"exactly {on!r}. It does not.{hint}")
 
-        for tok in req.get("spoken_contains") or []:
+        # spoken_contains binds a claim the cut carries ("the VO line must carry this hedge"), like
+        # on_screen_verbatim above (2026-12-27): a backup or post-copy-only claim the film neither speaks,
+        # draws nor names has no VO line to carry anything.
+        if req.get("spoken_contains") and not in_cut:
+            print(f"NOTE {cid}: spoken_contains not applied, the claim is not drawn, spoken, must_ship "
+                  f"or named in {os.path.basename(eng_path)}")
+        for tok in (req.get("spoken_contains") or []) if in_cut else []:
             checked += 1
             if tok.lower() not in vo.lower():
                 problems.append(f"{cid}: note requires the narration to carry {tok!r} "

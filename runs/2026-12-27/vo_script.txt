@@ -1,0 +1,8 @@
+An AI fish count can lean one way and look right.
+Researchers tested that on eleven sonar sites, four on Alaska's Kenai and Nushagak.
+Alaska Fish and Game says Kenai sonar helps set fishing limits.
+The old score, en em ay ee, treats overcounts and undercounts alike.
+So they added two scores showing which way counts drift.
+Split by upstream and downstream, the AI tended to undercount fish moving in the main direction of the run, worst at sites in British Columbia and California.
+Kenai's sites were most stable on the old score and a new one, but automated methods still need significant human correction.
+When a count looks right, ask which way.
