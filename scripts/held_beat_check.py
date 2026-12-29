@@ -216,6 +216,21 @@ def still_strips(low, gain0_shots=(), floor=STILL_FLOOR):
     return [x for x in low if x[4] < floor and x[2] not in set(gain0_shots)]
 
 
+# THE PICTURE AFTER THE LAST WORD (weekly pass 2026-12-29; queue static-credits-dead-tail repeat 5, the step
+# its 12-28 escalation named). j1 called 44.2 to 46.4 s on Ep1227 idle picture before the credits; the hold
+# windows read it 6.8 and 7.8 percent as drawn, so neither STILL nor BOOKEND HELD saw it, but 2.5 and 2.6 with
+# type and plates hidden: the caption and a plate carried the change and the art was near still. After the last
+# word no caption is being read, so a strip there is judged on the art alone, at the STILL line. On Ep1228 the
+# two strips past the last word (44.24 s) read 10.1 and 8.2 masked and pass.
+def tail_still(masked, vo_end, gain0=(), floor=None):
+    """The masked rows [(name, beat, shot, t0, pct, masked_pct)] whose window reaches past the last spoken
+    word and whose change with type and plates hidden is under `floor` (STILL_FLOOR), except gain={0} shots."""
+    floor = STILL_FLOOR if floor is None else floor
+    if vo_end is None:
+        return []
+    return [x for x in masked if x[3] + 8 / 30.0 > vo_end and x[5] < floor and x[2] not in set(gain0)]
+
+
 def gain0_shots(source):
     """{shot} for each S<n> whose body draws a rig with gain={0}."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -989,6 +1004,15 @@ def _self_test():
                ("the_vermilion_grip_11", 11, 2, 16.82, 5.2), ("tote_the_plum_enamel_courier_robot_a_6", 6, 2, 9.88, 5.3)]
     assert still_strips(named + unnamed) == named, f"STILL must take the 12-28 named strips only: {still_strips(named + unnamed)}"
     assert still_strips(named, floor=FLOOR) == [], "the old 2 percent line passed them (the bug)"
+    # 12-29 (static-credits-dead-tail repeat 5): Ep1227's tail after the last word (44.2 s) read 6.8 and 7.8 as drawn
+    # but 2.5 and 2.6 with type hidden; Ep1228's two tail strips read 10.1 and 8.2 masked after its 44.24 s word
+    t27 = [("clicky_24", 24, 6, 43.26, 9.0, 8.0), ("hold_44.53s", 24, 6, 44.53, 6.8, 2.5),
+           ("hold_45.53s", 24, 6, 45.53, 7.8, 2.6)]
+    assert [x[0] for x in tail_still(t27, 44.2)] == ["hold_44.53s", "hold_45.53s"], tail_still(t27, 44.2)
+    assert tail_still(t27, 44.2, {6}) == [], "gain={0} on the end shot excuses TAIL STILL"
+    assert tail_still(t27, None) == [], "no VO clock, no tail"
+    t28 = [("the_dashed_unnamed_signer_hand_27", 27, 6, 43.64, 15.6, 10.1), ("hold_44.91s", 27, 6, 44.91, 9.3, 8.2)]
+    assert tail_still(t28, 44.24) == [], "Ep1228's tail moves and must pass"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
@@ -1080,7 +1104,8 @@ def main_source(argv):
     ap.add_argument("--gate", action="store_true",
                     help="make_cut's source gate: exit 1 ONLY for a held strip in a shot with no rig, a held "
                          "strip in the opening or closing window (BOOKEND HELD, rig or no rig), or a strip under "
-                         "4.5 percent anywhere (STILL, rig or no rig, holds between beats included); 0 otherwise "
+                         "4.5 percent anywhere (STILL, rig or no rig, holds between beats included), or a strip after the last "
+                         "word under 4.5 percent with type hidden (TAIL STILL); 0 otherwise "
                          "(held but treated mid-film, or not measurable, prints and passes)")
     a = ap.parse_args(argv)
     targets = a.targets
@@ -1150,6 +1175,23 @@ def main_source(argv):
             print("held beats (source): measured NOTHING")
             worst = max(worst, 2)
             continue
+        try:
+            vo_end = max(L["end"] for L in json.load(open(os.path.join(os.path.dirname(os.path.abspath(a.props)),
+                                                                     "vo_lines.json")))["lines"])
+        except (OSError, ValueError, KeyError):
+            vo_end = None
+        try:
+            quiet = gain0_shots(t)
+        except (OSError, ValueError):
+            quiet = set()
+        tail = tail_still(getattr(source_held, "masked", []), vo_end, quiet)
+        if tail:
+            print(f"TAIL STILL: {len(tail)} strip(s) after the last word ({vo_end:.2f} s) move under {STILL_FLOOR:g}% "
+                  "with type and plates hidden, so the art is idle before the credits: "
+                  + ", ".join(f"S{shot} {t0:.2f}s {name} {mp:.1f} ({p:.1f} as drawn)" for name, _b, shot, t0, p, mp in tail)
+                  + " (land the end shot's last action on or after the last word, a hero settle or a prop arriving, "
+                  "drawn in the art, not a plate; gain={0} on the shot's rig if the stillness is the point)")
+            bookend_fail = True
         if not low:
             print(f"held beats (source): all {measured} planned strips move {a.held_floor:g} percent or "
                   "more with the camera solved out")
@@ -1166,15 +1208,6 @@ def main_source(argv):
             rig = treated_shots(t)
         except (OSError, ValueError):
             rig = {}
-        try:
-            vo_end = max(L["end"] for L in json.load(open(os.path.join(os.path.dirname(os.path.abspath(a.props)),
-                                                                     "vo_lines.json")))["lines"])
-        except (OSError, ValueError, KeyError):
-            vo_end = None
-        try:
-            quiet = gain0_shots(t)
-        except (OSError, ValueError):
-            quiet = set()
         still = still_strips(low, quiet)
         if still:
             print(f"STILL: {len(still)} strip(s) under {STILL_FLOOR:g}% with the camera solved out before the render, "
