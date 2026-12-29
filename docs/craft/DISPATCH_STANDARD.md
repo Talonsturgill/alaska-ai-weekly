@@ -1171,3 +1171,17 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **A character's glance is set with its eyes, not its head lean alone.** Check `look`'s sign against `facing` on a probe crop: on Tote, `look` > 0 moves the eyes screen-left when facing right.
 - **Saturated aurora in the brand's field green breaks a "fern only on the fields" rule**; sky glows use the world's violet-grey.
 - **The dashed absent-hand enters fully in frame by the first second of its line**, never cropped at a corner, and rocks as it searches.
+- **Round 3 leftovers (the cut shipped at median 7.34 with these, all knowable in advance):**
+- **A dark world's floor below the caption band is never empty.** S2 and S4 left y 1470 to 1900 (22 to 35 percent of the 9:16 frame) as bare glass for 20 s, named by all three seats and the flow-critic. Lower the ground so the hero's base sits just above y1336 at the widest offset and run a foreground layer (reflection band, near props, field rows) through the bottom fifth.
+- **The hero's face stays clear and in frame on every beat it acts.** A satchel note card covered one of Tote's eyes and the CONSENT button touched its head at 14.6 s, and the left edge cropped its body at 10.4 s. Keep carried props off the face plate and the hero's silhouette at least 40 px inside both frame edges.
+- **A reach-in sleeve is a cuff of 40 to 60 px at the frame edge, nothing more.** Round 2's rule was applied as a lighter colour and a shorter arm, and three seats still read a forearm about 250 px long. Measure the visible sleeve on a probe crop before the cut.
+- **A parallel headline pair takes matching punctuation** (OVERRIDE ASKED. with SIGNER NOT NAMED. both closed or both open).
+- **Every hanging string ends at an anchor on every frame.** The OPINION card's string stopped in mid-air near y730 once the hand left, and the S3 LotTag string dropped from the frame top across the card border. Parent a string to a pin, nail or the object it hangs from, never to the frame.
+- **A hang prop clears the caption band by at least 16 px at its lowest swing.** The NO OBLIGATION TO BUY tag bottomed at y1330 against the band top at y1336.
+- **A concession plate lands at the start of its VO cue.** The ma-12 tag arrived at 29.9 s on a 26.72 s cue, so the fair case played most of its line with no plate.
+- **A chip that states an absence carries its attribution and reads at phone size**, 28 to 30 px in cream or a bright tint, never 22 px periwinkle on near-black hard against the frame edge.
+- **A label is never crossed by the prop moving toward it.** The grip covered SIGNER ("SIGNE") for a few frames at 42.4 s. Set the label on the far side of the mover's path.
+- **No three elements meet at one point.** The pen barrel, the lever grip and the WHICH TRANSACTIONS plate touched at 26.2 s, and the lever pedestal sat on the fern pill row with its shaft through a pill at 14.6 s. Stage props in separate planes with 30 px of air.
+- **A camera landing overshoots 6 to 8 px and settles in 0.3 s**, and a held world plate keeps ambient life (aurora drift, star twinkle, a field shimmer). the_camera_3 and chip_4 measured 4.0 and 3.9 percent as frozen plates.
+- **The hero is finished to the props' level** (core shadow, rim, contact shadow). Tote's flat plum fill lagged the lever's specular and the tag's bevel in the same frame.
+- **The first caption never lands over moving type at frame 0.** It covered the spinning tag's text for a few frames.
