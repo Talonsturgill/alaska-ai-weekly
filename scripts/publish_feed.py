@@ -194,53 +194,21 @@ def main():
         if not re.fullmatch(r"(record|notice|payments|bill):[A-Za-z0-9._-]{1,80}", c):
             sys.exit(f"publish_feed: --covers key is not a coverage lead key: {c!r}")
 
-    with tempfile.TemporaryDirectory(prefix="feedpub_") as td:
-        # shallow, blob-less clone: we only need the manifest, not site history/media
-        run(["git", "clone", "--depth", "1", "--filter=blob:none", "--branch", a.branch, a.repo, td])
-        mpath = Path(td) / MANIFEST
-        if not mpath.exists():
-            sys.exit(f"publish_feed: {MANIFEST} missing in {a.repo}@{a.branch} -- has the /videos page shipped there?")
-        m = json.loads(mpath.read_text())
-        vids = m.get("videos") or []
-
-        entry = {
-            "id": a.id,
-            "date": a.date,
-            "title": a.title,
-            "caption": a.caption,
-            # store absolute URLs: the page treats http(s) entries as absolute, and the
-            # routine's uploader already returns full verified raw.githubusercontent URLs
-            "video": a.video_url,
-            "poster": a.poster_url,
-        }
-        # optional mobile-optimized fields: the feed page prefers these on phones and
-        # falls back to video/poster when absent, so only include them when real
-        if a.video_mobile_url:
-            entry["video_mobile"] = a.video_mobile_url
-        if a.poster_thumb_url:
-            entry["poster_thumb"] = a.poster_thumb_url
-        if a.topic:
-            entry["topic"] = a.topic
-        if entities:
-            entry["entities"] = entities
-        if covers:
-            entry["covers"] = covers
-        vids = [v for v in vids if v.get("id") != a.id]  # idempotent replace
-        vids.insert(0, entry)                             # newest first
-        m["videos"] = vids
-        mpath.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
-
-        run(["git", "-C", td, "add", MANIFEST])
-        route = build_watch_page(td, a.id)
-        run(["git", "-C", td, "commit", "-m", f"feed: add {a.id} ({a.title})"])
-        # network retries with backoff, per repo git policy
+    with tempfile.TemporaryDirectory(prefix="feedpub_") as tmp:
+        # network retries with backoff, per repo git policy. A NON-FAST-FORWARD rejection means the
+        # site's main moved while this run built the watch page (12-28: all five pushes failed that way
+        # and an idempotent rerun passed), so the next try re-clones the moved branch and applies the
+        # entry again instead of pushing the same stale commit.
+        td = apply_entry(a, entities, covers, Path(tmp) / "c0")
         for i, wait in enumerate([0, 2, 4, 8, 16]):
             if wait:
                 time.sleep(wait)
-            r = run(["git", "-C", td, "push", "origin", a.branch], ok_fail=True)
+            r = run(["git", "-C", str(td), "push", "origin", a.branch], ok_fail=True)
             if r.returncode == 0:
+                route = apply_entry.route
                 print(f"publish_feed: OK -- {a.id} is live in {MANIFEST} on {a.branch}"
-                      + (f" with its page /{route['watch_page']}" if route.get("watch_page") else ""))
+                      + (f" with its page /{route['watch_page']}" if route.get("watch_page") else "")
+                      + (f" (re-applied on the moved {a.branch})" if td.name != "c0" else ""))
                 write_record(a, route)
                 _mark_paid_published()
                 return
@@ -249,7 +217,62 @@ def main():
                          "access to Talonsturgill/alaskaaicarousels. Add that repo to the routine's "
                          "repo scope at claude.ai/code (environment settings), then re-run. The video "
                          "itself already shipped; only the site feed update is pending.")
+            if non_fast_forward(r.stderr):
+                print(f"publish_feed: {a.branch} moved under the push, re-cloning and re-applying {a.id}",
+                      file=sys.stderr)
+                td = apply_entry(a, entities, covers, Path(tmp) / f"c{i + 1}")
         sys.exit(f"publish_feed: push failed after retries:\n{r.stderr.strip()[:800]}")
+
+
+def non_fast_forward(stderr):
+    """True when git refused the push because the remote branch moved on (fetch first)."""
+    e = (stderr or "").lower()
+    return "non-fast-forward" in e or "fetch first" in e or ("rejected" in e and "behind" in e)
+
+
+def apply_entry(a, entities, covers, td):
+    """Clone the site at its current tip into `td`, prepend this run's entry to the manifest, build the
+    watch page and commit. Returns `td`; the watch page route is kept on apply_entry.route."""
+    td = Path(td)
+    # shallow, blob-less clone: we only need the manifest, not site history/media
+    run(["git", "clone", "--depth", "1", "--filter=blob:none", "--branch", a.branch, a.repo, str(td)])
+    mpath = td / MANIFEST
+    if not mpath.exists():
+        sys.exit(f"publish_feed: {MANIFEST} missing in {a.repo}@{a.branch} -- has the /videos page shipped there?")
+    m = json.loads(mpath.read_text())
+    vids = m.get("videos") or []
+
+    entry = {
+        "id": a.id,
+        "date": a.date,
+        "title": a.title,
+        "caption": a.caption,
+        # store absolute URLs: the page treats http(s) entries as absolute, and the
+        # routine's uploader already returns full verified raw.githubusercontent URLs
+        "video": a.video_url,
+        "poster": a.poster_url,
+    }
+    # optional mobile-optimized fields: the feed page prefers these on phones and
+    # falls back to video/poster when absent, so only include them when real
+    if a.video_mobile_url:
+        entry["video_mobile"] = a.video_mobile_url
+    if a.poster_thumb_url:
+        entry["poster_thumb"] = a.poster_thumb_url
+    if a.topic:
+        entry["topic"] = a.topic
+    if entities:
+        entry["entities"] = entities
+    if covers:
+        entry["covers"] = covers
+    vids = [v for v in vids if v.get("id") != a.id]  # idempotent replace
+    vids.insert(0, entry)                             # newest first
+    m["videos"] = vids
+    mpath.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
+
+    run(["git", "-C", str(td), "add", MANIFEST])
+    apply_entry.route = build_watch_page(str(td), a.id)
+    run(["git", "-C", str(td), "commit", "-m", f"feed: add {a.id} ({a.title})"])
+    return td
 
 
 def _mark_paid_published():
