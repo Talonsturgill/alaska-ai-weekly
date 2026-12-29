@@ -175,7 +175,16 @@ def plan_windows(out_dir=os.path.join(REPO, "out", "dispatch")):
 # shot boundaries, named hold_<t>s and attributed to the beat before it.
 HOLD_GAP = 1.5
 HOLD_STEP = 1.0
-STILL_FLOOR = FLOOR     # under 2 percent with the camera solved reads as a still with a caption (section 11)
+# THE STILL LINE, SET FROM THE PANEL (weekly pass 2026-12-29; queue held-figure-motion repeat 13). The 2 percent
+# line above passed every strip the 12-28 panel called held: all three seats and the flow critic named
+# a_hairline_pill_shaped_model_chip_4 (3.8 solved in this plan, 3.9 on the master), the_camera_3 (4.0 on the
+# master) and tote_12 (4.1, 4.7 in the evidence) a frozen plate, while the beat strips no seat named held
+# measured 4.6 (a_cream_plate_10), 4.8 (the_screen_5, a_plain_fingertip_8), 5.1, 5.2 and 5.3. The source plan
+# and the master agreed within 0.3 on 35 of 44 strips and within 0.8 on 41 (re-measured off dispatch_master.mp4
+# with this solve); the_camera_3, a camera landing, read 6.4 here against 4.0 on the master, so it is missed. 4.5 takes the named three and none of the unnamed beat strips; the one strip it takes that the flow
+# critic cleared, the S5 kraft tag at 3.3, is the plan's worst. A whole-frame floor can't see a single-idea
+# hold above it (the S6 hand at 7 to 8 percent, a duration call), so that stays with Gate 0B.
+STILL_FLOOR = 4.5
 
 
 def hold_windows(windows, props, gap=HOLD_GAP, step=HOLD_STEP):
@@ -969,9 +978,17 @@ def _self_test():
     assert not any(x < 33.63 < x + 8 / 30.0 + 1 / 30.0 for x in starts), f"a window across the 33.63 cut: {starts}"
     assert hold_windows([("a", 1, 1.0), ("b", 2, 2.0)], {"scenes": [{"from": 0, "dur": 75}]}) == [], \
         "a gap under HOLD_GAP got a hold window"
-    low_rows = [("hold_32.53s", 18, 5, 32.53, 0.9), ("x_7", 7, 2, 8.54, 3.2), ("hold_9.00s", 4, 4, 9.0, 1.1)]
-    assert still_strips(low_rows) == [low_rows[0], low_rows[2]], "STILL must take every strip under 2%"
+    low_rows = [("hold_32.53s", 18, 5, 32.53, 0.9), ("x_7", 7, 2, 8.54, 5.2), ("hold_9.00s", 4, 4, 9.0, 1.1)]
+    assert still_strips(low_rows) == [low_rows[0], low_rows[2]], "STILL must take every strip under the line"
     assert still_strips(low_rows, {4}) == [low_rows[0]], "gain={0} on the shot excuses STILL"
+    # 12-29 (held-figure-motion repeat 13): Ep1228's plan, the three strips every seat called a frozen plate
+    # against the beat strips no seat named held. The 2 percent line passed all of them.
+    named = [("a_hairline_pill_shaped_model_chip_4", 4, 2, 6.92, 3.8), ("tote_12", 12, 2, 17.52, 4.1)]
+    unnamed = [("a_cream_plate_10", 10, 2, 15.98, 4.6), ("the_screen_5", 5, 2, 8.18, 4.8),
+               ("a_plain_fingertip_8", 8, 2, 12.52, 4.8), ("tote_15", 15, 4, 22.45, 5.1),
+               ("the_vermilion_grip_11", 11, 2, 16.82, 5.2), ("tote_the_plum_enamel_courier_robot_a_6", 6, 2, 9.88, 5.3)]
+    assert still_strips(named + unnamed) == named, f"STILL must take the 12-28 named strips only: {still_strips(named + unnamed)}"
+    assert still_strips(named, floor=FLOOR) == [], "the old 2 percent line passed them (the bug)"
     print(f"held_beat_check self-test: PASS (push only {still:.2f}%, push plus prop {moving:.2f}%, "
           f"caption only {caption_only:.2f}%)")
     return 0
@@ -1063,7 +1080,7 @@ def main_source(argv):
     ap.add_argument("--gate", action="store_true",
                     help="make_cut's source gate: exit 1 ONLY for a held strip in a shot with no rig, a held "
                          "strip in the opening or closing window (BOOKEND HELD, rig or no rig), or a strip under "
-                         "2 percent anywhere (STILL, rig or no rig, holds between beats included); 0 otherwise "
+                         "4.5 percent anywhere (STILL, rig or no rig, holds between beats included); 0 otherwise "
                          "(held but treated mid-film, or not measurable, prints and passes)")
     a = ap.parse_args(argv)
     targets = a.targets
@@ -1161,7 +1178,8 @@ def main_source(argv):
         still = still_strips(low, quiet)
         if still:
             print(f"STILL: {len(still)} strip(s) under {STILL_FLOOR:g}% with the camera solved out before the render, "
-                  "rig or no rig (a rig that moves under 2 percent is not moving the picture): "
+                  f"rig or no rig (a rig that moves under {STILL_FLOOR:g} percent is not moving the picture; the 12-28 panel "
+                  "called 3.8 to 4.1 percent a frozen plate): "
                   + ", ".join(f"S{shot} {t0:.2f}s {name} {pct:.1f}" for name, _b, shot, t0, pct in still)
                   + f" ({REMEDY}; gain={{0}} on the shot's rig if the stillness is the point)")
             bookend_fail = True

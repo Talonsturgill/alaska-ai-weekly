@@ -186,6 +186,7 @@ step staging          0 python3 scripts/staging_check.py
 # an explicit opt-out). Held strips in rigged shots stay a NOTE: the remedy, not a number, is owed.
 # Weekly pass 2026-12-28 (held-figure-motion repeat 12): the plan also samples every hold of 1.5 s or more
 # between beats, and a strip under 2 percent fails as STILL, rig or no rig.
+# Weekly pass 2026-12-29 (repeat 13): the STILL line is 4.5 percent, where the 12-28 panel's frozen plates sat.
 step held_plan        2 python3 scripts/held_beat_check.py --source --gate
 # Machine pass 2026-11-09 (held-figure motion, repeat 4: every seat scored Motion 6.5 to 6.8 on 11-09,
 # "held figures show no weight shift"). held_plan passed because a light sweep on a prop counted
