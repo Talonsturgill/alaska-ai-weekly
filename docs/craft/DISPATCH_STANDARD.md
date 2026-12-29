@@ -1165,3 +1165,9 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **A negation payoff never plays a confirmation sound.** chime maps to the bank's confirmation jingles, which tell the ear "success" under NOT SAID. Use an unresolved texture (fade) or one struck bell (ding).
 - **A proof plate carries its whole claim wording and its source at the cue the VO starts the credit**, at the same size as the plate before it, never a word-by-word build that leaves the source off.
 - **The plate that closes a shot is complete at least 1.2 s before the cut**: start it on the beat before if the VO lands late.
+- **A grounded hero's base sits above the caption band at the shot's widest camera offset.** Add the camera's largest y lift to the ground line before choosing it: S4's ground at y1225 plus a 190 px rise put the lever pedestal and Tote's wheels behind the caption box (y 1336 up), round 2 j1.
+- **A chip asserts only what a claim's on_screen wording carries.** "NOT BUILT" said more than ma-15's "no RFP or award on record" (the notice page only). Build chip text from the claim's own words (ASKED ABOUT, NO AWARD LISTED).
+- **A hand reaching in from off frame has a forearm that leaves by the nearest frame edge**, in a light cuff that doesn't read as a figure standing in the set. Size `arm` so the sleeve's end is outside the frame at every frame of the reach, entry and exit included.
+- **A character's glance is set with its eyes, not its head lean alone.** Check `look`'s sign against `facing` on a probe crop: on Tote, `look` > 0 moves the eyes screen-left when facing right.
+- **Saturated aurora in the brand's field green breaks a "fern only on the fields" rule**; sky glows use the world's violet-grey.
+- **The dashed absent-hand enters fully in frame by the first second of its line**, never cropped at a corner, and rocks as it searches.
