@@ -142,9 +142,9 @@ const SignerOutline: React.FC<{f: number; x: number; y: number; s?: number; clos
 );
 
 /** the mustard tag: the shelf LotTag with the blank SIGNED OFF BY line (sig). flip 0 = face, 0.5 = edge-on. */
-const SignTag: React.FC<{f: number; x: number; y: number; s?: number; flip?: number; len?: number; swing?: number}> =
-({f, x, y, s = 1.6, flip = 0, len = 90, swing = 0.6}) => (
-  <LotTag f={f} x={x} y={y} s={s} rows={['SIGNED OFF BY']} sig flip={flip} len={len} swing={swing} seed={3} />
+const SignTag: React.FC<{f: number; x: number; y: number; s?: number; flip?: number; len?: number; swing?: number; seed?: number}> =
+({f, x, y, s = 1.6, flip = 0, len = 90, swing = 0.6, seed = 3}) => (
+  <LotTag f={f} x={x} y={y} s={s} rows={['SIGNED OFF BY']} sig flip={flip} len={len} swing={swing} seed={seed} />
 );
 
 const Chip: React.FC<{text: string; x: number; y: number; p?: number; dark?: boolean}> = ({text, x, y, p = 1, dark = false}) => {
@@ -275,8 +275,10 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const th1 = interpolate(f, [0, pen - 14, pen - 6], [0, Math.PI * 3.5, Math.PI * 4], {extrapolateRight: 'clamp'});
   const th2 = f > pen + 6 ? 14 * (1 - Math.exp(-(f - pen - 6) / 70)) : 0;
   const spin = spinFlip(th1 + th2);
-  const penY = interpolate(f, [pen - 30, pen + 6, pen + 14, pen + 52], [-300, 1110, 1102, -260], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
-  const penX = interpolate(f, [pen - 30, pen + 6, pen + 14, pen + 52], [1020, 760, 760, 980], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
+  // in from the top right, a hair above the blank line, then away up and out the right edge, clear of the headline
+  const exitT = interpolate(f, [pen + 14, pen + 50], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
+  const penY = f < pen + 14 ? interpolate(f, [pen - 30, pen + 6, pen + 14], [-300, 1110, 1102], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : lerp(1102, 360, exitT);
+  const penX = f < pen + 14 ? interpolate(f, [pen - 30, pen + 6], [1020, 760], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)}) : lerp(760, 1240, exitT);
   const handDrift = easeIO(f, 0, p.dur);
   const sway = Math.sin(f / 13) * 14 + (f >= pen ? Math.sin((f - pen) / 4) * 10 * Math.exp(-(f - pen) / 20) : 0);
   const flick = 0.55 + 0.45 * Math.abs(Math.sin(f / 5));
@@ -405,7 +407,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const knock = interpolate(f, [0, 5, 9, 14], [1.08, 0.97, 1.01, 1], {extrapolateRight: 'clamp'});
   const pull = interpolate(f, [b(13) + 18, b(13) + 26, b(13) + 34, b(13) + 48], [0, 1, -0.25, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const turn = interpolate(f, [b(14), b(14) + 9, b(14) + 22], [0.5, 0.36, 0.5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const turn = interpolate(f, [b(14), b(14) + 9, b(14) + 22], [0.72, 0.6, 0.72], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const G = tones(C.graphite);
   const card = (x: number) => (
     <g>
@@ -509,7 +511,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const pull = 1.3 - 0.3 * easeIO(f, 3, 18);
-  const tagFlip0 = interpolate(f, [b(20), b(20) + 16], [0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const tagFlip0 = interpolate(f, [b(20) - 4, b(20) + 20], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   // the AMENDMENT 1 sheet slides up off the desk's near edge onto the cork in one steady travel and snaps in as the line ends,
   // knocking the RFI sheet above it and setting the kraft tag below turning
   const slideEnd = Math.min(p.dur - 10, b(21) + 44);
@@ -520,7 +522,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const glint = ease(f, p.dur - 12, 6);
   const tagFlip = f > slideEnd ? spinFlip(Math.PI * 2 * (1 - Math.exp(-(f - slideEnd) / 10))) : tagFlip0;
   const Wd = tones(C.walnut);
-  const hx = lerp(150, 520, (Math.sin(f / 16) + 1) / 2);
+  const hx = lerp(150, 560, clamp01(f / Math.max(1, p.dur - 20)));
   return (
     <AbsoluteFill style={{backgroundColor: C.walnut}}>
       <SVG>
@@ -569,8 +571,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
           )}
           <circle cx={846} cy={1060} r={7} fill={C.mustard} stroke={INK} strokeWidth={2.5} />
           {f >= b(20) - 10 && (
-            <HeldProp f={f} px={846} py={1060} w={260} h={120} kind="hang" seed={12} sheen={0}>
-              <LotTag f={f} x={846} y={1060} s={1.05} rows={['NO OBLIGATION', 'TO BUY']} flip={tagFlip} len={18} swing={0.4} seed={5} />
+            <HeldProp f={f} px={846} py={1060} w={350} h={170} kind="hang" seed={12} sheen={0}>
+              <LotTag f={f} x={846} y={1060} s={1.45} rows={['NO OBLIGATION', 'TO BUY']} flip={tagFlip} len={18} swing={0.7} seed={5} />
             </HeldProp>
           )}
           <g transform="rotate(-8 520 1660)">
@@ -602,6 +604,9 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const end = p.end ?? p.dur;
   const rise = easeIO(f, b(27), 60);
   const camY = lerp(-300, 340, rise);
+  // the string reels up with the rise, so the blank tag and the column's card hold their place on screen while the grip comes down into frame:
+  // the end frame is frame one (the grip with its short tag) with the card beside it and the dashed hand closing
+  const tagLen = lerp(385, 80, rise);
   // the card drops in from above the frame on its own string and lands with one bounce (a travel, not a pop)
   const card = f >= b(22) + 2 ? 1 : 0;
   const drop = interpolate(f, [b(22) + 2, b(22) + 20, b(22) + 25, b(22) + 30], [-1300, 14, -5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
@@ -616,7 +621,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const desc = interpolate(f, [b(23) - 8, b(27) - 1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const lead = interpolate(f, [b(27), b(24) - 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const lunge = interpolate(f, [b(24) - 2, b(24) + 8, b(24) + 14, b(25) - 14, b(25)], [0, 1, 1, 0.2, 1.6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
-  const dx0 = lerp(500, 660, desc), dy0 = lerp(60, 780, desc);
+  const dx0 = lerp(280, 660, desc), dy0 = lerp(170, 780, desc);
+  const hRot = f < b(27) ? lerp(-30, 0, desc) : 0;
   const HS = 1.35, hx1 = gx - 170 + 150, hy1 = gy - 220 + 90;
   const hxW = lerp(dx0, hx1, lead) - (f >= b(25) ? 150 : 94 * lunge);
   const hyW = lerp(dy0, hy1, lead) - (f >= b(25) ? 90 : 56 * lunge);
@@ -631,12 +637,12 @@ const S6: React.FC<SceneProps> = ({p}) => {
           <Lever x0={280} y0={1830} x1={gx} y1={gy} r={84} pedestal glint={ease(f, b(24), 6) * (1 - ease(f, b(24) + 18, 10))} />
           <HeldProp f={f} px={gx} py={gy + 60} w={480} h={760} kind="hang" seed={13} sheen={0}>
             <g transform={`rotate(${kick + (f >= b(25) ? 9 * Math.sin((f - b(25)) / 6) * Math.exp(-(f - b(25)) / 120) : 0)} ${gx} ${gy + 60})`}>
-              <SignTag f={f} x={gx} y={gy + 60} len={385} s={2.1} swing={1.0} />
+              <SignTag f={f} x={gx} y={gy + 60} len={tagLen} s={2.1} swing={1.0} seed={2.14} />
             </g>
           </HeldProp>
           {card > 0.01 && (
             <HeldProp f={f} px={860} py={1150} w={300} h={300} kind="hang" seed={14} sheen={0}>
-              <g transform={`translate(40 ${390 + drop}) rotate(${f >= b(23) ? 8 * Math.sin((f - b(23)) / 16) * Math.exp(-(f - b(23)) / 200) : 0} 860 640)`}>
+              <g transform={`translate(40 ${390 + drop + (tagLen - 385) * 2.1}) rotate(${f >= b(23) ? 4 * Math.sin((f - b(23)) / 16) * Math.exp(-(f - b(23)) / 200) : 0} 860 640)`}>
                 <path d={`M 860 ${760 - 1200 + 1080 * clip} L 860 760`} stroke={INK} strokeWidth={3} />
                 <rect x={724} y={782} width={300} height={300} rx={6} fill="#000" opacity={0.28} />
                 <rect x={710} y={760} width={300} height={300} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
@@ -644,7 +650,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
                 <rect x={846} y={746} width={28} height={30} rx={4} fill="#9AA0A8" stroke={INK} strokeWidth={3} opacity={clip} />
                 <text x={860} y={824} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>OPINION</text>
                 {['"A NAMED', 'HUMAN BEING', 'WHO APPROVED IT"'].map((l, i) => (
-                  <text key={i} x={860} y={892 + i * 48} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={27} fill={INK}>{typed(l, ease(f, b(26) + i * 7, 9))}</text>
+                  <text key={i} x={860} y={890 + i * 52} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={27} fill={INK}>{typed(l, ease(f, b(26) + 4 + i * 9, 10))}</text>
                 ))}
               </g>
             </HeldProp>
@@ -653,7 +659,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
             <circle cx={gx} cy={gy} r={84} fill={C.verm} opacity={0.01} />
           </HeldTravel>
           <HeldTravel f={f} x={gx - 30} y={gy + 40} w={260} h={860} mode="runner" period={1.1} seed={16} color="#FFF3D6"
-            path={[[gx, gy + 60], [gx + 120, gy + 60 + 385 * 2.1 * 0.98]]}>
+            path={[[gx, gy + 60], [gx + 120, gy + 60 + tagLen * 2.1 * 0.98]]}>
             <rect x={gx - 30} y={gy + 40} width={260} height={860} fill="none" />
           </HeldTravel>
           {f >= b(25) && [0, 1, 2].map((k) => {
@@ -662,7 +668,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
             return <circle key={k} cx={gx} cy={gy} r={96 + ph * 420} fill="none" stroke={C.verm} strokeWidth={16} opacity={0.7 * (1 - ph)} />;
           })}
           {handIn > 0.01 && (
-            <g>
+            <g transform={`rotate(${hRot} ${hxW + 180} ${hyW + 175})`}>
               {/* the signer's cast shadow on the void: an absent hand that still throws a shape */}
               <path d={close ? HAND_CLOSED : HAND_OPEN} transform={`translate(${hxW + 40} ${hyW + 70}) scale(${HS})`} fill={INK} opacity={0.16} />
               <SignerOutline f={f} x={hxW} y={hyW} s={HS} closed={close} />
