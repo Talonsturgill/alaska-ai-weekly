@@ -135,7 +135,12 @@ const Lever: React.FC<{x0: number; y0: number; x1: number; y1: number; r?: numbe
 /** the open dashed SIGNER hand outline (Unnamed): palm, four fingers and a thumb in local coords about 240 x 260.
  *  hand-rig: not a human hand (the absence grammar, a dashed outline of the signer nobody named) */
 const HAND_OPEN = 'M 60 260 L 50 150 L 20 70 Q 14 50 32 46 Q 48 44 56 66 L 80 130 L 74 30 Q 74 10 94 10 Q 112 10 114 30 L 120 120 L 132 18 Q 134 0 154 2 Q 172 6 170 26 L 162 124 L 186 46 Q 192 28 210 32 Q 226 38 222 58 L 196 160 L 236 120 Q 252 106 264 120 Q 272 134 258 150 L 190 250 Z';
-const HAND_CLOSED = 'M 60 260 L 48 160 Q 40 110 70 96 Q 100 80 130 86 Q 170 80 200 96 Q 236 116 228 150 L 214 190 Q 226 210 210 232 L 190 260 Z';
+// panel r1: the closed state was a mitten. A real fist: knuckle row of four bumps, three finger seams, the curled fingertip row, a thumb across the front.
+const HAND_FIST = 'M 70 260 L 58 180 Q 50 120 68 98 Q 80 80 102 86 Q 118 68 140 82 Q 158 66 178 82 Q 198 70 214 92 Q 234 112 226 152 L 216 200 Q 208 236 190 260 Z';
+const HAND_CLOSED = 'M 70 260 L 58 180 Q 50 120 68 98 Q 80 80 102 86 Q 118 68 140 82 Q 158 66 178 82 Q 198 70 214 92 Q 234 112 226 152 L 216 200 Q 208 236 190 260 Z '
+  + 'M 102 86 Q 98 128 104 166 M 140 82 Q 137 126 142 164 M 178 82 Q 177 124 182 160 '
+  + 'M 64 166 Q 130 182 220 158 '
+  + 'M 60 188 Q 92 170 134 180 Q 166 188 176 204 Q 156 220 112 214 Q 82 208 62 216';
 const SignerOutline: React.FC<{f: number; x: number; y: number; s?: number; closed?: number}> = ({f, x, y, s = 1, closed = 0}) => (
   // hand-rig: not a human hand
   <Unnamed d={closed > 0.5 ? HAND_CLOSED : HAND_OPEN} label="SIGNER" f={f} x={x} y={y} scale={s} color={INK} wide={270} tall={262} labelSize={24} strokeWidth={4} />
@@ -207,7 +212,9 @@ const Horizon: React.FC<{dy?: number; dx?: number; ry?: number; sy?: number}> = 
   );
 };
 
-/** the reflective glass floor under the caption band, so the 9:16 floor has a job. */
+/** the reflective glass floor under the caption band, so the 9:16 floor has a job. The plates run 240 px past both
+ *  frame edges so a camera rise or truck never shows a floor edge (panel r1), and the reflection is masked to fade out
+ *  within 100 px of the ground line, so no ghost row of art reads through or under the caption card (panel r1). */
 const GlassFloor: React.FC<{y?: number; children?: React.ReactNode}> = ({y = 1250, children}) => (
   <g>
     <defs>
@@ -215,11 +222,18 @@ const GlassFloor: React.FC<{y?: number; children?: React.ReactNode}> = ({y = 125
         <stop offset="0" stopColor="#2A2632" />
         <stop offset="1" stopColor={C.glass} />
       </linearGradient>
+      <linearGradient id={`ep1228rfade${y}`} gradientUnits="userSpaceOnUse" x1="0" y1={y} x2="0" y2={y + 100}>
+        <stop offset="0" stopColor="#fff" />
+        <stop offset="1" stopColor="#000" />
+      </linearGradient>
+      <mask id={`ep1228rmask${y}`} maskUnits="userSpaceOnUse" x={-240} y={y} width={W + 480} height={110}>
+        <rect x={-240} y={y} width={W + 480} height={110} fill={`url(#ep1228rfade${y})`} />
+      </mask>
     </defs>
-    <rect x={0} y={y} width={W} height={H - y} fill="url(#ep1228floor)" />
-    <path d={`M 0 ${y} H 1080`} stroke="#4A4458" strokeWidth={3} />
-    {Array.from({length: 7}, (_, i) => <path key={i} d={`M ${-200 + i * 220} ${H} L ${120 + i * 160} ${y}`} stroke="#3A3546" strokeWidth={2} opacity={0.5} />)}
-    {children && <g transform={`translate(0 ${2 * y}) scale(1 -1)`} opacity={0.22}>{children}</g>}
+    <rect x={-240} y={y} width={W + 480} height={H - y + 240} fill="url(#ep1228floor)" />
+    <path d={`M -240 ${y} H 1320`} stroke="#4A4458" strokeWidth={3} />
+    {Array.from({length: 9}, (_, i) => <path key={i} d={`M ${-420 + i * 220} ${H + 200} L ${-40 + i * 160} ${y}`} stroke="#3A3546" strokeWidth={2} opacity={0.5} />)}
+    {children && <g mask={`url(#ep1228rmask${y})`}><g transform={`translate(0 ${2 * y}) scale(1 -1)`} opacity={0.22}>{children}</g></g>}
   </g>
 );
 
@@ -266,7 +280,8 @@ const typed = (s: string, k: number) => s.slice(0, Math.round(s.length * clamp01
 // ================================================================== S1 the empty grip
 const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const cam = 1 + 0.07 * easeIO(f, 0, p.dur);
+  const cam = 1 + 0.12 * easeIO(f, 0, p.dur);
+  const rock = f > 18 ? 2.6 * Math.sin((f - 18) / 9) : 0;
   // hook interrupt: the lever slams up into frame and settles inside the first half second
   const slam = interpolate(f, [0, 9, 13, 18], [-640, 18, -6, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
   const pen = b(2);
@@ -275,10 +290,10 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const th1 = interpolate(f, [0, pen - 14, pen - 6], [0, Math.PI * 3.5, Math.PI * 4], {extrapolateRight: 'clamp'});
   const th2 = f > pen + 6 ? 14 * (1 - Math.exp(-(f - pen - 6) / 70)) : 0;
   const spin = spinFlip(th1 + th2);
-  // in from the top right, a hair above the blank line, then away up and out the right edge, clear of the headline
+  // in from the top right, the nib a hair above the right end of the blank dashed line and the body clear of the BY (panel r1), then away up and out the right edge, clear of the headline
   const exitT = interpolate(f, [pen + 14, pen + 50], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
-  const penY = f < pen + 14 ? interpolate(f, [pen - 30, pen + 6, pen + 14], [-300, 1110, 1102], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : lerp(1102, 360, exitT);
-  const penX = f < pen + 14 ? interpolate(f, [pen - 30, pen + 6], [1020, 760], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)}) : lerp(760, 1240, exitT);
+  const penY = f < pen + 14 ? interpolate(f, [pen - 30, pen + 6, pen + 14], [-300, 1213, 1205], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : lerp(1205, 360, exitT);
+  const penX = f < pen + 14 ? interpolate(f, [pen - 30, pen + 6], [1040, 780], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)}) : lerp(780, 1240, exitT);
   const handDrift = easeIO(f, 0, p.dur);
   const sway = Math.sin(f / 13) * 14 + (f >= pen ? Math.sin((f - pen) / 4) * 10 * Math.exp(-(f - pen) / 20) : 0);
   const flick = 0.55 + 0.45 * Math.abs(Math.sin(f / 5));
@@ -288,20 +303,22 @@ const S1: React.FC<SceneProps> = ({p}) => {
         <VoidGround f={f} />
         <g transform={`translate(540 960) scale(${cam}) translate(-540 -960)`}>
           <ellipse cx={600 + sway * 2} cy={1330} rx={190} ry={26} fill="#5A4A30" opacity={0.16} />
-          <g transform={`translate(${150 + 40 * Math.sin(f / 23)} ${-slam * 0.8 + 20})`}>
-            {/* the tag's shadow swings across the void: same chamfered card, foreshortened by the spin, cast down-right */}
-            <g transform={`translate(560 ${890 + 60 * 2.4}) rotate(${Math.sin(f / 17 + 3) * 5.4}) scale(${2.7 * Math.max(0.06, Math.abs(Math.cos(spin * Math.PI)))} 2.5)`}>
-              <path d="M -94 0 L 116 0 L 116 98 L -116 98 L -116 22 Z" fill="#4A3A22" opacity={0.2} />
+          <g transform={`translate(16 ${-slam + 16}) rotate(${rock} 360 1760)`}>
+            {/* the tag's cast shadow (panel r1: it sat 200 px off as a grey slab): registered to the tag at a 16 px offset,
+                the same chamfered card, foreshortened by the same spin and swinging with it */}
+            <g transform={`rotate(${Math.sin(f / 17 + 3) * 5.4} 560 890) translate(560 ${890 + 60 * 2.4}) scale(${2.4 * Math.max(0.08, Math.abs(Math.cos(spin * Math.PI)))} 2.4)`}>
+              <path d="M -100 0 L 122 0 L 122 98 L -122 98 L -122 22 Z" fill="#4A3A22" opacity={0.3} />
             </g>
           </g>
-          <g transform={`translate(0 ${-slam})`}>
+          {/* after the slam the lever keeps rocking on its base, so the tag and its shadow never sit still in the hook */}
+          <g transform={`translate(0 ${-slam}) rotate(${rock} 360 1760)`}>
             <Lever x0={360} y0={1760} x1={560} y1={820} r={88} pedestal={false} glint={ease(f, 8, 6) * (1 - ease(f, 20, 10))} />
             <HeldProp f={f} px={560} py={890} w={300} h={260} kind="hang" seed={1} sheen={0}>
               <SignTag f={f} x={560} y={890} s={2.4} len={60} flip={spin} swing={0.9} />
             </HeldProp>
           </g>
           <g opacity={flick} transform={`translate(${lerp(-90, 70, handDrift)} ${lerp(-60, 30, handDrift)})`}><SignerOutline f={f} x={150} y={700} s={1.05} /></g>
-          {f >= pen - 30 && <ReviewPen x={penX} y={penY} f={f} scale={1.5} angle={28 + 30 * clamp01((f - pen - 14) / 38)} uncap={1} />}
+          {f >= pen - 30 && <ReviewPen x={penX} y={penY} f={f} scale={1.5} angle={40 + 20 * clamp01((f - pen - 14) / 38)} uncap={1} />}
         </g>
         <text x={540} y={536} textAnchor="middle" fontFamily="Fraunces" fontWeight={800} fontSize={74} fill={INK}
           opacity={ease(f, 2, 8)}>OVERRIDE ASKED.</text>
@@ -322,32 +339,43 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const truck = -90 * easeIO(f, 0, p.dur);
   const toteIn = ease(f, b(6), 14);
   const squash = interpolate(f, [b(6), b(6) + 6, b(6) + 12, b(6) + 18], [0.7, 1.12, 0.96, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const roll = easeIO(f, b(8) + 6, Math.max(30, b(11) - b(8) - 6));
-  const toteX = lerp(200, 840, roll);
+  // panel r1: the lever grew up out of Tote. Two rolls now: Tote crosses from the first pill to x660 BEFORE the lever rises
+  // at x250 (95 px clear of its pedestal), then rolls on to FINISH under 'oversight' and bows to the lever on 'correction'.
+  const roll1 = easeIO(f, b(8) + 6, Math.max(20, b(9) - b(8) - 8));
+  const roll2 = easeIO(f, b(10), Math.max(20, b(12) - b(10) - 4));
+  const toteX = lerp(200, 660, roll1) + 160 * roll2;
+  const roll = (toteX - 200) / 640;
+  const LX = 250;
   const leverUp = ease(f, b(9), 22);
-  const bow = Math.sin(clamp01((f - b(12)) / 18) * Math.PI);
+  // a legible bow (about 10 degrees forward and back on its wheels, a small hop and the satchel swinging) and a second,
+  // smaller nod before the cut, so the tail of the shot is never a frozen plate
+  const bow = Math.sin(clamp01((f - b(12)) / 24) * Math.PI) + 0.45 * Math.sin(clamp01((f - b(12) - 30) / 16) * Math.PI);
+  const hopY = -16 * Math.sin(clamp01((f - b(12)) / 12) * Math.PI);
+  // the grip's glint runs down the shaft on 'override'
+  const run = clamp01((f - b(11)) / 22);
   const nod = Math.sin(clamp01((f - b(8)) / 10) * Math.PI);
   const lookUp = easeIO(f, b(7) + 4, 10) * (1 - easeIO(f, b(8) + 4, 10));
   const press = interpolate(f, [b(8), b(8) + 4, b(8) + 12], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const ring = clamp01((f - b(8)) / 24);
   const handK = interpolate(f, [b(8) - 12, b(8), b(8) + 16, b(8) + 30], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
   const burst = clamp01((f - b(9) - 12) / 20);
-  // the hairline chip rides from the glass corner onto Tote's satchel on Tote's pop
-  const hop = easeIO(f, b(6) + 2, 14);
-  const chipX = Math.max(200, Math.min(700, lerp(250, toteX - 60, hop))), chipY = lerp(640, groundY - 330, hop) - 40 * Math.sin(hop * Math.PI);
-  const wordPlate = f >= b(12) ? ['HUMAN OVERSIGHT, OVERRIDE, CORRECTION'] : f >= b(11) ? ['HUMAN OVERSIGHT, OVERRIDE'] : ['HUMAN OVERSIGHT'];
-  const T = [b(3) + 6, b(5), b(7), b(10)];
+  // panel r1: the chip rode on Tote and slid over CONSENT. It now holds one fixed slot in the glass's upper left for the shot.
+  const chipX = 250, chipY = 626;
+  // editor r1: the proof plate swaps in at the lever's rise (13.68 s) with ma-08's full wording and its source, held to the cut
+  const T = [b(3) + 6, b(5), b(7), b(9)];
   const carry = ease(f, 0, 16);
   const tote = (
     <IdleFigure f={f} x={toteX} footY={groundY} h={350} seed={4} cues={[b(6), b(7), b(8), b(12)]} gain={1.4}>
-      <Tote x={toteX} y={groundY} scale={1.5} f={f} body={C.plum} emotion="eager" satchelSwing={0.3 + 0.7 * roll}
-        lean={-0.45 * lookUp + 0.4 * nod + 1.4 * bow + 0.15 * p.acc + 0.12 * Math.sin(f / 11) * (1 - roll)} roll={roll * 640} flap={ease(f, b(6) + 4, 10)}
+      <Tote x={toteX} y={groundY + hopY} scale={1.5} f={f} body={C.plum} emotion="eager" satchelSwing={0.3 + 0.7 * roll + 0.8 * bow}
+        lean={-0.45 * lookUp + 0.4 * nod + 1.25 * bow + 0.15 * p.acc + 0.12 * Math.sin(f / 11)} roll={roll * 640} flap={ease(f, b(6) + 4, 10)}
         armAngle={-30 + 38 * Math.sin(f / 8) - 40 * lookUp} grip={0.5 + 0.5 * Math.sin(f / 5)} />
     </IdleFigure>
   );
   return (
     <AbsoluteFill style={{backgroundColor: C.glass}}>
       <SVG>
+        {/* from the lever's rise to the cut the world pushes in 6 percent (plates and chip stay put), so the shot's tail is never a frozen plate (panel r1) */}
+        <g transform={`translate(540 1000) scale(${1 + 0.06 * easeIO(f, b(9), Math.max(30, p.dur - b(9)))}) translate(-540 -1000)`}>
         <GlassSky f={f} dx={truck} />
         <Horizon dy={-30 * easeIO(f, 0, p.dur)} dx={truck} ry={440 * (1 - easeIO(f, 20, 50))} sy={300 * (1 - easeIO(f, 6, 42))} />
         <GlassFloor y={groundY}><Fields y={fieldsY} p={ease(f, 0, 30)} f={f} /></GlassFloor>
@@ -371,31 +399,40 @@ const S2: React.FC<SceneProps> = ({p}) => {
         </g>
         {f >= b(9) && (
           <g>
-            <Lever x0={300} y0={1180 + 420 * (1 - leverUp)} x1={300} y1={720 + 420 * (1 - leverUp)} r={60}
+            <Lever x0={LX} y0={1180 + 420 * (1 - leverUp)} x1={LX} y1={720 + 420 * (1 - leverUp)} r={60}
               glint={ease(f, b(11), 10) * (1 - ease(f, b(11) + 20, 10))} />
+            {run > 0 && run < 1 && (
+              <g opacity={Math.sin(run * Math.PI)}>
+                <rect x={LX - 7} y={lerp(770, 1110, run) - 34} width={14} height={68} rx={7} fill="#FFF6E8" opacity={0.85} />
+                <path d={`M ${LX + 14} ${lerp(770, 1110, run) - 12} l 5 -14 l 5 14 l 14 5 l -14 5 l -5 14 l -5 -14 l -14 -5 Z`} fill="#FFF6E8" />
+              </g>
+            )}
             {burst > 0 && burst < 1 && Array.from({length: 9}, (_, i) => {
               const a = -Math.PI * (0.1 + 0.8 * (i / 8));
               return <path key={i} d="M 0 -8 L 7 6 L -7 6 Z" fill={C.kraft} stroke={INK} strokeWidth={2}
-                transform={`translate(${300 + Math.cos(a) * 150 * burst} ${1150 + Math.sin(a) * 120 * burst + 80 * burst * burst}) rotate(${i * 40 + f * 8})`} opacity={1 - burst} />;
+                transform={`translate(${LX + Math.cos(a) * 150 * burst} ${1150 + Math.sin(a) * 120 * burst + 80 * burst * burst}) rotate(${i * 40 + f * 8})`} opacity={1 - burst} />;
             })}
           </g>
         )}
         {toteIn > 0.01 && (
           <g opacity={toteIn} transform={`translate(${toteX} ${groundY}) scale(1 ${squash}) translate(${-toteX} ${-groundY})`}>
-            <g transform={`translate(0 ${2 * groundY}) scale(1 -1)`} opacity={0.16}>{tote}</g>
+            <g mask={`url(#ep1228rmask${groundY})`}><g transform={`translate(0 ${2 * groundY}) scale(1 -1)`} opacity={0.16}>{tote}</g></g>
             {tote}
           </g>
         )}
         {handK > 0.01 && (
           <g transform={`translate(${220 * (1 - handK)} ${-220 * (1 - handK)})`}>
-            <Hand f={f} x={548} y={806} s={1.4} grip="point" angle={-38} cues={[b(8)]} strength={0.5} skin="#C98E6A" sleeve="#4B5563" arm={240} />
+            {/* panel r1: the finger dropped in on a long sleeve from top centre across the plate. It now enters from the top right,
+                forearm about 50 degrees off vertical, cuff cropped by the frame edge, clear of the plate */}
+            <Hand f={f} x={600} y={878} s={1.4} grip="point" angle={22} cues={[b(8)]} strength={0.5} skin="#C98E6A" sleeve="#4B5563" arm={560} />
           </g>
         )}
+        </g>
         <Chip text="ASKED ABOUT, NOT BUILT" x={chipX} y={chipY} p={ease(f, b(4))} dark />
         <Plate text="STATE RFI 02-107-26 · NOVEMBER 25TH, 2025" lines={['STATE RFI 02-107-26 · NOVEMBER 25TH, 2025']} y={500} size={32} p={plateSeq(f, T, 0)} />
         <Plate text="THE MYALASKA APP" lines={['THE MYALASKA APP']} y={500} size={40} p={plateSeq(f, T, 1)} />
         <Plate text="MULTI-STEP TRANSACTIONS ON YOUR BEHALF · STATE RFI" lines={['MULTI-STEP TRANSACTIONS', 'ON YOUR BEHALF · STATE RFI']} y={500} size={34} p={plateSeq(f, T, 2)} />
-        <Plate text="HUMAN OVERSIGHT, OVERRIDE, CORRECTION" lines={wordPlate} y={500} size={32} p={plateSeq(f, T, 3)} />
+        <Plate text="HUMAN OVERSIGHT, OVERRIDE, CORRECTION · STATE RFI" lines={['HUMAN OVERSIGHT, OVERRIDE,', 'CORRECTION · STATE RFI']} y={500} size={34} p={plateSeq(f, T, 3)} />
         <GlassEdge />
       </SVG>
     </AbsoluteFill>
@@ -407,7 +444,8 @@ const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const knock = interpolate(f, [0, 5, 9, 14], [1.08, 0.97, 1.01, 1], {extrapolateRight: 'clamp'});
   const pull = interpolate(f, [b(13) + 18, b(13) + 26, b(13) + 34, b(13) + 48], [0, 1, -0.25, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const turn = interpolate(f, [b(14), b(14) + 9, b(14) + 22], [0.72, 0.6, 0.72], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // Gate 0B / editor r1: the tag shows only a narrow back, turns on 'name' and STOPS EDGE-ON, its face never shown before S4
+  const turn = interpolate(f, [0, b(14), b(14) + 9, b(14) + 22], [0.66, 0.63, 0.56, 0.53], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const G = tones(C.graphite);
   const card = (x: number) => (
     <g>
@@ -473,10 +511,15 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const groundY = 1225;
   const rise = easeIO(f, b(16) - 39, 39);
-  const camY = lerp(0, 150, rise), camX = lerp(0, 90, rise);
-  const flip = interpolate(f, [b(16), b(16) + 10], [0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // panel r1: a 90 px truck pushed Tote off the right edge. The rise keeps its 150 px lift and trucks only 30.
+  // after the rise lands the camera keeps settling up the shaft (40 px), so the hold before the pen is never still
+  const settle = clamp01((f - b(16)) / Math.max(30, p.dur - b(16)));
+  const camY = lerp(0, 150, rise) + 40 * settle, camX = lerp(0, 30, rise);
+  // panel r1: the tag no longer hangs edge-on as a squashed sliver. It turns its blank back slowly through the rise and passes edge-on
+  // only at the flip, so the squashed face never holds
+  const flip = interpolate(f, [0, b(16) - 2, b(16) + 10], [0.82, 0.52, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const pen = b(17);
-  const penY = interpolate(f, [pen - 6, pen + 6, pen + 14, pen + 22, pen + 34], [520, 900, 892, 905, 700], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const penY = interpolate(f, [pen - 6, pen + 6, pen + 14, pen + 22, pen + 34], [560, 984, 976, 988, 760], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const shrug = Math.sin(clamp01((f - pen - 14) / 10) * Math.PI) * 14;
   const brk = ease(f, b(18), 24);
   const glance = easeIO(f, 2, 10);
@@ -486,21 +529,26 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <g transform={`translate(${camX} ${camY})`}>
           <GlassSky f={f} />
           <Horizon dy={-60} />
-          <GlassFloor y={groundY}><Fields y={1080} f={f} flag={1} /></GlassFloor>
-          <Fields y={1080} ticks={1} f={f} flag={1} />
-          <Lever x0={640} y0={1180} x1={380} y1={680} r={70} glint={ease(f, b(16), 6) * (1 - ease(f, b(16) + 16, 8))} />
+          {/* the fern row sits 70 px left so Tote parks at FINISH inside the safe area */}
+          <GlassFloor y={groundY}><g transform="translate(-70 0)"><Fields y={1080} f={f} flag={1} /></g></GlassFloor>
+          <g transform="translate(-70 0)"><Fields y={1080} ticks={1} f={f} flag={1} /></g>
+          <Lever x0={560} y0={1180} x1={380} y1={680} r={70} glint={ease(f, b(16), 6) * (1 - ease(f, b(16) + 16, 8))} />
+          {/* the tag's string in a light rim, so the tag never floats on the dark glass (flow r1) */}
+          <path d="M 380 744 Q 386 800 380 856" stroke="#CFC6DA" strokeWidth={4} fill="none" opacity={0.85} />
           <HeldProp f={f} px={380} py={750} w={300} h={240} kind="hang" seed={8} sheen={0}>
             <SignTag f={f} x={380} y={750} flip={flip} len={60} s={1.7} />
           </HeldProp>
-          {f >= pen - 6 && <g transform={`rotate(${shrug} 470 ${penY})`}><ReviewPen x={470} y={penY} f={f} angle={24} uncap={1} /></g>}
-          <IdleFigure f={f} x={860} footY={groundY} h={350} seed={9} cues={[b(15), b(16), b(18)]} gain={1.4}>
-            <Tote x={860} y={groundY} scale={1.5} f={f} body={C.plum} emotion="puzzled" look={-glance} lean={-0.3 * glance + 0.1 * p.acc}
+          {f >= pen - 6 && <g transform={`rotate(${shrug} 552 ${penY})`}><ReviewPen x={552} y={penY} f={f} angle={40} uncap={1} post={1} />{/* cap posted on its back, never a second floating pen (flow r1) */}</g>}
+          <IdleFigure f={f} x={795} footY={groundY} h={350} seed={9} cues={[b(15), b(16), b(18)]} gain={1.4}>
+            <Tote x={795} y={groundY} scale={1.5} f={f} body={C.plum} emotion="puzzled" look={-glance} lean={-0.3 * glance + 0.1 * p.acc}
               antennaDroop={0.7 * glance} armAngle={-10} grip={0.2} />
           </IdleFigure>
-          {brk > 0 && <Unnamed d={`M 0 0 L ${960 * brk} 0 L ${960 * brk} 120 L 0 120 Z`} label="WHICH TRANSACTIONS" f={f} x={60} y={1020} color={C.cream} wide={960} tall={120} />}
+          {/* panel r1 hard blocker: its own label was printed across the first pill and the bracket ran through Tote. No label (the
+              stacked cream plate carries the words), and it stops at the fourth pill, short of Tote */}
+          {brk > 0 && <Unnamed d={`M 0 0 L ${650 * brk} 0 L ${650 * brk} 120 L 0 120 Z`} label="" f={f} x={14} y={1020} color={C.cream} wide={650} tall={120} />}
         </g>
         <Plate text="WHO SIGNS OFF? NOT SAID · PER THE STATE RFI" lines={['WHO SIGNS OFF? NOT SAID', 'PER THE STATE RFI']} y={500} size={38} p={f >= b(16) ? ease(f, b(16)) : 0} />
-        <Plate text="WHICH TRANSACTIONS? NOT SAID" lines={['WHICH TRANSACTIONS? NOT SAID']} y={640} size={38} p={f >= b(18) ? ease(f, b(18)) : 0} />
+        <Plate text="WHICH TRANSACTIONS? NOT SAID" lines={['WHICH TRANSACTIONS? NOT SAID']} y={640} size={38} p={f >= b(17) - 4 ? ease(f, b(17) - 4, 10) : 0} />{/* complete about 1.3 s before the cut (flow r1) */}
         <GlassEdge />
       </SVG>
     </AbsoluteFill>
@@ -510,7 +558,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
 // ================================================================== S5 it's a model on a request
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const pull = 1.3 - 0.3 * easeIO(f, 3, 18);
+  // the 0.6 s pull lands, then a slow 6 percent push-in keeps the overhead alive through 'Fair point' (panel r1)
+  const pull = 1.3 - 0.3 * easeIO(f, 3, 18) + 0.06 * clamp01((f - 21) / Math.max(30, p.dur - 21));
   const tagFlip0 = interpolate(f, [b(20) - 4, b(20) + 20], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   // the AMENDMENT 1 sheet slides up off the desk's near edge onto the cork in one steady travel and snaps in as the line ends,
   // knocking the RFI sheet above it and setting the kraft tag below turning
@@ -540,15 +589,15 @@ const S5: React.FC<SceneProps> = ({p}) => {
             <g>
               <rect x={84} y={596} width={560} height={580} fill="#000" opacity={0.35} />
               <rect x={70} y={580} width={560} height={580} fill={C.cream} stroke={INK} strokeWidth={3} />
-              <text x={100} y={628} fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>RFI 02-107-26</text>
-              <path d="M 100 646 H 330" stroke={INK} strokeWidth={2} />
+              {/* editor r1: an RFI-numbered sheet carrying a SIGNED OFF BY field read as the RFI having a sign-off line (it has none,
+                  ma-09). The sheet is an unlabelled sketch of what was asked about: no header, no field label, one bare rule */}
+              <path d="M 100 628 H 330 M 100 646 H 260" stroke="#CDBFA4" strokeWidth={4} />
               <Simulated d="M 100 820 L 180 740 L 250 790 L 330 700 L 410 770 L 490 710 L 600 820 M 110 830 L 130 790 L 150 830 M 160 830 L 180 780 L 200 830 M 520 830 L 540 790 L 560 830 M 130 930 H 590 M 150 900 h 60 v 30 h -60 Z M 250 900 h 60 v 30 h -60 Z M 350 900 h 60 v 30 h -60 Z M 450 900 h 60 v 30 h -60 Z M 220 990 L 270 880 M 258 880 a 12 12 0 1 0 24 0 a 12 12 0 1 0 -24 0"
                 fidelity={0.7} f={f} color={C.sim} strokeWidth={2.6} />
               <Simulated d={`M ${hx - 28} 990 h 56 v -40 h -56 Z M ${hx - 24} 994 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 M ${hx + 8} 994 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0`}
                 fidelity={0.7} f={f} color={C.sim} strokeWidth={2.6} />
               <path d="M 170 1060 L 570 1060" stroke={INK} strokeWidth={5} />
               <path d="M 170 1060 L 570 1060" stroke="#FFF6E8" strokeWidth={3} opacity={glint * (0.5 + 0.5 * Math.sin(f / 2))} />
-              <text x={170} y={1044} fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>SIGNED OFF BY</text>
             </g>
           </HeldProp>
           <rect x={676} y={590} width={360} height={620} rx={8} fill="#000" opacity={0.35} />
@@ -569,10 +618,14 @@ const S5: React.FC<SceneProps> = ({p}) => {
               <circle cx={846} cy={838} r={8} fill={C.verm} stroke={INK} strokeWidth={2.5} />
             </g>
           )}
-          <circle cx={846} cy={1060} r={7} fill={C.mustard} stroke={INK} strokeWidth={2.5} />
+          {/* Gate 0D / panel r1: the kraft tag hangs from the sheet's lower edge (x200 to 520, y1140 to 1320), not off the cork,
+              and settles with a decaying pendulum after it swings round */}
+          <circle cx={360} cy={1150} r={7} fill={C.mustard} stroke={INK} strokeWidth={2.5} />
           {f >= b(20) - 10 && (
-            <HeldProp f={f} px={846} py={1060} w={350} h={170} kind="hang" seed={12} sheen={0}>
-              <LotTag f={f} x={846} y={1060} s={1.45} rows={['NO OBLIGATION', 'TO BUY']} flip={tagFlip} len={18} swing={0.7} seed={5} />
+            <HeldProp f={f} px={360} py={1150} w={330} h={170} kind="hang" seed={12} sheen={0}>
+              <g transform={`rotate(${f >= b(20) ? 5 * Math.sin((f - b(20)) / 6) * Math.exp(-(f - b(20)) / 70) : 0} 360 1150)`}>
+                <LotTag f={f} x={360} y={1150} s={1.3} rows={['NO OBLIGATION', 'TO BUY']} flip={tagFlip} len={16} swing={0.7} seed={5} />
+              </g>
             </HeldProp>
           )}
           <g transform="rotate(-8 520 1660)">
@@ -603,10 +656,12 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const end = p.end ?? p.dur;
   const rise = easeIO(f, b(27), 60);
-  const camY = lerp(-300, 340, rise);
+  // panel r1: the grip sat cut off by the top edge through the open. It now opens fully in frame (centre y170), and the string
+  // starts 65 px shorter so the tag and the card hold the same screen place as before
+  const camY = lerp(-160, 340, rise);
   // the string reels up with the rise, so the blank tag and the column's card hold their place on screen while the grip comes down into frame:
   // the end frame is frame one (the grip with its short tag) with the card beside it and the dashed hand closing
-  const tagLen = lerp(385, 80, rise);
+  const tagLen = lerp(320, 80, rise);
   // the card drops in from above the frame on its own string and lands with one bounce (a travel, not a pop)
   const card = f >= b(22) + 2 ? 1 : 0;
   const drop = interpolate(f, [b(22) + 2, b(22) + 20, b(22) + 25, b(22) + 30], [-1300, 14, -5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
@@ -621,8 +676,10 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const desc = interpolate(f, [b(23) - 8, b(27) - 1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const lead = interpolate(f, [b(27), b(24) - 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const lunge = interpolate(f, [b(24) - 2, b(24) + 8, b(24) + 14, b(25) - 14, b(25)], [0, 1, 1, 0.2, 1.6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
-  const dx0 = lerp(280, 660, desc), dy0 = lerp(170, 780, desc);
-  const hRot = f < b(27) ? lerp(-30, 0, desc) : 0;
+  // it comes down the right side, clear of the grip it must not touch until 'didn't'
+  const dx0 = lerp(880, 640, desc), dy0 = lerp(140, 640, desc);
+  // the descending hand rocks as it searches (a held figure, never a slide)
+  const hRot = f < b(27) ? lerp(-30, 0, desc) + 10 * Math.sin(f / 8) * (1 - desc * 0.4) : 0;
   const HS = 1.35, hx1 = gx - 170 + 150, hy1 = gy - 220 + 90;
   const hxW = lerp(dx0, hx1, lead) - (f >= b(25) ? 150 : 94 * lunge);
   const hyW = lerp(dy0, hy1, lead) - (f >= b(25) ? 90 : 56 * lunge);
@@ -633,7 +690,14 @@ const S6: React.FC<SceneProps> = ({p}) => {
     <AbsoluteFill style={{backgroundColor: C.void}}>
       <SVG>
         <VoidGround f={f} warm={rise} />
-        <g transform={`translate(0 ${camY + tail * 0.4})`}>
+        {/* while the hand searches the camera drifts 36 px and gives it back on the rise, so line 6 is never a held card */}
+        <g transform={`translate(${-36 * desc * (1 - rise)} ${camY + tail * 0.4})`}>
+          {f >= b(25) && [0, 1, 2].map((k) => {
+            // the bell on the close: soft rings travel out from the grip and keep the held close alive to the last frame.
+            // Drawn FIRST, behind the lever, the tag, the card and the SIGNER label, so they never cross type (panel r1)
+            const ph = ((f - b(25) + k * 18) % 54) / 54;
+            return <circle key={k} cx={gx} cy={gy} r={96 + ph * 420} fill="none" stroke={C.verm} strokeWidth={16} opacity={0.7 * (1 - ph)} />;
+          })}
           <Lever x0={280} y0={1830} x1={gx} y1={gy} r={84} pedestal glint={ease(f, b(24), 6) * (1 - ease(f, b(24) + 18, 10))} />
           <HeldProp f={f} px={gx} py={gy + 60} w={480} h={760} kind="hang" seed={13} sheen={0}>
             <g transform={`rotate(${kick + (f >= b(25) ? 9 * Math.sin((f - b(25)) / 6) * Math.exp(-(f - b(25)) / 120) : 0)} ${gx} ${gy + 60})`}>
@@ -662,15 +726,11 @@ const S6: React.FC<SceneProps> = ({p}) => {
             path={[[gx, gy + 60], [gx + 120, gy + 60 + tagLen * 2.1 * 0.98]]}>
             <rect x={gx - 30} y={gy + 40} width={260} height={860} fill="none" />
           </HeldTravel>
-          {f >= b(25) && [0, 1, 2].map((k) => {
-            // the chime on the close: soft rings travel out from the grip and keep the held close alive to the last frame
-            const ph = ((f - b(25) + k * 18) % 54) / 54;
-            return <circle key={k} cx={gx} cy={gy} r={96 + ph * 420} fill="none" stroke={C.verm} strokeWidth={16} opacity={0.7 * (1 - ph)} />;
-          })}
           {handIn > 0.01 && (
             <g transform={`rotate(${hRot} ${hxW + 180} ${hyW + 175})`}>
               {/* the signer's cast shadow on the void: an absent hand that still throws a shape */}
-              <path d={close ? HAND_CLOSED : HAND_OPEN} transform={`translate(${hxW + 40} ${hyW + 70}) scale(${HS})`} fill={INK} opacity={0.16} />
+              {/* registered to the outline at a short 14/16 px offset (panel r1: offset 40/70 read as a second hand) */}
+              <path d={close ? HAND_FIST : HAND_OPEN} transform={`translate(${hxW + 14} ${hyW + 16}) scale(${HS})`} fill={INK} opacity={0.12} />
               <SignerOutline f={f} x={hxW} y={hyW} s={HS} closed={close} />
             </g>
           )}
