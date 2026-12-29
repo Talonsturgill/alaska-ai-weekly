@@ -32,7 +32,7 @@ TAG = "the mustard LotTag hanging from the lever's grip on a string"
 # in frame one, drifts down beside the column's card, makes one aborted reach and closes on the grip, still dashed, faceless and
 # labelled SIGNER, on the last line (a human asked for, not named, never "nobody").
 # Two line grammars only: Unnamed (dashed, crawling) means NOT SAID about the sign-off, Simulated (continuous hairline) means
-# ASKED ABOUT, NOT BUILT. Tote carries the Simulated chip from the moment it appears. Consent comes BEFORE the agent acts: the
+# ASKED ABOUT, NO AWARD LISTED. Tote carries the Simulated chip from the moment it appears. Consent comes BEFORE the agent acts: the
 # field ticks are pencil-dashed proposed steps that never turn solid. No PFD, DMV, RETIREMENT or license label, no state seal and
 # no app branding anywhere (ma-06 stays out). The OPINION card is never drawn as a person and clips BESIDE the blank line, never
 # over it. No rubber stamp, no pin business and no empty outline on the cork. Vermilion is the OVERRIDE grip and word only.
@@ -49,7 +49,7 @@ B = [
   "curious", "STATE RFI 02-107-26 · NOVEMBER 25TH, 2025", "the screen glow breathes across the fields", ""),
  (4, 1, W("asked"), "tap", "a hairline pill-shaped model chip",
   "drops onto the corner of the glass and re-solves in place, its continuous hairline the legend for everything the state only asked about",
-  "calm", "ASKED ABOUT, NOT BUILT", "the chip's hairline shimmers as it settles", ""),
+  "calm", "ASKED ABOUT, NO AWARD LISTED", "the chip's hairline shimmers as it settles", ""),
  (5, 1, W("myAlaska"), "ping", "the screen",
   "wakes, a plain text line typing on across its top bar, no logo and no seal",
   "curious", "THE MYALASKA APP", "the fields brighten a notch", ""),
@@ -136,7 +136,7 @@ S = [
  (1, 0, "macro-closeup", "insert", "eye", "override-void", "macro-closeup", "single-object-void", "push-in-only", "instrument-as-subject", "", "", "The empty grip",
   "Frame one, a macro on the vermilion OVERRIDE grip on a plain cream void, empty, its shaft running out of the bottom edge, a dashed SIGNER hand flickering open beside it, the mustard tag spinning to a blank SIGNED OFF BY line and a pen nib that won't write, under the burned-in tease headline and a STATE RFI 02-107-26 chip"),
  (2, 1, "wide-establish", "wide", "high", "phone-glass-world", "instrument-screen", "stacked-layers", "horizontal-traverse", "single-organic-hero", "graphic-match", "carry", "Inside the app the state asked about",
-  "The round grip carries into a round CONSENT button inside the phone's glass, a dark ink-black screen world under a violet-grey spruce and Chugach horizon, STATE RFI 02-107-26 · NOVEMBER 25TH, 2025, the hairline ASKED ABOUT, NOT BUILT chip drops, THE MYALASKA APP types on, Tote pops up and waits at the first field with pencil-dashed proposed ticks under MULTI-STEP TRANSACTIONS ON YOUR BEHALF · STATE RFI, a fingertip presses CONSENT before Tote rolls, then the OVERRIDE lever rises through the bottom of the screen as HUMAN OVERSIGHT, OVERRIDE, CORRECTION builds word by word and Tote bows"),
+  "The round grip carries into a round CONSENT button inside the phone's glass, a dark ink-black screen world under a violet-grey spruce and Chugach horizon, STATE RFI 02-107-26 · NOVEMBER 25TH, 2025, the hairline ASKED ABOUT, NO AWARD LISTED chip drops, THE MYALASKA APP types on, Tote pops up and waits at the first field with pencil-dashed proposed ticks under MULTI-STEP TRANSACTIONS ON YOUR BEHALF · STATE RFI, a fingertip presses CONSENT before Tote rolls, then the OVERRIDE lever rises through the bottom of the screen as HUMAN OVERSIGHT, OVERRIDE, CORRECTION builds word by word and Tote bows"),
  (3, 3, "two-up", "medium", "eye", "specimen-board", "exploded-diagram", "fullbleed-split", "assemble-build", "structure-as-subject", "hard-cut", "build", "Lever and name",
   "A hard cut to a flat plum graphite specimen board, the left card's lever pulling down a notch and springing back under A LEVER, the same tag on the right card hung edge-on with its face hidden, turning a few degrees and stopping edge-on again as A NAME types on"),
  (4, 4, "push-detail", "close", "low", "phone-glass-world", "eye-level-immersive", "centered-hero-lowerthird", "vertical-rise", "single-organic-hero", "carried-element", "travel", "The glance",
@@ -188,7 +188,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
                     "without a person signing off. It obliges no purchase and the notice page lists no follow-on bid or award. A December 28th Alaska Watchman opinion column "
                     "by Gleb Tsipursky asks for a named human who approved each dividend application, medical record or license change. The one point, the request asks for "
                     "an override and doesn't say who signs off, or on which transactions. Drawn across four worlds, a vermilion OVERRIDE grip and a mustard tag with a blank "
-                    "SIGNED OFF BY line on a cream void, the inside of a phone's glass where Tote, a plum courier robot under an ASKED ABOUT, NOT BUILT hairline chip, crosses "
+                    "SIGNED OFF BY line on a cream void, the inside of a phone's glass where Tote, a plum courier robot under an ASKED ABOUT, NO AWARD LISTED hairline chip, crosses "
                     "fern form fields, a plum graphite specimen board, and an overhead walnut desk where the whole rig is a hairline model on one RFI sheet. "
                     "No person drawn but a fingertip and a dashed unnamed hand, no state seal, no app branding, no PFD, DMV or license labels, no stamp."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end + 2.0, 2),

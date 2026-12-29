@@ -21,7 +21,7 @@ import {IDS} from './Ep1228Ids';
 // Override Asked. Signer Not Named., 2026-12-28. Phase 5 step 4 first pass: every shot authored from beats[].draw
 // (plum Tote via the 12-28 shelf extension, glass sky and floor, specimen board, walnut desk, name-line rise). Worlds: A cream void (S1, S6), B inside the phone glass (S2, S4),
 // C plum graphite specimen board (S3), D overhead walnut desk (S5). Vermilion is the OVERRIDE grip and word only.
-// Two line grammars: Unnamed (dashed, crawling) = NOT SAID about the sign-off, Simulated hairline = ASKED ABOUT, NOT BUILT.
+// Two line grammars: Unnamed (dashed, crawling) = NOT SAID about the sign-off, Simulated hairline = ASKED ABOUT, NO AWARD LISTED.
 // Layout: SHARED, then S1 .. S6, then the episode.
 const W = 1080, H = 1920;
 const CAPTION_TOP = 1336;
@@ -178,8 +178,9 @@ const GlassSky: React.FC<{f: number; dx?: number}> = ({f, dx = 0}) => {
     <g transform={`translate(${dx * 0.3} 0)`}>
       <defs>
         <linearGradient id="ep1228aur" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7DB35A" stopOpacity={0} />
-          <stop offset="0.45" stopColor="#7DB35A" stopOpacity={0.5} />
+          <stop offset="0" stopColor="#8E88B4" stopOpacity={0} />
+          {/* panel r2: fern only on the fields and CONSENT, so the aurora is violet-grey */}
+          <stop offset="0.45" stopColor="#8E88B4" stopOpacity={0.42} />
           <stop offset="1" stopColor="#6C5A9A" stopOpacity={0} />
         </linearGradient>
       </defs>
@@ -350,7 +351,8 @@ const S2: React.FC<SceneProps> = ({p}) => {
   // a legible bow (about 10 degrees forward and back on its wheels, a small hop and the satchel swinging) and a second,
   // smaller nod before the cut, so the tail of the shot is never a frozen plate
   const bow = Math.sin(clamp01((f - b(12)) / 24) * Math.PI) + 0.45 * Math.sin(clamp01((f - b(12) - 30) / 16) * Math.PI);
-  const hopY = -16 * Math.sin(clamp01((f - b(12)) / 12) * Math.PI);
+  // panel r2: the bow read at 4.5 percent change, so it leans twice as far with a higher hop
+  const hopY = -28 * Math.sin(clamp01((f - b(12)) / 12) * Math.PI);
   // the grip's glint runs down the shaft on 'override'
   const run = clamp01((f - b(11)) / 22);
   const nod = Math.sin(clamp01((f - b(8)) / 10) * Math.PI);
@@ -360,14 +362,14 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const handK = interpolate(f, [b(8) - 12, b(8), b(8) + 16, b(8) + 30], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
   const burst = clamp01((f - b(9) - 12) / 20);
   // panel r1: the chip rode on Tote and slid over CONSENT. It now holds one fixed slot in the glass's upper left for the shot.
-  const chipX = 250, chipY = 626;
+  const chipX = 282, chipY = 626;
   // editor r1: the proof plate swaps in at the lever's rise (13.68 s) with ma-08's full wording and its source, held to the cut
   const T = [b(3) + 6, b(5), b(7), b(9)];
   const carry = ease(f, 0, 16);
   const tote = (
     <IdleFigure f={f} x={toteX} footY={groundY} h={350} seed={4} cues={[b(6), b(7), b(8), b(12)]} gain={1.4}>
-      <Tote x={toteX} y={groundY + hopY} scale={1.5} f={f} body={C.plum} emotion="eager" satchelSwing={0.3 + 0.7 * roll + 0.8 * bow}
-        lean={-0.45 * lookUp + 0.4 * nod + 1.25 * bow + 0.15 * p.acc + 0.12 * Math.sin(f / 11)} roll={roll * 640} flap={ease(f, b(6) + 4, 10)}
+      <Tote x={toteX} y={groundY + hopY} scale={1.5} f={f} body={C.plum} emotion="eager" satchelSwing={0.3 + 0.7 * roll + 1.6 * bow}
+        lean={-0.45 * lookUp + 0.4 * nod + 2.4 * bow + 0.15 * p.acc + 0.12 * Math.sin(f / 11)} roll={roll * 640} flap={ease(f, b(6) + 4, 10)}
         armAngle={-30 + 38 * Math.sin(f / 8) - 40 * lookUp} grip={0.5 + 0.5 * Math.sin(f / 5)} />
     </IdleFigure>
   );
@@ -389,7 +391,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
           const ph = ((f + k * 30) % 60) / 60;
           return f < b(8) ? <circle key={k} cx={540} cy={820} r={100 + ph * 220} fill="none" stroke={C.fern} strokeWidth={6} opacity={0.75 * (1 - ph)} /> : null;
         })}
-        <g transform={`translate(540 820) scale(${(1 - 0.1 * press) * lerp(1.6, 1, carry)})`} opacity={carry}>
+        <g transform={`translate(540 ${820 + Math.sin(f / 9)}) scale(${(1 - 0.1 * press) * lerp(1.6, 1, carry)})`} opacity={carry}>
           <circle r={104} fill="#000" opacity={0.35} cy={10} />
           <circle r={100} fill={tones(C.fern).base} stroke={C.cream} strokeWidth={5} />
           <circle r={80} cx={-12} cy={-14} fill={tones(C.fern).key} opacity={0.35} />
@@ -424,11 +426,12 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <g transform={`translate(${220 * (1 - handK)} ${-220 * (1 - handK)})`}>
             {/* panel r1: the finger dropped in on a long sleeve from top centre across the plate. It now enters from the top right,
                 forearm about 50 degrees off vertical, cuff cropped by the frame edge, clear of the plate */}
-            <Hand f={f} x={600} y={878} s={1.4} grip="point" angle={22} cues={[b(8)]} strength={0.5} skin="#C98E6A" sleeve="#4B5563" arm={560} />
+            {/* panel r2: the long slate sleeve read as an arm standing in the scene. A short light cuff now leaves by the right edge */}
+            <Hand f={f} x={600} y={878} s={1.4} grip="point" angle={42} cues={[b(8)]} strength={0.5} skin="#C98E6A" sleeve="#CFC6B2" arm={420} />
           </g>
         )}
         </g>
-        <Chip text="ASKED ABOUT, NOT BUILT" x={chipX} y={chipY} p={ease(f, b(4))} dark />
+        <Chip text="ASKED ABOUT, NO AWARD LISTED" x={chipX} y={chipY} p={ease(f, b(4))} dark />
         <Plate text="STATE RFI 02-107-26 · NOVEMBER 25TH, 2025" lines={['STATE RFI 02-107-26 · NOVEMBER 25TH, 2025']} y={500} size={32} p={plateSeq(f, T, 0)} />
         <Plate text="THE MYALASKA APP" lines={['THE MYALASKA APP']} y={500} size={40} p={plateSeq(f, T, 1)} />
         <Plate text="MULTI-STEP TRANSACTIONS ON YOUR BEHALF · STATE RFI" lines={['MULTI-STEP TRANSACTIONS', 'ON YOUR BEHALF · STATE RFI']} y={500} size={34} p={plateSeq(f, T, 2)} />
@@ -526,7 +529,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
   return (
     <AbsoluteFill style={{backgroundColor: C.glass}}>
       <SVG>
-        <g transform={`translate(${camX} ${camY})`}>
+        {/* panel r2: the pedestal and Tote's wheels sat behind the caption band. The world sits 120 px higher so they clear y1320 */}
+        <g transform={`translate(${camX} ${camY - 120})`}>
           <GlassSky f={f} />
           <Horizon dy={-60} />
           {/* the fern row sits 70 px left so Tote parks at FINISH inside the safe area */}
@@ -540,7 +544,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
           </HeldProp>
           {f >= pen - 6 && <g transform={`rotate(${shrug} 552 ${penY})`}><ReviewPen x={552} y={penY} f={f} angle={40} uncap={1} post={1} />{/* cap posted on its back, never a second floating pen (flow r1) */}</g>}
           <IdleFigure f={f} x={795} footY={groundY} h={350} seed={9} cues={[b(15), b(16), b(18)]} gain={1.4}>
-            <Tote x={795} y={groundY} scale={1.5} f={f} body={C.plum} emotion="puzzled" look={-glance} lean={-0.3 * glance + 0.1 * p.acc}
+            <Tote x={795} y={groundY} scale={1.5} f={f} body={C.plum} emotion="puzzled" look={1.5 * glance} lean={-0.3 * glance + 0.1 * p.acc}
               antennaDroop={0.7 * glance} armAngle={-10} grip={0.2} />
           </IdleFigure>
           {/* panel r1 hard blocker: its own label was printed across the first pill and the bracket ran through Tote. No label (the
@@ -643,7 +647,6 @@ const S5: React.FC<SceneProps> = ({p}) => {
             <ellipse cx={-24 + 10 * Math.sin(f / 20)} cy={-26} rx={30} ry={12} fill="#8A5E3C" opacity={0.6} />
             {[0, 1, 2].map((k) => <path key={k} d={`M ${-30 + k * 30} ${-110 - ((f * 1.6 + k * 30) % 90)} q 14 -20 0 -40`} stroke="#FFFFFF" strokeWidth={5} fill="none" opacity={0.35 * (1 - ((f * 1.6 + k * 30) % 90) / 90)} />)}
           </g>
-          <rect x={60} y={1380} width={480} height={160} rx={6} fill={C.kraft} stroke={INK} strokeWidth={4} transform="rotate(4 300 1460)" />{/* caption-band-ok: a folder on the desk under the caption card */}
         </g>
         <Plate text="NOTICE PAGE LISTS NO BID OR AWARD · PER STATE PUBLIC NOTICES" lines={['NOTICE PAGE LISTS NO BID OR AWARD', 'PER STATE PUBLIC NOTICES']} y={500} size={32} p={f >= b(21) ? ease(f, b(21)) : 0} />
       </SVG>
@@ -677,9 +680,10 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const lead = interpolate(f, [b(27), b(24) - 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const lunge = interpolate(f, [b(24) - 2, b(24) + 8, b(24) + 14, b(25) - 14, b(25)], [0, 1, 1, 0.2, 1.6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
   // it comes down the right side, clear of the grip it must not touch until 'didn't'
-  const dx0 = lerp(880, 640, desc), dy0 = lerp(140, 640, desc);
+  // panel r2: it was cut by the top right edge, so it enters fully in frame and searches from there
+  const dx0 = lerp(690, 620, desc), dy0 = lerp(250, 640, desc) + 2 * Math.sin(f / 7);
   // the descending hand rocks as it searches (a held figure, never a slide)
-  const hRot = f < b(27) ? lerp(-30, 0, desc) + 10 * Math.sin(f / 8) * (1 - desc * 0.4) : 0;
+  const hRot = f < b(27) ? lerp(-14, 0, desc) + 9 * Math.sin(f / 8) * (1 - desc * 0.3) : 0;
   const HS = 1.35, hx1 = gx - 170 + 150, hy1 = gy - 220 + 90;
   const hxW = lerp(dx0, hx1, lead) - (f >= b(25) ? 150 : 94 * lunge);
   const hyW = lerp(dy0, hy1, lead) - (f >= b(25) ? 90 : 56 * lunge);
@@ -706,7 +710,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
           </HeldProp>
           {card > 0.01 && (
             <HeldProp f={f} px={860} py={1150} w={300} h={300} kind="hang" seed={14} sheen={0}>
-              <g transform={`translate(40 ${390 + drop + (tagLen - 385) * 2.1}) rotate(${f >= b(23) ? 4 * Math.sin((f - b(23)) / 16) * Math.exp(-(f - b(23)) / 200) : 0} 860 640)`}>
+              <g transform={`translate(40 ${390 + drop + (tagLen - 385) * 2.1}) rotate(${f >= b(23) ? 6 * Math.sin((f - b(23)) / 14) * Math.exp(-(f - b(23)) / 260) : 0} 860 640)`}>
                 <path d={`M 860 ${760 - 1200 + 1080 * clip} L 860 760`} stroke={INK} strokeWidth={3} />
                 <rect x={724} y={782} width={300} height={300} rx={6} fill="#000" opacity={0.28} />
                 <rect x={710} y={760} width={300} height={300} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
