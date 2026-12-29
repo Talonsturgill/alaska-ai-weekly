@@ -1,0 +1,149 @@
+{
+ "winner": "p4",
+ "title": "Override Asked. Signer Not Named.",
+ "logline": "Tote, a cheerful courier robot, shows the help the state asked vendors about, an agent that finishes multi-step chores on your consent. It rolls up to the human override the request really asks for, and the tag on that lever has a blank SIGNED OFF BY line. Then the whole world turns out to be a sketch on the RFI page.",
+ "hero": {
+  "asset": "Tote",
+  "why": "Tote (lib/recordslot.tsx) is the only shelf asset in the room that IS this story's tool, an agent carrying a transaction step to step on consent. All four red-teamers named it the best hero. It was supporting cast on 11-15, has never been a hero, and is not Dotty (12-26), not TallyCounter (12-27) and not a stamp. It needs no net-new art, so the build fits in one run.",
+  "net_new": "none. Every cast asset is on the shelf (GearLever longThrow, LotTag sig, ReviewPen, DialPhone, Simulated, CorkBoard, PushPin, Unnamed, InTray, HangTag, ClaimChip). The verifier pass found nothing net-new to build."
+ },
+ "grafts": [
+  {
+   "from": "p2",
+   "beat_t": "B8, 30 to 35 s",
+   "what": "The hard pull back that shows the whole rig (lever, tag, phone, form world, Tote) was a dashed proposal drawn on the RFI page itself. The paper corner curls and the lever bends with it, and the NO OBLIGATION TO BUY tag flips (ma-12). The face-down IN tray comes too, with its tab corrected to RESPONSES KEPT CONFIDENTIAL UNLESS A NOTICE OF INTENT TO AWARD (ma-14).",
+   "lands_at": "31 to 36 s. It replaces p4's flicker into dashes, so the fair case becomes the biggest picture turn in the film. The ASKED ABOUT, NOT BUILT chip from beat 2 keeps the claims safe while the reveal stays a surprise."
+  },
+  {
+   "from": "p1",
+   "beat_t": "0:24",
+   "what": "The third push pin hovers over the bare cork after the two pinned sheets (RFI, AMENDMENT 1), shrugs and climbs back into its tin, under NO RFP OR AWARD ON RECORD \u00b7 PER STATE PUBLIC NOTICES (ma-15).",
+   "lands_at": "Inside the 31 to 36 s fair-case beat, on the cork board. It replaces p4's labelled BID and AWARD cards, which read as stalled or coming."
+  },
+  {
+   "from": "p3",
+   "beat_t": "VO line 4 and the signature panel shot, about 16 to 19 s",
+   "what": "The VO line 'An override is a lever. A sign-off is a name.' with p3's locked symmetric framing, the lit lever on the left and the blank LotTag signature line on the right. Use the tag, not a new bracket.",
+   "lands_at": "21 to 25 s, between the lever's rise and Tote's glance. It sets up the rehook and stands in for most of p4's 25-word ma-09 line."
+  },
+  {
+   "from": "p2",
+   "beat_t": "B9 gag, 0:37",
+   "what": "The OPINION quote card is slapped onto the blank tag like a sticky note, hangs for a beat, then peels and flutters down, because a column isn't state policy.",
+   "lands_at": "36 to 40 s, the column beat. Then the frame settles on the cold open composition for the button and the loop."
+  },
+  {
+   "from": "p2",
+   "beat_t": "0:00 and the B10 button",
+   "what": "Swap frame 1's closed GripHand for an empty grip with one dashed Unnamed hand flickering near it.",
+   "lands_at": "Frame 1 and the matched button frame."
+  }
+ ],
+ "fixes_owed": [
+  "Frame 1: remove the GripHand. The grip is empty, a dashed Unnamed hand flickers near it, and a PER THE STATE RFI chip is on screen from frame 1 so 'signer not named' never reads as nobody.",
+  "Put the Simulated ASKED ABOUT, NOT BUILT chip on Tote and the phone from beat 2 (the consent tap at the latest). No PFD, DMV or license labels anywhere on the form world, and ma-06 stays out.",
+  "Replace 'Worth cheering' with 'Credit where due'.",
+  "Add the 'Fair point' signpost to the counterpoint line.",
+  "Split p4's 25-word ma-09 line. p3's lever and name line comes first, then 'The request and its amendment don't say who signs off, or on which transactions.' That still contains 'don't say' and keeps ma-08 with it.",
+  "Give 'each change' its object: 'who approved each dividend, record or license change'. The on-screen fragment stays verbatim, \"A NAMED HUMAN BEING WHO APPROVED IT\", with GLEB TSIPURSKY, OPINION \u00b7 ALASKA WATCHMAN \u00b7 DECEMBER 28TH, and he is never drawn.",
+  "Word count. My count of the grafted VO is 109, at the ceiling. 'Override, asked for. Who signs off, not said.' (7) / 'On November 25th, 2025, Alaska's Department of Administration asked vendors about agentic AI in myAlaska.' (15) / 'AI that finishes multi-step transactions for you, based on your consent.' (11) / 'Credit where due, it asks for human oversight, override and correction.' (11) / 'An override is a lever. A sign-off is a name.' (10) / 'The request and its amendment don't say who signs off, or on which transactions.' (14) / 'Fair point, it obliges no purchase, and the notice page lists no bid or award.' (15) / 'A December 28th opinion column asks for a named human who approved each dividend, record or license change.' (17) / 'The override made the list. The name line didn't.' (9). If the counter script disagrees, cut 'in myAlaska' (to 107) before touching the fair point.",
+  "ma-14: the tab must carry UNLESS and 'A NOTICE OF INTENT TO AWARD' in full. If storyboard_check enforces spoken_contains 'unless' on any claim that is used, cut the tray rather than add VO.",
+  "Run `dedupe.py check --hero Tote` before the storyboard.",
+  "Optional: ma-22 (AUDIT TRAILS \u00b7 CONSENT \u00b7 EXPLAINABILITY) may sit beside the ma-08 chip as the same security list, never as a sign-off step.",
+  "Keep 'sign-off' hyphenated as one word. There are no dashes, semicolons or colons in the VO, the dates are month-first ordinals, and 2025 is kept because it is a different year."
+ ],
+ "hook_tease_line": "OVERRIDE ASKED. SIGNER NOT NAMED",
+ "rehook": {
+  "t": "25 to 31 s",
+  "picture": "Tote's arm hovers over FINISH and it glances back over its shoulder. In one continuous move the camera rides the eyeline down the long lever shaft to the LotTag, which flips to the blank SIGNED OFF BY line under WHO SIGNS OFF? NOT SAID \u00b7 PER THE STATE RFI. The ReviewPen drifts in, looks left and right, and writes nothing. Two chalk outlines beside it read WHO REVIEWS and WHICH TRANSACTIONS."
+ },
+ "fair_case_beat": "31 to 36 s, one physical beat grafted from p2. The camera pulls back hard and the whole world, Tote included, turns out to be a dashed sketch on the RFI page. The corner curls and the lever bends with it, and NO OBLIGATION TO BUY flips (ma-12). A cork board holds only RFI and AMENDMENT 1, and a third pin shrugs back into its tin over NO RFP OR AWARD ON RECORD \u00b7 PER STATE PUBLIC NOTICES (ma-15). A face-down IN tray reads RESPONSES KEPT CONFIDENTIAL UNLESS A NOTICE OF INTENT TO AWARD (ma-14). Dashed Tote keeps rolling, unbothered. VO: 'Fair point, it obliges no purchase, and the notice page lists no bid or award.'",
+ "button": "36 to 43 s. The OPINION quote card sticks to the blank tag, won't hold and flutters off. The camera pushes back to the frame 1 composition: an empty grip, a dashed hand flickering, the blank tag, the nib hovering. VO 'The override made the list. The name line didn't.' Then a hard loop to frame 1.",
+ "open_loop": {
+  "plant_t": "0 to 3 s",
+  "pay_t": "40 to 43 s",
+  "what": "Frame 1 plants an override lever with an empty grip and a blank SIGNED OFF BY tag (whose name goes there?). The button pays it on the identical frame. The request wrote in the override (credit, ma-08), its documents don't say who signs (ma-09), and an opinion column asks for that name and is not policy (ma-18, ma-19)."
+ },
+ "scores": [
+  {
+   "pitch": "p1",
+   "lens": "comedian",
+   "scroll_stop": 7,
+   "emotional_arc": 6,
+   "retention": 6,
+   "fairness": 6,
+   "feasibility": 5,
+   "freshness": 5,
+   "total": 35,
+   "math": "7+6+6+6+5+5 = 35",
+   "fatal_flaws": [
+    "The VO is 110 words, one over the 99 to 109 band (x2, x3, x4 all counted 110, not the pitched 108).",
+    "The hero is the signer's pen, not this story's tool. The agent is only a MouseCursor caret, and Tether is net-new art that is really ReviewPen with eyes.",
+    "The StampBot cameo puts a stamp back on screen right after the 12-24 to 12-26 stamp run and the 12-27 ban.",
+    "The stub pile under a blank NOW SERVING window reads as a backlog and as transactions already running (built, stalled).",
+    "The rehook at 27 s is a column typing out text, a text card more than a picture. The button line 'chained to the counter' loses the override credit and reads as installed hardware.",
+    "ma-14 is missing from screen and VO."
+   ]
+  },
+  {
+   "pitch": "p2",
+   "lens": "dramatist",
+   "scroll_stop": 8,
+   "emotional_arc": 7,
+   "retention": 8,
+   "fairness": 6,
+   "feasibility": 6,
+   "freshness": 6,
+   "total": 41,
+   "math": "8+7+8+6+6+6 = 41",
+   "fatal_flaws": [
+    "The VO is 110 words, one over the band.",
+    "VO line 2 (ma-06, 'already handles Permanent Fund applications') sits right before the agent line, and PFD \u00b7 DMV \u00b7 RETIREMENT is on screen. Heard together that is the never_say 'AI will file your PFD'.",
+    "'A form that fills itself' is in the present tense over a solid, self-submitting form, and nothing says proposal for 30 s. That reads as built or piloted, and it drops ma-03's consent.",
+    "The ma-14 tab shortens 'notice of intent to award' to 'AN AWARD NOTICE', which changes the meaning. ma-14 also requires 'unless' in any spoken line.",
+    "The hero is the safeguard, not the agent. The agent never gets a body. Thirteen cast assets make this the heaviest build in the room."
+   ]
+  },
+  {
+   "pitch": "p3",
+   "lens": "explainer",
+   "scroll_stop": 6,
+   "emotional_arc": 5,
+   "retention": 6,
+   "fairness": 7,
+   "feasibility": 5,
+   "freshness": 8,
+   "total": 37,
+   "math": "6+5+6+7+5+8 = 37",
+   "fatal_flaws": [
+    "The rehook is spent by the time it plays. The set goes cyanotype at 3 to 6 s, so the 24 s 'never built' tilt reveals nothing new, and it starts outside the 25 to 38 s window.",
+    "There is no human stake at all. It explains well but gives nobody a reason to care.",
+    "The 15 s lever-boing gag has the agent working the override and reads as a broken override (never_say: no safeguards).",
+    "Fillmore is net-new art and drawn solid brass, even though Tote fills the same role at zero build cost.",
+    "The hook 'THE LINE THE REQUEST LEFT BLANK' is the weakest tease in the room. It names neither the override nor the signer.",
+    "'Approved each change' has no object."
+   ]
+  },
+  {
+   "pitch": "p4",
+   "lens": "enthusiast",
+   "scroll_stop": 7,
+   "emotional_arc": 8,
+   "retention": 7,
+   "fairness": 5,
+   "feasibility": 9,
+   "freshness": 9,
+   "total": 45,
+   "math": "7+8+7+5+9+9 = 45",
+   "fatal_flaws": [
+    "Frame 1's GripHand closed on the OVERRIDE grip draws exactly the signer the documents don't name, so the hook contradicts the one point. The loop repeats the contradiction.",
+    "Tote, the phone and the form world are solid for 31 s before anything says proposal. That is the room's longest built or piloted stretch.",
+    "'Worth cheering' tips mixed valence toward booster.",
+    "The fair case has no 'Fair point' signpost, so it lands as more indictment. The labelled BID and AWARD cards read as slots waiting to fill (stalled or coming). ma-14 is missing.",
+    "VO line 5 runs 25 words in one breath at the open-line moment.",
+    "'Each change' has no object, and the quote card crowds the button."
+   ]
+  }
+ ],
+ "reasoning": "p4 wins on the two things a graft can't supply: the right hero and the best rehook. Tote is the story's actual tool, an agent finishing chores on consent, it comes off the shelf with no net-new build, and it is fresh against Dotty, TallyCounter and the stamp run. All four red-teamers ranked its glance down the lever as the room's best rehook picture, and it sits inside 25 to 38 s. Its faults are all props and words, not structure. The hand on the grip comes out, 'Worth cheering' comes out, a chip goes on from beat 2, and the fair case gets a signpost. So p4 scores 45 against p2's 41, p3's 37 and p1's 35. p2 has the best fair case and the strongest surprise. Its pull back draws ma-12, ma-15 and ma-14 in one move, so it is grafted whole in place of p4's weaker flicker. That also fixes p4's worst fairness flaw, and I take no points from p2's never_say risks (the ma-06 adjacency and the self-filling form). p3 has the tightest single line in the room, 'An override is a lever. A sign-off is a name.', and that goes in just before the rehook. p1's shrugging push pin replaces the BID and AWARD cards, which read as stalled. I kept the column in the button rather than moving it to the rehook (x4's suggestion), because the glance is the stronger picture and p2's sticky note that won't stick lets the peg pay the hook without a word. The stance stays mixed, which rotates honestly after five curious films. Every red-teamer counted p1 and p2 at 110 words, over the band, and the grafted VO counts 109. That must be re-verified by script before the storyboard, along with dedupe.py check --hero Tote."
+}

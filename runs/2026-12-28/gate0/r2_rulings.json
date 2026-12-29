@@ -1,0 +1,41 @@
+{
+ "note": "How the round-2 findings of 0B, 0C and 0D were applied (round 2 is the cap, no third read). Written by the Phase 4.5 runner. Verdicts stay the critics'.",
+ "applied": {
+  "0B": "All seven findings applied as written in scripts/board_1228.py (b7/b8/b9 consent order, S4 mirrored, S3 specimen labels A LEVER and A NAME, b18 bracket on the pill row, S6 hand drift beat, no cork outline, solid-rule match cut). The cork-outline ruling from round 1 is reversed per 0B.",
+  "0C": "All seven applied: riser_at = key 14 (the clink on 'name.', b_at(14) in code), S4 opens parked with a 1.3 s rise, key 18 on 'on', key 22 split (thud OPINION card, then a clip beat on 'named' with the quote plate), a swish beat at line 7 start for the rise, key 13 sfx knock, key 24 click on a detent notch, key 20 sfx swing. Key 15 is now 'blip' (Tote's screen face as it turns), not 'creak': with the riser moved to key 14, creak (texture) sat next to the tag's flip (paper, texture) and sfx_names would have recast the flip.",
+  "0D": "All ten applied in art_direction.json and the board: glass re-hued, NightGrade glass_glow with sources, DayGrade specimen_board, extends on every partial, S4 timing, S1/S6/S5 coordinates, opposite-value outlines and plates, checkable shape language, casting (DialPhone dropped, flap, outline, SIM hue named), S6 motion arc, fingertip on the front plane."
+ },
+ "conflicts": [
+  {
+   "what": "S4 layout. 0B mirrors it (Tote right, glance screen-left). 0D's frozen frame keeps Tote bottom-left.",
+   "ruling": "0B's mirror, for screen-direction continuity, with 0D's numbers mirrored (Tote x680 to 960, grip x360 y720, tag x80 to 520, 360 px rule at y1150) and 0D/0C's timing."
+  },
+  {
+   "what": "WHICH TRANSACTIONS element. 0B wants a bracket along the pill row, 0D an outline at x100 to 480 y560 to 800.",
+   "ruling": "0B's bracket on the pill row (the muted referent), with the plate stacked under WHO SIGNS OFF? as 0B's fallback."
+  },
+  {
+   "what": "The cork outline. 0D's S5 layout stacks a third empty outline, 0B says remove it.",
+   "ruling": "Removed (0B). 0D's stacked RFI and AMENDMENT 1 coordinates kept."
+  },
+  {
+   "what": "S6 rise start. 0D starts it at b23 (about 43.2 s), 0C at line 7 start.",
+   "ruling": "Line 7 start (0C's swish beat), following the hand (0B). The b22 to b23 hold is broken by the clip beat on 'named' and the hand drift, which answers 0D's held-macro concern."
+  },
+  {
+   "what": "Match-cut position. 0B gives y1140 x220 to 860, 0D's S6 tag puts its rule at y1060 x170 to 570.",
+   "ruling": "0D's S6 layout (the card needs the right side), and the S5 sheet's solid rule is placed to end at y1060 x170 to 570 so the two rules match."
+  },
+  {
+   "what": "Unnamed drift 0 on the SIGNER hand (0D).",
+   "ruling": "drift 0.3. In absence.tsx drift moves only the interior motes, never the outline, and drift 0 is the file's own dead-hole failure. The outline itself never wanders."
+  }
+ ],
+ "feasible_versions": [
+  "toteOutline()/gearLeverOutline() shelf exports replaced by small path-d helpers in the episode scene file for the S5 hairline rig.",
+  "HandSil `pose` param with point-matched morph replaced by a scene-file handPath(curl) built from HandSil's own finger rects (point-matched by construction).",
+  "SIM hue: Simulated `color` #6C7CE8 for this film (shelf SIM #C6F24A is 1.21:1 on the white sheet, fails 0D's 3:1)."
+ ],
+ "vo": "0F round 1 fixes applied to lines 2, 4, 5 and 6. The fixes took the script to 118 words, over the 99 to 109 band, so lines 1, 3, 4 and 6 were trimmed to 109 words (estimate 44.9 s, inside 40 to 45): line 1 'about AI for the myAlaska app that would finish', line 3 'But an override's a lever, a sign-off's a name.', line 4 'its amendment', line 6 'An opinion column wants a named human approving changes to dividend applications, medical records or licenses.' 0F round 2 reads the new script.",
+ "gates_after": "storyboard_check (0A) PASS 27 beats, 6 shots, 0 board-sync advisories, 0 template slots repeat, 27 beats on 14 sfx kinds; caption_band_check clean; staging_check clean; beat_gaps PASS (0 over ceiling, worst metronome run 2); vo_claims_check --plan PASS; vo_length_estimate 109 words, 44.9 s, inside both bands."
+}

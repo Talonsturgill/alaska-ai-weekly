@@ -1,0 +1,632 @@
+{
+ "run_date": "2026-12-28",
+ "story": "myAlaska agentic AI plan: the Department of Administration's RFI 02-107-26 (issued November 25th, 2025) asked vendors about agentic AI modules that would complete multi-step state transactions on a user's behalf, pegged to a December 28th Alaska Watchman opinion column asking for a named human approver",
+ "fact_check_verdict": "SAFE-WITH-LABELS (validator 1, out/dispatch/validate/v1.json). (1) The RFI is 13 months old and committed the state to nothing: say 'asked vendors about' or 'is considering', never 'plans' or 'will'. (2) The only in-window item is OPINION: say 'opinion' or 'column' every time, never frame it as state action. (3) Absence claims (ma-09, ma-15) are hedged to the request and the notice page; Amendment 1 not read. (4) No contract, vendor, pilot or deployment on the record. (5) Biometric sign-in (ma-16) is not AI agents, keep separate. (6) Say 'more than a year', not 'a year'.",
+ "pub_date": "2026-12-28",
+ "alaska_place_named": "Statewide (the myAlaska app). The RFI names no town. ADN is Anchorage-based.",
+ "claims": [
+  {
+   "id": "ma-01",
+   "status": "confirmed",
+   "spoken": "On November 25th, 2025, Alaska's Department of Administration asked vendors about putting agentic AI into the myAlaska app.",
+   "on_screen": "STATE RFI 02-107-26 · NOVEMBER 25TH, 2025",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "verbatim_source": "The State is considering implementing Agentic Artificial Intelligence (AI) modules within the myAlaska application ... Issued: November 25, 2025",
+   "note": "The issuer is the Office of Information Technology within the Department of Administration. The year 2025 must stay because it is a different calendar year.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "2025",
+     "Department of Administration"
+    ],
+    "attribution_on_screen": "STATE RFI",
+    "must_ship_with": [],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "ma-02",
+   "status": "confirmed",
+   "spoken": "The state's desired timeline for that first phase was 120 days.",
+   "on_screen": "PHASE 1 · 120 DAYS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "https://alaskaaihq.com/agency-ai/myalaska-agentic-ai-rfi/ (first-party tracker, not independent. ADN does not give the 120 days)",
+   "verbatim_source": "Phase 1: Desired Timeline – 120 days",
+   "note": "It is a DESIRED timeline in an RFI, not a schedule. The RFI says the phases 'would be concurrent'. Don't say the state committed to 120 days.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "desired"
+    ],
+    "attribution_on_screen": "STATE RFI",
+    "must_ship_with": [
+     "ma-01"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-03",
+   "status": "confirmed",
+   "spoken": "The request describes AI that would complete multi-step state transactions on a user's behalf, based on the user's consent and preferences.",
+   "on_screen": "MULTI-STEP TRANSACTIONS ON YOUR BEHALF",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "verbatim_source": "Autonomous completion of multi-step government service transactions on behalf of users, based on user consent and preferences.",
+   "note": "The consent clause must stay in the spoken line so the build doesn't overstate it.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "consent"
+    ],
+    "attribution_on_screen": "STATE RFI",
+    "must_ship_with": [],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "ma-04",
+   "status": "confirmed",
+   "spoken": "It also lists dynamic form filling, document retrieval and eligibility checks.",
+   "on_screen": "FORMS · DOCUMENTS · ELIGIBILITY",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "verbatim_source": "Context-aware assistance, including dynamic form filling, document retrieval, and eligibility checks.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-05",
+   "status": "confirmed",
+   "spoken": "The modules would also learn from how people use the app.",
+   "on_screen": "ADAPTIVE LEARNING FROM USERS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "",
+   "verbatim_source": "Adaptive learning from user interactions to improve future service delivery and support.",
+   "note": "Single primary source only, so use it as color, not as a load-bearing figure.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "STATE RFI",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-06",
+   "status": "confirmed",
+   "spoken": "The app already handles Permanent Fund applications, DMV services and retirement and benefits services.",
+   "on_screen": "PFD · DMV · RETIREMENT",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "",
+   "verbatim_source": "government services such as applying for the Alaska Permanent Fund, Division of Motor Vehicles (DMV) online services, Retirement and Benefit online services and many others",
+   "note": "Don't claim the AI agents would handle PFD applications. The RFI lists these as existing app services, not as named agent targets.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "already"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-07",
+   "status": "confirmed",
+   "spoken": "One bullet asks vendors for adversarial testing for misuse and hallucination.",
+   "on_screen": "TESTING FOR HALLUCINATION",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "verbatim_source": "Adversarial testing for misuse, hallucination, etc.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "hallucination"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-08",
+   "status": "confirmed",
+   "spoken": "Another bullet asks for mechanisms for human oversight, override and correction.",
+   "on_screen": "HUMAN OVERSIGHT, OVERRIDE, CORRECTION",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "verbatim_source": "Provide mechanisms for human oversight, override, and correction.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "oversight"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "ma-09",
+   "status": "labeled",
+   "spoken": "The request and its one amendment don't say who reviews an agent's action, or which transactions it could finish without a person signing off.",
+   "on_screen": "WHO SIGNS OFF? NOT SAID",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158591",
+   "verbatim_source": "Provide mechanisms for human oversight, override, and correction. (page 2, Security, Privacy and Compliance. The same list also has 'Implement robust audit trails, user consent management, and explainability features for AI-driven actions.' Neither line names an approver or a list of transactions.)",
+   "note": "Absence claim from a full read on December 29th of all 4 RFI pages and both pages of Amendment 1, the only amendment the notice page lists. The RFI's human control lines are on page 2 under Security, Privacy, and Compliance updates. They are 'Provide mechanisms for human oversight, override, and correction.' and 'Implement robust audit trails, user consent management, and explainability features for AI-driven actions.' Neither names an approver, a reviewer role, a threshold or a list of transactions. Amendment 1 holds four vendor questions on the app's framework and says nothing about oversight, approval, sign-off, liability or transaction scope. It changes no RFI terms. Attribute this to the documents. Never say the request has no oversight or accountability language. Never say no one will sign off, only that the documents don't say who. spoken_contains changes from 'request doesn't say' to 'don't say' because the subject is now plural. If the build keeps the old four-page wording, the old spoken line is still accurate.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "don't say"
+    ],
+    "attribution_on_screen": "PER THE STATE RFI",
+    "must_ship_with": [
+     "ma-08"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-10",
+   "status": "confirmed",
+   "spoken": "The request names no dollar figure and asks vendors for rough cost estimates.",
+   "on_screen": "NO BUDGET IN THE REQUEST",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "",
+   "verbatim_source": "Rough order-of-magnitude (ROM) cost estimates for each component and overall integration.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-11",
+   "status": "confirmed",
+   "spoken": "Responses were due December 8th, 2025.",
+   "on_screen": "RESPONSES DUE DECEMBER 8TH, 2025",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=221842",
+   "verbatim_source": "Interested parties must submit a written response by 2:00pm Alaska Standard Time on December 8, 2025.",
+   "note": "Amendment 1 (December 4th, 2025, vendor Q&A) did not extend the deadline, per the notice page.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "2025"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-12",
+   "status": "confirmed",
+   "spoken": "The request doesn't oblige the state to buy anything.",
+   "on_screen": "NO OBLIGATION TO BUY",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=221842",
+   "verbatim_source": "This RFI does not extend any rights to prospective vendors or obligate the State to conduct a solicitation or purchase any goods or services.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "ma-13",
+   "status": "confirmed",
+   "spoken": "If the state does seek bids, only companies that answered the request can take part.",
+   "on_screen": "ONLY RESPONDENTS MAY BID",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=221842",
+   "verbatim_source": "If the State chooses to issue a solicitation for the services described above, only entities that responded to the RFI will be permitted to participate in the future solicitation.",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-14",
+   "status": "confirmed",
+   "spoken": "Vendor responses stay confidential unless the state later issues a notice of intent to award.",
+   "on_screen": "RESPONSES KEPT CONFIDENTIAL",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "",
+   "verbatim_source": "Unless a notice of intent to award is issued pursuant to a subsequent and related solicitation, the State will, to the extent permitted by Law, consider all Records confidential and not subject to the Alaska Public Records Act (APRA).",
+   "note": "",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "unless"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-15",
+   "status": "labeled",
+   "spoken": "The state's notice page lists no follow-on bid request or contract award.",
+   "on_screen": "NO RFP OR AWARD ON RECORD",
+   "source": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=221842",
+   "second_source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Search.aspx?keywords=myAlaska (the December 15th to 28th, 2026 notice listing has no myAlaska or agentic AI item)",
+   "verbatim_source": "Notice page lists only the RFI PDF and 'Amendment 1 - 12.04.25.pdf'. The archive date is 12/12/2025. There is no later solicitation or award.",
+   "note": "This is an absence of evidence, so it must be hedged as 'on the notice page' or 'we found none'. Don't say none exists. The search keyword filter did not apply, so I checked only the recent window plus the notice record.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "notice page"
+    ],
+    "attribution_on_screen": "PER STATE PUBLIC NOTICES",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-16",
+   "status": "confirmed",
+   "spoken": "A second phase, on a desired 180-day timeline, asks about facial recognition and fingerprint sign-in.",
+   "on_screen": "PHASE 2 · FACE AND FINGERPRINT",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "",
+   "verbatim_source": "Phase 2: Desired Timeline – 180 days ... Integration of biometric authentication (facial recognition, fingerprint) to augment existing Azure B2C identity Single Sign-On (SSO) and Multi-Factor Authentication (MFA).",
+   "note": "This is sign-in biometrics, not AI agents. Keep it separate from the agentic claims.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "sign-in"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-17",
+   "status": "confirmed",
+   "spoken": "The request also asks for a redesign to hold about 300 potential digital services.",
+   "on_screen": "ABOUT 300 SERVICES",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "second_source": "",
+   "verbatim_source": "update to support approximately 300 potential digital services.",
+   "note": "ADN reported about 50 services at launch and more than 200 expected (paraphrasing the CIO via StateScoop). Don't merge the figures.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "about 300",
+     "potential"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-18",
+   "status": "labeled",
+   "spoken": "On December 28th, behavioral scientist Gleb Tsipursky revived the plan in an Alaska Watchman opinion column.",
+   "on_screen": "OPINION · ALASKA WATCHMAN · DECEMBER 28TH",
+   "source": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/",
+   "second_source": "",
+   "verbatim_source": "OPINION: What could go wrong with AI agents in Alaska government? We have an answer ... Dec. 28, 2026 ... The views expressed here are those of the author.",
+   "note": "Opinion. Say 'opinion' or 'column' every time. It answers Edward Martin Jr.'s February 10th Watchman opinion piece.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "opinion"
+    ],
+    "attribution_on_screen": "OPINION",
+    "must_ship_with": [],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "ma-19",
+   "status": "labeled",
+   "spoken": "His column asks that no dividend application, medical record or license change without a named human who approved it.",
+   "on_screen": "\"A NAMED HUMAN BEING WHO APPROVED IT\"",
+   "source": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/",
+   "second_source": "",
+   "verbatim_source": "A dividend application, a medical record or a license should never change without a named human being who approved it.",
+   "note": "This is the columnist's position, not state policy. The on-screen quote fragment must stay verbatim with attribution.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "column"
+    ],
+    "attribution_on_screen": "GLEB TSIPURSKY, OPINION",
+    "must_ship_with": [
+     "ma-18"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-20",
+   "status": "labeled",
+   "spoken": "When the Anchorage Daily News asked in December 2025, the Department of Administration didn't respond to questions about the project.",
+   "on_screen": "STATE DIDN'T RESPOND, ADN 2025",
+   "source": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "second_source": "",
+   "verbatim_source": "ADN: the Department of Administration did not respond to questions about the project.",
+   "note": "This is dated 2025 and must keep that date. I found no 2026 DOA or legislative statement.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "2025"
+    ],
+    "attribution_on_screen": "PER ADN",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-21",
+   "status": "labeled",
+   "spoken": "In 2025, security expert Anthony Kimery told the Anchorage Daily News, this is uncharted territory.",
+   "on_screen": "\"THIS IS UNCHARTED TERRITORY\"",
+   "source": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "second_source": "",
+   "verbatim_source": "\"That's the question: Is it safe or not?\" ... \"This is uncharted territory.\"",
+   "note": "The quote is from December 11th, 2025, so the date must stay.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "2025"
+    ],
+    "attribution_on_screen": "ANTHONY KIMERY TO ADN, 2025",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-22",
+   "status": "confirmed",
+   "spoken": "The same security list asks for audit trails, user consent management and explainability for AI-driven actions.",
+   "on_screen": "AUDIT TRAILS · CONSENT · EXPLAINABILITY",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "verbatim_source": "Implement robust audit trails, user consent management, and explainability features for AI-driven actions.",
+   "note": "Verified word for word on page 2 of 4, the second bullet under Security, Privacy, and Compliance updates. That list sits inside Phase 1, above the Phase 2 heading, the same list as the ma-08 oversight bullet. The PDF breaks the line at AI- and driven, and the printed word is AI-driven. This is accountability language, not a sign-off rule. Never call it an approval step.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "audit trails"
+    ],
+    "attribution_on_screen": "STATE RFI",
+    "must_ship_with": [
+     "ma-08"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-23",
+   "status": "confirmed",
+   "spoken": "On December 4th, 2025, the state answered four vendor questions, all about the app's software framework.",
+   "on_screen": "AMENDMENT 1 · DECEMBER 4TH, 2025 · 4 QUESTIONS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158591",
+   "second_source": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=221842",
+   "verbatim_source": "DATE AMENDMENT ISSUED 12/04/2025 ... Question 1 Will the State provide additional information on the technologies, frameworks, or platforms currently used for the myAlaska mobile app? ... Question 2 What framework/engine is the current mobile app built on? ... Question 3 Would the State be open to transitioning to a different framework/engine ... Question 4 Are the iOS and Android applications built natively in Swift and Cotlin?",
+   "note": "Two pages, signed by the Deputy Chief Procurement Officer on December 4th, 2025. There are exactly four questions. Question 3 asks about moving to a DIFFERENT framework, so don't say all four are about the CURRENT stack. Say the app's framework or the app's technology. No vendor asked about oversight, so never say the state dodged or refused an oversight question. The notice page confirms the amendment didn't extend the due date.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "2025",
+     "four"
+    ],
+    "attribution_on_screen": "STATE RFI AMENDMENT 1",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-24",
+   "status": "confirmed",
+   "spoken": "The state's written answer was that it's seeking high-level responses at this point.",
+   "on_screen": "\"SEEKING HIGH-LEVEL RESPONSES AT THIS POINT\"",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158591",
+   "verbatim_source": "Answer 1 The state is seeking high-level responses at this point. If a solicitation is developed in the future, additional information regarding the current environment will be provided.",
+   "note": "Verbatim from Answer 1. Answers 2 and 4 only point back to it. The answer is about the app's current environment, not about oversight. Keep the on-screen fragment exactly as printed and dated to 2025.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "high-level"
+    ],
+    "attribution_on_screen": "STATE RFI AMENDMENT 1, 2025",
+    "must_ship_with": [
+     "ma-23"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-25",
+   "status": "confirmed",
+   "spoken": "Another answer says more details would be provided during a future solicitation phase.",
+   "on_screen": "\"MORE DETAILS ... DURING A FUTURE SOLICITATION PHASE\"",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158591",
+   "verbatim_source": "Answer 3 At this time, the state is seeking information based only on the generic requirements already provided. More details would be provided during a future solicitation phase. If respondents wish to provide responses to this RFI based on multiple hypothetical scenarios, they are free to do so.",
+   "note": "Verbatim from Answer 3, which answers a framework question. It does NOT promise that sign-off rules will come later. Pair it with ma-15 (the notice page lists no solicitation), and don't imply a solicitation is coming.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "future solicitation"
+    ],
+    "attribution_on_screen": "STATE RFI AMENDMENT 1, 2025",
+    "must_ship_with": [
+     "ma-23",
+     "ma-15"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-26",
+   "status": "confirmed",
+   "spoken": "Phase two also asks about voice commands to access services, complete forms and navigate menus.",
+   "on_screen": "PHASE 2 · VOICE COMMANDS",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "verbatim_source": "Support for natural language commands to access services, complete forms, and navigate menus.",
+   "note": "Verified on page 2 under Voice Navigation in Phase 2 (desired 180 days). This is voice navigation, not the agentic modules. Keep it separate from ma-03 and use it as post copy color.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "voice"
+    ],
+    "attribution_on_screen": "STATE RFI",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-27",
+   "status": "confirmed",
+   "spoken": "It also asks to let users select their preferred language.",
+   "on_screen": "PHASE 2 · CHOOSE YOUR LANGUAGE",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "verbatim_source": "Ability for users to select their preferred language.",
+   "note": "Verified on page 2 under Multi-Language Functionality in Phase 2. The RFI names no specific languages, Alaska Native languages included. Don't add any.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "language"
+    ],
+    "attribution_on_screen": "STATE RFI",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-28",
+   "status": "labeled",
+   "spoken": "The column also says an agency should publish each AI agent's authority budget before it acts for a citizen.",
+   "on_screen": "\"PUBLISH THAT AI AGENT'S AUTHORITY BUDGET\"",
+   "source": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/",
+   "verbatim_source": "Before any AI agent acts for a citizen, the government agency should publish that AI agent's authority budget.",
+   "note": "OPINION by Dr. Gleb Tsipursky, December 28th. Say column or opinion every time. The page prints a curly apostrophe, so straighten it on screen. The next sentence defines the budget as which records the agent can see and change and what money it can move. This is the columnist's proposal, not state policy.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "column"
+    ],
+    "attribution_on_screen": "GLEB TSIPURSKY, OPINION",
+    "must_ship_with": [
+     "ma-18"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "ma-29",
+   "status": "labeled",
+   "spoken": "The column wants every action to leave a log Alaskans can read, and a second signature from outside the project to widen an agent's access.",
+   "on_screen": "OPINION · PUBLIC LOG · SECOND SIGNATURE",
+   "source": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/",
+   "verbatim_source": "Every action should leave a log that Alaska citizens can read. ... Anyone who widens the AI agent's access should need a second signature from outside the project.",
+   "note": "OPINION, verified on the live page. Use it as post copy only and attribute it to the column. Not checked, so don't use it, is a2's claim that the column never mentions the RFI's override bullet.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "column"
+    ],
+    "attribution_on_screen": "OPINION",
+    "must_ship_with": [
+     "ma-18"
+    ],
+    "must_ship": false
+   }
+  }
+ ],
+ "quotes": [
+  {
+   "text": "A dividend application, a medical record or a license should never change without a named human being who approved it.",
+   "speaker": "Dr. Gleb Tsipursky, behavioral scientist, CEO of Disaster Avoidance Experts (Alaska Watchman opinion, December 28th)",
+   "url": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/",
+   "verified": true
+  },
+  {
+   "text": "That would put software between Alaskans and their dividends, licenses and medical records.",
+   "speaker": "Dr. Gleb Tsipursky (opinion)",
+   "url": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/",
+   "verified": true
+  },
+  {
+   "text": "The state should answer it in writing before it hands over the keys.",
+   "speaker": "Dr. Gleb Tsipursky (opinion)",
+   "url": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/",
+   "verified": true
+  },
+  {
+   "text": "This is uncharted territory.",
+   "speaker": "Anthony Kimery, security expert, to ADN (December 11th, 2025)",
+   "url": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "verified": true
+  }
+ ],
+ "cut": [
+  {
+   "claim": "The op-ed's OpenAI 'EIM1' agent incident, privilege escalation, December shutdown and Hugging Face container escape claims",
+   "reason": "These are national claims and unverified. They come only from an opinion column. The brief forbids stating them as fact."
+  },
+  {
+   "claim": "CIO Bill Smith quote that the app could become a main way Alaskans deal with the state",
+   "reason": "ADN paraphrases this from StateScoop, and there is no verbatim quote. Use it only as a 2025 paraphrase, if at all."
+  },
+  {
+   "claim": "ADN reported the 120-day timeline or Phase 1 and 2",
+   "reason": "False. ADN gives no RFI number, no 120 days and no phases. Those rest on the primary PDF alone."
+  },
+  {
+   "claim": "$25,659.25 Carahsoft myAlaska chatbot payments",
+   "reason": "Already covered (record:myalaska-ai-chatbot-payments, velocity 2026-12-05). The coverage record doesn't name Carahsoft. Don't re-pitch."
+  },
+  {
+   "claim": "Procurement contact name and Anchorage 269 phone prefix as story fuel",
+   "reason": "This is trivia about a named civil servant with no news value. Leave it out."
+  },
+  {
+   "claim": "RFI dated November 30th, 2026 (coverage.json record date)",
+   "reason": "That is the tracker's add date. The primary issue date is November 25th, 2025."
+  },
+  {
+   "claim": "'A year after the request' as exact framing",
+   "reason": "It is about 13 months (November 25th, 2025 to December 28th, 2026). Say 'more than a year'."
+  },
+  {
+   "claim": "Any 2026 legislative or DOA statement on myAlaska AI",
+   "reason": "None found. The February 10th, 2026 Watchman piece by Edward Martin Jr. is opinion and quotes no state official or legislator."
+  }
+ ],
+ "cultural": "None. The story names no tribal, Native or advocacy organization, and none should be added.",
+ "skeptic_notes": "1) GATE TENSION: the only in-window item is opinion. Under the brief's rule this needs a fresh primary development dated December 21st or later, and none exists (no RFP, ITB, award or DOA statement on the notice record or the December 15th to 28th listing). Ship it only if the main session accepts an opinion-pegged look at a standing plan. If the main session applies the rule strictly, this fails. 2) The RFI commits the state to nothing, and 'state plans' must be worded as 'the state asked vendors about' or 'is considering', which is the RFI's own word. 3) The RFI's 'Response Information' asks for experience in wallets, voice, biometrics and multi-language, and asks for timelines for 'wallet, voice, biometrics'. It does not ask for an agentic AI timeline in that list, so don't overstate how central the agents were to the ask. 4) I did not fetch Amendment 1 (Q&A, December 4th, 2025), so absence claims (ma-09) are limited to the base RFI. 5) The op-ed quote was extracted by the WebFetch summarizer from the live page. The wording matched the researcher's text exactly. 6) Two sources are independent on the core RFI: the state PDF and notice page (primary) plus ADN (independent, December 11th, 2025). The alaskaaihq tracker page is first-party and not independent.",
+ "freshest_dated_fact": {
+  "date": "2026-12-28",
+  "fact": "Alaska Watchman runs an opinion column by Dr. Gleb Tsipursky calling for a named human approver before any AI agent changes a dividend application, medical record or license",
+  "url": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/"
+ },
+ "source_validator": "out/dispatch/validate/v1.json",
+ "on_screen_edits": "Runner normalized on_screen separators to the middot and spelled out abbreviated months (house date rule); no wording of a fact changed."
+}

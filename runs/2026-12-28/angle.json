@@ -1,0 +1,61 @@
+{
+ "thesis": "Alaska's agentic AI request asked vendors for human oversight, override and correction before the column was written, and the request and its one amendment don't say who signs off or on which transactions, so the December 28th opinion column's named approver ask lands on a question the state's own documents leave open.",
+ "falsifiability": "False if any line in the four-page RFI (id 158363) or its one amendment (id 158591, December 4th, 2025) named an approver, a reviewer role, a threshold or a list of transactions an agent could finish without a person signing off, or if a follow-on solicitation on the notice page drew that line. All three analysts and validator v3 read all 4 RFI pages (Introduction, Background, Project Description, Phase 1, Security, Privacy and Compliance, Phase 2, Response Information, Notice to Vendors, Disclosure of Submission Contents) and both amendment pages, and found none (ma-09). The notice page lists no follow-on bid or award (ma-15). Also false as a framing if the request carried no oversight language at all, and it does (ma-08, ma-22).",
+ "one_point": "The state's AI request asks vendors for human oversight and override, and the request doesn't say who signs off, or on which transactions.",
+ "proof_fact": "ma-08",
+ "supporting_facts": [
+  "ma-01 with ma-03, the setup. On November 25th, 2025, the Department of Administration asked vendors about agentic AI in myAlaska, AI that would complete multi-step state transactions on a user's behalf, based on consent. Say asked vendors about, never plans to or will.",
+  "ma-08, the proof and the credit. The request asks for mechanisms for human oversight, override and correction. ma-22 (audit trails, consent management, explainability) may sit beside it on screen as the same security list, credit not a sign-off rule.",
+  "ma-09, the open line. The request and its one amendment don't say who reviews an agent's action, or which transactions it could finish without a person signing off. Attributed to the documents, never nobody has said.",
+  "ma-18 with ma-19, the peg and the payoff. A December 28th Alaska Watchman OPINION column by Gleb Tsipursky asks for a named human who approved each dividend application, medical record or license change. Column or opinion every time, never news or state action."
+ ],
+ "stake": "ma-06, at most one beat. The app already handles Permanent Fund applications, DMV services and retirement and benefits services, which is why who signs off is personal. Never say AI will file your PFD or change your license, ma-06 lists existing app services, not agent targets.",
+ "credit_up_front": "Credit the state for writing human oversight, override and correction (ma-08) and audit trails, consent and explainability (ma-22) into the ask more than a year before the column. Never credit it with a sign-off rule, and never say the column's rule is already in the RFI.",
+ "fair_counterpoint": "A request for information is meant to stay high level and doesn't oblige the state to buy anything (ma-12), the notice page lists no follow-on bid or award (ma-15), and vendors may have proposed sign-off designs in answers that stay confidential unless a notice of intent to award is issued (ma-14), so the line may never need drawing, or may already be drawn in a vendor's answer.",
+ "valence": "mixed",
+ "valence_defense": "Two of three analysts landed mixed and all three merged on the same core. The credit is real and sourced, the state asked for override before anyone wrote about it (ma-08, ma-22). The open line is real and sourced too (ma-09), and a request that obliges nothing (ma-12) is no win for anyone yet. Doom isn't earned, nothing was built or bought. Celebration isn't earned, the deciding question is unanswered. Recent stances run curious-heavy, and the 12-18 DMV film in the same department was cautionary, so mixed also rotates honestly.",
+ "hero_image": "SignStamp. A worn brass and wood APPROVED rubber stamp with a blank name line, hovering over a phone showing a half-filled generic form with no myAlaska branding and no state seal, no person in frame. All three cross-challengers voted it. It shows the one point (override asked, signer not named) without implying the state built anything. Hero must differ from Dotty and TallyCounter.",
+ "hook_candidates": [
+  "a2: In 4 pages, Alaska asked vendors for a human override. The request doesn't say who signs off. (number first, 4)",
+  "a1 alternate: About 300 potential state services in one app (ma-17), and the request doesn't say which ones an AI could finish alone without a person signing off. Use only with ma-09's exact scope."
+ ],
+ "never_say": [
+  "the state plans to or will put AI agents in myAlaska (say asked vendors about or is considering)",
+  "the state adopted, built, bought, piloted, launched or chose a vendor, contract, rollout",
+  "nobody or no one has said who signs off (say the request doesn't say)",
+  "the column's named human rule is already, or mostly, in the RFI",
+  "the state agrees with the column, or the column as news or state action (say opinion or column)",
+  "the state has no oversight, no safeguards or no accountability language",
+  "the only oversight line in the request",
+  "AI will file your PFD or change your license",
+  "secret, hidden, sealed away, stalled, dead, shelved or abandoned",
+  "there is no bid or award (say the notice page lists none)",
+  "Amendment 1 deferred sign-off or oversight details (it answered framework questions only)",
+  "audit trails or consent as an approval step",
+  "a year ago (say more than a year), the state committed to 120 days (a desired timeline)",
+  "mostly, only, all, every, yet, nobody, for now or today in the thesis or one_point"
+ ],
+ "runner_ups": [
+  {
+   "angle": "a1 as first proposed, the opportunity (the column's rule is mostly already in the request)",
+   "why_lost": "mostly fails plate_claims_check and overcredits the request, an override mechanism isn't a named approver, so it reads as booster (x1, x2, x3)."
+  },
+  {
+   "angle": "a2 as first proposed, sign-off plus the state's only written answers pushed the details to an unlisted bid",
+   "why_lost": "only and nobody go past ma-09's scope, and Amendment 1 answered framework questions, so the deferral reading is wrong and adds a second movement (x1, x2, x3, v3 cut list)."
+  },
+  {
+   "angle": "a3, the record (vendor answers are confidential and no follow-on is listed)",
+   "why_lost": "confidentiality is standard for every RFI, so the point says nothing about this one, the 120 days to more than a year hook implies a stall, the sealed binder image reads as secrecy, and it carries three movements. ma-14 survives as part of the fair counterpoint (x1, x2, x3)."
+  }
+ ],
+ "sources": [
+  "angle/a1.json",
+  "angle/a2.json",
+  "angle/a3.json",
+  "angle/x1.json",
+  "angle/x2.json",
+  "angle/x3.json",
+  "validate/v3.json"
+ ]
+}

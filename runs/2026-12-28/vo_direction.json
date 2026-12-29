@@ -1,0 +1,91 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: warm, natural, conversational public-radio read, even-handed and fair, the register of someone who has read the state's request and credits what's in it. Mixed, never sour and never hype. Credit and fair-point lines read straight and sincere, not grudging. The opinion column line is reported attribution, not endorsement. Calm curiosity on the open question, dry half-smile only on the final line. Pacing intent (round 2, read ran 46.4 s at 140 wpm with 21.6 percent gap share): one continuous telling, each new line picks up straight off the last on a short breath, no beat of silence between lines; the two-beat hook and button rest only on their inner periods, comma length, no tag. Contrast is carried by energy and pitch, not by slowing or pausing. Pace: brisk, about 170 wpm, 43 s target inside a 40 to 45 s band, short breath at each period.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, a public-radio host who has read the state's request and is fair about it, telling it in one continuous breath of thought. The register is mixed, never sour and never hype. Each line picks up right where the last one ends, on a short breath, with no beat of silence between lines. Open with a curious forward lean, the two halves of the first line linked by a quick comma-length rest. When the state gets credit, give it plainly and sincerely, not grudging. The turn about a lever and a name drops quieter, the shift carried by tone, not by a pause. Then the open question about who signs off comes back firmer and curious. The fair point reads straight and even. The opinion column line is reported attribution, said like a reporter citing a column, not agreeing with it. Land the last line dry, with a quiet half-smile, its two halves joined by a quick rest, clean.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land. Give the full name of the Department of Administration clearly.",
+ "pronunciations": {
+  "myAlaska": "my uh-LASS-kuh"
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "Override, asked for. Who signs off, not said.",
+   "intent": "hook",
+   "emphasis": "Who",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The inner [short pause] cost about a second of a 4.38 s line; the period alone gives the two halves their snap, and the forward lean on Who still plants the question."
+  },
+  {
+   "idx": 1,
+   "text": "In twenty twenty-five, Alaska's Department of Administration asked vendors about myAlaska AI that would finish multi-step state transactions with your consent.",
+   "intent": "setup",
+   "emphasis": "finish",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "Even, informative setup picked up straight off the hook; the year lands cleanly and finish carries what the AI would actually do."
+  },
+  {
+   "idx": 2,
+   "text": "Credit where due, the request asks for human oversight, override and correction.",
+   "intent": "setup",
+   "emphasis": "oversight",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The fair case up front, lifted and sincere so the credit sounds meant, which earns the turn that follows."
+  },
+  {
+   "idx": 3,
+   "text": "An override's a lever, a sign-off's a name.",
+   "intent": "reveal",
+   "emphasis": "name",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The turn now lands by an energy drop, not a beat of silence before it (the 0.62 s gap here was the pause_before), so name still reads as the film's distinction."
+  },
+  {
+   "idx": 4,
+   "text": "The request and its amendment don't say who signs off, or on which transactions.",
+   "intent": "stakes",
+   "emphasis": "who",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The open question, firmer and curious right after the quiet turn, attributed to the documents, not an accusation."
+  },
+  {
+   "idx": 5,
+   "text": "Fair point, the request obliges no purchase and the notice page lists no follow-on bid or award.",
+   "intent": "setup",
+   "emphasis": "purchase",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The counterpoint read straight and level, a settle after the stakes so fairness sounds genuine; hand straight on to the column line (the 0.96 s gap after it is the biggest single win)."
+  },
+  {
+   "idx": 6,
+   "text": "An opinion column wants a named human approving changes to dividend applications, medical records or licenses.",
+   "intent": "stakes",
+   "emphasis": "named",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "Reported attribution with a lift, named carries the ask; flow straight into the button rather than the 1.02 s rest the last take left."
+  },
+  {
+   "idx": 7,
+   "text": "The override made the list. The name line didn't.",
+   "intent": "button",
+   "emphasis": "didn't",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "Mirrors the hook's two-beat shape on the period alone; the drop to a dry, quiet half-smile does the work the tag did, and didn't lands clean, no upturn."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural and conversational, a public-radio host who has read the state's request and is fair about it, telling it in one continuous breath of thought. The register is mixed, never sour and never hype. Each line picks up right where the last one ends, on a short breath, with no beat of silence between lines. Open with a curious forward lean, the two halves of the first line linked by a quick comma-length rest. When the state gets credit, give it plainly and sincerely, not grudging. The turn about a lever and a name drops quieter, the shift carried by tone, not by a pause. Then the open question about who signs off comes back firmer and curious. The fair point reads straight and even. The opinion column line is reported attribution, said like a reporter citing a column, not agreeing with it. Land the last line dry, with a quiet half-smile, its two halves joined by a quick rest, clean.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land. Give the full name of the Department of Administration clearly.\nTranscript:\nOverride, asked for. Who signs off, not said.\nIn twenty twenty-five, Alaska's Department of Administration asked vendors about myAlaska AI that would finish multi-step state transactions with your consent.\nCredit where due, the request asks for human oversight, override and correction.\nAn override's a lever, a sign-off's a name.\nThe request and its amendment don't say who signs off, or on which transactions.\nFair point, the request obliges no purchase and the notice page lists no follow-on bid or award.\nAn opinion column wants a named human approving changes to dividend applications, medical records or licenses.\nThe override made the list. The name line didn't."
+}

@@ -25,6 +25,30 @@
    "matched": [
     "2026-12-10 About 6,800 acres of state land near Houston are back in front of AIDEA. The age"
    ]
+  },
+  {
+   "at": "2026-12-29T10:15:01.778460+00:00",
+   "stage": "publish",
+   "edition": "2026-12-28",
+   "platform": "youtube",
+   "verdict": "repeat",
+   "reason": "REPEAT: this story ran on 2026-12-23 ( On December 23rd the Alaska Department of Law asked outside law firms how they use genera). no major new development is recorded for this edition",
+   "matched": [
+    "2026-12-23  On December 23rd the Alaska Department of Law asked outside law firms how they ",
+    "2026-12-24 January 12th at 2 p.m. is the deadline for law firms that want to defend the Sta"
+   ]
+  },
+  {
+   "at": "2026-12-29T10:17:32.633391+00:00",
+   "stage": "publish",
+   "edition": "2026-12-28",
+   "platform": "youtube",
+   "verdict": "repeat",
+   "reason": "REPEAT: this story ran on 2026-12-23 ( On December 23rd the Alaska Department of Law asked outside law firms how they use genera). no major new development is recorded for this edition",
+   "matched": [
+    "2026-12-23  On December 23rd the Alaska Department of Law asked outside law firms how they ",
+    "2026-12-24 January 12th at 2 p.m. is the deadline for law firms that want to defend the Sta"
+   ]
   }
  ]
 }

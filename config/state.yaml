@@ -5404,3 +5404,61 @@ dispatch_history:
     metaphor: a count that leans one way as a cheerful clicker whose own needle leans
       toward UNDER unnoticed, a folded tape that hides the sign of the error and a
       two-pan scale that shows it
+- date: '2026-12-28'
+  topic: myAlaska agentic AI request for information RFI 02-107-26 (Alaska Department
+    of Administration, November 25th, 2025, one amendment December 4th, 2025) asks
+    vendors about AI that finishes multi-step transactions on a user's consent and
+    a redesign for about 300 potential services, asks for human oversight, override
+    and correction plus audit trails and consent management, and doesn't say who signs
+    off or on which transactions. Peg, Gleb Tsipursky's December 28th Alaska Watchman
+    opinion column asking for a named human approver. Notice page lists no follow-on
+    bid or award.
+  slug: override-asked-signer-not-named
+  key_entities:
+  - myAlaska
+  - RFI 02-107-26
+  - Alaska Department of Administration
+  - agentic AI
+  - human oversight
+  - human override
+  - sign-off
+  - Permanent Fund Dividend
+  - Alaska Watchman
+  - Gleb Tsipursky
+  archetype: ''
+  palette: 'White void #FAF7F0, ink glass #18161D, violet-grey horizon #332E3D, fern
+    #7DB35A, plum enamel #6B3F7A, plum graphite #3A2F3F, walnut #4A3428, kraft #C9A57A,
+    mustard #D9A43A, ink #1E1B22, override vermilion #E0482B'
+  voice: Gemini Sulafat
+  stance: mixed
+  angle: The state's AI request asks vendors for human oversight and override, and
+    the request doesn't say who signs off, or on which transactions.
+  hero: Tote
+  cast:
+  - Tote
+  - LotTag
+  - ReviewPen
+  - Unnamed
+  - Stage3D
+  - EndCredits
+  - CaptionBar
+  composition:
+    pov: instrument-screen
+    motion_vector: vertical-rise
+    hero_treatment: instrument-as-subject
+    layout: single-object-void
+    register: a plum courier robot crossing form fields inside a phone's glass to
+      an override lever whose sign-off tag is blank, across four worlds
+    palette: 'White void #FAF7F0, ink glass #18161D, violet-grey horizon #332E3D,
+      fern #7DB35A, plum enamel #6B3F7A, plum graphite #3A2F3F, walnut #4A3428, kraft
+      #C9A57A, mustard #D9A43A, ink #1E1B22, override vermilion #E0482B'
+    camera_strategy: an extreme close push on an empty lever grip, a graphic match
+      into a high wide truck inside a phone's glass, a hard cut to a locked specimen
+      board, one continuous eyeline rise up the lever shaft, a hard cut to an overhead
+      desk with a short pull inside it, and a match cut back to the frame-one grip
+    light_story: a warm morning key on the void, screen glow inside the glass with
+      a lift when the lever rises for the credit, a cool lavender fill on the specimen
+      board and the glance, the morning key held on the desk while only the rig drains
+      to hairline, and the frame-one morning restored for the end
+    metaphor: the oversight the state asked for as a real lever with an empty grip,
+      and the undrawn sign-off as a blank signature line on its tag

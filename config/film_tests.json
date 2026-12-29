@@ -293,7 +293,20 @@
    "levers": {
     "hook_headline": "tease"
    },
-   "request_ids": {},
+   "request_ids": {
+    "tiktok": "16c512a1ffc84c95958f5e5e6f10179d",
+    "instagram": "1205ee7d18ea425592c8a7a5e308b7aa"
+   },
+   "readings": {}
+  },
+  "2026-12-28": {
+   "levers": {
+    "hook_headline": "tease"
+   },
+   "request_ids": {
+    "instagram": "ca1bc3c70f61462da7670af240f22d6e",
+    "tiktok": "961f6adc170d4e88b7cd5ae5d2c7d3b9"
+   },
    "readings": {}
   }
  },

@@ -1,0 +1,99 @@
+{
+ "run_date": "2026-12-28",
+ "window_days": 10,
+ "bills_json": {
+  "url": "https://alaskaaihq.com/bills.json",
+  "last_success": "2026-12-29T02:57:40Z",
+  "moved": 0,
+  "note": "empty moved list, a normal quiet day"
+ },
+ "search_budget_exhausted": true,
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 9,
+   "note": "researchers r1 to r4 across 2026-12-18 to 2026-12-28, all four spent 20 of 20 WebSearch; validators v1 (A) and v2 (B to E)"
+  },
+  {
+   "rung": "pegged_explainer",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "myAlaska agentic AI RFI (standing state plan, uncovered coverage lead record:myalaska-agentic-ai-rfi) pegged to the December 28th Alaska Watchman opinion column"
+  }
+ ],
+ "candidates": [
+  {
+   "headline": "myAlaska agentic AI RFI 02-107-26, the state asked vendors about AI agents that finish transactions for users, revived by a December 28th Alaska Watchman opinion column",
+   "rung": "pegged_explainer",
+   "date": "2026-12-28",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "verdict": "LOCKED",
+   "why": "SAFE-WITH-LABELS (validator 1, 21 claims, state PDF primary plus ADN second source). Strong primary AI angle in the state's own words. dedupe FRESH, story_guard clear. In-window peg is opinion, so framed as a look at a standing, unfinished plan, op-ed labeled opinion every time, nothing framed as new state action. Same peg-on-op-ed shape as the 12-17 film."
+  },
+  {
+   "headline": "Fairbanks North Star Borough Ordinance 2026-42, pause on large data center permits, hearing January 14th, 2027",
+   "rung": "in_window_sweep",
+   "date": "2026-12-21",
+   "source": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13556,plainText=false)",
+   "verdict": "dropped",
+   "why": "Validator 2 passed it, but dedupe DUP vs the 2026-12-08 Petersburg data center pause film, and the 12-27 main session already UNLOCKED this same story as a repeat of that film (same story to a viewer, 20 days). Not re-litigated. Revisit after the January 14th hearing as a follow_up if the Assembly acts."
+  },
+  {
+   "headline": "UAF lidar drone tentatively relocates the 1898 Fort Chena camp",
+   "rung": "in_window_sweep",
+   "date": "2026-12-17",
+   "verdict": "dropped",
+   "why": "no AI or ML in any source"
+  },
+  {
+   "headline": "Anchorage School District committee holds draft AI policy",
+   "rung": "in_window_sweep",
+   "date": "2026-12-17",
+   "verdict": "dropped",
+   "why": "validator 2 fail, aggregator only, no primary; neighbors the 12-25 Fairbanks school AI film"
+  },
+  {
+   "headline": "CLEAR identity lanes open at Anchorage airport",
+   "rung": "in_window_sweep",
+   "date": "2026-12-21",
+   "verdict": "dropped",
+   "why": "no AI in any source; story_guard REPEAT 12-24 per the 12-27 ledger"
+  },
+  {
+   "headline": "SEAPA declines hydropower sale to Petersburg data center developer",
+   "rung": "in_window_sweep",
+   "date": "2026-12-21",
+   "verdict": "dropped",
+   "why": "no AI step, Petersburg follow-up"
+  },
+  {
+   "headline": "Tanana Chiefs Conference RHTP award",
+   "rung": "in_window_sweep",
+   "date": "2026-12-24",
+   "verdict": "dropped",
+   "why": "exclusion list, no AI shown, same program as 12-22 and 12-26 films"
+  },
+  {
+   "headline": "Machine learning earthquake catalog",
+   "rung": "in_window_sweep",
+   "verdict": "dropped",
+   "why": "out of window, background only"
+  },
+  {
+   "headline": "Wood River drone surveys",
+   "rung": "in_window_sweep",
+   "verdict": "dropped",
+   "why": "out of window, background only"
+  }
+ ],
+ "locked_story": {
+  "headline": "Alaska asked vendors about AI agents that would finish state transactions for you in myAlaska, and a December 28th opinion column asks who signs off",
+  "found_at_rung": "pegged_explainer",
+  "claims": "out/dispatch/claims.json",
+  "hero_must_differ_from": [
+   "Dotty",
+   "TallyCounter"
+  ]
+ }
+}
