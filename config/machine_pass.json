@@ -1,19 +1,33 @@
 {
  "last_pass": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "shipped": [
-   "held-figure-motion (repeat 12): held_plan samples every hold of 1.5 s or more between beats, and a strip under 2 percent fails as STILL, rig or no rig; flags the Ep1227 S5 chart hold (9f499a1)",
-   "music-duck-stem-rises: dispatch_mix fails MUSIC DUCK SHORTFALL when the music stem doesn't fall where the board ducks it (af29e42)",
-   "runner-self-verdict: Gate 0F refuses a verdict carrying ship_basis, and a runner never writes a verdict field (0f66dc5)",
-   "claims-contract-spoken-scope-review: 7eb2e8b kept, a paraphrased claim still owes its hedge (fd627ab)",
-   "email footer no longer says 'not posted' on an edition whose posts are scheduled"
+   "held-figure-motion (repeat 13): held_plan STILL line moves from 2 to 4.5 percent, set from the 12-28 panel's frozen plates (chip_4 3.8, tote_12 4.1); Ep1228's source now fails naming 8 strips (a0d13f73)",
+   "static-credits-dead-tail (repeat 5), the type-masked half: held_plan fails TAIL STILL for a strip past the last word under 4.5 percent with type and plates hidden; Ep1227's 2.5 and 2.6 tail fails, Ep1228's passes (77ca7cb5)",
+   "publish-feed-non-fast-forward: publish_feed re-clones and re-applies its entry and watch page when the site's main moves under the push, tests/test_publish_feed_retry.py (16b5b70f)"
   ],
   "not_done": [
-   "static-credits-dead-tail (repeat 5): EndCredits look-dev stand at backdropDim 0.42, 0.6 and 0.75, and a type-masked floor on the strip after the last word"
+   "story-guard-procurement-boilerplate (repeat 1): generic procurement words scored as name tokens; the shared story_guard must change in both repos together, so not touched",
+   "credits-backdrop-ghosting: EndCredits look-dev at backdropDim 0.42, 0.6 and 0.75",
+   "held-figure-motion misses: the_camera_3 camera landing (6.4 in plan, 4.0 on master) and the S6 single-idea hand hold at 7 to 8 percent",
+   "fingertip-sleeve-reads-forearm, divider-through-text-band, editor-agent-no-write, caption-rounds-flat-plateau, empty-bottom-band, hanging-string-mid-air"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-28",
+   "shipped": [
+    "held-figure-motion (repeat 12): held_plan samples every hold of 1.5 s or more between beats, and a strip under 2 percent fails as STILL, rig or no rig; flags the Ep1227 S5 chart hold (9f499a1)",
+    "music-duck-stem-rises: dispatch_mix fails MUSIC DUCK SHORTFALL when the music stem doesn't fall where the board ducks it (af29e42)",
+    "runner-self-verdict: Gate 0F refuses a verdict carrying ship_basis, and a runner never writes a verdict field (0f66dc5)",
+    "claims-contract-spoken-scope-review: 7eb2e8b kept, a paraphrased claim still owes its hedge (fd627ab)",
+    "email footer no longer says 'not posted' on an edition whose posts are scheduled"
+   ],
+   "not_done": [
+    "static-credits-dead-tail (repeat 5): EndCredits look-dev stand at backdropDim 0.42, 0.6 and 0.75, and a type-masked floor on the strip after the last word"
+   ]
+  },
   {
    "date": "2026-12-27",
    "shipped": [
