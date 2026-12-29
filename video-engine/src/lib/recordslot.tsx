@@ -227,9 +227,22 @@ const FacePlate: React.FC<{f: number; id: string; p: number; sketch: number; bol
 export const Tote: React.FC<{
   x: number; y: number; scale?: number; f: number; facing?: 1 | -1;
   roll?: number; lean?: number; emotion?: 'eager' | 'puzzled' | 'calm'; satchelSwing?: number; envelope?: number; seed?: number;
-}> = ({x, y, scale = 1, f, facing = 1, roll = 0, lean = 0, emotion = 'eager', satchelSwing = 0, envelope = 0, seed = 2}) => {
-  const id = uid(`tote${x}${y}${seed}`);
-  const body = tones('#8C96A0');
+  /** 2026-12-28 extension (defaults draw the old Tote unchanged): enamel body colour */
+  body?: string;
+  /** 0..1 droops the antenna toward the back (a deflated beat) */
+  antennaDroop?: number;
+  /** gripper arm from the front of the body, degrees from straight down toward facing (undefined = no arm) */
+  armAngle?: number;
+  /** 0..1 gripper opening */
+  grip?: number;
+  /** 0..1 satchel flap open on a blank round-cornered form */
+  flap?: number;
+  /** head (screen) turn: -1 looks back over the shoulder, 0 front */
+  look?: number;
+}> = ({x, y, scale = 1, f, facing = 1, roll = 0, lean = 0, emotion = 'eager', satchelSwing = 0, envelope = 0, seed = 2,
+  body: bodyColor = '#8C96A0', antennaDroop = 0, armAngle, grip = 0.5, flap = 0, look = 0}) => {
+  const id = uid(`tote${x}${y}${seed}${bodyColor}`);
+  const body = tones(bodyColor);
   const dark = tones('#2F3A42');
   const bob = Math.sin(f / 9 + seed) * 3;
   const wheelRot = (roll / (2 * Math.PI * 26)) * 360;
@@ -260,14 +273,23 @@ export const Tote: React.FC<{
         {/* screen face */}
         <rect x={-54} y={-128} width={108} height={70} rx={16} fill="#13202B" stroke={INK} strokeWidth={4} />
         {[-22, 22].map((ex) => (
-          <rect key={ex} x={ex - 8} y={-102 - eyeH / 2 + blink * eyeH * 0.45} width={16} height={Math.max(2, eyeH * (1 - blink * 0.9))} rx={6} fill="#9FE7FF" />
+          <rect key={ex} x={ex - 8 - 14 * look} y={-102 - eyeH / 2 + blink * eyeH * 0.45} width={16} height={Math.max(2, eyeH * (1 - blink * 0.9))} rx={6} fill="#9FE7FF" />
         ))}
         {emotion === 'puzzled'
           ? <path d="M -14 -72 Q 0 -78 14 -70" stroke="#9FE7FF" strokeWidth={4} fill="none" strokeLinecap="round" />
           : <path d="M -16 -76 Q 0 -66 16 -76" stroke="#9FE7FF" strokeWidth={4} fill="none" strokeLinecap="round" />}
         {/* antenna */}
-        <line x1={30} y1={-150} x2={40 + Math.sin(f / 7) * 3} y2={-186} stroke={INK} strokeWidth={5} strokeLinecap="round" />
-        <circle cx={40 + Math.sin(f / 7) * 3} cy={-190} r={8} fill="#9FE7FF" stroke={INK} strokeWidth={3} />
+        <line x1={30} y1={-150} x2={40 + Math.sin(f / 7) * 3 - 34 * clamp01(antennaDroop)} y2={-186 + 22 * clamp01(antennaDroop)} stroke={INK} strokeWidth={5} strokeLinecap="round" />
+        <circle cx={40 + Math.sin(f / 7) * 3 - 34 * clamp01(antennaDroop)} cy={-190 + 22 * clamp01(antennaDroop)} r={8} fill="#9FE7FF" stroke={INK} strokeWidth={3} />
+        {armAngle !== undefined && (
+          <g transform={`translate(-60 -70) rotate(${90 + armAngle})`}>
+            <rect x={-10} y={-10} width={96} height={20} rx={10} fill={`url(#${id}b)`} stroke={INK} strokeWidth={5} />
+            <circle cx={0} cy={0} r={13} fill={body.shade} stroke={INK} strokeWidth={4} />
+            <circle cx={86} cy={0} r={10} fill={body.shade} stroke={INK} strokeWidth={4} />
+            <path d={`M 90 -4 L 118 ${-10 - 14 * grip} L 124 ${-4 - 14 * grip}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+            <path d={`M 90 4 L 118 ${10 + 14 * grip} L 124 ${4 + 14 * grip}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+          </g>
+        )}
         {/* satchel on a strap */}
         <path d="M -60 -138 L 62 -40" stroke="#5B4632" strokeWidth={9} strokeLinecap="round" />
         <g transform={`translate(58 -40) rotate(${sw})`}>
@@ -277,8 +299,14 @@ export const Tote: React.FC<{
               <path d="M -34 -22 L 0 6 L 34 -22" fill="none" stroke={INK} strokeWidth={3} />
             </g>
           )}
+          {flap > 0.01 && (
+            <g transform={`translate(0 ${-6 - 46 * clamp01(flap)})`}>
+              <rect x={-30} y={-26} width={60} height={50} rx={10} fill="#F3ECDD" stroke={INK} strokeWidth={4} />
+              {[-12, 0, 12].map((ry) => <path key={ry} d={`M -18 ${ry} H 18`} stroke="#B7AE9C" strokeWidth={3} strokeLinecap="round" />)}
+            </g>
+          )}
           <rect x={-40} y={-10} width={80} height={62} rx={12} fill="#7A5A3C" stroke={INK} strokeWidth={5} />
-          <path d="M -40 8 Q 0 26 40 8" fill="#8F6C4A" stroke={INK} strokeWidth={4} />
+          <path d={flap > 0.01 ? `M -40 -10 Q 0 ${-10 - 34 * clamp01(flap)} 40 -10` : 'M -40 8 Q 0 26 40 8'} fill="#8F6C4A" stroke={INK} strokeWidth={4} />
           <circle cx={0} cy={18} r={5} fill="#B9BEC4" stroke={INK} strokeWidth={2} />
         </g>
         <RimLight d="M -60 -150 H 50 Q 74 -150 74 -126" w={4} color="#FFE2A8" opacity={0.6} />

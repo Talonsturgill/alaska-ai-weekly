@@ -12,10 +12,14 @@ import {LotTag} from './lib/auction';
 import {ReviewPen} from './lib/props';
 import {Unnamed} from './lib/absence';
 import {Simulated} from './lib/simulation';
+import {Hand} from './lib/hand';
+import {HeldProp, HeldTravel} from './lib/heldidle';
+import {IdleFigure} from './lib/figureidle';
+import {plateSeq} from './lib/plateseq';
 import {IDS} from './Ep1228Ids';
 
-// Override Asked. Signer Not Named., 2026-12-28. ROUGH CUT (Phase 5 step 3a): every shot present at the voice's timing,
-// blocked staging from the shelf, zero polish. Worlds: A cream void (S1, S6), B inside the phone glass (S2, S4),
+// Override Asked. Signer Not Named., 2026-12-28. Phase 5 step 4 first pass: every shot authored from beats[].draw
+// (plum Tote via the 12-28 shelf extension, glass sky and floor, specimen board, walnut desk, name-line rise). Worlds: A cream void (S1, S6), B inside the phone glass (S2, S4),
 // C plum graphite specimen board (S3), D overhead walnut desk (S5). Vermilion is the OVERRIDE grip and word only.
 // Two line grammars: Unnamed (dashed, crawling) = NOT SAID about the sign-off, Simulated hairline = ASKED ABOUT, NOT BUILT.
 // Layout: SHARED, then S1 .. S6, then the episode.
@@ -45,7 +49,7 @@ const SVG: React.FC<{children: React.ReactNode}> = ({children}) => (
 // ================================================================== SHARED
 /** THE PLATE, sized to its string by arithmetic. 'ink' = ink plate with cream type (on the void),
  *  'cream' = cream plate with ink type (on the dark worlds): opposite-value plates. */
-const Plate: React.FC<{lines: string[]; x?: number; y: number; size?: number; p?: number; tone?: 'ink' | 'cream'}> =
+const Plate: React.FC<{lines: string[]; text?: string; claim?: string; x?: number; y: number; size?: number; p?: number; tone?: 'ink' | 'cream'}> =
 ({lines, x = 540, y, size = 36, p = 1, tone = 'cream'}) => {
   const w = Math.min(1020, Math.max(...lines.map((l) => monoW(l, size))) + 56);
   const h = lines.length * (size + 16) + 14;
@@ -67,6 +71,31 @@ const Plate: React.FC<{lines: string[]; x?: number; y: number; size?: number; p?
   );
 };
 
+/** paper tooth and a soft radial vignette for the cream void (never a dashed frame, 12-07). */
+const VoidGround: React.FC<{f: number; warm?: number}> = ({f, warm = 0}) => (
+  <g>
+    <defs>
+      <radialGradient id="ep1228void" cx="0.5" cy="0.42" r="0.75">
+        <stop offset="0" stopColor="#FFFDF7" />
+        <stop offset="0.7" stopColor={C.void} />
+        <stop offset="1" stopColor="#E9E1D0" />
+      </radialGradient>
+      <radialGradient id="ep1228warm" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stopColor="#FFD9A0" stopOpacity={0.55} />
+        <stop offset="1" stopColor="#FFD9A0" stopOpacity={0} />
+      </radialGradient>
+      <pattern id="ep1228tooth" width="46" height="46" patternUnits="userSpaceOnUse">
+        <circle cx="7" cy="9" r="1.6" fill="#CBBFA6" opacity="0.35" />
+        <circle cx="31" cy="22" r="1.2" fill="#CBBFA6" opacity="0.3" />
+        <circle cx="18" cy="38" r="1.4" fill="#CBBFA6" opacity="0.28" />
+      </pattern>
+    </defs>
+    <rect width={W} height={H} fill="url(#ep1228void)" />
+    <rect width={W} height={H} fill="url(#ep1228tooth)" />
+    <ellipse cx={540 + 60 * Math.sin(f / 70)} cy={760} rx={620} ry={520} fill="url(#ep1228warm)" opacity={0.5 + 0.5 * warm} />
+  </g>
+);
+
 /** THE OVERRIDE LEVER: a long straight shaft from (x0,y0) to the grip at (x1,y1), vermilion grip, kraft pedestal at the base. */
 const Lever: React.FC<{x0: number; y0: number; x1: number; y1: number; r?: number; glint?: number; pedestal?: boolean}> =
 ({x0, y0, x1, y1, r = 70, glint = 0, pedestal = true}) => {
@@ -77,29 +106,37 @@ const Lever: React.FC<{x0: number; y0: number; x1: number; y1: number; r?: numbe
     <g>
       {pedestal && (
         <g transform={`translate(${x0} ${y0})`}>
+          <ellipse cx={8} cy={64} rx={110} ry={16} fill="#000" opacity={0.28} />
           <rect x={-90} y={-30} width={180} height={90} rx={8} fill={K.base} stroke={INK} strokeWidth={5} />
           <rect x={-84} y={-26} width={168} height={22} rx={6} fill={K.key} opacity={0.7} />
+          <rect x={-84} y={30} width={168} height={24} rx={4} fill={K.shade} opacity={0.6} />
+          {[-62, 62].map((bx) => <circle key={bx} cx={bx} cy={14} r={6} fill={K.shade} stroke={INK} strokeWidth={2.5} />)}
+          <rect x={-24} y={-40} width={48} height={16} rx={4} fill={S.shade} stroke={INK} strokeWidth={4} />
         </g>
       )}
       <g transform={`translate(${x0} ${y0}) rotate(${ang})`}>
         <rect x={0} y={-r * 0.16} width={len} height={r * 0.32} rx={r * 0.16} fill={S.base} stroke={INK} strokeWidth={5} />
         <rect x={6} y={-r * 0.12} width={len - 12} height={r * 0.09} rx={4} fill={S.key} opacity={0.8} />
+        <rect x={6} y={r * 0.04} width={len - 12} height={r * 0.07} rx={3} fill={S.shade} opacity={0.7} />
       </g>
       <g transform={`translate(${x1} ${y1})`}>
         <circle r={r} fill={V.base} stroke={INK} strokeWidth={6} />
-        <circle r={r * 0.72} cx={-r * 0.12} cy={-r * 0.14} fill={V.key} opacity={0.55} />
-        <circle r={r * 0.22} cx={-r * 0.34} cy={-r * 0.38} fill="#FFE9DE" opacity={0.75} />
+        <circle r={r * 0.78} cx={r * 0.1} cy={r * 0.12} fill={V.shade} opacity={0.55} />
+        <circle r={r * 0.66} cx={-r * 0.14} cy={-r * 0.16} fill={V.key} opacity={0.6} />
+        <circle r={r * 0.22} cx={-r * 0.34} cy={-r * 0.38} fill="#FFE9DE" opacity={0.8} />
         {glint > 0.01 && <path d={`M ${r * 0.3} ${-r * 0.7} l 8 -22 l 8 22 l 22 8 l -22 8 l -8 22 l -8 -22 l -22 -8 Z`} fill="#FFF6E8" opacity={clamp01(glint)} />}
       </g>
     </g>
   );
 };
 
-/** the open dashed SIGNER hand outline (Unnamed): palm, four fingers and a thumb in local coords about 240 x 260. */
+/** the open dashed SIGNER hand outline (Unnamed): palm, four fingers and a thumb in local coords about 240 x 260.
+ *  hand-rig: not a human hand (the absence grammar, a dashed outline of the signer nobody named) */
 const HAND_OPEN = 'M 60 260 L 50 150 L 20 70 Q 14 50 32 46 Q 48 44 56 66 L 80 130 L 74 30 Q 74 10 94 10 Q 112 10 114 30 L 120 120 L 132 18 Q 134 0 154 2 Q 172 6 170 26 L 162 124 L 186 46 Q 192 28 210 32 Q 226 38 222 58 L 196 160 L 236 120 Q 252 106 264 120 Q 272 134 258 150 L 190 250 Z';
 const HAND_CLOSED = 'M 60 260 L 48 160 Q 40 110 70 96 Q 100 80 130 86 Q 170 80 200 96 Q 236 116 228 150 L 214 190 Q 226 210 210 232 L 190 260 Z';
-const SignerHand: React.FC<{f: number; x: number; y: number; s?: number; closed?: number}> = ({f, x, y, s = 1, closed = 0}) => (
-  <Unnamed d={closed > 0.5 ? HAND_CLOSED : HAND_OPEN} label="SIGNER" f={f} x={x} y={y} scale={s} color={INK} wide={270} tall={262} labelSize={24} />
+const SignerOutline: React.FC<{f: number; x: number; y: number; s?: number; closed?: number}> = ({f, x, y, s = 1, closed = 0}) => (
+  // hand-rig: not a human hand
+  <Unnamed d={closed > 0.5 ? HAND_CLOSED : HAND_OPEN} label="SIGNER" f={f} x={x} y={y} scale={s} color={INK} wide={270} tall={262} labelSize={24} strokeWidth={4} />
 );
 
 /** the mustard tag: the shelf LotTag with the blank SIGNED OFF BY line (sig). flip 0 = face, 0.5 = edge-on. */
@@ -113,72 +150,150 @@ const Chip: React.FC<{text: string; x: number; y: number; p?: number; dark?: boo
   if (p <= 0.01) return null;
   return (
     <g opacity={clamp01(p * 1.5)} transform={`translate(${x} ${y - 30 * (1 - clamp01(p))})`}>
-      <rect x={-w / 2} y={-22} width={w} height={44} rx={22} fill={dark ? 'none' : C.cream} stroke={dark ? C.sim : INK} strokeWidth={dark ? 2.2 : 2} />
+      {!dark && <rect x={-w / 2 + 4} y={-18} width={w} height={44} rx={22} fill="#000" opacity={0.22} />}
+      <rect x={-w / 2} y={-22} width={w} height={44} rx={22} fill={dark ? '#1F1C27' : C.cream} stroke={dark ? C.sim : INK} strokeWidth={dark ? 2.4 : 2} />
       <text x={0} y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={dark ? C.sim : INK}>{text}</text>
     </g>
   );
 };
 
-/** the glass world horizon: violet-grey paper-cut Chugach and spruce rows. */
-const Horizon: React.FC<{dy?: number}> = ({dy = 0}) => {
-  const ridge = 'M -40 640 L 120 470 L 220 540 L 360 380 L 470 500 L 600 350 L 720 480 L 860 400 L 1000 520 L 1120 450 L 1120 760 L -40 760 Z';
-  const spruce = Array.from({length: 14}, (_, i) => {
-    const x = -20 + i * 82, h = 120 + ((i * 37) % 60);
-    return `M ${x} 780 L ${x + 30} ${780 - h} L ${x + 60} 780 Z`;
-  }).join(' ');
+/** the glass world sky: faint stars and a slow aurora curtain over the Chugach (motion through every hold). */
+const GlassSky: React.FC<{f: number; dx?: number}> = ({f, dx = 0}) => {
+  const stars = Array.from({length: 34}, (_, i) => ({x: (i * 151) % 1080, y: 60 + ((i * 97) % 330), r: 1.5 + (i % 3)}));
+  const wave = (ph: number, y0: number, amp: number) => {
+    const pts = Array.from({length: 13}, (_, i) => {
+      const x = -60 + i * 100;
+      return `${x} ${y0 + amp * Math.sin(i * 0.8 + f / 13 + ph)}`;
+    });
+    return `M ${pts.join(' L ')} L 1140 ${y0 + 150} L -60 ${y0 + 150} Z`;
+  };
   return (
-    <g transform={`translate(0 ${dy})`}>
-      <path d={ridge} fill={C.hz2} stroke="#45405A" strokeWidth={3} />
-      <path d="M 300 420 L 360 380 L 410 430 M 560 380 L 600 350 L 650 395" stroke={C.snow} strokeWidth={8} fill="none" strokeLinecap="round" />
-      <path d={spruce} fill={C.hz1} stroke="#2E2A38" strokeWidth={2} />
-      <rect x={-40} y={778} width={1160} height={1200} fill={C.glass} />
+    <g transform={`translate(${dx * 0.3} 0)`}>
+      <defs>
+        <linearGradient id="ep1228aur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7DB35A" stopOpacity={0} />
+          <stop offset="0.45" stopColor="#7DB35A" stopOpacity={0.5} />
+          <stop offset="1" stopColor="#6C5A9A" stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      {stars.map((st, i) => <circle key={i} cx={st.x} cy={st.y} r={st.r} fill="#E9E6EE" opacity={0.25 + 0.35 * Math.abs(Math.sin(f / 17 + i))} />)}
+      <path d={wave(0, 150, 70)} fill="url(#ep1228aur)" />
+      <path d={wave(2.1, 220, 55)} fill="url(#ep1228aur)" opacity={0.75} />
     </g>
   );
 };
 
+/** the glass world horizon: violet-grey paper-cut Chugach and spruce rows, parallax by dx. */
+const Horizon: React.FC<{dy?: number; dx?: number}> = ({dy = 0, dx = 0}) => {
+  const ridge = 'M -140 640 L 120 470 L 220 540 L 360 380 L 470 500 L 600 350 L 720 480 L 860 400 L 1000 520 L 1220 450 L 1220 760 L -140 760 Z';
+  const spruce = Array.from({length: 18}, (_, i) => {
+    const x = -160 + i * 82, h = 120 + ((i * 37) % 60);
+    return `M ${x} 780 L ${x + 14} ${780 - h * 0.55} L ${x + 6} ${780 - h * 0.55} L ${x + 30} ${780 - h} L ${x + 54} ${780 - h * 0.55} L ${x + 46} ${780 - h * 0.55} L ${x + 60} 780 Z`;
+  }).join(' ');
+  return (
+    <g transform={`translate(0 ${dy})`}>
+      <g transform={`translate(${dx * 0.5} 0)`}>
+        <path d={ridge} fill={C.hz2} stroke="#45405A" strokeWidth={3} />
+        <path d="M 300 420 L 360 380 L 410 430 M 560 380 L 600 350 L 650 395 M 820 430 L 860 400 L 900 436" stroke={C.snow} strokeWidth={8} fill="none" strokeLinecap="round" />
+        <path d="M 360 380 L 400 560 M 600 350 L 640 560" stroke="#2A2633" strokeWidth={3} opacity={0.6} />
+      </g>
+      <g transform={`translate(${dx} 0)`}>
+        <path d={spruce} fill={C.hz1} stroke="#2E2A38" strokeWidth={2} />
+      </g>
+      <rect x={-40} y={778} width={1160} height={1200} fill={C.glass} />{/* caption-band-ok: the glass ground */}
+    </g>
+  );
+};
+
+/** the reflective glass floor under the caption band, so the 9:16 floor has a job. */
+const GlassFloor: React.FC<{y?: number; children?: React.ReactNode}> = ({y = 1250, children}) => (
+  <g>
+    <defs>
+      <linearGradient id="ep1228floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#2A2632" />
+        <stop offset="1" stopColor={C.glass} />
+      </linearGradient>
+    </defs>
+    <rect x={0} y={y} width={W} height={H - y} fill="url(#ep1228floor)" />
+    <path d={`M 0 ${y} H 1080`} stroke="#4A4458" strokeWidth={3} />
+    {Array.from({length: 7}, (_, i) => <path key={i} d={`M ${-200 + i * 220} ${H} L ${120 + i * 160} ${y}`} stroke="#3A3546" strokeWidth={2} opacity={0.5} />)}
+    {children && <g transform={`translate(0 ${2 * y}) scale(1 -1)`} opacity={0.22}>{children}</g>}
+  </g>
+);
+
 /** fern form-field pills along the path; ticks are pencil-dashed proposed steps that never go solid. */
 const FIELD_X = [150, 330, 510, 690, 870];
-const Fields: React.FC<{y: number; p?: number; ticks?: number}> = ({y, p = 1, ticks = 0}) => {
+const Fields: React.FC<{y: number; p?: number; ticks?: number; f?: number; flag?: number}> = ({y, p = 1, ticks = 0, f = 0, flag = 0}) => {
   const F = tones(C.fern);
   return (
     <g>
+      <path d={`M 90 ${y + 60} H 990`} stroke="#4A4458" strokeWidth={4} strokeDasharray="14 12" opacity={clamp01(p)} />
       {FIELD_X.map((x, i) => {
         const k = clamp01(p * 5 - i);
+        const glow = 0.5 + 0.5 * Math.sin(f / 14 + i * 0.9);
         return (
           <g key={i} opacity={k} transform={`translate(${x} ${y}) scale(${0.8 + 0.2 * k})`}>
-            <rect x={-74} y={-26} width={148} height={52} rx={26} fill={F.base} stroke={C.cream} strokeWidth={3} />
-            <rect x={-64} y={-20} width={128} height={14} rx={7} fill={F.key} opacity={0.6} />
-            {ticks > 0.01 && <path d="M -18 0 L -4 14 L 22 -14" stroke={C.cream} strokeWidth={4} strokeDasharray="6 6" fill="none" opacity={clamp01(ticks * 5 - i)} />}
+            <rect x={-74} y={-22} width={152} height={54} rx={27} fill="#000" opacity={0.35} />
+            <rect x={-76} y={-27} width={152} height={54} rx={27} fill={F.base} stroke={C.cream} strokeWidth={3} />
+            <rect x={-66} y={-21} width={132} height={14} rx={7} fill={F.key} opacity={0.4 + 0.3 * glow} />
+            <rect x={-52} y={6} width={70} height={7} rx={3.5} fill={F.shade} opacity={0.8} />
+            {ticks > 0.01 && <path d="M 28 0 L 40 12 L 62 -12" stroke={C.cream} strokeWidth={4} strokeDasharray="6 6" strokeDashoffset={-f * 0.6} fill="none" opacity={clamp01(ticks * 5 - i)} />}
           </g>
         );
       })}
+      {flag > 0.01 && (
+        <g transform={`translate(950 ${y - 10}) scale(${flag})`}>
+          <line x1={0} y1={0} x2={0} y2={-120} stroke={INK} strokeWidth={5} />
+          <path d={`M 0 -120 Q 30 ${-112 + 6 * Math.sin(f / 6)} 60 -104 Q 30 ${-96 + 6 * Math.sin(f / 6 + 1)} 0 -88 Z`} fill={C.cream} stroke={INK} strokeWidth={3} />
+        </g>
+      )}
     </g>
   );
 };
 
 const GlassEdge: React.FC = () => (
-  <rect x={14} y={14} width={1052} height={1892} rx={48} fill="none" stroke="#3A3546" strokeWidth={6} opacity={0.8} />
+  <g>
+    <rect x={14} y={14} width={1052} height={1892} rx={48} fill="none" stroke="#3A3546" strokeWidth={6} opacity={0.8} />{/* caption-band-ok: the glass edge */}
+    <rect x={22} y={22} width={1036} height={1876} rx={42} fill="none" stroke="#5A5470" strokeWidth={2} opacity={0.35} />{/* caption-band-ok: the glass edge */}
+  </g>
 );
+
+/** typewriter reveal: the first n characters of s at progress k. */
+const typed = (s: string, k: number) => s.slice(0, Math.round(s.length * clamp01(k)));
 
 // ================================================================== S1 the empty grip
 const S1: React.FC<SceneProps> = ({p}) => {
-  const {f} = p;
-  const cam = 1 + 0.04 * easeIO(f, 0, p.dur);
-  const spin = interpolate(f, [0, 30], [0.5, 0], {extrapolateRight: 'clamp'});
-  const pen = p.b(2);
-  const penY = interpolate(f, [pen, pen + 12, pen + 22, pen + 40], [600, 990, 985, 760], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  const {f, b} = p;
+  const cam = 1 + 0.07 * easeIO(f, 0, p.dur);
+  // hook interrupt: the lever slams up into frame and settles inside the first half second
+  const slam = interpolate(f, [0, 6, 10, 15], [-220, 16, -6, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
+  const spin = interpolate(f, [0, 10, 26, 44, 66], [0.5, 0.5, 0, 0.25, 0], {extrapolateRight: 'clamp'});
+  const pen = b(2);
+  const penY = interpolate(f, [pen - 8, pen + 6, pen + 14, pen + 34], [580, 1040, 1032, 820], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  const sway = Math.sin(f / 13) * 14 + (f >= pen ? Math.sin((f - pen) / 4) * 10 * Math.exp(-(f - pen) / 20) : 0);
+  const flick = 0.55 + 0.45 * Math.abs(Math.sin(f / 5));
   return (
     <AbsoluteFill style={{backgroundColor: C.void}}>
       <SVG>
+        <VoidGround f={f} />
         <g transform={`translate(540 960) scale(${cam}) translate(-540 -960)`}>
-          <Lever x0={380} y0={1560} x1={560} y1={760} r={80} pedestal={false} />
-          <SignTag f={f} x={560} y={830} flip={spin} />
-          <g opacity={0.6 + 0.4 * Math.abs(Math.sin(f / 4))}><SignerHand f={f} x={160} y={620} s={0.9} /></g>
-          {f >= pen && <ReviewPen x={720} y={penY} f={f} angle={28} uncap={1} />}
+          <ellipse cx={600 + sway * 2} cy={1330} rx={190} ry={26} fill="#5A4A30" opacity={0.16} />
+          <g transform={`translate(0 ${-slam})`}>
+            <Lever x0={360} y0={1760} x1={560} y1={820} r={88} pedestal={false} glint={ease(f, 8, 6) * (1 - ease(f, 20, 10))} />
+            <HeldProp f={f} px={560} py={890} w={300} h={260} kind="hang" seed={1} sheen={0}>
+              <SignTag f={f} x={560} y={890} flip={spin} swing={0.9} />
+            </HeldProp>
+          </g>
+          <g opacity={flick} transform={`translate(${-34 * Math.sin(f / 9)} ${26 * Math.sin(f / 11)})`}><SignerOutline f={f} x={150} y={700} s={0.95} /></g>
+          {f >= pen - 8 && <ReviewPen x={760} y={penY} f={f} angle={28} uncap={1} />}
         </g>
-        <text x={540} y={500} textAnchor="middle" fontFamily="Fraunces" fontWeight={800} fontSize={72} fill={INK}>OVERRIDE ASKED.</text>
-        <text x={540} y={590} textAnchor="middle" fontFamily="Fraunces" fontWeight={800} fontSize={72} fill={C.verm}>SIGNER NOT NAMED</text>
-        <Chip text="STATE RFI 02-107-26" x={540} y={1250} p={ease(f, 6)} />
+        <text x={540} y={536} textAnchor="middle" fontFamily="Fraunces" fontWeight={800} fontSize={74} fill={INK}
+          opacity={ease(f, 2, 8)}>OVERRIDE ASKED.</text>
+        <text x={540} y={628} textAnchor="middle" fontFamily="Fraunces" fontWeight={800} fontSize={74} fill={C.verm}
+          opacity={ease(f, 10, 8)}>SIGNER NOT NAMED</text>
+        <Chip text="STATE RFI 02-107-26" x={760} y={1250} p={ease(f, 14)} />
+        <ellipse cx={420 + 40 * Math.sin(f / 13)} cy={1720} rx={420} ry={60} fill="#5A4A30" opacity={0.12} />
+        <path d={`M 120 1700 Q 540 ${1650 + 20 * Math.sin(f / 15)} 980 1700`} stroke="#D8CDB6" strokeWidth={4} fill="none" />
       </SVG>
     </AbsoluteFill>
   );
@@ -187,41 +302,84 @@ const S1: React.FC<SceneProps> = ({p}) => {
 // ================================================================== S2 inside the app the state asked about
 const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const fieldsY = 1080;
+  const fieldsY = 1080, groundY = 1225;
+  const truck = -90 * easeIO(f, 0, p.dur);
   const toteIn = ease(f, b(6), 14);
-  const roll = easeIO(f, b(8) + 6, 120);
-  const toteX = lerp(170, 820, roll);
+  const squash = interpolate(f, [b(6), b(6) + 6, b(6) + 12, b(6) + 18], [0.7, 1.12, 0.96, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const roll = easeIO(f, b(8) + 6, Math.max(30, b(11) - b(8) - 6));
+  const toteX = lerp(200, 840, roll);
   const leverUp = ease(f, b(9), 22);
-  const bow = Math.sin(clamp01((f - b(12)) / 18) * Math.PI) * 14;
-  const consentDown = interpolate(f, [b(8), b(8) + 4, b(8) + 12], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const bow = Math.sin(clamp01((f - b(12)) / 18) * Math.PI);
+  const nod = Math.sin(clamp01((f - b(8)) / 10) * Math.PI);
+  const lookUp = easeIO(f, b(7) + 4, 10) * (1 - easeIO(f, b(8) + 4, 10));
+  const press = interpolate(f, [b(8), b(8) + 4, b(8) + 12], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const ring = clamp01((f - b(8)) / 24);
-  const plate = f >= b(12) ? ['HUMAN OVERSIGHT, OVERRIDE, CORRECTION'] : f >= b(11) ? ['HUMAN OVERSIGHT, OVERRIDE'] : ['HUMAN OVERSIGHT'];
+  const handK = interpolate(f, [b(8) - 12, b(8), b(8) + 16, b(8) + 30], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  const burst = clamp01((f - b(9) - 12) / 20);
+  // the hairline chip rides from the glass corner onto Tote's satchel on Tote's pop
+  const hop = easeIO(f, b(6) + 2, 14);
+  const chipX = Math.max(200, Math.min(700, lerp(250, toteX - 60, hop))), chipY = lerp(640, groundY - 330, hop) - 40 * Math.sin(hop * Math.PI);
+  const wordPlate = f >= b(12) ? ['HUMAN OVERSIGHT, OVERRIDE, CORRECTION'] : f >= b(11) ? ['HUMAN OVERSIGHT, OVERRIDE'] : ['HUMAN OVERSIGHT'];
+  const T = [b(3) + 6, b(5), b(7), b(10)];
+  const carry = ease(f, 0, 16);
+  const tote = (
+    <IdleFigure f={f} x={toteX} footY={groundY} h={350} seed={4} cues={[b(6), b(7), b(8), b(12)]} gain={1.4}>
+      <Tote x={toteX} y={groundY} scale={1.5} f={f} body={C.plum} emotion="eager" satchelSwing={0.3 + 0.7 * roll}
+        lean={-0.45 * lookUp + 0.4 * nod + 1.4 * bow + 0.15 * p.acc + 0.12 * Math.sin(f / 11) * (1 - roll)} roll={roll * 640} flap={ease(f, b(6) + 4, 10)}
+        armAngle={-30 + 38 * Math.sin(f / 8) - 40 * lookUp} grip={0.5 + 0.5 * Math.sin(f / 5)} />
+    </IdleFigure>
+  );
   return (
     <AbsoluteFill style={{backgroundColor: C.glass}}>
       <SVG>
-        <Horizon dy={-40 * easeIO(f, 0, p.dur)} />
-        <Fields y={fieldsY} p={ease(f, 0, 30)} ticks={ease(f, b(7), 30)} />
-        <g transform={`translate(860 340) scale(${1 - 0.12 * consentDown})`}>
-          <circle r={70} fill={tones(C.fern).base} stroke={C.cream} strokeWidth={4} />
-          <text y={9} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>CONSENT</text>
-          {ring > 0 && ring < 1 && <circle r={70 + ring * 160} fill="none" stroke={C.fern} strokeWidth={4} opacity={1 - ring} />}
+        <GlassSky f={f} dx={truck} />
+        <Horizon dy={-30 * easeIO(f, 0, p.dur)} dx={truck} />
+        <GlassFloor y={groundY}><Fields y={fieldsY} p={ease(f, 0, 30)} f={f} /></GlassFloor>
+        <Fields y={fieldsY} p={ease(f, 0, 30)} ticks={ease(f, b(7), 30)} f={f} />
+        <HeldTravel f={f} x={70} y={fieldsY - 40} w={940} h={110} mode="runner" period={1.4} seed={3}
+          path={[[90, fieldsY + 60], [990, fieldsY + 60]]} color="#BDF09A">
+          <rect x={70} y={fieldsY - 40} width={940} height={110} fill="none" />
+        </HeldTravel>
+        {carry < 1 && <circle cx={lerp(540, 540, carry)} cy={lerp(1400, 820, carry)} r={lerp(260, 100, carry)} fill={C.verm} stroke={INK} strokeWidth={6} opacity={1 - carry} />}
+        {[0, 1].map((k) => {
+          const ph = ((f + k * 30) % 60) / 60;
+          return f < b(8) ? <circle key={k} cx={540} cy={820} r={100 + ph * 220} fill="none" stroke={C.fern} strokeWidth={6} opacity={0.75 * (1 - ph)} /> : null;
+        })}
+        <g transform={`translate(540 820) scale(${(1 - 0.1 * press) * lerp(1.6, 1, carry)})`} opacity={carry}>
+          <circle r={104} fill="#000" opacity={0.35} cy={10} />
+          <circle r={100} fill={tones(C.fern).base} stroke={C.cream} strokeWidth={5} />
+          <circle r={80} cx={-12} cy={-14} fill={tones(C.fern).key} opacity={0.35} />
+          <text y={10} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK}>CONSENT</text>
+          {ring > 0 && ring < 1 && <circle r={100 + ring * 260} fill="none" stroke={C.fern} strokeWidth={5} opacity={1 - ring} />}
+          <circle r={100 + 8 * Math.sin(f / 10)} fill="none" stroke={C.fern} strokeWidth={2} opacity={0.35} />
         </g>
-        {f >= b(8) - 10 && f < b(8) + 20 && (
-          <g transform={`translate(${1000 - 60 * ease(f, b(8) - 10, 10)} ${180 + 100 * ease(f, b(8) - 10, 10)}) rotate(-35)`}>
-            <rect x={-34} y={-200} width={68} height={240} rx={34} fill="#D9B79A" stroke={INK} strokeWidth={5} />
+        {f >= b(9) && (
+          <g>
+            <Lever x0={300} y0={1180 + 420 * (1 - leverUp)} x1={300} y1={720 + 420 * (1 - leverUp)} r={60}
+              glint={ease(f, b(11), 10) * (1 - ease(f, b(11) + 20, 10))} />
+            {burst > 0 && burst < 1 && Array.from({length: 9}, (_, i) => {
+              const a = -Math.PI * (0.1 + 0.8 * (i / 8));
+              return <path key={i} d="M 0 -8 L 7 6 L -7 6 Z" fill={C.kraft} stroke={INK} strokeWidth={2}
+                transform={`translate(${300 + Math.cos(a) * 150 * burst} ${1150 + Math.sin(a) * 120 * burst + 80 * burst * burst}) rotate(${i * 40 + f * 8})`} opacity={1 - burst} />;
+            })}
           </g>
         )}
-        {f >= b(9) && <Lever x0={300} y0={1300 + 400 * (1 - leverUp)} x1={300} y1={760 + 400 * (1 - leverUp)} r={56} glint={ease(f, b(11), 10) * (1 - ease(f, b(11) + 20, 10))} />}
         {toteIn > 0.01 && (
-          <g opacity={toteIn}>
-            <Tote x={toteX} y={fieldsY - 40 + 60 * (1 - toteIn)} scale={1.1} f={f} lean={bow} roll={roll * 40} emotion="eager" satchelSwing={0.5} />
+          <g opacity={toteIn} transform={`translate(${toteX} ${groundY}) scale(1 ${squash}) translate(${-toteX} ${-groundY})`}>
+            <g transform={`translate(0 ${2 * groundY}) scale(1 -1)`} opacity={0.16}>{tote}</g>
+            {tote}
           </g>
         )}
-        <Chip text="ASKED ABOUT, NOT BUILT" x={300} y={250} p={ease(f, b(4))} dark />
-        <Plate lines={['STATE RFI 02-107-26 · NOVEMBER 25TH, 2025']} y={470} size={32} p={ease(f, b(3) + 6)} />
-        {f >= b(5) && f < b(7) && <Plate lines={['THE MYALASKA APP']} y={560} size={40} p={ease(f, b(5))} />}
-        {f >= b(7) && f < b(10) && <Plate lines={['MULTI-STEP TRANSACTIONS', 'ON YOUR BEHALF · STATE RFI']} y={1220} size={34} p={ease(f, b(7))} />}
-        {f >= b(10) && <Plate lines={plate} y={1220} size={32} p={ease(f, b(10))} />}
+        {handK > 0.01 && (
+          <g transform={`translate(${220 * (1 - handK)} ${-220 * (1 - handK)})`}>
+            <Hand f={f} x={548} y={806} s={1.4} grip="point" angle={-38} cues={[b(8)]} strength={0.5} skin="#C98E6A" sleeve="#4B5563" arm={240} />
+          </g>
+        )}
+        <Chip text="ASKED ABOUT, NOT BUILT" x={chipX} y={chipY} p={ease(f, b(4))} dark />
+        <Plate text="STATE RFI 02-107-26 · NOVEMBER 25TH, 2025" lines={['STATE RFI 02-107-26 · NOVEMBER 25TH, 2025']} y={500} size={32} p={plateSeq(f, T, 0)} />
+        <Plate text="THE MYALASKA APP" lines={['THE MYALASKA APP']} y={500} size={40} p={plateSeq(f, T, 1)} />
+        <Plate text="MULTI-STEP TRANSACTIONS ON YOUR BEHALF · STATE RFI" lines={['MULTI-STEP TRANSACTIONS', 'ON YOUR BEHALF · STATE RFI']} y={500} size={34} p={plateSeq(f, T, 2)} />
+        <Plate text="HUMAN OVERSIGHT, OVERRIDE, CORRECTION" lines={wordPlate} y={500} size={32} p={plateSeq(f, T, 3)} />
         <GlassEdge />
       </SVG>
     </AbsoluteFill>
@@ -231,22 +389,64 @@ const S2: React.FC<SceneProps> = ({p}) => {
 // ================================================================== S3 lever and name
 const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const knock = ease(f, 0, 10);
-  const pull = interpolate(f, [b(13) + 20, b(13) + 28, b(13) + 44], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const turn = interpolate(f, [b(14), b(14) + 8, b(14) + 20], [0.5, 0.42, 0.5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const knock = interpolate(f, [0, 5, 9, 14], [1.08, 0.97, 1.01, 1], {extrapolateRight: 'clamp'});
+  const pull = interpolate(f, [b(13) + 18, b(13) + 26, b(13) + 34, b(13) + 48], [0, 1, -0.25, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const turn = interpolate(f, [b(14), b(14) + 9, b(14) + 22], [0.5, 0.36, 0.5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const G = tones(C.graphite);
+  const card = (x: number) => (
+    <g>
+      <rect x={x + 10} y={494} width={440} height={820} rx={10} fill="#000" opacity={0.35} />
+      <rect x={x} y={480} width={440} height={820} rx={10} fill={C.cream} stroke={INK} strokeWidth={4} />
+      <path d={`M ${x + 30} 1180 H ${x + 410}`} stroke="#CDBFA4" strokeWidth={3} />
+      {[[x + 26, 506], [x + 414, 506]].map(([cx, cy], i) => (
+        <g key={i}><circle cx={cx + 2} cy={cy + 3} r={9} fill="#000" opacity={0.3} /><circle cx={cx} cy={cy} r={9} fill={C.mustard} stroke={INK} strokeWidth={3} /></g>
+      ))}
+    </g>
+  );
+  const labA = 'A LEVER', labB = 'A NAME';
   return (
     <AbsoluteFill style={{backgroundColor: C.graphite}}>
       <SVG>
-        {[[60, 'A LEVER', b(13) + 10], [560, 'A NAME', b(14)]].map(([x, lab, at], i) => (
-          <g key={i} transform={`translate(${x as number} ${420 - 30 * (1 - knock)})`} opacity={knock}>
-            <rect x={8} y={12} width={460} height={900} rx={10} fill="#000" opacity={0.3} />
-            <rect width={460} height={900} rx={10} fill={C.cream} stroke={INK} strokeWidth={4} />
-            <text x={230} y={850} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={44} fill={INK}
-              opacity={ease(f, at as number, 10)}>{lab as string}</text>
-          </g>
-        ))}
-        <Lever x0={290} y0={1160 - 60} x1={290 - 30 * pull} y1={560 + 40 * pull} r={60} />
-        <SignTag f={f} x={790} y={420} flip={turn} len={180} swing={0.2} />
+        <defs>
+          <pattern id="ep1228grid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 H 0 V 60" fill="none" stroke={G.key} strokeWidth={1} opacity={0.18} />
+          </pattern>
+        </defs>
+        <HeldTravel f={f} x={0} y={0} w={W} h={1560} mode="sweep" period={2.6} seed={2}>
+          <rect width={W} height={1560} fill={C.graphite} />
+          <rect width={W} height={1560} fill="url(#ep1228grid)" />
+        </HeldTravel>
+        <g transform={`translate(540 890) scale(${knock}) translate(-540 -890)`}>
+          {card(70)}
+          {card(570)}
+          <HeldProp f={f} px={290} py={1190} w={300} h={640} kind="rest" seed={3} sheen={0}>
+            <g transform={`rotate(${-14 * pull} 290 1100)`}>
+              <Lever x0={290} y0={1100} x1={290} y1={610} r={76} glint={ease(f, b(13) + 34, 6) * (1 - ease(f, b(13) + 44, 8))} />
+            </g>
+          </HeldProp>
+          <path d="M 790 480 L 790 0" stroke={INK} strokeWidth={4} opacity={0.8} />
+          <HeldProp f={f} px={790} py={560} w={400} h={360} kind="hang" seed={6} sheen={0}>
+            <SignTag f={f} x={790} y={480} s={2.6} flip={turn} len={110} swing={0.25} />
+          </HeldProp>
+          <text x={290} y={1250} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={46} fill={INK}>{typed(labA, ease(f, b(13) + 6, 14))}</text>
+          <text x={790} y={1250} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={46} fill={INK}>{typed(labB, ease(f, b(14), 12))}</text>
+        </g>
+        <rect x={0} y={1560} width={W} height={60} fill={tones(C.walnut).base} stroke={INK} strokeWidth={4} />
+        <rect x={0} y={1560} width={W} height={12} fill={tones(C.walnut).key} opacity={0.5} />
+        <rect x={0} y={1620} width={W} height={300} fill="#1F1922" />
+        <rect x={60} y={1660} width={960} height={220} rx={10} fill={tones(C.walnut).shade} stroke={INK} strokeWidth={4} />
+        <rect x={80} y={1676} width={920} height={20} rx={6} fill={tones(C.walnut).key} opacity={0.35} />
+        <rect x={470} y={1750} width={140} height={34} rx={17} fill={C.mustard} stroke={INK} strokeWidth={4} />
+        <g transform={`translate(${200 + 6 * Math.sin(f / 7)} 1548)`}>
+          <ellipse cx={150} cy={14} rx={170} ry={8} fill="#000" opacity={0.35} />
+          <rect x={0} y={-14} width={300} height={24} rx={12} fill={C.mustard} stroke={INK} strokeWidth={4} />
+          <path d="M 300 -14 L 346 -2 L 300 10 Z" fill="#E7C9A0" stroke={INK} strokeWidth={3} />
+        </g>
+        <g transform="translate(760 1530)">
+          <ellipse cx={60} cy={30} rx={80} ry={8} fill="#000" opacity={0.35} />
+          <rect x={0} y={0} width={120} height={30} rx={4} fill={C.snow} stroke={INK} strokeWidth={4} />
+          <rect x={0} y={0} width={40} height={30} rx={4} fill={C.sim} stroke={INK} strokeWidth={4} />
+        </g>
       </SVG>
     </AbsoluteFill>
   );
@@ -255,26 +455,36 @@ const S3: React.FC<SceneProps> = ({p}) => {
 // ================================================================== S4 the glance (signature)
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
+  const groundY = 1225;
   const rise = easeIO(f, b(16) - 39, 39);
-  const camY = lerp(0, 260, rise), camX = lerp(0, 120, rise);
+  const camY = lerp(0, 150, rise), camX = lerp(0, 90, rise);
   const flip = interpolate(f, [b(16), b(16) + 10], [0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const pen = b(17);
-  const penY = interpolate(f, [pen, pen + 10, pen + 18, pen + 34], [700, 1140, 1130, 900], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const penY = interpolate(f, [pen - 6, pen + 6, pen + 14, pen + 22, pen + 34], [520, 900, 892, 905, 700], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const shrug = Math.sin(clamp01((f - pen - 14) / 10) * Math.PI) * 14;
   const brk = ease(f, b(18), 24);
+  const glance = easeIO(f, 2, 10);
   return (
     <AbsoluteFill style={{backgroundColor: C.glass}}>
       <SVG>
         <g transform={`translate(${camX} ${camY})`}>
+          <GlassSky f={f} />
           <Horizon dy={-60} />
-          <Fields y={1200} ticks={1} />
-          <Lever x0={620} y0={1560} x1={360} y1={720} r={70} />
-          <SignTag f={f} x={360} y={790} flip={flip} len={80} />
-          {f >= pen && <ReviewPen x={420} y={penY} f={f} angle={24} uncap={1} />}
-          <g transform="translate(0 0)"><Tote x={820} y={1160} scale={1.1} f={f} facing={-1} emotion="puzzled" /></g>
-          {brk > 0 && <Unnamed d={`M 60 0 L ${60 + 900 * brk} 0 L ${60 + 900 * brk} 90 L 60 90 Z`} label="WHICH TRANSACTIONS" f={f} x={20} y={1150} color={C.cream} wide={960} tall={90} />}
+          <GlassFloor y={groundY}><Fields y={1080} f={f} flag={1} /></GlassFloor>
+          <Fields y={1080} ticks={1} f={f} flag={1} />
+          <Lever x0={640} y0={1180} x1={380} y1={680} r={70} glint={ease(f, b(16), 6) * (1 - ease(f, b(16) + 16, 8))} />
+          <HeldProp f={f} px={380} py={750} w={300} h={240} kind="hang" seed={8} sheen={0}>
+            <SignTag f={f} x={380} y={750} flip={flip} len={60} s={1.7} />
+          </HeldProp>
+          {f >= pen - 6 && <g transform={`rotate(${shrug} 470 ${penY})`}><ReviewPen x={470} y={penY} f={f} angle={24} uncap={1} /></g>}
+          <IdleFigure f={f} x={860} footY={groundY} h={350} seed={9} cues={[b(15), b(16), b(18)]} gain={1.4}>
+            <Tote x={860} y={groundY} scale={1.5} f={f} body={C.plum} emotion="puzzled" look={-glance} lean={-0.3 * glance + 0.1 * p.acc}
+              antennaDroop={0.7 * glance} armAngle={-10} grip={0.2} />
+          </IdleFigure>
+          {brk > 0 && <Unnamed d={`M 0 0 L ${960 * brk} 0 L ${960 * brk} 120 L 0 120 Z`} label="WHICH TRANSACTIONS" f={f} x={60} y={1020} color={C.cream} wide={960} tall={120} />}
         </g>
-        {f >= b(16) && <Plate lines={['WHO SIGNS OFF? NOT SAID', 'PER THE STATE RFI']} y={500} size={38} p={ease(f, b(16))} />}
-        {f >= b(18) && <Plate lines={['WHICH TRANSACTIONS? NOT SAID']} y={640} size={38} p={ease(f, b(18))} />}
+        <Plate text="WHO SIGNS OFF? NOT SAID · PER THE STATE RFI" lines={['WHO SIGNS OFF? NOT SAID', 'PER THE STATE RFI']} y={500} size={38} p={f >= b(16) ? ease(f, b(16)) : 0} />
+        <Plate text="WHICH TRANSACTIONS? NOT SAID" lines={['WHICH TRANSACTIONS? NOT SAID']} y={640} size={38} p={f >= b(18) ? ease(f, b(18)) : 0} />
         <GlassEdge />
       </SVG>
     </AbsoluteFill>
@@ -284,30 +494,80 @@ const S4: React.FC<SceneProps> = ({p}) => {
 // ================================================================== S5 it's a model on a request
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const pull = 1.25 - 0.25 * easeIO(f, 4, 18);
+  const pull = 1.3 - 0.3 * easeIO(f, 3, 18);
   const tagFlip = interpolate(f, [b(20), b(20) + 16], [0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const amend = ease(f, b(21), 12);
+  const amend = interpolate(f, [b(21), b(21) + 8, b(21) + 12, b(21) + 16], [0, 1.04, 0.98, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const glint = ease(f, p.dur - 12, 6);
+  const Wd = tones(C.walnut);
+  const hx = lerp(150, 520, (Math.sin(f / 16) + 1) / 2);
   return (
     <AbsoluteFill style={{backgroundColor: C.walnut}}>
       <SVG>
-        <g transform={`translate(540 860) scale(${pull}) translate(-540 -860)`}>
-          <rect x={92} y={534} width={560} height={600} fill="#000" opacity={0.3} />
-          <rect x={80} y={520} width={560} height={600} fill={C.cream} stroke={INK} strokeWidth={3} />
-          <text x={110} y={570} fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK}>RFI 02-107-26</text>
-          <Simulated d="M 140 760 L 230 680 L 300 720 L 380 650 L 460 710 L 560 660 L 600 760 M 160 900 L 580 900 M 230 900 L 230 760 M 470 880 Q 470 840 500 840 Q 530 840 530 880 Z"
-            fidelity={0.7} f={f} color={C.sim} />
-          <path d="M 170 1060 L 570 1060" stroke={INK} strokeWidth={4} />
-          <text x={170} y={1046} fontFamily={MONO} fontWeight={800} fontSize={18} fill={INK}>SIGNED OFF BY</text>
-          <rect x={690} y={520} width={350} height={720} rx={8} fill={C.cork} stroke={INK} strokeWidth={4} />
-          <rect x={720} y={570} width={290} height={200} fill={C.cream} stroke={INK} strokeWidth={3} />
-          <text x={865} y={680} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>RFI</text>
-          <g opacity={amend} transform={`translate(${300 * (1 - amend)} 0)`}>
-            <rect x={720} y={790} width={290} height={200} fill={C.cream} stroke={INK} strokeWidth={3} />
-            <text x={865} y={900} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>AMENDMENT 1</text>
+        <g transform={`translate(360 880) scale(${pull}) translate(-360 -880)`}>
+          <HeldTravel f={f} x={-40} y={0} w={1160} h={1920} mode="shadow" period={3.2} seed={7}>
+          <g>
+          {Array.from({length: 26}, (_, i) => (
+            <path key={i} d={`M -40 ${i * 78 + 10} C 300 ${i * 78 + 30 * Math.sin(i)} 700 ${i * 78 - 24 * Math.cos(i)} 1120 ${i * 78 + 14}`}
+              stroke={i % 3 ? Wd.shade : Wd.key} strokeWidth={i % 4 ? 3 : 6} fill="none" opacity={0.45} />
+          ))}
           </g>
+          </HeldTravel>
+          <ellipse cx={360 + 260 * Math.sin(f / 22)} cy={860 + 120 * Math.cos(f / 27)} rx={460} ry={380} fill="#FFD9A0" opacity={0.22} />
+          <HeldProp f={f} px={350} py={1160} w={560} h={580} kind="rest" seed={11} sheen={0}>
+            <g>
+              <rect x={84} y={596} width={560} height={580} fill="#000" opacity={0.35} />
+              <rect x={70} y={580} width={560} height={580} fill={C.cream} stroke={INK} strokeWidth={3} />
+              <text x={100} y={628} fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>RFI 02-107-26</text>
+              <path d="M 100 646 H 330" stroke={INK} strokeWidth={2} />
+              <Simulated d="M 100 820 L 180 740 L 250 790 L 330 700 L 410 770 L 490 710 L 600 820 M 110 830 L 130 790 L 150 830 M 160 830 L 180 780 L 200 830 M 520 830 L 540 790 L 560 830 M 130 930 H 590 M 150 900 h 60 v 30 h -60 Z M 250 900 h 60 v 30 h -60 Z M 350 900 h 60 v 30 h -60 Z M 450 900 h 60 v 30 h -60 Z M 220 990 L 270 880 M 258 880 a 12 12 0 1 0 24 0 a 12 12 0 1 0 -24 0"
+                fidelity={0.7} f={f} color={C.sim} strokeWidth={2.6} />
+              <Simulated d={`M ${hx - 28} 990 h 56 v -40 h -56 Z M ${hx - 24} 994 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 M ${hx + 8} 994 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0`}
+                fidelity={0.7} f={f} color={C.sim} strokeWidth={2.6} />
+              <path d="M 170 1060 L 570 1060" stroke={INK} strokeWidth={5} />
+              <path d="M 170 1060 L 570 1060" stroke="#FFF6E8" strokeWidth={3} opacity={glint * (0.5 + 0.5 * Math.sin(f / 2))} />
+              <text x={170} y={1044} fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>SIGNED OFF BY</text>
+            </g>
+          </HeldProp>
+          <rect x={676} y={590} width={360} height={620} rx={8} fill="#000" opacity={0.35} />
+          <rect x={666} y={580} width={360} height={620} rx={8} fill={tones(C.cork).base} stroke={INK} strokeWidth={4} />
+          {Array.from({length: 40}, (_, i) => <circle key={i} cx={680 + ((i * 89) % 330)} cy={600 + ((i * 53) % 580)} r={2.5} fill={tones(C.cork).shade} opacity={0.7} />)}
+          <rect x={700} y={612} width={292} height={190} fill={C.cream} stroke={INK} strokeWidth={3} />
+          <text x={846} y={700} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>RFI</text>
+          <path d="M 730 730 H 962 M 730 756 H 930" stroke="#CDBFA4" strokeWidth={4} />
+          <circle cx={846} cy={624} r={8} fill={C.verm} stroke={INK} strokeWidth={2.5} />
+          {f >= b(21) && (
+            <g transform={`translate(${280 * (1 - clamp01(amend))} 0) translate(846 920) scale(${amend}) translate(-846 -920)`}>
+              <rect x={706} y={834} width={292} height={190} fill="#000" opacity={0.3} />
+              <rect x={700} y={826} width={292} height={190} fill={C.cream} stroke={INK} strokeWidth={3} />
+              <text x={846} y={914} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>AMENDMENT 1</text>
+              <path d="M 730 944 H 962 M 730 970 H 900" stroke="#CDBFA4" strokeWidth={4} />
+              <circle cx={846} cy={838} r={8} fill={C.verm} stroke={INK} strokeWidth={2.5} />
+            </g>
+          )}
+          <circle cx={846} cy={1060} r={7} fill={C.mustard} stroke={INK} strokeWidth={2.5} />
+          {f >= b(20) - 10 && (
+            <HeldProp f={f} px={846} py={1060} w={260} h={120} kind="hang" seed={12} sheen={0}>
+              <LotTag f={f} x={846} y={1060} s={1.05} rows={['NO OBLIGATION', 'TO BUY']} flip={tagFlip} len={18} swing={0.4} seed={5} />
+            </HeldProp>
+          )}
+          <g transform="rotate(-8 520 1660)">
+            <ellipse cx={530} cy={1676} rx={300} ry={18} fill="#000" opacity={0.3} />
+            <rect x={240} y={1640} width={560} height={28} rx={14} fill={C.mustard} stroke={INK} strokeWidth={4} />
+            <path d="M 800 1640 L 860 1654 L 800 1668 Z" fill="#E7C9A0" stroke={INK} strokeWidth={3} />
+            <rect x={240} y={1646} width={560} height={6} fill="#F2CF7A" opacity={0.7} />
+          </g>
+          <g transform="translate(860 1700)">
+            <ellipse cx={14} cy={18} rx={120} ry={112} fill="#000" opacity={0.3} />
+            <rect x={80} y={-26} width={70} height={52} rx={22} fill="none" stroke={INK} strokeWidth={16} />
+            <rect x={80} y={-26} width={70} height={52} rx={22} fill="none" stroke={C.cream} strokeWidth={9} />
+            <circle r={104} fill={C.cream} stroke={INK} strokeWidth={5} />
+            <circle r={84} fill="#5B3A22" stroke={INK} strokeWidth={3} />
+            <ellipse cx={-24 + 10 * Math.sin(f / 20)} cy={-26} rx={30} ry={12} fill="#8A5E3C" opacity={0.6} />
+            {[0, 1, 2].map((k) => <path key={k} d={`M ${-30 + k * 30} ${-110 - ((f * 1.6 + k * 30) % 90)} q 14 -20 0 -40`} stroke="#FFFFFF" strokeWidth={5} fill="none" opacity={0.35 * (1 - ((f * 1.6 + k * 30) % 90) / 90)} />)}
+          </g>
+          <rect x={60} y={1380} width={480} height={160} rx={6} fill={C.kraft} stroke={INK} strokeWidth={4} transform="rotate(4 300 1460)" />{/* caption-band-ok: a folder on the desk under the caption card */}
         </g>
-        {f >= b(20) - 10 && <LotTag f={f} x={360} y={1130} s={1.2} rows={['NO OBLIGATION', 'TO BUY']} flip={tagFlip} len={50} swing={0.4} seed={5} />}
-        {f >= b(21) && <Plate lines={['NOTICE PAGE LISTS NO BID OR AWARD', 'PER STATE PUBLIC NOTICES']} y={490} size={32} p={ease(f, b(21))} />}
+        <Plate text="NOTICE PAGE LISTS NO BID OR AWARD · PER STATE PUBLIC NOTICES" lines={['NOTICE PAGE LISTS NO BID OR AWARD', 'PER STATE PUBLIC NOTICES']} y={500} size={32} p={f >= b(21) ? ease(f, b(21)) : 0} />
       </SVG>
     </AbsoluteFill>
   );
@@ -316,32 +576,64 @@ const S5: React.FC<SceneProps> = ({p}) => {
 // ================================================================== S6 the name line (button)
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const rise = easeIO(f, b(25), 66);
-  const camY = lerp(0, 380, rise), sc = lerp(1, 0.7, rise);
-  const card = ease(f, b(22), 12);
-  const handIn = ease(f, b(24), 24);
-  const reach = Math.sin(clamp01((f - b(26)) / 30) * Math.PI) * 40;
-  const close = f >= b(27) ? 1 : 0;
-  const notch = interpolate(f, [b(26), b(26) + 4, b(26) + 14], [0, 12, 8], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const handX = lerp(150, 390, rise) + reach, handY = lerp(760, 200 + 380 * 0, rise);
+  const end = p.end ?? p.dur;
+  const rise = easeIO(f, b(27), 60);
+  const camY = lerp(-300, 340, rise);
+  const card = interpolate(f, [b(22), b(22) + 8, b(22) + 12, b(22) + 16], [0, 1.05, 0.98, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const clip = ease(f, b(26), 10);
+  const handIn = ease(f, b(23), 24);
+  const reach = Math.sin(clamp01((f - b(24)) / 30) * Math.PI) * 50;
+  const close = f >= b(25) ? 1 : 0;
+  const notch = interpolate(f, [b(24), b(24) + 4, b(24) + 14], [0, 14, 9], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const gx = 440, gy = 330 + notch;
+  // authoring keys (Ep1228Ids): 26 clip, 23 hand drifts in, 27 rise, 24 detent notch, 25 hand closes
+  // the dashed hand drifts down beside the card, then rides the rise up to the grip and closes on it
+  const hxW = lerp(lerp(790, 750, handIn), gx - 85, rise) - reach * (1 - close) * 0.4;
+  const hyW = lerp(lerp(780, 880, handIn), gy - 100, rise);
+  const tail = Math.max(0, f - end);
+  const TS6 = [b(26), b(25)];
   return (
     <AbsoluteFill style={{backgroundColor: C.void}}>
       <SVG>
-        <g transform={`translate(540 960) scale(${sc}) translate(-540 ${-960 + camY})`}>
-          <Lever x0={380} y0={1560 - 380} x1={560} y1={360 + notch} r={80} pedestal={false} />
-          <SignTag f={f} x={560} y={430 + notch} len={220} s={2} />
-          <g opacity={card} transform={`translate(0 ${-40 * (1 - card)})`}>
-            <rect x={760} y={700} width={300} height={300} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
-            <rect x={760} y={700} width={300} height={14} fill={C.mustard} />
-            <text x={910} y={760} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>OPINION</text>
-            {f >= b(23) && ['"A NAMED', 'HUMAN BEING', 'WHO APPROVED IT"'].map((l, i) => (
-              <text key={i} x={910} y={830 + i * 48} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK} opacity={ease(f, b(23) + i * 6, 8)}>{l}</text>
-            ))}
-          </g>
+        <VoidGround f={f} warm={rise} />
+        <g transform={`translate(0 ${camY + tail * 0.4})`}>
+          <Lever x0={280} y0={1830} x1={gx} y1={gy} r={84} pedestal glint={ease(f, b(24), 6) * (1 - ease(f, b(24) + 18, 10))} />
+          <HeldProp f={f} px={gx} py={gy + 60} w={480} h={760} kind="hang" seed={13} sheen={0}>
+            <g transform={`rotate(${f >= b(25) ? 9 * Math.sin((f - b(25)) / 6) * Math.exp(-(f - b(25)) / 120) : 0} ${gx} ${gy + 60})`}>
+              <SignTag f={f} x={gx} y={gy + 60} len={385} s={2.1} swing={0.5} />
+            </g>
+          </HeldProp>
+          {card > 0.01 && (
+            <HeldProp f={f} px={860} py={1150} w={300} h={300} kind="hang" seed={14} sheen={0}>
+              <g transform={`translate(40 390) translate(860 ${900 - 60 * (1 - clamp01(card))}) scale(${card}) translate(-860 -900)`}>
+                <path d={`M 860 ${760 - 120 * clip} L 860 760`} stroke={INK} strokeWidth={3} />
+                <rect x={718} y={768} width={300} height={300} rx={6} fill="#000" opacity={0.25} />
+                <rect x={710} y={760} width={300} height={300} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
+                <rect x={710} y={760} width={300} height={16} fill={C.mustard} />
+                <rect x={846} y={746} width={28} height={30} rx={4} fill="#9AA0A8" stroke={INK} strokeWidth={3} opacity={clip} />
+                <text x={860} y={824} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>OPINION</text>
+                {['"A NAMED', 'HUMAN BEING', 'WHO APPROVED IT"'].map((l, i) => (
+                  <text key={i} x={860} y={892 + i * 48} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={27} fill={INK}>{typed(l, ease(f, b(26) + i * 7, 9))}</text>
+                ))}
+              </g>
+            </HeldProp>
+          )}
+          <HeldTravel f={f} x={gx - 100} y={gy - 100} w={200} h={200} mode="sweep" period={1.6} seed={15}>
+            <circle cx={gx} cy={gy} r={84} fill={C.verm} opacity={0.01} />
+          </HeldTravel>
+          <HeldTravel f={f} x={gx - 30} y={gy + 40} w={260} h={860} mode="runner" period={1.1} seed={16} color="#FFF3D6"
+            path={[[gx, gy + 60], [gx + 120, gy + 60 + 385 * 2.1 * 0.98]]}>
+            <rect x={gx - 30} y={gy + 40} width={260} height={860} fill="none" />
+          </HeldTravel>
+          {f >= b(25) && [0, 1, 2].map((k) => {
+            // the chime on the close: soft rings travel out from the grip and keep the held close alive to the last frame
+            const ph = ((f - b(25) + k * 18) % 54) / 54;
+            return <circle key={k} cx={gx} cy={gy} r={96 + ph * 420} fill="none" stroke={C.verm} strokeWidth={9} opacity={0.6 * (1 - ph)} />;
+          })}
+          {handIn > 0.01 && <g opacity={handIn}><SignerOutline f={f} x={hxW} y={hyW - 160 * (1 - handIn)} s={0.95} closed={close} /></g>}
         </g>
-        {handIn > 0.01 && <g opacity={handIn}><SignerHand f={f} x={handX} y={handY - 200 * (1 - handIn)} s={0.8} closed={close} /></g>}
-        {f >= b(23) && rise < 0.3 && <Plate lines={['GLEB TSIPURSKY, OPINION', 'ALASKA WATCHMAN · DECEMBER 28TH']} y={1230} size={30} tone="ink" p={ease(f, b(23))} />}
-        {f >= b(27) && <Plate lines={['NOT SAID · PER THE STATE RFI']} y={1230} size={38} tone="ink" p={ease(f, b(27))} />}
+        <Plate claim="ma-19" lines={['GLEB TSIPURSKY, OPINION', 'ALASKA WATCHMAN · DECEMBER 28TH']} y={1240} size={30} tone="ink" p={plateSeq(f, TS6, 0)} />
+        <Plate text="NOT SAID · PER THE STATE RFI" lines={['NOT SAID · PER THE STATE RFI']} y={1240} size={38} tone="ink" p={plateSeq(f, TS6, 1)} />
       </SVG>
     </AbsoluteFill>
   );
