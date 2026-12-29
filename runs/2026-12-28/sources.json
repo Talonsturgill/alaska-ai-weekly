@@ -1,0 +1,104 @@
+{
+ "run_date": "2026-12-28",
+ "title": "Override Asked. Signer Not Named.",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "State of Alaska RFI 02-107-26, agentic AI modules in the myAlaska app (issued November 25th, 2025)",
+   "outlet": "State of Alaska Online Public Notices",
+   "credit": "STATE RFI 02-107-26",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+   "claims": [
+    "ma-01",
+    "ma-02",
+    "ma-03",
+    "ma-04",
+    "ma-05",
+    "ma-06",
+    "ma-07",
+    "ma-08",
+    "ma-09",
+    "ma-10",
+    "ma-11",
+    "ma-12",
+    "ma-13",
+    "ma-14",
+    "ma-16",
+    "ma-17",
+    "ma-22",
+    "ma-26",
+    "ma-27"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "RFI 02-107-26 Amendment 1 (December 4th, 2025)",
+   "outlet": "State of Alaska Online Public Notices",
+   "credit": "RFI AMENDMENT 1",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158591",
+   "claims": [
+    "ma-09",
+    "ma-23",
+    "ma-24",
+    "ma-25"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "RFI 02-107-26 public notice page",
+   "outlet": "State of Alaska Online Public Notices",
+   "credit": "STATE PUBLIC NOTICES",
+   "url": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=221842",
+   "also": [
+    "https://aws.state.ak.us/OnlinePublicNotices/Notices/Search.aspx?keywords=myAlaska"
+   ],
+   "claims": [
+    "ma-11",
+    "ma-12",
+    "ma-13",
+    "ma-15",
+    "ma-23"
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Opinion, What could go wrong with AI agents in Alaska government (Gleb Tsipursky, December 28th)",
+   "outlet": "Alaska Watchman (opinion)",
+   "credit": "ALASKA WATCHMAN OPINION",
+   "url": "https://alaskawatchman.com/2026/12/28/opinion-what-could-go-wrong-with-ai-agents-in-alaska-government-we-have-an-answer/",
+   "claims": [
+    "ma-18",
+    "ma-19",
+    "ma-28",
+    "ma-29"
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Uncharted territory, state weighs major AI overhaul for myAlaska (December 11th, 2025)",
+   "outlet": "Anchorage Daily News",
+   "credit": "ANCHORAGE DAILY NEWS",
+   "url": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+   "claims": [
+    "ma-01",
+    "ma-03",
+    "ma-04",
+    "ma-07",
+    "ma-08",
+    "ma-20",
+    "ma-21"
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Alaska.Ai agency AI tracker entry (first party, background only)",
+   "outlet": "Alaska.Ai",
+   "credit": "ALASKA.AI TRACKER",
+   "url": "https://alaskaaihq.com/agency-ai/myalaska-agentic-ai-rfi/",
+   "claims": [
+    "ma-02"
+   ],
+   "used_in_film": false
+  }
+ ]
+}

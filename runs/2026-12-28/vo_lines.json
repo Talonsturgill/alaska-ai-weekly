@@ -1,0 +1,55 @@
+{
+  "total": 44.24,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "Override, asked for. Who signs off, not said.",
+      "start": 0.0,
+      "end": 3.36
+    },
+    {
+      "idx": 1,
+      "text": "In twenty twenty-five, Alaska's Department of Administration asked vendors about myAlaska AI that would finish multi-step state transactions with your consent.",
+      "start": 4.06,
+      "end": 12.98
+    },
+    {
+      "idx": 2,
+      "text": "Credit where due, the request asks for human oversight, override and correction.",
+      "start": 13.68,
+      "end": 17.82
+    },
+    {
+      "idx": 3,
+      "text": "An override's a lever, a sign-off's a name.",
+      "start": 18.76,
+      "end": 21.58
+    },
+    {
+      "idx": 4,
+      "text": "The request and its amendment don't say who signs off, or on which transactions.",
+      "start": 22.38,
+      "end": 26.72
+    },
+    {
+      "idx": 5,
+      "text": "Fair point, the request obliges no purchase and the notice page lists no follow-on bid or award.",
+      "start": 26.72,
+      "end": 33.38
+    },
+    {
+      "idx": 6,
+      "text": "An opinion column wants a named human approving changes to dividend applications, medical records or licenses.",
+      "start": 34.38,
+      "end": 40.14
+    },
+    {
+      "idx": 7,
+      "text": "The override made the list. The name line didn't.",
+      "start": 41.02,
+      "end": 44.24
+    }
+  ]
+}

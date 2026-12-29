@@ -1,0 +1,495 @@
+{
+ "j1": {
+  "axis_scores": {
+   "Hook & retention": 7.0,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 6.9,
+   "Composition & staging": 6.6,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.0,
+   "Sound design & mix": 7.2,
+   "VO\u2013illustration sync & entertainment": 7.1,
+   "Accuracy & sourcing": 8.2,
+   "Alaska authenticity & cultural respect": 7.5,
+   "Writing & post quality": 7.8
+  },
+  "weighted_total": 7.21,
+  "concrete_defects": [
+   {
+    "t": "10.4-17.7s",
+    "shot": 2,
+    "element": "dark glass world, bottom third (y1470 to 1890)",
+    "problem": "The empty floor below the caption box takes up about 22 percent of the frame for the whole of S2 and S4 (f010.4, f014.6, f023.0, f026.2). It is dead space in a 9:16 frame while the action is packed into y440 to 1230.",
+    "fix": "Drop the horizon and the field row by about 120 to 160 px, or put a low foreground layer under the caption (the reflection of the fern pills, or a strip of glass edge) so the lower band carries depth."
+   },
+   {
+    "t": "14.6s",
+    "shot": 2,
+    "element": "Tote vs CONSENT button and the note card",
+    "problem": "The bottom of the CONSENT button touches Tote's head, and the white note card in the gripper covers Tote's right eye. The hero's face doesn't read in silhouette on the bow beat.",
+    "fix": "Move Tote 80 to 100 px right, or move CONSENT up 40 px so there is clear space between them. Carry the note lower in the gripper so both seafoam eyes show."
+   },
+   {
+    "t": "26.2s",
+    "shot": 4,
+    "element": "ReviewPen cap vs the WHICH TRANSACTIONS? NOT SAID plate",
+    "problem": "The pen barrel goes behind the right end of the plate, and the lever grip touches the plate's bottom edge. Three elements meet at one point.",
+    "fix": "Bring the pen in from about 60 px lower so its cap clears the plate. Raise the plate stack 24 px, or lower the grip, so the grip doesn't touch it."
+   },
+   {
+    "t": "10.3-12.4s and 17.5-17.8s",
+    "shot": 2,
+    "element": "Tote idle",
+    "problem": "In action_tote_7, Tote holds the same pose for about 2 s while only the fingertip arm enters. tote_12 measures 4.7 percent with only a slight lean. Neither shows a breath or weight-shift cycle on the held hero.",
+    "fix": "Give Tote a 1.2 s breath loop while it waits (a 2 px body squash, a 3 degree antenna sway with lag, a satchel sway) and a blink at about 11.0 s."
+   },
+   {
+    "t": "12.5-13.5s",
+    "shot": 2,
+    "element": "fingertip press, sleeve",
+    "problem": "The light sleeve still runs about a third of the frame width from the top-right edge to the wrist (strip 8). It reads as a long sleeve, not a cuff seen only at the frame edge.",
+    "fix": "Shorten the sleeve to about 60 px past the wrist and let the frame edge crop it, so it reads as a hand from off-screen."
+   },
+   {
+    "t": "36.5-41.0s",
+    "shot": 6,
+    "element": "dashed SIGNER hand drift",
+    "problem": "Strip 24 measures 7.3 percent. The hand only rocks gently through a 4.5 s single-idea hold. The card and tag hardly move.",
+    "fix": "Add one clear search move inside the hold, at about 38.5 s: a 60 px slide toward the tag and a small hesitation back before the rise."
+   },
+   {
+    "t": "33.9s",
+    "shot": 5,
+    "element": "NO OBLIGATION TO BUY kraft tag",
+    "problem": "The bottom edge of the tag sits at about y1330 against the caption box top at y1336. The two touch.",
+    "fix": "Raise the tag 20 px, or shorten its string, to leave at least 16 px of clearance."
+   },
+   {
+    "t": "2.1s",
+    "shot": 1,
+    "element": "title lockup punctuation",
+    "problem": "OVERRIDE ASKED. ends with a period but SIGNER NOT NAMED has none. The two halves of the hook are inconsistent.",
+    "fix": "Add the period to SIGNER NOT NAMED so the parallel pair matches."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j2": {
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.0,
+   "Motion & animation craft": 6.9,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.4,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.4,
+   "Accuracy & sourcing": 8.6,
+   "Alaska authenticity & cultural respect": 7.3,
+   "Writing & post quality": 8.2
+  },
+  "weighted_total": 7.34,
+  "concrete_defects": [
+   {
+    "t": "43.9-46.0",
+    "shot": 6,
+    "element": "OPINION quote card and its hanging string",
+    "problem": "At the close the card has come off the tag. It hangs to the right with a gap, and its string stops in mid-air around y730 with nothing above it (f043.9, f045.7, action_the_dashed_unnamed_signer_hand_27). At 39.7 the same string hung from the hand. The card also moves between f039.7 and f043.9, against the 0D note 'the rise landing on the S1 frame with no card reposition'.",
+    "fix": "Keep the card clipped to the tag's right edge for the whole rise and close. Either run its string up to the top frame edge, or drop the string after the hand lets go."
+   },
+   {
+    "t": "6.9-8.1",
+    "shot": 2,
+    "element": "glass world under the chip drop (a_hairline_pill_shaped_model_chip_4, 3.9%)",
+    "problem": "Reads as a frozen plate. Only the CONSENT ring breathes. The pills, mountains, trees and stars hold still for about a second while the VO names the Department of Administration.",
+    "fix": "Give the pills a staggered 2 px idle bob and twinkle 3 to 4 stars. Drift the aurora band by a few px so the plate breathes."
+   },
+   {
+    "t": "4.4-4.6",
+    "shot": 2,
+    "element": "the_camera_3 settle (4.0%)",
+    "problem": "After the carry from grip to CONSENT the frame stops dead with no overshoot or settle.",
+    "fix": "Add a 6 to 8 px overshoot and a 0.3 s ease-out settle on the camera landing. Have the CONSENT ring pulse on arrival."
+   },
+   {
+    "t": "17.4-18.4",
+    "shot": 2,
+    "element": "Tote's bow (tote_12, 4.7%)",
+    "problem": "Across the 8 frames the bow reads as a small tilt. I can't see a clear hop or a satchel swing in the strip, so the character beat stays small next to the props.",
+    "fix": "Raise the bow's peak to about 15 degrees, hold it 3 frames, and lag the satchel 2 frames behind the body with a visible swing."
+   },
+   {
+    "t": "6.3-26.7",
+    "shot": 2,
+    "element": "Tote-world framing (f006.3, f010.4, f014.6, f023.0, f026.2)",
+    "problem": "The bottom 30 to 35 percent of the 9:16 frame, under the caption, is empty dark floor in every glass-world shot. The action packs into a band from y700 to y1250.",
+    "fix": "Lower the world about 120 px in 9:16 only, or put something in the floor (field reflections, a faint path rule) so the lower third carries weight."
+   },
+   {
+    "t": "6.3-17.6",
+    "shot": 2,
+    "element": "ASKED ABOUT, NO AWARD LISTED chip",
+    "problem": "Small periwinkle type on near-black, hard against the left frame edge (x40) and anchored to nothing. At phone size it's low contrast and the eye skips it.",
+    "fix": "Raise the chip text to about 28 px with a slightly lighter periwinkle fill, and pin it to the CONSENT glass or the plate above so it belongs to an object."
+   },
+   {
+    "t": "10.4-26.2",
+    "shot": 2,
+    "element": "Tote finish",
+    "problem": "Tote's plum body is mostly flat fill with a thin highlight. It lags the lever grip (specular plus core shadow) and the mustard tag (edge bevel) in the same frame. A faint ghost reflection of the wheels under Tote (f010.4, f014.6) reads as a doubling artefact, not glass.",
+    "fix": "Give the body the house key and core-shadow pass plus a rim on the screen edge, and a contact shadow under the wheels. Drop the reflection or make it a clear 15 percent mirrored floor glint."
+   },
+   {
+    "t": "12.5-13.5",
+    "shot": 2,
+    "element": "fingertip sleeve",
+    "problem": "The light #CFC6B2 sleeve still runs about 250 px from wrist to frame edge (filmstrip_a_plain_fingertip_8). It reads as a whole forearm, not a cuff at the frame edge only.",
+    "fix": "Cut the sleeve to a 40 to 60 px cuff that meets the right frame edge."
+   },
+   {
+    "t": "0.07",
+    "shot": 1,
+    "element": "first-frame caption over the tag",
+    "problem": "In frame 1 of the opening action strip the caption bar covers the spinning tag's text for a few frames, briefly putting type on type.",
+    "fix": "Hold the first caption 3 frames, or start the tag above y1300, so the bar never covers it."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "j3": {
+  "axis_scores": {
+   "Hook & retention": 7.3,
+   "Illustration craft & detail": 7.2,
+   "Motion & animation craft": 6.8,
+   "Composition & staging": 7.0,
+   "Color & grade": 7.5,
+   "Typography & captions": 7.5,
+   "Sound design & mix": 7.0,
+   "VO\u2013illustration sync & entertainment": 7.2,
+   "Accuracy & sourcing": 8.5,
+   "Alaska authenticity & cultural respect": 7.5,
+   "Writing & post quality": 8.0
+  },
+  "weighted_total": 7.35,
+  "concrete_defects": [
+   {
+    "t": "10.4s",
+    "shot": 2,
+    "element": "Tote",
+    "problem": "The hero is cropped by the left frame edge (its body starts at about x75 on the glass bezel), and the cream note card on the satchel strap sits over the right half of its screen face, covering one eye. The character's face is the main way it shows feeling, and here it's blocked.",
+    "fix": "Park Tote 80 to 100 px further right for b6 to b8 and move the note card down onto the satchel flap so both seafoam eyes stay clear."
+   },
+   {
+    "t": "6.3s to 26.7s",
+    "shot": 2,
+    "element": "lower glass floor (S2 and S4)",
+    "problem": "Below the caption band, y about 1480 to 1900, is about 22 percent of the 9:16 frame and holds nothing but faint perspective lines for about 20 s. That is dead weight in the frame for two whole worlds.",
+    "fix": "End the glass panel's floor at about y1500 with a bezel or reflection falloff, or put Tote's floor reflection and a soft fern light spill from the fields there, so the bottom band carries some value."
+   },
+   {
+    "t": "12.5s to 13.5s",
+    "shot": 2,
+    "element": "fingertip sleeve",
+    "problem": "The cream sleeve still reaches about a third of the frame width in from the right edge on a long diagonal. It reads as a side-view arm reaching into the screen, not a front-plane press with a cuff only at the frame edge.",
+    "fix": "Cut the sleeve to a cuff of about 60 to 80 px of #CFC6B2 that touches the right frame edge, and foreshorten the hand so it reads as pressing toward the lens."
+   },
+   {
+    "t": "6.9s to 8.1s",
+    "shot": 2,
+    "element": "model-chip hold (chip_4, 3.9 percent)",
+    "problem": "A near-frozen plate. Only the CONSENT ring breathes. The stars, the aurora, the fields and the chip don't move, and Tote isn't in frame yet.",
+    "fix": "Add slow aurora drift (2 to 4 px a second), staggered star twinkle and a faint shimmer moving along the fern fields during the hold."
+   },
+   {
+    "t": "36.4s to 45.7s",
+    "shot": 6,
+    "element": "quote card string",
+    "problem": "Once the dashed hand moves away, the OPINION card hangs from a short vertical string that ends in empty air at about y730 (f043.9, and strip the_dashed_unnamed_signer_hand_24). The thing holding the card up is missing.",
+    "fix": "Clip the card to the tag's right edge with a visible clip and drop the free string, or keep the string tied to the hand and draw it retracting as the hand rises."
+   },
+   {
+    "t": "0.0s to 3.6s",
+    "shot": 1,
+    "element": "hook headline",
+    "problem": "The punctuation doesn't match: 'OVERRIDE ASKED.' ends with a period and 'SIGNER NOT NAMED' has none.",
+    "fix": "Add the period to 'SIGNER NOT NAMED.' so both lines match."
+   },
+   {
+    "t": "14.6s",
+    "shot": 2,
+    "element": "OVERRIDE lever pedestal",
+    "problem": "The pedestal sits on top of the fern pill row and the shaft cuts straight through the second pill, so the lever and the path compete in one plane.",
+    "fix": "Stage the lever in front of the row with its pedestal below the dashed path line, or open a gap in the row where the lever stands."
+   },
+   {
+    "t": "18.8s to 21.6s",
+    "shot": 3,
+    "element": "LotTag string",
+    "problem": "The string drops from the top of the frame and crosses the right card's top border. The tag isn't hung from anything on its own card.",
+    "fix": "Hang the string from a small pin or nail inside the card's top margin."
+   },
+   {
+    "t": "33.9s",
+    "shot": 5,
+    "element": "NO OBLIGATION TO BUY tag",
+    "problem": "The bottom of the tag sits about 5 px above the caption band top (y1336), so it nearly touches the band at phone size.",
+    "fix": "Raise the tag and its string 20 to 24 px."
+   }
+  ],
+  "hard_blockers": []
+ },
+ "named_open_defects": [
+  "Empty dark floor below the caption band in S2 and S4 (j1 j2 j3 flow)",
+  "Tote face covered by the satchel note card, CONSENT touching its head, left-edge crop at 10.4 s (j1 j3)",
+  "Fingertip sleeve still reads as a forearm (j1 j2 j3)",
+  "Held glass-world plates near frozen, chip_4 3.9, the_camera_3 4.0, tote_12 4.7 percent, S6 hold 36.4 to 41 s 7.3 percent (j1 j2 j3 flow)",
+  "Hanging strings ending in mid-air, OPINION card at close and S3 LotTag (j2 j3)",
+  "NO OBLIGATION TO BUY tag 6 px above the caption band and late against its 26.72 s cue (j1 j3 editor)",
+  "ASKED ABOUT chip small, no attribution on screen until 32 s (editor j2)",
+  "SIGNER label crossed by the grip at 42.4 s (editor)",
+  "Hook pair punctuation mismatch OVERRIDE ASKED. / SIGNER NOT NAMED (j1 j3)"
+ ],
+ "editor": {
+  "ship": true,
+  "false_facts_or_plates": [],
+  "findings": [
+   {
+    "t": 10.4,
+    "shot": "2 (beats 4 to 12, periwinkle chip)",
+    "problem": "The new chip 'ASKED ABOUT, NO AWARD LISTED' is true to ma-15. 'Listed' keeps the hedge, and nothing on it says the state built or bought anything. It has two weaker points. First, the type is about 22 px periwinkle on dark glass, so at 360 px wide it renders near 7 px and is the hardest text in the cut to read. Second, it states the ma-15 absence from about 7 s to 18.4 s with no attribution. ma-15 asks for 'PER STATE PUBLIC NOTICES' on screen, and that attribution only arrives on the S5 plate at about 32 s.",
+    "fix": "Raise the chip to the 30 px plate size in cream or brighter periwinkle. Either add 'PER STATE PUBLIC NOTICES' or shorten the chip to 'ASKED ABOUT' and let the S5 plate carry the award line."
+   },
+   {
+    "t": 27.2,
+    "shot": "5 (beat 19, desk)",
+    "problem": "The caption 'Fair point, the request obliges no purchase' runs 26.72 to 30.12 s, but the 'NO OBLIGATION TO BUY' tag only appears near 29.9 s. For most of that cue the ma-12 line has no plate. This is a timing issue, not a false statement.",
+    "fix": "Bring the kraft tag in at the 26.72 s cue so it lands with 'obliges no purchase'."
+   },
+   {
+    "t": 42.4,
+    "shot": "6 (beat 26, close)",
+    "problem": "While the dashed hand drifts toward the grip, the grip covers part of the 'SIGNER' label for a few frames ('SIGNE'). It reads cleanly again by 43.9 s.",
+    "fix": "Move the SIGNER label left of the hand's path, or keep it on the hand's outer edge."
+   },
+   {
+    "t": 43.9,
+    "shot": "all (words check)",
+    "problem": "The words check passes. All 17 caption cues match vo_script.txt word for word, and myAlaska is spelled correctly. The year is written 2025. There are no dashes, semicolons, colons or banned words, and 'didn't', 'don't' and 'can't' are contracted. Every plate matches its claim. 'STATE RFI 02-107-26 \u00b7 NOVEMBER 25TH, 2025' rests on ma-01. 'MULTI-STEP TRANSACTIONS ON YOUR BEHALF \u00b7 STATE RFI' rests on ma-03, and the consent clause is spoken. 'HUMAN OVERSIGHT, OVERRIDE, CORRECTION \u00b7 STATE RFI' rests on ma-08 and now sits on the 13.68 s cue, which fixes the round 1 finding. 'WHO SIGNS OFF? NOT SAID / PER THE STATE RFI' and 'WHICH TRANSACTIONS? NOT SAID' rest on ma-09. 'NO OBLIGATION TO BUY' rests on ma-12. 'NOTICE PAGE LISTS NO BID OR AWARD / PER STATE PUBLIC NOTICES' rests on ma-15. The verbatim quote 'A NAMED HUMAN BEING WHO APPROVED IT' carries the OPINION header and the chip 'GLEB TSIPURSKY, OPINION / ALASKA WATCHMAN \u00b7 DECEMBER 28TH' (ma-19, ma-18). 'NOT SAID \u00b7 PER THE STATE RFI' rests on ma-09. The S5 desk sheet now has no RFI header and no SIGNED OFF BY label, which fixes the round 1 finding. The broken bracket label is gone. The credits card is readable and complete: five sources plus the 'Dreamer' Kevin MacLeod CC BY 4.0 credit.",
+    "fix": "None."
+   }
+  ],
+  "gate0_open_check": [
+   {
+    "note": "0B b7 to b8, consent before the agent acts",
+    "status": "delivered",
+    "evidence": "f010.4 shows Tote waiting at the first field with dashed proposed ticks and CONSENT unpressed. In filmstrip_a_plain_fingertip_8 (12.65 s) the fingertip presses CONSENT, with ripple rings, while Tote is still at the first field. By f014.6 Tote has rolled to mid-row."
+   },
+   {
+    "note": "0B S4 screen direction, Tote parked at FINISH on the right glancing back screen-left, rise travelling up-left",
+    "status": "can't tell",
+    "evidence": "f023.0 and the beat 16 action strip show Tote parked on the right with a frown, and the tag rising and growing on the lever at left. No frame shows clearly that the glance looks back or which way the rise travels."
+   },
+   {
+    "note": "0B S3 world arc, lever notch and spring back under A LEVER, tag turns edge-on under A NAME, face never shown before S4",
+    "status": "delivered",
+    "evidence": "In the beat 13 action strip the left lever tilts a notch (frame 3) and springs back under 'A LEVER'. f021.9 shows the tag edge-on under 'A NAME'. At f018.8 the tag shows a blank face with no text, so the printed face isn't revealed before S4."
+   },
+   {
+    "note": "0B b18 dashed bracket along the pill row, plate stacked under WHO SIGNS OFF?, held at least 1.2 s before the S5 cut",
+    "status": "delivered",
+    "evidence": "'WHICH TRANSACTIONS? NOT SAID' appears stacked under the WHO SIGNS OFF? plate by about 25.15 s (last frame of the beat 16 strip) and is still up at f026.2. Shot 5 starts near 27.0 s, so it holds about 1.7 s. The dashed bracket runs along the pill row and no longer carries its own label."
+   },
+   {
+    "note": "0B S6 sag, card lands and clips on 'named', dashed SIGNER hand drifts down beside it, no 9 s single-idea hold",
+    "status": "delivered",
+    "evidence": "f035.5 shows the empty OPINION card clipped to the tag's right edge. f039.7 shows the quote filled and the SIGNER hand beside it. The beat 26 strip shows the hand moving to the grip."
+   },
+   {
+    "note": "0B b21 cork, no dashed outline or empty slot, only RFI and AMENDMENT 1 sheets",
+    "status": "delivered",
+    "evidence": "f031.4 and f033.9 show plain cork with 'RFI', then 'AMENDMENT 1', and no outline or slot."
+   },
+   {
+    "note": "0B S5 to S6 match cut, desk sheet's solid rule match-cuts to the tag's blank rule at the same screen position",
+    "status": "can't tell",
+    "evidence": "The sheet's solid, now unlabelled rule sits at about y1070, x160 to 585 at f033.9. At f035.5 the tag's dashed rule sits at about y1050 to 1090, x320 to 740 and is slanted. No frame covers the cut itself, and the two positions don't line up exactly."
+   },
+   {
+    "note": "0B keep the SIGNER label on the dashed hand at the close",
+    "status": "delivered",
+    "evidence": "'SIGNER' is readable beside the hand at f039.7 and f043.9. The grip covers it briefly in the beat 26 strip (see findings)."
+   },
+   {
+    "note": "0D World B palette, near-black glass and violet-grey horizon, fern only on the fields",
+    "status": "delivered",
+    "evidence": "f006.3, f010.4, f014.6 and f026.2 show a warm near-black and violet-grey world. Green appears only on the fields and the CONSENT button."
+   },
+   {
+    "note": "0D light executors (glass_glow sources, credit_lift, specimen_board, AccentRegistry)",
+    "status": "can't tell",
+    "evidence": "These are engine settings and can't be checked from stills."
+   },
+   {
+    "note": "0D S4 timing, Tote parked, head turn near 26.35 s, 1.3 s rise landing before the flip on 'don't'",
+    "status": "can't tell",
+    "evidence": "Tote is parked at f023.0, and in the beat 16 strip (23.52 to 25.15 s) the tag is already fully risen and readable. No frame isolates the head turn at 26.35 s."
+   },
+   {
+    "note": "0D S1 and S6 composition, grip macro, open dashed hand x180 to 420, quote card clipped to the tag's right edge, three-row quote, two-row chip",
+    "status": "delivered",
+    "evidence": "f002.1 shows the open dashed hand at about x140 to 420. At f039.7 the quote card is clipped to the tag's right edge, the quote runs three rows and the chip two."
+   },
+   {
+    "note": "0D S5 layout, sheet x80 to 640 y520 to 1120, kraft tag below it y1140 to 1320, cork stacked RFI then AMENDMENT 1 with readable labels",
+    "status": "delivered",
+    "evidence": "At f033.9 the sheet sits at about x55 to 645, y565 to 1175. The 'NO OBLIGATION TO BUY' tag hangs below it at about y1175 to 1330, just above the caption top. The cork shows RFI stacked over AMENDMENT 1, and both labels are readable."
+   },
+   {
+    "note": "0D figure-ground, graphite on the void, cream plates with ink type on dark worlds",
+    "status": "delivered",
+    "evidence": "Plates are cream with ink type at f006.3, f014.6, f026.2 and f033.9. The graphite bracket label on dark glass has been removed."
+   },
+   {
+    "note": "0D shape language, Tote-world objects rounded, only shaft, pedestal and rule straight",
+    "status": "delivered",
+    "evidence": "f010.4 and f014.6 show pill fields, a round CONSENT button and a rounded Tote. The shaft and pedestal are the straight strokes."
+   },
+   {
+    "note": "0D casting, no DialPhone, radius-48 glass mask, SIM periwinkle readable",
+    "status": "delivered",
+    "evidence": "No phone prop appears, and the glass frame has rounded corners. The periwinkle sketch reads on the S5 sheet. The periwinkle chip is legible at full size but small at phone size (see findings)."
+   },
+   {
+    "note": "0D S6 motion, rise as key warms to morning_void, one aborted reach on 'list.' before the hand closes on 'didn't'",
+    "status": "can't tell",
+    "evidence": "The beat 26 strip shows the hand moving toward the grip over 'The override made the list.' and closing on it over 'The name line didn't.', with warm rings at f043.9. An aborted reach on 'list.' can't be picked out in 6-frame sampling."
+   },
+   {
+    "note": "0D fingertip press, front plane, entering top right at a downward angle, cuff at frame edge only, fern ripple ring",
+    "status": "delivered",
+    "evidence": "filmstrip_a_plain_fingertip_8 shows the finger entering from the top right at a downward angle, with green ripple rings on contact. It doesn't read as a hand standing inside the screen. The sleeve runs a fair way into frame rather than only at the edge, which is a minor visual point."
+   }
+  ],
+  "one_fix": "Make the S2 chip 'ASKED ABOUT, NO AWARD LISTED' readable at phone size (30 px, brighter) and add its ma-15 attribution, or cut it to 'ASKED ABOUT'."
+ },
+ "flow": {
+  "mode": "post",
+  "flows": true,
+  "orphan_sentences": [],
+  "resting_or_meaningless_beats": [
+   {
+    "t": "36.4-41.0 (S6 b24 the_dashed_unnamed_signer_hand_24 7.3%)",
+    "why": "Held life, but the thinnest stretch left in the cut. The dashed hand enters in frame and creeps a few px down and right, but it still hovers up by the grip at the top of frame, not 'beside the card and the blank line'. Once the attribution chip lands at 35.6, nothing new arrives for about 4.6 s while the VO lists dividend applications, medical records and licenses. Counting from the 34.38 match cut, one card-and-tag idea holds for 6.6 s before the 41.02 rise. That's under the 9 s Gate 0B limit, but it's where attention sags now."
+   },
+   {
+    "t": "16.8-18.76 (S2 b11 the_vermilion_grip_11 5.7%, b12 tote_12 4.7%)",
+    "why": "Fixed since round 1, and it reads as held life now. The star glint travels from the grip down the shaft across all 8 frames of b11. In b12 Tote visibly pitches forward on its wheels and the satchel swings, which is the bow. The plate is static, but the action carries the tail of the long shot."
+   },
+   {
+    "t": "29.8-32.1 (S5 b20 a_kraft_tag_on_a_string_below_the_sh_20 5.4%, machine's worst at 3.3 solved)",
+    "why": "Held life. The tag pendulums from edge-on through to its NO OBLIGATION TO BUY face, the steam curls, and the hairline Tote sits on the sketch. The paper and desk are near-still, but the swing gives the eye a clear event."
+   },
+   {
+    "t": "4.4-7.1 (b3 the_camera_3 4.0%, b4 chip 3.9%)",
+    "why": "Held life. CONSENT's halo rings pulse outward, the pills light in sequence, and the action strips show the horizon building (26.6%) and the chip dropping (11.8%). The large empty glass below the caption band stays dead, but that's composition, not motion."
+   },
+   {
+    "t": "34.6-35.6 (S6 the_frame_22 7.0%)",
+    "why": "Held life. The OPINION card descends on its own string across all 8 frames toward the tag."
+   },
+   {
+    "t": "25.4-26.72 (b17 6.9%, b18 7.0%)",
+    "why": "Held life: the dashes crawl and the pen dips and shrugs. The stacked plate is already complete at the 25.68 window start, so it holds about 1.0 to 1.1 s before the cut, still a hair under the 1.2 s asked for."
+   }
+  ],
+  "silent_or_generic_sfx_beats": [
+   {
+    "t": "21.31 (b14)",
+    "why": "Approved sound was 'clink', but a texture riser (riser_v5) still plays. The tag turning on its string gets a generic air swell instead of a small metal or string sound. Unchanged from round 1."
+   },
+   {
+    "t": "17.45 (b12)",
+    "why": "Approved sound was 'boing', but a generic pop drop plays. The bow is legible now, so the sound has something to land on, but it's the same pop family used at 9.81 and 22.38."
+   },
+   {
+    "t": "43.57 (b27)",
+    "why": "Fixed: the confirmation chime is replaced by a single struck impactBell. The take is the same heavy-bell family as the 'credit where due' dings at 8.11 and 16.75, though, so the closing NOT SAID echoes the success beats a little. A let-ring or detuned strike would separate it. Polish only."
+   },
+   {
+    "t": "1.93 (b2)",
+    "why": "Approved sound was 'squeak', but a texture creak plays at about -19 dBFS. It's soft for the hook's nib-stops-short gag. Unchanged and minor."
+   }
+  ],
+  "gate0_open_check": [
+   {
+    "note": "0B b7 to b8 consent before the agent acts",
+    "status": "delivered",
+    "evidence": "a_plain_fingertip_8: Tote waits at the first pill while the press and ripple ring land on CONSENT. No solid ticks show before the press."
+   },
+   {
+    "note": "0B S4 screen direction: Tote parked FINISH right, glancing back screen-left, rise up-left",
+    "status": "partial",
+    "evidence": "tote_15 (20.4%): the world rides up clear of the caption band in a short rise, with Tote parked right and the lever screen-left. Tote's screen-face eyes read as angled back left, but there's no body or head pivot, so the glance is still weak at phone scale."
+   },
+   {
+    "note": "0B S3 world arc: lever pulls a notch and springs back, tag turns and stops edge-on, face never shown before S4",
+    "status": "partial",
+    "evidence": "Round 1 showed the lever notch in the action strip. In the_mustard_lottag_14 the tag narrows from a face-on mustard rectangle to a narrow slab by frame 8, so it turns toward edge-on, but it's mustard throughout with no kraft back, and the stills at 18.8 and 21.9 still show the blank face."
+   },
+   {
+    "note": "0B b18 bracket plus stacked plate held at least 1.2 s before the S5 cut",
+    "status": "not delivered (marginal)",
+    "evidence": "a_dashed_unnamed_bracket_18: the stacked WHICH TRANSACTIONS? NOT SAID plate is already up at 25.68 and the cut is at 26.72, so it holds about 1.0 to 1.1 s. The bracket's left end touches the frame edge at x of about 8."
+   },
+   {
+    "note": "0B S6 sag: card lands, clips on 'named', hand drifts down beside it, rise follows the hand, no 9 s single-idea hold",
+    "status": "partial",
+    "evidence": "the_frame_22: the card descends on its own string and ends beside the tag, not clipped to the tag's string. dashed_hand_24: the hand stays up by the grip, not beside the card. The single-idea hold is 6.6 s. action_the_lever_26: the rise does follow the hand to the grip."
+   },
+   {
+    "note": "0B b21 cork with no dashed outline or empty slot",
+    "status": "delivered",
+    "evidence": "Still 33.9: RFI and AMENDMENT 1 sit on plain cork with no outline."
+   },
+   {
+    "note": "0B S5 to S6 match cut on the solid rule at the same screen position",
+    "status": "delivered",
+    "evidence": "The desk-sheet rule in kraft_tag_20 (y about 0.58 of frame, x about 0.15 to 0.53) lands within a few percent of the tag's dashed rule in the_frame_22 (y about 0.58, x about 0.18 to 0.55)."
+   },
+   {
+    "note": "0B keep SIGNER label on the dashed hand at the close",
+    "status": "delivered",
+    "evidence": "action_the_lever_26 and stills 43.9 and 45.7: the SIGNER label stays on the hand as it closes on the grip."
+   },
+   {
+    "note": "0D S4 timing: rise lands and flip happens before 'don't', not mid-move",
+    "status": "delivered",
+    "evidence": "tote_15 shows the short rise in 22.45 to 23.4, and the flip follows at about 23.5 on a settled frame."
+   },
+   {
+    "note": "0D fingertip press: front plane, cuff only at frame edge, not a side-view hand inside the screen",
+    "status": "partial",
+    "evidence": "a_plain_fingertip_8: a cream (#CFC6B2-like) sleeve now enters from the top-right frame edge at a downward angle and the fern ripple ring shows. But a long run of sleeve and a full side-on hand still sit inside the glass, so it reads as an arm reaching in rather than a fingertip on the glass from our side."
+   },
+   {
+    "note": "0D S6 motion: rise while key warms, one aborted reach on 'list.', closes on 'didn't'",
+    "status": "delivered",
+    "evidence": "action_the_lever_26: the hand drifts to the grip under 'The override made the list.' and closes round it under 'The name line didn't.' The warm rings carry the key at 43.9 to 45.7."
+   },
+   {
+    "note": "0D S5 layout: kraft tag below the sheet",
+    "status": "delivered",
+    "evidence": "kraft_tag_20 and still 31.4: the NO OBLIGATION TO BUY tag now hangs from the bottom edge of the desk sheet, above the caption band, not off the cork."
+   }
+  ],
+  "notes": [
+   "The arc still reads cleanly. The hook pays on the cover (empty grip, blank SIGNED OFF BY, pen that won't write). The middle credits the request, then turns at A LEVER / A NAME. The 26.72 desk pull is a strong rehook, and the close lands the open loop with the dashed SIGNER closing on the grip, the line blank, and NOT SAID.",
+   "Round 1's one_fix landed. The S2 tail is alive: the glint runs down the shaft and Tote bows. Both confirmation chimes are gone: 25.61 is now an unresolved creak and 43.57 a single struck bell.",
+   "The S2 to S4 glass world spends roughly the lower 30 percent of frame, below the caption band, on near-empty dark glass in every shot from 4 s to 26.7 s. That doesn't stop the flow, but it's the largest eventless region in the cut.",
+   "Audio is clean: I -13.71, TP -3.19. All 8 gaps of 0.5 s or more carry bed (median -33.2 dBFS), so there's no dead air. The last word ends at 44.24, inside the shot.",
+   "Likeliest bail point is now about 36.4 to 41.0, the S6 list hold under the dashed hand, rather than the S2 tail."
+  ],
+  "ship": true,
+  "one_fix": "Liven the S6 hold at 36.4 to 41.0. Have the dashed SIGNER hand actually drift down beside the quote card and the blank line on 'named human' (as b24 promised), and have the card clip onto the tag's string on 'named', so a new event lands inside the 6.6 s card-and-tag hold before the rise carries the hand back up to the grip."
+ }
+}

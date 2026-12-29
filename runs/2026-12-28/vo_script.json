@@ -1,0 +1,74 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "Override, asked for. Who signs off, not said.",
+      "claims": [
+        "ma-08",
+        "ma-09"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "In twenty twenty-five, Alaska's Department of Administration asked vendors about myAlaska AI that would finish multi-step state transactions with your consent.",
+      "claims": [
+        "ma-01",
+        "ma-03"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "Credit where due, the request asks for human oversight, override and correction.",
+      "claims": [
+        "ma-08"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "An override's a lever, a sign-off's a name.",
+      "claims": [
+        "narration"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "The request and its amendment don't say who signs off, or on which transactions.",
+      "claims": [
+        "ma-09",
+        "ma-08"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "Fair point, the request obliges no purchase and the notice page lists no follow-on bid or award.",
+      "claims": [
+        "ma-12",
+        "ma-15"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "An opinion column wants a named human approving changes to dividend applications, medical records or licenses.",
+      "claims": [
+        "ma-18",
+        "ma-19"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "The override made the list. The name line didn't.",
+      "claims": [
+        "ma-08",
+        "ma-09"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "twenty twenty-five": "2025"
+  },
+  "caption_quotes": [],
+  "pronunciation": {
+    "myAlaska": "my uh-LASS-kuh"
+  },
+  "caption_split_after": []
+}

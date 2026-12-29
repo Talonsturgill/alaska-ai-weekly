@@ -1,0 +1,257 @@
+{
+ "run_date": "2026-12-28",
+ "title": "Override Asked. Signer Not Named.",
+ "treatment": "On November 25th, 2025, Alaska's Department of Administration asked vendors (RFI 02-107-26) about agentic AI in the myAlaska app, AI that would complete multi-step state transactions on a user's behalf based on consent (ma-01, ma-03). Credit where due, the request asks for mechanisms for human oversight, override and correction (ma-08, the proof). The request and its one amendment don't say who reviews an agent's action or which transactions it could finish without a person signing off (ma-09). Fair point, the request obliges no purchase (ma-12) and the notice page lists no follow-on bid or award (ma-15). A December 28th Alaska Watchman OPINION column by Gleb Tsipursky asks for a named human who approved each dividend application, medical record or license change (ma-18, ma-19), and it is opinion, not policy. Drawn across four worlds in six shots. A, a cream void, the vermilion OVERRIDE grip, empty, a dashed SIGNER hand open beside it and a mustard LotTag with a blank SIGNED OFF BY line. B, the inside of a phone's glass, where TOTE, the shelf's courier robot in plum enamel under the hairline ASKED ABOUT, NOT BUILT chip from the moment it appears, crosses fern form fields to the lever the request really asks for. C, a plum graphite specimen board, lever against a tag hung edge-on. B again for the rehook, Tote's glance up the shaft to the tag's first face-on flip. D, a hard cut to an overhead walnut desk where the whole rig is a hairline model on one lit RFI sheet, a NO OBLIGATION TO BUY kraft tag and a cork board with only two sheets. A again for the button, the column's card clipped beside the still-blank line and the dashed hand closing on the grip, a human asked for and not named.",
+ "palette": {
+  "roles": {
+   "sky": "two skies. World A, a cool bright white void #FAF7F0 (L 97) with a faint warm bounce #F6EEDF low, so the grip and tag float on paper-white without reading as 12-27's warm bone. World B, the inside of the phone's glass, a warm near-black #18161D (L 8) with a violet-grey paper-cut skyline on its far plane, spruce #24212B and Chugach #332E3D with snow caps #CFC6B2, the one Alaska cue, drawn as the screen's own horizon. Fern #7DB35A is the ONLY green in the film and lives on the fields alone. WHY: the request lives on a phone, so the world the agent crosses is the glass itself, dark and lit from within, and no grey-green ground echoes 12-26's map table",
+   "ground": "World B, saturated fern pill fields #7DB35A (shade #567F3A, highlight #A6D27E) as Tote's hopscotch path, the complement of the vermilion grip so the grip pops on the path, a square kraft pedestal #C9A57A (shade #A7845A) under the lever. World C, a plum graphite board #3A2F3F holding two cream specimen cards #FAF7F0. World D, a dark walnut desk #4A3428 with grain #3A281E under a white RFI sheet #FAF7F0 with rules #C9C3B6 at 35 percent. WHY: each world reads by value at feed size, dark glass, dark board, dark desk, against the white void",
+   "hero": "TOTE in plum enamel #6B3F7A (shade #4A2A57, highlight #9467A3, L 35) with its native seafoam eyes on the dark screen face, rivets, vents and a satchel buckle. Outline takes the OPPOSITE value of its world: a 3 px ink #1E1B22 outline on world A, a 2.5 px warm cream #F4EAD8 outline on worlds B, C and D with RimLight #FFE7C2 on its right edge. Tiers 70/20/10: face and gripper arm 70, capsule body and wheels 20, antenna and satchel 10. WHY: a saturated plum against the near-black glass and the fern path is the strongest hue contrast on the board, and it breaks the pewter and graphite hero echo of 12-26 and 12-24",
+   "accent": "override vermilion #E0482B (shade #A8301B, highlight #F37A5C) on the OVERRIDE lever grip and the word OVERRIDE only, nowhere else. The CONSENT button is fern, the graphic match carries the grip's round shape into it while its vermilion drains to fern. The LotTag keeps its native mustard #D9A43A as a secondary warm, and its SIGNED OFF BY line is a single straight solid ink rule #1E1B22 with nothing on it",
+   "shadow": "plum graphite #3A2F3F at 40 percent for contact shadows on the void and the desk, never black, and a cool lavender fill #C9C6DE on shadow sides. Simulated hairline in this film's SIM hue, blueprint periwinkle #6C7CE8 passed as Simulated `color` for the chip and the desk rig (none of vermilion, fern, plum or mustard; contrast 3.45:1 on #FAF7F0, 4.85:1 on #18161D, 3.14:1 on walnut #4A3428; a line hue only, never a surface). Unnamed dashes in ink on the void and the sheet, in cream #F4EAD8 on the dark glass, meaning NOT SAID"
+  },
+  "mood": "bright, warm and a little wry. A cheerful helper and a real safeguard, honestly credited, and one blank line the documents didn't fill in",
+  "value_ladder": "void and sheet #FAF7F0 L 97, snow #CFC6B2 L 80, mustard tag L 70, fern fields #7DB35A L 67, Tote plum #6B3F7A L 35, walnut #4A3428 L 25, plum graphite board #3A2F3F L 21, violet-grey Chugach #332E3D L 20, ink glass #18161D L 8. Outlines and plates take the opposite value of their world: ink on A, cream on B, C and D",
+  "divergence": "12-27 used a warm bone bench page #EFE7D8 with a ruled grid #C9BDA6, cleared by a cooler white void #FAF7F0 and no ruled page world at all (the only page is one sheet on a dark desk). 12-26 used clinician console sage #C9D3C4, cleared by a saturated fern #7DB35A on dark glass. 12-26 and 12-24 used a charcoal or pewter product and a graphite phone hero, cleared by a plum enamel Tote and a phone that is never seen from outside, only from inside its glass, with no lens cluster. No blue, no teal, no cedar, no water, no map, no stamp, no brick, no sun disk. Against 12-18 (same department, DMV counter interior, cautionary cool cast) the film is mixed, not cautionary. 12-26 also used lichen #6C8A3E islands on slate grey-green water #3E5A55 under a slate-green spruce wall #56706A, cleared by a warm near-black violet glass #18161D and a violet-grey horizon (spruce #24212B, Chugach #332E3D), with fern only on the fields. The SIM periwinkle #6C7CE8 is a hairline line hue, never a ground or a surface, so the no-blue rule for surfaces stands"
+ },
+ "light": {
+  "time_of_day": "clear morning on the void and the desk, screen glow inside the glass",
+  "direction": "key from upper left, warm, falling down-right, every grounded prop throwing a short contact shadow down-right. Inside the glass there is no sun: light comes only from NightGrade's registered sources (the fields band, the CONSENT button, the grip)",
+  "key_fill_rim": "key warm #FFF1D6 at 0.75 from upper left, fill cool lavender #C9C6DE at 0.3 from the right, a warm rim #FFE7C2 only where an object is backed by a dark plane (Tote, the lever shaft and the tag string inside the glass, the cards on the specimen board, the sheet edge on the walnut desk), never on the white void",
+  "depth": "Stage3D planes in every world shot. World B far, the spruce and Chugach horizon on the screen's back plane with a soft glow haze, mid the fern field path, the pedestal and the lever, near Tote, the tag and the pen, front the chips, plates and the fingertip. World C is deliberately flat and front-on, its only depth the cards' contact shadows on the board. World D, the sheet, the cork board and the kraft tag on the desk plane with contact shadows, the pull inside the shot revealing the desk around the sheet",
+  "light_story": "warm morning on the void in frame one (DayGrade morning_void, sunIntensity 0.75). Inside the glass the light is NightGrade glass_glow, a near-black ground lit only from its registered sources, the fields band at 0.5 and the CONSENT button at 0.4, and at the lever's rise for the credit (b9, credit_lift) the grip source rises from 0 to 0.6 with a 0.2 bloom for 0.8 s on the paper burst. The specimen board takes its own full DayGrade specimen_board under a cool lavender bounce. The glance (glance_cool, extends glass_glow) drops the fields source to 0.35 so the lit tag carries the frame. The desk (fair_case_rig_only, extends morning_void) keeps the morning key while only the rig drawn on the sheet loses its shading, and in S6 the key warms back to morning_void over the rise",
+  "executors": {
+   "DayGrade": {
+    "morning_void": {
+     "sky": "#FAF7F0",
+     "bounce": "#F6EEDF",
+     "amount": 0.75,
+     "floor": 0.55,
+     "haze": 0.1,
+     "sunX": 200,
+     "sunY": 260,
+     "sunIntensity": 0.75
+    },
+    "fair_case_rig_only": {
+     "extends": "morning_void",
+     "sky": "#4A3428",
+     "sunIntensity": 0.75,
+     "amount": 0.7,
+     "haze": 0.0
+    },
+    "specimen_board": {
+     "sky": "#3A2F3F",
+     "bounce": "#C9C6DE",
+     "amount": 0.6,
+     "floor": 0.4,
+     "haze": 0,
+     "sunX": 200,
+     "sunY": 300,
+     "sunIntensity": 0.6
+    }
+   },
+   "GradeLayer": {
+    "morning_void": {
+     "warmth": 0.1,
+     "vignette": 0.16,
+     "bloom": 0.08,
+     "grain": 0.05
+    },
+    "glass_glow": {
+     "warmth": 0.0,
+     "vignette": 0.3,
+     "bloom": 0.14,
+     "grain": 0.05
+    },
+    "glance_cool": {
+     "warmth": 0.02,
+     "vignette": 0.28,
+     "extends": "glass_glow"
+    },
+    "fair_case_rig_only": {
+     "warmth": 0.08,
+     "vignette": 0.2,
+     "bloom": 0.04
+    },
+    "specimen_board": {
+     "warmth": 0.0,
+     "vignette": 0.22,
+     "bloom": 0.04,
+     "grain": 0.05
+    }
+   },
+   "RimLight": {
+    "w": 2,
+    "color": "#FFE7C2",
+    "opacity": 0.8,
+    "targets": [
+     "Tote's right edge and antenna inside the glass and on the board",
+     "the lever shaft and grip inside the glass",
+     "the LotTag string inside the glass",
+     "the specimen card edges on the board",
+     "the RFI sheet edge on the walnut desk"
+    ]
+   },
+   "ContactShadow": {
+    "void": {
+     "color": "#3A2F3F",
+     "opacity": 0.35,
+     "blur": 5
+    },
+    "desk": {
+     "color": "#3A2F3F",
+     "opacity": 0.4,
+     "blur": 6
+    },
+    "board": {
+     "color": "#1E1B22",
+     "opacity": 0.4,
+     "blur": 4
+    }
+   },
+   "FormGradients": {
+    "bases": {
+     "plum": "#6B3F7A",
+     "vermilion": "#E0482B",
+     "mustard": "#D9A43A",
+     "fern": "#7DB35A",
+     "kraft": "#C9A57A",
+     "walnut": "#4A3428"
+    }
+   },
+   "Stage3D_z": {
+    "S1": {
+     "void_far": -900,
+     "lever": -120,
+     "tag_pen": 0,
+     "dashed_hand": 20,
+     "chips": 100
+    },
+    "S2": {
+     "glass_far_skyline": -1000,
+     "field_path": -300,
+     "pedestal_lever": -160,
+     "tote": 0,
+     "fingertip": 60,
+     "burst": 40,
+     "chips": 100
+    },
+    "S3": {
+     "board": -200,
+     "cards": -60,
+     "seam": 0
+    },
+    "S4": {
+     "glass_far_skyline": -900,
+     "lever_shaft": -200,
+     "tag": -40,
+     "tote": 0,
+     "pen": 40,
+     "chips": 100,
+     "unnamed_bracket": 60
+    },
+    "S5": {
+     "desk": -1800,
+     "sheet_with_rig": -1200,
+     "cork_board": -400,
+     "kraft_tag": -300,
+     "chips": 100
+    },
+    "S6": {
+     "void_far": -900,
+     "tag": -40,
+     "quote_card": 20,
+     "lever_grip": -120,
+     "dashed_hand": 30,
+     "chips": 100
+    }
+   },
+   "NightGrade": {
+    "glass_glow": {
+     "color": "#18161D",
+     "amount": 0.6,
+     "floor": 0.2,
+     "horizon": 0.25,
+     "sources": [
+      {
+       "what": "fields band",
+       "rect": "x80-1000 y1080-1320",
+       "color": "#A6D27E",
+       "intensity": 0.5
+      },
+      {
+       "what": "CONSENT button at its b8 position",
+       "rect": "x440-640 y700-900",
+       "color": "#A6D27E",
+       "intensity": 0.4
+      },
+      {
+       "what": "OVERRIDE grip",
+       "color": "#F37A5C",
+       "intensity": "0, rising to 0.6 at b9 (credit)"
+      }
+     ]
+    },
+    "credit_lift": {
+     "extends": "glass_glow",
+     "grip_source_intensity": 0.6,
+     "bloom": 0.2,
+     "hold_s": 0.8,
+     "note": "a source change, never a sunIntensity step"
+    },
+    "glance_cool": {
+     "extends": "glass_glow",
+     "fields_source_intensity": 0.35,
+     "tag_source": {
+      "color": "#FFE7C2",
+      "intensity": 0.45
+     }
+    }
+   },
+   "AccentRegistry": {
+    "note": "vermilion #E0482B and its shade/highlight licensed only at the grip rect of each shot and the word OVERRIDE on the S2 plate; every other paint of it throws at render"
+   }
+  },
+  "per_shot": {
+   "S1": "morning_void, extreme close on the vermilion grip, key upper left, no rim on the void, the tag's contact shadow swinging",
+   "S2": "NightGrade glass_glow on the near-black glass, the fields band and the CONSENT button as the only sources, cream outline and rim #FFE7C2 on Tote, credit_lift at the lever's rise (key 9) raising the grip source to 0.6 with a 0.8 s bloom on the paper burst",
+   "S3": "DayGrade specimen_board on the plum graphite board, locked and front-on, both cards lit identically so the only difference is the lever against the hidden tag, cream specimen labels with ink type",
+   "S4": "glance_cool (extends glass_glow), the fields source drops as the camera rises up-left along Tote's eyeline, the tag source lifts so the tag is lit as it flips",
+   "S5": "fair_case_rig_only, the walnut desk, the sheet, the cork board and the kraft tag stay form-shaded and lit with contact shadows, only the rig drawn on the sheet is Simulated hairline with no shading, and its blank signature rule stays solid ink",
+   "S6": "fair_case_rig_only warming to morning_void over the S6 opening and the rise, the cream quote card under the key with an ink border and a contact shadow so it lifts off the tag, the end frame lit as S1"
+  }
+ },
+ "shape_language": "SOLID INK AGAINST HAIRLINE MODEL, WITH ONE STRAIGHT RULE, written so a frame can be checked. (a) In world B nothing Tote touches has a straight edge: Tote's body is a capsule (corner radius 0.4 of its width), the fields are pills, the CONSENT button is round, the Simulated chip uses a PILL path (radius half its height), the satchel form card has an 18 px corner radius, the glass edge mask is radius 48. (b) Across the film the only straight INK STROKES (lines, not paper edges) are the lever shaft, the pedestal and the SIGNED OFF BY rule. (c) Paper and plate edges are paper, are allowed, and carry no ink outline stroke. (d) In S5 every solid of the rig drawn on the sheet is Simulated hairline while the rule alone stays solid ink. Two line grammars, fixed meanings: UNNAMED (absence.tsx, dashed, crawling, a required label) means NOT SAID about the sign-off, used for the SIGNER hand and the WHICH TRANSACTIONS bracket along the field path only. SIMULATED (simulation.tsx, continuous hairline in the SIM periwinkle #6C7CE8, re-solve, required fidelity, no shadow) means ASKED ABOUT, NOT BUILT, used for the pill chip (fidelity 0.5) and the desk rig, so the chip is the legend for the reveal. WHY: the story is a real request for a real safeguard meeting one line the documents didn't fill in",
+ "casting": {
+  "hero": "TOTE (lib/recordslot.tsx), shelf hero, first time as hero, dedupe.py check --hero Tote FRESH. In plum enamel through a new `body` param, with a gripper arm, act, antennaDroop and flap (see net_new). Params used: roll, lean, emotion eager|puzzled|calm, satchelSwing, facing, body, arm, armAngle, grip, act, antennaDroop, flap, outline. The agent the request asked about, under the Simulated ASKED ABOUT, NOT BUILT chip from the moment it appears",
+  "supporting": [
+   "GearLever longThrow (props.tsx) with accentColor vermilion #E0482B, the OVERRIDE lever, grip never held by a solid hand",
+   "LotTag (auction.tsx) with sig, flip and swing, row SIGNED OFF BY, the blank line, edge-on in S3 and flipped face-on in S4",
+   "ReviewPen (props.tsx), the nib that hovers in S1 and looks once and shrugs in S4",
+   "Pedestal (prospect.tsx) in kraft, the square plinth the lever rises on, PaperStorm (FX.tsx) for the small burst",
+   "paper.tsx Sheet, the RFI sheet on the walnut desk (no curl, the lever stays straight)",
+   "KraftTag (grocer.tsx), NO OBLIGATION TO BUY, flipping through edge-on, kraft keeps it apart from the mustard signer tag",
+   "ClaimChip (lib/vision.tsx), the OPINION quote card with a mustard top rule, a 2.5 px ink border and a contact shadow, and every attribution chip",
+   "evidenceLatch (motion.tsx), SpeedLines (lib/FX.tsx), DayGrade and GradeLayer (lib/lighting.tsx)",
+   "Unnamed (lib/absence.tsx) with a handPath(curl) path built from stack.tsx HandSil's own rounded rects, label SIGNER, open and flickering in S1, drifting down beside the card in S6, one aborted reach, closing on the grip still dashed. drift 0.3 (interior motes only, the outline itself never wanders; drift 0 is absence.tsx's dead-hole failure)",
+   "Unnamed bracket, label-free path along the fern pill row in S4, its plate WHICH TRANSACTIONS? NOT SAID stacked under WHO SIGNS OFF?",
+   "The glass world drawn directly as Stage3D planes in the scene (no DialPhone): a radius-48 rounded glass edge mask fading in across b3, the CONSENT button and THE MYALASKA APP top bar scene-drawn, no seal, no logo, no PFD, DMV or license labels",
+   "Hand grip='point' (lib/hand.tsx) at strength 0.4, the fingertip on the front plane (z 60) entering from the top right at a downward angle, shelf mid-warm skin default, cuff #CFC6B2 shown only at the frame edge, a fern #A6D27E ripple ring on contact",
+   "Simulated (lib/simulation.tsx) with color #6C7CE8, the pill-path ASKED ABOUT, NOT BUILT chip and the desk rig",
+   "CorkBoard + PushPin (groundstop.tsx), static only, holding the RFI sheet and the AMENDMENT 1 sheet that slides in and snaps below it, plain cork round them, nothing drawn below"
+  ],
+  "net_new": "No new asset. Param extensions owed in the build, each registered in ASSET_MANIFEST.md with asset_index.py rerun in the same commit: (1) Tote (recordslot.tsx) `body` {base, shade, highlight} defaulting to seafoam so 11-15 renders byte-identically, `arm` 0..1 with `armAngle` and `grip` 0..1 (a jointed gripper on the right flank, hover over FINISH in S4), `act` via lib/objectact.ts (lean, look, squash, blink) for the bow and the glance, `antennaDroop` 0..1, `flap` 0..1 (the satchel flap hinging open on a blank 18 px-radius form card), `outline` {color, width} so the ink and cream outlines follow the value rule, a capsule body (radius 0.4 of width), rivets, vents and a satchel buckle to clear the 20-shape detail floor at 280 px. FEASIBLE VERSIONS TAKEN (runner, 0D round 2, owner's keep-it-feasible note): (2) the S5 hairline rig paths (Tote capsule, two wheel circles, antenna, arm, satchel, the longThrow shaft, pedestal and grip, the pill row, the tag with its solid rule) are authored as small path-d helpers in the episode scene file, not as shelf exports toteOutline()/gearLeverOutline(), and the rig's Tote rolls by translating with its wheel spokes rotating. (3) the SIGNER hand's open-to-closed move is handPath(curl) in the scene file, one path built from HandSil's own finger rects with curl 0..1, so it is point-matched by construction and Unnamed's dash crawl runs through it, instead of a HandSil `pose` param on the shelf. DialPhone dropped (the glass is scene-drawn planes). Dropped earlier as not needed: a cape slot, a PushPin retreat, a Sheet curl",
+  "avoid": "any rubber stamp or SignStamp, push-pin business, a salute, Dotty, TallyCounter, Lappy, WatchBox, a server box, a pewter or graphite hero, any state seal, a myAlaska logo or app branding, PFD, DMV, RETIREMENT or license labels anywhere (ma-06 stays out), a drawn Gleb Tsipursky, a solid GripHand closed on the grip, InTray (ma-14 is not voiced), a bending lever, DialPhone or any outside view of the phone, an empty outline on the cork, a straight-edged chip"
+ },
+ "motion_language": "The void is calm and the helper is bouncy. Tote moves on springs, an anticipation squat before every roll, overshoot and a settle with its antenna lagging, wheels spinning by roll, satchel swinging. Consent comes first: Tote stops at the first field and waits while pencil-dashed proposed ticks sketch in ahead of it, the fingertip presses CONSENT, the ticks pulse once and stay dashed, then Tote rolls. The lever rises up through the screen on a spring with a proud overshoot and a two-frame hold, and its plate builds one word per spoken word. Hero moves that earn 180-degree motion blur: Tote's pop-up with SpeedLines and the graphic match from the grip to the CONSENT button. On the specimen board the left card's lever pulls down a notch and springs back on 'lever' and the tag turns and stops edge-on on 'name'. The glance in S4 opens with Tote already parked, a head turn at about 26.35 s, then one 1.3 s ease-in-out rise up-left that lands before the flip on 'don't'. The fair case is a hard cut followed by one short 0.6 s eased pull inside the shot, while the Simulated re-solve runs continuously on its irrational period and hairline Tote keeps rolling, unbothered, and the AMENDMENT 1 sheet slides in and snaps below the RFI sheet. S6 has a world arc: the card lands showing OPINION, clips on 'named' as its quote types on, the dashed hand drifts down beside it, then from the start of line 7 the camera rises with the hand to the grip while the key warms to morning_void, the shaft seats one detent notch on 'list.', the hand makes one aborted reach (about 40 px toward the grip, its dashes speeding up, stopping short and easing back) and then closes slowly on 'didn't', its dashes still crawling. One kick, on the lever's rise (the credit), and nothing else jolts the frame",
+ "composition": {
+  "focal": "S1, the grip in macro at x560 y760 (at least 120 px across), shaft entering from the bottom edge at x380 y1500, pedestal off-frame, tag x400 to 800 y860 to 1100 (rule y1040 x430 to 790), nib x700 y1000, open dashed hand x180 to 420 y620 to 880, headline y450 to 600. S2, Tote at x300 to 600 y860 to 1240 on the fern path. S3, the seam at x540, lever left, edge-on tag right, labels y1220 to 1290. S4 (mirrored after 0B round 2), Tote parked at FINISH x680 to 960 y1000 to 1300 facing left, the shaft from the bottom edge x620 y1500 up-left to the grip x360 y720, tag x80 to 520 y840 to 1200 (rule y1150 x120 to 480). S5, the sheet x80 to 640 y520 to 1120 (solid rule ending y1060 x170 to 570, the match-cut position), kraft tag x200 to 520 y1140 to 1320, cork board x690 to 1040 y520 to 1240 with RFI y570 to 770 and AMENDMENT 1 y790 to 990, plate y420 to 500. S6, the tag x120 to 620 y640 to 1180 (rule y1060 x170 to 570), the quote card clipped to its right edge x640 to 1000 y700 to 1060 in three rows at 38 to 40 px caps, the attribution chip x120 to 960 y1190 to 1310 in two rows, then the rise lands on the S1 frame with the same card scaled with its tag to about x720 to 880 y880 to 1040, no reposition",
+  "negative_space": "the open void around the grip in S1 and S6, which IS the subject, the dark glass above the field path in S2, the plain cork round the two sheets in S5",
+  "safe_area": "every hero action, the grip, the tag's signature line and every plate inside y 420 to 1500 for the 1:1 square and above caption top y1336",
+  "signature_shot": "S4 (keys 15 to 18), THE GLANCE. It opens with Tote already parked at FINISH on the right, gripper hovering. Its head turns at about 26.35 s, and in one eased 1.3 s move (riseWith, about 26.45 to 27.75 s, no cut) the camera travels up-left along the shaft to frame the grip and the tag, which flips face-on for the first time since frame one on 'don't' (27.83 s estimated, re-fit to the real anchors). The S3 right card is a macro of the SAME tag with its string running off the top edge toward the grip. The frozen frame, at the end of the rise: Tote x680 to 960 y1000 to 1300 bottom-right looking up-left, at least 280 px tall, one long diagonal shaft from the bottom edge to the vermilion grip at x360 y720, a mustard tag x80 to 520 y840 to 1200 with one empty 360 px ink rule at y1150, the WHO SIGNS OFF? plate y420 to 520, the pen landing near x300 y1150 and the dashed bracket along the pill row y1220 to 1320",
+  "scale_floor": "Tote at least 280 px tall whenever it acts, eyes at least 24 px, the signature line at least 360 px long, plates at least 38 px caps",
+  "plates": "Plates take the OPPOSITE value of their world. World A (white void): graphite #2F2A35 plates with cream type and a 2 px cream inner border. Worlds B, C and D: cream #FAF7F0 plates with ink #1E1B22 type and a 2 px ink inner border. ClaimChip attribution chips follow the same rule. The OPINION quote card cream with a mustard top rule, a 2.5 px ink border and a contact shadow, its attribution a separate two-row chip"
+ },
+ "craft_advance": null,
+ "signature_shot": "S4 (keys 15 to 18)"
+}

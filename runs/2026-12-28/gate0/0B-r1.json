@@ -1,0 +1,82 @@
+{
+  "gate": "0B",
+  "round": 1,
+  "ship": false,
+  "scores": {"divergence": 5, "silent_first": 6, "shot_structure": 4, "retention": 6, "fit_honesty": 6},
+  "relabel_risk": "some",
+  "is_oner": false,
+  "zoom_fakes": [
+    "S1->S2: the whip-pull out of the tag lands in the same cream-page, spruce-and-Chugach-skyline world that holds the lever, and the lever comes back in that world at b7. It's a pull-out on one world.",
+    "S2->S3: both shots declare stage form-page-world. The split only reframes the lever and tag the viewer has already seen, and b11 drops straight back onto S2's field path.",
+    "S3->S4: the scale reveal is a dollyThrough:reversed pull-out across the world boundary. That's the same camera device, at nearly the same second, as 12-27's b18 pull-back (31.19 s, alt-vantage, dollyThrough:reversed)."
+  ],
+  "findings": [
+    {
+      "beat_or_shot": "Whole board vs 12-26 and 12-27 (divergence)",
+      "problem": "Palette and subject are new, but the film's skeleton is the last two films with new tags. (1) It's the third scale-pullback reveal in three days: 12-26 b15 pulls from page to map, 12-27 b18 pulls from fish lane to chart tile, and this board pulls from rig to RFI sheet, each one 'the world was a tile or sheet on a bigger surface'. (2) It's the third return-to-frame-one button. (3) The hero is again a faced prop doing the same cartoon business: Tote 'salutes, overshoots' is 12-26's WatchBox 'salutes with a stub arm that overshoots and settles'. (4) There are pins again (12-26 b9, 12-27 b7, this b15), and a paper-desk form register very close to 12-26's cream card, form and stamp desk. Muted back to back with 12-27, a viewer sees the same third-act move.",
+      "fix": "Change the reveal primitive and how it's executed, not its label. In S3 the camera holds still and every solid drains to dashed hairline in place (the declared light_story already does this). Then, on 'Fair point', HARD CUT to S4's overhead birch desk at extreme-wide, so the scale lands on the cut. If the gate needs the reveal type to stay scale-pullback, keep a short 0.6 s pull-back that runs only INSIDE S4: start on a medium overhead of the sheet and end extreme-wide. In b4, replace Tote's 'salutes, overshoots and spins half a turn' with business only an agent would have: Tote pulls a blank form out of its satchel, reads it and heads off. In b15, swap the push pin for a different prop. A bare clipboard clip on the cork board that snaps shut on nothing would serve."
+    },
+    {
+      "beat_or_shot": "Shots 2 and 3 (worlds don't change)",
+      "problem": "Three of the board's stages carry four of its five shots (override-closeup for S1 and S5, form-page-world for S2 and S3). Only S4 lands a different world. Freeze the frames either side of the S1/S2 and S2/S3 cuts and you get the same cream page, the same skyline, the same lever and tag at a different crop. That's the zoom-fest failure.",
+      "fix": "Restructure to 6 shots and 4 worlds in board_1228.py. S1 is world A: the grip against a plain cream VOID, with the skyline removed so it actually matches layout single-object-void. S2 is world B, INSIDE the phone glass: graphite screen interior, sage fields, lit by screen glow. Enter it with a carry/graphic match, the vermilion grip becoming the vermilion CONSENT button, and Tote works its fields there. The lever rises up through the bottom of the screen at b7. S3a is world C: hard cut on 'But' to a flat, front-on plum-graphite board under the cool lavender fill, holding two specimen panels, lever left and tag right. The tag stays turned edge-on here (see the b10 finding). S3b is the rehook back in world B: Tote at FINISH glances back, and the camera rides the eyeline up the shaft to the tag. S4 is world D, the overhead desk, reached by a hard cut. S5 is the match back to A. Give every shot its own pov, layout and motion_vector."
+    },
+    {
+      "beat_or_shot": "b10 (and b9, b12): weakest beat",
+      "problem": "The blank SIGNED OFF BY line is shown face-on at b1, b2, b9, b10 and then b12. b10 adds nothing new: the tag just swings and the line catches the light. That robs the rehook flip in b12 of its reveal, and it's a continuity error, because the tag already faces camera when b12 'flips over to show' it.",
+      "fix": "Cut b10's action. In b9 the tag hangs EDGE-ON or back-out (plain kraft back), so the split pairs the lit lever with an unreadable tag, and b10 becomes 'the tag turns a few degrees and stops edge-on, the face still hidden'. Then b12's flip is the first time the middle of the film shows the blank face, which makes the rehook a real reveal."
+    },
+    {
+      "beat_or_shot": "b4-b6 (Tote reads as built)",
+      "problem": "Tote pops out at b4 (8.85 s) and ticks fields that 'tick themselves in' at b5 for about 6 s before the ASKED ABOUT, NOT BUILT chip arrives at b6 (14.87 s, a 0.43 s beat stepped on by b7). The treatment's fix owed said 'from the consent tap at the latest'. A self-completing form with no label reads as a working, deployed product.",
+      "fix": "Move the chip drop into b4, in the same frame as the CONSENT tap, so it lands on Tote's satchel as Tote exits the screen. Put a matching dashed chip on the phone from b3. In b5, make the field ticks pencil-dashed rather than solid, so they read as proposed steps. Delete b6, or turn it into Tote glancing at the chip that's already riding along, and give its 0.43 s to b5."
+    },
+    {
+      "beat_or_shot": "b8 (ma-22 plate) and b15 (ma-23 claim)",
+      "problem": "b8 puts AUDIT TRAILS · CONSENT · EXPLAINABILITY up for 0.47 s, so it's unreadable, and ma-22 requires spoken_contains 'audit trails', which the VO never says. b15 lists ma-23, which requires spoken 'four' and '2025', and the VO has no 'four'.",
+      "fix": "Cut the ma-22 plate and the second chip from b8 (the treatment marked them optional). b8 becomes Tote's bow alone, or merge it into the tail of b7. Remove ma-23 from b15's claims, and let the 'AMENDMENT 1' sheet label ride on ma-09, which already names the amendment."
+    },
+    {
+      "beat_or_shot": "b13 (crammed into the last word)",
+      "problem": "In 0.46 s the pen drifts in, looks left, looks right and shrugs its cap off, two chalk outlines draw on and the WHO REVIEWS · WHICH TRANSACTIONS plate lands. Then the S4 cut wipes all of it. None of it survives the real read.",
+      "fix": "Re-anchor b13 at about fraction 0.55 of VO line 4 (on 'who signs off'), and move b12's tag flip earlier, to about fraction 0.25 (on 'don't say'). That gives the pen-and-outline beat at least 2 s before the cut. Reduce the pen's business to one look and one shrug."
+    },
+    {
+      "beat_or_shot": "b14 (the bending lever)",
+      "problem": "'Its corner curling so the lever bends with it' reads muted as 'the safeguard is flimsy'. That sours the credit beat (ma-08), and the facts don't support it. The fair point is that the request buys nothing, not that the override is weak.",
+      "fix": "Drop the bend. The sheet corner may lift, but the dashed lever stays straight and upright, and the 'buys nothing' idea is carried by the NO OBLIGATION TO BUY tag alone."
+    },
+    {
+      "beat_or_shot": "b1, b18 (the empty grip risks reading as 'nobody')",
+      "problem": "The frame-one dashed hand 'flickers beside the empty grip and never closes', and the film ends on exactly the same frame. The last image says no human will ever take this lever, which is the never_say 'nobody' reading. The request does ask for human oversight. What it doesn't name is WHO. The throughline also ends where it started, so the state never evolves.",
+      "fix": "In b18, the dashed Unnamed hand CLOSES on the grip, still dashed and faceless, using the dashed = proposed vocabulary S4 establishes. The tag beneath stays blank and carries NOT SAID · PER THE STATE RFI. The end frame rhymes with frame one but has moved on: a human was asked for, and the name still isn't there. b1 keeps the hand open and flickering as the plant."
+    },
+    {
+      "beat_or_shot": "b16-b17 (quote card falls off)",
+      "problem": "A card that 'won't hold, peels and flutters down' with emotion 'deflated' reads muted as the column's idea failing or being rejected. That editorializes against the columnist and can look as if the state refused the ask.",
+      "fix": "The card CLIPS to the tag's string BESIDE the line, not over it, with its OPINION label on the card. The blank line stays visible and empty next to it, so the ask hangs there and the line is still unsigned. b17's action becomes the card swinging into place and settling, the tag turning so both read together. Throughline T4/T5 becomes 'the column's card hangs beside it, the line still blank'."
+    },
+    {
+      "beat_or_shot": "b18 (end hold) and hook headline",
+      "problem": "b18 holds the frame-one composition for about 7 s (45.45 to 52.4 s), which pads the length with a held frame. The headline OVERRIDE ASKED. SIGNER NOT NAMED gives no known name and no number, as the under-a-minute bar asks.",
+      "fix": "Put the hand-closing action from the earlier finding on the VO's 'name line didn't', then give 2 s of tail motion only (the tag swaying, the dashed hand's outline shimmering). Add the known name and a number to the frame-one chip, not the headline: 'MYALASKA AI REQUEST · 4 PAGES · PER THE STATE RFI'. If the 4-page figure has no claim id, use 'STATE RFI 02-107-26'."
+    },
+    {
+      "beat_or_shot": "b4 plate attribution",
+      "problem": "ma-03 requires attribution_on_screen 'STATE RFI', and the MULTI-STEP TRANSACTIONS ON YOUR BEHALF plate carries none.",
+      "fix": "Set the b4 annotation to 'MULTI-STEP TRANSACTIONS ON YOUR BEHALF · STATE RFI'."
+    }
+  ],
+  "sag_point": "Under a minute the soft stretch is 20.45 to 26 s (b9-b10). It's the third and fourth showing of the same blank tag before the rehook, with nothing new happening, and it's where a scroller leaves. After that, the 7 s end hold.",
+  "button_pays_hook": "Partly. The button calls back frame one's 'whose name goes there?', but the identical frame plus the falling card reads as 'nobody, and the column failed' rather than 'a human was asked for, still not named'. The hand-closing and clip-beside fixes make it pay honestly.",
+  "fair_case_drawn": "Yes, as one beat (S4, b14-b15). Keep it, minus the lever bend.",
+  "figures": "Thumb: justified, it taps CONSENT. Dashed hand: justified as the unnamed signer, but it must close at the end (see the b1/b18 finding). Tote: justified, its b11 glance at FINISH is the film's argument, but b4's salute is idle business. No columnist is drawn, which is correct.",
+  "strengths": [
+    "b11-b12, Tote's gripper hovering over FINISH as it glances back at the lever, is a real picture of the one point (an agent about to finish a transaction, with nothing saying who signs) and a credible rehook inside 25 to 38 s.",
+    "b9's split pairs the VO 'an override is a lever and a sign-off is a name' with a lever against a signature line. It's the cleanest metaphor-to-picture match the dispatch has had in a week.",
+    "The palette (cream, sage, kraft, one vermilion accent) is a genuinely new color world against 12-27's river navy and 12-26's rain teal.",
+    "No PFD, DMV or license label appears anywhere. The column is always OPINION and never drawn as a person. The VO stays inside never_say ('asked vendors about', 'don't say', 'the notice page lists').",
+    "The fair case is drawn as a real picture turn, not a chip, and it credits the state with the override before it raises the open line."
+  ],
+  "one_sentence_fix": "Split S3 into a hard-cut plum-graphite specimen board and a separate in-phone rehook world, reach the fair case by a hard cut instead of 12-27's pull-back, and end on the dashed hand closing on the grip over the still-blank line, so the film cuts across four worlds and ends on 'asked for, not named' rather than 'nobody'."
+}

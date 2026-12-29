@@ -1,0 +1,26 @@
+About 300 potential services for the app with your PFD. Its AI request doesn't say who signs off.
+An override is a lever. A sign-off is a name, and only a name answers for what an agent does.
+
+On November 25th, 2025, Alaska's Department of Administration asked vendors about AI in the myAlaska app. The request describes AI that would finish multi-step state transactions on a user's behalf, based on that user's consent and preferences.
+
+The request also asks for a redesign to hold about 300 potential digital services. That's the app that already handles Permanent Fund applications, DMV services and retirement and benefits services.
+
+To its credit, the request asks vendors for mechanisms for human oversight, override and correction. It also asks for audit trails, consent management and testing for misuse and hallucination.
+
+Those are real safeguards. They still aren't a signature.
+
+The request and its one amendment don't say who reviews an agent's action. They don't say which transactions it could finish without a person signing off.
+
+In fairness, the request doesn't oblige the state to buy anything. The state's notice page lists no follow-on bid request or contract award.
+
+On December 28th, behavioral scientist Gleb Tsipursky revived the request in an Alaska Watchman opinion column.
+
+He wrote that a dividend application, a medical record or a license should never change without "a named human being who approved it."
+
+The override made the list. The name line didn't.
+
+A request for information was an early place to write that line in. If a bid request ever follows, it shouldn't leave the sign-off to a vendor's design.
+
+Which state transaction would you want a named person to approve before an AI agent finishes it, and why that one?
+
+#ArtificialIntelligence #Alaska #GovTech #HumanInTheLoop
