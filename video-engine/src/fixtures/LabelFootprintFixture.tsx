@@ -12,7 +12,11 @@
 // Machine pass 2026-12-12 (faced-prop-label-collision): shot 2, under the CSS push-in, holds a faced card
 // drawn to Ep1212 cut 1's TimeCard geometry, its NAME line printed through the bottom strokes of its own
 // eye boxes (must FAIL as struck), beside the lib TimeCard as fixed that day (its NAME line clear, passes).
+// Weekly pass 2026-12-30 (caption-card-not-a-cover): shot 2, outside the camera as a film's caption is, a
+// tag the lib CaptionBar card sits on (must FAIL, Ep1229 r2's S7 GOAL tag under the card) beside a tag under
+// a band rect marked data-band="ok" that is not the card (decor caption_band_check owns, passes).
 import React from 'react';
+import {CaptionBar} from '../lib/captions';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {Suit} from '../lib/people';
 import {TimeCard} from '../lib/timecard';
@@ -93,6 +97,12 @@ const ShotTwo: React.FC = () => {
           <TimeCard f={f} x={300} y={900} s={0.8} label="CLEAR NAME" shadow={false} />
         </svg>
       </div>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
+        <T x={220} y={1440} size={30}>GOAL TAG</T>
+        <T x={540} y={1620} size={30}>BAND DECOR</T>
+        <rect x={380} y={1590} width={320} height={44} fill="#2B2B2B" data-band="ok" />
+      </svg>
+      <CaptionBar cues={[{t: 0, d: 2, text: 'THE CAPTION'}]} />
     </AbsoluteFill>
   );
 };
