@@ -75,10 +75,10 @@ B = [
  (8, 2, 0.0, "clank", "a brass BrassPlate on an ink backing board",
   "lands on the graphic match, its top engraved rule exactly where the beam just was, set low and close into the saffron wall with weight beside a small window onto the Alaska Range with flat terracotta-umber spruce, its first row engraving letter by letter with a spark at the cutter, an empty brass hook under it",
   "proud", "AURORA-AI · UAF-LED · IN AUGUST", "window-shaft motes drift across the plate", ""),
- (9, 2, W("Alaska"), "clink", "the empty brass hook under the plate",
+ (9, 2, W("Alaska"), "tock", "the empty brass hook under the plate",
   "takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
   "steady", "", "the hook rocks to rest", ""),
- (10, 2, W("Cordova"), "scribble", "the plate's second row",
+ (10, 2, W("Cordova"), "rattle", "the plate's second row",
   "engraves evenly in one line as the cutter's spark drops off the brass and lands on the sill, no glint, the same weight as the first",
   "plain", "WITH CORDOVA ELECTRIC", "a spark fades off the cutter", ""),
  (11, 2, W("seven"), "ching", "the plate's bottom row",
@@ -93,14 +93,14 @@ B = [
  (14, 3, W("and"), "rattle", "a cream HangTag with a dashed border",
   "swings onto the Genset bowl's chain as the hand leaves with its tag (PEOPLE DECIDE leaving frame in the glove), the only text on the Genset bowl, the soot plume unchanged",
   "hopeful", "GOAL · LESS DIESEL · PER UAF", "the tag rocks on the chain", ""),
- (15, 4, W("Richard"), "thock", "a solid saffron bar with an ink outline and $725,000 chalked on its face",
+ (15, 4, 0.0, "thock", "a solid saffron bar with an ink outline and $725,000 chalked on its face",
   "stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim, a chalk-dust halo, the big scale's knit brows and a blank miniature of the GOAL tag on its left chain, as a small chalk key draws itself in the corner",
   "steady", "$725,000 · SOLID = FUNDED · DASHED = ESTIMATE", "chalk dust drifts off the key", ""),
  (16, 4, W("usable"), "scrape", "a chalk-dashed bar outline",
   "starts climbing up from the baseline beside the solid bar, dash by dash with a dust puff on each, while the key fades out and the small scale leans back to watch",
   "curious", "", "chalk dust puffs at each dash",
   "rehook: the dashed estimate outline starts climbing past the lit $725,000 bar, the scrape rising in pitch"),
- (17, 4, W("seven"), "tap", "the chalk-dashed bar outline",
+ (17, 4, W("seven"), "knock", "the chalk-dashed bar outline",
   "climbs past the solid bar and out of the top of the frame in a held breath, the estimate plate riding on the outline itself, the camera tilting up after it and never finding its top, while the small scale's face looks up and its jaw drops",
   "awed", "ABOUT $7M ESTIMATE · PER ALASKA'S NEWS SOURCE", "the scale rocks back on its feet", ""),
  (18, 5, 0.0, "page", "the solid $725,000 bar",
@@ -112,14 +112,17 @@ B = [
  (22, 5, W("one"), "boing", SMALL,
   "crouches at the edge of step one on 'one', gathering itself, then on 'mostly' reaches one beam end up to tap the dashed second step so its dashes flicker, then on 'research' aborts and pulls back onto the solid step and settles, the same reach it made for the missing post",
   "cautious", "", "the dashes flicker and hold", ""),
- (23, 6, W("diesel"), "squeak", HAND,
+ (23, 6, 0.0, "squeak", HAND,
   "on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the GOAL tag sways in frame on the Genset bowl's chain, readable through the whole of 'the goal'",
   "grateful", "", "the bowls swing gently", ""),
  (24, 6, W("Step"), "swish", "one torn calendar page with a brass grommet",
-  "drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame",
-  "hopeful", "STEP ONE · MOSTLY RESEARCH", "the page turns once on the hook", ""),
+  "drifts in as the camera cranes up off the scale and stops under the plate (its $725,000 row and the hook), and catches on the plate's empty hook on 'one', the never-level beam and the scale's face still in frame below it, the Cordova row above the top edge",
+  "hopeful", "STEP ONE · MOSTLY RESEARCH · PER ALASKA'S NEWS SOURCE · AUGUST", "the page turns once on the hook", ""),
+ (26, 6, W("two"), "pencil", "a chalk-dashed ghost page beside the hung page",
+  "draws itself dash by dash on the wall beside step one on 'two', a page that is not there yet, carrying its own estimate, the scale's face turning up to it",
+  "hopeful", "STEP TWO · ABOUT $7M ESTIMATE · PER ALASKA'S NEWS SOURCE", "its dashes march once and hold", ""),
  (25, 6, 0.98, "ring", "the torn page's brass grommet",
-  "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+  "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook beside the dashed step two into the fade, the never-level beam and the scale's face in frame below, no hand in the last frame",
   "hopeful", "", "the page sways and settles", ""),
 ]
 
@@ -127,7 +130,7 @@ PLATE_AT = {i: "on-object" for i in range(1, 40)}
 CLAIM_MAP = {1: ["c-01"], 2: ["c-01"], 3: ["c-01"], 4: ["c-01"], 5: ["c-12"], 6: ["c-13"], 7: ["c-13"],
              8: ["c-09", "c-08"], 9: ["narration"], 10: ["c-11"], 11: ["c-08"], 12: ["c-16"], 13: ["c-16"], 14: ["c-17"],
              15: ["c-08", "c-21"], 16: ["c-21"], 17: ["c-21"], 18: ["c-20", "c-21"], 19: ["c-20"],
-             22: ["c-20", "c-21"], 23: ["c-16", "c-17"], 24: ["c-20"], 25: ["c-20", "c-21"]}
+             22: ["c-20", "c-21"], 23: ["c-16", "c-17"], 24: ["c-20"], 26: ["c-21"], 25: ["c-20", "c-21"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
@@ -144,7 +147,7 @@ S = [
  (6, 5, "wide-establish", "wide", "low", "terracotta-chalkboard", "cross-section-cutaway", "grid-modular", "assemble-build", "structure-as-subject", "morph", "build", "Step one",
   "A visible build, the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step still carrying its estimate plate, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE · MOSTLY RESEARCH · PER ALASKA'S NEWS SOURCE, then crouches, reaches to tap the dashed step and pulls back over a full second and a half"),
  (7, 6, "push-detail", "close", "low", "saffron-chart-room", "eye-level-immersive", "stacked-layers", "push-in-only", "structure-as-subject", "match-cut", "match", "Steadied, not level",
-  "A match cut beam to beam on the same hub point back to the daylight room, the gloved palm catching the big scale's drifting beam, never level, the GOAL tag in frame on the Genset chain, then a crane up that stops on the bottom of the plate, its $725,000 row and hook, where a torn calendar page catches on the hook, STEP ONE · MOSTLY RESEARCH, its grommet ringing the brass once"),
+  "A match cut beam to beam on the same hub point back to the daylight room, the gloved palm catching the big scale's drifting beam, never level, the GOAL tag in frame on the Genset chain, then a short crane up that stops under the plate, its $725,000 row and hook, where a torn calendar page catches on the hook, STEP ONE · MOSTLY RESEARCH, a dashed ghost page STEP TWO · ABOUT $7M ESTIMATE drawing itself beside it on 'two', and the grommet ringing the brass once over the never-level beam and the scale's face"),
 ]
 
 AMBIENT = {1: "a low room tone and the buzz of one bare bulb", 2: "a bright daylight room tone and a faint generator hum from the bowl",
@@ -156,7 +159,7 @@ CENTER = {1: "the headline y440 to 600, the corkboard x120 to 960 y640 to 1320, 
           4: "the hub face x420 y760 at least 200 px across, the beam x40 to 980 at y810 with the ink-iron weight at x620, the forecast curve x600 to 980 y520 to 740 with its SUGGESTION tag at x860 y780, the glove entering from x1080 y700, the GOAL tag on the Genset bowl's chain x120 to 420 y1000 to 1080, every path above y1280",
           5: "the solid bar x260 to 480 y700 to 1280 on the chalk baseline at y1280 with $725,000 chalked at y960, the dashed outline x560 to 780 rising from y1280 off the top edge, the small scale x40 to 300 y860 to 1290 at least 420 px tall with a hub face 90 px or more at x170 y980 and a blank miniature GOAL tag on its left chain, the key x620 to 1000 y1180 to 1260 fading before the plate, the estimate plate riding on the dashed outline at its top in frame after the tilt",
           6: "locked low at step one, step one (the toppled bar) x120 to 620 y1140 to 1280 with nine pages inside, one dashed step two x620 to 940 y980 to 1140 carrying the estimate plate until PHASE ONE lands, a faint dashed edge of step three x940 to 1040 y840 to 980, the small scale on step one x350 to 610 y720 to 1140 with its hub at x480 and its beam at y860 (the S7 match point), the phase chip on step one's riser x160 to 520 y1200 to 1260",
-          7: "first the big scale's beam at y860 exactly where S6's small beam was, x60 to 900, hub face x480 y880 at least 200 px, the glove's palm on the beam at x700 y860 beside the weight at x620, the GOAL tag on the Genset bowl's chain x120 to 420 y1000 to 1080 readable through 'the goal', then the crane stops on the bottom of the S3 plate, its $725,000 PROJECT AWARD row at about y560 to 620 under the top edge with the WITH CORDOVA ELECTRIC row above the frame, the hook x540 y700 to 760 and the torn page hanging from it x440 to 640 y760 to 900, the beam and glove below frame"}
+          7: "first the big scale's beam at y860 exactly where S6's small beam was, x60 to 900, hub face x480 y880 at least 200 px, the glove's palm on the beam at x700 y860 beside the weight at x620, the GOAL tag on the Genset bowl's chain x120 to 420 y1000 to 1080 readable through 'the goal', then a short crane stops under the S3 plate, its $725,000 and PROJECT AWARD · PER UAF rows at about y40 to 160 under the top edge with the WITH CORDOVA ELECTRIC row above the frame, the hook x290 y300 to 390 and the torn page hanging from it x50 to 530 y330 to 760, the dashed ghost page STEP TWO x550 to 1030 y330 to 760 beside it, the never-level beam and the hub face below them at about y1100 to 1200, the glove gone"}
 HERO = {
  1: ("corkboard bill + rolling total line + pushpins + source chip", "primary the total line's $1,000+ and the torn pin corner 70%, secondary the envelope window and creases 20%, tertiary the cork and bulb 10%"),
  2: ("faced copper ScalePans (arched yoke, bowl pans) + plinth island + Genset + three houses + dashed ghost post", "primary the hub face and beam 60%, secondary the bowls and the reach 25%, tertiary the plinth and floor edge 15%"),
@@ -164,7 +167,7 @@ HERO = {
  4: ("faced copper ScalePans + magenta ForecastTrace + gloved Hand + ink-iron weight + GOAL HangTag", "primary the hand's read and slide 50%, secondary the face easing 30%, tertiary the forecast and tag 20%"),
  5: ("solid $725,000 bar + dashed $7M outline + small faced scale + chalk key", "primary the dashed outline's climb 60%, secondary the solid bar 25%, tertiary the gaping scale 15%"),
  6: ("toppled bar step one + TearCalendar pages + dashed step two + small faced scale", "primary step one and the scale's reach 60%, secondary the phase chip and the pages 25%, tertiary the dashed steps 15%"),
- 7: ("faced copper ScalePans + gloved palm + BrassPlate + torn page on the hook", "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"),
+ 7: ("faced copper ScalePans + gloved palm + BrassPlate + torn page on the hook + dashed ghost page", "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"),
 }
 PARTS = {1: 36, 2: 64, 3: 36, 4: 56, 5: 40, 6: 46, 7: 52}
 KICKS = (2, 17)

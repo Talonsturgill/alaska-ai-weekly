@@ -1,71 +1,72 @@
 {
- "lines": [
-  {
-   "idx": 0,
-   "text": "A diesel price spike pushed some rural Alaska power bills past a thousand dollars, the Anchorage Press reported.",
-   "claims": [
-    "c-01"
-   ]
+  "lines": [
+    {
+      "idx": 0,
+      "text": "A diesel price spike pushed some rural Alaska power bills past a thousand dollars, the Anchorage Press reported.",
+      "claims": [
+        "c-01"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "Remote microgrids balance supply and demand with no bigger grid to lean on.",
+      "claims": [
+        "c-12",
+        "c-13"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "In August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
+      "claims": [
+        "c-08",
+        "c-09",
+        "c-11"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "UAF says it's expected to improve forecasting and reduce diesel use.",
+      "claims": [
+        "c-16",
+        "c-17"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "But project lead Richard Wies estimated a usable product would need a second phase, around seven million dollars.",
+      "claims": [
+        "c-18",
+        "c-21"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "In August he called phase one mostly research.",
+      "claims": [
+        "c-20"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
+      "claims": [
+        "c-17",
+        "c-20",
+        "c-21"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "U A F": "UAF",
+    "a thousand dollars": "$1,000",
+    "seven hundred twenty-five thousand dollar": "$725,000",
+    "seven million dollars": "$7 million"
   },
-  {
-   "idx": 1,
-   "text": "Remote microgrids balance supply and demand with no bigger grid to lean on.",
-   "claims": [
-    "c-12",
-    "c-13"
-   ]
+  "caption_quotes": [],
+  "pronunciation": {
+    "AURORA-AI": "uh-ROAR-uh A I",
+    "UAF": "U A F"
   },
-  {
-   "idx": 2,
-   "text": "In August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
-   "claims": [
-    "c-08",
-    "c-09",
-    "c-11"
-   ]
-  },
-  {
-   "idx": 3,
-   "text": "UAF says it's expected to improve forecasting and reduce diesel use.",
-   "claims": [
-    "c-17"
-   ]
-  },
-  {
-   "idx": 4,
-   "text": "But project lead Richard Wies estimated a usable product would need a second phase, around seven million dollars.",
-   "claims": [
-    "c-18",
-    "c-21"
-   ]
-  },
-  {
-   "idx": 5,
-   "text": "In August he called phase one mostly research.",
-   "claims": [
-    "c-20"
-   ]
-  },
-  {
-   "idx": 6,
-   "text": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
-   "claims": [
-    "c-17",
-    "c-20",
-    "c-21"
-   ]
-  }
- ],
- "caption_fixups": {
-  "U A F": "UAF",
-  "a thousand dollars": "$1,000",
-  "seven hundred twenty-five thousand dollar": "$725,000",
-  "seven million dollars": "$7 million"
- },
- "caption_quotes": [],
- "pronunciation": {
-  "AURORA-AI": "uh-ROAR-uh A I",
-  "UAF": "U A F"
- },
- "caption_split_after": []
+  "caption_split_after": []
 }

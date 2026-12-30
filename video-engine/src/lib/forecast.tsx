@@ -101,7 +101,7 @@ export interface ForecastTraceProps {
   /** 2026-12-29 ("Nothing To Lean On"): recolour the trace off the amber/cyan default. `observed` and its
    *  `observedOpacity` paint the run that happened and the NOW dot, `line` the predicted dashes and the cone
    *  edges, `cone` the cone fill. Omitted keys keep the defaults, so shipped films render unchanged. */
-  colors?: {observed?: string; observedOpacity?: number; line?: string; cone?: string};
+  colors?: {observed?: string; observedOpacity?: number; line?: string; cone?: string; coneOpacity?: number};
 }
 
 const poly = (pts: Array<[number, number]>) =>
@@ -159,8 +159,8 @@ export const ForecastTrace: React.FC<ForecastTraceProps> = ({
     <g transform={`translate(${x},${y}) scale(${scale})`}>
       <defs>
         <linearGradient id={`${uid}cone`} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor={cCone} stopOpacity={0.30} />
-          <stop offset="1" stopColor={cCone} stopOpacity={0.06} />
+          <stop offset="0" stopColor={cCone} stopOpacity={colors?.coneOpacity ?? 0.30} />
+          <stop offset="1" stopColor={cCone} stopOpacity={(colors?.coneOpacity ?? 0.30) * 0.2} />
         </linearGradient>
         <clipPath id={`${uid}clip`}>
           {/* the cone is revealed left to right with the prediction, never before it */}

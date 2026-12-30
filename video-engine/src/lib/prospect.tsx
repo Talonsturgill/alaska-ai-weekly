@@ -154,11 +154,11 @@ export const tagShift = (atX: number, w: number, camScale = 1, margin = 54, fram
  * the string angles to follow it, so the knot never moves. Without atX the tag draws exactly as before.
  */
 /** 2026-12-29: `border` 'dashed' draws an inset dashed rule in `borderColor` (default ink) inside the tag edge; omitted = as shipped */
-export const HangTag: React.FC<{text: string; size?: number; tone?: TagTone; drop?: number; rot?: number; sway?: number; f?: number; k?: number; lines?: string[]; atX?: number; camScale?: number; margin?: number; border?: 'solid' | 'dashed'; borderColor?: string; string?: string}> =
-({text, size = 26, tone = 'brass', drop = 46, rot = 0, sway = 3, f = 0, k = 1, lines, atX, camScale = 1, margin = 54, border, borderColor = INK, string}) => {
+export const HangTag: React.FC<{text: string; size?: number; tone?: TagTone; drop?: number; rot?: number; sway?: number; f?: number; k?: number; lines?: string[]; atX?: number; camScale?: number; margin?: number; border?: 'solid' | 'dashed'; borderColor?: string; string?: string; padY?: number}> =
+({text, size = 26, tone = 'brass', drop = 46, rot = 0, sway = 3, f = 0, k = 1, lines, atX, camScale = 1, margin = 54, border, borderColor = INK, string, padY = 0}) => {
   const ls = lines ?? [text];
   const w = Math.max(...ls.map((l) => monoW(l, size, 1.2))) + 40;
-  const h = ls.length * (size + 12) + 16;
+  const h = ls.length * (size + 12) + 16 + 2 * padY;
   const T = TAGT[tone];
   const kk = clamp01(k);
   if (kk <= 0.02) return null;
@@ -175,7 +175,7 @@ export const HangTag: React.FC<{text: string; size?: number; tone?: TagTone; dro
         {border === 'dashed' && <path d={`M${-w / 2 + 8},17 L${-16},7 L16,7 L${w / 2 - 8},17 L${w / 2 - 8},${h - 9} L${-w / 2 + 8},${h - 9} Z`} fill="none" stroke={borderColor} strokeWidth={3} strokeDasharray="9 6" strokeLinejoin="round" />}
         <circle cx={0} cy={10} r={4.4} fill="#10151F" stroke={INK} strokeWidth={1.6} />
         {ls.map((l, i) => (
-          <text key={i} x={0} y={14 + (size + 12) * (i + 0.5) + size * 0.36 - 1} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={size} letterSpacing={1.2} fill={T.fg}>{l}</text>
+          <text key={i} x={0} y={14 + padY + (size + 12) * (i + 0.5) + size * 0.36 - 1} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={size} letterSpacing={1.2} fill={T.fg}>{l}</text>
         ))}
       </g>
     </g>

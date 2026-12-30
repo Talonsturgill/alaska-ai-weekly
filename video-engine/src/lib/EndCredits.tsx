@@ -81,9 +81,9 @@ export const BACKDROP_BAND = 0.97;
 //     backdrop={<Sequence from={-last.dur}><Shot n={..} from={last.from} dur={last.dur} .. /></Sequence>} />
 // Omitted, the card renders exactly as before, so no shipped episode changes.
 export const EndCredits: React.FC<{data: CreditsData; durationInFrames: number; paperDesk?: boolean; srcMax?: number; musicMax?: number;
-  backdrop?: React.ReactNode; backdropDim?: number; bloom?: boolean}> = ({
+  backdrop?: React.ReactNode; backdropDim?: number; bloom?: boolean; markFill?: string}> = ({
   data, durationInFrames, paperDesk = false, srcMax: srcMaxProp, musicMax: musicMaxProp,
-  backdrop, backdropDim = 0.55, bloom = true,
+  backdrop, backdropDim = 0.55, bloom = true, markFill = '#8C7A45',
 }) => {
   // CREDITS TYPE TOO SMALL AT PHONE SIZE (2026-11-13, all three judges; also 10-31 and 11-12).
   // Sources were capped at 22px, about 5px tall in a 270px-wide feed thumbnail. A prop wins, then
@@ -187,7 +187,7 @@ export const EndCredits: React.FC<{data: CreditsData; durationInFrames: number; 
         <g transform={`translate(${W / 2},${markY})`} opacity={mark}>
           <rect x={-monoW('ALASKA.AI', 46, 2) / 2 - 28} y={-46} rx={5}
                 width={monoW('ALASKA.AI', 46, 2) + 56} height={86}
-                fill="#8C7A45" stroke={INK} strokeWidth={5} />
+                fill={markFill} stroke={INK} strokeWidth={5} />
           <text x={0} y={16} textAnchor="middle" fontFamily={MONO} fontSize={46}
                 fontWeight={700} fill="#241F13" letterSpacing={2}>ALASKA.AI</text>
         </g>

@@ -160,6 +160,9 @@
     "24": [
       "c-20"
     ],
+    "26": [
+      "c-21"
+    ],
     "25": [
       "c-20",
       "c-21"
@@ -211,7 +214,7 @@
         "state": "T3c reaching for the dashed step two and pulling back, the rhyme of the post reach"
       },
       {
-        "at_s": 36.75,
+        "at_s": 36.48,
         "state": "T4 steadied by the hand, never level"
       }
     ]
@@ -390,7 +393,7 @@
       },
       "id": 4,
       "start_s": 21.44,
-      "t": "21.440-26.750"
+      "t": "21.440-25.400"
     },
     {
       "title": "The climb",
@@ -417,8 +420,8 @@
         "detail_note": "primary the dashed outline's climb 60%, secondary the solid bar 25%, tertiary the gaping scale 15%"
       },
       "id": 5,
-      "start_s": 26.75,
-      "t": "26.750-32.760"
+      "start_s": 25.4,
+      "t": "25.400-32.760"
     },
     {
       "title": "Step one",
@@ -446,7 +449,7 @@
       },
       "id": 6,
       "start_s": 32.76,
-      "t": "32.760-36.750"
+      "t": "32.760-36.480"
     },
     {
       "title": "Steadied, not level",
@@ -463,18 +466,18 @@
       "transition_in": "match-cut",
       "thread": "match",
       "stage3d": "planes",
-      "centered": "first the big scale's beam at y860 exactly where S6's small beam was, x60 to 900, hub face x480 y880 at least 200 px, the glove's palm on the beam at x700 y860 beside the weight at x620, the GOAL tag on the Genset bowl's chain x120 to 420 y1000 to 1080 readable through 'the goal', then the crane stops on the bottom of the S3 plate, its $725,000 PROJECT AWARD row at about y560 to 620 under the top edge with the WITH CORDOVA ELECTRIC row above the frame, the hook x540 y700 to 760 and the torn page hanging from it x440 to 640 y760 to 900, the beam and glove below frame",
-      "means": "A match cut beam to beam on the same hub point back to the daylight room, the gloved palm catching the big scale's drifting beam, never level, the GOAL tag in frame on the Genset chain, then a crane up that stops on the bottom of the plate, its $725,000 row and hook, where a torn calendar page catches on the hook, STEP ONE \u00b7 MOSTLY RESEARCH, its grommet ringing the brass once",
+      "centered": "first the big scale's beam at y860 exactly where S6's small beam was, x60 to 900, hub face x480 y880 at least 200 px, the glove's palm on the beam at x700 y860 beside the weight at x620, the GOAL tag on the Genset bowl's chain x120 to 420 y1000 to 1080 readable through 'the goal', then a short crane stops under the S3 plate, its $725,000 and PROJECT AWARD \u00b7 PER UAF rows at about y40 to 160 under the top edge with the WITH CORDOVA ELECTRIC row above the frame, the hook x290 y300 to 390 and the torn page hanging from it x50 to 530 y330 to 760, the dashed ghost page STEP TWO x550 to 1030 y330 to 760 beside it, the never-level beam and the hub face below them at about y1100 to 1200, the glove gone",
+      "means": "A match cut beam to beam on the same hub point back to the daylight room, the gloved palm catching the big scale's drifting beam, never level, the GOAL tag in frame on the Genset chain, then a short crane up that stops under the plate, its $725,000 row and hook, where a torn calendar page catches on the hook, STEP ONE \u00b7 MOSTLY RESEARCH, a dashed ghost page STEP TWO \u00b7 ABOUT $7M ESTIMATE drawing itself beside it on 'two', and the grommet ringing the brass once over the never-level beam and the scale's face",
       "ambient": "a bright daylight room tone",
       "hero": {
-        "name": "faced copper ScalePans + gloved palm + BrassPlate + torn page on the hook",
+        "name": "faced copper ScalePans + gloved palm + BrassPlate + torn page on the hook + dashed ghost page",
         "parts": 52,
         "zones": 3,
         "detail_note": "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"
       },
       "id": 7,
-      "start_s": 36.75,
-      "t": "36.750-44.580"
+      "start_s": 36.48,
+      "t": "36.480-44.580"
     }
   ],
   "beats": [
@@ -774,7 +777,7 @@
       "vo": "In August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
       "phrase": "Alaska Fairbanks project with",
       "shows": "the empty brass hook under the plate takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
-      "sfx": "clink",
+      "sfx": "tock",
       "means": "takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
       "rehook": "",
       "draw": {
@@ -809,7 +812,7 @@
       "vo": "In August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
       "phrase": "Cordova Electric, won a",
       "shows": "the plate's second row engraves evenly in one line as the cutter's spark drops off the brass and lands on the sill, no glint, the same weight as the first, a plate reads WITH CORDOVA ELECTRIC",
-      "sfx": "scribble",
+      "sfx": "rattle",
       "means": "with cordova electric",
       "rehook": "",
       "draw": {
@@ -967,22 +970,22 @@
         "reaction": "the tag rocks on the chain",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "23.870-26.750",
+      "t": "23.870-25.400",
       "key": 14
     },
     {
       "id": 15,
       "shot": 5,
-      "at_s": 26.75,
+      "at_s": 25.4,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": 1.35
+        "offset": 0.0
       },
-      "offset": 1.35,
+      "offset": 0.0,
       "vo": "But project lead Richard Wies estimated a usable product would need a second phase, around seven million dollars.",
-      "phrase": "Richard Wies estimated a",
+      "phrase": "But project lead Richard",
       "shows": "a solid saffron bar with an ink outline and $725,000 chalked on its face stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim, a chalk-dust halo, the big scale's knit brows and a blank miniature of the GOAL tag on its left chain, as a small chalk key draws itself in the corner, a plate reads $725,000 \u00b7 SOLID = FUNDED \u00b7 DASHED = ESTIMATE",
       "sfx": "thock",
       "means": "$725,000 \u00b7 solid = funded \u00b7 dashed = estimate",
@@ -1003,7 +1006,7 @@
         "reaction": "chalk dust drifts off the key",
         "ambient": "a quiet room tone and chalk on a board"
       },
-      "t": "26.750-28.310",
+      "t": "25.400-28.310",
       "key": 15
     },
     {
@@ -1055,7 +1058,7 @@
       "vo": "But project lead Richard Wies estimated a usable product would need a second phase, around seven million dollars.",
       "phrase": "seven million dollars.",
       "shows": "the chalk-dashed bar outline climbs past the solid bar and out of the top of the frame in a held breath, the estimate plate riding on the outline itself, the camera tilting up after it and never finding its top, while the small scale's face looks up and its jaw drops, a plate reads ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE",
-      "sfx": "tap",
+      "sfx": "knock",
       "means": "about $7m estimate \u00b7 per alaska's news source",
       "rehook": "",
       "draw": {
@@ -1181,22 +1184,22 @@
         "reaction": "the dashes flicker and hold",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "34.130-36.750",
+      "t": "34.130-36.480",
       "key": 22
     },
     {
       "id": 21,
       "shot": 7,
-      "at_s": 36.75,
+      "at_s": 36.48,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 0.27
+        "offset": 0.0
       },
-      "offset": 0.27,
+      "offset": 0.0,
       "vo": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
-      "phrase": "diesel is the goal.",
+      "phrase": "Less diesel is the",
       "shows": "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an oxblood cuff on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the GOAL tag sways in frame on the Genset bowl's chain, readable through the whole of 'the goal'",
       "sfx": "squeak",
       "means": "on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the alaska range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the goal tag sways in frame on the genset bowl's chain, readable through the whole of 'the goal'",
@@ -1217,7 +1220,7 @@
         "reaction": "the bowls swing gently",
         "ambient": "a bright daylight room tone"
       },
-      "t": "36.750-38.470",
+      "t": "36.480-38.470",
       "key": 23
     },
     {
@@ -1233,30 +1236,65 @@
       "offset": 1.99,
       "vo": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
       "phrase": "Step one is mostly",
-      "shows": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame, a plate reads STEP ONE \u00b7 MOSTLY RESEARCH",
+      "shows": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale and stops under the plate (its $725,000 row and the hook), and catches on the plate's empty hook on 'one', the never-level beam and the scale's face still in frame below it, the Cordova row above the top edge, a plate reads STEP ONE \u00b7 MOSTLY RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE \u00b7 AUGUST",
       "sfx": "swish",
-      "means": "step one \u00b7 mostly research",
+      "means": "step one \u00b7 mostly research \u00b7 per alaska's news source \u00b7 august",
       "rehook": "",
       "draw": {
         "subject": "one torn calendar page with a brass grommet",
-        "action": "drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame",
+        "action": "drifts in as the camera cranes up off the scale and stops under the plate (its $725,000 row and the hook), and catches on the plate's empty hook on 'one', the never-level beam and the scale's face still in frame below it, the Cordova row above the top edge",
         "emotion": "hopeful",
-        "annotation": "STEP ONE \u00b7 MOSTLY RESEARCH"
+        "annotation": "STEP ONE \u00b7 MOSTLY RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE \u00b7 AUGUST"
       },
       "plate_at": "on-object",
       "claims": [
         "c-20"
       ],
       "choreo": {
-        "primary": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame, a plate reads STEP ONE \u00b7 MOSTLY RESEARCH",
+        "primary": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale and stops under the plate (its $725,000 row and the hook), and catches on the plate's empty hook on 'one', the never-level beam and the scale's face still in frame below it, the Cordova row above the top edge, a plate reads STEP ONE \u00b7 MOSTLY RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE \u00b7 AUGUST",
         "reaction": "the page turns once on the hook",
         "ambient": "a bright daylight room tone"
       },
-      "t": "38.470-42.458",
+      "t": "38.470-40.970",
       "key": 24
     },
     {
       "id": 23,
+      "shot": 7,
+      "at_s": 40.97,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 4.49
+      },
+      "offset": 4.49,
+      "vo": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
+      "phrase": "two has an estimated",
+      "shows": "a chalk-dashed ghost page beside the hung page draws itself dash by dash on the wall beside step one on 'two', a page that is not there yet, carrying its own estimate, the scale's face turning up to it, a plate reads STEP TWO \u00b7 ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE",
+      "sfx": "pencil",
+      "means": "step two \u00b7 about $7m estimate \u00b7 per alaska's news source",
+      "rehook": "",
+      "draw": {
+        "subject": "a chalk-dashed ghost page beside the hung page",
+        "action": "draws itself dash by dash on the wall beside step one on 'two', a page that is not there yet, carrying its own estimate, the scale's face turning up to it",
+        "emotion": "hopeful",
+        "annotation": "STEP TWO \u00b7 ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-21"
+      ],
+      "choreo": {
+        "primary": "a chalk-dashed ghost page beside the hung page draws itself dash by dash on the wall beside step one on 'two', a page that is not there yet, carrying its own estimate, the scale's face turning up to it, a plate reads STEP TWO \u00b7 ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE",
+        "reaction": "its dashes march once and hold",
+        "ambient": "a bright daylight room tone"
+      },
+      "t": "40.970-42.458",
+      "key": 26
+    },
+    {
+      "id": 24,
       "shot": 7,
       "at_s": 42.458,
       "vo_line": 6,
@@ -1268,13 +1306,13 @@
       "offset": 5.978,
       "vo": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
       "phrase": "Less diesel is the",
-      "shows": "the torn page's brass grommet settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+      "shows": "the torn page's brass grommet settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook beside the dashed step two into the fade, the never-level beam and the scale's face in frame below, no hand in the last frame",
       "sfx": "ring",
-      "means": "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+      "means": "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook beside the dashed step two into the fade, the never-level beam and the scale's face in frame below, no hand in the last frame",
       "rehook": "",
       "draw": {
         "subject": "the torn page's brass grommet",
-        "action": "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+        "action": "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook beside the dashed step two into the fade, the never-level beam and the scale's face in frame below, no hand in the last frame",
         "emotion": "hopeful",
         "annotation": "none"
       },
@@ -1284,7 +1322,7 @@
         "c-21"
       ],
       "choreo": {
-        "primary": "the torn page's brass grommet settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+        "primary": "the torn page's brass grommet settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook beside the dashed step two into the fade, the never-level beam and the scale's face in frame below, no hand in the last frame",
         "reaction": "the page sways and settles",
         "ambient": "a bright daylight room tone"
       },
