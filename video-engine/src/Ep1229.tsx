@@ -264,7 +264,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
         <ellipse cx={0} cy={1182} rx={30} ry={36} fill="#FFF1C9" stroke={INK} strokeWidth={4} />
         <ellipse cx={-8} cy={1172} rx={9} ry={14} fill="#FFFFFF" opacity={0.9} />
       </g>
-      <g transform={`translate(540 960) scale(${cam}) translate(-540 -960)`}>
+      <g transform={`translate(540 960) scale(${cam}) translate(-540 -1040)`}>
         <CorkBoard x={120} y={640} w={840} h={680} seed={29} />
         <g transform={`translate(250 ${720 + jolt + tear * 24}) rotate(${swing})`}>
           <Sheet x={-30} y={-20} w={640} h={500} fill={C.manila} rot={0} curl={0.25}>
@@ -302,7 +302,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
           <PushPin x={300} y={1220} drop={ease(f, b(4), 12)} color={C.copper} />
         </g>
       </g>
-      <Plate lines={['SOME RURAL BILLS TOPPED $1,000']} y={500} size={40} p={head} tone="ink" />
+      <Plate lines={['SOME RURAL BILLS TOPPED $1,000']} y={462} size={40} p={head} tone="ink" />
     </SVG>
   );
 };
@@ -495,8 +495,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
           right={<Houses lit={1} f={f} />}
           onBeam={<g transform={`translate(${wx} 18)`}><BrassWeight x={0} y={0} w={60} tint={C.iron} band={C.copper} /></g>} />
         {/* GOAL tag swings onto the Genset bowl's chain */}
-        <g transform={`translate(${g.left.x + 70} ${g.left.y + 150}) rotate(${10 * ring(f, b14, 18, 4)})`}>
-          <HangTag text="GOAL · LESS DIESEL · PER UAF" size={22} tone="bone" f={f} k={goal} border="dashed" borderColor={C.ink} string={INK} drop={40} />
+        <g transform={`translate(${g.left.x + 70 * S4_SCALE.s} ${g.left.y + 130 * S4_SCALE.s}) rotate(${10 * ring(f, b14, 18, 4)})`}>
+          <HangTag text="GOAL · LESS DIESEL · PER UAF" size={22} tone="bone" f={f} k={goal} border="dashed" borderColor={C.ink} string={INK} drop={40} atX={g.left.x + 70 * S4_SCALE.s} camScale={push} sway={1.5} />
         </g>
         {/* the forecast: an observed run in ink, then the magenta prediction and its cone, ahead of the demand bowl */}
         <ForecastTrace f={f} observed={[[600, 700], [650, 690], [700, 705], [740, 680]]} predicted={[[740, 680], [800, 650], [860, 630], [920, 600], [980, 585]]}
@@ -512,7 +512,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
         {f >= b13 - 8 && leave < 1 && (
           <g>
             {held && (
-              <g transform={`translate(${hx} ${hy + 30}) rotate(${-8 + 6 * Math.sin(f / 9)})`}><SuggestTag flip={flip} /></g>
+              <g transform={`translate(${hx + 200 * toWeight} ${hy + 30 + 10 * toWeight}) rotate(${-8 + 6 * Math.sin(f / 9)})`}><SuggestTag flip={flip} /></g>
             )}
             <Hand f={f} x={hx} y={hy} s={1.35} angle={55} grip="pinch" cues={[b13 + 8, b13 + 32]} strength={0.5} skin={C.glove} sleeve={C.ochre} cuff={C.oxblood} fold rimColor={C.rim} arm={520} seed={3} />
           </g>
@@ -674,8 +674,8 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const caught = easeIO(f, b21 - 2, 10);
   const tilt = -0.12 + drift * (1 - 0.6 * caught) + 0.06 * ring(f, b21, 12, 4);
   const g = archedGeom({x: S7_SCALE.x, y: S7_SCALE.y, s: S7_SCALE.s, tilt, f, arm: S7_SCALE.arm});
-  const palm = g.at(220 / (S7_SCALE.arm * S7_SCALE.s));
-  const handIn = easeIO(f, -6, 12);
+  const palm = g.at(300 / (S7_SCALE.arm * S7_SCALE.s));
+  const handIn = easeIO(f, -6, 12) * (1 - easeIO(f, b22 - 30, 22));
   const pageIn = easeIO(f, b22 - 14, 16);
   const pageSwing = f >= b22 ? 9 * Math.exp(-(f - b22) / 40) * Math.sin((f - b22) / 7) + 1.6 * Math.sin(f / 21) : 0;
   const tick = ring(f, b23, 10, 2.4);
@@ -707,10 +707,10 @@ const S7: React.FC<SceneProps> = ({p}) => {
           left={<Genset f={f} x={0} y={0} scale={0.4} puff={0.6} />}
           right={<Houses lit={1} f={f} />}
           onBeam={<g transform="translate(150 18)"><BrassWeight x={0} y={0} w={56} tint={C.iron} band={C.copper} /></g>} />
-        <g transform={`translate(${g.left.x + 70} ${g.left.y + 150}) rotate(${3 * Math.sin(f / 17)})`}>
-          <HangTag text="GOAL · LESS DIESEL · PER UAF" size={22} tone="bone" f={f} border="dashed" borderColor={C.ink} string={INK} drop={40} />
+        <g transform={`translate(${g.left.x + 70 * S7_SCALE.s} ${g.left.y + 130 * S7_SCALE.s})`}>
+          <HangTag text="GOAL · LESS DIESEL · PER UAF" size={22} tone="bone" f={f} border="dashed" borderColor={C.ink} string={INK} drop={40} atX={g.left.x + 70 * S7_SCALE.s} sway={1.5} />
         </g>
-        <g transform={`translate(${(1 - handIn) * 400} ${(1 - handIn) * -200})`}>
+        <g transform={`translate(${(1 - handIn) * 720} ${(1 - handIn) * 260})`}>
           <Hand f={f} x={palm.x} y={palm.y - 14} s={1.25} grip="palm" cues={[b21]} skin={C.glove} sleeve={C.ochre} cuff={C.oxblood} fold rimColor={C.rim} arm={560} seed={5} />
         </g>
       </g>
