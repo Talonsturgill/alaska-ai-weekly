@@ -288,7 +288,8 @@ const S1: React.FC<SceneProps> = ({p}) => {
             <rect x={30} y={350} width={580} height={120} rx={6} fill="#F1DDAE" stroke={INK} strokeWidth={4} />
             <text x={50} y={400} fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK}>TOTAL DUE</text>
             {f < lock - 9 && Array.from({length: 4}).map((_, i) => drum(i))}
-            <g transform={`translate(0 ${f >= lock ? -18 * Math.exp(-(f - lock) / 4) : 0})`}>
+            {/* the total is printed on the bill, not a plate: the headline over its top edge and the chip pinned at its foot are the staging */}
+            <g data-overlap="ok" transform={`translate(0 ${f >= lock ? -18 * Math.exp(-(f - lock) / 4) : 0})`}>
               {f >= lock - 9 && <text x={590} y={452} textAnchor="end" fontFamily={MONO} fontWeight={900} fontSize={76} fill={C.oxblood}>$1,000+</text>}
             </g>
           </Sheet>
@@ -581,16 +582,16 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <path d={`M40,${BASE} H1040`} stroke={C.chalk} strokeWidth={6} strokeLinecap="round" />
         {/* the funded bar: solid saffron, ink outline, $725,000 chalked on its face; a shadow travels down it */}
         <g transform={`translate(0 ${(1 - solid) * (BASE - TOP)})`}>
-          <HeldTravel f={f} x={410} y={TOP} w={240} h={BASE - TOP} mode="sweep" period={2.4} seed={5}>
-            <rect x={420} y={TOP} width={220} height={BASE - TOP} fill={C.saffron} stroke={INK} strokeWidth={7} />
-            <rect x={420} y={TOP} width={56} height={BASE - TOP} fill={C.lamp} opacity={0.5} />
-            <rect x={590} y={TOP} width={50} height={BASE - TOP} fill={C.saffronD} opacity={0.7} />
-            <text x={530} y={900} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={46} fill={INK} transform="rotate(-90 530 900)">$725,000</text>
+          <HeldTravel f={f} x={390} y={TOP} w={240} h={BASE - TOP} mode="sweep" period={2.4} seed={5}>
+            <rect x={400} y={TOP} width={220} height={BASE - TOP} fill={C.saffron} stroke={INK} strokeWidth={7} />
+            <rect x={400} y={TOP} width={56} height={BASE - TOP} fill={C.lamp} opacity={0.5} />
+            <rect x={570} y={TOP} width={50} height={BASE - TOP} fill={C.saffronD} opacity={0.7} />
+            <text x={510} y={900} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={46} fill={INK} transform="rotate(-90 510 900)">$725,000</text>
           </HeldTravel>
         </g>
-        <ContactShadow cx={530} cy={BASE + 6} rx={130} ry={10} opacity={0.35} />
+        <ContactShadow cx={510} cy={BASE + 6} rx={130} ry={10} opacity={0.35} />
         {landPuff > 0 && landPuff < 1 && [0, 1, 2, 3, 4, 5].map((i) => (
-          <circle key={i} cx={530 + (i - 2.5) * 50 * (0.6 + landPuff)} cy={BASE - 14 - 40 * landPuff * hash(i + 3)} r={10 + 18 * landPuff} fill={C.chalk} opacity={0.4 * (1 - landPuff)} />
+          <circle key={i} cx={510 + (i - 2.5) * 50 * (0.6 + landPuff)} cy={BASE - 14 - 40 * landPuff * hash(i + 3)} r={10 + 18 * landPuff} fill={C.chalk} opacity={0.4 * (1 - landPuff)} />
         ))}
         {/* the dashed estimate climbs dash by dash, the dashes march, chalk dust falls from its head */}
         {climb > 0 && (
@@ -615,7 +616,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </g>
       </g>
       <Plate text="SOLID = FUNDED · DASHED = ESTIMATE" y={1250} size={24} p={key} />
-      <Plate text="ABOUT $7M ESTIMATE" sub="PER ALASKA'S NEWS SOURCE" size={30} x={846} y={estY} p={est} tone="ink" />
+      <Plate text="ABOUT $7M ESTIMATE" sub="PER ALASKA'S NEWS SOURCE" size={28} x={822} y={estY} p={est} tone="ink" />
     </SVG>
   );
 };
