@@ -1,0 +1,14 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "c-08": "Round 5 finding cleared. The on_screen now reads '$725,000 PROJECT AWARD \u00b7 PER UAF', which matches the UAF release ('has received a $725,000 award') and the fact check's framing 'a $725,000 Department of Energy award for the project'. It credits the project, not UAF's $325,000 share and not DOE. With TOTAL gone, nothing reads as the project's whole cost against the roughly $7 million phase two estimate. The spoken_contains '$725,000' is met by 'seven hundred twenty-five thousand dollar' on line 2, which the caption fixup renders as $725,000. 'August' is present. Line 2 says the project 'won' the award, not UAF. The round 4 waiver still holds.",
+  "c-01": "Round 5 finding cleared. The on_screen now carries 'PER ANCHORAGE PRESS' inline. Per the brief, the attribution is painted on every frame that shows the $1,000 figure: first the headline plate, then the source chip, with a short cross-fade near 2.5 to 2.9 s. 'SOME' keeps AVEC's 'some families'. 'TOPPED' is no stronger than 'above'. On the spoken side, line 0 leaves out 'December 23rd' and says 'power bills past a thousand dollars', which says less than the claim and keeps 'some' and 'Anchorage Press'. The round 4 waiver still holds.",
+  "c-11": "On line 2, 'a University of Alaska Fairbanks project with Cordova Electric' names one of four partners and claims no role for it. 'Cordova' is spoken. The on_screen 'WITH CORDOVA ELECTRIC' matches the line and overstates nothing. The round 4 waiver still holds.",
+  "c-20": "Line 5, 'In August he called phase one mostly research', follows the claim's own 'Wies said Phase One was mostly research' (ANS, August), and 'August' is spoken. Line 6 also cites c-20 without 'August'. 'Step one is mostly research' describes what the phase is, not a confirmed start date or status. It is a recap of line 5, which dates it one line earlier. It says nothing about October 1st or nine months. Waived on that basis. The round 4 waiver still holds.",
+  "c-17": "Line 3 keeps 'expected', attributed to UAF. Line 6's 'Less diesel is the goal' frames the release's 'expected to' as a goal, not a result. It gives no figure and doesn't tie it to Ambler or AVEC bills. The on_screen 'GOAL \u00b7 LESS DIESEL \u00b7 PER UAF' carries the required attribution. The round 4 waiver still holds.",
+  "c-21": "'estimated' is spoken on line 4 and line 6 ('an estimated cost'). 'around seven million dollars' and 'a usable product' match the ANS verbatim. Line 6 says only that step two has an estimated cost, with no claim that it is funded. It ships together with c-20 as its must_ship_with requires. No waiver is needed, recorded for completeness."
+ },
+ "script_sha256": "7c0ebabee5e18ce4d7085410bb9b909490f03b0bfc118360e3de012b35af8cbc",
+ "claims_sha256": "5790a630ce5fe6c6470a3b9a840bf509ae30c5ab3dd5498cbccc29a6bf1a2953"
+}

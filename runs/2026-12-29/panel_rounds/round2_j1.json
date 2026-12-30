@@ -1,0 +1,63 @@
+{
+ "axis_scores": {
+  "Hook & retention": 6.9,
+  "Illustration craft & detail": 7.1,
+  "Motion & animation craft": 6.7,
+  "Composition & staging": 6.6,
+  "Color & grade": 7.4,
+  "Typography & captions": 7.1,
+  "Sound design & mix": 7.0,
+  "VO–illustration sync & entertainment": 6.8,
+  "Accuracy & sourcing": 8.3,
+  "Alaska authenticity & cultural respect": 7.5,
+  "Writing & post quality": 7.1
+ },
+ "weighted_total": 7.12,
+ "concrete_defects": [
+  {"t": "18.0-18.4", "shot": 3, "element": "BrassPlate figure row, punched one character at a time", "problem": "f018.3 holds '$7' alone on the plate, sharp and in a large size, while the caption reads '$725,000'. For that moment the plate reads as $7, and $7 million is the very figure the film brings in at 27.98 s. A viewer scrubbing or pausing can take the award for the phase-two estimate.", "fix": "Strike '$725' as the first punch (or the whole figure behind a brass shutter that lifts), so no frame shows '$7' with nothing after it. Keep the per-character punches for the ',000'."},
+  {"t": "0.0-6.6", "shot": 1, "element": "S1 framing above the corkboard", "problem": "f002.0: the top 430 px (about 22% of the frame) is flat oxblood wall with one stray thin black curve at x 60-100. The corkboard does not fill the frame, as change item 7 says it does, and the hook opens on empty headroom.", "fix": "Push in a further 15-20% so the board's top edge sits near y 120, or put a motivated element in the headroom (the pushpin's string, a fridge calendar edge), and remove the stray curve."},
+  {"t": "14.8-16.2", "shot": 3, "element": "Empty hook rack-focus beat", "problem": "The filmstrip_action_the_empty_brass_hook_under_the_plate_9 strip defocuses the plate, but the hook barely moves across the 1.4 s. The 'swings once, ticks the board' beat doesn't read, so the whole frame looks like a soft hold.", "fix": "Give the hook a visible 8-12 degree swing with overshoot and one settle, timed to the tick at 14.75 s."},
+  {"t": "22.0-23.9", "shot": 4, "element": "Work-gloved hand", "problem": "In f022.3 the glove reads as a segmented beige mannequin or robot hand. Its fingers are flat tubes with no canvas seam, stitching or knuckle fold, so its finish lags the copper scale in the same frame. It is the plainest surface in the film.", "fix": "Add canvas form shading (key/fill/rim), a seam line and stitching on the back of the hand and a cuff-overlap contact shadow, so it matches the scale's finish."},
+  {"t": "32.8-36.3", "shot": 6, "element": "Small scale on step one", "problem": "The S6 small scale is staged small, mid-frame, with about 55% red void above it (f034.5), and the 'nine torn pages' stack reads as a generic paper block, with no visible tear edges or count.", "fix": "Frame tighter on the step (scale at about 40% of frame height) and draw the torn top edges on the pages so the nine-month idea reads."},
+  {"t": "42.0-42.6", "shot": 7, "element": "Grommet payoff sfx", "problem": "The ding is logged at 42.45 s, which falls near 'cost' at the end of the 40.76-42.83 cue rather than on 'estimated'. The open-loop payoff lands late against the word it rhymes with.", "fix": "Move the grommet ding to the conformed word time of 'estimated' (about 41.6 s on the cue)."},
+  {"t": "36.48-44.6", "shot": 7, "element": "Button VO", "problem": "'Mostly research' is said at 32.76 and again at 38.52, four seconds apart, and the same words appear on two plates (PHASE ONE · MOSTLY RESEARCH, STEP ONE / MOSTLY RESEARCH). The callback reads as repetition rather than a tricolon.", "fix": "Tighten the button to the planned 'Step one, research. Step two, an estimate.' or vary the S6 plate wording."}
+ ],
+ "hard_blockers": [],
+ "gate0_open_check": [
+  {"note": "0B b20 crouch at least 1.5 s real, rhymes with b7", "met": true, "evidence": "filmstrip_action_the_small_faced_copper_scale_20.jpg 34.20-36.30 s: hop, crouch, reach and settle across the full 2.1 s window, 48.7% changed"},
+  {"note": "0B GOAL tag readable at least 1.8 s in S4 and in frame through 'Less diesel is the goal'", "met": true, "evidence": "filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_13.jpg: tag hangs by about 23.1 s, held to the 25.40 cut (about 2.3 s); filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg: tag in every frame 36.55-38.41 s"},
+  {"note": "0B S1 device count, never three text devices", "met": true, "evidence": "f002.0.jpg shows headline plus caption; filmstrip_action_a_creased_unfolded_manila_electric_b_3.jpg frame 1 shows no headline and no chip, and the chip enters in frame 2 (headline gone)"},
+  {"note": "0B S3 b9 empty hook rack focus, no scale in S3", "met": true, "evidence": "filmstrip_action_the_empty_brass_hook_under_the_plate_9.jpg 14.82-16.22 s: plate defocused, hook sharp, no scale anywhere in S3 (f014.2, f018.3, f020.9). The hook's swing is barely visible (see defects)"},
+  {"note": "0B S2 low three-quarter from screen left", "met": true, "evidence": "f010.2.jpg: Genset bowl near, lower left, larger; houses bowl higher right, smaller; dashed post deep right. Not the symmetric two-pan frame"},
+  {"note": "0B glove sleeve ochre canvas with oxblood cuff; fingers press on 'goal'; crane leaves glove", "met": true, "evidence": "filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg: ochre sleeve, oxblood cuff, hand on beam in frames 1-5, then out of frame as the crane rises (frames 7-8)"},
+  {"note": "0B PEOPLE DECIDE on SUGGESTION tag's back face, leaves frame with glove at b14", "met": true, "evidence": "filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_13.jpg: the tag flips from SUGGESTION to PEOPLE DECIDE in frame 4; f024.9 shows no tag"},
+  {"note": "0B S6 to S7 hub and beam match", "met": true, "evidence": "f034.5 small scale hub at about x470 y850; filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg frame 1 big scale hub at about x495 y765 at 1080 scale. Close, not exact; pixel values can't be measured from the pack"},
+  {"note": "0B button on locked take: page lands on 'Step one', grommet on 'estimate', beam holds to fade", "met": true, "evidence": "filmstrip_one_torn_calendar_page_with_a_brass_22.jpg: page hung under caption 'Step one is mostly research.' (38.52 s cue); grommet ding at 42.45 s in audio_report sfx_hits, which falls near 'cost' rather than 'estimated'; f044.1 beam still not level"},
+  {"note": "0C open loop span at least 35 s (hook plant to grommet pay)", "met": true, "evidence": "Hook in frame at S2 (f010.2, shot starts about 7.35 s), grommet ding at 42.45 s (audio_report.json): about 35.1 s, just over the minimum"},
+  {"note": "0C S7 cuts on 'diesel', not the line start", "met": false, "evidence": "caption_cues.json: 'Less diesel is the goal.' starts 36.48 s, and the brief states shot 7 begins at 36.48 s on 'Less'. The cut is on the line start; b20 itself runs about 2 s, so its 1.5 s floor is met"},
+  {"note": "0C ABOUT $7M ESTIMATE rides the dashed outline until PHASE ONE, never stacked", "met": true, "evidence": "f032.3.jpg chip on the outline alone; f034.5.jpg PHASE ONE chip alone"},
+  {"note": "0C S7 crane stops with the $725,000 row; WITH CORDOVA ELECTRIC never shown with the scale", "met": true, "evidence": "f044.1.jpg: $725,000 and PROJECT AWARD rows at the top edge, Cordova row out of frame, scale below"},
+  {"note": "0C small scale has knit brows and a blank mini GOAL tag", "met": true, "evidence": "f034.5.jpg: knit brows, small blank white tag. It sits in the left pan rather than on the chain"},
+  {"note": "0C b9 sound is the hook's own clink", "met": true, "evidence": "audio_report.json sfx_hits t=14.75 'tick' on the empty-hook beat"},
+  {"note": "0D faces per beat key", "met": true, "evidence": "f010.2 worried (b6), strip 7 gulp O-mouth, strip 13 relieved smile, f026.4 steady, f032.3 awe, f034.5 earnest, strip 21 grateful"},
+  {"note": "0D signature frame b7 first contact with dashed post", "met": true, "evidence": "filmstrip_action_the_big_faced_copper_scalepans_a_tal_7.jpg 10.40-12.03 s: beam end meets the dashed post, then the post dissolves"},
+  {"note": "0D SUGGESTION tag cream with pink border, ink type, at least 60 px off hub rim", "met": true, "evidence": "f022.3.jpg: cream tag, pink border, ink type, left edge about x740 against the hub rim at about x620"},
+  {"note": "0D bill is Sheet with rolling total on CorkBoard with PushPin", "met": true, "evidence": "filmstrip_action_a_creased_unfolded_manila_electric_b_3.jpg: pushpins on cork, total line rolling"},
+  {"note": "0D ForecastTrace colors, no amber or cyan", "met": true, "evidence": "f022.3.jpg: ink trace and pink/magenta cone, no amber or cyan segment"},
+  {"note": "0D S2 window pinned x40-300 y600-780", "met": false, "evidence": "f010.2.jpg: window spans about x90-380, y565-800, outside the pinned box (inside the frame, per change item 5)"},
+  {"note": "0D S6 z planes, no HazeOverlay", "met": true, "evidence": "f034.5.jpg: no full-frame haze overlay. The numeric z values can't be measured from the pack"},
+  {"note": "0D nine torn pages cite c-20 on beat 18, no page numbers or months", "met": true, "evidence": "f034.5.jpg: page stack under PHASE ONE · MOSTLY RESEARCH · PER ALASKA'S NEWS SOURCE, no numbers or month names. The tear edges don't read"}
+ ],
+ "fix_verification": [
+  {"change": "1", "verified": true, "evidence": "f044.1.jpg: $725,000 and PROJECT AWARD · PER UAF at the top edge, STEP ONE page with PER ALASKA'S NEWS SOURCE · AUGUST, dashed STEP TWO / ABOUT $7M / ESTIMATE / PER ALASKA'S NEWS SOURCE, beam and face below; sfx 'paper' at 40.97 s"},
+  {"change": "2", "verified": true, "evidence": "filmstrip_action_a_brass_brassplate_on_an_ink_backing_8.jpg and f018.3.jpg: one left margin, sparks, PROJECT AWARD · PER UAF on the plate before the figure. The per-character punch leaves a '$7'-only frame at 18.3 s (defect 1)"},
+  {"change": "3", "verified": true, "evidence": "f032.3.jpg: PER UAF under $725,000 on the bar; f034.5.jpg: a single dashed outline, no step-three dash. The topple pivot can't be confirmed from the stills"},
+  {"change": "4", "verified": true, "evidence": "audio_report.json sfx_hits: 25.40 'tick', 36.49 'creak', 14.75 'tick' (hook), 16.26 'chain' (engraving rattle), 30.94 'thud' (b17 knock)"},
+  {"change": "5", "verified": true, "evidence": "f010.2.jpg and filmstrip_action_the_big_faced_copper_scalepans_a_tal_7.jpg: one clean dashed post that dissolves after contact; window inside the frame"},
+  {"change": "6", "verified": true, "evidence": "filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_13.jpg frame 5 (about 23.1 s): two-line GOAL · LESS DIESEL / PER UAF tag with padded border; denser magenta cone"},
+  {"change": "7", "verified": false, "evidence": "f002.0.jpg: drawer fronts with brass pulls are present and the headline clears before the chip (strip _b_3 frames 1-2), but the corkboard doesn't fill the frame: the top 430 px is empty oxblood wall"},
+  {"change": "8", "verified": true, "evidence": "f050.8.jpg: STEP ONE page copy faded to blank behind the card; ALASKA.AI chip on light brass"},
+  {"change": "9", "verified": true, "evidence": "out/dispatch/vo_script.json line idx 3 claims [c-16, c-17]; text unchanged against vo_script.txt"}
+ ],
+ "one_fix": "In S3, strike '$725' as the first punch on the BrassPlate (or reveal the whole figure at once), so no frame at about 18.3 s shows '$7' alone. That number can be misread as the $7 million phase-two estimate."
+}

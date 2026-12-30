@@ -5462,3 +5462,73 @@ dispatch_history:
       to hairline, and the frame-one morning restored for the end
     metaphor: the oversight the state asked for as a real lever with an empty grip,
       and the undrawn sign-off as a blank signature line on its tag
+- date: '2026-12-29'
+  topic: UAF-led AURORA-AI, a $725,000 Department of Energy research project (August
+    2026) with Colorado State, the National Laboratory of the Rockies and Cordova
+    Electric Cooperative, bringing AI forecasting to Alaska's islanded microgrids,
+    expected per UAF to reduce diesel use with no savings figure, lead Richard Wies
+    estimating a usable product needs a second phase of around $7 million. Peg, Anchorage
+    Press December 23rd report of rural Alaska electric bills above $1,000 a month
+    on a diesel price spike (juxtaposed, never linked).
+  slug: nothing-to-lean-on
+  key_entities:
+  - AURORA-AI
+  - UAF
+  - Alaska Center for Energy and Power
+  - Cordova Electric Cooperative
+  - Richard Wies
+  - islanded microgrids
+  - Department of Energy
+  - diesel price spike
+  - rural electric bills
+  - Anchorage Press
+  - Power Cost Equalization
+  archetype: ''
+  palette: 'Saffron wall #F4C24F, lamp pool #FBE7A8, ochre floor #C08F4E, copper #C46A35,
+    ink-iron #3A3236, terracotta board #8E3B27, chalk #F3EEE2, oxblood #4E1A22, ink
+    #241A17, forecast magenta #F27AAA/#D93A7E'
+  voice: Gemini Sulafat
+  stance: mixed
+  angle: A $725,000 AI award for Alaska's remote microgrids is a research budget,
+    expected per UAF to reduce diesel use with no savings figure, and its lead estimated
+    a usable product needs a second phase of around $7 million.
+  hero: ScalePans
+  cast:
+  - ScalePans
+  - CorkBoard
+  - PushPin
+  - Sheet
+  - Genset
+  - HangTag
+  - ForecastTrace
+  - Hand
+  - BrassWeight
+  - Staircase
+  - HeldTravel
+  - ContactShadow
+  - EndCredits
+  - CaptionBar
+  composition:
+    pov: exploded-diagram
+    motion_vector: assemble-build
+    hero_treatment: structure-as-subject
+    layout: centered-hero-lowerthird
+    register: a big faced copper balance scale with nothing under its beam, steadied
+      by a gloved hand while a magenta forecast only suggests, against a dashed estimate
+      that climbs out of frame
+    palette: 'Saffron wall #F4C24F, lamp pool #FBE7A8, ochre floor #C08F4E, copper
+      #C46A35, ink-iron #3A3236, terracotta board #8E3B27, chalk #F3EEE2, oxblood
+      #4E1A22, ink #241A17, forecast magenta #F27AAA/#D93A7E'
+    camera_strategy: a push on a pinned bill as its total locks, a hard cut tight
+      on a scale's face easing back to its whole beam on a plinth island, a graphic
+      match from the beam to a plate's engraved rule, a hard cut to a low three-quarter
+      close with a push to the face, a hard cut to a chalkboard and a tilt chasing
+      a bar off the top edge, a morph into a step locked low, and a match cut beam
+      to beam with a crane up to the plate frame
+    light_story: one bare bulb raking from low left across the creased bill, then
+      full noon daylight from a high window in the chart room, the same window off
+      frame on the board with its warmth stepping down as the estimate climbs past
+      the light, and full daylight back on the plate
+    metaphor: an islanded grid as a balance scale on a plinth with the floor cut away,
+      the AI as a forecast that hands it a suggestion, and the funded money toppling
+      into the first step of a climb whose next step is only dashed
