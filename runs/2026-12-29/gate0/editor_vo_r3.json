@@ -1,0 +1,9 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "c-08": "Line 2 says the required figure '$725,000' aloud as 'seven hundred twenty-five thousand dollar', so it is the same figure in spoken form. caption_fixups maps it back to $725,000 on screen. 'August' is on the line word for word, and the award goes to the project, not to UAF alone, as c-08's note requires."
+ },
+ "script_sha256": "b4d4458671ad6fc0491a6deff0d21287e35e3ff34e6dbeacaced1fd97741e546",
+ "claims_sha256": "6d105bc72002066904918918e731cd51ee5e2448a404582b6bc024fb3e3c1abf"
+}
