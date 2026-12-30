@@ -1,0 +1,90 @@
+{
+ "run_date": "2026-12-29",
+ "title": "Nothing To Lean On",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Shock, outrage and fear, diesel price spike boosts monthly rural Alaska electric bills above $1,000 (December 23rd)",
+   "outlet": "Anchorage Press",
+   "credit": "ANCHORAGE PRESS",
+   "url": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+   "claims": [
+    "c-01",
+    "c-02",
+    "c-03",
+    "c-04",
+    "c-05",
+    "c-06"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s2",
+   "title": "A revived hydro project offers hope for Northwest Alaska villages facing skyrocketing power costs (December 29th)",
+   "outlet": "Alaska Public Media",
+   "credit": "ALASKA PUBLIC MEDIA",
+   "url": "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs",
+   "claims": [
+    "c-07"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s3",
+   "title": "UAF leads AI project to strengthen Alaska's rural power grids",
+   "outlet": "University of Alaska Fairbanks, Alaska Center for Energy and Power",
+   "credit": "UAF ACEP",
+   "url": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+   "claims": [
+    "c-08",
+    "c-09",
+    "c-10",
+    "c-11",
+    "c-12",
+    "c-13",
+    "c-14",
+    "c-15",
+    "c-16",
+    "c-17",
+    "c-18",
+    "c-19",
+    "c-23"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s4",
+   "title": "UAF study on AI use in rural power grids (August 28th)",
+   "outlet": "Alaska's News Source",
+   "credit": "ALASKA'S NEWS SOURCE",
+   "url": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+   "claims": [
+    "c-20",
+    "c-21"
+   ],
+   "used_in_film": true
+  },
+  {
+   "id": "s5",
+   "title": "Alaska Center for Energy and Power news index",
+   "outlet": "University of Alaska Fairbanks, Alaska Center for Energy and Power",
+   "credit": "UAF ACEP",
+   "url": "https://www.uaf.edu/acep/news/",
+   "claims": [
+    "c-22"
+   ],
+   "used_in_film": false
+  },
+  {
+   "id": "s6",
+   "title": "Power outage hits more than 11,000 Fairbanks homes, businesses Monday morning (December 29th)",
+   "outlet": "Alaska's News Source",
+   "credit": "ALASKA'S NEWS SOURCE",
+   "url": "https://www.alaskasnewssource.com/2026/12/29/power-outage-hits-more-than-11000-fairbanks-homes-businesses-monday-morning/",
+   "claims": [
+    "c-24"
+   ],
+   "used_in_film": false
+  }
+ ]
+}
