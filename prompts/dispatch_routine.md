@@ -745,6 +745,8 @@ spend tokens on nothing, and each has a replacement:
    block (10-29 relaunched five times, one source gate at a time). After a source edit, run
    `scripts/make_cut.sh --source-only` (about three minutes, nothing rendered) and fix every
    failure it lists before launching the cut. Every step is an existing script, unchanged.
+   Once the episode is registered in Root.tsx, `python3 scripts/run_guard.py composition` writes
+   its id into the run stamp, and `<Comp>` may then be left off.
 3. **Full-size frames in the conversation.** An image stays in context for the rest of the run.
    Look through `scripts/probe_frames.sh` strips (several frames in one image) and crop to real
    scale where detail decides it. Never open full-size frames one by one to judge composition, and

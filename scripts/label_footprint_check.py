@@ -786,7 +786,12 @@ def self_test():
            any(r["text"] == "STACKED ON PURPOSE" and r["kind"] == "hidden" for r in n)
            and not any(r["text"] == "STACKED ON PURPOSE" for r in f))
     expect("fixture: the plate's own rect never counts against its text", not any(r["text"] == "ON ITS PLATE" for r in f + n))
-    expect("fixture: exactly three fails", len(f) == 3)
+    expect("fixture: the tag under the lib caption card fails (Ep1229 r2 S7 GOAL tag, caption-card-not-a-cover)",
+           any(r["text"] == "GOAL TAG" for r in f))
+    expect("fixture: a tag under a data-band=ok rect that is not the card stays caption_band_check's",
+           not any(r["text"] == "BAND DECOR" for r in f + n))
+    expect("fixture: the caption's own text is never a label", not any(r["text"] == "THE CAPTION" for r in f + n))
+    expect("fixture: exactly four fails", len(f) == 4)
     turned = aggregate_facing(data)
     expect("fixture: the turned-over timer label fails as turned",
            [(r["text"], r["kind"]) for r in turned] == [("60 MIN", "turned")])

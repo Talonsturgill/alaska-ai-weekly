@@ -363,6 +363,44 @@ def fresh(path: str, *, check: bool = True, root: str | None = None) -> str:
     return path
 
 
+ROOT_TSX_REL = "video-engine/src/Root.tsx"
+
+
+def composition(root: str | None = None) -> str:
+    """The run's composition id, written into the stamp once the run's episode is registered.
+
+    Weekly pass 2026-12-30 (queue run-stamp-no-composition): 12-29's stamp had no `composition`, so
+    make_cut and render.sh needed Dispatch1229 typed by hand and render.sh's wrong-movie guard had
+    nothing to compare against. init can't know it (the episode is registered later, in Phase 4), so
+    this fills it from the run id when Root.tsx registers exactly `Dispatch<MMDD>`. An id already in
+    the stamp is kept as is. Every other key, and the file's mtime, are preserved. Raises
+    RunInitError when the run is unstamped or its episode isn't registered yet."""
+    p = _stamp_path(root)
+    stamp = load_stamp(root)
+    if not isinstance(stamp, dict) or not isinstance(stamp.get("run_id"), str):
+        raise RunInitError(f"run not stamped ({STAMP_REL}); run `run_guard.py init --run-id <date>` first")
+    if isinstance(stamp.get("composition"), str) and stamp["composition"]:
+        return stamp["composition"]
+    m = re.fullmatch(r"\d{4}-(\d{2})-(\d{2})", stamp["run_id"])
+    if not m:
+        raise RunInitError(f"run id {stamp['run_id']!r} is not a date; set \"composition\" in the stamp by hand")
+    comp = f"Dispatch{m.group(1)}{m.group(2)}"
+    tsx = (Path(root) if root else Path.cwd()) / ROOT_TSX_REL
+    try:
+        registered = re.search(r'<Composition\s+id="' + comp + r'"', tsx.read_text())
+    except OSError:
+        registered = None
+    if not registered:
+        raise RunInitError(f"{comp} is not registered in {ROOT_TSX_REL} yet; register the episode first")
+    st = p.stat()
+    stamp["composition"] = comp
+    with tempfile.NamedTemporaryFile(mode="w", dir=p.parent, prefix=".run_stamp.", delete=False) as fp:
+        json.dump(stamp, fp, indent=2)
+    os.replace(fp.name, p)
+    os.utime(p, (st.st_atime, st.st_mtime))
+    return comp
+
+
 def _carry_paid_outputs(run_id: str) -> None:
     """Owner, December 8th, 2026: "Don't you ever burn money and receive no output." A run that paid
     Gemini and published nothing left its outputs on the paid-assets branch. Bring the newest such
@@ -391,7 +429,17 @@ def _main() -> int:
     pc = sub.add_parser("check", help="check one path; exit 0 fresh, 1 stale/missing")
     pc.add_argument("path")
 
+    sub.add_parser("composition", help="print the run's composition id, filling it into the stamp "
+                                       "once Root.tsx registers Dispatch<MMDD>; exit 1 when it can't")
+
     a = ap.parse_args()
+    if a.cmd == "composition":
+        try:
+            print(composition())
+        except RunInitError as exc:
+            print(f"run_guard: composition: {exc}", file=sys.stderr)
+            return 1
+        return 0
     if a.cmd == "init":
         try:
             s = init(a.run_id)

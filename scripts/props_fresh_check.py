@@ -14,6 +14,13 @@ So this compares CONTENT, not file times (a fresh clone stamps every file with o
   - props.beats against the board's beats, id, start and annotation, the exact rows build_scenes writes
   - props.lines against vo_lines.json's line starts
   - the props scene count against the board's shot count
+  - each board shot's declared start (start_s, else the first number of `t`) against the frame the
+    engine cuts on, props.scenes[i].from (weekly pass 2026-12-30, queue plate-dwell-measured-on-
+    engine-cut and evidence-labels-by-board-shot-clock). The engine cuts on the shot's vo_line start
+    plus cut_offset_s, and a board gen that dates a shot from its first beat put 12-29's S5 at 26.75 s
+    against a 25.40 s cut: the S4 tag dwell was planned at 2.9 s and played 1.5, all three seats named
+    it, and the evidence INDEX labelled shots off the board clock. 12-24 shipped four shots 1.1 to
+    3.5 s off. A shot more than CLOCK_TOL_S off FAILS, so every board-clock reader reads the picture.
   - the episode's generated Ids map, when it imports one: each board beat's authoring `key` must map to
     that beat's id, and every id the map names must exist in props.beats
 Any mismatch FAILS with the remedy: rerun `python3 scripts/build_scenes.py` after every board gen.
@@ -34,6 +41,10 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 SRC = os.path.join(REPO, "video-engine", "src")
 REMEDY = ("rerun `python3 scripts/build_scenes.py` (it rebuilds episode_props.json and shots.json from "
           "the current storyboard.json and vo_lines.json); do it after EVERY board gen or conform")
+CLOCK_TOL_S = 0.1   # three frames; build_scenes rounds a cut to the nearest frame (0.017 s)
+CLOCK_REMEDY = ("set each named shot's start_s and `t` to the engine cut (its vo_line start plus "
+                "cut_offset_s, the frame build_scenes writes), or move the shot's vo_line, then rerun "
+                "build_scenes; the plate dwell, loop spans and evidence labels all read the board clock")
 IMPORT_IDS = re.compile(r"import\s*\{\s*IDS\s*\}\s*from\s*'\./(\w+)'")
 IDS_BODY = re.compile(r"IDS\s*:\s*Record<[^>]*>\s*=\s*(\{.*?\})\s*;", re.S)
 
@@ -86,6 +97,15 @@ def analyze(out_dir, episode=None):
     shots = board.get("shots") or []
     if len(props.get("scenes") or []) != len(shots):
         probs.append(f"props carry {len(props.get('scenes') or [])} scenes, the board has {len(shots)} shots")
+    for shot, scene in zip(shots, props.get("scenes") or []):
+        declared = _beat_start({"at_s": shot.get("start_s"), "t": shot.get("t", "")}) \
+            if (shot.get("start_s") is not None or shot.get("t")) else None
+        if declared is None or not isinstance(scene.get("from"), (int, float)):
+            continue
+        cut = scene["from"] / 30.0
+        if abs(declared - cut) > CLOCK_TOL_S:
+            probs.append(f"board clock: S{shot.get('id')} starts at {declared:.2f} s on the board but the "
+                         f"engine cuts at {cut:.2f} s (vo_line {shot.get('vo_line')}); {CLOCK_REMEDY}")
     ids_path, ids = read_ids(episode)
     if ids_path is not None:
         rel = os.path.relpath(ids_path, REPO)
@@ -163,6 +183,18 @@ def _self_test():
         write(new_board, new_ids, moved)
         if not any("first differing beat" in p for p in analyze(tmp, ep)):
             bad.append(f"a moved beat time was not named: {analyze(tmp, ep)}")
+        clocked = json.loads(json.dumps(new_board))                      # the 12-29 shot clock
+        clocked["shots"] = [{"id": 1, "start_s": 0.0, "t": "0.000-6.000"},
+                            {"id": 2, "start_s": 6.0, "t": "6.000-12.000"}]
+        cprops = props_for(new_board, [0.0, 5.5])
+        cprops["scenes"] = [{"from": 0, "dur": 165}, {"from": 165, "dur": 200}]   # cut at 5.50 s
+        write(clocked, new_ids, cprops)
+        if not any("board clock: S2" in p for p in analyze(tmp, ep)):
+            bad.append(f"a board shot 0.5 s off the engine cut was not named: {analyze(tmp, ep)}")
+        clocked["shots"][1] = {"id": 2, "t": "5.520-12.000"}                # inside tolerance, `t` only
+        write(clocked, new_ids, cprops)
+        if any("board clock" in p for p in analyze(tmp, ep)):
+            bad.append(f"a board shot within a frame of the cut was flagged: {analyze(tmp, ep)}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     for b in bad:
@@ -193,7 +225,10 @@ def main(argv=None):
     if probs:
         for p in probs:
             print(f"  FAIL  {p}")
-        print(f"FAIL [props_fresh_check] episode_props.json is stale against the board ({ep}). {REMEDY}")
+        if all(p.startswith("board clock:") for p in probs):
+            print(f"FAIL [props_fresh_check] the board's shot clock is not the engine's ({ep}). {CLOCK_REMEDY}")
+        else:
+            print(f"FAIL [props_fresh_check] episode_props.json is stale against the board ({ep}). {REMEDY}")
         return 1
     print(f"PASS [props_fresh_check] props match the board's beats, VO clock, shots and Ids map ({ep})")
     return 0

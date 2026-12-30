@@ -47,8 +47,15 @@ if [ ${#POSITIONAL[@]} -gt 1 ]; then
   echo "make_cut.sh: one composition only, got: ${POSITIONAL[*]}. usage: make_cut.sh [--source-only] <Comp>" >&2
   exit 2
 fi
+# Weekly pass 2026-12-30 (run-stamp-no-composition): with no <Comp>, the run stamp's composition is
+# used, filled from Root.tsx's Dispatch<MMDD> by run_guard when the episode is registered.
+if [ ${#POSITIONAL[@]} -lt 1 ] && [ "${MAKE_CUT_PARSE_ONLY:-0}" != 1 ]; then
+  STAMP_COMP="$(python3 scripts/run_guard.py composition 2>/dev/null || true)"
+  [ -n "$STAMP_COMP" ] && POSITIONAL+=("$STAMP_COMP")
+fi
 if [ ${#POSITIONAL[@]} -lt 1 ] && [ $SOURCE_ONLY = 0 ]; then
-  echo "usage: make_cut.sh [--source-only] <Comp>" >&2
+  echo "usage: make_cut.sh [--source-only] <Comp> (no <Comp> and the run stamp has no composition:" >&2
+  echo "  register the episode in Root.tsx, then python3 scripts/run_guard.py composition)" >&2
   exit 2
 fi
 COMP="${POSITIONAL[0]:-source-gates}"

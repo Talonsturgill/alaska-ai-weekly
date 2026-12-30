@@ -12,8 +12,10 @@ Outputs:
   out/dispatch/audio/words.json  {"words":[{w,s,e,seg}], "speech_end","total","fps"}
   out/dispatch/captions.json     [{"text","start","end","seg"}] readable cues
 """
-import json, os, re, difflib, math
+import json, os, re, difflib, math, sys
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from whisper_numbers import merge_split_numbers  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, ".."))
@@ -67,6 +69,7 @@ def main():
             for s in segs:
                 for w in (s.words or []):
                     heard.append({"w": w.word.strip(), "s": w.start, "e": w.end})
+            heard = merge_split_numbers(heard)   # "$1" ",000," is one number (12-29)
             hn = [norm(x["w"]) for x in heard]
             sm = difflib.SequenceMatcher(a=inn, b=hn, autojunk=False)
             opcodes = sm.get_opcodes()
