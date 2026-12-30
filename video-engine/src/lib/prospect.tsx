@@ -153,8 +153,9 @@ export const tagShift = (atX: number, w: number, camScale = 1, margin = 54, fram
  * Pass atX (the knot's authored frame x) and camScale to keep the tag inside the 54 px safe margin. The body slides sideways and
  * the string angles to follow it, so the knot never moves. Without atX the tag draws exactly as before.
  */
-export const HangTag: React.FC<{text: string; size?: number; tone?: TagTone; drop?: number; rot?: number; sway?: number; f?: number; k?: number; lines?: string[]; atX?: number; camScale?: number; margin?: number}> =
-({text, size = 26, tone = 'brass', drop = 46, rot = 0, sway = 3, f = 0, k = 1, lines, atX, camScale = 1, margin = 54}) => {
+/** 2026-12-29: `border` 'dashed' draws an inset dashed rule in `borderColor` (default ink) inside the tag edge; omitted = as shipped */
+export const HangTag: React.FC<{text: string; size?: number; tone?: TagTone; drop?: number; rot?: number; sway?: number; f?: number; k?: number; lines?: string[]; atX?: number; camScale?: number; margin?: number; border?: 'solid' | 'dashed'; borderColor?: string; string?: string}> =
+({text, size = 26, tone = 'brass', drop = 46, rot = 0, sway = 3, f = 0, k = 1, lines, atX, camScale = 1, margin = 54, border, borderColor = INK, string}) => {
   const ls = lines ?? [text];
   const w = Math.max(...ls.map((l) => monoW(l, size, 1.2))) + 40;
   const h = ls.length * (size + 12) + 16;
@@ -165,12 +166,13 @@ export const HangTag: React.FC<{text: string; size?: number; tone?: TagTone; dro
   const dx = atX === undefined ? 0 : tagShift(atX, w, camScale, margin);
   return (
     <g opacity={Math.min(1, kk * 1.8)} transform={`rotate(${rot + sway * Math.sin(f / 19)}) scale(${s})`}>
-      <path d={`M0,0 L${dx},${drop}`} stroke={PR.bone} strokeWidth={2.4} />
+      <path d={`M0,0 L${dx},${drop}`} stroke={string ?? PR.bone} strokeWidth={2.4} />
       <circle cx={0} cy={0} r={3.6} fill={PR.brassShade} stroke={INK} strokeWidth={2} />
       <g transform={`translate(${dx},${drop})`}>
         <rect x={-w / 2 + 5} y={5} width={w} height={h} rx={7} fill="#000" opacity={0.28} />
         <path d={`M${-w / 2},12 L${-14},0 L14,0 L${w / 2},12 L${w / 2},${h} L${-w / 2},${h} Z`} fill={T.fill} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
         <path d={`M${-w / 2 + 6},${h - 6} L${w / 2 - 6},${h - 6}`} stroke={T.edge} strokeWidth={4} />
+        {border === 'dashed' && <path d={`M${-w / 2 + 8},17 L${-16},7 L16,7 L${w / 2 - 8},17 L${w / 2 - 8},${h - 9} L${-w / 2 + 8},${h - 9} Z`} fill="none" stroke={borderColor} strokeWidth={3} strokeDasharray="9 6" strokeLinejoin="round" />}
         <circle cx={0} cy={10} r={4.4} fill="#10151F" stroke={INK} strokeWidth={1.6} />
         {ls.map((l, i) => (
           <text key={i} x={0} y={14 + (size + 12) * (i + 0.5) + size * 0.36 - 1} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={size} letterSpacing={1.2} fill={T.fg}>{l}</text>

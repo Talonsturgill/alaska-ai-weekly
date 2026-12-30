@@ -192,7 +192,7 @@ export interface HandProps {
   strength?: number;
   /** 'tool' closes around children drawn tip-down at 0,0; 'point' extends the index to 0,0;
    *  'pinch' holds children (a pen, drawn tip-down at 0,0) in a thumb-index writing grip */
-  grip?: 'tool' | 'point' | 'pinch' | 'thumb' | 'tripod';
+  grip?: 'tool' | 'point' | 'pinch' | 'thumb' | 'tripod' | 'palm';
   /** grip 'pinch' only: writing cycle gain 0..1 (finger flex along the pen and a wrist roll) */
   write?: number;
   /** grip 'thumb' only: dial clicks a second (see thumbDetent), 0 = the thumb rests on its point */
@@ -367,6 +367,9 @@ export const Hand: React.FC<HandProps> = ({
 }) => {
   if (grip === 'tripod') {
     return <TripodHand f={f} x={x} y={y} s={s} rot={angle} write={write} armLen={arm} skin={skin} sleeve={sleeve} cuff={cuff || sleeve} seed={seed}>{children}</TripodHand>;
+  }
+  if (grip === 'palm') {
+    return <PalmHand {...{f, x, y, s, angle, cues, fps, strength, curl, press, gain, seed, skin, sleeve, cuff, ink, arm, side, shadow, fold, rimColor}} />;
   }
   if (grip === 'thumb') {
     return <ThumbHand {...{f, x, y, s, angle, cues, fps, strength, curl, press, gain, seed, skin, sleeve, cuff, ink, arm, side, shadow, detent, fold, rimColor}}>{children}</ThumbHand>;
@@ -559,6 +562,85 @@ export const Hand: React.FC<HandProps> = ({
             ))}
           </g>
           )}
+        </g>
+      </g>
+    </g>
+  );
+};
+
+
+/**
+ * grip 'palm' (2026-12-29, "Nothing To Lean On"): a FLAT HAND RESTING ON A SURFACE, seen from the side, the
+ * steadying hand on a beam or a rail. Origin = the middle of the palm's contact on the surface (y 0 is the
+ * surface); the fingers lie out toward -x with their tips curling down onto it, the thumb in front, the
+ * forearm leaving up and to +x at 25 degrees. Between cues `handHold` breathes it (the heel lifts, the fingers
+ * ripple); a cue runs the lib strike envelope as ONE soft lift-and-press (the catch), `press` 0..1 squashes the
+ * palm onto the surface. `side={-1}` mirrors it (fingers toward +x). Fold creases and a rim with `fold`.
+ */
+const PalmHand: React.FC<Omit<HandProps, 'grip' | 'write' | 'detent' | 'children'>> = ({
+  f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, curl, press = 0, gain = 1, seed = 0,
+  skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300, side = 1, shadow = true, fold = false, rimColor = '#C9D2D6',
+}) => {
+  const act = handAction(f, cues, fps, strength * 0.6);
+  const hold = handHold(f, seed, act.phase >= 0 && act.phase <= 1 ? gain * 0.3 : gain, fps);
+  const pr = clamp01(act.press + press);
+  const tk = tones(skin), tS = tones(sleeve), tC = tones(cuff || tS.key);
+  const inkW = 4;
+  const lift = Math.min(0, act.lift) * 1.1 + hold.lift * 0.35;   // negative = up
+  const heel = -Math.abs(hold.wrist) * 0.6 - pr * -2;
+  const c0 = curl ?? 0.25;
+  const sq = pr * 0.06;
+  // knuckles stacked in depth: far finger highest and shortest, near finger lowest
+  const KN: V[] = [[-46, -60], [-50, -46], [-50, -31], [-44, -17]];
+  const LA = [44, 52, 50, 40], LB = [36, 40, 38, 30], FWp = [19, 21, 21, 18];
+  const W0: V = [74, -44];
+  const ax = Math.cos(rad(-25)), ay = Math.sin(rad(-25));
+  const nx = -ay, ny = ax;
+  const C0: V = [W0[0] + ax * 16, W0[1] + ay * 16];
+  const E: V = [W0[0] + ax * arm, W0[1] + ay * arm];
+  const q = (p: V, w: number): string => `${(p[0] + nx * w).toFixed(1)} ${(p[1] + ny * w).toFixed(1)}`;
+  const palmD = `M -52 -70 C -20 -80 50 -78 80 -66 C 98 -56 100 -26 88 -8 C 60 2 -10 2 -46 -4 C -60 -18 -62 -52 -52 -70 Z`;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * side} ${s}) rotate(${angle})`} data-grip="palm">
+      {shadow && <ContactShadow cx={0} cy={4} rx={90 + 10 * pr} ry={9} opacity={0.18 + 0.2 * pr + Math.max(-0.12, lift * 0.006)} />}
+      <g transform={`translate(0 ${lift.toFixed(2)})`}>
+        {arm > 0 && (
+          <g>
+            <path d={`M ${q(W0, -26)} L ${q(E, -38)} L ${q(E, 38)} L ${q(W0, 26)} Z`} fill={tk.core} stroke={ink} strokeWidth={inkW} strokeLinejoin="round" />
+            <path d={`M ${q(C0, -36)} L ${q(E, -48)} L ${q(E, 48)} L ${q(C0, 36)} Z`} fill={tS.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
+            <path d={`M ${q([C0[0] + ax * 14, C0[1] + ay * 14], -24)} L ${q(E, -34)}`} stroke={tS.key} strokeWidth={10} opacity={0.7} />
+            <path d={`M ${q([C0[0] + ax * 14, C0[1] + ay * 14], 24)} L ${q(E, 36)}`} stroke={tS.shade} strokeWidth={12} opacity={0.8} />
+            {fold && [70, 130].map((t) => {
+              const P: V = [C0[0] + ax * t, C0[1] + ay * t];
+              return <path key={t} d={`M ${q(P, -36)} Q ${q([P[0] + ax * 12, P[1] + ay * 12], 0)} ${q(P, 36)}`} fill="none" stroke={tS.shade} strokeWidth={4} opacity={0.85} />;
+            })}
+            {fold && <path d={`M ${q([C0[0] + ax * 24, C0[1] + ay * 24], -40)} L ${q(E, -50)}`} stroke={rimColor} strokeWidth={4} opacity={0.9} />}
+            <path d={`M ${q(C0, -40)} L ${q(C0, 40)} L ${q([C0[0] + ax * 22, C0[1] + ay * 22], 42)} L ${q([C0[0] + ax * 22, C0[1] + ay * 22], -42)} Z`}
+              fill={tC.base} stroke={ink} strokeWidth={inkW} strokeLinejoin="round" />
+          </g>
+        )}
+        <g transform={`rotate(${heel.toFixed(2)} -40 0) translate(0 ${(-sq * 40).toFixed(2)}) scale(${1 + sq} ${1 - sq})`}>
+          {/* the far fingers behind the palm, then the palm, then the near fingers and the thumb */}
+          {KN.map((k, i) => {
+            const c = clamp01(c0 + hold.ripple(i) * 1.2 - pr * 0.15 + (act.phase >= 0 && act.phase < 1 ? 0.15 : 0));
+            const a1 = 176 - 6 * i - 10 * c, a2 = a1 - 24 - 40 * c;
+            const j = add(k, dir(a1, LA[i]));
+            const t = i < 2 ? {key: tk.base, base: tk.core, core: tk.shade, shade: tk.shade} : tk;
+            return (
+              <g key={i}>
+                <Segment p={k} deg={a1} len={LA[i]} w={FWp[i]} t={t} ink={ink} inkW={inkW - 1} />
+                <Segment p={j} deg={a2} len={LB[i]} w={FWp[i] - 3} t={t} ink={ink} inkW={inkW - 1} nail={i >= 2} />
+              </g>
+            );
+          })}
+          <path d={palmD} fill={tk.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
+          <path d="M -40 -66 C 0 -74 50 -72 78 -62" stroke={tk.key} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.85} />
+          <path d="M -40 -12 C 0 -6 50 -6 84 -14" stroke={tk.core} strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.8} />
+          {[-34, -18, -2].map((yy, i) => <path key={i} d={`M -44 ${yy - 30} q 8 4 16 0`} stroke={tk.shade} strokeWidth={2.5} fill="none" opacity={0.7} />)}
+          <g>
+            <Segment p={[4, -12]} deg={168} len={40} w={24} t={tk} ink={ink} inkW={inkW} crease={false} />
+            <Segment p={[-36, -4]} deg={176} len={30} w={21} t={tk} ink={ink} inkW={inkW} nail />
+          </g>
         </g>
       </g>
     </g>
