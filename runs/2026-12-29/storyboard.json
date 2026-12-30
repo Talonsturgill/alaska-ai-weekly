@@ -203,7 +203,7 @@
         "state": "T3 small at the foot of the bars, gaping up at the estimate"
       },
       {
-        "at_s": 33.87,
+        "at_s": 33.59,
         "state": "T3b hopping onto step one"
       },
       {
@@ -1110,22 +1110,22 @@
         "reaction": "the stack squashes and settles",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "32.760-33.870",
+      "t": "32.760-33.590",
       "key": 18
     },
     {
       "id": 19,
       "shot": 6,
-      "at_s": 33.87,
+      "at_s": 33.59,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 1.11
+        "offset": 0.83
       },
-      "offset": 1.11,
+      "offset": 0.83,
       "vo": "In August he called phase one mostly research.",
-      "phrase": "phase one mostly research.",
+      "phrase": "he called phase one",
       "shows": "the small faced copper scale hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser as the estimate plate swaps out, a plate reads PHASE ONE \u00b7 MOSTLY RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE",
       "sfx": "thud",
       "means": "phase one \u00b7 mostly research \u00b7 per alaska's news source",
@@ -1145,7 +1145,7 @@
         "reaction": "the dust settles on the tread",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "33.870-34.130",
+      "t": "33.590-34.130",
       "key": 19
     },
     {

@@ -106,7 +106,7 @@ B = [
  (18, 5, 0.0, "page", "the solid $725,000 bar",
   "tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it (the nine months of c-20), and the dashed outline folds down out of the sky into one dashed second step above it, the estimate plate still riding on it as step two's label",
   "earnest", "", "the stack squashes and settles", ""),
- (19, 5, W("phase"), "thud", SMALL,
+ (19, 5, W("he"), "thud", SMALL,
   "hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser as the estimate plate swaps out",
   "earnest", "PHASE ONE · MOSTLY RESEARCH · PER ALASKA'S NEWS SOURCE", "the dust settles on the tread", ""),
  (22, 5, W("one"), "boing", SMALL,

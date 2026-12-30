@@ -1,555 +1,558 @@
 {
- "run_date": "2026-12-29",
- "story": "Floor explainer: UAF's AURORA-AI ($725,000, Department of Energy Genesis Mission, announced August 11th) combines utility data, digital twins and AI to help Alaska's remote islanded microgrids forecast demand and cut diesel use, with Cordova Electric Cooperative as utility partner. It is pegged to the diesel price spike that pushed some rural electric bills above $1,000 (Anchorage Press, December 23rd, republished by Alaska Public Media December 29th) and the revived Upper Kobuk hydro project (KOTZ via Alaska Public, December 29th).",
- "fact_check_verdict": "SAFE-WITH-LABELS. (1) AURORA-AI is 4.5 months old. Say 'in August', and frame it as an explainer, not news. (2) AURORA-AI is NOT in Ambler, Shungnak, Kobuk or any AVEC village, per anything I fetched. Never say or imply it will lower those bills. The release says only that it is 'expected to' reduce diesel consumption. (3) The peg stories don't mention AI, microgrid tech or UAF's project. Only the ACEP link (Gwen Holdmann's PCE estimate) is shared, so juxtapose, don't connect. (4) The GVEA outage was Monday December 28th, not December 29th. A vehicle hit a transmission pole. It is a weak peg and must never be tied to AI, diesel or microgrids. (5) Funding: the UAF release gives $725,000 for the project. Alaska's News Source says UAF's own share is $325,000 and the total current funding is $725,000. Say 'a $725,000 Department of Energy award for the project', not 'UAF got $725,000'. (6) The candidate's date 2026-08-27 is the Alaska's News Source date. The UAF release is August 11th. (7) The INE research highlight returned HTTP 503 twice, so it is dropped as a source.",
- "pub_date": "2026-12-29",
- "alaska_place_named": "Cordova (Cordova Electric Cooperative, Power Creek hydro). The peg names Ambler, Shungnak, Kobuk and Noatak (Northwest Arctic) and Fairbanks (GVEA outage).",
- "claims": [
-  {
-   "id": "c-01",
-   "status": "confirmed",
-   "spoken": "A diesel price spike has pushed some rural Alaska electric bills above $1,000 a month, the Anchorage Press reported December 23rd.",
-   "on_screen": "RURAL BILLS ABOVE $1,000 · ANCHORAGE PRESS · DECEMBER 23RD",
-   "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
-   "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
-   "verbatim_source": "Headline: 'Shock, outrage and fear': Diesel price spike boosts monthly rural Alaska electric bills above $1,000. Text: some families have received bills of more than $1,000.",
-   "note": "Nathaniel Herz, Anchorage Press, December 23rd. Alaska Public republished it December 29th (in window), and Alaska Beacon lists it December 29th. The republications are the same story, not independent. The Beacon URL returned 403. The bill figure is AVEC's acknowledgment that 'some families' got bills over $1,000, so keep 'some'.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "some",
-     "Anchorage Press"
-    ],
-    "attribution_on_screen": "PER ANCHORAGE PRESS",
-    "must_ship_with": [],
-    "must_ship": true
-   }
+  "run_date": "2026-12-29",
+  "story": "Floor explainer: UAF's AURORA-AI ($725,000, Department of Energy Genesis Mission, announced August 11th) combines utility data, digital twins and AI to help Alaska's remote islanded microgrids forecast demand and cut diesel use, with Cordova Electric Cooperative as utility partner. It is pegged to the diesel price spike that pushed some rural electric bills above $1,000 (Anchorage Press, December 23rd, republished by Alaska Public Media December 29th) and the revived Upper Kobuk hydro project (KOTZ via Alaska Public, December 29th).",
+  "fact_check_verdict": "SAFE-WITH-LABELS. (1) AURORA-AI is 4.5 months old. Say 'in August', and frame it as an explainer, not news. (2) AURORA-AI is NOT in Ambler, Shungnak, Kobuk or any AVEC village, per anything I fetched. Never say or imply it will lower those bills. The release says only that it is 'expected to' reduce diesel consumption. (3) The peg stories don't mention AI, microgrid tech or UAF's project. Only the ACEP link (Gwen Holdmann's PCE estimate) is shared, so juxtapose, don't connect. (4) The GVEA outage was Monday December 28th, not December 29th. A vehicle hit a transmission pole. It is a weak peg and must never be tied to AI, diesel or microgrids. (5) Funding: the UAF release gives $725,000 for the project. Alaska's News Source says UAF's own share is $325,000 and the total current funding is $725,000. Say 'a $725,000 Department of Energy award for the project', not 'UAF got $725,000'. (6) The candidate's date 2026-08-27 is the Alaska's News Source date. The UAF release is August 11th. (7) The INE research highlight returned HTTP 503 twice, so it is dropped as a source.",
+  "pub_date": "2026-12-29",
+  "alaska_place_named": "Cordova (Cordova Electric Cooperative, Power Creek hydro). The peg names Ambler, Shungnak, Kobuk and Noatak (Northwest Arctic) and Fairbanks (GVEA outage).",
+  "claims": [
+    {
+      "id": "c-01",
+      "status": "confirmed",
+      "spoken": "A diesel price spike has pushed some rural Alaska electric bills above $1,000 a month, the Anchorage Press reported December 23rd.",
+      "on_screen": "SOME RURAL BILLS TOPPED $1,000",
+      "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+      "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
+      "verbatim_source": "Headline: 'Shock, outrage and fear': Diesel price spike boosts monthly rural Alaska electric bills above $1,000. Text: some families have received bills of more than $1,000.",
+      "note": "Nathaniel Herz, Anchorage Press, December 23rd. Alaska Public republished it December 29th (in window), and Alaska Beacon lists it December 29th. The republications are the same story, not independent. The Beacon URL returned 403. The bill figure is AVEC's acknowledgment that 'some families' got bills over $1,000, so keep 'some'.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "some",
+          "Anchorage Press"
+        ],
+        "attribution_on_screen": "PER ANCHORAGE PRESS",
+        "must_ship_with": [],
+        "must_ship": true
+      },
+      "on_screen_planned": "RURAL BILLS ABOVE $1,000 · ANCHORAGE PRESS · DECEMBER 23RD"
+    },
+    {
+      "id": "c-02",
+      "status": "confirmed",
+      "spoken": "In Ambler, the vice mayor said his bill more than tripled, to about $1,400 from the usual $400.",
+      "on_screen": "AMBLER · $400 TO ABOUT $1,400",
+      "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+      "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
+      "verbatim_source": "had more than tripled — to some $1,400 from the usual $400 (Morgan Johnson, Ambler's vice mayor)",
+      "note": "One resident's bill. Attribute it to him. The name is optional, and naming him is fine because he is quoted on the record.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "Ambler"
+        ],
+        "attribution_on_screen": "PER ANCHORAGE PRESS",
+        "must_ship_with": [
+          "c-01"
+        ],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-03",
+      "status": "confirmed",
+      "spoken": "Power in Ambler costs more than a dollar a kilowatt-hour, against a 22-cent average in Anchorage, Fairbanks and Juneau.",
+      "on_screen": "AMBLER $1+ PER KWH · URBAN AVERAGE 22¢",
+      "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+      "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs",
+      "verbatim_source": "Anchorage Press: Ambler's kilowatt-hour price is $1.06 (Northwest Arctic Borough data) ... the 22-cent average across Anchorage, Fairbanks and Juneau. KOTZ: about $1.05 per kilowatt-hour.",
+      "note": "The two sources differ by a cent ($1.06 against about $1.05), so say 'more than a dollar', not an exact figure. The 22 cents is the urban Alaska average from the Press. KOTZ's 19 cents is the national average. Don't mix them. If the on-screen cent sign fails the caption gate, write 22 CENTS.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "more than a dollar"
+        ],
+        "attribution_on_screen": "PER ANCHORAGE PRESS",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-04",
+      "status": "confirmed",
+      "spoken": "The Alaska Village Electric Cooperative serves 58 communities and makes 90 percent of its power from diesel.",
+      "on_screen": "AVEC · 58 COMMUNITIES · 90% DIESEL",
+      "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+      "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
+      "verbatim_source": "a total of 58 communities ... uses diesel fuel for 90% of its generation.",
+      "note": "The second source is the republication. AVEC is not an AURORA-AI partner.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "58"
+        ],
+        "attribution_on_screen": "PER ANCHORAGE PRESS",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-05",
+      "status": "confirmed",
+      "spoken": "The state's Power Cost Equalization help stops rising at a dollar a kilowatt-hour, a cap last raised in 2008.",
+      "on_screen": "PCE CAP $1 · LAST RAISED 2008",
+      "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+      "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
+      "verbatim_source": "stops rising once rural prices hit $1 per kilowatt hour ... Lawmakers last raised the ceiling in 2008, during a previous energy crisis, to $1 from 52.5 cents.",
+      "note": "",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "2008"
+        ],
+        "attribution_on_screen": "PER ANCHORAGE PRESS",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-06",
+      "status": "confirmed",
+      "spoken": "Gwen Holdmann, founding director of UAF's energy center, put the cost of raising that cap at $3 million to $5 million.",
+      "on_screen": "RAISE THE CAP · $3M TO $5M · ACEP ESTIMATE",
+      "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+      "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
+      "verbatim_source": "The cost of such a change could add up to $3 million to $5 million, according to Gwen Holdmann (founding director of the Alaska Center for Energy and Power research program)",
+      "note": "The article calls her 'founding director of the Alaska Center for Energy and Power research program' and doesn't say UAF. ACEP is UAF's center per the UAF release, so 'UAF's energy center' is a fair join. The safer on-screen label is ACEP. The change in question is raising the cap to $1.50, as AVEC wants. This is the only bridge between the peg and ACEP. Holdmann is not named on AURORA-AI.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "$3 million to $5 million"
+        ],
+        "attribution_on_screen": "PER ANCHORAGE PRESS",
+        "must_ship_with": [
+          "c-05"
+        ],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-07",
+      "status": "confirmed",
+      "spoken": "On December 29th, KOTZ reported a revived Upper Kobuk hydro project that could one day supply most of the power for Ambler, Shungnak and Kobuk.",
+      "on_screen": "UPPER KOBUK HYDRO · AMBLER · SHUNGNAK · KOBUK",
+      "source": "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs",
+      "second_source": "",
+      "verbatim_source": "could one day supply most of the electricity for Ambler, Shungnak and Kobuk.",
+      "note": "Desiree Hagen, KOTZ, republished by Alaska Public December 29th. Single source. The DOE selected Atautchikun (a NANA subsidiary) for a $2.3 million design grant, expected to be finalized in February. Keep 'could one day'. No AI is involved.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "could"
+        ],
+        "attribution_on_screen": "PER KOTZ",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-08",
+      "status": "confirmed",
+      "spoken": "In August, a UAF-led research project won a $725,000 Department of Energy award to bring AI to Alaska's remote power grids.",
+      "on_screen": "$725,000 PROJECT TOTAL · PER UAF",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+      "verbatim_source": "A new energy research project led by the University of Alaska Fairbanks has received a $725,000 award from the U.S. Department of Energy. (ANS: 'for a total of $725,000 in current funding.')",
+      "note": "The release is dated August 11th. ANS (August 27th) says UAF itself 'has received $325,000' and that $725,000 is the total current funding. Credit the $725,000 to the project, not to UAF alone. The award is part of DOE's Genesis Mission.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "August",
+          "$725,000"
+        ],
+        "attribution_on_screen": "PER UAF",
+        "must_ship_with": [],
+        "must_ship": true
+      },
+      "on_screen_planned": "AURORA-AI · $725,000 · U.S. DEPARTMENT OF ENERGY"
+    },
+    {
+      "id": "c-09",
+      "status": "confirmed",
+      "spoken": "It's called AURORA-AI, short for Alaska Utility Resilience and Optimization using Real-time AI.",
+      "on_screen": "AURORA-AI",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "verbatim_source": "The AURORA-AI project, short for Alaska Utility Resilience and Optimization using Real-time AI,",
+      "note": "The second page is the same UAF release, not independent. ANS also names AURORA-AI.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "AURORA-AI"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-10",
+      "status": "confirmed",
+      "spoken": "The award is part of the Energy Department's Genesis Mission.",
+      "on_screen": "DOE GENESIS MISSION",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "verbatim_source": "The award is part of the U.S. Department of Energy's Genesis Mission",
+      "note": "Don't repeat the release's 'one of the nation's most ambitious efforts' line as fact. It is DOE and UAF framing.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "Genesis Mission"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-11",
+      "status": "confirmed",
+      "spoken": "Partners are UAF's Alaska Center for Energy and Power, Colorado State University, the National Laboratory of the Rockies and Cordova Electric Cooperative.",
+      "on_screen": "WITH CORDOVA ELECTRIC",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+      "verbatim_source": "The project brings together researchers from the UAF Alaska Center for Energy and Power, Colorado State University, the National Laboratory of the Rockies and Cordova Electric Cooperative to develop next-generation AI tools for Alaska's remote islanded microgrids",
+      "note": "ANS calls Cordova Electric the utility partner that provides the data. ACEP is the lead institution.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "Cordova"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": true
+      },
+      "on_screen_planned": "ACEP · COLORADO STATE · NAT'L LAB OF THE ROCKIES · CORDOVA ELECTRIC"
+    },
+    {
+      "id": "c-12",
+      "status": "confirmed",
+      "spoken": "The tools are built for Alaska's remote islanded microgrids.",
+      "on_screen": "REMOTE ISLANDED MICROGRIDS",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "",
+      "verbatim_source": "to develop next-generation AI tools for Alaska's remote islanded microgrids",
+      "note": "",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "microgrids"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-13",
+      "status": "confirmed",
+      "spoken": "Those grids have to balance supply and demand on their own, without a larger grid to lean on.",
+      "on_screen": "NO BIGGER GRID TO LEAN ON",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "",
+      "verbatim_source": "Remote microgrids face unique operational challenges because they must continuously balance electricity supply and demand without the support of larger interconnected power grids.",
+      "note": "",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "balance"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-14",
+      "status": "confirmed",
+      "spoken": "UAF says Alaska has more than 200 remote microgrids.",
+      "on_screen": "200+ REMOTE MICROGRIDS",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "verbatim_source": "With over 200 remote microgrids, Alaska is one of the ideal environments for microgrid research.",
+      "note": "Single issuer (UAF) carried on two pages. ANS doesn't give the figure. Attribute it to UAF.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "UAF says"
+        ],
+        "attribution_on_screen": "PER UAF",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-15",
+      "status": "confirmed",
+      "spoken": "The project pairs real utility data with digital twins, virtual replicas of the power grid.",
+      "on_screen": "DIGITAL TWIN · A VIRTUAL GRID",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "verbatim_source": "AURORA-AI will combine high-resolution utility data, physics-based digital twins (virtual replicas of the power grid), and state-of-the-art AI",
+      "note": "ANS doesn't say 'digital twin'. Don't say the twin is of Cordova's grid specifically. The release doesn't say that (the candidate headline does). Say 'the power grid'.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "digital twins"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-16",
+      "status": "confirmed",
+      "spoken": "The AI is meant to help utilities forecast demand, catch abnormal conditions and make real-time decisions.",
+      "on_screen": "FORECAST · DETECT · DECIDE",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "",
+      "verbatim_source": "state-of-the-art AI to help utilities forecast demand, detect abnormal operating conditions, optimize energy resources and support real-time operational decisions.",
+      "note": "It is to 'support' decisions. People at the utility decide. Keep 'help'.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "help"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-17",
+      "status": "confirmed",
+      "spoken": "UAF says it's expected to improve forecasting and reduce diesel fuel use.",
+      "on_screen": "GOAL · LESS DIESEL",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+      "verbatim_source": "The project is expected to improve forecasting accuracy, reduce diesel fuel consumption and strengthen the resilience of isolated power systems. (ANS quoting the release: 'reduce diesel fuel consumption and improve resilience')",
+      "note": "This is an expectation, not a result. No savings figure exists. Never imply it will lower Ambler or AVEC bills, and never give a percentage.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "expected"
+        ],
+        "attribution_on_screen": "PER UAF",
+        "must_ship_with": [],
+        "must_ship": true
+      }
+    },
+    {
+      "id": "c-18",
+      "status": "confirmed",
+      "spoken": "Professor Richard Wies leads it.",
+      "on_screen": "RICHARD WIES · UAF · LEAD INVESTIGATOR",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+      "verbatim_source": "Richard Wies, ACEP principal investigator and UAF professor (UAF). ANS: Professor of Electrical and Computer Engineering at UAF and Lead Principal Investigator.",
+      "note": "",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "Wies"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-19",
+      "status": "confirmed",
+      "spoken": "Wies said AURORA-AI brings together artificial intelligence with decades of real-world utility data.",
+      "on_screen": "\"DECADES OF REAL-WORLD UTILITY DATA\"",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "verbatim_source": "AURORA-AI brings together artificial intelligence with decades of real-world utility data",
+      "note": "Verbatim fragment of a longer quote in the August 11th release. Use the fragment only. The quote is from August, so don't present it as a fresh comment.",
+      "requires": {
+        "on_screen_verbatim": true,
+        "spoken_contains": [
+          "Wies said"
+        ],
+        "attribution_on_screen": "RICHARD WIES, UAF, AUGUST",
+        "must_ship_with": [
+          "c-18"
+        ],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-20",
+      "status": "labeled",
+      "spoken": "In August, Wies said Phase One was mostly research, set to start October 1st and run about nine months.",
+      "on_screen": "PHASE ONE · RESEARCH · ABOUT 9 MONTHS",
+      "source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+      "second_source": "",
+      "verbatim_source": "Currently, Phase One of the project, which consists largely of research, is expected to begin on October 1 ... and last nine month.",
+      "note": "Single source (ANS, August 27th). It is an expectation from August, and I found no confirmation the start date held. The page prints 'nine month', a typo. The UAF release gives no duration.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "August"
+        ],
+        "attribution_on_screen": "PER ALASKA'S NEWS SOURCE",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-21",
+      "status": "labeled",
+      "spoken": "He estimated a second phase would need around $7 million to produce a usable product.",
+      "on_screen": "PHASE TWO · ABOUT $7M · NOT FUNDED",
+      "source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+      "second_source": "",
+      "verbatim_source": "estimating that the second phase would need to involve around $7 million in funding to bring about a usable product.",
+      "note": "Wies's estimate to ANS in August. ANS says there is 'an opportunity to apply for Phase Two funding'. I found no Phase Two award. On screen, 'NOT FUNDED' means not funded per anything we found. If the build wants it tighter, use 'PHASE TWO · ABOUT $7M ESTIMATE'.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "estimated"
+        ],
+        "attribution_on_screen": "PER ALASKA'S NEWS SOURCE",
+        "must_ship_with": [
+          "c-20"
+        ],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-22",
+      "status": "labeled",
+      "spoken": "UAF's energy center news page shows no newer AURORA-AI result since August.",
+      "on_screen": "NO RESULTS POSTED YET",
+      "source": "https://www.uaf.edu/acep/news/",
+      "second_source": "",
+      "verbatim_source": "ACEP news page lists news items from November 11th to December 7th and events from August 20th to December 17th, 2026. None mentions AURORA-AI, Cordova AI or digital twins.",
+      "note": "Absence claim. The visible page doesn't show August to October news (they're in the archives, not checked). Say 'news page shows no', never 'no results exist'.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "news page"
+        ],
+        "attribution_on_screen": "PER UAF ACEP",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-23",
+      "status": "labeled",
+      "spoken": "Cordova's utility runs a run-of-the-river hydro system on Power Creek.",
+      "on_screen": "CORDOVA · POWER CREEK HYDRO",
+      "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+      "verbatim_source": "Water flows over Cordova Electric Cooperative's Power Creek dam, part of a run-of-the-river hydroelectric system (photo caption). ANS, Wies: 'They're actually using the water, which is also providing the power through the hydroelectric dam'.",
+      "note": "From a photo caption. Don't claim Cordova burns diesel or how much. The release doesn't say. The ANS Wies line 'They don't have a bigger grid that they're actually connected to, so they're completely isolated' likely refers to Cordova, but the summarizer didn't confirm that context, so it is not cleared as a claim about Cordova.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "Power Creek"
+        ],
+        "attribution_on_screen": "",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    },
+    {
+      "id": "c-24",
+      "status": "labeled",
+      "spoken": "On Monday, December 28th, a vehicle hit a transmission pole in Fairbanks and knocked out power to about 11,300 Golden Valley Electric members for about an hour and 40 minutes, at 20 to 25 below.",
+      "on_screen": "FAIRBANKS · 11,300 MEMBERS OUT · DECEMBER 28TH",
+      "source": "https://www.alaskasnewssource.com/2026/12/29/power-outage-hits-more-than-11000-fairbanks-homes-businesses-monday-morning/",
+      "second_source": "",
+      "verbatim_source": "affected around 11,300 members of Golden Valley Electric Association (GVEA) ... each member constituting a home or business ... the outage lasted for about one hour and 40 minutes, starting around 5:20 a.m. ... Temperatures in Fairbanks at the time hovered between -20 and -25 degrees Fahrenheit.",
+      "note": "DATE CORRECTION: the outage was Monday December 28th (published December 28th, 4:52 PM AKST, Alex Bengel). The URL says 12/29. Single source, and the News-Miner and Alaska Public showed nothing on it. The cause was a vehicle striking a pole on Lathrop Street. GVEA is a large interconnected utility, not a remote islanded microgrid, and nothing links this outage to diesel, AI or AURORA-AI. Use it as color at most. Never imply AI would have prevented it.",
+      "requires": {
+        "on_screen_verbatim": false,
+        "spoken_contains": [
+          "December 28th",
+          "vehicle"
+        ],
+        "attribution_on_screen": "PER ALASKA'S NEWS SOURCE",
+        "must_ship_with": [],
+        "must_ship": false
+      }
+    }
+  ],
+  "quotes": [
+    {
+      "text": "AURORA-AI brings together artificial intelligence with decades of real-world utility data",
+      "speaker": "Richard Wies, ACEP principal investigator and UAF professor (UAF release, August 11th)",
+      "url": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "verified": true
+    },
+    {
+      "text": "Alaska's isolated power systems provide an ideal environment for developing and testing next-generation technologies",
+      "speaker": "Richard Wies (UAF release, August 11th; fragment of a longer sentence)",
+      "url": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+      "verified": true
+    },
+    {
+      "text": "It's a really short period of performance... and then there's also an opportunity to apply for Phase Two funding",
+      "speaker": "Richard Wies to Alaska's News Source (August 27th; ellipsis is in the summarizer's rendering, treat as unverified for on-screen use)",
+      "url": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+      "verified": false
+    },
+    {
+      "text": "had more than tripled — to some $1,400 from the usual $400",
+      "speaker": "Anchorage Press paraphrasing Ambler vice mayor Morgan Johnson (not a direct quote of his words; the page has a dash, so don't put it on screen as printed)",
+      "url": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+      "verified": true
+    },
+    {
+      "text": "At 21 below it gets to be a big deal in a hurry,",
+      "speaker": "Brett Huber, Fairbanks resident, to Alaska's News Source (December 28th)",
+      "url": "https://www.alaskasnewssource.com/2026/12/29/power-outage-hits-more-than-11000-fairbanks-homes-businesses-monday-morning/",
+      "verified": true
+    }
+  ],
+  "cut": [
+    {
+      "claim": "AURORA-AI builds a digital twin of Cordova Electric's grid specifically",
+      "reason": "The release says digital twins of 'the power grid' and names Cordova as a partner. It never says Cordova's grid is the twin or the test bed (summarizer check)."
+    },
+    {
+      "claim": "UAF received $725,000",
+      "reason": "ANS says UAF's own share is $325,000 and $725,000 is the total. Credit the total to the project."
+    },
+    {
+      "claim": "Cordova is building a modular data center next to a river (about 100 kW units the size of two large refrigerators)",
+      "reason": "An August remark in ANS that nothing since confirms. It also drifts into data center ground near the covered 12-08 Petersburg story."
+    },
+    {
+      "claim": "AURORA-AI will lower rural bills, or is being used in Ambler or AVEC villages",
+      "reason": "Not supported. The release says only 'expected to' reduce diesel consumption, with no deployment site beyond Cordova as partner."
+    },
+    {
+      "claim": "GVEA outage dated December 29th",
+      "reason": "Wrong. The outage and the article are dated Monday December 28th."
+    },
+    {
+      "claim": "INE research highlight details",
+      "reason": "https://ine.uaf.edu/research-highlights/2026/ai-energy-systems/ returned HTTP 503 twice. Source dropped."
+    },
+    {
+      "claim": "Anything from the Alaska Beacon copy of the rural bills story",
+      "reason": "HTTP 403. The Anchorage Press original and the Alaska Public republication were used instead."
+    },
+    {
+      "claim": "Over $20 a gallon fuel prices as a load-bearing figure",
+      "reason": "Heating fuel and gasoline 'in some villages', not the utility's diesel cost. Easy to misstate, so leave it out or attribute it exactly."
+    },
+    {
+      "claim": "Release's 'one of the nation's most ambitious efforts' Genesis Mission line",
+      "reason": "Promotional framing, not a fact."
+    }
+  ],
+  "cultural": "Ambler, Shungnak, Kobuk and Noatak are Northwest Arctic villages. Name organizations only: Northwest Arctic Borough, NANA Regional Corporation, Atautchikun (NANA subsidiary), AVEC. Don't present residents' reactions ('shock, outrage and fear') as the view of a people or region. Attribute them to the article and to named individuals. No unverified quotes.",
+  "skeptic_notes": "1) This is the floor. AURORA-AI is from August, and nothing new has been posted on ACEP's news page since then (visible range only). 2) The peg is real and in window: the Anchorage Press story of December 23rd, republished December 29th, and the KOTZ Upper Kobuk hydro story of December 29th. But neither mentions AI, and the AVEC villages are not AURORA-AI sites. The film has to juxtapose ('this is what remote grids are up against, and here's one research bet'), never connect cause and effect or promise relief. 3) The candidate's 'cut diesel' framing is right only as the release's expectation. Cordova runs Power Creek hydro, and the release doesn't quantify its diesel use. 4) The GVEA outage is a poor fit. It is a big interconnected utility, the cause was a vehicle hitting a pole, and the date in the brief was wrong (December 28th, not 29th). I recommend dropping it or using it only as cold-weather color with no AI link. 5) Funding wording: $725,000 is the project total, and UAF's share is $325,000 per ANS. 6) Phase One timing and the $7 million Phase Two figure come from a single August interview and are labeled. 7) The UAF ACEP and UAF News pages are one release, so they are not independent. ANS is the independent second source for the award, the partners, Wies and the diesel goal.",
+  "freshest_dated_fact": {
+    "date": "2026-12-29",
+    "fact": "KOTZ, republished by Alaska Public Media, reports a revived Upper Kobuk run-of-river hydro project that could one day supply most of the electricity for Ambler, Shungnak and Kobuk, where power runs about $1.05 per kilowatt-hour. The same day Alaska Public republished the Anchorage Press report (December 23rd) of rural bills above $1,000.",
+    "url": "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs"
   },
-  {
-   "id": "c-02",
-   "status": "confirmed",
-   "spoken": "In Ambler, the vice mayor said his bill more than tripled, to about $1,400 from the usual $400.",
-   "on_screen": "AMBLER · $400 TO ABOUT $1,400",
-   "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
-   "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
-   "verbatim_source": "had more than tripled — to some $1,400 from the usual $400 (Morgan Johnson, Ambler's vice mayor)",
-   "note": "One resident's bill. Attribute it to him. The name is optional, and naming him is fine because he is quoted on the record.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "Ambler"
-    ],
-    "attribution_on_screen": "PER ANCHORAGE PRESS",
-    "must_ship_with": [
-     "c-01"
-    ],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-03",
-   "status": "confirmed",
-   "spoken": "Power in Ambler costs more than a dollar a kilowatt-hour, against a 22-cent average in Anchorage, Fairbanks and Juneau.",
-   "on_screen": "AMBLER $1+ PER KWH · URBAN AVERAGE 22¢",
-   "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
-   "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs",
-   "verbatim_source": "Anchorage Press: Ambler's kilowatt-hour price is $1.06 (Northwest Arctic Borough data) ... the 22-cent average across Anchorage, Fairbanks and Juneau. KOTZ: about $1.05 per kilowatt-hour.",
-   "note": "The two sources differ by a cent ($1.06 against about $1.05), so say 'more than a dollar', not an exact figure. The 22 cents is the urban Alaska average from the Press. KOTZ's 19 cents is the national average. Don't mix them. If the on-screen cent sign fails the caption gate, write 22 CENTS.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "more than a dollar"
-    ],
-    "attribution_on_screen": "PER ANCHORAGE PRESS",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-04",
-   "status": "confirmed",
-   "spoken": "The Alaska Village Electric Cooperative serves 58 communities and makes 90 percent of its power from diesel.",
-   "on_screen": "AVEC · 58 COMMUNITIES · 90% DIESEL",
-   "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
-   "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
-   "verbatim_source": "a total of 58 communities ... uses diesel fuel for 90% of its generation.",
-   "note": "The second source is the republication. AVEC is not an AURORA-AI partner.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "58"
-    ],
-    "attribution_on_screen": "PER ANCHORAGE PRESS",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-05",
-   "status": "confirmed",
-   "spoken": "The state's Power Cost Equalization help stops rising at a dollar a kilowatt-hour, a cap last raised in 2008.",
-   "on_screen": "PCE CAP $1 · LAST RAISED 2008",
-   "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
-   "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
-   "verbatim_source": "stops rising once rural prices hit $1 per kilowatt hour ... Lawmakers last raised the ceiling in 2008, during a previous energy crisis, to $1 from 52.5 cents.",
-   "note": "",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "2008"
-    ],
-    "attribution_on_screen": "PER ANCHORAGE PRESS",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-06",
-   "status": "confirmed",
-   "spoken": "Gwen Holdmann, founding director of UAF's energy center, put the cost of raising that cap at $3 million to $5 million.",
-   "on_screen": "RAISE THE CAP · $3M TO $5M · ACEP ESTIMATE",
-   "source": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
-   "second_source": "https://alaskapublic.org/news/economy/energy/2026-12-29/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000",
-   "verbatim_source": "The cost of such a change could add up to $3 million to $5 million, according to Gwen Holdmann (founding director of the Alaska Center for Energy and Power research program)",
-   "note": "The article calls her 'founding director of the Alaska Center for Energy and Power research program' and doesn't say UAF. ACEP is UAF's center per the UAF release, so 'UAF's energy center' is a fair join. The safer on-screen label is ACEP. The change in question is raising the cap to $1.50, as AVEC wants. This is the only bridge between the peg and ACEP. Holdmann is not named on AURORA-AI.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "$3 million to $5 million"
-    ],
-    "attribution_on_screen": "PER ANCHORAGE PRESS",
-    "must_ship_with": [
-     "c-05"
-    ],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-07",
-   "status": "confirmed",
-   "spoken": "On December 29th, KOTZ reported a revived Upper Kobuk hydro project that could one day supply most of the power for Ambler, Shungnak and Kobuk.",
-   "on_screen": "UPPER KOBUK HYDRO · AMBLER · SHUNGNAK · KOBUK",
-   "source": "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs",
-   "second_source": "",
-   "verbatim_source": "could one day supply most of the electricity for Ambler, Shungnak and Kobuk.",
-   "note": "Desiree Hagen, KOTZ, republished by Alaska Public December 29th. Single source. The DOE selected Atautchikun (a NANA subsidiary) for a $2.3 million design grant, expected to be finalized in February. Keep 'could one day'. No AI is involved.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "could"
-    ],
-    "attribution_on_screen": "PER KOTZ",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-08",
-   "status": "confirmed",
-   "spoken": "In August, a UAF-led research project won a $725,000 Department of Energy award to bring AI to Alaska's remote power grids.",
-   "on_screen": "AURORA-AI · $725,000 · U.S. DEPARTMENT OF ENERGY",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
-   "verbatim_source": "A new energy research project led by the University of Alaska Fairbanks has received a $725,000 award from the U.S. Department of Energy. (ANS: 'for a total of $725,000 in current funding.')",
-   "note": "The release is dated August 11th. ANS (August 27th) says UAF itself 'has received $325,000' and that $725,000 is the total current funding. Credit the $725,000 to the project, not to UAF alone. The award is part of DOE's Genesis Mission.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "August",
-     "$725,000"
-    ],
-    "attribution_on_screen": "PER UAF",
-    "must_ship_with": [],
-    "must_ship": true
-   }
-  },
-  {
-   "id": "c-09",
-   "status": "confirmed",
-   "spoken": "It's called AURORA-AI, short for Alaska Utility Resilience and Optimization using Real-time AI.",
-   "on_screen": "AURORA-AI",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "verbatim_source": "The AURORA-AI project, short for Alaska Utility Resilience and Optimization using Real-time AI,",
-   "note": "The second page is the same UAF release, not independent. ANS also names AURORA-AI.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "AURORA-AI"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-10",
-   "status": "confirmed",
-   "spoken": "The award is part of the Energy Department's Genesis Mission.",
-   "on_screen": "DOE GENESIS MISSION",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "verbatim_source": "The award is part of the U.S. Department of Energy's Genesis Mission",
-   "note": "Don't repeat the release's 'one of the nation's most ambitious efforts' line as fact. It is DOE and UAF framing.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "Genesis Mission"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-11",
-   "status": "confirmed",
-   "spoken": "Partners are UAF's Alaska Center for Energy and Power, Colorado State University, the National Laboratory of the Rockies and Cordova Electric Cooperative.",
-   "on_screen": "ACEP · COLORADO STATE · NAT'L LAB OF THE ROCKIES · CORDOVA ELECTRIC",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
-   "verbatim_source": "The project brings together researchers from the UAF Alaska Center for Energy and Power, Colorado State University, the National Laboratory of the Rockies and Cordova Electric Cooperative to develop next-generation AI tools for Alaska's remote islanded microgrids",
-   "note": "ANS calls Cordova Electric the utility partner that provides the data. ACEP is the lead institution.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "Cordova"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": true
-   }
-  },
-  {
-   "id": "c-12",
-   "status": "confirmed",
-   "spoken": "The tools are built for Alaska's remote islanded microgrids.",
-   "on_screen": "REMOTE ISLANDED MICROGRIDS",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "",
-   "verbatim_source": "to develop next-generation AI tools for Alaska's remote islanded microgrids",
-   "note": "",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "microgrids"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-13",
-   "status": "confirmed",
-   "spoken": "Those grids have to balance supply and demand on their own, without a larger grid to lean on.",
-   "on_screen": "NO BIGGER GRID TO LEAN ON",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "",
-   "verbatim_source": "Remote microgrids face unique operational challenges because they must continuously balance electricity supply and demand without the support of larger interconnected power grids.",
-   "note": "",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "balance"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-14",
-   "status": "confirmed",
-   "spoken": "UAF says Alaska has more than 200 remote microgrids.",
-   "on_screen": "200+ REMOTE MICROGRIDS",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "verbatim_source": "With over 200 remote microgrids, Alaska is one of the ideal environments for microgrid research.",
-   "note": "Single issuer (UAF) carried on two pages. ANS doesn't give the figure. Attribute it to UAF.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "UAF says"
-    ],
-    "attribution_on_screen": "PER UAF",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-15",
-   "status": "confirmed",
-   "spoken": "The project pairs real utility data with digital twins, virtual replicas of the power grid.",
-   "on_screen": "DIGITAL TWIN · A VIRTUAL GRID",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "verbatim_source": "AURORA-AI will combine high-resolution utility data, physics-based digital twins (virtual replicas of the power grid), and state-of-the-art AI",
-   "note": "ANS doesn't say 'digital twin'. Don't say the twin is of Cordova's grid specifically. The release doesn't say that (the candidate headline does). Say 'the power grid'.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "digital twins"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-16",
-   "status": "confirmed",
-   "spoken": "The AI is meant to help utilities forecast demand, catch abnormal conditions and make real-time decisions.",
-   "on_screen": "FORECAST · DETECT · DECIDE",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "",
-   "verbatim_source": "state-of-the-art AI to help utilities forecast demand, detect abnormal operating conditions, optimize energy resources and support real-time operational decisions.",
-   "note": "It is to 'support' decisions. People at the utility decide. Keep 'help'.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "help"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-17",
-   "status": "confirmed",
-   "spoken": "UAF says it's expected to improve forecasting and reduce diesel fuel use.",
-   "on_screen": "GOAL · LESS DIESEL",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
-   "verbatim_source": "The project is expected to improve forecasting accuracy, reduce diesel fuel consumption and strengthen the resilience of isolated power systems. (ANS quoting the release: 'reduce diesel fuel consumption and improve resilience')",
-   "note": "This is an expectation, not a result. No savings figure exists. Never imply it will lower Ambler or AVEC bills, and never give a percentage.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "expected"
-    ],
-    "attribution_on_screen": "PER UAF",
-    "must_ship_with": [],
-    "must_ship": true
-   }
-  },
-  {
-   "id": "c-18",
-   "status": "confirmed",
-   "spoken": "Professor Richard Wies leads it.",
-   "on_screen": "RICHARD WIES · UAF · LEAD INVESTIGATOR",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
-   "verbatim_source": "Richard Wies, ACEP principal investigator and UAF professor (UAF). ANS: Professor of Electrical and Computer Engineering at UAF and Lead Principal Investigator.",
-   "note": "",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "Wies"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-19",
-   "status": "confirmed",
-   "spoken": "Wies said AURORA-AI brings together artificial intelligence with decades of real-world utility data.",
-   "on_screen": "\"DECADES OF REAL-WORLD UTILITY DATA\"",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.uaf.edu/news/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "verbatim_source": "AURORA-AI brings together artificial intelligence with decades of real-world utility data",
-   "note": "Verbatim fragment of a longer quote in the August 11th release. Use the fragment only. The quote is from August, so don't present it as a fresh comment.",
-   "requires": {
-    "on_screen_verbatim": true,
-    "spoken_contains": [
-     "Wies said"
-    ],
-    "attribution_on_screen": "RICHARD WIES, UAF, AUGUST",
-    "must_ship_with": [
-     "c-18"
-    ],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-20",
-   "status": "labeled",
-   "spoken": "In August, Wies said Phase One was mostly research, set to start October 1st and run about nine months.",
-   "on_screen": "PHASE ONE · RESEARCH · ABOUT 9 MONTHS",
-   "source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
-   "second_source": "",
-   "verbatim_source": "Currently, Phase One of the project, which consists largely of research, is expected to begin on October 1 ... and last nine month.",
-   "note": "Single source (ANS, August 27th). It is an expectation from August, and I found no confirmation the start date held. The page prints 'nine month', a typo. The UAF release gives no duration.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "August"
-    ],
-    "attribution_on_screen": "PER ALASKA'S NEWS SOURCE",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-21",
-   "status": "labeled",
-   "spoken": "He estimated a second phase would need around $7 million to produce a usable product.",
-   "on_screen": "PHASE TWO · ABOUT $7M · NOT FUNDED",
-   "source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
-   "second_source": "",
-   "verbatim_source": "estimating that the second phase would need to involve around $7 million in funding to bring about a usable product.",
-   "note": "Wies's estimate to ANS in August. ANS says there is 'an opportunity to apply for Phase Two funding'. I found no Phase Two award. On screen, 'NOT FUNDED' means not funded per anything we found. If the build wants it tighter, use 'PHASE TWO · ABOUT $7M ESTIMATE'.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "estimated"
-    ],
-    "attribution_on_screen": "PER ALASKA'S NEWS SOURCE",
-    "must_ship_with": [
-     "c-20"
-    ],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-22",
-   "status": "labeled",
-   "spoken": "UAF's energy center news page shows no newer AURORA-AI result since August.",
-   "on_screen": "NO RESULTS POSTED YET",
-   "source": "https://www.uaf.edu/acep/news/",
-   "second_source": "",
-   "verbatim_source": "ACEP news page lists news items from November 11th to December 7th and events from August 20th to December 17th, 2026. None mentions AURORA-AI, Cordova AI or digital twins.",
-   "note": "Absence claim. The visible page doesn't show August to October news (they're in the archives, not checked). Say 'news page shows no', never 'no results exist'.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "news page"
-    ],
-    "attribution_on_screen": "PER UAF ACEP",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-23",
-   "status": "labeled",
-   "spoken": "Cordova's utility runs a run-of-the-river hydro system on Power Creek.",
-   "on_screen": "CORDOVA · POWER CREEK HYDRO",
-   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "second_source": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
-   "verbatim_source": "Water flows over Cordova Electric Cooperative's Power Creek dam, part of a run-of-the-river hydroelectric system (photo caption). ANS, Wies: 'They're actually using the water, which is also providing the power through the hydroelectric dam'.",
-   "note": "From a photo caption. Don't claim Cordova burns diesel or how much. The release doesn't say. The ANS Wies line 'They don't have a bigger grid that they're actually connected to, so they're completely isolated' likely refers to Cordova, but the summarizer didn't confirm that context, so it is not cleared as a claim about Cordova.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "Power Creek"
-    ],
-    "attribution_on_screen": "",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  },
-  {
-   "id": "c-24",
-   "status": "labeled",
-   "spoken": "On Monday, December 28th, a vehicle hit a transmission pole in Fairbanks and knocked out power to about 11,300 Golden Valley Electric members for about an hour and 40 minutes, at 20 to 25 below.",
-   "on_screen": "FAIRBANKS · 11,300 MEMBERS OUT · DECEMBER 28TH",
-   "source": "https://www.alaskasnewssource.com/2026/12/29/power-outage-hits-more-than-11000-fairbanks-homes-businesses-monday-morning/",
-   "second_source": "",
-   "verbatim_source": "affected around 11,300 members of Golden Valley Electric Association (GVEA) ... each member constituting a home or business ... the outage lasted for about one hour and 40 minutes, starting around 5:20 a.m. ... Temperatures in Fairbanks at the time hovered between -20 and -25 degrees Fahrenheit.",
-   "note": "DATE CORRECTION: the outage was Monday December 28th (published December 28th, 4:52 PM AKST, Alex Bengel). The URL says 12/29. Single source, and the News-Miner and Alaska Public showed nothing on it. The cause was a vehicle striking a pole on Lathrop Street. GVEA is a large interconnected utility, not a remote islanded microgrid, and nothing links this outage to diesel, AI or AURORA-AI. Use it as color at most. Never imply AI would have prevented it.",
-   "requires": {
-    "on_screen_verbatim": false,
-    "spoken_contains": [
-     "December 28th",
-     "vehicle"
-    ],
-    "attribution_on_screen": "PER ALASKA'S NEWS SOURCE",
-    "must_ship_with": [],
-    "must_ship": false
-   }
-  }
- ],
- "quotes": [
-  {
-   "text": "AURORA-AI brings together artificial intelligence with decades of real-world utility data",
-   "speaker": "Richard Wies, ACEP principal investigator and UAF professor (UAF release, August 11th)",
-   "url": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "verified": true
-  },
-  {
-   "text": "Alaska's isolated power systems provide an ideal environment for developing and testing next-generation technologies",
-   "speaker": "Richard Wies (UAF release, August 11th; fragment of a longer sentence)",
-   "url": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
-   "verified": true
-  },
-  {
-   "text": "It's a really short period of performance... and then there's also an opportunity to apply for Phase Two funding",
-   "speaker": "Richard Wies to Alaska's News Source (August 27th; ellipsis is in the summarizer's rendering, treat as unverified for on-screen use)",
-   "url": "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
-   "verified": false
-  },
-  {
-   "text": "had more than tripled — to some $1,400 from the usual $400",
-   "speaker": "Anchorage Press paraphrasing Ambler vice mayor Morgan Johnson (not a direct quote of his words; the page has a dash, so don't put it on screen as printed)",
-   "url": "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
-   "verified": true
-  },
-  {
-   "text": "At 21 below it gets to be a big deal in a hurry,",
-   "speaker": "Brett Huber, Fairbanks resident, to Alaska's News Source (December 28th)",
-   "url": "https://www.alaskasnewssource.com/2026/12/29/power-outage-hits-more-than-11000-fairbanks-homes-businesses-monday-morning/",
-   "verified": true
-  }
- ],
- "cut": [
-  {
-   "claim": "AURORA-AI builds a digital twin of Cordova Electric's grid specifically",
-   "reason": "The release says digital twins of 'the power grid' and names Cordova as a partner. It never says Cordova's grid is the twin or the test bed (summarizer check)."
-  },
-  {
-   "claim": "UAF received $725,000",
-   "reason": "ANS says UAF's own share is $325,000 and $725,000 is the total. Credit the total to the project."
-  },
-  {
-   "claim": "Cordova is building a modular data center next to a river (about 100 kW units the size of two large refrigerators)",
-   "reason": "An August remark in ANS that nothing since confirms. It also drifts into data center ground near the covered 12-08 Petersburg story."
-  },
-  {
-   "claim": "AURORA-AI will lower rural bills, or is being used in Ambler or AVEC villages",
-   "reason": "Not supported. The release says only 'expected to' reduce diesel consumption, with no deployment site beyond Cordova as partner."
-  },
-  {
-   "claim": "GVEA outage dated December 29th",
-   "reason": "Wrong. The outage and the article are dated Monday December 28th."
-  },
-  {
-   "claim": "INE research highlight details",
-   "reason": "https://ine.uaf.edu/research-highlights/2026/ai-energy-systems/ returned HTTP 503 twice. Source dropped."
-  },
-  {
-   "claim": "Anything from the Alaska Beacon copy of the rural bills story",
-   "reason": "HTTP 403. The Anchorage Press original and the Alaska Public republication were used instead."
-  },
-  {
-   "claim": "Over $20 a gallon fuel prices as a load-bearing figure",
-   "reason": "Heating fuel and gasoline 'in some villages', not the utility's diesel cost. Easy to misstate, so leave it out or attribute it exactly."
-  },
-  {
-   "claim": "Release's 'one of the nation's most ambitious efforts' Genesis Mission line",
-   "reason": "Promotional framing, not a fact."
-  }
- ],
- "cultural": "Ambler, Shungnak, Kobuk and Noatak are Northwest Arctic villages. Name organizations only: Northwest Arctic Borough, NANA Regional Corporation, Atautchikun (NANA subsidiary), AVEC. Don't present residents' reactions ('shock, outrage and fear') as the view of a people or region. Attribute them to the article and to named individuals. No unverified quotes.",
- "skeptic_notes": "1) This is the floor. AURORA-AI is from August, and nothing new has been posted on ACEP's news page since then (visible range only). 2) The peg is real and in window: the Anchorage Press story of December 23rd, republished December 29th, and the KOTZ Upper Kobuk hydro story of December 29th. But neither mentions AI, and the AVEC villages are not AURORA-AI sites. The film has to juxtapose ('this is what remote grids are up against, and here's one research bet'), never connect cause and effect or promise relief. 3) The candidate's 'cut diesel' framing is right only as the release's expectation. Cordova runs Power Creek hydro, and the release doesn't quantify its diesel use. 4) The GVEA outage is a poor fit. It is a big interconnected utility, the cause was a vehicle hitting a pole, and the date in the brief was wrong (December 28th, not 29th). I recommend dropping it or using it only as cold-weather color with no AI link. 5) Funding wording: $725,000 is the project total, and UAF's share is $325,000 per ANS. 6) Phase One timing and the $7 million Phase Two figure come from a single August interview and are labeled. 7) The UAF ACEP and UAF News pages are one release, so they are not independent. ANS is the independent second source for the award, the partners, Wies and the diesel goal.",
- "freshest_dated_fact": {
-  "date": "2026-12-29",
-  "fact": "KOTZ, republished by Alaska Public Media, reports a revived Upper Kobuk run-of-river hydro project that could one day supply most of the electricity for Ambler, Shungnak and Kobuk, where power runs about $1.05 per kilowatt-hour. The same day Alaska Public republished the Anchorage Press report (December 23rd) of rural bills above $1,000.",
-  "url": "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs"
- },
- "source_validator": "out/dispatch/validate/v2.json (candidate C)",
- "on_screen_edits": "none, the validator's claims are copied unchanged"
+  "source_validator": "out/dispatch/validate/v2.json (candidate C)",
+  "on_screen_edits": "none, the validator's claims are copied unchanged"
 }

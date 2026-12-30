@@ -16,6 +16,7 @@ import {Hand} from './lib/hand';
 import {BrassWeight} from './lib/nib';
 import {HeldTravel} from './lib/heldidle';
 import {ContactShadow} from './lib/lighting';
+import {plateSeq} from './lib/plateseq';
 import {IDS} from './Ep1229Ids';
 
 // Nothing To Lean On, 2026-12-29. Phase 5 step 4, scene pass 1 (breadth-first, every shot to the board and the art
@@ -51,9 +52,10 @@ const SVG: React.FC<{children: React.ReactNode}> = ({children}) => (
 );
 
 /** THE PLATE, sized to its string by arithmetic. */
-const Plate: React.FC<{lines: string[]; x?: number; y: number; size?: number; p?: number; tone?: 'ink' | 'cream'; sizes?: number[]}> =
-({lines, x = 540, y, size = 34, p = 1, tone = 'cream', sizes}) => {
-  const sz = (i: number) => sizes?.[i] ?? size;
+const Plate: React.FC<{text: string; sub?: string; subSize?: number; x?: number; y: number; size?: number; p?: number; tone?: 'ink' | 'cream'; rot?: number}> =
+({text, sub, subSize = 22, x = 540, y, size = 34, p = 1, tone = 'cream', rot = 0}) => {
+  const lines = sub ? [text, sub] : [text];
+  const sz = (i: number) => (i ? subSize : size);
   const w = Math.min(1020, Math.max(...lines.map((l, i) => monoW(l, sz(i)))) + 56);
   const h = lines.reduce((a, _, i) => a + sz(i) + 16, 0) + 14;
   const yy = Math.min(y, CAP_GUARD - h / 2);
@@ -63,7 +65,7 @@ const Plate: React.FC<{lines: string[]; x?: number; y: number; size?: number; p?
   const bg = tone === 'cream' ? C.cream : INK, fg = tone === 'cream' ? INK : C.cream;
   let acc = -h / 2 + 7;
   return (
-    <g opacity={Math.min(1, k * 1.7)} transform={`translate(${x} ${yy}) scale(${0.88 + 0.12 * Math.min(1, k * 1.15)})`}>
+    <g opacity={Math.min(1, k * 1.7)} transform={`translate(${x} ${yy}) rotate(${rot}) scale(${0.88 + 0.12 * Math.min(1, k * 1.15)})`}>
       <rect x={-w / 2 + 6} y={-h / 2 + 8} width={w} height={h} rx={6} fill={C.umber} opacity={0.35} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={6} fill={bg} stroke={fg === INK ? INK : C.rim} strokeWidth={2} />
       {lines.map((l, i) => {
@@ -294,15 +296,12 @@ const S1: React.FC<SceneProps> = ({p}) => {
           <PushPin x={0} y={0} color={C.copper} />
         </g>
         {/* the source chip, pinned under the bill with a second pin */}
-        <g opacity={ease(f, b(4), 10)} transform={`translate(0 ${-24 * (1 - ease(f, b(4), 14))})`}>
-          <g transform="rotate(-1.5 540 1250)">
-            <rect x={286} y={1214} width={508} height={68} rx={4} fill={C.cream} stroke={INK} strokeWidth={4} />
-            <text x={540} y={1258} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>PER ANCHORAGE PRESS · DECEMBER 23RD</text>
-          </g>
-          <PushPin x={300} y={1220} drop={ease(f, b(4), 12)} color={C.copper} />
+        <g transform={`translate(0 ${-24 * (1 - ease(f, b(4), 14))})`}>
+          <Plate text="PER ANCHORAGE PRESS · DECEMBER 23RD" y={1276} size={24} rot={-1.5} p={ease(f, b(4), 10)} />
+          <PushPin x={300} y={1258} drop={ease(f, b(4), 12)} color={C.copper} />
         </g>
       </g>
-      <Plate lines={['SOME RURAL BILLS TOPPED $1,000']} y={462} size={40} p={head} tone="ink" />
+      <Plate text="SOME RURAL BILLS TOPPED $1,000" y={500} size={40} p={head} tone="ink" />
     </SVG>
   );
 };
@@ -325,7 +324,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const post = 1 - easeIO(f, b7 + 1, 10);
   const emotion = f < b6 ? 'strain' : f < b7 ? 'worried' : 'gulp';
   const g = archedGeom({x: S2_SCALE.x, y: S2_SCALE.y, s: S2_SCALE.s, tilt, f, reach: Math.max(0, reach), arm: S2_SCALE.arm});
-  const plate1 = ease(f, b5 + 8) * (1 - ease(f, b7 - 6, 6));
+  const S2P = [b5 + 8, b7];
   return (
     <SVG>
       <g transform={`translate(540 900) scale(${zoom}) translate(${-cx} ${-cy})`}>
@@ -351,19 +350,20 @@ const S2: React.FC<SceneProps> = ({p}) => {
         {/* touch spark at the post */}
         {f >= b7 && f < b7 + 10 && <circle cx={g.right.x} cy={g.right.y} r={14 + (f - b7) * 5} fill="none" stroke={C.rim} strokeWidth={5} opacity={1 - (f - b7) / 10} />}
       </g>
-      <Plate lines={['A REMOTE MICROGRID']} y={490} p={plate1} tone="ink" />
-      <Plate lines={['NO BIGGER GRID TO LEAN ON']} y={490} p={ease(f, b7)} tone="ink" />
+      <Plate text="A REMOTE MICROGRID" y={490} p={plateSeq(f, S2P, 0)} tone="ink" />
+      <Plate text="NO BIGGER GRID TO LEAN ON" y={490} p={plateSeq(f, S2P, 1)} tone="ink" />
     </SVG>
   );
 };
 
 // ================================================================== S3 the plate and its empty hook
 /** the brass project plate on its ink backing board; rows engrave in left to right behind a spark */
+const ROW3 = '$725,000 PROJECT TOTAL · PER UAF';
 const ProjectPlate: React.FC<{f: number; x: number; y: number; t: number[]; sweep?: number; blur?: number}> = ({f, x, y, t, sweep = -1, blur = 0}) => {
   const rows: {parts: [string, number][]; y: number}[] = [
     {parts: [['AURORA-AI · UAF-LED · IN AUGUST', 36]], y: 70},
     {parts: [['WITH CORDOVA ELECTRIC', 36]], y: 150},
-    {parts: [['$725,000', 64], [' PROJECT TOTAL · PER UAF', 30]], y: 254},
+    {parts: [[ROW3.slice(0, 8), 64], [ROW3.slice(8), 30]], y: 254},
   ];
   const PW = 800, PH = 320;
   return (
@@ -395,7 +395,7 @@ const ProjectPlate: React.FC<{f: number; x: number; y: number; t: number[]; swee
         let cx = -total / 2;
         const cut = -total / 2 + total * k;
         return (
-          <g key={i}>
+          <g key={i} data-hidden="ok">
             <clipPath id={`ppRow${i}`}><rect x={-PW / 2} y={r.y - 70} width={cut + PW / 2} height={90} /></clipPath>
             <g clipPath={`url(#ppRow${i})`}>
               {r.parts.map(([s, z], j) => {
@@ -420,7 +420,7 @@ const ProjectPlate: React.FC<{f: number; x: number; y: number; t: number[]; swee
       })}
       {sweep >= 0 && sweep <= 1 && (
         <g clipPath="url(#ppClip)">
-          <path d={`M${-PW / 2 - 200 + (PW + 400) * sweep},0 l90,0 l-140,${PH} l-90,0 Z`} fill={C.rim} opacity={0.5} />
+          <path data-hidden="ok" d={`M${-PW / 2 - 200 + (PW + 400) * sweep},0 l90,0 l-140,${PH} l-90,0 Z`} fill={C.rim} opacity={0.5} />
         </g>
       )}
     </g>
@@ -590,8 +590,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
           left={<g transform="translate(0 -10)"><rect x={-26} y={-30} width={52} height={30} rx={4} fill={C.cream} stroke={INK} strokeWidth={4} strokeDasharray="6 4" /></g>} />
         <g transform={`rotate(${-6 * lean} 150 1280)`} />
       </g>
-      <Plate lines={['SOLID = FUNDED · DASHED = ESTIMATE']} y={1250} size={24} p={key} />
-      <Plate lines={['ABOUT $7M ESTIMATE', "PER ALASKA'S NEWS SOURCE"]} sizes={[34, 22]} x={710} y={estY} p={est} tone="ink" />
+      <Plate text="SOLID = FUNDED · DASHED = ESTIMATE" y={1250} size={24} p={key} />
+      <Plate text="ABOUT $7M ESTIMATE" sub="PER ALASKA'S NEWS SOURCE" size={34} x={710} y={estY} p={est} tone="ink" />
     </SVG>
   );
 };
@@ -651,14 +651,10 @@ const S6: React.FC<SceneProps> = ({p}) => {
           left={<g transform="translate(0 -10)"><rect x={-26} y={-30} width={52} height={30} rx={4} fill={C.cream} stroke={INK} strokeWidth={4} strokeDasharray="6 4" /></g>} />
       </g>
       {/* the phase chip on step one's riser */}
-      {chip > 0.01 && (
-        <g opacity={chip} transform={`translate(0 ${-18 * (1 - chip)})`}>
-          <rect x={290} y={1188} width={440} height={80} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
-          <text x={510} y={1222} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>PHASE ONE · MOSTLY RESEARCH</text>
-          <text x={510} y={1254} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>PER ALASKA'S NEWS SOURCE</text>
-        </g>
-      )}
-      <Plate lines={['ABOUT $7M ESTIMATE', "PER ALASKA'S NEWS SOURCE"]} sizes={[34, 22]} x={760} y={Math.max(560, step2Top - 80)} p={est} tone="ink" />
+      <g transform={`translate(0 ${-18 * (1 - chip)})`}>
+        <Plate text="PHASE ONE · MOSTLY RESEARCH" sub="PER ALASKA'S NEWS SOURCE" subSize={20} size={26} x={510} y={1228} p={chip} />
+      </g>
+      <Plate text="ABOUT $7M ESTIMATE" sub="PER ALASKA'S NEWS SOURCE" size={34} x={760} y={Math.max(560, step2Top - 80)} p={est} tone="ink" />
     </SVG>
   );
 };
