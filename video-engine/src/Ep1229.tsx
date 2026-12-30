@@ -315,9 +315,9 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const b5 = b(5), b6 = b(6), b7 = b(7);
   // opens tight on the hub face, dollies back to the whole beam by b6, then a small push on the gulp
   const back = easeIO(f, b5 + 2, Math.max(20, b6 - b5 + 6));
-  const zoom = 2.1 - 0.98 * back + 0.06 * easeIO(f, b7 + 6, 30);
+  const zoom = 2.1 - 1.06 * back + 0.06 * easeIO(f, b7 + 6, 30);
   const hubY = S2_SCALE.y - 470 * S2_SCALE.s;
-  const cx = S2_SCALE.x + (540 - S2_SCALE.x) * back, cy = hubY + (900 - hubY) * back;
+  const cx = S2_SCALE.x + (522 - S2_SCALE.x) * back, cy = hubY + (900 - hubY) * back;
   const lit = ease(f, b6, 8);
   const reachIn = easeIO(f, b6 + 4, Math.max(16, b7 - b6 - 4));
   const reach = f < b7 ? reachIn : -0.35 * ring(f, b7, 16, 3.2) + 0.25 * ring(f, b7, 30, 6);
@@ -566,17 +566,17 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const key = ease(f, b15 + 4) * (1 - easeIO(f, b16 + 20, 14));
   const boil = Math.floor(f / 4);
   // the small scale leans toward the bar on 'estimated', rears back to look up on the climb, awe on '$7 million'
-  const lean = easeIO(f, b15 - 6, 14) * 9 - ease(f, b16, 16) * 15 + ring(f, b17, 10, 3) * 6
-    - interpolate(f, [b17 + 20, p.dur], [0, 10], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const lean = easeIO(f, b15 - 6, 14) * 9 - ease(f, b16, 16) * 11 + ring(f, b17, 10, 3) * 6
+    - interpolate(f, [b17 + 20, p.dur], [0, 5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const emotion = f < b16 ? 'steady' : f < b17 ? 'curious' : 'awe';
   const est = ease(f, b17, 14);
   const estY = Math.max(dashTop + tiltUp + 80, 560);
   const march = -f * 2.2;
-  const sx = 210;
+  const sx = 235;
   return (
     <SVG>
       <g transform={`translate(0 ${tiltUp})`}>
-        <HeldTravel f={f} x={60} y={380 - tiltUp} w={960} h={720} mode="cast" period={3.0} seed={5}><Board f={f} /></HeldTravel>
+        <HeldTravel f={f} x={-60} y={-300 - tiltUp} w={1200} h={1800} mode="cast" period={3.0} seed={5} color={C.chalk} strength={0.3}><Board f={f} /></HeldTravel>
         <path d={`M40,${BASE} H1040`} stroke={C.chalk} strokeWidth={6} strokeLinecap="round" />
         {/* the funded bar: solid saffron, ink outline, $725,000 chalked on its face; a shadow travels down it */}
         <g transform={`translate(0 ${(1 - solid) * (BASE - TOP)})`}>
@@ -614,7 +614,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </g>
       </g>
       <Plate text="SOLID = FUNDED · DASHED = ESTIMATE" y={1250} size={24} p={key} />
-      <Plate text="ABOUT $7M ESTIMATE" sub="PER ALASKA'S NEWS SOURCE" size={34} x={790} y={estY} p={est} tone="ink" />
+      <Plate text="ABOUT $7M ESTIMATE" sub="PER ALASKA'S NEWS SOURCE" size={34} x={862} y={estY} p={est} tone="ink" />
     </SVG>
   );
 };
@@ -642,7 +642,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const bob = Math.sin(f / 9) * 6 * (1 - crouch);
   return (
     <SVG>
-      <HeldTravel f={f} x={60} y={380} w={960} h={720} mode="cast" period={3.0} seed={6}><Board f={f} /></HeldTravel>
+      <HeldTravel f={f} x={-60} y={-300} w={1200} h={1800} mode="cast" period={3.0} seed={6} color={C.chalk} strength={0.3}><Board f={f} /></HeldTravel>
       <path d="M40,1280 H1040" stroke={C.chalk} strokeWidth={6} strokeLinecap="round" />
       {/* step one: the funded bar toppling about its bottom-right corner, then lying as the step */}
       <g transform={`rotate(${90 * topple - 90} 260 1280) translate(0 ${thud * -6})`}>
@@ -651,7 +651,8 @@ const S6: React.FC<SceneProps> = ({p}) => {
       {topple > 0.98 && (
         <g>
           <HeldTravel f={f} x={260} y={1060} w={500} h={220} mode="sweep" period={1.8} seed={4}>
-            <rect x={260} y={1060} width={500} height={220} fill={C.saffron} opacity={0.55} />
+            <rect x={260} y={1060} width={500} height={220} fill={C.saffron} stroke={INK} strokeWidth={7} />
+            <rect x={260} y={1060} width={500} height={44} fill={C.lamp} opacity={0.5} />
           </HeldTravel>
           {/* nine torn pages stacked inside step one (about nine months, c-20) */}
           {Array.from({length: 9}).map((_, i) => {
@@ -723,7 +724,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
         <ChartRoom f={f + 1094} win={[40, 520, 280, 180]} floorY={1150} />
         {/* the S3 plate frame, above: only its bottom row comes into frame at the crane's stop */}
         <g transform="translate(0 -1240)">
-          <HeldTravel f={f} x={60} y={560} w={960} h={720} mode="cast" period={3.0} seed={7}>
+          <HeldTravel f={f} x={-60} y={-200} w={1200} h={1440} mode="cast" period={3.0} seed={7} strength={0.25}>
             <rect x={-60} y={-200} width={W + 120} height={1440} fill={C.saffron} />
             <rect x={-60} y={-200} width={W + 120} height={1440} fill={C.lamp} opacity={0.25} />
           </HeldTravel>
