@@ -9,7 +9,7 @@
   },
   {
    "idx": 1,
-   "text": "Alaska's remote microgrids balance supply and demand with no bigger grid to lean on.",
+   "text": "Remote microgrids balance supply and demand with no bigger grid to lean on.",
    "claims": [
     "c-12",
     "c-13"
@@ -41,14 +41,14 @@
   },
   {
    "idx": 5,
-   "text": "He said in August that phase one was mostly research.",
+   "text": "He said in August phase one was mostly research.",
    "claims": [
     "c-20"
    ]
   },
   {
    "idx": 6,
-   "text": "Less diesel is the goal. Step one, research. Step two, an estimate.",
+   "text": "Less diesel is the goal. Step one is research. Step two is a price estimate.",
    "claims": [
     "c-17",
     "c-20",

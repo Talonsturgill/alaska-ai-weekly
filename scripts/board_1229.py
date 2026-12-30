@@ -43,6 +43,8 @@ HAND = "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an 
 # in S3 by a rack-focus hook beat in place of the scale's shadow (0B). Shot starts follow their first beat, so S5 cuts on
 # 'Richard' and S7 on 'diesel', giving b14 GOAL and b22 the crouch-reach-abort their time (0B/0C). PEOPLE DECIDE is printed
 # on the tag. The $7M plate rides the outline into step two until PHASE ONE. The sleeve is ochre with an oxblood cuff.
+# Gate 0F round 1 (runner 10): the button says what step two's estimate is of, 'Step one is research. Step two is a price estimate.'
+# Line 1 drops "Alaska's" and line 5 drops 'that' to hold 109 words. b23 (key 25) stays anchored on the last word 'estimate'.
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "ratchet", BILL,

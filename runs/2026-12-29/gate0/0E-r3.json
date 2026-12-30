@@ -1,0 +1,12 @@
+{"gate":"0E","ship":true,
+ "retelling":"A diesel price spike pushed some rural Alaska power bills past a thousand dollars, because remote microgrids have no bigger grid to lean on. Therefore a forecasting tool that cuts diesel use would help, and in August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a $725,000 federal award that the university expects to improve forecasting and reduce diesel use. But project lead Richard Wies estimated that a usable product would need a second phase of about $7 million, because phase one is mostly research. Therefore the diesel savings are still a goal: step one is research, and step two exists only as an estimate.",
+ "actors":[
+  {"name":"Anchorage Press","who_the_text_says_they_are":"the outlet that reported rural power bills going past a thousand dollars"},
+  {"name":"AURORA-AI","who_the_text_says_they_are":"a University of Alaska Fairbanks project with the utility Cordova Electric that won a $725,000 federal award, meant to improve forecasting and reduce diesel use"},
+  {"name":"University of Alaska Fairbanks","who_the_text_says_they_are":"the university behind AURORA-AI, which says the project is expected to improve forecasting and reduce diesel use"},
+  {"name":"Cordova Electric","who_the_text_says_they_are":"the utility that is AURORA-AI's partner"},
+  {"name":"Richard Wies","who_the_text_says_they_are":"AURORA-AI's project lead, who estimated a usable product would need a second phase of about $7 million and said phase one was mostly research"}
+ ],
+ "question":"Will the $725,000 AURORA-AI award bring down rural Alaska's diesel-driven power bills any time soon?",
+ "lost_at":"",
+ "notes":"I could retell it, name every actor and state the question without guessing, so it ships. Three soft spots don't stop it. (1) Line 2 never says the microgrids run on diesel. The reader only works out that they burn diesel when 'reduce diesel use' turns up in line 12, so the link between line 1 and line 2 comes late. Saying 'diesel-run microgrids' in line 2 would fix that. (2) The text never says outright that the second phase is unfunded. 'Step two, an estimate' implies it, and I read it that way, but a cold listener could miss it. (3) The text doesn't name the federal funder, and the retelling doesn't need it. The closing line works as a payoff because it echoes lines 13 and 14."}

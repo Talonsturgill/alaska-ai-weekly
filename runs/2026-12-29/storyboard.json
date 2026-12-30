@@ -5,7 +5,7 @@
   "concept": "The Anchorage Press reported December 23rd that a diesel price spike pushed some rural Alaska electric bills past $1,000. Separately, Alaska's remote microgrids balance supply and demand with no bigger grid to lean on, and in August a University of Alaska Fairbanks project, AURORA-AI, won a $725,000 federal award (the project total, Department of Energy) with partners including the utility Cordova Electric. UAF says it's expected to improve forecasting and reduce diesel use, an expectation with no figure. Project lead Richard Wies estimated a usable product would need a second phase of around $7 million and said in August that phase one was mostly research. The one point, the goal is less diesel and the work is at step one. Diesel is the thread from the hook (the spike) to the goal (less diesel use), and nothing says the project answers or will lower those bills. Drawn as a big faced copper scale on a plinth island with nothing under its beam, a magenta forecast that only suggests and a gloved hand that decides, a solid $725,000 bar against a dashed $7M estimate climbing out of frame, and a toppled bar that becomes step one. The bill is seen once and never joined to the project. No village, no Cordova label on the scale, no savings figure.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
-  "total_seconds": 51.65,
+  "total_seconds": 52.05,
   "fingerprint": {
     "pov": "exploded-diagram",
     "motion_vector": "assemble-build",
@@ -177,7 +177,7 @@
   },
   "open_loop": {
     "plant_t": 7.95,
-    "pay_t": 49.088,
+    "pay_t": 49.52,
     "plant_glow_s": 0.5,
     "plant_sfx": "thock",
     "what": "An empty brass hook glints on the wall beside the scale's face, then hangs empty under the plate and gets its own rack-focus beat, so a viewer sees something is still to hang there, and asks what one AI research bet on remote grids actually promises. The scale shows the job, the forecast and the hand show it helps and people decide, the GOAL tag says less diesel with no figure, the dashed bar shows a usable product estimated at around $7 million, the toppled bar shows the funded part is step one, and the button pays it on the plate's hook with STEP ONE \u00b7 RESEARCH. It never pays the bill."
@@ -191,40 +191,40 @@
         "state": "T0 straining on its plinth island with nothing under its beam"
       },
       {
-        "at_s": 12.032,
+        "at_s": 11.612,
         "state": "T1 reaching for a neighbor post that dissolves, springing back unlevel"
       },
       {
-        "at_s": 25.175,
+        "at_s": 24.775,
         "state": "T2 eased by the hand's move on a suggestion, still not level"
       },
       {
-        "at_s": 36.832,
+        "at_s": 36.432,
         "state": "T3 small at the foot of the bars, gaping up at the estimate"
       },
       {
-        "at_s": 40.525,
+        "at_s": 39.683,
         "state": "T3b hopping onto step one"
       },
       {
-        "at_s": 41.475,
+        "at_s": 40.65,
         "state": "T3c reaching for the dashed step two and pulling back, the rhyme of the post reach"
       },
       {
-        "at_s": 43.463,
+        "at_s": 42.63,
         "state": "T4 steadied by the hand, never level"
       }
     ]
   },
   "reveals": [
     {
-      "t": 36.832,
+      "t": 36.432,
       "type": "build-on",
       "what": "the dashed ABOUT $7M ESTIMATE outline builds up past the lit $725,000 bar and out of the top of the frame",
       "hold_s": 0.8
     },
     {
-      "t": 38.15,
+      "t": 37.75,
       "type": "build-on",
       "what": "the solid bar topples into step one, nine calendar pages stack inside it and the dashed outline folds into a dashed step two",
       "hold_s": 0.6
@@ -244,15 +244,15 @@
         "level": 1.0
       },
       {
-        "at_s": 32.476,
+        "at_s": 32.076,
         "level": 0.55
       },
       {
-        "at_s": 36.532,
+        "at_s": 36.132,
         "level": 0.0
       },
       {
-        "at_s": 38.45,
+        "at_s": 38.05,
         "level": 0.6
       },
       {
@@ -266,10 +266,10 @@
       }
     ],
     "build_steps": 3,
-    "dip_at": 32.476,
-    "riser_at": 32.876,
-    "silence_at": 36.532,
-    "payoff_at": 36.832,
+    "dip_at": 32.076,
+    "riser_at": 32.476,
+    "silence_at": 36.132,
+    "payoff_at": 36.432,
     "vo_gaps": [],
     "riser_source": "the chalk scrape of the dashed outline climbing, rising in pitch and cut dead into the silence about 0.3 s before 'seven'",
     "button_pattern": "callback",
@@ -334,7 +334,7 @@
       },
       "id": 2,
       "start_s": 7.95,
-      "t": "7.950-14.300"
+      "t": "7.950-13.900"
     },
     {
       "title": "The plate",
@@ -361,8 +361,8 @@
         "detail_note": "primary the engraving AURORA-AI and $725,000 70%, secondary the hook 20%, tertiary the window view 10%"
       },
       "id": 3,
-      "start_s": 14.3,
-      "t": "14.300-24.250"
+      "start_s": 13.9,
+      "t": "13.900-23.850"
     },
     {
       "title": "The suggestion",
@@ -389,8 +389,8 @@
         "detail_note": "primary the hand's read and slide 50%, secondary the face easing 30%, tertiary the forecast and tag 20%"
       },
       "id": 4,
-      "start_s": 24.25,
-      "t": "24.250-31.118"
+      "start_s": 23.85,
+      "t": "23.850-30.718"
     },
     {
       "title": "The climb",
@@ -417,8 +417,8 @@
         "detail_note": "primary the dashed outline's climb 60%, secondary the solid bar 25%, tertiary the gaping scale 15%"
       },
       "id": 5,
-      "start_s": 31.118,
-      "t": "31.118-38.150"
+      "start_s": 30.718,
+      "t": "30.718-37.750"
     },
     {
       "title": "Step one",
@@ -445,8 +445,8 @@
         "detail_note": "primary step one and the scale's reach 60%, secondary the phase chip and the pages 25%, tertiary the dashed steps 15%"
       },
       "id": 6,
-      "start_s": 38.15,
-      "t": "38.150-43.463"
+      "start_s": 37.75,
+      "t": "37.750-42.630"
     },
     {
       "title": "Steadied, not level",
@@ -473,8 +473,8 @@
         "detail_note": "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"
       },
       "id": 7,
-      "start_s": 43.463,
-      "t": "43.463-51.650"
+      "start_s": 42.63,
+      "t": "42.630-52.050"
     }
   ],
   "beats": [
@@ -630,8 +630,8 @@
         "offset": 0.0
       },
       "offset": 0.0,
-      "vo": "Alaska's remote microgrids balance supply and demand with no bigger grid to lean on.",
-      "phrase": "Alaska's remote microgrids balance",
+      "vo": "Remote microgrids balance supply and demand with no bigger grid to lean on.",
+      "phrase": "Remote microgrids balance supply",
       "shows": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub is found on the hard cut into daylight, the camera tight on its round hub face first, straining brows knit, then easing back to its whole beam, the scale standing on a small round plinth on an ochre floor that is cut away all around it, a drop on every side, a faceless Genset in the left bowl puffing a steady soot plume and three plain cream houses in the right, a high window onto the Alaska Range in the saffron wall behind, seen in a low three-quarter from screen left so the near Genset bowl hangs larger and lower and the far houses bowl smaller and higher, and an empty brass hook on the wall just right of the hub face catches one glint on the cut, a plate reads A REMOTE MICROGRID",
       "sfx": "thock",
       "means": "a remote microgrid",
@@ -651,21 +651,21 @@
         "reaction": "the beam micro-sways a degree each way and the chains tick",
         "ambient": "a bright daylight room tone and a faint generator hum from the bowl"
       },
-      "t": "7.950-9.311",
+      "t": "7.950-8.865",
       "key": 5
     },
     {
       "id": 6,
       "shot": 2,
-      "at_s": 9.311,
+      "at_s": 8.865,
       "vo_line": 1,
       "anchor": {
         "vo_line": 1,
         "fraction": 0.0,
-        "offset": 1.361
+        "offset": 0.915
       },
-      "offset": 1.361,
-      "vo": "Alaska's remote microgrids balance supply and demand with no bigger grid to lean on.",
+      "offset": 0.915,
+      "vo": "Remote microgrids balance supply and demand with no bigger grid to lean on.",
       "phrase": "balance supply and demand",
       "shows": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub strains as one house window lights up, its eyes widening, and reaches its far beam end across the drop, deep into the frame, toward a dashed ink outline of a neighbor grid post standing on nothing",
       "sfx": "creak",
@@ -686,21 +686,21 @@
         "reaction": "the bowls swing on their long chains and the house lights flicker",
         "ambient": "a bright daylight room tone and a faint generator hum from the bowl"
       },
-      "t": "9.311-12.032",
+      "t": "8.865-11.612",
       "key": 6
     },
     {
       "id": 7,
       "shot": 2,
-      "at_s": 12.032,
+      "at_s": 11.612,
       "vo_line": 1,
       "anchor": {
         "vo_line": 1,
         "fraction": 0.0,
-        "offset": 4.082
+        "offset": 3.662
       },
-      "offset": 4.082,
-      "vo": "Alaska's remote microgrids balance supply and demand with no bigger grid to lean on.",
+      "offset": 3.662,
+      "vo": "Remote microgrids balance supply and demand with no bigger grid to lean on.",
       "phrase": "bigger grid to lean",
       "shows": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub touches the dashed post, which dissolves at its touch, and the beam springs back past level and wobbles, never settling, its face gulping, a plate reads NO BIGGER GRID TO LEAN ON",
       "sfx": "boing",
@@ -721,13 +721,13 @@
         "reaction": "the soot plume bends with the wobble",
         "ambient": "a bright daylight room tone and a faint generator hum from the bowl"
       },
-      "t": "12.032-14.300",
+      "t": "11.612-13.900",
       "key": 7
     },
     {
       "id": 8,
       "shot": 3,
-      "at_s": 14.3,
+      "at_s": 13.9,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -757,13 +757,13 @@
         "reaction": "window-shaft motes drift across the plate",
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
-      "t": "14.300-16.030",
+      "t": "13.900-15.630",
       "key": 8
     },
     {
       "id": 9,
       "shot": 3,
-      "at_s": 16.03,
+      "at_s": 15.63,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -792,13 +792,13 @@
         "reaction": "the hook rocks to rest",
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
-      "t": "16.030-19.491",
+      "t": "15.630-19.091",
       "key": 9
     },
     {
       "id": 10,
       "shot": 3,
-      "at_s": 19.491,
+      "at_s": 19.091,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -827,13 +827,13 @@
         "reaction": "a spark fades off the cutter",
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
-      "t": "19.491-21.222",
+      "t": "19.091-20.822",
       "key": 10
     },
     {
       "id": 11,
       "shot": 3,
-      "at_s": 21.222,
+      "at_s": 20.822,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -862,13 +862,13 @@
         "reaction": "the sweep flares off the bevel and the hook glints",
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
-      "t": "21.222-24.250",
+      "t": "20.822-23.850",
       "key": 11
     },
     {
       "id": 12,
       "shot": 4,
-      "at_s": 24.25,
+      "at_s": 23.85,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
@@ -897,13 +897,13 @@
         "reaction": "the scale's eyes follow the tag",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "24.250-25.175",
+      "t": "23.850-24.775",
       "key": 12
     },
     {
       "id": 13,
       "shot": 4,
-      "at_s": 25.175,
+      "at_s": 24.775,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
@@ -932,13 +932,13 @@
         "reaction": "the beam settles a notch, still not level",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "25.175-27.950",
+      "t": "24.775-27.550",
       "key": 13
     },
     {
       "id": 14,
       "shot": 4,
-      "at_s": 27.95,
+      "at_s": 27.55,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
@@ -967,13 +967,13 @@
         "reaction": "the tag rocks on the chain",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "27.950-31.118",
+      "t": "27.550-30.718",
       "key": 14
     },
     {
       "id": 15,
       "shot": 5,
-      "at_s": 31.118,
+      "at_s": 30.718,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -1003,13 +1003,13 @@
         "reaction": "chalk dust drifts off the key",
         "ambient": "a quiet room tone and chalk on a board"
       },
-      "t": "31.118-32.876",
+      "t": "30.718-32.476",
       "key": 15
     },
     {
       "id": 16,
       "shot": 5,
-      "at_s": 32.876,
+      "at_s": 32.476,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -1038,13 +1038,13 @@
         "reaction": "chalk dust puffs at each dash",
         "ambient": "a quiet room tone and chalk on a board"
       },
-      "t": "32.876-36.832",
+      "t": "32.476-36.432",
       "key": 16
     },
     {
       "id": 17,
       "shot": 5,
-      "at_s": 36.832,
+      "at_s": 36.432,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -1074,21 +1074,21 @@
         "ambient": "a quiet room tone and chalk on a board"
       },
       "kick": true,
-      "t": "36.832-38.150",
+      "t": "36.432-37.750",
       "key": 17
     },
     {
       "id": 18,
       "shot": 6,
-      "at_s": 38.15,
+      "at_s": 37.75,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 0.0
       },
-      "offset": -0.0,
-      "vo": "He said in August that phase one was mostly research.",
+      "offset": 0.0,
+      "vo": "He said in August phase one was mostly research.",
       "phrase": "He said in August",
       "shows": "the solid $725,000 bar tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it (the nine months of c-20), and the dashed outline folds down out of the sky into one dashed second step above it, the estimate plate still riding on it as step two's label",
       "sfx": "page",
@@ -1110,21 +1110,21 @@
         "reaction": "the stack squashes and settles",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "38.150-40.525",
+      "t": "37.750-39.683",
       "key": 18
     },
     {
       "id": 19,
       "shot": 6,
-      "at_s": 40.525,
+      "at_s": 39.683,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 2.375
+        "offset": 1.933
       },
-      "offset": 2.375,
-      "vo": "He said in August that phase one was mostly research.",
+      "offset": 1.933,
+      "vo": "He said in August phase one was mostly research.",
       "phrase": "phase one was mostly",
       "shows": "the small faced copper scale hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser as the estimate plate swaps out, a plate reads PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE",
       "sfx": "thud",
@@ -1145,21 +1145,21 @@
         "reaction": "the dust settles on the tread",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "40.525-41.475",
+      "t": "39.683-40.650",
       "key": 19
     },
     {
       "id": 20,
       "shot": 6,
-      "at_s": 41.475,
+      "at_s": 40.65,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 3.325
+        "offset": 2.9
       },
-      "offset": 3.325,
-      "vo": "He said in August that phase one was mostly research.",
+      "offset": 2.9,
+      "vo": "He said in August phase one was mostly research.",
       "phrase": "was mostly research.",
       "shows": "the small faced copper scale crouches at the edge of step one on 'was', gathering itself, then on 'mostly' reaches one beam end up to tap the dashed second step so its dashes flicker, then on 'research' aborts and pulls back onto the solid step and settles, the same reach it made for the missing post",
       "sfx": "boing",
@@ -1181,21 +1181,21 @@
         "reaction": "the dashes flicker and hold",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "41.475-43.463",
+      "t": "40.650-42.630",
       "key": 22
     },
     {
       "id": 21,
       "shot": 7,
-      "at_s": 43.463,
+      "at_s": 42.63,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 0.563
+        "offset": 0.53
       },
-      "offset": 0.563,
-      "vo": "Less diesel is the goal. Step one, research. Step two, an estimate.",
+      "offset": 0.53,
+      "vo": "Less diesel is the goal. Step one is research. Step two is a price estimate.",
       "phrase": "diesel is the goal.",
       "shows": "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an oxblood cuff on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the GOAL tag sways in frame on the Genset bowl's chain, readable through the whole of 'the goal'",
       "sfx": "squeak",
@@ -1217,22 +1217,22 @@
         "reaction": "the bowls swing gently",
         "ambient": "a bright daylight room tone"
       },
-      "t": "43.463-45.713",
+      "t": "42.630-44.750",
       "key": 23
     },
     {
       "id": 22,
       "shot": 7,
-      "at_s": 45.713,
+      "at_s": 44.75,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 2.813
+        "offset": 2.65
       },
-      "offset": 2.813,
-      "vo": "Less diesel is the goal. Step one, research. Step two, an estimate.",
-      "phrase": "Step one, research. Step",
+      "offset": 2.65,
+      "vo": "Less diesel is the goal. Step one is research. Step two is a price estimate.",
+      "phrase": "Step one is research.",
       "shows": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame, a plate reads STEP ONE \u00b7 RESEARCH",
       "sfx": "swish",
       "means": "step one \u00b7 research",
@@ -1252,21 +1252,21 @@
         "reaction": "the page turns once on the hook",
         "ambient": "a bright daylight room tone"
       },
-      "t": "45.713-49.088",
+      "t": "44.750-49.520",
       "key": 24
     },
     {
       "id": 23,
       "shot": 7,
-      "at_s": 49.088,
+      "at_s": 49.52,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 6.188
+        "offset": 7.42
       },
-      "offset": 6.188,
-      "vo": "Less diesel is the goal. Step one, research. Step two, an estimate.",
+      "offset": 7.42,
+      "vo": "Less diesel is the goal. Step one is research. Step two is a price estimate.",
       "phrase": "estimate.",
       "shows": "the torn page's brass grommet settles against the plate and ticks the brass once as the last word lands, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
       "sfx": "ring",
@@ -1288,7 +1288,7 @@
         "reaction": "the page sways and settles",
         "ambient": "a bright daylight room tone"
       },
-      "t": "49.088-51.650",
+      "t": "49.520-52.050",
       "key": 25
     }
   ]
