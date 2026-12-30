@@ -397,7 +397,8 @@ export const TapeMeasure: React.FC<{f: number; x: number; y: number; len: number
 };
 
 /** a brass weight with a label plate; size by share. Origin at its bottom centre. */
-export const BrassWeight: React.FC<{x: number; y: number; w: number; label?: string; tint?: string; lake?: boolean}> = ({x, y, w, label, tint = NB.brass, lake = false}) => {
+/** 2026-12-29: `band` paints a metal band round the waist (e.g. copper on an ink-iron weight); omitted = as shipped */
+export const BrassWeight: React.FC<{x: number; y: number; w: number; label?: string; tint?: string; lake?: boolean; band?: string}> = ({x, y, w, label, tint = NB.brass, lake = false, band}) => {
   const id = uid('bw');
   const t = tones(tint);
   const h = w * 0.72;
@@ -411,6 +412,8 @@ export const BrassWeight: React.FC<{x: number; y: number; w: number; label?: str
       </defs>
       <path d={`M ${-w / 2} ${-h} L ${-w / 2} 0 A ${w / 2} ${ry} 0 0 0 ${w / 2} 0 L ${w / 2} ${-h} Z`} fill={`url(#${id}t)`} stroke={NB.ink} strokeWidth={5} />
       <path d={`M ${-w / 2} ${-h * 0.35} A ${w / 2} ${ry} 0 0 0 ${w / 2} ${-h * 0.35}`} stroke={NB.brassD} strokeWidth={3} fill="none" />
+      {band && <path d={`M ${-w / 2} ${-h * 0.62} A ${w / 2} ${ry} 0 0 0 ${w / 2} ${-h * 0.62} L ${w / 2} ${-h * 0.42} A ${w / 2} ${ry} 0 0 1 ${-w / 2} ${-h * 0.42} Z`} fill={band} stroke={NB.ink} strokeWidth={3} />}
+      {band && <path d={`M ${-w * 0.36} ${-h * 0.6} L ${-w * 0.36} ${-h * 0.44}`} stroke="#F0A56E" strokeWidth={4} opacity={0.9} />}
       <ellipse cx={0} cy={-h} rx={w / 2} ry={ry} fill={t.key} stroke={NB.ink} strokeWidth={4} />
       <path d={`M -10 ${-h - 4} Q 0 ${-h - 30} 10 ${-h - 4}`} stroke={NB.ink} strokeWidth={6} fill="none" />
       <path d={`M ${-w * 0.36} ${-h + 10} L ${-w * 0.36} -8`} stroke={NB.brassL} strokeWidth={5} opacity={0.85} />

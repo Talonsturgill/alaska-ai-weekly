@@ -98,6 +98,10 @@ export interface ForecastTraceProps {
   strokeWidth?: number;
   /** label printed at the NOW mark. Keep it to a word or two. */
   nowLabel?: string;
+  /** 2026-12-29 ("Nothing To Lean On"): recolour the trace off the amber/cyan default. `observed` and its
+   *  `observedOpacity` paint the run that happened and the NOW dot, `line` the predicted dashes and the cone
+   *  edges, `cone` the cone fill. Omitted keys keep the defaults, so shipped films render unchanged. */
+  colors?: {observed?: string; observedOpacity?: number; line?: string; cone?: string; coneOpacity?: number};
 }
 
 const poly = (pts: Array<[number, number]>) =>
@@ -125,8 +129,10 @@ function partial(pts: Array<[number, number]>, t: number): string {
 export const ForecastTrace: React.FC<ForecastTraceProps> = ({
   labelFill = INK,
   observed, predicted, spread, f, drawn = 1, observedDrawn = 1,
-  x = 0, y = 0, scale = 1, phase = 0, strokeWidth = 5, nowLabel,
+  x = 0, y = 0, scale = 1, phase = 0, strokeWidth = 5, nowLabel, colors,
 }) => {
+  const cObs = colors?.observed ?? OBSERVED, cLine = colors?.line ?? FCAST, cCone = colors?.cone ?? colors?.line ?? FCAST;
+  const oObs = colors?.observedOpacity ?? 1;
   const uid = `fc${Math.round(x)}_${Math.round(y)}_${Math.round(phase * 97)}`;
   const dr = clamp01(drawn);
   const bucket = Math.floor(f / 6.7);
@@ -153,8 +159,8 @@ export const ForecastTrace: React.FC<ForecastTraceProps> = ({
     <g transform={`translate(${x},${y}) scale(${scale})`}>
       <defs>
         <linearGradient id={`${uid}cone`} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor={FCAST} stopOpacity={0.30} />
-          <stop offset="1" stopColor={FCAST} stopOpacity={0.06} />
+          <stop offset="0" stopColor={cCone} stopOpacity={colors?.coneOpacity ?? 0.30} />
+          <stop offset="1" stopColor={cCone} stopOpacity={(colors?.coneOpacity ?? 0.30) * 0.2} />
         </linearGradient>
         <clipPath id={`${uid}clip`}>
           {/* the cone is revealed left to right with the prediction, never before it */}
@@ -170,8 +176,8 @@ export const ForecastTrace: React.FC<ForecastTraceProps> = ({
       {coneD && (
         <g clipPath={`url(#${uid}clip)`}>
           <path d={coneD} fill={`url(#${uid}cone)`} stroke="none" />
-          <path d={poly(upper)} fill="none" stroke={FCAST} strokeWidth={2} opacity={0.5} strokeDasharray="9 7" />
-          <path d={poly(lower)} fill="none" stroke={FCAST} strokeWidth={2} opacity={0.5} strokeDasharray="9 7" />
+          <path d={poly(upper)} fill="none" stroke={cLine} strokeWidth={2} opacity={0.5} strokeDasharray="9 7" />
+          <path d={poly(lower)} fill="none" stroke={cLine} strokeWidth={2} opacity={0.5} strokeDasharray="9 7" />
         </g>
       )}
 
@@ -179,7 +185,8 @@ export const ForecastTrace: React.FC<ForecastTraceProps> = ({
       <path
         d={partial(observed, observedDrawn)}
         fill="none"
-        stroke={OBSERVED}
+        stroke={cObs}
+        opacity={oObs}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -189,7 +196,7 @@ export const ForecastTrace: React.FC<ForecastTraceProps> = ({
       <path
         d={partial(predicted, dr)}
         fill="none"
-        stroke={FCAST}
+        stroke={cLine}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -201,7 +208,7 @@ export const ForecastTrace: React.FC<ForecastTraceProps> = ({
       {nowPt && (
         <g>
           <path d={`M${nowPt[0]},${nowPt[1] - spread - 46} V${nowPt[1] + spread + 46}`} stroke={INK} strokeWidth={4} opacity={0.55} />
-          <circle cx={nowPt[0]} cy={nowPt[1]} r={9} fill={OBSERVED} stroke={INK} strokeWidth={4} />
+          <circle cx={nowPt[0]} cy={nowPt[1]} r={9} fill={cObs} stroke={INK} strokeWidth={4} />
           {nowLabel && (
             <text
               x={nowPt[0]}

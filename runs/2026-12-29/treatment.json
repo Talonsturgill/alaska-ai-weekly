@@ -1,0 +1,84 @@
+{
+ "winner": "p3",
+ "lens": "explainer",
+ "title": "Nothing To Lean On",
+ "logline": "A brass scale that has to stay level by itself shows what an islanded grid does all day, and what one $725,000 AI research bet is meant to help people do, with a usable product estimated to need about $7 million.",
+ "hero": "ScalePans",
+ "scores": {
+  "1": {
+   "scroll_stop": 7,
+   "emotional_arc": 7,
+   "retention_plan": 7,
+   "fairness": 5,
+   "feasibility": 7,
+   "freshness": 7,
+   "total": 40
+  },
+  "2": {
+   "scroll_stop": 7,
+   "emotional_arc": 7,
+   "retention_plan": 5,
+   "fairness": 3,
+   "feasibility": 7,
+   "freshness": 6,
+   "total": 35
+  },
+  "3": {
+   "scroll_stop": 7,
+   "emotional_arc": 6,
+   "retention_plan": 8,
+   "fairness": 8,
+   "feasibility": 7,
+   "freshness": 8,
+   "total": 44
+  },
+  "4": {
+   "scroll_stop": 6,
+   "emotional_arc": 7,
+   "retention_plan": 7,
+   "fairness": 5,
+   "feasibility": 7,
+   "freshness": 6,
+   "total": 38
+  }
+ },
+ "reasoning": "Three of four red-teamers voted p3. It's the only pitch where the bill panel hard-cuts away and never comes back. It also has the only mechanism a muted stranger can read: the islanded grid drawn as a scale with nothing under it. And it draws 'AI helps, people decide' physically. p1's loop back to the kitchen table and its hopeful fuel Drum imply bill relief. So does p4's wipe from the stairs to the $1,000 panel. p2's Ambler roll breaks never_say, and its hero peeking at the bill crosses the wall. ScalePans is a new hero with a daylight brass palette. It differs from TallyCounter and Tote and suits a mixed stance after four curious days.",
+ "grafts": [
+  {
+   "from": 2,
+   "beat": "Torn calendar pages drift down and stack into the solid first step",
+   "where": "Turn, 34 to 41s, replacing the sliding crate (keep the utility-data ledger strip as the step's surface)"
+  },
+  {
+   "from": 4,
+   "beat": "A brass weight tests the dashed second step and steps back onto the lit one",
+   "where": "Turn, about 39s, replacing the GoalStool fall-through gag"
+  },
+  {
+   "from": 4,
+   "beat": "One-time key: SOLID = FUNDED, DASHED = ESTIMATE",
+   "where": "Money bars, 27s"
+  },
+  {
+   "from": 4,
+   "beat": "Strip reading DECADES OF REAL-WORLD UTILITY DATA (c-19), the Enthusiast's fair upside",
+   "where": "Paving step one in the turn"
+  }
+ ],
+ "fixes_owed": [
+  "The button gets its own sound and paper. No echo of the opening stamp's thud.",
+  "The loop returns to the 3s BrassPlate frame, never to the bill panel.",
+  "The scale doesn't end level. The hand keeps steadying it, so no result is shown.",
+  "Fold GOAL LESS DIESEL, PER UAF into the scale as a tag on the Genset pan. Drop the separate GoalStool.",
+  "Cut the TapeMeasure gag. No ratio is implied.",
+  "BrassPlate reads $725,000 PROJECT TOTAL. Never UAF's share.",
+  "No Cordova label on the scale. It stays a schematic.",
+  "Run dedupe.py check --hero ScalePans and confirm its shelf entry in ASSET_INDEX.md before the storyboard."
+ ],
+ "treatment": "1 (0-3s) A $1,000+ stamp lands on a lone framed bill, PER ANCHORAGE PRESS, DECEMBER 23RD. Hard cut, never seen again. 2 (3-8s) A BrassPlate engraves AURORA-AI, $725,000 PROJECT TOTAL, IN AUGUST, PER UAF. Four partner plates follow, CORDOVA ELECTRIC last. 3 (8-15s) Cutaway to a ScalePans schematic of a remote microgrid with nothing under the beam. The beam reaches for a chalk neighbor post and wobbles back: NO BIGGER GRID TO LEAN ON. 4 (15-22s) A cobalt ForecastTrace holds out a SUGGESTION tag like a waiter. A faceless hand makes the move. GOAL LESS DIESEL, PER UAF hangs on the Genset pan, said as 'expected to'. 5 (22-27s) Phase One, about nine months, per Wies in August. 6 (27-34s, the rehook) A solid $725,000 bar, then a dashed ABOUT $7M ESTIMATE, PER ALASKA'S NEWS SOURCE climbing out of frame, with the SOLID/DASHED key. 7 (34-41s, the turn) A chalk staircase. Calendar pages stack into a solid step one paved with real utility data. A weight tests the dashed second step and steps back. 8 (41-44s, the button) The hand steadies the scale. PEOPLE DECIDE. 'Research comes first.' The loop goes back to the BrassPlate frame.",
+ "hook_tease_line": "SOME RURAL BILLS TOPPED $1,000",
+ "rehook": "the dashed ABOUT $7M ESTIMATE outline climbs out of the top of the frame past the lit $725,000 bar while the scale's face looks up after it",
+ "fair_case_beat": "the chalk staircase, calendar pages stacking into a solid step one paved with DECADES OF REAL-WORLD UTILITY DATA, a weight testing the dashed step two and stepping back",
+ "button": "the gloved hand keeps steadying the faced scale, never level, then the camera settles on the AURORA-AI BrassPlate frame from 3 s with a new small cream STEP ONE \u00b7 RESEARCH tag and its own soft brass tick",
+ "open_loop": "what does one AI research bet on remote grids actually promise, planted at the plate, paid by less diesel as the goal and research as step one"
+}

@@ -1,0 +1,68 @@
+{
+ "axis_scores": {
+  "Hook & retention": 6.6,
+  "Illustration craft & detail": 7.2,
+  "Motion & animation craft": 6.8,
+  "Composition & staging": 6.3,
+  "Color & grade": 7.6,
+  "Typography & captions": 6.6,
+  "Sound design & mix": 6.8,
+  "VO–illustration sync & entertainment": 7.0,
+  "Accuracy & sourcing": 8.3,
+  "Alaska authenticity & cultural respect": 7.5,
+  "Writing & post quality": 7.6
+ },
+ "weighted_total": 7.07,
+ "concrete_defects": [
+  {"t": "38.52-40.39 and 40.76-42.83", "shot": 7, "element": "open-caption plate over the GOAL · LESS DIESEL / PER UAF tag (Genset chain) and the houses bowl", "problem": "Type on type. After the crane the GOAL tag sits at y~1320-1440, right behind the caption band (y1335-1470). Its text ghosts through the translucent plate: 'PER UAF' at 38.6 s, 'GOAL · LESS DIESEL' and 'PER UAF' readable through 'Step two has an estimated cost.' at 42.6 s. The houses bowl is also half-hidden behind the plate. f038.6.jpg, f042.6.jpg.", "fix": "End the S7 crane about 220 px lower, or lift the scale so the GOAL tag and both bowls clear y1320 (the tag needs to sit above about y1300). Or move the tag up its chain for S7. Then re-run plate_overlap_check on the delivered cut, because it should have refused this frame."},
+  {"t": "12.02-21.44", "shot": 3, "element": "BrassPlate engraving shot", "problem": "About 9.4 s of a text plate engraving itself on an empty wall with no character and no reaction. It is the film's saggy beat: from 12.4 s to 21 s it reads as a slideshow card (action strip 12.09-14.42, f018.3.jpg, f020.9.jpg).", "fix": "Cut S3 to about 6 s by engraving rows 1 and 2 together, or cut away to the scale's reaction (gulp or lean toward the plate) under row 2 and return for the $725,000 punch."},
+  {"t": "18.3", "shot": 3, "element": "$725,000 punch-in on the plate", "problem": "Mid-engrave the plate reads '$7' in big figures under the caption '$725,000 federal award'. Later in the film '$7M' is the phase-two number, so for a beat the first award reads as the $7M estimate (f018.3.jpg).", "fix": "Punch the number in groups ($725 then ,000), or reveal it behind a left-to-right wipe so a bare '$7' is never held on screen."},
+  {"t": "4.52-5.60", "shot": 1, "element": "music in the gap after 'past a thousand dollars'", "problem": "The bed in this gap measures -11.8 dBFS, 2.3 dB LOUDER than the voice median (-14.1). The music swells over the line's end and drops back for the source chip (audio_report gap_beds[0]). Every other gap sits 7 to 25 dB under the voice.", "fix": "Clamp the gap release so the bed peaks no higher than about 8 dB under the voice median (around -22 dBFS), or start the swell after 5.6 s."},
+  {"t": "10.2-12.0", "shot": 2, "element": "houses bowl, right edge", "problem": "The houses pan is cropped by the right frame edge. The third house and the bowl rim are cut off at x1080 (f010.2.jpg), so the demand side of the 'balance' metaphor never reads whole in the hook's hero shot.", "fix": "Pull the S2 framing about 120 px left or scale the rig to 92% so both bowls sit inside the 4:5 safe area."},
+  {"t": "38.6-44.6", "shot": 7, "element": "plate at the top edge", "problem": "The $725,000 figures are guillotined by the top frame edge at 38.6 s (only the bottom half of the numerals shows) and sit tight to it at 42.6 and 44.1 s.", "fix": "Stop the crane about 60 px higher so the full $725,000 row clears the top with margin. The WITH CORDOVA ELECTRIC row stays out of frame."},
+  {"t": "26.4-36.3", "shot": 5, "element": "$725,000 bar label and lower frame", "problem": "The rotated '$725,000 / PER UAF' label is crossed by the bar's light sweep, so '$725,' fades to low contrast (f026.4.jpg, f032.3.jpg). The bottom fifth of the frame (y1550-1920) is an empty brown slab in S5 and S6. At 32.3 s the small scale is jammed against the left edge with its left pan cropped.", "fix": "Keep the sweep off the label or put the label on an opaque chalk band. Raise the baseline about 200 px to use the dead lower frame, and keep the scale's dolly inside x>=60."},
+  {"t": "21.9-23.9", "shot": 4, "element": "work-gloved hand", "problem": "The glove is the plainest-finished asset in frame. Its sausage-like fingers have no seam or stitch detail and little form shading, against a scale with full key/rim/specular (f022.3.jpg). Finish parity lags the props.", "fix": "Give the glove the house fabric treatment: knuckle seams, a cuff stitch line, a key/fill split and a contact shadow on the beam."},
+  {"t": "23.87-25.40", "shot": 4, "element": "GOAL · LESS DIESEL tag first read", "problem": "The tag swings on with the chain sfx at 23.87 s and the shot cuts at 25.40 s, so it has about 1.5 s to read, under the 1.8 s planned. The tag itself still settles at 24.9 s.", "fix": "Hang the tag by 23.3 s as the change list intended, or hold S4 for 0.3 s longer before the 'But' cut."},
+  {"t": "40.9-42.6", "shot": 7, "element": "grommet tick sync", "problem": "The grommet ding is scheduled at 42.45 s, which lands on 'cost' rather than on 'estimated' (cue 40.76-42.83), so the button's payoff beat lands slightly late.", "fix": "Move the grommet ding and settle to the 'estimated' word timing from forced alignment (around 41.7 s)."}
+ ],
+ "hard_blockers": [
+  "Type on type in the delivered 9:16 master (rubric hard_blocker 1, the preflight type-on-type class): the open-caption plate sits over the GOAL · LESS DIESEL / PER UAF tag text, which reads through the plate at 38.52-40.39 s and 40.76-42.83 s (f038.6.jpg 'PER UAF' under 'Step one is mostly research.'; f042.6.jpg 'GOAL · LESS DIESEL' and 'PER UAF' under 'Step two has an estimated cost.'). If preflight's plate_overlap_check passed this cut, the check missed it."
+ ],
+ "gate0_open_check": [
+  {"note": "0B b20 crouch/reach/abort plays at least 1.5 s", "met": true, "evidence": "filmstrip_action_the_small_faced_copper_scale_20.jpg 34.20-36.30 s: crouch with dust, arm reach, settle, about 2 s"},
+  {"note": "0B GOAL tag readable at least 1.8 s in S4 and in frame through 'Less diesel is the goal' in S7", "met": false, "evidence": "S7 part met: in frame throughout filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg 36.55-38.41 s. S4 part not met: chain sfx at 23.87 s to the cut at 25.40 s is about 1.5 s (audio_report sfx_hits, f024.9.jpg)"},
+  {"note": "0B S1 device count: headline fades before the chip pins, never three text devices", "met": true, "evidence": "f002.0.jpg shows headline plate + bill; filmstrip_action_a_creased_unfolded_manila_electric_b_3.jpg from 2.34 s and f006.8.jpg show bill + chip only"},
+  {"note": "0B S3 b9 empty hook rack-focus beat, no scale in S3", "met": true, "evidence": "f018.3.jpg, f020.9.jpg, filmstrip_action_a_brass_brassplate_on_an_ink_backing_8.jpg: hook under plate, no scale or scale shadow in S3"},
+  {"note": "0B S2 low three-quarter from screen left, Genset bowl larger and lower", "met": true, "evidence": "f010.2.jpg: Genset bowl near and low at left, houses bowl smaller and higher at right, dashed post deep in frame"},
+  {"note": "0B glove sleeve ochre canvas with oxblood cuff", "met": true, "evidence": "filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg 36.55 s: ochre canvas sleeve, oxblood cuff band"},
+  {"note": "0B PEOPLE DECIDE printed on the SUGGESTION tag's back face", "met": false, "evidence": "No still or strip in the pack shows the tag's back face (f022.3.jpg shows the SUGGESTION face only), so it can't be verified from the pack"},
+  {"note": "0B S6 to S7 match: small scale hub and beam at the same point as the big scale after the cut", "met": true, "evidence": "f036.0.jpg small hub about x470 y780; filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg frame 1 big hub centred at a similar height, close enough to read as a match cut"},
+  {"note": "0B VO button callback tricolon, page lands on 'Step one', grommet rings on 'estimate', beam never level to the fade", "met": true, "evidence": "Locked take 'Step one is mostly research. Step two has an estimated cost.' Page hung by 38.6 s (f038.6.jpg); grommet ding 42.45 s lands on 'cost' not 'estimated' (minor); beam tilted at f044.1.jpg"},
+  {"note": "0C open loop: hook planted about 7 s in S2, paid by grommet tick, span at least 35 s", "met": true, "evidence": "hook visible on S2 wall at f010.2.jpg (about 7.4 s on); grommet ding 42.45 s (audio_report); span about 35 s"},
+  {"note": "0C S7 cuts on 'diesel', not on the line start", "met": false, "evidence": "caption_cues.json: S7 starts at 36.48 s with 'Less diesel is the goal.', on 'Less' (the brief confirms shot 7 begins at 36.48 s on 'Less')"},
+  {"note": "0C ABOUT $7M ESTIMATE rides the dashed outline until PHASE ONE lands, never stacked", "met": true, "evidence": "f032.3.jpg ABOUT $7M ESTIMATE plate on the dashed outline; f034.5.jpg PHASE ONE plate only"},
+  {"note": "0C S7 crane stops on the plate bottom; WITH CORDOVA ELECTRIC row stays above the top edge", "met": true, "evidence": "f044.1.jpg and f042.6.jpg show only the $725,000 and PROJECT AWARD rows; Cordova row out of frame"},
+  {"note": "0C small scale carries knit brows and blank mini GOAL tag, reads as the hero drawn small", "met": true, "evidence": "f026.4.jpg, f036.0.jpg: knit brows and blank tag; the tag sits in the left pan rather than on the chain, but the intent reads"},
+  {"note": "0C b9 sound is the hook's own clink", "met": true, "evidence": "audio_report sfx_hits t=14.75 'tick' on the hook beat (sourced to the hook)"},
+  {"note": "0D faces against renumbered keys", "met": true, "evidence": "f010.2.jpg worried (b6); f022.3.jpg relieved (b13); f026.4.jpg steady (b15); f032.3.jpg awe (b17); f034.5.jpg earnest (b19); 36.55 s strip grateful (b21)"},
+  {"note": "0D signature frame b7 first contact with dashed post", "met": true, "evidence": "filmstrip_action_the_big_faced_copper_scalepans_a_tal_7.jpg 10.40-12.03 s: beam touches the dashed post, post dissolves"},
+  {"note": "0D SUGGESTION tag cream with pink border, ink type, at least 60 px off hub rim", "met": true, "evidence": "f022.3.jpg: cream tag, pink border, well clear of the hub"},
+  {"note": "0D bill is Sheet on CorkBoard with PushPin", "met": true, "evidence": "f006.8.jpg: corkboard, pushpins on bill and chip"},
+  {"note": "0D ForecastTrace colours: observed ink 60%, line pink, cone magenta, no amber/cyan", "met": true, "evidence": "f024.9.jpg and filmstrip_a_magenta_forecasttrace_12.jpg: olive-ink observed line, pink dashed forecast, magenta cone"},
+  {"note": "0D S2 window pinned x40-300 y600-780", "met": false, "evidence": "f010.2.jpg window spans about x90-380, y570-800; slightly outside the pinned box, though it no longer collides with the shot plate"},
+  {"note": "0D S6 z planes, no HazeOverlay", "met": true, "evidence": "f034.5.jpg, f036.0.jpg: no haze overlay layer visible beyond the landing dust puffs; z values not measurable from stills"},
+  {"note": "0D nine torn pages in step one, no page numbers or months", "met": true, "evidence": "f034.5.jpg: a stack of about nine torn sheets, unnumbered"}
+ ],
+ "fix_verification": [
+  {"change": "1", "verified": true, "evidence": "f042.6.jpg, f044.1.jpg: plate rows at top, STEP ONE page with PER ALASKA'S NEWS SOURCE · AUGUST, dashed STEP TWO / ABOUT $7M / ESTIMATE page, face and beam below. This crane is also what puts the GOAL tag under the caption (the hard blocker)"},
+  {"change": "2", "verified": true, "evidence": "filmstrip_action_a_brass_brassplate_on_an_ink_backing_8.jpg and f018.3.jpg: rows on one left margin, per-character punch with sparks, hook and wainscot below; PROJECT AWARD · PER UAF present when the number lands (f020.9.jpg)"},
+  {"change": "3", "verified": true, "evidence": "f026.4.jpg, f032.3.jpg: PER UAF under $725,000 on the bar; f034.5.jpg a single dashed outline, no step-three dash. The lying bar's label through the topple was not visible in the stills sampled"},
+  {"change": "4", "verified": true, "evidence": "audio_report sfx_hits: 25.40 tick at the S5 cut, 36.49 creak at the S7 cut, 14.75 hook tick, 16.26 chain on engraving, 30.94 thud on b17"},
+  {"change": "5", "verified": true, "evidence": "filmstrip_action_the_big_faced_copper_scalepans_a_tal_7.jpg: one dashed post silhouette, held through the touch, then dissolves; f010.2.jpg window fully inside the frame"},
+  {"change": "6", "verified": false, "evidence": "f024.9.jpg: tag in two lines, padded border, denser magenta cone, all confirmed. But the tag's chain sfx is at 23.87 s, not by 23.3 s, so the read window before the 25.40 cut is about 1.5 s"},
+  {"change": "7", "verified": true, "evidence": "f002.0.jpg and f006.8.jpg: corkboard spans the width, drawer fronts with brass pulls; headline gone by 2.34 s, chip lands later"},
+  {"change": "8", "verified": true, "evidence": "f050.8.jpg: STEP ONE page copy faded to blank, ALASKA.AI chip on light brass; sources and MacLeod CC BY 4.0 credit legible"},
+  {"change": "9", "verified": true, "evidence": "out/dispatch/vo_script.json idx 3 claims [c-16, c-17]; VO text unchanged"}
+ ],
+ "one_fix": "In S7 (38.5-44.6 s), end the crane about 220 px lower or lift the scale so the GOAL · LESS DIESEL / PER UAF tag and both bowls clear the caption band (above about y1300). That removes the type-on-type hard blocker and the cropped $725,000 row in one move. Then re-run plate_overlap_check on the delivered cut."
+}

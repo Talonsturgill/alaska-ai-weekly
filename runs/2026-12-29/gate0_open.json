@@ -1,0 +1,31 @@
+{
+  "0B": [
+    "b20 (crouch on 'was', reach and tap on 'mostly', abort and settle on 'research'): check on the cut that it plays at least 1.5 s real and reads as the rhyme of b7's post reach, never a twitch.",
+    "GOAL tag: readable at least 1.8 s real in S4 (b14 on 'and' to the S5 cut on 'Richard') and in frame on the Genset chain through the whole of 'Less diesel is the goal' in S7 (b21).",
+    "S1 device count: the burned-in headline fades on b3's tear (on 'rural'), so the chip at b4 pins under a frame showing only the bill's $1,000+ line. Check no frame shows three text devices.",
+    "S3 b9: the empty hook gets a rack-focus beat (swings once, ticks the backing board, holds about 1 s). No scale and no scale shadow anywhere in S3, so nothing reads as Cordova's nameplate.",
+    "S2 is a low three-quarter from screen left (near Genset bowl larger and lower, far houses bowl smaller and higher, the dashed post deep in frame), never the front-on symmetric two-pan frame 12-27 used.",
+    "The glove's sleeve is ochre canvas with an oxblood cuff, never charcoal or navy. In b21 the fingers lift and press once to catch the drifting beam on 'goal', still not level, then the crane leaves the glove below frame.",
+    "PEOPLE DECIDE is printed on the SUGGESTION tag's back face, not a separate plate, and leaves frame in the glove at b14.",
+    "S6 to S7 match: the small scale's hub sits at x480 with its beam at y860 on step one, the same point as the big scale's hub and beam after the cut.",
+    "VO button is now the callback tricolon 'Less diesel is the goal. Step one, research. Step two, an estimate.' (line 1 lost 'on their own,'). The page lands on the hook on 'Step one', the grommet rings on 'estimate', and the page and never-level beam hold to the fade."
+  ],
+  "0C": [
+    "Open loop: plant is the empty hook glinting on the S2 wall at b5 (about 7 s real), pay is the grommet tick at b23 on 'estimate'. Board span 41.1 s, about 36.5 s real at the 44.1/49.65 ratio. Re-check the span on the conformed words after synth (minimum 35 s).",
+    "b20 at least 1.5 s real (board 1.99 s, about 1.77 s real). S7 now cuts on 'diesel', not on the line start.",
+    "ABOUT $7M ESTIMATE rides on the dashed outline from b17 through the S6 morph until PHASE ONE lands at b19 (board 3.69 s, about 3.3 s real), never stacked with a second plate.",
+    "S7 crane stops on the bottom of the plate (the $725,000 row, the hook and the page); the WITH CORDOVA ELECTRIC row stays above the top edge of the last frame, so the scale and Cordova's name are never joined in one move.",
+    "S5 and S6 small scale carries the big scale's knit brows and a blank miniature GOAL tag (no text) on its left chain, so it reads as the hero drawn small, not a second character.",
+    "b9's sound is now the hook's own 'clink' on the backing board (the shadow beat it replaced had no source)."
+  ],
+  "0D": [
+    "Phase 6 checks faces against the renumbered keys: b5 strain, b6 worried, b7 gulp, b12 look, b13 relieved, b15 steady, b16 curious, b17 awe, b19 earnest, b20 cautious, b21 grateful; b22 and b23 have no face.",
+    "Signature frame is b7, first contact with the dashed post (12.03 s board, about 10.7 s real). Read the exact time from the conformed storyboard.json, not the estimate.",
+    "SUGGESTION tag face is cream with a 4 px #F27AAA border and ink type; #D93A7E is the cone fill only; the tag stays at least 60 px off the hub's rim in b12.",
+    "Bill is lib/paper.tsx Sheet with a scene-drawn statement and rolling total, on CorkBoard with PushPin (lib/groundstop.tsx); BillSheet is not used.",
+    "ForecastTrace colors {observed ink at 60 percent, line #F27AAA, cone #D93A7E}; no amber or cyan segment anywhere.",
+    "S2 window pinned x40 to 300 y600 to 780; y440 to 600 belongs to the shot plates from S2 on.",
+    "S6 z planes board 0, steps -80, chip -82, small scale -140, haze -260; no HazeOverlay; BrassWeight tint and band are declared extensions (the manifest has no tint param), built in the library and registered.",
+    "Nine torn pages in step one cite c-20 (about nine months, per Alaska's News Source), on beat 18; no page numbers or month names."
+  ]
+}

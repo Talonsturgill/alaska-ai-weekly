@@ -1,0 +1,31 @@
+{
+ "mode": "post",
+ "flows": false,
+ "orphan_sentences": [
+  "Step two has an estimated cost. (40.76 to 42.83 s plays over the STEP ONE · MOSTLY RESEARCH page on the hook and the $725,000 plate row only. The dashed step two left at the S7 cut (36.48 s) and never comes back, so the last spoken clause has nothing drawn for it. The grommet tick at 42.46 s is the only event under it.)"
+ ],
+ "resting_or_meaningless_beats": [
+  {"t": "16.3-21.4 s (S3 b10-b11)", "why": "A slide. One framing of the brass plate holds for 9.4 s and the only thing that moves is the engraving cursor typing WITH CORDOVA ELECTRIC and then the $725,000 row. motion.json gives 6.4% (b10), 8.4% (b10 action) and 6.9% (b11). The lower 45% of the frame is empty wainscot the whole time, no reaction or ambient channel is visible, and from the end of b11's engrave (about 19 s) to the S4 cut at 21.44 s nothing on screen changes except the hook glint. This is the middle third's weakest stretch and the likeliest place to lose a viewer."},
+  {"t": "24.3-25.4 s (S4 tail)", "why": "After the hand exits with PEOPLE DECIDE, the frame holds on the scale with only a blink and the forecast cone drifting (strip frames 2 to 5 are nearly identical). It is short, but the GOAL tag swing at 23.87 s has already settled."},
+  {"t": "42.5-44.6 s (S7 b23)", "why": "The button holds on one hanging page. The strip measures 14.9%, almost all of it camera drift and a small sway. That is acceptable as a designed ending, but it lands on a clause ('Step two has an estimated cost') that the frame doesn't show."}
+ ],
+ "silent_or_generic_sfx_beats": [
+  {"t": "25.40 s (S5 hard cut)", "why": "The engine cuts to the chalkboard on the VO line start at 25.40 s, and the solid $725,000 bar visibly rises into frame from below between 25.4 and 26.0 s (action strip 14, frames 6 to 8). sfx_events still fires the 'thock' on the board clock at 26.75 s (rendered_start 26.747), so the cut and the bar's arrival are silent for 1.35 s and the thock then lands on a bar that is already standing. Conform b15's event to 25.40 s."},
+  {"t": "36.48 s (S7 match cut)", "why": "Same clock drift, but small. The cut is at 36.48 s and the b21 'squeak' is at 36.757 s, so it trails the match cut by about 0.28 s. silence_dip_at 36.1 s sits on S6's settle rather than ahead of the cut. Snap the creak to 36.48 s."},
+  {"t": "16.27 s (b10)", "why": "The approved sound is 'scribble' for a cutter engraving brass, but the take is paper_v1.wav (family texture). Paper on a metal engraving is the wrong material. Use a short metal scratch or a cutter skitter."},
+  {"t": "14.75 s (b9)", "why": "The plan's 'clink' (a small hook ticking a backing board) shipped as ding_kenney_impactBell_heavy_002, a heavy bell. That's oversized for the object, and it pre-spends the bell family that b11 (18.03 s) and the payoff ring at b23 (42.46 s) also use, so the loop's payoff ring is the third heavy bell rather than a distinct sound."},
+  {"t": "30.95 s (b17)", "why": "The rehook climb out of frame, with the jaw dropping on the 'held breath', gets tick_v4 (a click). A click under the film's escalation beat is generic. The riser from b16 should carry through into a hold, or the scale's rock-back should get its own wooden knock."}
+ ],
+ "notes": [
+  "ONE POINT holds. Diesel bill hook, then microgrid with nothing to lean on, the award plate, suggestion versus people decide with GOAL · LESS DIESEL, the 'But' rehook at 25.40 s (dashed $7M outline climbing out of frame, a real turn that lands inside the 25 to 38 s window), step one, and a button that pays the empty-hook loop planted at 7.34 s. The span from plant to pay is about 35 s. The bill is never joined to the project, as designed.",
+  "Weakest third is the middle-left stretch, 12 to 21.4 s (S3). It elaborates with text on a plate instead of introducing anything new. Cadence there is 12.02, 14.75, 16.27, 18.03, then 3.4 s to 21.44 s, and every beat is the same move (a row engraves). That repeats one interrupt type four times in a row.",
+  "S3 lower third is a dead region: flat brown wainscot from about y1000 down for 9.4 s. Give the sparks somewhere to fall and bounce (the sill, the hook), or frame lower so the hook and sill fill it.",
+  "S4 GOAL tag: in f024.9 the GOAL · LESS DIESEL · PER UAF tag reads as strung across the scale's pillar toward the Genset chain rather than hanging on the Genset bowl's chain (gate 0B asked for it on the chain). It is readable from 23.9 to 25.4 s, about 1.5 s, short of the 1.8 s gate-0B target because the engine cut S5 early at 25.40 s.",
+  "S6 at 34.5 s: step one (the page stack with PHASE ONE chip) reads well, but a second fragment of the old dashed outline stays at the top-right edge (around x1020, y330) beside the dashed step two. Two dashed shapes compete, and step two reads as a tall bar rather than one step above step one. Clear the leftover fragment.",
+  "b20 crouch, reach and abort plays about 1.7 s on the action strip (34.2 to 36.0 s) and does rhyme with b7's post reach. Good.",
+  "S7 b21: the glove-steadies-beam beat reads (action strip 21), and the crane up to the plate and page is clean. 'Step one is mostly research' lands with the page on the hook (38.5 s), so the plant pays.",
+  "Choreography: arrivals in S2, S5 and S6 show anticipation and settle (the bar rising from below, the dust puffs on the hop, the beam wobble after the post dissolves). S3 has no attributable reaction to any engrave beyond a cursor spark."
+ ],
+ "ship": false,
+ "one_fix": "Break the S3 slide (16.3 to 21.4 s). Make the $725,000 row land as a physical event, not typed text: each digit is struck with the plate kicking on its four screws, the cutter's sparks fall and bounce on the sill in the empty lower third, and the empty hook swings and ticks in reaction. Pull the framing down so the hook and sill fill the dead wainscot. Separately (cheap, required for ship), conform sfx_events to the engine's cut clock: b15 thock to 25.40 s and b21 creak to 36.48 s."
+}

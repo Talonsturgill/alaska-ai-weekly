@@ -1,0 +1,87 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 3,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.97,
+    "heard": "A diesel price spike pushed some rural Alaska power bills past $1,000. The Anchorage Press reported. Remote micro grids balance supply and demand with no bigger grid to lean on. In August, Aurora AI, a University of Alaska Fairbanks project with Cordova Electric won a $725,000 Federal Award. UAF says it's expected to improve forecasting and reduce diesel use, but project lead Richard Weiss estimated a usable product would need a second phase, around $7 million. In August, he called phase 1 mostly research. Less diesel is the goal. Step 1 is mostly research. Step 2 has an estimated cost.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.028,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 3.84,
+        "voiced_frac": 0.59,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 43.24,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 43.24,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 1 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (2 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 12,
+    "seconds": 7.62,
+    "runtime_s": 42.58,
+    "share": 0.179,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 1.08
+  },
+  "all_reports": [
+    {
+      "pass": false,
+      "score": 0.949,
+      "diagnosis": "WORDS: WER 0.103 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are names (directed or any capitalized script word), run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+    },
+    {
+      "pass": false,
+      "score": 0.953,
+      "diagnosis": "WORDS: WER 0.093 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are names (directed or any capitalized script word), run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+    },
+    {
+      "pass": true,
+      "score": 0.986,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.97,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": false,
+      "score": 0.832,
+      "diagnosis": "WORDS: WER 0.336 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are names (directed or any capitalized script word), run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+    },
+    {
+      "pass": false,
+      "score": 0.836,
+      "diagnosis": "WORDS: WER 0.327 too high (dropped/garbled or a 500 text-fallback) \u2014 re-roll. If the misses are names (directed or any capitalized script word), run `python3 scripts/vo_soundcheck.py --suggest-heard` first, add its `heard` map to vo_direction.json and re-score the same takes with VO_REUSE_TAKES=1."
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

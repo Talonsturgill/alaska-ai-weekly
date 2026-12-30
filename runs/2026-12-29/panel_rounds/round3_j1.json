@@ -1,0 +1,63 @@
+{
+ "axis_scores": {
+  "Hook & retention": 6.9,
+  "Illustration craft & detail": 7.2,
+  "Motion & animation craft": 6.9,
+  "Composition & staging": 6.6,
+  "Color & grade": 7.4,
+  "Typography & captions": 7.1,
+  "Sound design & mix": 7.0,
+  "VO–illustration sync & entertainment": 6.9,
+  "Accuracy & sourcing": 8.3,
+  "Alaska authenticity & cultural respect": 7.5,
+  "Writing & post quality": 7.1
+ },
+ "weighted_total": 7.17,
+ "concrete_defects": [
+  {"t": "0.0-7.3", "shot": 1, "element": "the opening bill on the corkboard", "problem": "The $1,000+ number lands by about 0.9 s, but then the film holds one bill for over 7 s. The only motion is a gentle sway and the headline-to-chip swap (action strip 2.34-4.67 s: 22% change, almost all of it the paper bobbing). The scroll-stop pays off early and then sags before the first character appears at 7.35 s.", "fix": "Cut to the scale by about 5.0 s, or give the bill a physical reaction in the object (the pin pops, the corner curls, the total line shudders) on 'past a thousand dollars' so the first 7 s has a second beat."},
+  {"t": "14.8-16.0", "shot": 3, "element": "the empty brass hook rack-focus beat (b9)", "problem": "Seven of eight frames in the action strip are the same: a blurred plate and a hook that barely moves. It reads as a 1.2 s freeze, not a swing-and-tick.", "fix": "Give the hook a visible eased swing (about 12 degrees, decaying over 2 to 3 oscillations) that ticks the board on the clink at 14.75 s, or trim the hold to 0.6 s."},
+  {"t": "38.6-44.1", "shot": 7, "element": "final scale composition", "problem": "The left bowl and the Genset are cut off by the left frame edge (f042.6 x 0 to 210). The GOAL · LESS DIESEL tag covers the Genset it labels. The top half stacks the plate, the hung page and the dashed ghost page with little breathing room, so the signature end frame reads crowded and lopsided.", "fix": "Move the scale rig about 70 px right or scale it to 0.92 around the hub so both bowls clear the edges, and hang the GOAL tag beside the Genset rather than over it."},
+  {"t": "23.9-25.4", "shot": 4, "element": "GOAL · LESS DIESEL / PER UAF hang tag", "problem": "The tag is readable for only about 1.5 s in S4 before the 25.40 s cut. The Gate 0B floor is 1.8 s, and frames 1 to 2 of the action strip show it still swinging and tilted.", "fix": "Hang the tag about 0.4 s earlier (start b14 around 23.5 s) or settle its swing faster so it is level and readable for 1.8 s or more before the cut."},
+  {"t": "7.4-12.0, 21.4-25.4", "shot": 2, "element": "the floor and back wall in S2 and S4", "problem": "The scale, plate and cork carry key, fill, rim and material cues, but the S2 floor is an unbroken saffron gradient (f010.2 below y 1000) and the wall is flat with faint seams. The setting lags the props (finish parity).", "fix": "Add plank seams with grain and a contact AO pool under the base disc to the S2 floor, and light board texture to the wall, matching the S4 and S7 plank floor."},
+  {"t": "33.6-34.6", "shot": 6, "element": "landing dust puffs", "problem": "The puffs are soft, unoutlined, semi-transparent grey discs (f034.5 x 130 to 810, y 1030 to 1180). They read as a placeholder blur, not house-style ink-outlined effects.", "fix": "Redraw the puffs as ink-outlined cream cloud shapes with a two-tone fill that scale up and fade over 8 to 10 frames."},
+  {"t": "whole film", "shot": 0, "element": "type system", "problem": "Every plate, caption and chip is set in mono. The Fraunces half of the system never appears, so the type has no hierarchy beyond size and colour.", "fix": "Set the plate headlines (STEP ONE, the $725,000 row, the S1 headline) in Fraunces and keep JetBrains for attributions and captions."},
+  {"t": "42.3", "shot": 7, "element": "end blink and breathing", "problem": "No still or filmstrip covers 42.1 to 44.1 s, so the claimed blink on 'cost' and the idle breath can't be seen in the pack. The f042.6 and f044.1 stills look identical.", "fix": "Add a filmstrip centred on 42.3 s to the evidence pack. If the breath is under 2 px, raise it to a readable 4 to 6 px."}
+ ],
+ "hard_blockers": [],
+ "gate0_open_check": [
+  {"note": "0B b20: crouch, reach and tap, abort and settle, at least 1.5 s real", "met": true, "evidence": "filmstrip_action_the_small_faced_copper_scale_20.jpg, 34.20-36.30 s: crouch, beam reach, settle over about 2.1 s, reading as a deliberate move, not a twitch"},
+  {"note": "0B GOAL tag readable at least 1.8 s in S4 and in frame through 'Less diesel is the goal' in S7", "met": false, "evidence": "filmstrip_action_a_cream_hangtag_with_a_dashed_border_14.jpg: readable about 23.9-25.4 s, roughly 1.5 s. The S7 half is met (filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg shows the tag in every frame from 36.55 to 38.41 s)."},
+  {"note": "0B S1 device count: headline fades on b3, chip pins under the bill alone", "met": true, "evidence": "f006.1.jpg and f006.8.jpg: only the bill, the PER ANCHORAGE PRESS · DECEMBER 23RD chip and the caption; no frame shows three text devices"},
+  {"note": "0B S3 b9: empty hook rack-focus beat, no scale in S3", "met": true, "evidence": "filmstrip_action_the_empty_brass_hook_under_the_plate_9.jpg and f014.2-f020.9: rack focus present and no scale or scale shadow in S3. The hook's swing is barely visible, logged as a defect."},
+  {"note": "0B S2 low three-quarter from screen left, not front-on symmetric", "met": true, "evidence": "f010.2.jpg: the near Genset bowl is larger and lower on the left, the houses bowl smaller and higher on the right, the dashed post deep in frame"},
+  {"note": "0B glove ochre canvas with oxblood cuff; b21 fingers press, crane leaves glove below frame", "met": true, "evidence": "filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg frames 1-5 (ochre sleeve, oxblood cuff, press on the beam), frames 6-8 (crane up, glove out of frame)"},
+  {"note": "0B PEOPLE DECIDE on the SUGGESTION tag's back face, leaves in the glove at b14", "met": true, "evidence": "filmstrip_action_a_cream_hangtag_with_a_dashed_border_14.jpg frames 1-2: the PEOPLE DECIDE face exits frame right in the glove"},
+  {"note": "0B S6 to S7 match: small scale hub and beam at the same point as the big scale after the cut", "met": true, "evidence": "f036.0.jpg (small hub about x 470) against filmstrip_action_a_canvas_work_gloved_hand_on_an_ochr_21.jpg frame 1 (big hub near centre). They match approximately; an exact pixel check isn't possible from the stills."},
+  {"note": "0B VO button callback (locked take: 'Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.'): page lands on 'Step one', grommet rings on 'estimate', hold to fade", "met": true, "evidence": "caption_cues.json 38.52 s 'Step one...' with the page settled by 38.41 s (strip 21 frame 8); audio_report.json ding at 41.72 s inside the 40.76-42.83 s cue; f044.1 holds the page and beam"},
+  {"note": "0C open loop: hook plant at b5 to grommet pay at b23, span at least 35 s real", "met": false, "evidence": "The hook is visible from the S2 start at 7.35-7.41 s (strip 5 frame 1) and the grommet ding is at 41.72 s, a span of about 34.3 s, just under the 35 s floor. The loop itself reads."},
+  {"note": "0C b20 at least 1.5 s real; S7 cuts on 'diesel', not on the line start", "met": false, "evidence": "b20 is about 2.1 s (met). The brief and caption_cues.json put the S7 cut at 36.48 s on 'Less', the line start, so the 'cuts on diesel' half of the intent is not what shipped."},
+  {"note": "0C ABOUT $7M ESTIMATE rides the dashed outline until PHASE ONE lands, never stacked", "met": true, "evidence": "f032.3.jpg shows the $7M plate alone; f034.5.jpg shows only the PHASE ONE chip"},
+  {"note": "0C S7 crane stops on the plate's bottom rows; WITH CORDOVA ELECTRIC never joined with the scale", "met": true, "evidence": "f042.6.jpg and f044.1.jpg: only the $725,000 and PROJECT AWARD · PER UAF rows are in frame"},
+  {"note": "0C S5/S6 small scale carries the hero's knit brows and a blank miniature GOAL tag", "met": true, "evidence": "f026.4, f032.3, f034.5: knit brows and a blank cream chip, though the chip sits in the left pan rather than on the chain"},
+  {"note": "0C b9 sound is the hook's own clink", "met": true, "evidence": "audio_report.json sfx_hits t=14.75 kind tick, on the b9 hook beat"},
+  {"note": "0D faces per beat (b5 strain ... b21 grateful)", "met": true, "evidence": "strip 5 frames 1-4 strain; f010.2 worried; f032.3 awe; f034.5 cautious; strip 21 grateful smile"},
+  {"note": "0D SUGGESTION tag cream with #F27AAA border, at least 60 px off the hub", "met": true, "evidence": "f022.3.jpg: cream tag with a pink border, well clear of the hub rim"},
+  {"note": "0D bill is a Sheet on CorkBoard with PushPin", "met": true, "evidence": "filmstrip_action_a_creased_unfolded_manila_electric_b_3.jpg: pushpin top-left on cork"},
+  {"note": "0D ForecastTrace colours pink and magenta, no amber or cyan", "met": true, "evidence": "f024.9.jpg and strip 14: a pink and magenta cone only"},
+  {"note": "0D S2 window pinned x40-300, y600-780", "met": false, "evidence": "f010.2.jpg: the window frame sits at about x 210-420, y 612-780; the y range holds, the x range is off"},
+  {"note": "0D S6 z planes, no HazeOverlay", "met": true, "evidence": "f034.5.jpg: no haze overlay visible; the z values can't be checked from pixels"},
+  {"note": "0D nine torn pages in step one cite c-20", "met": true, "evidence": "f034.5.jpg: a stacked torn-page step under the PHASE ONE · PER ALASKA'S NEWS SOURCE chip"}
+ ],
+ "fix_verification": [
+  {"change": "1", "verified": true, "evidence": "f042.6.jpg and f044.1.jpg: the GOAL tag (about y 1100-1220) and both bowls sit above the caption card (top about y 1335), and the $725,000 / PROJECT AWARD · PER UAF rows are fully in frame. The left bowl is now cut off at the left edge (new defect)."},
+  {"change": "2", "verified": true, "evidence": "f018.3.jpg shows '$725,0' mid-punch with debris and f020.9 shows the full $725,000; no '$7' partial appears in any still"},
+  {"change": "3", "verified": true, "evidence": "caption_cues.json: the card break is after 'bills' (0.00-3.78 / 3.78-6.66 'past $1,000, the Anchorage Press reported.'). Word-level timings aren't in the pack."},
+  {"change": "4", "verified": false, "evidence": "audio_report.json: clank at 18.04, thud at 25.40, tick at 40.97, ding at 41.72 all match. The 16.26 s engraving hit is logged as kind 'paper', not a sizzle, and the extra punch hits at 18.13-18.43 aren't in the audio_report list."},
+  {"change": "5", "verified": true, "evidence": "strip 21 and strip 14: work-glove fingers with a cuff band and a contact shadow, no nails; seams are too small to confirm at strip scale"},
+  {"change": "6", "verified": true, "evidence": "f002.0 upper cabinets; f010.2 both bowls in frame; f026.4 and f032.3 the S5 left pan in frame; f034.5 the PHASE ONE chip and f032.3 the $7M plate inside the frame"},
+  {"change": "7", "verified": true, "evidence": "f032.3.jpg: the $725,000 PER UAF bar type is crisp above the sweep; f024.9 shows a solid magenta cone and the tag already hung"},
+  {"change": "8", "verified": false, "evidence": "No filmstrip covers 42.3 s; f042.6 and f044.1 look identical, so the blink and breath can't be seen in the pack"},
+  {"change": "9", "verified": true, "evidence": "vo_script.txt holds the locked button 'Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.'; claims.json is unchanged in content"}
+ ],
+ "one_fix": "Restage the first 7.3 s so the bill gets a second physical beat in the object (pin pops or total line shudders on 'past a thousand dollars') and the cut to the worried scale lands by about 5 s. That lifts Hook, the film's heaviest weak axis, without touching the locked VO."
+}

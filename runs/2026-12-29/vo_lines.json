@@ -1,0 +1,49 @@
+{
+  "total": 42.58,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "A diesel price spike pushed some rural Alaska power bills past a thousand dollars, the Anchorage Press reported.",
+      "start": 0.0,
+      "end": 6.66
+    },
+    {
+      "idx": 1,
+      "text": "Remote microgrids balance supply and demand with no bigger grid to lean on.",
+      "start": 7.34,
+      "end": 11.42
+    },
+    {
+      "idx": 2,
+      "text": "In August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
+      "start": 12.02,
+      "end": 20.92
+    },
+    {
+      "idx": 3,
+      "text": "UAF says it's expected to improve forecasting and reduce diesel use.",
+      "start": 21.44,
+      "end": 25.4
+    },
+    {
+      "idx": 4,
+      "text": "But project lead Richard Wies estimated a usable product would need a second phase, around seven million dollars.",
+      "start": 25.4,
+      "end": 32.8
+    },
+    {
+      "idx": 5,
+      "text": "In August he called phase one mostly research.",
+      "start": 32.76,
+      "end": 35.72
+    },
+    {
+      "idx": 6,
+      "text": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
+      "start": 36.48,
+      "end": 42.58
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+ "run_date": "2026-12-29",
+ "window_days": 10,
+ "window": [
+  "2026-12-19",
+  "2026-12-29"
+ ],
+ "bills_json": {
+  "url": "https://alaskaaihq.com/bills.json",
+  "last_success": "2026-12-30T01:21:21Z",
+  "moved": 0,
+  "note": "empty moved list, a normal quiet day (34th Legislature adjourned, no 35th prefiles yet)"
+ },
+ "search_budget_exhausted": true,
+ "uncapped_sweep_done": true,
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "researchers r1 to r4 across 2026-12-19 to 2026-12-29 (74 of 80 WebSearch used). One in-window item survives exclusions, the Alaska Airlines 2026 year-in-review AI lines (December 29th)."
+  },
+  {
+   "rung": "outlet_index_sweep",
+   "attempted": true,
+   "candidates_found": 0,
+   "note": "WebFetch sweeps by r1 to r4 of ADN, Alaska Public, Alaska Beacon, KTOO, KYUK, KDLG, Alaska's News Source, News-Miner, Juneau Empire, Juneau Independent, Alaska Native News, Must Read Alaska, Alaska Watchman, The Alaska Story, Anchorage Press AI tag, Alaska Business, UAF, UAA, ANTHC, governor's newsroom, Sealaska Heritage. Every AI item found was already covered or had no AI part (see dropped candidates)."
+  },
+  {
+   "rung": "widened_window",
+   "attempted": true,
+   "candidates_found": 2,
+   "note": "30-day re-sweep (runner WebSearch plus researcher notes). UNIFY.C2 and ACUASI drone detection (December 1st) and UAA FlowLine AI ski app (ADN October 8th said a December launch, no confirmation found) considered. PFD application system lead found here, blocked by story_guard (see candidates)."
+  },
+  {
+   "rung": "carried_leads",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "runs/2026-12-28/candidates.json carries the Fairbanks North Star Borough data center ordinance (hearing January 14th, 2027), still a repeat of the 12-08 Petersburg film until the Assembly acts. No archive story_pick.md since September carries a lead."
+  },
+  {
+   "rung": "primary_source_mining",
+   "attempted": true,
+   "candidates_found": 2,
+   "note": "NSF awards API (awardeeStateCode AK, November 15th to December 30th, one award, ion-neutral coupling, no AI), Federal Register API (all items covered), Alaska Online Public Notices (r4: Department of Law Criminal Division AI data-mining RFI 222335, never reported), Alaska Airlines newsroom WP API (Flyways figures from August 9th, 2024 post), Europe PMC (ANTHC paper). arXiv API rate-limited. RUNNER 3 extra pass (2026-12-30 UTC), because A, B and C are each weak: arXiv API still HTTP 429; USAspending spending_by_award keyword 'artificial intelligence' and 'machine learning', Alaska place of performance and recipient, contracts and grants, 2026-10-01 to 2026-12-30 returned none, and 2026 to date only older items (Koniag Emerging Technologies DoD CDAO AIRS May 29th, UAF NSF I-Corps explainable AI bathymetry September 1st, UAF GAIA August 1st, Ilisagvik USDA wellness grant with an AI literacy workshop line September 15th), none in window or a stronger film; Alaska Online Public Notices latest 100 titles (keyword filter ignored by the site) scanned for AI, software, data, drone, RFI and RFP terms, nothing new beyond 226319."
+  },
+  {
+   "rung": "follow_up",
+   "attempted": true,
+   "candidates_found": 0,
+   "note": "Petersburg moratorium final vote (December 14th) fails the 5-day UPDATE rule. DMV AI-proctored test bid (January 4th) and Law outside-counsel RFI are inside 7 days of their posts. FNSB ordinance waits for January 14th."
+  },
+  {
+   "rung": "pegged_explainer",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "Floor: UAF ACEP AURORA-AI (DOE, $725,000, Cordova Electric digital twin) pegged to late-December rural power strain (r2: December 29th rural power bills above $1,000 story, GVEA outage of more than 11,000 Fairbanks homes and businesses December 29th). AURORA-AI films were 2026-07-29 and later, all outside 30 days."
+  }
+ ],
+ "candidates": [
+  {
+   "id": "A",
+   "headline": "Alaska Airlines' 2026 year-in-review (December 29th) says pilots have had AI-powered route intelligence on their iPads since July, maintenance teams use AI to spot recurring aircraft issues sooner with employees making the final call, and a web chat assistant resolved nearly half of guest inquiries",
+   "rung": "in_window_sweep",
+   "date": "2026-12-29",
+   "source": "https://news.alaskaair.com/company/2026-in-review-where-alaska-airlines-and-hawaiian-airlines-went-together/",
+   "second_sources": [
+    "https://news.alaskaair.com/sustainability/how-ai-is-helping-alaska-airlines-plan-better-flight-routes-and-lower-emissions/",
+    "https://www.opb.org/article/2026/08/10/how-one-airline-is-using-ai-to-optimize-operations/",
+    "https://news.alaskaair.com/alaska-airlines/revolutionizing-more-efficient-sustainable-ways-to-fly-flywaysai/"
+   ],
+   "verdict": "validated_not_locked",
+   "guards": "dedupe DUP on generic tokens air/airlines vs 11-30 fare-sharing lawsuit (different subject), re-tested FRESH on the distinctive set; story_guard clear",
+   "why": "Only in-window AI item. Company claim with no 2026 figures. Earlier company figures exist (Flyways optimization offered on 55 percent of flights, 1.2 million gallons saved in 2023, 3 to 5 percent on flights over four hours, NPR: roughly a million gallons a year). Evergreen program saved 8.52 million gallons in 10 months, but that is NOT attributed to AI. Note the 11-19 film covered FAA SMART and Air Space Intelligence, 40 days ago, outside dedupe; frame on the airline's own operations, not the FAA.",
+   "pick_note": "validated SAFE-WITH-LABELS (out/dispatch/validate/v1.json). NOT LOCKED: the only in-window source is the airline's own unsigned year in review with no figure for any AI tool, no product name and no second source; the validator bans tying any AI tool to Alaska (Club 49, cargo, Anchorage are non-AI) and NPR puts dispatch near Sea-Tac, so the Alaska tie is the company's name; Flyways and Air Space Intelligence background overlaps the 11-19 film."
+  },
+  {
+   "id": "B",
+   "headline": "Alaska Department of Law Criminal Division's January 15th, 2026 RFI 222335 sought AI or machine learning to apply 'jurisdiction-specific rules' across criminal justice records, withheld the 'end-use decision process', and no award is on the public record",
+   "rung": "primary_source_mining",
+   "date": "2026-01-15",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159201",
+   "second_sources": [
+    "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=222335",
+    "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319"
+   ],
+   "verdict": "validated_not_locked",
+   "guards": "dedupe FRESH, story_guard clear",
+   "why": "Unreported primary document, cautionary register the stance rotation wants. Weak peg: r4 found the December 23rd Law notice 226319 reuses its 'confidential, time-sensitive data review initiative' wording. Neighbors the 12-23/12-24 Law outside-counsel posts, so the main session must judge whether a viewer would feel shown the same story. Purpose is withheld, so nothing may be said about what records or decisions.",
+   "pick_note": "validated SAFE-WITH-LABELS (out/dispatch/validate/v2.json). NOT LOCKED: facts are January 15th to 26th, the only in-window hook is notice 226319, the covered 12-23/12-24 Department of Law outside-counsel story; and it would be the third state AI procurement film in 12 days (12-18 DMV ITB, 12-28 myAlaska RFI the day before), which a viewer would feel as the same story two days running."
+  },
+  {
+   "id": "C",
+   "headline": "Floor explainer: UAF's AURORA-AI builds an AI digital twin of Cordova Electric's islanded grid to cut diesel, pegged to late-December rural power strain",
+   "rung": "pegged_explainer",
+   "date": "2026-08-27",
+   "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+   "second_sources": [
+    "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+    "https://ine.uaf.edu/research-highlights/2026/ai-energy-systems/"
+   ],
+   "verdict": "locked",
+   "guards": "dedupe FRESH, story_guard clear",
+   "why": "The floor, always available. Peg sources still to be found and fetched (December 29th rural power bill story, GVEA outage).",
+   "pick_note": "validated SAFE-WITH-LABELS (out/dispatch/validate/v2.json). LOCKED."
+  },
+  {
+   "id": "D",
+   "headline": "PFD application system rebuilt with Saige Consulting using AI (2024 contract, expected 2026), applications open January 1st",
+   "rung": "widened_window",
+   "verdict": "dropped",
+   "why": "story_guard REPEAT: the 12-28 myAlaska film carried Permanent Fund Dividend as a key entity and its post names 'the app with your PFD'. CARRY FORWARD for a run on or after January 5th, 2027, when the application window is open and the guard has cleared."
+  },
+  {
+   "id": "E",
+   "headline": "ANTHC, Southcentral Foundation, Maniilaq and Stanford symposium paper on AI in Alaska Native health care (IJCH, online May 23rd)",
+   "rung": "primary_source_mining",
+   "verdict": "dropped",
+   "why": "story_guard REPEAT vs the 12-27 post on ANTHC co-authors; out of window"
+  },
+  {
+   "id": "F",
+   "headline": "Petersburg Borough data center moratorium adopted (KTOO December 28th)",
+   "rung": "follow_up",
+   "verdict": "dropped",
+   "why": "update of the 12-08 film, final vote December 14th fails the 5-day rule, no AI step"
+  },
+  {
+   "id": "G",
+   "headline": "Tidal Network (Tlingit and Haida) wireless expansion",
+   "rung": "in_window_sweep",
+   "verdict": "dropped",
+   "why": "no AI part"
+  },
+  {
+   "id": "H",
+   "headline": "UAF/ACUASI and UNIFY.C2 FAA drone-detection sensor test",
+   "rung": "widened_window",
+   "verdict": "dropped",
+   "why": "dated December 1st, testing May 2027, no AI specifics found"
+  },
+  {
+   "id": "I",
+   "headline": "FlowLine AI ski video app from a former UAA racer (December launch planned)",
+   "rung": "widened_window",
+   "verdict": "dropped",
+   "why": "no launch confirmation found; ADN October 8th only. Possible future lead."
+  },
+  {
+   "id": "J",
+   "headline": "Penn State Arctic river plume and sea ice study (Yukon, Colville)",
+   "rung": "in_window_sweep",
+   "verdict": "dropped",
+   "why": "image-analysis algorithm, not described as ML"
+  },
+  {
+   "id": "K",
+   "headline": "AOOS Alaska Marine Heatwave Tracker",
+   "rung": "in_window_sweep",
+   "verdict": "dropped",
+   "why": "no AI"
+  },
+  {
+   "id": "L",
+   "headline": "Fairbanks North Star Borough Ordinance 2026-42 data center pause",
+   "rung": "carried_leads",
+   "verdict": "dropped",
+   "why": "repeat of the 12-08 film until the January 14th, 2027 hearing"
+  }
+ ],
+ "locked_story": {
+  "id": "C",
+  "headline": "Some rural Alaska electric bills topped $1,000 a month this December on a diesel spike (Anchorage Press, December 23rd, republished December 29th), and UAF's AURORA-AI, a $725,000 Department of Energy research project with Cordova Electric, is one bet that AI can help Alaska's 200-plus islanded microgrids forecast demand and burn less diesel",
+  "found_at_rung": "pegged_explainer",
+  "date": "2026-12-29",
+  "peg": [
+   "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+   "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs"
+  ],
+  "source": "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+  "second_sources": [
+   "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/"
+  ],
+  "safe_set": "out/dispatch/validate/v2.json candidate C, written to out/dispatch/claims.json",
+  "views": "exploit",
+  "guards": "dedupe.py check FRESH, story_guard.py check clear (2026-12-30)",
+  "why": "Strongest Alaska substance of the three: an in-window Alaska story with hard numbers (bills above $1,000, Ambler $400 to about $1,400, more than a dollar a kWh against 22 cents urban, AVEC 58 communities 90 percent diesel, PCE cap last raised 2008) and real Alaska AI work on exactly that problem. Risk honored: AURORA-AI was filmed 07-29 and 09-19 (outside the 30-day window, a repeat allowed), so the film leads on the bill shock and what has to be true for AI on islanded grids to help, never on the award as news. Binding labels: juxtapose the peg and the project, never connect them; AURORA-AI is not in Ambler or any AVEC village and must never be said to lower those bills; 'expected to' reduce diesel only; $725,000 is the project total (UAF share $325,000); never say the twin is Cordova's grid; GVEA outage is December 28th with no AI link or dropped; INE page and Beacon copy dropped; no 'most ambitious' line; Northwest Arctic residents' reactions attributed to named people, never a region.",
+  "stance_hint": "rotation: last five curious x4 and mixed; the angle room earns the valence"
+ }
+}

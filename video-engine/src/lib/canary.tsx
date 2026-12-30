@@ -337,8 +337,13 @@ export const ScaleWall: React.FC<{f: number; x: number; y: number; w?: number; h
  * The paper staircase: `n` drawn zigzag flights climbing from (x, y) toward (x2, y2), revealed 0..1.
  * dashed draws it as a planned outline. Each step is ruled; a count tick every 10th step.
  */
-export const Staircase: React.FC<{f: number; x: number; y: number; x2: number; y2: number; reveal?: number; steps?: number; dashed?: boolean; color?: string}> =
-({x, y, x2, y2, reveal = 1, steps = 40, dashed = false, color = CAN.card}) => {
+/** 2026-12-29 ("Nothing To Lean On"): `stepStyle` ('solid'|'dashed' per step) draws a mixed run, solid steps
+ *  filled and inked, dashed steps as chalk outlines; `wobble` (px) gives every edge a deterministic chalk-hand
+ *  wobble. With neither set the component renders exactly as shipped. */
+export const Staircase: React.FC<{f: number; x: number; y: number; x2: number; y2: number; reveal?: number; steps?: number; dashed?: boolean; color?: string;
+  stepStyle?: Array<'solid' | 'dashed'>; wobble?: number; ink?: string; fillSolid?: string}> =
+({f, x, y, x2, y2, reveal = 1, steps = 40, dashed = false, color = CAN.card, stepStyle, wobble = 0, ink = INK, fillSolid}) => {
+  if (stepStyle && stepStyle.length) return <ChalkSteps {...{f, x, y, x2, y2, reveal, color, stepStyle, wobble, ink, fillSolid}} />;
   const r = clamp01(reveal);
   const nShow = Math.max(1, Math.round(steps * r));
   const dx = (x2 - x) / steps, dy = (y2 - y) / steps;
@@ -348,6 +353,7 @@ export const Staircase: React.FC<{f: number; x: number; y: number; x2: number; y
     d += ` L${px},${py + dy} L${px + dx},${py + dy}`;
   }
   const endX = x + dx * nShow, endY = y + dy * nShow;
+  void endY;
   return (
     <g>
       {!dashed && <path d={`${d} L${endX},${y + 30} L${x},${y + 30} Z`} fill={color} opacity={0.85} />}
@@ -355,6 +361,47 @@ export const Staircase: React.FC<{f: number; x: number; y: number; x2: number; y
       {!dashed && Array.from({length: Math.floor(nShow / 5)}).map((_, k) => {
         const i = (k + 1) * 5;
         return <line key={k} x1={x + dx * i} y1={y + dy * i} x2={x + dx * i} y2={y + dy * i + 12} stroke={CAN.lilacD} strokeWidth={2} />;
+      })}
+    </g>
+  );
+};
+
+/** a chalk line from a to b with a deterministic hand wobble; the wobble re-seeds every 4 frames (boiling chalk) */
+const chalkPath = (ax: number, ay: number, bx: number, by: number, wob: number, seed: number) => {
+  const n = Math.max(2, Math.round(Math.hypot(bx - ax, by - ay) / 28));
+  const nx = -(by - ay), ny = bx - ax, L = Math.hypot(nx, ny) || 1;
+  let d = `M${ax.toFixed(1)},${ay.toFixed(1)}`;
+  for (let i = 1; i <= n; i++) {
+    const t = i / n;
+    const w = i === n ? 0 : wob * Math.sin(seed * 12.9898 + i * 78.233) ;
+    d += ` L${(ax + (bx - ax) * t + (nx / L) * w).toFixed(1)},${(ay + (by - ay) * t + (ny / L) * w).toFixed(1)}`;
+  }
+  return d;
+};
+
+const ChalkSteps: React.FC<{f: number; x: number; y: number; x2: number; y2: number; reveal: number; color: string; stepStyle: Array<'solid' | 'dashed'>; wobble: number; ink: string; fillSolid?: string}> =
+({f, x, y, x2, y2, reveal, color, stepStyle, wobble, ink, fillSolid}) => {
+  const n = stepStyle.length;
+  const dx = (x2 - x) / n, dy = (y2 - y) / n;
+  const boil = Math.floor(f / 4);
+  const shown = clamp01(reveal) * n;
+  return (
+    <g>
+      {stepStyle.map((st, i) => {
+        const k = clamp01(shown - i);
+        if (k <= 0) return null;
+        const x0 = x + dx * i, x1 = x0 + dx, top = y + dy * (i + 1);
+        const seg = [chalkPath(x0, y, x0, top, wobble, boil + i * 3), chalkPath(x0, top, x1, top, wobble, boil + i * 3 + 1), chalkPath(x1, top, x1, y, wobble, boil + i * 3 + 2)];
+        return (
+          <g key={i} opacity={Math.min(1, k * 1.5)}>
+            {st === 'solid' && <rect x={x0} y={top} width={dx} height={y - top} fill={fillSolid ?? color} opacity={fillSolid ? 1 : 0.25} />}
+            {seg.map((d, j) => (
+              <path key={j} d={d} fill="none" stroke={st === 'solid' ? ink : color} strokeWidth={st === 'solid' ? 6 : 5} strokeLinecap="round" strokeLinejoin="round"
+                strokeDasharray={st === 'dashed' ? '18 13' : undefined} opacity={st === 'dashed' ? 0.92 : 1} />
+            ))}
+            {st === 'solid' && seg.map((d, j) => <path key={`c${j}`} d={d} fill="none" stroke={color} strokeWidth={2.4} opacity={0.75} transform="translate(-2 -2)" />)}
+          </g>
+        );
       })}
     </g>
   );

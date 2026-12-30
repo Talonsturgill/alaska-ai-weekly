@@ -1,0 +1,49 @@
+{
+ "thesis": "A diesel price spike pushed some rural Alaska electric bills above $1,000, the Anchorage Press reported December 23rd. Separately, AURORA-AI, a $725,000 UAF-led research project from August, is expected to reduce diesel use on remote microgrids, per UAF, and in August its lead estimated that a usable product would need a second phase of around $7 million.",
+ "falsifiability": "False if any fetched record gives AURORA-AI a quantified diesel or cost result or a deployed tool in a named community (UAF release of August 11th, Alaska's News Source of August 27th and the ACEP news page all searched by analysts a1 and a2, none found, c-22), if a Phase Two award is found (validator found none, c-21 note), if Wies's $7 million is tied to something other than a usable product (ANS ties it to exactly that, c-21), or if the peg reporting put the bill spike down to customers using more power rather than the price and delivery cost of diesel (Anchorage Press ties it to diesel prices, c-01).",
+ "one_point": "UAF says AURORA-AI is expected to reduce diesel use on Alaska's remote microgrids, and in August its lead estimated that a usable product would need a second phase of around $7 million.",
+ "proof_fact": "c-17",
+ "supporting_facts": [
+  "c-01, the peg and the hook. Some rural Alaska bills topped $1,000 on a diesel price spike, per the Anchorage Press, December 23rd. It sits BESIDE the project, never as its cause or its target. c-02 (the Ambler vice mayor's own bill, $400 to about $1,400) may humanize it as one named person's bill.",
+  "c-08 with c-09, c-11, c-12 and c-13, the setup. In August a UAF-led project, AURORA-AI, won a $725,000 Department of Energy award (the project total, never UAF's own) with Cordova Electric as utility partner, built for remote islanded microgrids that balance supply and demand with no bigger grid to lean on.",
+  "c-17, the proof. UAF says it's expected to improve forecasting and reduce diesel fuel use. Expectation, never a result, never a figure or percentage, never a bill.",
+  "c-21 with c-20, the distance. In August Wies said Phase One was mostly research, about nine months, and estimated a second phase would need around $7 million to produce a usable product. Labeled single source (ANS, August), attributed on screen, always 'estimated'."
+ ],
+ "fair_counterpoint": "Research comes before any tool. A first phase built on real utility data with a utility partner (c-11, c-19) is how a usable product gets made, and per Wies in August that phase was planned at about nine months (c-20), so no savings figure this early is normal for research, not a failure.",
+ "valence": "mixed",
+ "valence_defense": "All three round-one analysts landed mixed and all three cross-challengers recommended a merge. The bet is real and sourced (c-08, c-17) and aims at a real lever on 200-plus islanded grids (c-14). The distance is real and sourced too (c-21), with no Phase Two award found. Celebration isn't earned (an expectation, no result) and doom isn't earned (research on schedule is not a stall). Recent stances run curious-heavy, and mixed here is where the facts land.",
+ "stake": "Rural Alaskans facing $1,000 bills deserve a straight read on what a research bet does and doesn't promise. A film that blurs it into bill relief misleads them, and one that dismisses it discounts a real lever on remote grids.",
+ "who_it_serves": "Rural ratepayers and the officials weighing relief, utility managers and co-op boards deciding whether to partner on these tools, legislators weighing energy research money, and researchers making the Phase Two case.",
+ "hero_image": "From a1 and a2. A remote islanded microgrid drawn as code with no line out to a bigger grid, a forecast curve over a diesel genset tagged GOAL LESS DIESEL, PER UAF, and above it two ledger bars, a solid lit $725,000 IN AUGUST, PER UAF and a much taller dashed outline ABOUT $7M ESTIMATE, PER ALASKA'S NEWS SOURCE. The $1,000 bill stays in its own panel, no line or map pin joins it to Cordova or the project. No generator or powerhouse labeled as Cordova or any AVEC village.",
+ "hook_candidates": [
+  "a1: $1,000 electric bills hit some rural Alaska homes this December. One AI grid bet is still at the research stage.",
+  "a1: $725,000 funds the research. A usable product would need about $7 million, its lead estimated.",
+  "a2: 200 remote microgrids, one $725,000 AI research bet, no diesel figure attached."
+ ],
+ "never_say": [
+  "That AURORA-AI will lower, cut or ease any rural bill, or anything tying it to Ambler, Shungnak, Kobuk, Noatak or AVEC bills or villages",
+  "Cause and effect between the diesel spike and the project ('to fix', 'answer to', 'aimed at the grids behind these bills')",
+  "Any diesel savings figure or percentage for AURORA-AI",
+  "UAF got or received $725,000 (project total, UAF's share is $325,000 per ANS)",
+  "A computed ratio such as 'ten times the award' (no claim carries it)",
+  "The $7 million against Holdmann's $3 million to $5 million PCE estimate as alternatives",
+  "The digital twin is of Cordova's grid, Cordova is the test bed, or Cordova burns diesel or how much",
+  "The AI decides or runs the grid (it helps and supports, people decide)",
+  "The project failed, stalled or produced nothing, or 'no results exist' (only 'the news page shows no newer result', c-22)",
+  "That the hydro (c-07) or the PCE cap (c-05, c-06) is the better answer, or ranking any answer"
+ ],
+ "runner_ups": [
+  {"angle": "a1 win case: payoff depends on a $7M second phase against $725,000 (c-21 as proof)", "why_lost": "Its proof is a labeled single-source August estimate, 'payoff depends on' is causal past c-21, 'has now' made an August figure sound current, and it dropped the must-ship c-01 peg. Its money shape survives as the distance beat."},
+  {"angle": "a2 limits: the spike is diesel price, AURORA-AI aims at diesel burned (c-17 as proof)", "why_lost": "The price against quantity frame ties the bill to the project analytically (forbidden even put negatively), 'not what diesel costs' is an inference from absence, and it needs a second movement. Its c-17 proof and its 'early isn't failed' honesty are the spine of the winner. x3 backed a merge of 2 and 3 on this split, outvoted two to one."},
+  {"angle": "a3 bill payer: the PCE cap last raised in 2008 is the lever (c-05 as proof)", "why_lost": "All three cross-challengers judged it reflex. 'The lever' and 'the number standing between' a household and $1,400 rank past c-05 and c-02, and it turns an AI film into a PCE film. PCE (c-05, c-06) and the Upper Kobuk hydro (c-07) go to the post copy as other answers, unranked."}
+ ],
+ "synthesis": "Round 1 a1 to a3, round 2 x1 to x3. x1 and x2 recommended a merge of 1 and 2, x3 a merge of 2 and 3. Committed the 1+2 merge, with x3's care kept: the bill and the bet side by side with no cause and effect, and no absence stated as fact.",
+ "must_ship": ["c-01", "c-08", "c-11", "c-17"],
+ "sources": [
+  "https://www.uaf.edu/acep/news/2026/uaf-leads-ai-project-to-strengthen-alaskas-rural-power-grids.php",
+  "https://www.alaskasnewssource.com/2026/08/28/uaf-study-ai-use-rural-power-grids/",
+  "https://www.anchoragepress.com/shock-outrage-and-fear-diesel-price-spike-boosts-monthly-rural-alaska-electric-bills-above-1-000/",
+  "https://alaskapublic.org/news/economy/energy/2026-12-29/a-revived-hydro-project-offers-hope-for-northwest-alaska-villages-facing-skyrocketing-power-costs",
+  "https://www.uaf.edu/acep/news/"
+ ]
+}

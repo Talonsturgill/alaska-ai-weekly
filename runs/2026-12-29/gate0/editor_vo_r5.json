@@ -1,0 +1,12 @@
+{"ship": false,
+ "findings": [
+  {"line": -1, "risk": "c-01 on_screen dropped its attribution. The claim requires attribution_on_screen 'PER ANCHORAGE PRESS'. The planned string carried ANCHORAGE PRESS, and c-08's new string carries its own 'PER UAF' inline, so this one now paints the figure with no source. The wording itself is in scope: 'SOME' keeps AVEC's 'some families', and 'TOPPED' is no stronger than 'above $1,000'. If the film already paints a separate PER ANCHORAGE PRESS chip on this beat, keep the current string and treat this finding as cleared.", "fix": "SOME RURAL BILLS TOPPED $1,000 · PER ANCHORAGE PRESS"},
+  {"line": -1, "risk": "c-08 on_screen 'PROJECT TOTAL' says more than the claim. ANS gives $725,000 as the 'total ... current funding', and the UAF release gives it as the award. A bare 'TOTAL' reads as the project's whole cost, which clashes with line 4's estimate of around $7 million for phase two. The fact check's prescribed framing is 'a $725,000 Department of Energy award for the project'. The project-level credit and the PER UAF attribution are both correct, and nothing implies UAF's share alone or DOE's.", "fix": "$725,000 PROJECT AWARD · PER UAF"}
+ ],
+ "wording_waivers": {
+  "c-08": "spoken_contains '$725,000' is met as the spoken words 'seven hundred twenty-five thousand dollar' on line 2. The caption fixup renders it as $725,000, and 'August' is present. The round 4 waiver still holds.",
+  "c-01": "The spoken line leaves out 'December 23rd' and says 'power bills past a thousand dollars' for 'electric bills above $1,000'. That says less than the claim and keeps 'some' and 'Anchorage Press'. The round 4 waiver still holds.",
+  "c-11": "On line 2 'a University of Alaska Fairbanks project with Cordova Electric' names one partner out of four and claims no role. The new on_screen 'WITH CORDOVA ELECTRIC' matches it and overstates nothing. The round 4 waiver still holds.",
+  "c-20": "'he called phase one mostly research' follows the claim's own 'Wies said Phase One was mostly research' (ANS, August), and 'August' is spoken. The round 4 waiver still holds.",
+  "c-17": "'Less diesel is the goal' on line 6 frames the release's 'expected to' as a goal, not a result. It gives no figure and doesn't tie it to Ambler or AVEC bills. The round 4 waiver still holds."
+ }}
