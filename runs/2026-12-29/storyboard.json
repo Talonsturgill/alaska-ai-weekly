@@ -5,7 +5,7 @@
   "concept": "The Anchorage Press reported December 23rd that a diesel price spike pushed some rural Alaska electric bills past $1,000. Separately, Alaska's remote microgrids balance supply and demand on their own, with no bigger grid to lean on, and in August a University of Alaska Fairbanks project, AURORA-AI, won a $725,000 federal award (the project total, Department of Energy) with partners including the utility Cordova Electric. UAF says it's expected to improve forecasting and reduce diesel use, an expectation with no figure. Project lead Richard Wies estimated a usable product would need a second phase of around $7 million and said in August that phase one was mostly research. The one point, the goal is less diesel and the work is at step one. Diesel is the thread from the hook (the spike) to the goal (less diesel use), and nothing says the project answers or will lower those bills. Drawn as a big faced copper scale on a plinth island with nothing under its beam, a magenta forecast that only suggests and a gloved hand that decides, a solid $725,000 bar against a dashed $7M estimate climbing out of frame, and a toppled bar that becomes step one. The bill is seen once and never joined to the project. No village, no Cordova label on the scale, no savings figure.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
-  "total_seconds": 57.0,
+  "total_seconds": 51.05,
   "fingerprint": {
     "pov": "exploded-diagram",
     "motion_vector": "assemble-build",
@@ -22,7 +22,7 @@
   "divergence_note": "Against 12-28 (cool white void #FAF7F0, warm near-black phone glass #18161D, fern fields, a plum enamel Tote, a walnut desk, mustard tag and vermilion grip, a macro on an empty lever, its grip on a cream void as the opener) and 12-27 (river ink navy, silt blue, a brass tally clicker, bone bench page, cobalt, a fish lane cross-section). 12-27 also put a ScalePans on screen, the flat brass bench beam with a nickel rim under a golden lamp, front-on with symmetric tagged pans and a tip-and-slam reading. This one differs in silhouette (a tall arched copper yoke, deep bowl pans on long chains, a 200 px face on its hub), in hue (copper with no brass touching it, an ink-iron weight), and in staging (a low three-quarter on a plinth island with the floor cut away, never front-on, never a verdict, only the strain of holding). No stamp anywhere (stamps ran 12-24 to 12-26): frame one is a total line that rolls and locks on a bill pinned to cork, raked by a low bulb, not a macro on a flat even-lit void. Cleared: no blue, no white void, no near-black world, no green, no plum, the daylight wall is saffron rather than bone, the board is terracotta and the AI's colour is magenta. Brass stays on the credit plate alone. Against the 09-19 AURORA-AI film (spruce night, amber and cyan) this is noon daylight in a chart room, the window's spruce are flat terracotta-umber silhouettes, and the forecast is magenta.",
   "treatment": {
     "title": "Nothing To Lean On",
-    "summary": "Round 2 (Gate 0B/0C/0D/0E round 1 applied). 1 (0-6s) A creased manila electric bill pinned by one corner to a kitchen corkboard on an oxblood wall, raked by one bulb from low left; its total line rolls and locks on $1,000+ by about 1 s, the paper tears a notch at its pin, PER ANCHORAGE PRESS \u00b7 DECEMBER 23RD is pinned under it. No stamp. Hard cut, never seen again. 2 (about 7-13s, the signature) Tight on the big faced copper scale's hub face, easing back to its arched beam on a small round plinth with the ochre floor cut away around it, A REMOTE MICROGRID, the beam reaching across the drop for a dashed ink neighbor post that dissolves, NO BIGGER GRID TO LEAN ON. 3 (13-22s) Graphic match beam to the plate's top engraved rule: the BrassPlate on an ink backing board engraves AURORA-AI \u00b7 UAF-LED \u00b7 IN AUGUST, WITH CORDOVA ELECTRIC, then $725,000 PROJECT TOTAL \u00b7 PER UAF, with an empty brass hook under it (the loop plant) and the scale's shadow swinging below. 4 (22-26s) Hard cut to a low three-quarter close: a magenta ForecastTrace holds out a SUGGESTION tag, a gloved hand reads it and flips it to PEOPLE DECIDE, slides the ink-iron weight, and GOAL \u00b7 LESS DIESEL \u00b7 PER UAF swings onto the Genset bowl. 5 (26-33s, the rehook) A terracotta chalkboard: a solid bar chalked $725,000 with a SOLID = FUNDED \u00b7 DASHED = ESTIMATE key that fades, a dashed outline climbs from 'usable' and leaves frame in a held breath at 'seven', ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE. 6 (33-42s, the turn) The solid bar topples into step one, nine calendar pages stack inside it, the dashed outline folds into one dashed step two; locked low, the small scale hops onto step one (PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE), the quote strip types, the scale reaches for the dashed step and pulls back. 7 (42-47s, the button) Match cut beam to beam: the gloved palm steadies the big scale, never level; crane up to the plate frame where a torn calendar page with a brass grommet catches on the empty hook, STEP ONE \u00b7 RESEARCH, one soft ring. No hand in the last frame.",
+    "summary": "Round 2 (Gate 0B/0C/0D/0E round 1 applied). 1 (0-6s) A creased manila electric bill pinned by one corner to a kitchen corkboard on an oxblood wall, raked by one bulb from low left; its total line rolls and locks on $1,000+ by about 1 s, the paper tears a notch at its pin, PER ANCHORAGE PRESS \u00b7 DECEMBER 23RD is pinned under it. No stamp. Hard cut, never seen again. 2 (about 7-13s, the signature) Tight on the big faced copper scale's hub face, easing back to its arched beam on a small round plinth with the ochre floor cut away around it, A REMOTE MICROGRID, the beam reaching across the drop for a dashed ink neighbor post that dissolves, NO BIGGER GRID TO LEAN ON. 3 (13-22s) Graphic match beam to the plate's top engraved rule: the BrassPlate on an ink backing board engraves AURORA-AI \u00b7 UAF-LED \u00b7 IN AUGUST, WITH CORDOVA ELECTRIC, then $725,000 PROJECT TOTAL \u00b7 PER UAF, with an empty brass hook under it (the loop plant) and the scale's shadow swinging below. 4 (22-26s) Hard cut to a low three-quarter close: a magenta ForecastTrace holds out a SUGGESTION tag, a gloved hand reads it and flips it to PEOPLE DECIDE, slides the ink-iron weight, and GOAL \u00b7 LESS DIESEL \u00b7 PER UAF swings onto the Genset bowl. 5 (26-33s, the rehook) A terracotta chalkboard: a solid bar chalked $725,000 with a SOLID = FUNDED \u00b7 DASHED = ESTIMATE key that fades, a dashed outline climbs from 'usable' and leaves frame in a held breath at 'seven', ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE. 6 (33-42s, the turn) The solid bar topples into step one, nine calendar pages stack inside it, the dashed outline folds into one dashed step two; locked low, the small scale hops onto step one (PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE), then on 'research' crouches, reaches for the dashed step and pulls back (no quote strip, the VO trim of round 2 cut that line). 7 (42-47s, the button) Match cut beam to beam: the gloved palm steadies the big scale, never level; crane up to the plate frame where a torn calendar page with a brass grommet catches on the empty hook, STEP ONE \u00b7 RESEARCH, one soft ring. No hand in the last frame.",
     "judge_reasoning": "Three of four red-teamers voted p3. It's the only pitch where the bill panel hard-cuts away and never comes back. It also has the only mechanism a muted stranger can read: the islanded grid drawn as a scale with nothing under it. And it draws 'AI helps, people decide' physically. p1's loop back to the kitchen table and its hopeful fuel Drum imply bill relief. So does p4's wipe from the stairs to the $1,000 panel. p2's Ambler roll breaks never_say, and its hero peeking at the bill crosses the wall. ScalePans is a new hero with a daylight brass palette. It differs from TallyCounter and Tote and suits a mixed stance after four curious days."
   },
   "angle": {
@@ -149,13 +149,6 @@
     "19": [
       "c-20"
     ],
-    "20": [
-      "c-19",
-      "c-18"
-    ],
-    "21": [
-      "narration"
-    ],
     "22": [
       "c-20",
       "c-21"
@@ -180,7 +173,7 @@
   },
   "open_loop": {
     "plant_t": 15.5,
-    "pay_t": 54.45,
+    "pay_t": 48.5,
     "plant_glow_s": 0.5,
     "plant_sfx": "clank",
     "what": "The plate lands with an empty brass hook under it, so a viewer sees something is still to hang there, and asks what one AI research bet on remote grids actually promises. The scale shows the job, the forecast and the hand show it helps and people decide, the GOAL tag says less diesel with no figure, the dashed bar shows a usable product estimated at around $7 million, the toppled bar shows the funded part is step one, and the button pays it on the plate's hook with STEP ONE \u00b7 RESEARCH. It never pays the bill."
@@ -206,15 +199,15 @@
         "state": "T3 small at the foot of the bars, gaping up at the estimate"
       },
       {
-        "at_s": 43.15,
+        "at_s": 41.725,
         "state": "T3b hopping onto step one"
       },
       {
-        "at_s": 49.592,
+        "at_s": 43.625,
         "state": "T3c reaching for the dashed step two and pulling back, the rhyme of the post reach"
       },
       {
-        "at_s": 50.05,
+        "at_s": 44.1,
         "state": "T4 steadied by the hand, never level"
       }
     ]
@@ -259,7 +252,7 @@
         "level": 0.6
       },
       {
-        "line": 7,
+        "line": 6,
         "offset": 0.0,
         "level": 1.0
       },
@@ -438,22 +431,22 @@
       "transition_in": "morph",
       "thread": "build",
       "stage3d": "planes",
-      "centered": "locked low at step one, step one (the toppled bar) x120 to 560 y1140 to 1280 with nine pages inside, one dashed step two x560 to 900 y980 to 1140, a faint dashed edge of step three x900 to 1040 y840 to 980, the small scale on step one x200 to 460 y720 to 1140 with its beam at y860, the phase chip on step one's riser x160 to 520 y1200 to 1260, the ledger strip x80 to 1000 y440 to 520 with its chip y530 to 580",
-      "means": "A visible build: the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE, a ledger strip types \"DECADES OF REAL-WORLD UTILITY DATA\" \u00b7 RICHARD WIES, UAF, AUGUST, and the scale reaches to tap the dashed step and pulls back",
+      "centered": "locked low at step one, step one (the toppled bar) x120 to 560 y1140 to 1280 with nine pages inside, one dashed step two x560 to 900 y980 to 1140, a faint dashed edge of step three x900 to 1040 y840 to 980, the small scale on step one x200 to 460 y720 to 1140 with its beam at y860, the phase chip on step one's riser x160 to 520 y1200 to 1260",
+      "means": "A visible build: the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE, then crouches, reaches to tap the dashed step and pulls back",
       "ambient": "a quiet room tone and paper settling",
       "hero": {
-        "name": "toppled bar step one + TearCalendar pages + dashed step two + small faced scale + ledger strip",
+        "name": "toppled bar step one + TearCalendar pages + dashed step two + small faced scale",
         "parts": 46,
         "zones": 3,
-        "detail_note": "primary step one and the scale's reach 60%, secondary the quote strip 25%, tertiary the dashed steps 15%"
+        "detail_note": "primary step one and the scale's reach 60%, secondary the phase chip and the pages 25%, tertiary the dashed steps 15%"
       },
       "id": 6,
       "start_s": 39.35,
-      "t": "39.350-50.050"
+      "t": "39.350-44.100"
     },
     {
       "title": "Steadied, not level",
-      "vo_line": 7,
+      "vo_line": 6,
       "framing": "push-detail",
       "scale": "close",
       "height": "low",
@@ -476,8 +469,8 @@
         "detail_note": "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"
       },
       "id": 7,
-      "start_s": 50.05,
-      "t": "50.050-57.000"
+      "start_s": 44.1,
+      "t": "44.100-51.050"
     }
   ],
   "beats": [
@@ -1113,22 +1106,22 @@
         "reaction": "the stack squashes and settles",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "39.350-43.150",
+      "t": "39.350-41.725",
       "key": 18
     },
     {
       "id": 19,
       "shot": 6,
-      "at_s": 43.15,
+      "at_s": 41.725,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 3.8
+        "offset": 2.375
       },
-      "offset": 3.8,
+      "offset": 2.375,
       "vo": "He said in August that phase one was mostly research.",
-      "phrase": "mostly research.",
+      "phrase": "phase one was mostly",
       "shows": "the small faced copper scale hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser, a plate reads PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE",
       "sfx": "thud",
       "means": "phase one \u00b7 research \u00b7 per alaska's news source",
@@ -1148,100 +1141,29 @@
         "reaction": "the dust settles on the tread",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "43.150-44.100",
+      "t": "41.725-43.625",
       "key": 19
     },
     {
       "id": 20,
       "shot": 6,
-      "at_s": 44.1,
-      "vo_line": 6,
+      "at_s": 43.625,
+      "vo_line": 5,
       "anchor": {
-        "vo_line": 6,
+        "vo_line": 5,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 4.275
       },
-      "offset": -0.0,
-      "vo": "Wies said the project brings together AI with decades of real-world utility data.",
-      "phrase": "Wies said the project",
-      "shows": "a cream ledger strip unrolls across the board above the steps and types its quote in one row as the phase chip shrinks away, an attribution chip ticking on under it, a plate reads \"DECADES OF REAL-WORLD UTILITY DATA\" \u00b7 RICHARD WIES, UAF, AUGUST",
-      "sfx": "type",
-      "means": "\"decades of real-world utility data\" \u00b7 richard wies, uaf, august",
-      "rehook": "",
-      "draw": {
-        "subject": "a cream ledger strip",
-        "action": "unrolls across the board above the steps and types its quote in one row as the phase chip shrinks away, an attribution chip ticking on under it",
-        "emotion": "earnest",
-        "annotation": "\"DECADES OF REAL-WORLD UTILITY DATA\" \u00b7 RICHARD WIES, UAF, AUGUST"
-      },
-      "plate_at": "on-object",
-      "claims": [
-        "c-19",
-        "c-18"
-      ],
-      "choreo": {
-        "primary": "a cream ledger strip unrolls across the board above the steps and types its quote in one row as the phase chip shrinks away, an attribution chip ticking on under it, a plate reads \"DECADES OF REAL-WORLD UTILITY DATA\" \u00b7 RICHARD WIES, UAF, AUGUST",
-        "reaction": "the strip's curl flattens",
-        "ambient": "a quiet room tone and paper settling"
-      },
-      "t": "44.100-46.388",
-      "key": 20
-    },
-    {
-      "id": 21,
-      "shot": 6,
-      "at_s": 46.388,
-      "vo_line": 6,
-      "anchor": {
-        "vo_line": 6,
-        "fraction": 0.0,
-        "offset": 2.288
-      },
-      "offset": 2.288,
-      "vo": "Wies said the project brings together AI with decades of real-world utility data.",
-      "phrase": "together AI with decades",
-      "shows": "the small faced copper scale shuffles to the edge of step one and crouches, eyeing the dashed step above, gathering itself",
-      "sfx": "creak",
-      "means": "shuffles to the edge of step one and crouches, eyeing the dashed step above, gathering itself",
+      "offset": 4.275,
+      "vo": "He said in August that phase one was mostly research.",
+      "phrase": "research.",
+      "shows": "the small faced copper scale crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
+      "sfx": "boing",
+      "means": "crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
       "rehook": "",
       "draw": {
         "subject": "the small faced copper scale",
-        "action": "shuffles to the edge of step one and crouches, eyeing the dashed step above, gathering itself",
-        "emotion": "cautious",
-        "annotation": "none"
-      },
-      "plate_at": "on-object",
-      "claims": [
-        "narration"
-      ],
-      "choreo": {
-        "primary": "the small faced copper scale shuffles to the edge of step one and crouches, eyeing the dashed step above, gathering itself",
-        "reaction": "the dashed step's chalk shivers",
-        "ambient": "a quiet room tone and paper settling"
-      },
-      "t": "46.388-49.592",
-      "key": 21
-    },
-    {
-      "id": 22,
-      "shot": 6,
-      "at_s": 49.592,
-      "vo_line": 6,
-      "anchor": {
-        "vo_line": 6,
-        "fraction": 0.0,
-        "offset": 5.492
-      },
-      "offset": 5.492,
-      "vo": "Wies said the project brings together AI with decades of real-world utility data.",
-      "phrase": "data.",
-      "shows": "the small faced copper scale reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
-      "sfx": "knock",
-      "means": "reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
-      "rehook": "",
-      "draw": {
-        "subject": "the small faced copper scale",
-        "action": "reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
+        "action": "crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
         "emotion": "cautious",
         "annotation": "none"
       },
@@ -1251,20 +1173,20 @@
         "c-21"
       ],
       "choreo": {
-        "primary": "the small faced copper scale reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
+        "primary": "the small faced copper scale crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
         "reaction": "the dashes flicker and hold",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "49.592-50.050",
+      "t": "43.625-44.100",
       "key": 22
     },
     {
-      "id": 23,
+      "id": 21,
       "shot": 7,
-      "at_s": 50.05,
-      "vo_line": 7,
+      "at_s": 44.1,
+      "vo_line": 6,
       "anchor": {
-        "vo_line": 7,
+        "vo_line": 6,
         "fraction": 0.0,
         "offset": -0.0
       },
@@ -1291,16 +1213,16 @@
         "reaction": "the bowls swing gently",
         "ambient": "a bright daylight room tone"
       },
-      "t": "50.050-54.450",
+      "t": "44.100-48.500",
       "key": 23
     },
     {
-      "id": 24,
+      "id": 22,
       "shot": 7,
-      "at_s": 54.45,
-      "vo_line": 7,
+      "at_s": 48.5,
+      "vo_line": 6,
       "anchor": {
-        "vo_line": 7,
+        "vo_line": 6,
         "fraction": 0.0,
         "offset": 4.4
       },
@@ -1326,7 +1248,7 @@
         "reaction": "the page turns once and settles",
         "ambient": "a bright daylight room tone"
       },
-      "t": "54.450-57.000",
+      "t": "48.500-51.050",
       "key": 24
     }
   ]

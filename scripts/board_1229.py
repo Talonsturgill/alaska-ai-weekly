@@ -36,6 +36,8 @@ HAND = "a canvas work-gloved hand on a charcoal sleeve"
 # Round 2 (Gate 0B/0C/0D/0E round 1 applied): no stamp anywhere (0D), the faced scale is found at the start of line 1, about
 # 7 s real (0B), the plate shot follows on a graphic match from the beam to the plate's top rule, the brass weight no longer
 # walks (0C: the small scale carries S5 and S6), the solid bar topples into step one and the dashed outline folds into step two.
+# Round 2 trim (runner 8): the VO dropped the 'decades of real-world utility data' quote line (c-19) to land 108 words, est 43.6 s. Beats 20 and 21
+# went with it, the small scale's crouch and aborted reach (22) moved onto 'research.' in line 5, and the button is line 6.
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "ratchet", BILL,
@@ -93,22 +95,16 @@ B = [
  (18, 5, 0.0, "page", "the solid $725,000 bar",
   "tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it, and the dashed outline folds down out of the sky into one dashed second step above it",
   "earnest", "", "the stack squashes and settles", ""),
- (19, 5, W("mostly"), "thud", SMALL,
+ (19, 5, W("phase"), "thud", SMALL,
   "hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser",
   "earnest", "PHASE ONE · RESEARCH · PER ALASKA'S NEWS SOURCE", "the dust settles on the tread", ""),
- (20, 6, 0.0, "type", "a cream ledger strip",
-  "unrolls across the board above the steps and types its quote in one row as the phase chip shrinks away, an attribution chip ticking on under it",
-  "earnest", "\"DECADES OF REAL-WORLD UTILITY DATA\" · RICHARD WIES, UAF, AUGUST", "the strip's curl flattens", ""),
- (21, 6, W("together"), "creak", SMALL,
-  "shuffles to the edge of step one and crouches, eyeing the dashed step above, gathering itself",
-  "cautious", "", "the dashed step's chalk shivers", ""),
- (22, 6, W("data."), "knock", SMALL,
-  "reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
+ (22, 5, W("research."), "boing", SMALL,
+  "crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
   "cautious", "", "the dashes flicker and hold", ""),
- (23, 7, 0.0, "squeak", HAND,
+ (23, 6, 0.0, "squeak", HAND,
   "on the match cut from the small scale's beam to the big scale's beam at the same screen height, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam swaying a degree under the glove and never coming level, while the scale's face looks up at the hand and the GOAL tag sways",
   "grateful", "", "the bowls swing gently", ""),
- (24, 7, W("one"), "ring", "one torn calendar page with a brass grommet",
+ (24, 6, W("one"), "ring", "one torn calendar page with a brass grommet",
   "drifts in as the camera cranes up off the scale to the plate frame, catches on the plate's empty hook and its grommet ticks the brass once, the glove left below frame still on the beam and no hand in the last frame",
   "hopeful", "STEP ONE · RESEARCH", "the page turns once and settles", ""),
 ]
@@ -116,8 +112,8 @@ B = [
 PLATE_AT = {i: "on-object" for i in range(1, 40)}
 CLAIM_MAP = {1: ["c-01"], 2: ["c-01"], 3: ["c-01"], 4: ["c-01"], 5: ["c-12"], 6: ["c-13"], 7: ["c-13"],
              8: ["c-09", "c-08"], 9: ["narration"], 10: ["c-11"], 11: ["c-08"], 12: ["c-16"], 13: ["c-16"], 14: ["c-17"],
-             15: ["c-08", "c-21"], 16: ["c-21"], 17: ["c-21"], 18: ["c-20", "c-21"], 19: ["c-20"], 20: ["c-19", "c-18"],
-             21: ["narration"], 22: ["c-20", "c-21"], 23: ["c-16", "c-17"], 24: ["c-20"]}
+             15: ["c-08", "c-21"], 16: ["c-21"], 17: ["c-21"], 18: ["c-20", "c-21"], 19: ["c-20"],
+             22: ["c-20", "c-21"], 23: ["c-16", "c-17"], 24: ["c-20"]}
 
 # sid, line, framing, scale, height, stage, pov, layout, motion_vector, hero_treatment, transition, thread, title, means
 S = [
@@ -132,8 +128,8 @@ S = [
  (5, 4, "data-panel", "wide", "low", "terracotta-chalkboard", "eye-level-immersive", "fullbleed-split", "vertical-rise", "data-as-subject", "hard-cut", "build", "The climb",
   "A hard cut to a terracotta chalkboard, a solid saffron bar chalked $725,000 with a SOLID = FUNDED · DASHED = ESTIMATE key that fades, the small faced scale at its foot, then a dashed outline climbs past it and out of frame in a held breath, ABOUT $7M ESTIMATE · PER ALASKA'S NEWS SOURCE, as the camera tilts after it and the scale gapes"),
  (6, 5, "wide-establish", "wide", "low", "terracotta-chalkboard", "cross-section-cutaway", "grid-modular", "assemble-build", "structure-as-subject", "morph", "build", "Step one",
-  "A visible build: the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE · RESEARCH · PER ALASKA'S NEWS SOURCE, a ledger strip types \"DECADES OF REAL-WORLD UTILITY DATA\" · RICHARD WIES, UAF, AUGUST, and the scale reaches to tap the dashed step and pulls back"),
- (7, 7, "push-detail", "close", "low", "saffron-chart-room", "eye-level-immersive", "stacked-layers", "push-in-only", "structure-as-subject", "match-cut", "match", "Steadied, not level",
+  "A visible build: the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE · RESEARCH · PER ALASKA'S NEWS SOURCE, then crouches, reaches to tap the dashed step and pulls back"),
+ (7, 6, "push-detail", "close", "low", "saffron-chart-room", "eye-level-immersive", "stacked-layers", "push-in-only", "structure-as-subject", "match-cut", "match", "Steadied, not level",
   "A match cut beam to beam back to the daylight room, the gloved palm steadying the big scale's beam, never level, then a crane up to the plate frame where a torn calendar page catches on the empty hook, STEP ONE · RESEARCH, its grommet ringing the brass once"),
 ]
 
@@ -145,7 +141,7 @@ CENTER = {1: "the headline y440 to 600, the corkboard x120 to 960 y640 to 1320, 
           3: "low and close, the ink backing board x120 to 960 y760 to 1200 with the plate's top engraved rule at y800 where S2's beam was, three rows at 40 to 56 px caps (the $725,000 row largest), the empty brass hook x540 y1230 to 1290, the scale's long shadow across the wall y1200 to 1320, the small window view upper left x80 to 420 y440 to 700",
           4: "the hub face x420 y760 at least 200 px across, the beam x40 to 980 at y810 with the ink-iron weight at x620, the forecast curve x600 to 980 y520 to 740 with its SUGGESTION tag at x860 y780, the glove entering from x1080 y700, the GOAL tag on the Genset bowl's chain x120 to 420 y1000 to 1080, every path above y1280",
           5: "the solid bar x260 to 480 y700 to 1280 on the chalk baseline at y1280 with $725,000 chalked at y960, the dashed outline x560 to 780 rising from y1280 off the top edge, the small scale x40 to 300 y860 to 1290 at least 420 px tall with a hub face 90 px or more at x170 y980, the key x620 to 1000 y1180 to 1260 fading before the plate, the estimate plate y440 to 540 after the tilt",
-          6: "locked low at step one, step one (the toppled bar) x120 to 560 y1140 to 1280 with nine pages inside, one dashed step two x560 to 900 y980 to 1140, a faint dashed edge of step three x900 to 1040 y840 to 980, the small scale on step one x200 to 460 y720 to 1140 with its beam at y860, the phase chip on step one's riser x160 to 520 y1200 to 1260, the ledger strip x80 to 1000 y440 to 520 with its chip y530 to 580",
+          6: "locked low at step one, step one (the toppled bar) x120 to 560 y1140 to 1280 with nine pages inside, one dashed step two x560 to 900 y980 to 1140, a faint dashed edge of step three x900 to 1040 y840 to 980, the small scale on step one x200 to 460 y720 to 1140 with its beam at y860, the phase chip on step one's riser x160 to 520 y1200 to 1260",
           7: "first the big scale's beam at y860 exactly where S6's small beam was, x60 to 900, hub face x480 y880 at least 200 px, the glove's palm on the beam at x700 y860 beside the weight at x620, then after the crane the plate frame exactly as S3 (x120 to 960 y760 to 1200) with the torn page hanging from the hook x440 to 640 y1240 to 1330"}
 HERO = {
  1: ("corkboard bill + rolling total line + pushpins + source chip", "primary the total line's $1,000+ and the torn pin corner 70%, secondary the envelope window and creases 20%, tertiary the cork and bulb 10%"),
@@ -153,7 +149,7 @@ HERO = {
  3: ("BrassPlate on an ink backing board + empty brass hook + the scale's shadow", "primary the engraving AURORA-AI and $725,000 70%, secondary the hook and shadow 20%, tertiary the window view 10%"),
  4: ("faced copper ScalePans + magenta ForecastTrace + gloved Hand + ink-iron weight + GOAL HangTag", "primary the hand's read and slide 50%, secondary the face easing 30%, tertiary the forecast and tag 20%"),
  5: ("solid $725,000 bar + dashed $7M outline + small faced scale + chalk key", "primary the dashed outline's climb 60%, secondary the solid bar 25%, tertiary the gaping scale 15%"),
- 6: ("toppled bar step one + TearCalendar pages + dashed step two + small faced scale + ledger strip", "primary step one and the scale's reach 60%, secondary the quote strip 25%, tertiary the dashed steps 15%"),
+ 6: ("toppled bar step one + TearCalendar pages + dashed step two + small faced scale", "primary step one and the scale's reach 60%, secondary the phase chip and the pages 25%, tertiary the dashed steps 15%"),
  7: ("faced copper ScalePans + gloved palm + BrassPlate + torn page on the hook", "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"),
 }
 PARTS = {1: 36, 2: 64, 3: 36, 4: 56, 5: 40, 6: 46, 7: 52}
@@ -228,7 +224,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 0.7}, {"line": 1, "offset": 0.0, "level": 1.0}, {"at_s": round(b_at(16) - 0.4, 3), "level": 0.55},
             {"at_s": round(b_at(17) - 0.3, 3), "level": 0.0}, {"at_s": round(b_at(18) + 0.3, 3), "level": 0.6},
-            {"line": 7, "offset": 0.0, "level": 1.0}, {"from_end": 0.25, "level": 0.0}],
+            {"line": 6, "offset": 0.0, "level": 1.0}, {"from_end": 0.25, "level": 0.0}],
             "build_steps": 3, "dip_at": round(b_at(16) - 0.4, 3), "riser_at": round(b_at(16), 3), "silence_at": round(b_at(17) - 0.3, 3),
             "payoff_at": b_at(17), "vo_gaps": [],
             "riser_source": "the chalk scrape of the dashed outline climbing, rising in pitch and cut dead into the silence about 0.3 s before 'seven'",

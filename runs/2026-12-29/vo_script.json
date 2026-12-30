@@ -48,14 +48,6 @@
   },
   {
    "idx": 6,
-   "text": "Wies said the project brings together AI with decades of real-world utility data.",
-   "claims": [
-    "c-19",
-    "c-18"
-   ]
-  },
-  {
-   "idx": 7,
    "text": "Less diesel is the goal. Research is step one.",
    "claims": [
     "c-17",
@@ -69,9 +61,7 @@
   "seven hundred twenty-five thousand dollar": "$725,000",
   "seven million dollars": "$7 million"
  },
- "caption_quotes": [
-  "decades of real-world utility data"
- ],
+ "caption_quotes": [],
  "pronunciation": {
   "AURORA-AI": "uh-ROAR-uh A I"
  },
