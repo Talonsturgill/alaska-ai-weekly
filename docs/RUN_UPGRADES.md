@@ -4350,3 +4350,17 @@ Digest covered 10 films and 30 judge cards, held-figure-motion at repeat 13 firs
 
 ## 2026-12-29 Dispatch (Nothing To Lean On)
 Shipped the rural power bill and AURORA-AI explainer (ScalePans hero, faced copper balance scale, 56.87 s), pegged to the Anchorage Press December 23rd report of rural bills above $1,000 on a diesel spike and juxtaposed with UAF's $725,000 AURORA-AI award and its lead's ~$7 million phase two estimate. Panel round 3 median 7.23 (7.17, 7.23, 7.52), bar 7.0, editor and flow ship, no hard blockers; round 1 j1 7.03, round 2 median 7.12 with one hard blocker (S7 type on type under the caption card). Caption three rounds, final 8.47, below the 8.5 bar at the cap. In-run fixes: round 1 fixes d9009e1d and lib props 052cf90e, round 2 fixes 8e7e867a (label_footprint counts the caption card as a cover, Whisper thousands-comma merge in vo_synth_gemini, mixer sfx_hits repeat strikes), seal b0b64eaf (dispatch_mix.py put back to the bytes that mixed the graded cut after a post-render label edit). Twelve knowable findings added to DISPATCH_STANDARD.md. Queued 10 (one-face-type-system repeat 1, engraving-sfx-take-not-swapped, S3 length, S4 tag dwell measured on the engine cut, evidence labels by board shot clock, post-render source edit, caption-card cover review, Whisper thousands test, run stamp comp, music bed). Film test hook_headline=tease, 0 of 4 measured.
+
+## 2026-12-30 machine pass (Phase 9)
+
+- evidence-labels-by-board-shot-clock + plate-dwell-measured-on-engine-cut: props_fresh_check fails before the render when a board shot's start differs from the frame the engine cuts on; 12-29 had S5 at 26.75 s against a 25.40 s cut (19b6b94c)
+- whisper-splits-thousands: whisper_numbers.py rejoins a number split at its thousands comma for all three Whisper callers (fc753a8c)
+- caption-card-not-a-cover: the 12-29 label_footprint change kept, and its self-test now has a tag under the caption card (a10c2f52)
+- run-stamp-no-composition: the run stamp picks up the Dispatch<MMDD> composition once the episode is registered (b96b9cd0)
+- post-render-source-edit-breaks-provenance, label half: the hits_s report label re-landed with a test (034b185e)
+
+Not done:
+
+- story-guard-manifest-pinterest-boards: manifest crashes on an Alaska pin, and this repo's shared story_guard.py is behind the alaskaaicarousels copy; both repos have to change together (165ea524)
+- make_cut drift warning for a source edited after the render, one-face-type-system, and the older repeat offenders (five-item cap)
+- no engine system advance this pass

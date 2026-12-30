@@ -1,20 +1,35 @@
 {
  "last_pass": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "shipped": [
-   "held-figure-motion (repeat 13): held_plan STILL line moves from 2 to 4.5 percent, set from the 12-28 panel's frozen plates (chip_4 3.8, tote_12 4.1); Ep1228's source now fails naming 8 strips (a0d13f73)",
-   "static-credits-dead-tail (repeat 5), the type-masked half: held_plan fails TAIL STILL for a strip past the last word under 4.5 percent with type and plates hidden; Ep1227's 2.5 and 2.6 tail fails, Ep1228's passes (77ca7cb5)",
-   "publish-feed-non-fast-forward: publish_feed re-clones and re-applies its entry and watch page when the site's main moves under the push, tests/test_publish_feed_retry.py (16b5b70f)"
+   "evidence-labels-by-board-shot-clock + plate-dwell-measured-on-engine-cut: props_fresh_check fails before the render when a board shot's start differs from the frame the engine cuts on; 12-29 had S5 at 26.75 s against a 25.40 s cut (19b6b94c)",
+   "whisper-splits-thousands: whisper_numbers.py rejoins a number split at its thousands comma for all three Whisper callers (fc753a8c)",
+   "caption-card-not-a-cover: the 12-29 label_footprint change kept, and its self-test now has a tag under the caption card (a10c2f52)",
+   "run-stamp-no-composition: the run stamp picks up the Dispatch<MMDD> composition once the episode is registered (b96b9cd0)",
+   "post-render-source-edit-breaks-provenance, label half: the hits_s report label re-landed with a test (034b185e)"
   ],
   "not_done": [
-   "story-guard-procurement-boilerplate (repeat 1): generic procurement words scored as name tokens; the shared story_guard must change in both repos together, so not touched",
-   "credits-backdrop-ghosting: EndCredits look-dev at backdropDim 0.42, 0.6 and 0.75",
-   "held-figure-motion misses: the_camera_3 camera landing (6.4 in plan, 4.0 on master) and the S6 single-idea hand hold at 7 to 8 percent",
-   "fingertip-sleeve-reads-forearm, divider-through-text-band, editor-agent-no-write, caption-rounds-flat-plateau, empty-bottom-band, hanging-string-mid-air"
+   "story-guard-manifest-pinterest-boards: manifest crashes on an Alaska pin, and this repo's shared story_guard.py is behind the alaskaaicarousels copy; both repos have to change together (165ea524)",
+   "make_cut drift warning for a source edited after the render, one-face-type-system, and the older repeat offenders (five-item cap)",
+   "no engine system advance this pass"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-29",
+   "shipped": [
+    "held-figure-motion (repeat 13): held_plan STILL line moves from 2 to 4.5 percent, set from the 12-28 panel's frozen plates (chip_4 3.8, tote_12 4.1); Ep1228's source now fails naming 8 strips (a0d13f73)",
+    "static-credits-dead-tail (repeat 5), the type-masked half: held_plan fails TAIL STILL for a strip past the last word under 4.5 percent with type and plates hidden; Ep1227's 2.5 and 2.6 tail fails, Ep1228's passes (77ca7cb5)",
+    "publish-feed-non-fast-forward: publish_feed re-clones and re-applies its entry and watch page when the site's main moves under the push, tests/test_publish_feed_retry.py (16b5b70f)"
+   ],
+   "not_done": [
+    "story-guard-procurement-boilerplate (repeat 1): generic procurement words scored as name tokens; the shared story_guard must change in both repos together, so not touched",
+    "credits-backdrop-ghosting: EndCredits look-dev at backdropDim 0.42, 0.6 and 0.75",
+    "held-figure-motion misses: the_camera_3 camera landing (6.4 in plan, 4.0 on master) and the S6 single-idea hand hold at 7 to 8 percent",
+    "fingertip-sleeve-reads-forearm, divider-through-text-band, editor-agent-no-write, caption-rounds-flat-plateau, empty-bottom-band, hanging-string-mid-air"
+   ]
+  },
   {
    "date": "2026-12-28",
    "shipped": [
