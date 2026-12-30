@@ -392,6 +392,12 @@ const ProjectPlate: React.FC<{f: number; x: number; y: number; t: number[]; swee
           <circle r={9} fill={C.brassD} stroke={INK} strokeWidth={2} /><path d="M-6,0 H6" stroke={INK} strokeWidth={2} transform={`rotate(${30 + i * 40})`} />
         </g>
       ))}
+      {/* the burnished light passes under the engraving, never over the ink */}
+      {sweep >= 0 && sweep <= 1 && (
+        <g clipPath="url(#ppClip)">
+          <path data-hidden="ok" d={`M${-PW / 2 - 200 + (PW + 400) * sweep},0 l90,0 l-140,${PH} l-90,0 Z`} fill={C.rim} opacity={0.5} />
+        </g>
+      )}
       {rows.map((r, i) => {
         const k = clamp01((f - t[i]) / 26);
         if (k <= 0) return null;
@@ -422,11 +428,6 @@ const ProjectPlate: React.FC<{f: number; x: number; y: number; t: number[]; swee
           </g>
         );
       })}
-      {sweep >= 0 && sweep <= 1 && (
-        <g clipPath="url(#ppClip)">
-          <path data-hidden="ok" d={`M${-PW / 2 - 200 + (PW + 400) * sweep},0 l90,0 l-140,${PH} l-90,0 Z`} fill={C.rim} opacity={0.5} />
-        </g>
-      )}
     </g>
   );
 };
@@ -445,7 +446,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
     <SVG>
       <g transform={`translate(${drift} ${-230 * easeIO(f, 10, 36)})`}>
         <ChartRoom f={f + 361} win={[80, 500, 340, 140]} floorY={1480} sill={false} />
-        <HeldTravel f={f} x={140} y={760} w={800} h={320} mode="sweep" period={1.8}>
+        <HeldTravel f={f} x={140} y={760} w={800} h={320} mode="sweep" strength={0.32} period={1.8}>
           <g transform={`translate(0 ${-30 * (1 - land)})`} opacity={land}>
             <ProjectPlate f={f} x={540} y={800} t={[b(8) + 4, b(10), b(11)]} sweep={sweep < 1 && sweep > 0 ? sweep : -1} blur={rack * 6} />
           </g>
@@ -456,7 +457,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         {/* the spark off the second row drops to the sill */}
         {spark > 0 && spark < 1 && <circle cx={560 + 40 * spark} cy={950 + 520 * spark * spark} r={6} fill={C.rim} />}
         {/* sill and wainscot: the floor under the caption keeps a job */}
-        <rect x={-60} y={1440} width={W + 120} height={40} fill={C.ochre} stroke={INK} strokeWidth={6} />
+        <rect data-note="caption-band-ok" x={-60} y={1440} width={W + 120} height={40} fill={C.ochre} stroke={INK} strokeWidth={6} />
         <rect x={-60} y={1480} width={W + 120} height={700} fill={C.ochreD} />
         {Array.from({length: 6}).map((_, i) => <rect key={i} x={-40 + i * 200} y={1530} width={170} height={320} rx={6} fill="none" stroke={INK} strokeWidth={4} opacity={0.6} />)}
       </g>
@@ -541,7 +542,7 @@ const Board: React.FC<{f: number; lift?: number}> = ({f, lift = 0}) => (
       <rect x={-10} y={1546} width={W + 20} height={380} fill="#5A2418" />
       <path d="M-10,1546 H1090" stroke={INK} strokeWidth={4} />
       {[[180, 0], [250, 8], [700, -4]].map(([x, r], i) => <rect key={i} x={x} y={1484} width={70} height={16} rx={6} fill={C.chalk} stroke={INK} strokeWidth={3} transform={`rotate(${r} ${x} 1492)`} />)}
-      <rect x={820} y={1462} width={150} height={40} rx={6} fill={C.umber} stroke={INK} strokeWidth={4} />
+      <rect data-note="caption-band-ok" x={820} y={1462} width={150} height={40} rx={6} fill={C.umber} stroke={INK} strokeWidth={4} />
       <rect x={820} y={1490} width={150} height={12} fill="#E9E2D2" opacity={0.6} />
     </g>
   </g>
@@ -580,16 +581,16 @@ const S5: React.FC<SceneProps> = ({p}) => {
         <path d={`M40,${BASE} H1040`} stroke={C.chalk} strokeWidth={6} strokeLinecap="round" />
         {/* the funded bar: solid saffron, ink outline, $725,000 chalked on its face; a shadow travels down it */}
         <g transform={`translate(0 ${(1 - solid) * (BASE - TOP)})`}>
-          <HeldTravel f={f} x={430} y={TOP} w={240} h={BASE - TOP} mode="sweep" period={2.4} seed={5}>
-            <rect x={440} y={TOP} width={220} height={BASE - TOP} fill={C.saffron} stroke={INK} strokeWidth={7} />
-            <rect x={440} y={TOP} width={56} height={BASE - TOP} fill={C.lamp} opacity={0.5} />
-            <rect x={610} y={TOP} width={50} height={BASE - TOP} fill={C.saffronD} opacity={0.7} />
-            <text x={550} y={900} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={46} fill={INK} transform="rotate(-90 550 900)">$725,000</text>
+          <HeldTravel f={f} x={410} y={TOP} w={240} h={BASE - TOP} mode="sweep" period={2.4} seed={5}>
+            <rect x={420} y={TOP} width={220} height={BASE - TOP} fill={C.saffron} stroke={INK} strokeWidth={7} />
+            <rect x={420} y={TOP} width={56} height={BASE - TOP} fill={C.lamp} opacity={0.5} />
+            <rect x={590} y={TOP} width={50} height={BASE - TOP} fill={C.saffronD} opacity={0.7} />
+            <text x={530} y={900} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={46} fill={INK} transform="rotate(-90 530 900)">$725,000</text>
           </HeldTravel>
         </g>
-        <ContactShadow cx={550} cy={BASE + 6} rx={130} ry={10} opacity={0.35} />
+        <ContactShadow cx={530} cy={BASE + 6} rx={130} ry={10} opacity={0.35} />
         {landPuff > 0 && landPuff < 1 && [0, 1, 2, 3, 4, 5].map((i) => (
-          <circle key={i} cx={550 + (i - 2.5) * 50 * (0.6 + landPuff)} cy={BASE - 14 - 40 * landPuff * hash(i + 3)} r={10 + 18 * landPuff} fill={C.chalk} opacity={0.4 * (1 - landPuff)} />
+          <circle key={i} cx={530 + (i - 2.5) * 50 * (0.6 + landPuff)} cy={BASE - 14 - 40 * landPuff * hash(i + 3)} r={10 + 18 * landPuff} fill={C.chalk} opacity={0.4 * (1 - landPuff)} />
         ))}
         {/* the dashed estimate climbs dash by dash, the dashes march, chalk dust falls from its head */}
         {climb > 0 && (
@@ -614,7 +615,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </g>
       </g>
       <Plate text="SOLID = FUNDED · DASHED = ESTIMATE" y={1250} size={24} p={key} />
-      <Plate text="ABOUT $7M ESTIMATE" sub="PER ALASKA'S NEWS SOURCE" size={34} x={862} y={estY} p={est} tone="ink" />
+      <Plate text="ABOUT $7M ESTIMATE" sub="PER ALASKA'S NEWS SOURCE" size={30} x={846} y={estY} p={est} tone="ink" />
     </SVG>
   );
 };
