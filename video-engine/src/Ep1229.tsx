@@ -499,7 +499,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const hy = interpolate(reachIn, [0, 1], [560, tagRest.y]) + (weightPt.y - 40 - tagRest.y) * toWeight * (1 - leave) - 120 * leave;
   const held = f >= b13 + 10;
   const emotion = f < b13 ? 'look' : f < b14 ? 'relieved' : 'steady';
-  const goal = ease(f, b14, 16);
+  // the GOAL tag lands half a second before b14 so it reads at least 1.8 s before the line-start cut to S5 (25.40 s)
+  const goal = ease(f, b14 - 16, 14);
   return (
     <SVG>
       <g transform={`translate(540 860) scale(${push}) translate(-540 -860)`}>
@@ -582,13 +583,15 @@ const S5: React.FC<SceneProps> = ({p}) => {
     - interpolate(f, [b17 + 20, p.dur], [0, 5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const emotion = f < b16 ? 'steady' : f < b17 ? 'curious' : 'awe';
   const est = ease(f, b17, 14);
-  const estY = Math.max(dashTop + tiltUp + 80, 560);
+  // LIFT raises the whole chalk stage so the bar head and the scale's face sit in the square's top band
+  const LIFT = 70;
+  const estY = Math.max(dashTop + tiltUp - LIFT + 80, 560);
   const march = -f * 2.2;
   const sx = 235;
   return (
     <SVG>
-      <g transform={`translate(0 ${tiltUp})`}>
-        <HeldTravel f={f} x={-60} y={-300 - tiltUp} w={1200} h={1800} mode="cast" period={3.0} seed={5} color={C.chalk} strength={0.3}><Board f={f} /></HeldTravel>
+      <g transform={`translate(0 ${tiltUp - LIFT})`}>
+        <HeldTravel f={f} x={-60} y={-300 - tiltUp + LIFT} w={1200} h={1800} mode="cast" period={3.0} seed={5} color={C.chalk} strength={0.3}><Board f={f} lift={LIFT} /></HeldTravel>
         <path d={`M40,${BASE} H1040`} stroke={C.chalk} strokeWidth={6} strokeLinecap="round" />
         {/* the funded bar: solid saffron, ink outline, $725,000 chalked on its face; a shadow travels down it */}
         <g transform={`translate(0 ${(1 - solid) * (BASE - TOP)})`}>
@@ -649,7 +652,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const reachUp = easeIO(f, b20 + 14, 12) * (1 - easeIO(f, b20 + 34, 12));
   const tapFlick = f > b20 + 24 && f < b20 + 36 ? 0.4 + 0.6 * ((f % 4) / 3) : 1;
   const emotion = f < b19 ? 'earnest' : f < b20 ? 'earnest' : 'cautious';
-  const step2Top = interpolate(fold, [0, 1], [-400, 660]);
+  const step2Top = interpolate(fold, [0, 1], [-400, 520]);
   const march = -f * 2.2;
   const bob = Math.sin(f / 9) * 6 * (1 - crouch);
   return (
@@ -683,11 +686,11 @@ const S6: React.FC<SceneProps> = ({p}) => {
       {/* the dashed estimate folds down out of the sky into one dashed step two, a faint edge of step three */}
       <path d={chalkRect(760, step2Top, 260, 1060 - step2Top, Math.floor(f / 4))} fill="none" stroke={C.chalk} strokeWidth={7}
         strokeDasharray="22 15" strokeDashoffset={march} strokeLinecap="round" opacity={0.95 * tapFlick} />
-      {fold > 0.9 && <path d="M1020,660 L1020,470 L1080,470" fill="none" stroke={C.chalk} strokeWidth={5} strokeDasharray="14 14" strokeDashoffset={march} opacity={0.45} />}
+      {fold > 0.9 && <path d="M1020,520 L1020,330 L1080,330" fill="none" stroke={C.chalk} strokeWidth={5} strokeDasharray="14 14" strokeDashoffset={march} opacity={0.45} />}
       {/* chalk dust sifting off step two's dashes */}
       {fold > 0.9 && [0, 1, 2, 3, 4, 5].map((i) => {
         const u = ((f * 0.035 + hash(i + 21)) % 1);
-        return <circle key={i} cx={780 + hash(i + 4) * 220} cy={680 + u * 360} r={3 + 4 * hash(i + 7)} fill={C.chalk} opacity={0.5 * (1 - u)} />;
+        return <circle key={i} cx={780 + hash(i + 4) * 220} cy={540 + u * 500} r={3 + 4 * hash(i + 7)} fill={C.chalk} opacity={0.5 * (1 - u)} />;
       })}
       {/* the small scale hops onto step one, crouches, reaches, aborts */}
       <g transform={`translate(0 ${-bob}) translate(${sx} ${sy}) scale(1 ${1 - 0.2 * crouch}) translate(${-sx} ${-sy})`}>
