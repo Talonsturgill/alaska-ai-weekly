@@ -1,5 +1,6 @@
 import React from 'react';
 import {AK_PATH} from './akmap';
+import {objectAct} from './objectact';
 
 // lib/fiber.tsx, NET-NEW 2026-10-31 ("A Ceiling Is Not a Cable"). The chart-room family: cream chart paper, graphite pencil for everything
 // undecided, a cobalt sea cutaway, a brass faced question token (Pip) that travels in every shot. Vermilion is reserved for the two locks, the
@@ -232,7 +233,13 @@ export const Doc: React.FC<{x: number; y: number; s?: number; rot?: number; titl
 );
 
 /** the brass two-pan scale. tilt -1 (left pan down) .. +1 (right pan down). */
-export const ScalePans: React.FC<{x: number; y: number; s?: number; tilt: number; f: number; left?: React.ReactNode; right?: React.ReactNode; labels?: [string, string]}> =
+export const ScalePans: React.FC<{x: number; y: number; s?: number; tilt: number; f: number; left?: React.ReactNode; right?: React.ReactNode; labels?: [string, string]} & ScaleExt> =
+(props) => {
+  if (props.build === 'arched' || props.face || (props.metal && props.metal !== 'brass')) return <ArchedScale {...props} />;
+  return <BenchScale {...props} />;
+};
+
+const BenchScale: React.FC<{x: number; y: number; s?: number; tilt: number; f: number; left?: React.ReactNode; right?: React.ReactNode; labels?: [string, string]}> =
 ({x, y, s = 1, tilt, f, left, right, labels}) => {
   const ang = tilt * 16 + Math.sin(f / 13) * 0.6 * (1 - Math.abs(tilt));
   const r = (ang * Math.PI) / 180;
@@ -269,6 +276,258 @@ export const ScalePans: React.FC<{x: number; y: number; s?: number; tilt: number
       <circle cx={0} cy={-330} r={22} fill={FIB.brass} stroke={FIB.ink} strokeWidth={7} />
       {pan(L.x, L.y, left, 0)}
       {pan(R.x, R.y, right, 1)}
+    </g>
+  );
+};
+
+// -----------------------------------------------------------------------------------------------------
+// ScalePans build 'arched' (2026-12-29, "Nothing To Lean On"): the FACED hero build. A tall tapered column
+// on a round plinth, a bowed beam with scroll ends pivoting on a round HUB that carries a face, deep BOWL
+// pans on long three-strand chains that hang plumb and swing with a lag, and `metal` (brass or copper).
+// Params beyond the bench build:
+//   metal 'brass' | 'copper'; build 'arched'; chain (px at s 1, default 300); arm (half beam, default 330)
+//   face {size (hub diameter at s 1, default 210), emotion, look -1..1, blink, knit}
+//   reach 0..1 telescopes the `reachSide` beam end out 70 px and lifts it 10 degrees (the caller springs it)
+//   cues / toward / gain: lib/objectact.ts acting beats (lean, lift, squash, eyes, blink) on the whole scale
+//   onBeam: nodes drawn in the beam's own frame (origin the hub, +x along the right arm), so a weight slides
+//   on the beam and stays on it; `halo` a soft light disc behind the hub (a chalk-dust halo on a dark board)
+// Origin: the plinth's foot, centre. At s 1 the hub sits 470 px up and the beam spans 660 px.
+// `archedGeom()` returns the hub and both chain points in the caller's space, for matching cuts and hands.
+// -----------------------------------------------------------------------------------------------------
+export type ScaleEmotion = 'steady' | 'strain' | 'worried' | 'gulp' | 'relieved' | 'awe' | 'cautious' | 'grateful' | 'curious' | 'earnest' | 'look';
+export interface ScaleFace {size?: number; emotion?: ScaleEmotion; look?: number; blink?: boolean; knit?: number}
+export interface ScaleExt {
+  metal?: 'brass' | 'copper';
+  build?: 'bench' | 'arched';
+  chain?: number;
+  arm?: number;
+  face?: ScaleFace;
+  reach?: number;
+  reachSide?: 1 | -1;
+  cues?: number[];
+  toward?: number[];
+  gain?: number;
+  seed?: number;
+  onBeam?: React.ReactNode;
+  halo?: string;
+  rim?: string;
+  ink?: string;
+  shadow?: boolean;
+}
+
+export const SCALE_METAL = {
+  brass: {base: '#B8963A', shade: '#6F5A1E', hi: '#E0C46A', deep: '#4E3F14'},
+  copper: {base: '#C46A35', shade: '#8A4422', hi: '#F0A56E', deep: '#5E2C14'},
+};
+export const ARCHED = {hubY: -470, arm: 330, chain: 300, face: 210, bowlW: 300, bowlD: 104};
+
+/** the beam angle in degrees (positive = right end DOWN) the arched build draws at frame f */
+export function archedAngle(f: number, tilt: number, reach = 0, reachSide: 1 | -1 = 1, seed = 0, lean = 0) {
+  const idle = Math.sin((f + seed * 31) / 23) * 1.0 + Math.sin((f + seed * 17) / 9.5) * 0.25;
+  return tilt * 14 + idle - reach * 10 * reachSide + lean * 0.6;
+}
+
+/** hub and chain-top points of an arched ScalePans in the caller's space */
+export function archedGeom(o: {x: number; y: number; s?: number; tilt: number; f: number; reach?: number; reachSide?: 1 | -1; arm?: number; seed?: number}) {
+  const s = o.s ?? 1, arm = o.arm ?? ARCHED.arm, side = o.reachSide ?? 1, rch = clamp01(o.reach ?? 0);
+  const a = (archedAngle(o.f, o.tilt, rch, side, o.seed ?? 0) * Math.PI) / 180;
+  const hub = {x: o.x, y: o.y + ARCHED.hubY * s};
+  const lx = -(arm + (side < 0 ? 70 * rch : 0)), rx = arm + (side > 0 ? 70 * rch : 0);
+  const pt = (bx: number) => ({x: hub.x + bx * Math.cos(a) * s, y: hub.y + bx * Math.sin(a) * s});
+  return {hub, left: pt(lx), right: pt(rx), angle: (a * 180) / Math.PI, at: (u: number) => pt(u * arm)};
+}
+
+const FACE_POSE: Record<ScaleEmotion, {brow: number; browY: number; open: number; pupil: number; mouth: string}> = {
+  // brow: inner-end tilt in degrees (positive = inner ends DOWN, a knit), browY lift as a fraction of the face
+  steady: {brow: 4, browY: 0, open: 0.9, pupil: 1, mouth: 'flat'},
+  strain: {brow: 18, browY: 0.02, open: 0.62, pupil: 0.9, mouth: 'grit'},
+  worried: {brow: -16, browY: -0.04, open: 1.08, pupil: 0.8, mouth: 'wobble'},
+  gulp: {brow: -20, browY: -0.06, open: 1.15, pupil: 0.72, mouth: 'gulp'},
+  relieved: {brow: -8, browY: -0.03, open: 0.7, pupil: 1, mouth: 'smile'},
+  awe: {brow: -10, browY: -0.08, open: 1.2, pupil: 0.78, mouth: 'oh'},
+  cautious: {brow: 10, browY: 0.01, open: 0.82, pupil: 0.95, mouth: 'side'},
+  grateful: {brow: -10, browY: -0.04, open: 0.55, pupil: 1, mouth: 'smile'},
+  curious: {brow: -6, browY: -0.05, open: 1.02, pupil: 0.95, mouth: 'o'},
+  earnest: {brow: 8, browY: -0.02, open: 0.95, pupil: 1, mouth: 'set'},
+  look: {brow: 2, browY: -0.02, open: 1, pupil: 1, mouth: 'flat'},
+};
+
+const HubFace: React.FC<{d: number; face: ScaleFace; ink: string; metal: typeof SCALE_METAL.copper; rim: string; act: ReturnType<typeof objectAct>; f: number; seed: number}> =
+({d, face, ink, metal, rim, act, f, seed}) => {
+  const P = FACE_POSE[face.emotion ?? 'steady'];
+  const r = d / 2;
+  const eyeRx = d * 0.088, eyeRy = d * 0.12;
+  const ex = d * 0.19, ey = -d * 0.06;
+  const idleBlink = ((f + seed * 41) % 97) < 3;
+  const blink = face.blink || act.blink || idleBlink;
+  const open = blink ? 0.08 : Math.max(0.1, P.open * (1 + 0.25 * act.wide));
+  const look = Math.max(-1, Math.min(1, (face.look ?? 0) * (1 - act.lookMix) + act.lookDir * act.lookMix + act.saccade * 0.4));
+  const knit = P.brow + (face.knit ?? 0) - act.brow * 0.5;
+  const browY = ey - eyeRy - d * 0.07 + P.browY * d;
+  const bw = d * 0.2, bt = Math.max(3, d * 0.05);
+  const my = d * 0.25;
+  const mw = d * 0.17;
+  const mouth = (() => {
+    switch (P.mouth) {
+      case 'grit': return (
+        <g>
+          <rect x={-mw} y={my - d * 0.035} width={mw * 2} height={d * 0.07} rx={d * 0.02} fill="#FFF3D6" stroke={ink} strokeWidth={Math.max(2, d * 0.018)} />
+          <path d={`M${-mw * 0.33},${my - d * 0.035} V${my + d * 0.035} M${mw * 0.33},${my - d * 0.035} V${my + d * 0.035}`} stroke={ink} strokeWidth={Math.max(1.5, d * 0.012)} />
+        </g>);
+      case 'wobble': return <path d={`M${-mw},${my} q${mw / 3},${-d * 0.03} ${mw * 2 / 3},0 t${mw * 2 / 3},0 t${mw * 2 / 3},0`} fill="none" stroke={ink} strokeWidth={Math.max(2.5, d * 0.022)} strokeLinecap="round" />;
+      case 'gulp': return (
+        <g>
+          <ellipse cx={0} cy={my} rx={mw * 0.42} ry={d * 0.03} fill={metal.deep} stroke={ink} strokeWidth={Math.max(2, d * 0.018)} />
+          <path d={`M${-mw * 0.2},${my + d * 0.085} q${mw * 0.2},${d * 0.03} ${mw * 0.4},0`} fill="none" stroke={ink} strokeWidth={Math.max(1.5, d * 0.012)} opacity={0.7} />
+        </g>);
+      case 'smile': return <path d={`M${-mw},${my - d * 0.02} Q0,${my + d * 0.09} ${mw},${my - d * 0.02}`} fill="none" stroke={ink} strokeWidth={Math.max(2.5, d * 0.022)} strokeLinecap="round" />;
+      case 'oh': return <ellipse cx={0} cy={my + d * 0.01} rx={mw * 0.45} ry={d * 0.065} fill={metal.deep} stroke={ink} strokeWidth={Math.max(2, d * 0.018)} />;
+      case 'o': return <ellipse cx={mw * 0.2} cy={my} rx={mw * 0.28} ry={d * 0.038} fill={metal.deep} stroke={ink} strokeWidth={Math.max(2, d * 0.018)} />;
+      case 'side': return <path d={`M${-mw * 0.6},${my + d * 0.01} L${mw},${my - d * 0.02}`} fill="none" stroke={ink} strokeWidth={Math.max(2.5, d * 0.022)} strokeLinecap="round" />;
+      case 'set': return <path d={`M${-mw * 0.8},${my} Q0,${my + d * 0.035} ${mw * 0.8},${my - d * 0.01}`} fill="none" stroke={ink} strokeWidth={Math.max(2.5, d * 0.022)} strokeLinecap="round" />;
+      default: return <path d={`M${-mw * 0.7},${my} Q0,${my + d * 0.02} ${mw * 0.7},${my}`} fill="none" stroke={ink} strokeWidth={Math.max(2.5, d * 0.022)} strokeLinecap="round" />;
+    }
+  })();
+  return (
+    <g>
+      {/* hub disc: core-shaded copper with a cream rim on the lit (upper-left) edge and a dark bevel */}
+      <circle r={r + d * 0.05} fill={metal.shade} stroke={ink} strokeWidth={Math.max(3, d * 0.033)} />
+      <circle r={r} fill={metal.base} />
+      <path d={`M${r * 0.15},${r * 0.98} A${r},${r} 0 0 0 ${r * 0.98},${-r * 0.15} A${r * 1.05},${r * 1.05} 0 0 1 ${r * 0.15},${r * 0.98} Z`} fill={metal.shade} opacity={0.0} />
+      <circle cx={r * 0.18} cy={r * 0.2} r={r * 0.82} fill={metal.shade} opacity={0.32} />
+      <circle cx={-r * 0.12} cy={-r * 0.14} r={r * 0.78} fill={metal.base} />
+      <path d={`M${-r * 0.92},${-r * 0.1} A${r * 0.94},${r * 0.94} 0 0 1 ${-r * 0.1},${-r * 0.92}`} fill="none" stroke={rim} strokeWidth={Math.max(2, d * 0.03)} strokeLinecap="round" opacity={0.95} />
+      <path d={`M${-r * 0.62},${-r * 0.5} A${r * 0.6},${r * 0.6} 0 0 1 ${-r * 0.2},${-r * 0.72}`} fill="none" stroke={metal.hi} strokeWidth={Math.max(2, d * 0.04)} strokeLinecap="round" opacity={0.85} />
+      {/* rivets round the rim */}
+      {Array.from({length: 10}).map((_, i) => {
+        const a = (i / 10) * Math.PI * 2 + 0.3;
+        return <circle key={i} cx={Math.cos(a) * r * 0.9} cy={Math.sin(a) * r * 0.9} r={Math.max(1.4, d * 0.014)} fill={metal.deep} opacity={0.7} />;
+      })}
+      {/* eyes */}
+      {[-1, 1].map((sd) => (
+        <g key={sd} transform={`translate(${sd * ex} ${ey})`}>
+          <ellipse rx={eyeRx} ry={eyeRy * open} fill="#FFF3D6" stroke={ink} strokeWidth={Math.max(2.5, d * 0.024)} />
+          {open > 0.2 && (
+            <g>
+              <ellipse cx={look * eyeRx * 0.45} cy={eyeRy * 0.12 * open} rx={eyeRx * 0.52 * P.pupil} ry={Math.min(eyeRy * open * 0.9, eyeRx * 0.62 * P.pupil)} fill={ink} />
+              <circle cx={look * eyeRx * 0.45 - eyeRx * 0.18} cy={-eyeRy * 0.15 * open} r={Math.max(1.2, eyeRx * 0.16)} fill="#FFF3D6" />
+            </g>
+          )}
+          {blink && <path d={`M${-eyeRx},0 Q0,${eyeRy * 0.25} ${eyeRx},0`} fill="none" stroke={ink} strokeWidth={Math.max(2.5, d * 0.026)} strokeLinecap="round" />}
+          {/* the brow, a thick copper bar inked, the inner end tilting by the knit */}
+          <g transform={`translate(${-sd * d * 0.01} ${browY - ey}) rotate(${sd * -knit})`}>
+            <rect x={-bw / 2} y={-bt / 2} width={bw} height={bt} rx={bt / 2} fill={metal.deep} stroke={ink} strokeWidth={Math.max(1.5, d * 0.012)} />
+          </g>
+        </g>
+      ))}
+      {mouth}
+    </g>
+  );
+};
+
+const Chain: React.FC<{x1: number; y1: number; x2: number; y2: number; link: number; ink: string; m: typeof SCALE_METAL.copper}> = ({x1, y1, x2, y2, link, ink, m}) => {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const n = Math.max(2, Math.floor(len / link));
+  const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  return (
+    <g>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink} strokeWidth={link * 0.55} strokeLinecap="round" />
+      {Array.from({length: n}).map((_, i) => {
+        const t = (i + 0.5) / n;
+        return (
+          <ellipse key={i} cx={x1 + (x2 - x1) * t} cy={y1 + (y2 - y1) * t} rx={link * 0.52} ry={link * (i % 2 ? 0.16 : 0.3)}
+            transform={`rotate(${ang} ${x1 + (x2 - x1) * t} ${y1 + (y2 - y1) * t})`} fill={i % 2 ? m.shade : m.hi} stroke={ink} strokeWidth={link * 0.14} />
+        );
+      })}
+    </g>
+  );
+};
+
+const ArchedScale: React.FC<{x: number; y: number; s?: number; tilt: number; f: number; left?: React.ReactNode; right?: React.ReactNode; labels?: [string, string]} & ScaleExt> = ({
+  x, y, s = 1, tilt, f, left, right, metal = 'copper', chain = ARCHED.chain, arm = ARCHED.arm, face, reach = 0, reachSide = 1,
+  cues = [], toward, gain = 1, seed = 0, onBeam, halo, rim = '#FFF3D6', ink = '#241A17', shadow = true,
+}) => {
+  const m = SCALE_METAL[metal];
+  const act = objectAct(f, cues, {toward, seed, gain});
+  const rch = clamp01(reach);
+  const ang = archedAngle(f, tilt, rch, reachSide, seed, act.lean * 0);
+  const a = (ang * Math.PI) / 180;
+  const hubY = ARCHED.hubY;
+  const d = face?.size ?? ARCHED.face;
+  const lx = -(arm + (reachSide < 0 ? 70 * rch : 0)), rx = arm + (reachSide > 0 ? 70 * rch : 0);
+  const end = (bx: number) => ({x: bx * Math.cos(a), y: hubY + bx * Math.sin(a)});
+  const L = end(lx), R = end(rx);
+  // the pans hang plumb with a lag: a pendulum driven by the beam's idle and by the reach's spring
+  const swing = (k: number) => Math.sin((f + seed * 13 + k * 29) / 17) * 2.2 + (k ? -1 : 1) * Math.sin((f + seed * 7) / 23) * 1.2;
+  const id = `arch${Math.round(x)}_${Math.round(y)}_${Math.round(s * 100)}`;
+  const lean = act.lean * 0.5;
+  const pan = (P: {x: number; y: number}, kids: React.ReactNode, k: number) => {
+    const sw = (swing(k) * Math.PI) / 180;
+    const bx = P.x + Math.sin(sw) * chain, by = P.y + Math.cos(sw) * chain;
+    const W = ARCHED.bowlW, D = ARCHED.bowlD, ry = 26;
+    return (
+      <g key={k}>
+        <Chain x1={P.x} y1={P.y} x2={bx - W * 0.46} y2={by} link={13} ink={ink} m={m} />
+        <Chain x1={P.x} y1={P.y} x2={bx + W * 0.46} y2={by} link={13} ink={ink} m={m} />
+        <g transform={`translate(${bx} ${by})`}>
+          {/* the bowl's far rim and its dark inside, then the load, then the near wall over the load's foot */}
+          <ellipse cx={0} cy={0} rx={W / 2} ry={ry} fill={m.deep} stroke={ink} strokeWidth={6} />
+          <g transform="translate(0 10)">{kids}</g>
+          <path d={`M${-W / 2},0 C${-W / 2},${D * 0.9} ${-W * 0.22},${D} 0,${D} C${W * 0.22},${D} ${W / 2},${D * 0.9} ${W / 2},0 A${W / 2},${ry} 0 0 1 ${-W / 2},0 Z`}
+            fill={`url(#${id}bowl)`} stroke={ink} strokeWidth={7} strokeLinejoin="round" />
+          <path d={`M${-W * 0.4},${ry * 0.9} C${-W * 0.38},${D * 0.6} ${-W * 0.2},${D * 0.82} ${-W * 0.02},${D * 0.86}`} fill="none" stroke={m.hi} strokeWidth={7} strokeLinecap="round" opacity={0.75} />
+          <path d={`M${-W / 2 + 4},2 A${W / 2 - 4},${ry - 3} 0 0 0 ${W / 2 - 4},2`} fill="none" stroke={rim} strokeWidth={4} opacity={0.9} />
+          <ellipse cx={0} cy={D + 4} rx={30} ry={8} fill={m.shade} stroke={ink} strokeWidth={4} />
+        </g>
+      </g>
+    );
+  };
+  const colTop = hubY + d * 0.3;
+  return (
+    <g transform={`translate(${x} ${y + act.lift * s}) scale(${s * act.sx} ${s * act.sy})`}>
+      <defs>
+        <linearGradient id={`${id}col`} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor={m.hi} /><stop offset="0.35" stopColor={m.base} /><stop offset="1" stopColor={m.shade} />
+        </linearGradient>
+        <linearGradient id={`${id}bowl`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor={m.hi} /><stop offset="0.4" stopColor={m.base} /><stop offset="1" stopColor={m.shade} />
+        </linearGradient>
+      </defs>
+      {shadow && <ellipse cx={30} cy={8} rx={230} ry={30} fill="#3B2318" opacity={0.35} />}
+      <g transform={`rotate(${lean} 0 0)`}>
+        {/* round plinth */}
+        <path d="M-160,-40 L-160,-6 A160,26 0 0 0 160,-6 L160,-40 Z" fill={`url(#${id}col)`} stroke={ink} strokeWidth={7} strokeLinejoin="round" />
+        <ellipse cx={0} cy={-40} rx={160} ry={26} fill={m.base} stroke={ink} strokeWidth={7} />
+        <path d="M-120,-46 A140,20 0 0 1 60,-62" fill="none" stroke={m.hi} strokeWidth={6} opacity={0.8} strokeLinecap="round" />
+        <path d="M-70,-40 L-60,-74 L60,-74 L70,-40 Z" fill={`url(#${id}col)`} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+        {/* tall tapered column with two collars */}
+        <path d={`M-30,-72 L-17,${colTop} L17,${colTop} L30,-72 Z`} fill={`url(#${id}col)`} stroke={ink} strokeWidth={7} strokeLinejoin="round" />
+        <path d={`M-20,-90 L-11,${colTop + 20}`} stroke={rim} strokeWidth={4} opacity={0.75} />
+        {[-180, -330].map((cy) => <rect key={cy} x={-30} y={cy - 9} width={60} height={18} rx={6} fill={m.shade} stroke={ink} strokeWidth={5} />)}
+        {/* the bowed beam with scroll ends */}
+        <g transform={`rotate(${ang} 0 ${hubY})`}>
+          <path d={`M${lx},${hubY} Q0,${hubY - 86} ${rx},${hubY}`} fill="none" stroke={ink} strokeWidth={30} strokeLinecap="round" />
+          <path d={`M${lx},${hubY} Q0,${hubY - 86} ${rx},${hubY}`} fill="none" stroke={m.base} strokeWidth={18} strokeLinecap="round" />
+          <path d={`M${lx + 20},${hubY - 8} Q0,${hubY - 92} ${rx - 20},${hubY - 8}`} fill="none" stroke={m.hi} strokeWidth={5} strokeLinecap="round" opacity={0.9} />
+          {[lx, rx].map((ex, i) => (
+            <g key={i} transform={`translate(${ex} ${hubY})`}>
+              <path d={`M0,0 c${i ? 18 : -18},-4 ${i ? 26 : -26},-24 ${i ? 10 : -10},-34 c${i ? -12 : 12},-6 ${i ? -22 : 22},6 ${i ? -12 : 12},14`} fill="none" stroke={ink} strokeWidth={14} strokeLinecap="round" />
+              <path d={`M0,0 c${i ? 18 : -18},-4 ${i ? 26 : -26},-24 ${i ? 10 : -10},-34 c${i ? -12 : 12},-6 ${i ? -22 : 22},6 ${i ? -12 : 12},14`} fill="none" stroke={m.hi} strokeWidth={6} strokeLinecap="round" />
+              <circle r={11} fill={m.shade} stroke={ink} strokeWidth={5} />
+            </g>
+          ))}
+          <g transform={`translate(0 ${hubY - 30})`}>{onBeam}</g>
+        </g>
+        {pan(L, left, 0)}
+        {pan(R, right, 1)}
+        {/* the hub with its face stays upright on the pivot; a finial on top */}
+        <g transform={`translate(0 ${hubY})`}>
+          {halo && <circle r={d * 0.78} fill={halo} opacity={0.22} />}
+          <path d={`M-14,${-d / 2 - 4} L0,${-d / 2 - 52} L14,${-d / 2 - 4} Z`} fill={`url(#${id}col)`} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
+          <circle cy={-d / 2 - 58} r={13} fill={m.base} stroke={ink} strokeWidth={5} />
+          <HubFace d={d} face={face ?? {}} ink={ink} metal={m} rim={rim} act={act} f={f} seed={seed} />
+        </g>
+      </g>
     </g>
   );
 };
