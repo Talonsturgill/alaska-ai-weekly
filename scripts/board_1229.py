@@ -31,7 +31,7 @@ HAND = "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an 
 # $725,000 PROJECT TOTAL, never UAF's share. No Cordova label on the scale, it stays a schematic. GOAL · LESS DIESEL · PER UAF
 # hangs on the Genset pan as a tag (no GoalStool). No TapeMeasure, no ratio. The Genset's soot never shrinks (no result shown).
 # The AI only suggests, the hand acts. The scale never ends level, the hand keeps steadying it. The button has its own sound
-# (one soft brass ring from a grommet) and its own paper (a torn calendar page reading STEP ONE · RESEARCH), and the loop returns
+# (one soft brass ring from a grommet) and its own paper (a torn calendar page reading STEP ONE · MOSTLY RESEARCH), and the loop returns
 # to the plate frame. At most two text devices on screen at once besides the headline and the caption, every tag counted.
 # Round 2 (Gate 0B/0C/0D/0E round 1 applied): no stamp anywhere (0D), the faced scale is found at the start of line 1, about
 # 7 s real (0B), the plate shot follows on a graphic match from the beam to the plate's top rule, the brass weight no longer
@@ -45,6 +45,9 @@ HAND = "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an 
 # on the tag. The $7M plate rides the outline into step two until PHASE ONE. The sleeve is ochre with an oxblood cuff.
 # Gate 0F round 1 (runner 10): the button says what step two's estimate is of, 'Step one is research. Step two is a price estimate.'
 # Line 1 drops "Alaska's" and line 5 drops 'that' to hold 109 words. b23 (key 25) stays anchored on the last word 'estimate'.
+# Gate 0F round 2 (runner 11): line 5 'In August he called phase one mostly research.' (crouch, key 22, now on 'one'),
+# line 6 'Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.' (ring, key 25, on 'estimated',
+# the second last word, so the b22 to b23 gap stays under 5.0 s). Plates say MOSTLY RESEARCH so the screen keeps c-20's hedge. 109 words.
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "ratchet", BILL,
@@ -104,18 +107,18 @@ B = [
   "earnest", "", "the stack squashes and settles", ""),
  (19, 5, W("phase"), "thud", SMALL,
   "hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser as the estimate plate swaps out",
-  "earnest", "PHASE ONE · RESEARCH · PER ALASKA'S NEWS SOURCE", "the dust settles on the tread", ""),
- (22, 5, W("was"), "boing", SMALL,
-  "crouches at the edge of step one on 'was', gathering itself, then on 'mostly' reaches one beam end up to tap the dashed second step so its dashes flicker, then on 'research' aborts and pulls back onto the solid step and settles, the same reach it made for the missing post",
+  "earnest", "PHASE ONE · MOSTLY RESEARCH · PER ALASKA'S NEWS SOURCE", "the dust settles on the tread", ""),
+ (22, 5, W("one"), "boing", SMALL,
+  "crouches at the edge of step one on 'one', gathering itself, then on 'mostly' reaches one beam end up to tap the dashed second step so its dashes flicker, then on 'research' aborts and pulls back onto the solid step and settles, the same reach it made for the missing post",
   "cautious", "", "the dashes flicker and hold", ""),
  (23, 6, W("diesel"), "squeak", HAND,
   "on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the GOAL tag sways in frame on the Genset bowl's chain, readable through the whole of 'the goal'",
   "grateful", "", "the bowls swing gently", ""),
  (24, 6, W("Step"), "swish", "one torn calendar page with a brass grommet",
   "drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame",
-  "hopeful", "STEP ONE · RESEARCH", "the page turns once on the hook", ""),
- (25, 6, W("estimate"), "ring", "the torn page's brass grommet",
-  "settles against the plate and ticks the brass once as the last word lands, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+  "hopeful", "STEP ONE · MOSTLY RESEARCH", "the page turns once on the hook", ""),
+ (25, 6, W("estimated"), "ring", "the torn page's brass grommet",
+  "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
   "hopeful", "", "the page sways and settles", ""),
 ]
 
@@ -138,9 +141,9 @@ S = [
  (5, 4, "data-panel", "wide", "low", "terracotta-chalkboard", "eye-level-immersive", "fullbleed-split", "vertical-rise", "data-as-subject", "hard-cut", "build", "The climb",
   "A hard cut to a terracotta chalkboard, a solid saffron bar chalked $725,000 with a SOLID = FUNDED · DASHED = ESTIMATE key that fades, the small faced scale at its foot with a blank miniature GOAL tag on its chain, then a dashed outline climbs past it carrying its plate and out of frame in a held breath, ABOUT $7M ESTIMATE · PER ALASKA'S NEWS SOURCE, as the camera tilts after it and the scale gapes"),
  (6, 5, "wide-establish", "wide", "low", "terracotta-chalkboard", "cross-section-cutaway", "grid-modular", "assemble-build", "structure-as-subject", "morph", "build", "Step one",
-  "A visible build, the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step still carrying its estimate plate, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE · RESEARCH · PER ALASKA'S NEWS SOURCE, then crouches, reaches to tap the dashed step and pulls back over a full second and a half"),
+  "A visible build, the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step still carrying its estimate plate, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE · MOSTLY RESEARCH · PER ALASKA'S NEWS SOURCE, then crouches, reaches to tap the dashed step and pulls back over a full second and a half"),
  (7, 6, "push-detail", "close", "low", "saffron-chart-room", "eye-level-immersive", "stacked-layers", "push-in-only", "structure-as-subject", "match-cut", "match", "Steadied, not level",
-  "A match cut beam to beam on the same hub point back to the daylight room, the gloved palm catching the big scale's drifting beam, never level, the GOAL tag in frame on the Genset chain, then a crane up that stops on the bottom of the plate, its $725,000 row and hook, where a torn calendar page catches on the hook, STEP ONE · RESEARCH, its grommet ringing the brass once"),
+  "A match cut beam to beam on the same hub point back to the daylight room, the gloved palm catching the big scale's drifting beam, never level, the GOAL tag in frame on the Genset chain, then a crane up that stops on the bottom of the plate, its $725,000 row and hook, where a torn calendar page catches on the hook, STEP ONE · MOSTLY RESEARCH, its grommet ringing the brass once"),
 ]
 
 AMBIENT = {1: "a low room tone and the buzz of one bare bulb", 2: "a bright daylight room tone and a faint generator hum from the bowl",
@@ -216,9 +219,9 @@ def BOARD_HEAD(b_at, end, ad, tr):
                  "frame1": "A creased manila electric bill pinned by one corner to a kitchen corkboard on a deep oxblood wall, raked by one bare bulb from low left, its total line rolling digits upward fast and locking on $1,000+ by about one second, the tease headline SOME RURAL BILLS TOPPED $1,000 burned in above",
                  "headline": "SOME RURAL BILLS TOPPED $1,000", "name": "", "name_note": "tease arm, frame one names no agency or project, it says what happened, the number on the bill itself",
                  "motion_by_s": 0.3,
-                 "loopback": "The last beat returns to the AURORA-AI plate frame from S3, never to the bill, and the empty brass hook planted under the plate now holds a torn calendar page reading STEP ONE · RESEARCH, so the end rhymes with the plate's first engraving and has moved on one step. It pays the plate's loop and says plainly that it does not pay the bill."},
+                 "loopback": "The last beat returns to the AURORA-AI plate frame from S3, never to the bill, and the empty brass hook planted under the plate now holds a torn calendar page reading STEP ONE · MOSTLY RESEARCH, so the end rhymes with the plate's first engraving and has moved on one step. It pays the plate's loop and says plainly that it does not pay the bill."},
         "open_loop": {"plant_t": b_at(5), "pay_t": b_at(25), "plant_glow_s": 0.5, "plant_sfx": "thock",
-                      "what": "An empty brass hook glints on the wall beside the scale's face, then hangs empty under the plate and gets its own rack-focus beat, so a viewer sees something is still to hang there, and asks what one AI research bet on remote grids actually promises. The scale shows the job, the forecast and the hand show it helps and people decide, the GOAL tag says less diesel with no figure, the dashed bar shows a usable product estimated at around $7 million, the toppled bar shows the funded part is step one, and the button pays it on the plate's hook with STEP ONE · RESEARCH. It never pays the bill."},
+                      "what": "An empty brass hook glints on the wall beside the scale's face, then hangs empty under the plate and gets its own rack-focus beat, so a viewer sees something is still to hang there, and asks what one AI research bet on remote grids actually promises. The scale shows the job, the forecast and the hand show it helps and people decide, the GOAL tag says less diesel with no figure, the dashed bar shows a usable product estimated at around $7 million, the toppled bar shows the funded part is step one, and the button pays it on the plate's hook with STEP ONE · MOSTLY RESEARCH. It never pays the bill."},
         "throughline": {"object": "the big faced copper scale, never level", "lands_in_button": "the gloved palm steadying its beam, still not level",
                         "states": [
                             {"at_s": b_at(5), "state": "T0 straining on its plinth island with nothing under its beam"},
