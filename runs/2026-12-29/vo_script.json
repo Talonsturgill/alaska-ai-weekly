@@ -2,26 +2,26 @@
  "lines": [
   {
    "idx": 0,
-   "text": "Some rural Alaska electric bills topped a thousand dollars, the Anchorage Press reported.",
+   "text": "A diesel price spike pushed some rural Alaska power bills past a thousand dollars, the Anchorage Press reported.",
    "claims": [
     "c-01"
    ]
   },
   {
    "idx": 1,
-   "text": "In August AURORA-AI, a U A F led project with Cordova Electric, won a seven hundred twenty-five thousand dollar award.",
+   "text": "Alaska's remote microgrids balance supply and demand on their own, with no bigger grid to lean on.",
    "claims": [
-    "c-08",
-    "c-09",
-    "c-11"
+    "c-12",
+    "c-13"
    ]
   },
   {
    "idx": 2,
-   "text": "It's for remote microgrids that balance supply and demand alone.",
+   "text": "In August AURORA-AI, a University of Alaska Fairbanks project with the utility Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
    "claims": [
-    "c-12",
-    "c-13"
+    "c-08",
+    "c-09",
+    "c-11"
    ]
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "idx": 5,
-   "text": "Fair point, he said in August that phase one was mostly research.",
+   "text": "He said in August that phase one was mostly research.",
    "claims": [
     "c-20"
    ]
@@ -64,7 +64,6 @@
   }
  ],
  "caption_fixups": {
-  "U A F led": "UAF-led",
   "U A F": "UAF",
   "a thousand dollars": "$1,000",
   "seven hundred twenty-five thousand dollar": "$725,000",
