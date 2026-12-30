@@ -2,10 +2,10 @@
   "run_date": "2026-12-29",
   "slug": "nothing-to-lean-on",
   "title": "Nothing To Lean On",
-  "concept": "The Anchorage Press reported December 23rd that a diesel price spike pushed some rural Alaska electric bills past $1,000. Separately, Alaska's remote microgrids balance supply and demand on their own, with no bigger grid to lean on, and in August a University of Alaska Fairbanks project, AURORA-AI, won a $725,000 federal award (the project total, Department of Energy) with partners including the utility Cordova Electric. UAF says it's expected to improve forecasting and reduce diesel use, an expectation with no figure. Project lead Richard Wies estimated a usable product would need a second phase of around $7 million and said in August that phase one was mostly research. The one point, the goal is less diesel and the work is at step one. Diesel is the thread from the hook (the spike) to the goal (less diesel use), and nothing says the project answers or will lower those bills. Drawn as a big faced copper scale on a plinth island with nothing under its beam, a magenta forecast that only suggests and a gloved hand that decides, a solid $725,000 bar against a dashed $7M estimate climbing out of frame, and a toppled bar that becomes step one. The bill is seen once and never joined to the project. No village, no Cordova label on the scale, no savings figure.",
+  "concept": "The Anchorage Press reported December 23rd that a diesel price spike pushed some rural Alaska electric bills past $1,000. Separately, Alaska's remote microgrids balance supply and demand with no bigger grid to lean on, and in August a University of Alaska Fairbanks project, AURORA-AI, won a $725,000 federal award (the project total, Department of Energy) with partners including the utility Cordova Electric. UAF says it's expected to improve forecasting and reduce diesel use, an expectation with no figure. Project lead Richard Wies estimated a usable product would need a second phase of around $7 million and said in August that phase one was mostly research. The one point, the goal is less diesel and the work is at step one. Diesel is the thread from the hook (the spike) to the goal (less diesel use), and nothing says the project answers or will lower those bills. Drawn as a big faced copper scale on a plinth island with nothing under its beam, a magenta forecast that only suggests and a gloved hand that decides, a solid $725,000 bar against a dashed $7M estimate climbing out of frame, and a toppled bar that becomes step one. The bill is seen once and never joined to the project. No village, no Cordova label on the scale, no savings figure.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
-  "total_seconds": 51.05,
+  "total_seconds": 51.65,
   "fingerprint": {
     "pov": "exploded-diagram",
     "motion_vector": "assemble-build",
@@ -22,7 +22,7 @@
   "divergence_note": "Against 12-28 (cool white void #FAF7F0, warm near-black phone glass #18161D, fern fields, a plum enamel Tote, a walnut desk, mustard tag and vermilion grip, a macro on an empty lever, its grip on a cream void as the opener) and 12-27 (river ink navy, silt blue, a brass tally clicker, bone bench page, cobalt, a fish lane cross-section). 12-27 also put a ScalePans on screen, the flat brass bench beam with a nickel rim under a golden lamp, front-on with symmetric tagged pans and a tip-and-slam reading. This one differs in silhouette (a tall arched copper yoke, deep bowl pans on long chains, a 200 px face on its hub), in hue (copper with no brass touching it, an ink-iron weight), and in staging (a low three-quarter on a plinth island with the floor cut away, never front-on, never a verdict, only the strain of holding). No stamp anywhere (stamps ran 12-24 to 12-26): frame one is a total line that rolls and locks on a bill pinned to cork, raked by a low bulb, not a macro on a flat even-lit void. Cleared: no blue, no white void, no near-black world, no green, no plum, the daylight wall is saffron rather than bone, the board is terracotta and the AI's colour is magenta. Brass stays on the credit plate alone. Against the 09-19 AURORA-AI film (spruce night, amber and cyan) this is noon daylight in a chart room, the window's spruce are flat terracotta-umber silhouettes, and the forecast is magenta.",
   "treatment": {
     "title": "Nothing To Lean On",
-    "summary": "Round 2 (Gate 0B/0C/0D/0E round 1 applied). 1 (0-6s) A creased manila electric bill pinned by one corner to a kitchen corkboard on an oxblood wall, raked by one bulb from low left; its total line rolls and locks on $1,000+ by about 1 s, the paper tears a notch at its pin, PER ANCHORAGE PRESS \u00b7 DECEMBER 23RD is pinned under it. No stamp. Hard cut, never seen again. 2 (about 7-13s, the signature) Tight on the big faced copper scale's hub face, easing back to its arched beam on a small round plinth with the ochre floor cut away around it, A REMOTE MICROGRID, the beam reaching across the drop for a dashed ink neighbor post that dissolves, NO BIGGER GRID TO LEAN ON. 3 (13-22s) Graphic match beam to the plate's top engraved rule: the BrassPlate on an ink backing board engraves AURORA-AI \u00b7 UAF-LED \u00b7 IN AUGUST, WITH CORDOVA ELECTRIC, then $725,000 PROJECT TOTAL \u00b7 PER UAF, with an empty brass hook under it (the loop plant) and the scale's shadow swinging below. 4 (22-26s) Hard cut to a low three-quarter close: a magenta ForecastTrace holds out a SUGGESTION tag, a gloved hand reads it and flips it to PEOPLE DECIDE, slides the ink-iron weight, and GOAL \u00b7 LESS DIESEL \u00b7 PER UAF swings onto the Genset bowl. 5 (26-33s, the rehook) A terracotta chalkboard: a solid bar chalked $725,000 with a SOLID = FUNDED \u00b7 DASHED = ESTIMATE key that fades, a dashed outline climbs from 'usable' and leaves frame in a held breath at 'seven', ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE. 6 (33-42s, the turn) The solid bar topples into step one, nine calendar pages stack inside it, the dashed outline folds into one dashed step two; locked low, the small scale hops onto step one (PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE), then on 'research' crouches, reaches for the dashed step and pulls back (no quote strip, the VO trim of round 2 cut that line). 7 (42-47s, the button) Match cut beam to beam: the gloved palm steadies the big scale, never level; crane up to the plate frame where a torn calendar page with a brass grommet catches on the empty hook, STEP ONE \u00b7 RESEARCH, one soft ring. No hand in the last frame.",
+    "summary": "Round 2 (Gate 0B/0C/0D/0E round 1 applied). 1 (0-6s) A creased manila electric bill pinned by one corner to a kitchen corkboard on an oxblood wall, raked by one bulb from low left; its total line rolls and locks on $1,000+ by about 1 s, the paper tears a notch at its pin, PER ANCHORAGE PRESS \u00b7 DECEMBER 23RD is pinned under it. No stamp. Hard cut, never seen again. 2 (about 7-13s, the signature) Tight on the big faced copper scale's hub face, easing back to its arched beam on a small round plinth with the ochre floor cut away around it, A REMOTE MICROGRID, the beam reaching across the drop for a dashed ink neighbor post that dissolves, NO BIGGER GRID TO LEAN ON. 3 (13-22s) Graphic match beam to the plate's top engraved rule: the BrassPlate on an ink backing board engraves AURORA-AI \u00b7 UAF-LED \u00b7 IN AUGUST, WITH CORDOVA ELECTRIC, then $725,000 PROJECT TOTAL \u00b7 PER UAF, with the empty brass hook under it swinging once in a rack focus (the hook was planted glinting beside the scale's face in 2), no scale in the shot. 4 (22-26s) Hard cut to a low three-quarter close: a magenta ForecastTrace holds out a SUGGESTION tag, a gloved hand reads it and flips it to its back face printed PEOPLE DECIDE, slides the ink-iron weight, and GOAL \u00b7 LESS DIESEL \u00b7 PER UAF swings onto the Genset bowl. 5 (26-33s, the rehook) A terracotta chalkboard: a solid bar chalked $725,000 with a SOLID = FUNDED \u00b7 DASHED = ESTIMATE key that fades, a dashed outline climbs from 'usable' and leaves frame in a held breath at 'seven', ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE. 6 (33-42s, the turn) The solid bar topples into step one, nine calendar pages stack inside it, the dashed outline folds into one dashed step two; locked low, the small scale hops onto step one (PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE), then crouches on 'was', reaches on 'mostly' and pulls back on 'research' (no quote strip, the VO trim of round 2 cut that line). 7 (42-47s, the button) Match cut beam to beam on 'diesel', the gloved palm catches the drifting beam on 'goal', never level, the GOAL tag in frame; crane up to the bottom of the plate frame where a torn calendar page with a brass grommet catches on the empty hook, STEP ONE \u00b7 RESEARCH on 'Step one', one soft ring on 'estimate'. No hand in the last frame.",
     "judge_reasoning": "Three of four red-teamers voted p3. It's the only pitch where the bill panel hard-cuts away and never comes back. It also has the only mechanism a muted stranger can read: the islanded grid drawn as a scale with nothing under it. And it draws 'AI helps, people decide' physically. p1's loop back to the kitchen table and its hopeful fuel Drum imply bill relief. So does p4's wipe from the stairs to the $1,000 panel. p2's Ambler roll breaks never_say, and its hero peeking at the bill crosses the wall. ScalePans is a new hero with a daylight brass palette. It differs from TallyCounter and Tote and suits a mixed stance after four curious days."
   },
   "angle": {
@@ -159,6 +159,10 @@
     ],
     "24": [
       "c-20"
+    ],
+    "25": [
+      "c-20",
+      "c-21"
     ]
   },
   "hook": {
@@ -172,11 +176,11 @@
     "loopback": "The last beat returns to the AURORA-AI plate frame from S3, never to the bill, and the empty brass hook planted under the plate now holds a torn calendar page reading STEP ONE \u00b7 RESEARCH, so the end rhymes with the plate's first engraving and has moved on one step. It pays the plate's loop and says plainly that it does not pay the bill."
   },
   "open_loop": {
-    "plant_t": 15.5,
-    "pay_t": 48.5,
+    "plant_t": 7.95,
+    "pay_t": 49.088,
     "plant_glow_s": 0.5,
-    "plant_sfx": "clank",
-    "what": "The plate lands with an empty brass hook under it, so a viewer sees something is still to hang there, and asks what one AI research bet on remote grids actually promises. The scale shows the job, the forecast and the hand show it helps and people decide, the GOAL tag says less diesel with no figure, the dashed bar shows a usable product estimated at around $7 million, the toppled bar shows the funded part is step one, and the button pays it on the plate's hook with STEP ONE \u00b7 RESEARCH. It never pays the bill."
+    "plant_sfx": "thock",
+    "what": "An empty brass hook glints on the wall beside the scale's face, then hangs empty under the plate and gets its own rack-focus beat, so a viewer sees something is still to hang there, and asks what one AI research bet on remote grids actually promises. The scale shows the job, the forecast and the hand show it helps and people decide, the GOAL tag says less diesel with no figure, the dashed bar shows a usable product estimated at around $7 million, the toppled bar shows the funded part is step one, and the button pays it on the plate's hook with STEP ONE \u00b7 RESEARCH. It never pays the bill."
   },
   "throughline": {
     "object": "the big faced copper scale, never level",
@@ -187,40 +191,40 @@
         "state": "T0 straining on its plinth island with nothing under its beam"
       },
       {
-        "at_s": 13.279,
+        "at_s": 12.032,
         "state": "T1 reaching for a neighbor post that dissolves, springing back unlevel"
       },
       {
-        "at_s": 26.375,
+        "at_s": 25.175,
         "state": "T2 eased by the hand's move on a suggestion, still not level"
       },
       {
-        "at_s": 38.032,
+        "at_s": 36.832,
         "state": "T3 small at the foot of the bars, gaping up at the estimate"
       },
       {
-        "at_s": 41.725,
+        "at_s": 40.525,
         "state": "T3b hopping onto step one"
       },
       {
-        "at_s": 43.625,
+        "at_s": 41.475,
         "state": "T3c reaching for the dashed step two and pulling back, the rhyme of the post reach"
       },
       {
-        "at_s": 44.1,
+        "at_s": 43.463,
         "state": "T4 steadied by the hand, never level"
       }
     ]
   },
   "reveals": [
     {
-      "t": 38.032,
+      "t": 36.832,
       "type": "build-on",
       "what": "the dashed ABOUT $7M ESTIMATE outline builds up past the lit $725,000 bar and out of the top of the frame",
       "hold_s": 0.8
     },
     {
-      "t": 39.35,
+      "t": 38.15,
       "type": "build-on",
       "what": "the solid bar topples into step one, nine calendar pages stack inside it and the dashed outline folds into a dashed step two",
       "hold_s": 0.6
@@ -240,15 +244,15 @@
         "level": 1.0
       },
       {
-        "at_s": 33.676,
+        "at_s": 32.476,
         "level": 0.55
       },
       {
-        "at_s": 37.732,
+        "at_s": 36.532,
         "level": 0.0
       },
       {
-        "at_s": 39.65,
+        "at_s": 38.45,
         "level": 0.6
       },
       {
@@ -262,10 +266,10 @@
       }
     ],
     "build_steps": 3,
-    "dip_at": 33.676,
-    "riser_at": 34.076,
-    "silence_at": 37.732,
-    "payoff_at": 38.032,
+    "dip_at": 32.476,
+    "riser_at": 32.876,
+    "silence_at": 36.532,
+    "payoff_at": 36.832,
     "vo_gaps": [],
     "riser_source": "the chalk scrape of the dashed outline climbing, rising in pitch and cut dead into the silence about 0.3 s before 'seven'",
     "button_pattern": "callback",
@@ -319,8 +323,8 @@
       "transition_in": "hard-cut",
       "thread": "build",
       "stage3d": "planes",
-      "centered": "first tight on the hub face at x480 y800, 200 px across or more, eyes 34 px or more, then eased back to the whole beam x60 to 900 at y800 on its arched yoke, the bowls on long chains ending by y1300, the round plinth x380 to 600 with its foot at y1320, the ochre floor cut away 300 px around it, the dashed ink ghost post x930 to 1020 y640 to 1060 across the drop, the plate y440 to 540 (A REMOTE MICROGRID, swapped for NO BIGGER GRID TO LEAN ON on the touch), the frozen signature frame at the touch with the beam tipped about 9 degrees and its end at x940 y760",
-      "means": "A hard cut into daylight, tight on the big faced copper scale's hub face, easing back to its whole arched beam on a small round plinth with the ochre floor cut away all around it, A REMOTE MICROGRID, the Genset in one bowl and three houses in the other, its beam reaching across the drop for a dashed neighbor post that dissolves at its touch, NO BIGGER GRID TO LEAN ON, and springing back unlevel",
+      "centered": "a low three-quarter from screen left, first tight on the hub face at x480 y800, 200 px across or more, eyes 34 px or more, the empty brass hook on the wall just right of it at x640 y580 to 640 catching one glint on the cut, then eased back to the whole foreshortened beam from its near end x90 y860 to its far end x900 y770 on its arched yoke, the near Genset bowl larger and lower x60 to 420 y1000 to 1300, the far houses bowl smaller and higher x660 to 880 y900 to 1080, the round plinth x380 to 600 with its foot at y1320, the ochre floor cut away 300 px around it, the dashed ink ghost post deep in frame x900 to 980 y560 to 900 across the drop, the window x40 to 300 y600 to 780, the plate y440 to 540 (A REMOTE MICROGRID, swapped for NO BIGGER GRID TO LEAN ON on the touch), the frozen signature frame at the touch with the beam tipped about 9 degrees and its end at x940 y760",
+      "means": "A hard cut into daylight, a low three-quarter from screen left, tight on the big faced copper scale's hub face with an empty brass hook glinting on the wall beside it, easing back to its whole arched beam on a small round plinth with the ochre floor cut away all around it, A REMOTE MICROGRID, the Genset in one bowl and three houses in the other, its beam reaching across the drop for a dashed neighbor post that dissolves at its touch, NO BIGGER GRID TO LEAN ON, and springing back unlevel",
       "ambient": "a bright daylight room tone and a faint generator hum from the bowl",
       "hero": {
         "name": "faced copper ScalePans (arched yoke, bowl pans) + plinth island + Genset + three houses + dashed ghost post",
@@ -330,7 +334,7 @@
       },
       "id": 2,
       "start_s": 7.95,
-      "t": "7.950-15.500"
+      "t": "7.950-14.300"
     },
     {
       "title": "The plate",
@@ -347,18 +351,18 @@
       "transition_in": "graphic-match",
       "thread": "match",
       "stage3d": "planes",
-      "centered": "low and close, the ink backing board x120 to 960 y760 to 1200 with the plate's top engraved rule at y800 where S2's beam was, three rows at 40 to 56 px caps (the $725,000 row largest), the empty brass hook x540 y1230 to 1290, the scale's long shadow across the wall y1200 to 1320, the small window view upper left x80 to 420 y440 to 700",
-      "means": "A graphic match from the beam to the top engraved rule of a brass plate on an ink backing board, low and close on the saffron wall beside a small window onto the Alaska Range, the scale's shadow swinging under it and an empty brass hook beneath. Its first row engraves AURORA-AI \u00b7 UAF-LED \u00b7 IN AUGUST. Its second row engraves WITH CORDOVA ELECTRIC. Its bottom row engraves $725,000 PROJECT TOTAL \u00b7 PER UAF with a burnished sweep",
+      "centered": "low and close, the ink backing board x120 to 960 y760 to 1200 with the plate's top engraved rule at y800 where S2's beam was, three rows at 40 to 56 px caps (the $725,000 row largest), the empty brass hook x540 y1230 to 1290 (the rack-focus subject of b9), no scale and no scale shadow anywhere in the shot, the small window view upper left x80 to 420 y600 to 740 under the plate band",
+      "means": "A graphic match from the beam to the top engraved rule of a brass plate on an ink backing board, low and close on the saffron wall beside a small window onto the Alaska Range, the empty brass hook beneath it swinging once and ticking the board in a rack focus, no scale and no scale shadow in the shot. Its first row engraves AURORA-AI \u00b7 UAF-LED \u00b7 IN AUGUST. Its second row engraves WITH CORDOVA ELECTRIC. Its bottom row engraves $725,000 PROJECT TOTAL \u00b7 PER UAF with a burnished sweep",
       "ambient": "a bright daylight room tone and soft window-shaft air",
       "hero": {
-        "name": "BrassPlate on an ink backing board + empty brass hook + the scale's shadow",
+        "name": "BrassPlate on an ink backing board + empty brass hook",
         "parts": 36,
         "zones": 3,
-        "detail_note": "primary the engraving AURORA-AI and $725,000 70%, secondary the hook and shadow 20%, tertiary the window view 10%"
+        "detail_note": "primary the engraving AURORA-AI and $725,000 70%, secondary the hook 20%, tertiary the window view 10%"
       },
       "id": 3,
-      "start_s": 15.5,
-      "t": "15.500-25.450"
+      "start_s": 14.3,
+      "t": "14.300-24.250"
     },
     {
       "title": "The suggestion",
@@ -376,7 +380,7 @@
       "thread": "carry",
       "stage3d": "planes",
       "centered": "the hub face x420 y760 at least 200 px across, the beam x40 to 980 at y810 with the ink-iron weight at x620, the forecast curve x600 to 980 y520 to 740 with its SUGGESTION tag at x860 y780, the glove entering from x1080 y700, the GOAL tag on the Genset bowl's chain x120 to 420 y1000 to 1080, every path above y1280",
-      "means": "A hard cut to a low three-quarter close on the scale's beam and demand bowl, a magenta forecast holds out a SUGGESTION tag, a gloved hand reads it and flips it to PEOPLE DECIDE, slides the ink-iron weight, and GOAL \u00b7 LESS DIESEL \u00b7 PER UAF swings onto the Genset bowl's chain as the camera pushes to the easing face",
+      "means": "A hard cut to a low three-quarter close on the scale's beam and demand bowl, a magenta forecast holds out a SUGGESTION tag, a gloved hand reads it and flips it to its back face printed PEOPLE DECIDE, slides the ink-iron weight, and GOAL \u00b7 LESS DIESEL \u00b7 PER UAF swings onto the Genset bowl's chain as the camera pushes to the easing face",
       "ambient": "a bright daylight room tone and the chains ticking",
       "hero": {
         "name": "faced copper ScalePans + magenta ForecastTrace + gloved Hand + ink-iron weight + GOAL HangTag",
@@ -385,8 +389,8 @@
         "detail_note": "primary the hand's read and slide 50%, secondary the face easing 30%, tertiary the forecast and tag 20%"
       },
       "id": 4,
-      "start_s": 25.45,
-      "t": "25.450-31.000"
+      "start_s": 24.25,
+      "t": "24.250-31.118"
     },
     {
       "title": "The climb",
@@ -403,8 +407,8 @@
       "transition_in": "hard-cut",
       "thread": "build",
       "stage3d": "planes",
-      "centered": "the solid bar x260 to 480 y700 to 1280 on the chalk baseline at y1280 with $725,000 chalked at y960, the dashed outline x560 to 780 rising from y1280 off the top edge, the small scale x40 to 300 y860 to 1290 at least 420 px tall with a hub face 90 px or more at x170 y980, the key x620 to 1000 y1180 to 1260 fading before the plate, the estimate plate y440 to 540 after the tilt",
-      "means": "A hard cut to a terracotta chalkboard, a solid saffron bar chalked $725,000 with a SOLID = FUNDED \u00b7 DASHED = ESTIMATE key that fades, the small faced scale at its foot, then a dashed outline climbs past it and out of frame in a held breath, ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE, as the camera tilts after it and the scale gapes",
+      "centered": "the solid bar x260 to 480 y700 to 1280 on the chalk baseline at y1280 with $725,000 chalked at y960, the dashed outline x560 to 780 rising from y1280 off the top edge, the small scale x40 to 300 y860 to 1290 at least 420 px tall with a hub face 90 px or more at x170 y980 and a blank miniature GOAL tag on its left chain, the key x620 to 1000 y1180 to 1260 fading before the plate, the estimate plate riding on the dashed outline at its top in frame after the tilt",
+      "means": "A hard cut to a terracotta chalkboard, a solid saffron bar chalked $725,000 with a SOLID = FUNDED \u00b7 DASHED = ESTIMATE key that fades, the small faced scale at its foot with a blank miniature GOAL tag on its chain, then a dashed outline climbs past it carrying its plate and out of frame in a held breath, ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE, as the camera tilts after it and the scale gapes",
       "ambient": "a quiet room tone and chalk on a board",
       "hero": {
         "name": "solid $725,000 bar + dashed $7M outline + small faced scale + chalk key",
@@ -413,8 +417,8 @@
         "detail_note": "primary the dashed outline's climb 60%, secondary the solid bar 25%, tertiary the gaping scale 15%"
       },
       "id": 5,
-      "start_s": 31.0,
-      "t": "31.000-39.350"
+      "start_s": 31.118,
+      "t": "31.118-38.150"
     },
     {
       "title": "Step one",
@@ -431,8 +435,8 @@
       "transition_in": "morph",
       "thread": "build",
       "stage3d": "planes",
-      "centered": "locked low at step one, step one (the toppled bar) x120 to 560 y1140 to 1280 with nine pages inside, one dashed step two x560 to 900 y980 to 1140, a faint dashed edge of step three x900 to 1040 y840 to 980, the small scale on step one x200 to 460 y720 to 1140 with its beam at y860, the phase chip on step one's riser x160 to 520 y1200 to 1260",
-      "means": "A visible build: the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE, then crouches, reaches to tap the dashed step and pulls back",
+      "centered": "locked low at step one, step one (the toppled bar) x120 to 620 y1140 to 1280 with nine pages inside, one dashed step two x620 to 940 y980 to 1140 carrying the estimate plate until PHASE ONE lands, a faint dashed edge of step three x940 to 1040 y840 to 980, the small scale on step one x350 to 610 y720 to 1140 with its hub at x480 and its beam at y860 (the S7 match point), the phase chip on step one's riser x160 to 520 y1200 to 1260",
+      "means": "A visible build, the solid bar topples into step one's outline, nine calendar pages stack inside it and the dashed outline folds down into one dashed second step still carrying its estimate plate, seen from low at step one looking up, the small scale hops onto step one under PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE, then crouches, reaches to tap the dashed step and pulls back over a full second and a half",
       "ambient": "a quiet room tone and paper settling",
       "hero": {
         "name": "toppled bar step one + TearCalendar pages + dashed step two + small faced scale",
@@ -441,8 +445,8 @@
         "detail_note": "primary step one and the scale's reach 60%, secondary the phase chip and the pages 25%, tertiary the dashed steps 15%"
       },
       "id": 6,
-      "start_s": 39.35,
-      "t": "39.350-44.100"
+      "start_s": 38.15,
+      "t": "38.150-43.463"
     },
     {
       "title": "Steadied, not level",
@@ -459,8 +463,8 @@
       "transition_in": "match-cut",
       "thread": "match",
       "stage3d": "planes",
-      "centered": "first the big scale's beam at y860 exactly where S6's small beam was, x60 to 900, hub face x480 y880 at least 200 px, the glove's palm on the beam at x700 y860 beside the weight at x620, then after the crane the plate frame exactly as S3 (x120 to 960 y760 to 1200) with the torn page hanging from the hook x440 to 640 y1240 to 1330",
-      "means": "A match cut beam to beam back to the daylight room, the gloved palm steadying the big scale's beam, never level, then a crane up to the plate frame where a torn calendar page catches on the empty hook, STEP ONE \u00b7 RESEARCH, its grommet ringing the brass once",
+      "centered": "first the big scale's beam at y860 exactly where S6's small beam was, x60 to 900, hub face x480 y880 at least 200 px, the glove's palm on the beam at x700 y860 beside the weight at x620, the GOAL tag on the Genset bowl's chain x120 to 420 y1000 to 1080 readable through 'the goal', then the crane stops on the bottom of the S3 plate, its $725,000 PROJECT TOTAL row at about y560 to 620 under the top edge with the WITH CORDOVA ELECTRIC row above the frame, the hook x540 y700 to 760 and the torn page hanging from it x440 to 640 y760 to 900, the beam and glove below frame",
+      "means": "A match cut beam to beam on the same hub point back to the daylight room, the gloved palm catching the big scale's drifting beam, never level, the GOAL tag in frame on the Genset chain, then a crane up that stops on the bottom of the plate, its $725,000 row and hook, where a torn calendar page catches on the hook, STEP ONE \u00b7 RESEARCH, its grommet ringing the brass once",
       "ambient": "a bright daylight room tone",
       "hero": {
         "name": "faced copper ScalePans + gloved palm + BrassPlate + torn page on the hook",
@@ -469,8 +473,8 @@
         "detail_note": "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"
       },
       "id": 7,
-      "start_s": 44.1,
-      "t": "44.100-51.050"
+      "start_s": 43.463,
+      "t": "43.463-51.650"
     }
   ],
   "beats": [
@@ -542,29 +546,29 @@
         "ambient": "a low room tone and the buzz of one bare bulb"
       },
       "kick": true,
-      "t": "0.954-5.300",
+      "t": "0.954-2.650",
       "key": 2
     },
     {
       "id": 3,
       "shot": 1,
-      "at_s": 5.3,
+      "at_s": 2.65,
       "vo_line": 0,
       "anchor": {
         "vo_line": 0,
         "fraction": 0.0,
-        "offset": 5.3
+        "offset": 2.65
       },
-      "offset": 5.3,
+      "offset": 2.65,
       "vo": "A diesel price spike pushed some rural Alaska power bills past a thousand dollars, the Anchorage Press reported.",
-      "phrase": "thousand dollars, the Anchorage",
-      "shows": "a creased, unfolded manila electric bill pinned by one corner to a kitchen corkboard, its envelope window still attached tears a little at its pin under its own weight and drops one notch, swinging under the raking bulb",
+      "phrase": "rural Alaska power bills",
+      "shows": "a creased, unfolded manila electric bill pinned by one corner to a kitchen corkboard, its envelope window still attached tears a little at its pin under its own weight and drops one notch, swinging under the raking bulb, as the burned-in tease headline fades out so only the bill's own total line carries the number",
       "sfx": "tear",
-      "means": "tears a little at its pin under its own weight and drops one notch, swinging under the raking bulb",
+      "means": "tears a little at its pin under its own weight and drops one notch, swinging under the raking bulb, as the burned-in tease headline fades out so only the bill's own total line carries the number",
       "rehook": "",
       "draw": {
         "subject": "a creased, unfolded manila electric bill pinned by one corner to a kitchen corkboard, its envelope window still attached",
-        "action": "tears a little at its pin under its own weight and drops one notch, swinging under the raking bulb",
+        "action": "tears a little at its pin under its own weight and drops one notch, swinging under the raking bulb, as the burned-in tease headline fades out so only the bill's own total line carries the number",
         "emotion": "dread",
         "annotation": "none"
       },
@@ -573,11 +577,11 @@
         "c-01"
       ],
       "choreo": {
-        "primary": "a creased, unfolded manila electric bill pinned by one corner to a kitchen corkboard, its envelope window still attached tears a little at its pin under its own weight and drops one notch, swinging under the raking bulb",
+        "primary": "a creased, unfolded manila electric bill pinned by one corner to a kitchen corkboard, its envelope window still attached tears a little at its pin under its own weight and drops one notch, swinging under the raking bulb, as the burned-in tease headline fades out so only the bill's own total line carries the number",
         "reaction": "a corner curls and quivers",
         "ambient": "a low room tone and the buzz of one bare bulb"
       },
-      "t": "5.300-7.067",
+      "t": "2.650-7.067",
       "key": 3
     },
     {
@@ -626,15 +630,15 @@
         "offset": 0.0
       },
       "offset": 0.0,
-      "vo": "Alaska's remote microgrids balance supply and demand on their own, with no bigger grid to lean on.",
+      "vo": "Alaska's remote microgrids balance supply and demand with no bigger grid to lean on.",
       "phrase": "Alaska's remote microgrids balance",
-      "shows": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub is found on the hard cut into daylight, the camera tight on its round hub face first, straining brows knit, then easing back to its whole beam, the scale standing on a small round plinth on an ochre floor that is cut away all around it, a drop on every side, a faceless Genset in the left bowl puffing a steady soot plume and three plain cream houses in the right, a high window onto the Alaska Range in the saffron wall behind, a plate reads A REMOTE MICROGRID",
+      "shows": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub is found on the hard cut into daylight, the camera tight on its round hub face first, straining brows knit, then easing back to its whole beam, the scale standing on a small round plinth on an ochre floor that is cut away all around it, a drop on every side, a faceless Genset in the left bowl puffing a steady soot plume and three plain cream houses in the right, a high window onto the Alaska Range in the saffron wall behind, seen in a low three-quarter from screen left so the near Genset bowl hangs larger and lower and the far houses bowl smaller and higher, and an empty brass hook on the wall just right of the hub face catches one glint on the cut, a plate reads A REMOTE MICROGRID",
       "sfx": "thock",
       "means": "a remote microgrid",
       "rehook": "",
       "draw": {
         "subject": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub",
-        "action": "is found on the hard cut into daylight, the camera tight on its round hub face first, straining brows knit, then easing back to its whole beam, the scale standing on a small round plinth on an ochre floor that is cut away all around it, a drop on every side, a faceless Genset in the left bowl puffing a steady soot plume and three plain cream houses in the right, a high window onto the Alaska Range in the saffron wall behind",
+        "action": "is found on the hard cut into daylight, the camera tight on its round hub face first, straining brows knit, then easing back to its whole beam, the scale standing on a small round plinth on an ochre floor that is cut away all around it, a drop on every side, a faceless Genset in the left bowl puffing a steady soot plume and three plain cream houses in the right, a high window onto the Alaska Range in the saffron wall behind, seen in a low three-quarter from screen left so the near Genset bowl hangs larger and lower and the far houses bowl smaller and higher, and an empty brass hook on the wall just right of the hub face catches one glint on the cut",
         "emotion": "strained",
         "annotation": "A REMOTE MICROGRID"
       },
@@ -643,33 +647,33 @@
         "c-12"
       ],
       "choreo": {
-        "primary": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub is found on the hard cut into daylight, the camera tight on its round hub face first, straining brows knit, then easing back to its whole beam, the scale standing on a small round plinth on an ochre floor that is cut away all around it, a drop on every side, a faceless Genset in the left bowl puffing a steady soot plume and three plain cream houses in the right, a high window onto the Alaska Range in the saffron wall behind, a plate reads A REMOTE MICROGRID",
+        "primary": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub is found on the hard cut into daylight, the camera tight on its round hub face first, straining brows knit, then easing back to its whole beam, the scale standing on a small round plinth on an ochre floor that is cut away all around it, a drop on every side, a faceless Genset in the left bowl puffing a steady soot plume and three plain cream houses in the right, a high window onto the Alaska Range in the saffron wall behind, seen in a low three-quarter from screen left so the near Genset bowl hangs larger and lower and the far houses bowl smaller and higher, and an empty brass hook on the wall just right of the hub face catches one glint on the cut, a plate reads A REMOTE MICROGRID",
         "reaction": "the beam micro-sways a degree each way and the chains tick",
         "ambient": "a bright daylight room tone and a faint generator hum from the bowl"
       },
-      "t": "7.950-9.282",
+      "t": "7.950-9.311",
       "key": 5
     },
     {
       "id": 6,
       "shot": 2,
-      "at_s": 9.282,
+      "at_s": 9.311,
       "vo_line": 1,
       "anchor": {
         "vo_line": 1,
         "fraction": 0.0,
-        "offset": 1.332
+        "offset": 1.361
       },
-      "offset": 1.332,
-      "vo": "Alaska's remote microgrids balance supply and demand on their own, with no bigger grid to lean on.",
+      "offset": 1.361,
+      "vo": "Alaska's remote microgrids balance supply and demand with no bigger grid to lean on.",
       "phrase": "balance supply and demand",
-      "shows": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub strains as one house window lights up, its eyes widening, and reaches one beam end sideways across the drop toward a dashed ink outline of a neighbor grid post standing on nothing",
+      "shows": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub strains as one house window lights up, its eyes widening, and reaches its far beam end across the drop, deep into the frame, toward a dashed ink outline of a neighbor grid post standing on nothing",
       "sfx": "creak",
-      "means": "strains as one house window lights up, its eyes widening, and reaches one beam end sideways across the drop toward a dashed ink outline of a neighbor grid post standing on nothing",
+      "means": "strains as one house window lights up, its eyes widening, and reaches its far beam end across the drop, deep into the frame, toward a dashed ink outline of a neighbor grid post standing on nothing",
       "rehook": "",
       "draw": {
         "subject": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub",
-        "action": "strains as one house window lights up, its eyes widening, and reaches one beam end sideways across the drop toward a dashed ink outline of a neighbor grid post standing on nothing",
+        "action": "strains as one house window lights up, its eyes widening, and reaches its far beam end across the drop, deep into the frame, toward a dashed ink outline of a neighbor grid post standing on nothing",
         "emotion": "worried",
         "annotation": "none"
       },
@@ -678,25 +682,25 @@
         "c-13"
       ],
       "choreo": {
-        "primary": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub strains as one house window lights up, its eyes widening, and reaches one beam end sideways across the drop toward a dashed ink outline of a neighbor grid post standing on nothing",
+        "primary": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub strains as one house window lights up, its eyes widening, and reaches its far beam end across the drop, deep into the frame, toward a dashed ink outline of a neighbor grid post standing on nothing",
         "reaction": "the bowls swing on their long chains and the house lights flicker",
         "ambient": "a bright daylight room tone and a faint generator hum from the bowl"
       },
-      "t": "9.282-13.279",
+      "t": "9.311-12.032",
       "key": 6
     },
     {
       "id": 7,
       "shot": 2,
-      "at_s": 13.279,
+      "at_s": 12.032,
       "vo_line": 1,
       "anchor": {
         "vo_line": 1,
         "fraction": 0.0,
-        "offset": 5.329
+        "offset": 4.082
       },
-      "offset": 5.329,
-      "vo": "Alaska's remote microgrids balance supply and demand on their own, with no bigger grid to lean on.",
+      "offset": 4.082,
+      "vo": "Alaska's remote microgrids balance supply and demand with no bigger grid to lean on.",
       "phrase": "bigger grid to lean",
       "shows": "the big faced copper ScalePans, a tall arched yoke with deep bowl pans on long chains and a round face on its hub touches the dashed post, which dissolves at its touch, and the beam springs back past level and wobbles, never settling, its face gulping, a plate reads NO BIGGER GRID TO LEAN ON",
       "sfx": "boing",
@@ -717,13 +721,13 @@
         "reaction": "the soot plume bends with the wobble",
         "ambient": "a bright daylight room tone and a faint generator hum from the bowl"
       },
-      "t": "13.279-15.500",
+      "t": "12.032-14.300",
       "key": 7
     },
     {
       "id": 8,
       "shot": 3,
-      "at_s": 15.5,
+      "at_s": 14.3,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -753,13 +757,13 @@
         "reaction": "window-shaft motes drift across the plate",
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
-      "t": "15.500-17.230",
+      "t": "14.300-16.030",
       "key": 8
     },
     {
       "id": 9,
       "shot": 3,
-      "at_s": 17.23,
+      "at_s": 16.03,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -769,13 +773,13 @@
       "offset": 1.73,
       "vo": "In August AURORA-AI, a University of Alaska Fairbanks project with the utility Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
       "phrase": "University of Alaska Fairbanks",
-      "shows": "the scale's long shadow swings across the wall under the plate as the unseen beam sways, so the hero stays in the room",
-      "sfx": "swing",
-      "means": "swings across the wall under the plate as the unseen beam sways, so the hero stays in the room",
+      "shows": "the empty brass hook under the plate takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
+      "sfx": "clink",
+      "means": "takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
       "rehook": "",
       "draw": {
-        "subject": "the scale's long shadow",
-        "action": "swings across the wall under the plate as the unseen beam sways, so the hero stays in the room",
+        "subject": "the empty brass hook under the plate",
+        "action": "takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
         "emotion": "steady",
         "annotation": "none"
       },
@@ -784,17 +788,17 @@
         "narration"
       ],
       "choreo": {
-        "primary": "the scale's long shadow swings across the wall under the plate as the unseen beam sways, so the hero stays in the room",
-        "reaction": "the empty hook catches the shadow's edge",
+        "primary": "the empty brass hook under the plate takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
+        "reaction": "the hook rocks to rest",
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
-      "t": "17.230-20.691",
+      "t": "16.030-19.491",
       "key": 9
     },
     {
       "id": 10,
       "shot": 3,
-      "at_s": 20.691,
+      "at_s": 19.491,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -823,13 +827,13 @@
         "reaction": "a spark fades off the cutter",
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
-      "t": "20.691-22.422",
+      "t": "19.491-21.222",
       "key": 10
     },
     {
       "id": 11,
       "shot": 3,
-      "at_s": 22.422,
+      "at_s": 21.222,
       "vo_line": 2,
       "anchor": {
         "vo_line": 2,
@@ -858,20 +862,20 @@
         "reaction": "the sweep flares off the bevel and the hook glints",
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
-      "t": "22.422-25.450",
+      "t": "21.222-24.250",
       "key": 11
     },
     {
       "id": 12,
       "shot": 4,
-      "at_s": 25.45,
+      "at_s": 24.25,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 0.0
       },
-      "offset": -0.0,
+      "offset": 0.0,
       "vo": "The university says it's expected to improve forecasting and reduce diesel use.",
       "phrase": "The university says it's",
       "shows": "a magenta ForecastTrace draws a curve ahead of the demand bowl on a hard cut to a low three-quarter close on the scale, its cone widening, then curls its tip round like a waiter's arm and holds out a small SUGGESTION tag to the scale, a plate reads SUGGESTION",
@@ -893,13 +897,13 @@
         "reaction": "the scale's eyes follow the tag",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "25.450-26.375",
+      "t": "24.250-25.175",
       "key": 12
     },
     {
       "id": 13,
       "shot": 4,
-      "at_s": 26.375,
+      "at_s": 25.175,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
@@ -909,13 +913,13 @@
       "offset": 0.925,
       "vo": "The university says it's expected to improve forecasting and reduce diesel use.",
       "phrase": "says it's expected to",
-      "shows": "a canvas work-gloved hand on a charcoal sleeve reaches in from the right, takes the tag between finger and thumb, reads it with a tilt of the wrist and flips it to its back, then pinches the ink-iron weight and slides it along the beam before the bowl dips, the SUGGESTION side gone with the flip, while the scale's face eases, a plate reads PEOPLE DECIDE",
+      "shows": "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an oxblood cuff reaches in from the right, takes the tag between finger and thumb, reads it with a tilt of the wrist and flips it to its back face, where PEOPLE DECIDE is printed on the tag itself, then pinches the ink-iron weight and slides it along the beam before the bowl dips, the SUGGESTION side gone with the flip, while the scale's face eases, a plate reads PEOPLE DECIDE",
       "sfx": "slide",
       "means": "people decide",
       "rehook": "",
       "draw": {
-        "subject": "a canvas work-gloved hand on a charcoal sleeve",
-        "action": "reaches in from the right, takes the tag between finger and thumb, reads it with a tilt of the wrist and flips it to its back, then pinches the ink-iron weight and slides it along the beam before the bowl dips, the SUGGESTION side gone with the flip, while the scale's face eases",
+        "subject": "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an oxblood cuff",
+        "action": "reaches in from the right, takes the tag between finger and thumb, reads it with a tilt of the wrist and flips it to its back face, where PEOPLE DECIDE is printed on the tag itself, then pinches the ink-iron weight and slides it along the beam before the bowl dips, the SUGGESTION side gone with the flip, while the scale's face eases",
         "emotion": "relieved",
         "annotation": "PEOPLE DECIDE"
       },
@@ -924,33 +928,33 @@
         "c-16"
       ],
       "choreo": {
-        "primary": "a canvas work-gloved hand on a charcoal sleeve reaches in from the right, takes the tag between finger and thumb, reads it with a tilt of the wrist and flips it to its back, then pinches the ink-iron weight and slides it along the beam before the bowl dips, the SUGGESTION side gone with the flip, while the scale's face eases, a plate reads PEOPLE DECIDE",
+        "primary": "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an oxblood cuff reaches in from the right, takes the tag between finger and thumb, reads it with a tilt of the wrist and flips it to its back face, where PEOPLE DECIDE is printed on the tag itself, then pinches the ink-iron weight and slides it along the beam before the bowl dips, the SUGGESTION side gone with the flip, while the scale's face eases, a plate reads PEOPLE DECIDE",
         "reaction": "the beam settles a notch, still not level",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "26.375-29.613",
+      "t": "25.175-27.950",
       "key": 13
     },
     {
       "id": 14,
       "shot": 4,
-      "at_s": 29.613,
+      "at_s": 27.95,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
         "fraction": 0.0,
-        "offset": 4.163
+        "offset": 3.7
       },
-      "offset": 4.163,
+      "offset": 3.7,
       "vo": "The university says it's expected to improve forecasting and reduce diesel use.",
-      "phrase": "reduce diesel use.",
-      "shows": "a cream HangTag with a dashed border swings onto the Genset bowl's chain as the hand leaves with its tag, the only text on the Genset bowl, the soot plume unchanged, a plate reads GOAL \u00b7 LESS DIESEL \u00b7 PER UAF",
+      "phrase": "and reduce diesel use.",
+      "shows": "a cream HangTag with a dashed border swings onto the Genset bowl's chain as the hand leaves with its tag (PEOPLE DECIDE leaving frame in the glove), the only text on the Genset bowl, the soot plume unchanged, a plate reads GOAL \u00b7 LESS DIESEL \u00b7 PER UAF",
       "sfx": "rattle",
       "means": "goal \u00b7 less diesel \u00b7 per uaf",
       "rehook": "",
       "draw": {
         "subject": "a cream HangTag with a dashed border",
-        "action": "swings onto the Genset bowl's chain as the hand leaves with its tag, the only text on the Genset bowl, the soot plume unchanged",
+        "action": "swings onto the Genset bowl's chain as the hand leaves with its tag (PEOPLE DECIDE leaving frame in the glove), the only text on the Genset bowl, the soot plume unchanged",
         "emotion": "hopeful",
         "annotation": "GOAL \u00b7 LESS DIESEL \u00b7 PER UAF"
       },
@@ -959,33 +963,33 @@
         "c-17"
       ],
       "choreo": {
-        "primary": "a cream HangTag with a dashed border swings onto the Genset bowl's chain as the hand leaves with its tag, the only text on the Genset bowl, the soot plume unchanged, a plate reads GOAL \u00b7 LESS DIESEL \u00b7 PER UAF",
+        "primary": "a cream HangTag with a dashed border swings onto the Genset bowl's chain as the hand leaves with its tag (PEOPLE DECIDE leaving frame in the glove), the only text on the Genset bowl, the soot plume unchanged, a plate reads GOAL \u00b7 LESS DIESEL \u00b7 PER UAF",
         "reaction": "the tag rocks on the chain",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "29.613-31.000",
+      "t": "27.950-31.118",
       "key": 14
     },
     {
       "id": 15,
       "shot": 5,
-      "at_s": 31.0,
+      "at_s": 31.118,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 1.318
       },
-      "offset": -0.0,
+      "offset": 1.318,
       "vo": "But project lead Richard Wies estimated a usable product would need a second phase of around seven million dollars.",
-      "phrase": "But project lead Richard",
-      "shows": "a solid saffron bar with an ink outline and $725,000 chalked on its face stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim and a chalk-dust halo, as a small chalk key draws itself in the corner, a plate reads $725,000 \u00b7 SOLID = FUNDED \u00b7 DASHED = ESTIMATE",
+      "phrase": "Richard Wies estimated a",
+      "shows": "a solid saffron bar with an ink outline and $725,000 chalked on its face stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim, a chalk-dust halo, the big scale's knit brows and a blank miniature of the GOAL tag on its left chain, as a small chalk key draws itself in the corner, a plate reads $725,000 \u00b7 SOLID = FUNDED \u00b7 DASHED = ESTIMATE",
       "sfx": "thock",
       "means": "$725,000 \u00b7 solid = funded \u00b7 dashed = estimate",
       "rehook": "",
       "draw": {
         "subject": "a solid saffron bar with an ink outline and $725,000 chalked on its face",
-        "action": "stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim and a chalk-dust halo, as a small chalk key draws itself in the corner",
+        "action": "stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim, a chalk-dust halo, the big scale's knit brows and a blank miniature of the GOAL tag on its left chain, as a small chalk key draws itself in the corner",
         "emotion": "steady",
         "annotation": "$725,000 \u00b7 SOLID = FUNDED \u00b7 DASHED = ESTIMATE"
       },
@@ -995,17 +999,17 @@
         "c-21"
       ],
       "choreo": {
-        "primary": "a solid saffron bar with an ink outline and $725,000 chalked on its face stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim and a chalk-dust halo, as a small chalk key draws itself in the corner, a plate reads $725,000 \u00b7 SOLID = FUNDED \u00b7 DASHED = ESTIMATE",
+        "primary": "a solid saffron bar with an ink outline and $725,000 chalked on its face stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim, a chalk-dust halo, the big scale's knit brows and a blank miniature of the GOAL tag on its left chain, as a small chalk key draws itself in the corner, a plate reads $725,000 \u00b7 SOLID = FUNDED \u00b7 DASHED = ESTIMATE",
         "reaction": "chalk dust drifts off the key",
         "ambient": "a quiet room tone and chalk on a board"
       },
-      "t": "31.000-34.076",
+      "t": "31.118-32.876",
       "key": 15
     },
     {
       "id": 16,
       "shot": 5,
-      "at_s": 34.076,
+      "at_s": 32.876,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -1034,13 +1038,13 @@
         "reaction": "chalk dust puffs at each dash",
         "ambient": "a quiet room tone and chalk on a board"
       },
-      "t": "34.076-38.032",
+      "t": "32.876-36.832",
       "key": 16
     },
     {
       "id": 17,
       "shot": 5,
-      "at_s": 38.032,
+      "at_s": 36.832,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -1050,13 +1054,13 @@
       "offset": 7.032,
       "vo": "But project lead Richard Wies estimated a usable product would need a second phase of around seven million dollars.",
       "phrase": "seven million dollars.",
-      "shows": "the chalk-dashed bar outline climbs past the solid bar and out of the top of the frame in a held breath, the camera tilting up after it and never finding its top, while the small scale's face looks up and its jaw drops, a plate reads ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE",
+      "shows": "the chalk-dashed bar outline climbs past the solid bar and out of the top of the frame in a held breath, the estimate plate riding on the outline itself, the camera tilting up after it and never finding its top, while the small scale's face looks up and its jaw drops, a plate reads ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE",
       "sfx": "tap",
       "means": "about $7m estimate \u00b7 per alaska's news source",
       "rehook": "",
       "draw": {
         "subject": "the chalk-dashed bar outline",
-        "action": "climbs past the solid bar and out of the top of the frame in a held breath, the camera tilting up after it and never finding its top, while the small scale's face looks up and its jaw drops",
+        "action": "climbs past the solid bar and out of the top of the frame in a held breath, the estimate plate riding on the outline itself, the camera tilting up after it and never finding its top, while the small scale's face looks up and its jaw drops",
         "emotion": "awed",
         "annotation": "ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE"
       },
@@ -1065,18 +1069,18 @@
         "c-21"
       ],
       "choreo": {
-        "primary": "the chalk-dashed bar outline climbs past the solid bar and out of the top of the frame in a held breath, the camera tilting up after it and never finding its top, while the small scale's face looks up and its jaw drops, a plate reads ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE",
+        "primary": "the chalk-dashed bar outline climbs past the solid bar and out of the top of the frame in a held breath, the estimate plate riding on the outline itself, the camera tilting up after it and never finding its top, while the small scale's face looks up and its jaw drops, a plate reads ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE",
         "reaction": "the scale rocks back on its feet",
         "ambient": "a quiet room tone and chalk on a board"
       },
       "kick": true,
-      "t": "38.032-39.350",
+      "t": "36.832-38.150",
       "key": 17
     },
     {
       "id": 18,
       "shot": 6,
-      "at_s": 39.35,
+      "at_s": 38.15,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
@@ -1086,13 +1090,13 @@
       "offset": -0.0,
       "vo": "He said in August that phase one was mostly research.",
       "phrase": "He said in August",
-      "shows": "the solid $725,000 bar tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it, and the dashed outline folds down out of the sky into one dashed second step above it",
+      "shows": "the solid $725,000 bar tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it (the nine months of c-20), and the dashed outline folds down out of the sky into one dashed second step above it, the estimate plate still riding on it as step two's label",
       "sfx": "page",
-      "means": "tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it, and the dashed outline folds down out of the sky into one dashed second step above it",
+      "means": "tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it (the nine months of c-20), and the dashed outline folds down out of the sky into one dashed second step above it, the estimate plate still riding on it as step two's label",
       "rehook": "",
       "draw": {
         "subject": "the solid $725,000 bar",
-        "action": "tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it, and the dashed outline folds down out of the sky into one dashed second step above it",
+        "action": "tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it (the nine months of c-20), and the dashed outline folds down out of the sky into one dashed second step above it, the estimate plate still riding on it as step two's label",
         "emotion": "earnest",
         "annotation": "none"
       },
@@ -1102,17 +1106,17 @@
         "c-21"
       ],
       "choreo": {
-        "primary": "the solid $725,000 bar tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it, and the dashed outline folds down out of the sky into one dashed second step above it",
+        "primary": "the solid $725,000 bar tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it (the nine months of c-20), and the dashed outline folds down out of the sky into one dashed second step above it, the estimate plate still riding on it as step two's label",
         "reaction": "the stack squashes and settles",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "39.350-41.725",
+      "t": "38.150-40.525",
       "key": 18
     },
     {
       "id": 19,
       "shot": 6,
-      "at_s": 41.725,
+      "at_s": 40.525,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
@@ -1122,13 +1126,13 @@
       "offset": 2.375,
       "vo": "He said in August that phase one was mostly research.",
       "phrase": "phase one was mostly",
-      "shows": "the small faced copper scale hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser, a plate reads PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE",
+      "shows": "the small faced copper scale hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser as the estimate plate swaps out, a plate reads PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE",
       "sfx": "thud",
       "means": "phase one \u00b7 research \u00b7 per alaska's news source",
       "rehook": "",
       "draw": {
         "subject": "the small faced copper scale",
-        "action": "hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser",
+        "action": "hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser as the estimate plate swaps out",
         "emotion": "earnest",
         "annotation": "PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE"
       },
@@ -1137,33 +1141,33 @@
         "c-20"
       ],
       "choreo": {
-        "primary": "the small faced copper scale hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser, a plate reads PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE",
+        "primary": "the small faced copper scale hops up onto step one as its chalk edge goes solid with a dust puff, a small chip landing on the step's riser as the estimate plate swaps out, a plate reads PHASE ONE \u00b7 RESEARCH \u00b7 PER ALASKA'S NEWS SOURCE",
         "reaction": "the dust settles on the tread",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "41.725-43.625",
+      "t": "40.525-41.475",
       "key": 19
     },
     {
       "id": 20,
       "shot": 6,
-      "at_s": 43.625,
+      "at_s": 41.475,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 4.275
+        "offset": 3.325
       },
-      "offset": 4.275,
+      "offset": 3.325,
       "vo": "He said in August that phase one was mostly research.",
-      "phrase": "research.",
-      "shows": "the small faced copper scale crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
+      "phrase": "was mostly research.",
+      "shows": "the small faced copper scale crouches at the edge of step one on 'was', gathering itself, then on 'mostly' reaches one beam end up to tap the dashed second step so its dashes flicker, then on 'research' aborts and pulls back onto the solid step and settles, the same reach it made for the missing post",
       "sfx": "boing",
-      "means": "crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
+      "means": "crouches at the edge of step one on 'was', gathering itself, then on 'mostly' reaches one beam end up to tap the dashed second step so its dashes flicker, then on 'research' aborts and pulls back onto the solid step and settles, the same reach it made for the missing post",
       "rehook": "",
       "draw": {
         "subject": "the small faced copper scale",
-        "action": "crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
+        "action": "crouches at the edge of step one on 'was', gathering itself, then on 'mostly' reaches one beam end up to tap the dashed second step so its dashes flicker, then on 'research' aborts and pulls back onto the solid step and settles, the same reach it made for the missing post",
         "emotion": "cautious",
         "annotation": "none"
       },
@@ -1173,33 +1177,33 @@
         "c-21"
       ],
       "choreo": {
-        "primary": "the small faced copper scale crouches at the edge of step one, gathering itself, then reaches one beam end up to tap the dashed second step so its dashes flicker, then aborts and pulls back onto the solid step, the same reach it made for the missing post",
+        "primary": "the small faced copper scale crouches at the edge of step one on 'was', gathering itself, then on 'mostly' reaches one beam end up to tap the dashed second step so its dashes flicker, then on 'research' aborts and pulls back onto the solid step and settles, the same reach it made for the missing post",
         "reaction": "the dashes flicker and hold",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "43.625-44.100",
+      "t": "41.475-43.463",
       "key": 22
     },
     {
       "id": 21,
       "shot": 7,
-      "at_s": 44.1,
+      "at_s": 43.463,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": -0.0
+        "offset": 0.563
       },
-      "offset": -0.0,
-      "vo": "Less diesel is the goal. Research is step one.",
-      "phrase": "Less diesel is the",
-      "shows": "a canvas work-gloved hand on a charcoal sleeve on the match cut from the small scale's beam to the big scale's beam at the same screen height, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam swaying a degree under the glove and never coming level, while the scale's face looks up at the hand and the GOAL tag sways",
+      "offset": 0.563,
+      "vo": "Less diesel is the goal. Step one, research. Step two, an estimate.",
+      "phrase": "diesel is the goal.",
+      "shows": "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an oxblood cuff on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the GOAL tag sways in frame on the Genset bowl's chain, readable through the whole of 'the goal'",
       "sfx": "squeak",
-      "means": "on the match cut from the small scale's beam to the big scale's beam at the same screen height, back in the daylight room under the window onto the alaska range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam swaying a degree under the glove and never coming level, while the scale's face looks up at the hand and the goal tag sways",
+      "means": "on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the alaska range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the goal tag sways in frame on the genset bowl's chain, readable through the whole of 'the goal'",
       "rehook": "",
       "draw": {
-        "subject": "a canvas work-gloved hand on a charcoal sleeve",
-        "action": "on the match cut from the small scale's beam to the big scale's beam at the same screen height, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam swaying a degree under the glove and never coming level, while the scale's face looks up at the hand and the GOAL tag sways",
+        "subject": "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an oxblood cuff",
+        "action": "on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the GOAL tag sways in frame on the Genset bowl's chain, readable through the whole of 'the goal'",
         "emotion": "grateful",
         "annotation": "none"
       },
@@ -1209,33 +1213,33 @@
         "c-17"
       ],
       "choreo": {
-        "primary": "a canvas work-gloved hand on a charcoal sleeve on the match cut from the small scale's beam to the big scale's beam at the same screen height, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam swaying a degree under the glove and never coming level, while the scale's face looks up at the hand and the GOAL tag sways",
+        "primary": "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an oxblood cuff on the match cut from the small scale's beam to the big scale's beam at the same screen height and the same hub point, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam drifting under the glove until the fingers lift and press once to catch it on 'goal', still not level, while the scale's face looks up at the hand and the GOAL tag sways in frame on the Genset bowl's chain, readable through the whole of 'the goal'",
         "reaction": "the bowls swing gently",
         "ambient": "a bright daylight room tone"
       },
-      "t": "44.100-48.500",
+      "t": "43.463-45.713",
       "key": 23
     },
     {
       "id": 22,
       "shot": 7,
-      "at_s": 48.5,
+      "at_s": 45.713,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 4.4
+        "offset": 2.813
       },
-      "offset": 4.4,
-      "vo": "Less diesel is the goal. Research is step one.",
-      "phrase": "one.",
-      "shows": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale to the plate frame, catches on the plate's empty hook and its grommet ticks the brass once, the glove left below frame still on the beam and no hand in the last frame, a plate reads STEP ONE \u00b7 RESEARCH",
-      "sfx": "ring",
+      "offset": 2.813,
+      "vo": "Less diesel is the goal. Step one, research. Step two, an estimate.",
+      "phrase": "Step one, research. Step",
+      "shows": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame, a plate reads STEP ONE \u00b7 RESEARCH",
+      "sfx": "swish",
       "means": "step one \u00b7 research",
       "rehook": "",
       "draw": {
         "subject": "one torn calendar page with a brass grommet",
-        "action": "drifts in as the camera cranes up off the scale to the plate frame, catches on the plate's empty hook and its grommet ticks the brass once, the glove left below frame still on the beam and no hand in the last frame",
+        "action": "drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame",
         "emotion": "hopeful",
         "annotation": "STEP ONE \u00b7 RESEARCH"
       },
@@ -1244,12 +1248,48 @@
         "c-20"
       ],
       "choreo": {
-        "primary": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale to the plate frame, catches on the plate's empty hook and its grommet ticks the brass once, the glove left below frame still on the beam and no hand in the last frame, a plate reads STEP ONE \u00b7 RESEARCH",
-        "reaction": "the page turns once and settles",
+        "primary": "one torn calendar page with a brass grommet drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame, a plate reads STEP ONE \u00b7 RESEARCH",
+        "reaction": "the page turns once on the hook",
         "ambient": "a bright daylight room tone"
       },
-      "t": "48.500-51.050",
+      "t": "45.713-49.088",
       "key": 24
+    },
+    {
+      "id": 23,
+      "shot": 7,
+      "at_s": 49.088,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 6.188
+      },
+      "offset": 6.188,
+      "vo": "Less diesel is the goal. Step one, research. Step two, an estimate.",
+      "phrase": "estimate.",
+      "shows": "the torn page's brass grommet settles against the plate and ticks the brass once as the last word lands, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+      "sfx": "ring",
+      "means": "settles against the plate and ticks the brass once as the last word lands, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+      "rehook": "",
+      "draw": {
+        "subject": "the torn page's brass grommet",
+        "action": "settles against the plate and ticks the brass once as the last word lands, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+        "emotion": "hopeful",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-20",
+        "c-21"
+      ],
+      "choreo": {
+        "primary": "the torn page's brass grommet settles against the plate and ticks the brass once as the last word lands, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
+        "reaction": "the page sways and settles",
+        "ambient": "a bright daylight room tone"
+      },
+      "t": "49.088-51.650",
+      "key": 25
     }
   ]
 }
