@@ -79,6 +79,11 @@ def main():
             if token.endswith((".", "!", "?")):
                 seg_idx += 1
 
+    # "$1" ",000," is one number Whisper split at its comma (12-29); rejoin it before any cue is cut.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from whisper_numbers import merge_split_numbers
+    words = merge_split_numbers(words)
+
     if not words:
         print("FAIL: no words aligned — is the audio silent or non-speech?", file=sys.stderr)
         sys.exit(1)
