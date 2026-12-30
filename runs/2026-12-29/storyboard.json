@@ -180,7 +180,7 @@
   },
   "open_loop": {
     "plant_t": 7.34,
-    "pay_t": 42.458,
+    "pay_t": 41.73,
     "plant_glow_s": 0.5,
     "plant_sfx": "thock",
     "what": "An empty brass hook glints on the wall beside the scale's face, then hangs empty under the plate and gets its own rack-focus beat, so a viewer sees something is still to hang there, and asks what one AI research bet on remote grids actually promises. The scale shows the job, the forecast and the hand show it helps and people decide, the GOAL tag says less diesel with no figure, the dashed bar shows a usable product estimated at around $7 million, the toppled bar shows the funded part is step one, and the button pays it on the plate's hook with STEP ONE \u00b7 MOSTLY RESEARCH. It never pays the bill."
@@ -812,7 +812,7 @@
       "vo": "In August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
       "phrase": "Cordova Electric, won a",
       "shows": "the plate's second row engraves evenly in one line as the cutter's spark drops off the brass and lands on the sill, no glint, the same weight as the first, a plate reads WITH CORDOVA ELECTRIC",
-      "sfx": "rattle",
+      "sfx": "sizzle",
       "means": "with cordova electric",
       "rehook": "",
       "draw": {
@@ -847,7 +847,7 @@
       "vo": "In August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
       "phrase": "seven hundred twenty-five thousand",
       "shows": "the plate's bottom row engraves as the number is spoken and fills with a burnished light sweep across the bevel, the empty brass hook under the plate catching one glint, a plate reads $725,000 PROJECT AWARD \u00b7 PER UAF",
-      "sfx": "ching",
+      "sfx": "clank",
       "means": "$725,000 project award \u00b7 per uaf",
       "rehook": "",
       "draw": {
@@ -866,7 +866,13 @@
         "ambient": "a bright daylight room tone and soft window-shaft air"
       },
       "t": "18.030-21.440",
-      "key": 11
+      "key": 11,
+      "sfx_hits": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ]
     },
     {
       "id": 12,
@@ -987,7 +993,7 @@
       "vo": "But project lead Richard Wies estimated a usable product would need a second phase, around seven million dollars.",
       "phrase": "But project lead Richard",
       "shows": "a solid saffron bar with an ink outline and $725,000 chalked on its face stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim, a chalk-dust halo, the big scale's knit brows and a blank miniature of the GOAL tag on its left chain, as a small chalk key draws itself in the corner, a plate reads $725,000 \u00b7 SOLID = FUNDED \u00b7 DASHED = ESTIMATE",
-      "sfx": "thock",
+      "sfx": "knock",
       "means": "$725,000 \u00b7 solid = funded \u00b7 dashed = estimate",
       "rehook": "",
       "draw": {
@@ -1272,7 +1278,7 @@
       "vo": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
       "phrase": "two has an estimated",
       "shows": "a chalk-dashed ghost page beside the hung page draws itself dash by dash on the wall beside step one on 'two', a page that is not there yet, carrying its own estimate, the scale's face turning up to it, a plate reads STEP TWO \u00b7 ABOUT $7M ESTIMATE \u00b7 PER ALASKA'S NEWS SOURCE",
-      "sfx": "pencil",
+      "sfx": "tap",
       "means": "step two \u00b7 about $7m estimate \u00b7 per alaska's news source",
       "rehook": "",
       "draw": {
@@ -1290,22 +1296,22 @@
         "reaction": "its dashes march once and hold",
         "ambient": "a bright daylight room tone"
       },
-      "t": "40.970-42.458",
+      "t": "40.970-41.730",
       "key": 26
     },
     {
       "id": 24,
       "shot": 7,
-      "at_s": 42.458,
+      "at_s": 41.73,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
-        "fraction": 0.98,
-        "offset": 5.978
+        "fraction": 0.0,
+        "offset": 5.25
       },
-      "offset": 5.978,
+      "offset": 5.25,
       "vo": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
-      "phrase": "Less diesel is the",
+      "phrase": "estimated cost.",
       "shows": "the torn page's brass grommet settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook beside the dashed step two into the fade, the never-level beam and the scale's face in frame below, no hand in the last frame",
       "sfx": "ring",
       "means": "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook beside the dashed step two into the fade, the never-level beam and the scale's face in frame below, no hand in the last frame",
@@ -1326,7 +1332,7 @@
         "reaction": "the page sways and settles",
         "ambient": "a bright daylight room tone"
       },
-      "t": "42.458-44.580",
+      "t": "41.730-44.580",
       "key": 25
     }
   ]

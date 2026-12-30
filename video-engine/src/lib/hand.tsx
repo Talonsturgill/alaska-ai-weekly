@@ -163,9 +163,29 @@ const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1]];
 const dir = (deg: number, len: number): V => [Math.cos(rad(deg)) * len, Math.sin(rad(deg)) * len];
 
 /** a capsule from p along deg for len, width w, two-tone shaded (key face toward the light, up-left) */
+/** glove mode (2026-12-29 panel round 2: the work glove read as a segmented mannequin hand): set by Hand's `glove`
+ *  prop for every digit inside it, so a segment drops its nail and gains canvas seams instead */
+const GloveCtx = React.createContext<string | null>(null);
 const Segment: React.FC<{p: V; deg: number; len: number; w: number; t: Tones; ink: string; inkW: number; nail?: boolean; crease?: boolean}> =
 ({p, deg, len, w, t, ink, inkW, nail = false, crease = true}) => {
   const r = w / 2;
+  const glove = React.useContext(GloveCtx);
+  if (glove) {
+    const sw = Math.max(1.4, inkW * 0.4);
+    return (
+      <g transform={`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)}) rotate(${deg.toFixed(2)})`}>
+        <rect x={-r * 0.6} y={-r} width={len + r * 1.6} height={w} rx={r} fill={t.base} stroke={ink} strokeWidth={inkW} />
+        <rect x={-r * 0.2} y={r * 0.12} width={len + r * 0.8} height={r * 0.76} rx={r * 0.38} fill={t.core} opacity={0.9} />
+        <rect x={r * 0.1} y={-r * 0.66} width={len * 0.8} height={r * 0.34} rx={r * 0.17} fill={t.key} opacity={0.75} />
+        {/* the side seam running the digit, stitched, and the fingertip's sewn cap */}
+        <path d={`M ${-r * 0.4} ${r * 0.05} L ${len + r * 0.4} ${r * 0.05}`} stroke={glove} strokeWidth={sw} strokeDasharray="4 3" opacity={0.9} />
+        {nail && <path d={`M ${len + r * 0.25} ${-r * 0.85} Q ${len + r * 0.75} 0 ${len + r * 0.25} ${r * 0.85}`} stroke={t.shade} strokeWidth={sw * 1.4} fill="none" strokeLinecap="round" />}
+        {/* a soft fold over the knuckle */}
+        <path d={`M ${-r * 0.05} ${-r * 0.7} q ${-r * 0.3} ${r * 0.5} 0 ${r * 1.0}`} stroke={t.shade} strokeWidth={sw * 1.3} fill="none" strokeLinecap="round" opacity={0.8} />
+        <path d={`M ${r * 0.3} ${-r * 0.6} q ${-r * 0.25} ${r * 0.4} 0 ${r * 0.8}`} stroke={t.shade} strokeWidth={sw} fill="none" strokeLinecap="round" opacity={0.55} />
+      </g>
+    );
+  }
   return (
     <g transform={`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)}) rotate(${deg.toFixed(2)})`}>
       <rect x={-r * 0.6} y={-r} width={len + r * 1.6} height={w} rx={r} fill={t.base} stroke={ink} strokeWidth={inkW} />
@@ -218,6 +238,10 @@ export interface HandProps {
   knit?: boolean;
   /** 2026-12-28 (thumb grip): two fold creases across the sleeve and a lit rim along its upper edge, off by default */
   fold?: boolean;
+  /** 2026-12-29: a canvas work glove instead of a bare hand. No nails, a stitched seam down every digit, knuckle folds,
+   *  a stitched seam across the back of the hand and the cuff hem, and a contact shadow where the cuff overlaps the
+   *  glove. The value is the stitch colour; off by default, so shipped films render unchanged. */
+  glove?: string;
   /** the rim colour the fold option paints along the sleeve's lit edge */
   rimColor?: string;
   children?: React.ReactNode;
@@ -360,11 +384,25 @@ const TripodHand: React.FC<{f: number; x: number; y: number; s: number; rot: num
 };
 
 
-export const Hand: React.FC<HandProps> = ({
+export const Hand: React.FC<HandProps> = (props) => (
+  <GloveCtx.Provider value={props.glove ?? null}><HandBody {...props} /></GloveCtx.Provider>
+);
+
+/** the stitched seam across the back of a gloved hand and its hem at the wrist (main and pinch grips) */
+const GloveBack: React.FC<{c: string; tb: V}> = ({c, tb}) => (
+  <g fill="none" strokeLinecap="round">
+    <path d={`M ${WRIST[0] + 18} ${WRIST[1] + 32} C ${WRIST[0] + 26} -150 ${KNUCKLES[2][0] - 2} -132 ${KNUCKLES[2][0] + 2} ${KNUCKLES[2][1] - 8}`} stroke={c} strokeWidth={1.8} strokeDasharray="5 4" opacity={0.9} />
+    <path d={`M ${tb[0] + 2} ${tb[1] + 6} Q ${WRIST[0] + 10} ${WRIST[1] + 14} ${WRIST[0] + 40} ${WRIST[1] + 22}`} stroke={c} strokeWidth={1.8} strokeDasharray="5 4" opacity={0.9} />
+    {KNUCKLES.slice(0, 3).map((k, i) => <path key={i} d={`M ${k[0] - 2} ${k[1] - 6} q 6 ${8 + i} 0 ${14 + i}`} stroke="#000" strokeWidth={2.2} opacity={0.22} />)}
+  </g>
+);
+
+const HandBody: React.FC<HandProps> = ({
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, grip = 'tool', curl, press = 0,
   gain = 1, seed = 0, skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300,
   side = 1, shadow = true, children, write = 0, detent = 0, knit = false, fold = false, rimColor = '#C9D2D6',
 }) => {
+  const glove = React.useContext(GloveCtx);
   if (grip === 'tripod') {
     return <TripodHand f={f} x={x} y={y} s={s} rot={angle} write={write} armLen={arm} skin={skin} sleeve={sleeve} cuff={cuff || sleeve} seed={seed}>{children}</TripodHand>;
   }
@@ -476,6 +514,7 @@ export const Hand: React.FC<HandProps> = ({
                 <path key={`c${w}`} d={`M ${q(at(3), w)} L ${q(at(cuffLen - 3), w)}`} stroke={tCuff.shade} strokeWidth={2.6} opacity={0.7} />
               ))}
               <path d={`M ${q([C0[0] + ax * 6, C0[1] + ay * 6], -34)} L ${q([C0[0] + ax * 6, C0[1] + ay * 6], 34)}`} stroke={tCuff.key} strokeWidth={5} opacity={0.8} />
+              {glove && <path d={`M ${q([W0[0] - ax * 6, W0[1] - ay * 6], -28)} L ${q([W0[0] - ax * 6, W0[1] - ay * 6], 28)}`} stroke="#000" strokeWidth={12} opacity={0.2} strokeLinecap="round" />}
             </g>
           );
         })()}
@@ -520,6 +559,7 @@ export const Hand: React.FC<HandProps> = ({
                   <path d={`M ${WRIST[0] + 30} ${WRIST[1] + 28} C ${WRIST[0] + 38} -140 ${WRIST[0] + 34} -104 ${KNUCKLES[3][0] + 8} -84`} stroke={tk.core} strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.85} />
                   <path d={`M ${tb[0] + 6} ${tb[1] - 4} C ${WRIST[0] + 4} ${WRIST[1] + 4} ${WRIST[0] + 22} ${WRIST[1] + 8} ${WRIST[0] + 28} ${WRIST[1] + 30}`} stroke={tk.key} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.9} />
                   {KNUCKLES.map((k, i) => <path key={`t${i}`} d={`M ${WRIST[0] + 10 + i * 4} ${WRIST[1] + 18 + i * 2} L ${k[0] + 4} ${k[1] - 4}`} stroke={tk.core} strokeWidth={2.5} opacity={0.55} fill="none" />)}
+                  {glove && <GloveBack c={glove} tb={tb} />}
                 </g>
                 {digit(tuck(3))}
                 {digit(tuck(2))}
@@ -548,6 +588,7 @@ export const Hand: React.FC<HandProps> = ({
               <path d={`M ${tb[0] + 6} ${tb[1] - 4} C ${WRIST[0] + 4} ${WRIST[1] + 4} ${WRIST[0] + 22} ${WRIST[1] + 8} ${WRIST[0] + 28} ${WRIST[1] + 30}`} stroke={tk.key} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.9} />
               {/* tendons and the knuckle ridge */}
               {KNUCKLES.map((k, i) => <path key={`t${i}`} d={`M ${WRIST[0] + 10 + i * 4} ${WRIST[1] + 18 + i * 2} L ${k[0] + 4} ${k[1] - 4}`} stroke={tk.core} strokeWidth={2.5} opacity={0.55} fill="none" />)}
+                  {glove && <GloveBack c={glove} tb={tb} />}
             </g>
             {/* thumb, two segments over the grip */}
             <Segment p={tb} deg={ta1} len={30} w={24} t={tk} ink={ink} inkW={inkW} crease={false} />
@@ -581,6 +622,7 @@ const PalmHand: React.FC<Omit<HandProps, 'grip' | 'write' | 'detent' | 'children
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, curl, press = 0, gain = 1, seed = 0,
   skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300, side = 1, shadow = true, fold = false, rimColor = '#C9D2D6',
 }) => {
+  const glove = React.useContext(GloveCtx);
   const act = handAction(f, cues, fps, strength * 0.6);
   const hold = handHold(f, seed, act.phase >= 0 && act.phase <= 1 ? gain * 0.3 : gain, fps);
   const pr = clamp01(act.press + press);
@@ -636,6 +678,13 @@ const PalmHand: React.FC<Omit<HandProps, 'grip' | 'write' | 'detent' | 'children
           <path d={palmD} fill={tk.base} stroke={ink} strokeWidth={inkW + 1} strokeLinejoin="round" />
           <path d="M -40 -66 C 0 -74 50 -72 78 -62" stroke={tk.key} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.85} />
           <path d="M -40 -12 C 0 -6 50 -6 84 -14" stroke={tk.core} strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.8} />
+          {glove && (
+            <g fill="none" strokeLinecap="round">
+              <path d="M -34 -42 C 4 -50 46 -48 78 -40" stroke={glove} strokeWidth={1.8} strokeDasharray="5 4" opacity={0.9} />
+              <path d="M 70 -66 C 76 -50 78 -30 76 -14" stroke={glove} strokeWidth={1.8} strokeDasharray="5 4" opacity={0.9} />
+              <path d="M 84 -70 C 92 -48 94 -28 90 -8" stroke="#000" strokeWidth={10} opacity={0.18} />
+            </g>
+          )}
           {[-34, -18, -2].map((yy, i) => <path key={i} d={`M -44 ${yy - 30} q 8 4 16 0`} stroke={tk.shade} strokeWidth={2.5} fill="none" opacity={0.7} />)}
           <g>
             <Segment p={[4, -12]} deg={168} len={40} w={24} t={tk} ink={ink} inkW={inkW} crease={false} />

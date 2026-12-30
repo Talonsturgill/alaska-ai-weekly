@@ -932,7 +932,9 @@ def main():
             "recast": [{"beat": r["id"], "board_name": r["name"], "asked": r["asked"], "played": r["played"],
                         "why": r["why"]} for r in RECASTS],
             "events": [{"t": t, "kind": k, "class": c, "pan": p, "label": EVENT_LABELS[i],
-                        **event_timing(i, t)}
+                        **event_timing(i, t),
+                        **({"hits_s": [round(t + float(h), 3) for h in _board["beats"][i]["sfx_hits"]]}
+                           if _board["beats"][i].get("sfx_hits") else {})}
                        for i, (t, k, c, p) in enumerate(EVENTS)],
             "ambience": {
                 "note": "continuous layers under the whole film, faded in over 1.8 s and out over 2.6 s",
@@ -1084,10 +1086,22 @@ def main():
         if kind in SUSTAINED:
             chain += ["highpass=f=100", "equalizer=f=3000:t=q:w=1:g=-2.5"]
         chain += [f"volume={10 ** (gain_db / 20):.4f}",
-                  f"pan=stereo|c0={gl:.3f}*c0|c1={gr:.3f}*c1",
-                  f"adelay={ms}|{ms}"]
+                  f"pan=stereo|c0={gl:.3f}*c0|c1={gr:.3f}*c1"]
         lbl = f"s{i}"
-        fc.append(",".join(chain) + f"[{lbl}]")
+        # REPEAT STRIKES ON ONE BEAT (2026-12-29 panel round 2, flow-critic: the S3 figure is struck in
+        # five punches and only the first made a sound). A board beat may carry `sfx_hits`, extra onsets
+        # in seconds after its own, and its take plays again at each, 2.5 dB softer per hit. The beat is
+        # still ONE event, so the kind counts, family walk and schedule gates read exactly what they did.
+        hits = [float(h) for h in (_board["beats"][i].get("sfx_hits") or []) if float(h) > 0]
+        if hits:
+            n = len(hits) + 1
+            fc.append(",".join(chain) + f",asplit={n}" + "".join(f"[{lbl}h{k}]" for k in range(n)))
+            for k, off in enumerate([0.0] + hits):
+                hms = ms + int(off * 1000)
+                fc.append(f"[{lbl}h{k}]volume={10 ** (-2.5 * k / 20):.4f},adelay={hms}|{hms}[{lbl}d{k}]")
+            fc.append("".join(f"[{lbl}d{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0:duration=longest[{lbl}]")
+        else:
+            fc.append(",".join(chain) + f",adelay={ms}|{ms}[{lbl}]")
         sfx_labels.append(f"[{lbl}]")
 
     # WIND for the north block: brown noise, lowpassed to a distant hiss, gusting on a
@@ -1250,7 +1264,9 @@ def main():
     json.dump({"events": [
                    {"t": t, "kind": k, "class": c, "pan": p,
                     "take": os.path.basename(takes[i]), "family": FAMILY[k],
-                    "label": EVENT_LABELS[i], **event_timing(i, t)}
+                    "label": EVENT_LABELS[i], **event_timing(i, t),
+                    **({"hits_s": [round(t + float(h), 3) for h in _board["beats"][i]["sfx_hits"]]}
+                       if _board["beats"][i].get("sfx_hits") else {})}
                    for i, (t, k, c, p) in enumerate(EVENTS)],
                # quality_gate measures a centered analysis window, so record the center of the
                # performed dip rather than its filtergraph start time.

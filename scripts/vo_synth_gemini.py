@@ -331,6 +331,19 @@ def _align_wholefile(wav24, lines):
     for s in segs:
         for w in (s.words or []):
             heard.append({"w": w.word.strip(), "s": float(w.start), "e": float(w.end)})
+    # REJOIN A NUMBER WHISPER SPLIT AT ITS THOUSANDS COMMA (2026-12-29 panel round 2). Whisper
+    # small wrote "$1,000," as "$1" (4.12 to 4.52 s) and ",000," (4.52 to 5.60 s). The normalizer
+    # read the first as "1 dollars" and the second as a bare "000" that matched nothing, so the
+    # spoken "thousand dollars," was pinned to the 0.2 s of "$1" and the real 1.1 s of speech
+    # after it read as a silent gap (two judges then measured the voice there as a music swell).
+    # A token that opens with a comma and digits continues the number before it.
+    merged = []
+    for x in heard:
+        if merged and re.match(r"^,\d", x["w"]) and re.search(r"\d$", merged[-1]["w"]):
+            merged[-1] = {"w": merged[-1]["w"] + x["w"], "s": merged[-1]["s"], "e": x["e"]}
+        else:
+            merged.append(x)
+    heard = merged
     intended = []            # (line_idx, token)
     for i, ln in enumerate(lines):
         for tok in ln.split():

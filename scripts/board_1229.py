@@ -48,6 +48,7 @@ HAND = "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an 
 # Gate 0F round 2 (runner 11): line 5 'In August he called phase one mostly research.' (crouch, key 22, now on 'one'),
 # line 6 'Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.' (ring, key 25, on 'estimated',
 # the second last word, so the b22 to b23 gap stays under 5.0 s). Plates say MOSTLY RESEARCH so the screen keeps c-20's hedge. 109 words.
+# Panel round 2 (runner 19): key 25 back on 'estimated' (the ring lands on the word it rhymes with; the 35 s loop floor binds only at 75 s or more), b11 a metal clank per punch (sfx_hits) so the grommet is the film's one bell, b10 a cutter sizzle, b15 a wooden knock, key 26 a chalk tap.
 # Phase 5 synth (105 w, 42.6 s, runner 13): key 9 (hook rack focus) re-anchored University to Alaska to break a 4-gap metronome run, and key 25 (ring, loop pay) moved to fraction 0.98 of line 6 (the close of cost., about 42.46 s) so the open loop spans 35 s or more (plant 7.34 s).
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
@@ -78,10 +79,10 @@ B = [
  (9, 2, W("Alaska"), "tock", "the empty brass hook under the plate",
   "takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
   "steady", "", "the hook rocks to rest", ""),
- (10, 2, W("Cordova"), "rattle", "the plate's second row",
+ (10, 2, W("Cordova"), "sizzle", "the plate's second row",
   "engraves evenly in one line as the cutter's spark drops off the brass and lands on the sill, no glint, the same weight as the first",
   "plain", "WITH CORDOVA ELECTRIC", "a spark fades off the cutter", ""),
- (11, 2, W("seven"), "ching", "the plate's bottom row",
+ (11, 2, W("seven"), "clank", "the plate's bottom row",
   "engraves as the number is spoken and fills with a burnished light sweep across the bevel, the empty brass hook under the plate catching one glint",
   "proud", "$725,000 PROJECT AWARD · PER UAF", "the sweep flares off the bevel and the hook glints", ""),
  (12, 3, 0.0, "swoosh", "a magenta ForecastTrace",
@@ -93,7 +94,7 @@ B = [
  (14, 3, W("and"), "rattle", "a cream HangTag with a dashed border",
   "swings onto the Genset bowl's chain as the hand leaves with its tag (PEOPLE DECIDE leaving frame in the glove), the only text on the Genset bowl, the soot plume unchanged",
   "hopeful", "GOAL · LESS DIESEL · PER UAF", "the tag rocks on the chain", ""),
- (15, 4, 0.0, "thock", "a solid saffron bar with an ink outline and $725,000 chalked on its face",
+ (15, 4, 0.0, "knock", "a solid saffron bar with an ink outline and $725,000 chalked on its face",
   "stands lit on a terracotta chalkboard on the hard cut, the small faced scale at its foot with a cream rim, a chalk-dust halo, the big scale's knit brows and a blank miniature of the GOAL tag on its left chain, as a small chalk key draws itself in the corner",
   "steady", "$725,000 · SOLID = FUNDED · DASHED = ESTIMATE", "chalk dust drifts off the key", ""),
  (16, 4, W("usable"), "scrape", "a chalk-dashed bar outline",
@@ -118,10 +119,10 @@ B = [
  (24, 6, W("Step"), "swish", "one torn calendar page with a brass grommet",
   "drifts in as the camera cranes up off the scale and stops under the plate (its $725,000 row and the hook), and catches on the plate's empty hook on 'one', the never-level beam and the scale's face still in frame below it, the Cordova row above the top edge",
   "hopeful", "STEP ONE · MOSTLY RESEARCH · PER ALASKA'S NEWS SOURCE · AUGUST", "the page turns once on the hook", ""),
- (26, 6, W("two"), "pencil", "a chalk-dashed ghost page beside the hung page",
+ (26, 6, W("two"), "tap", "a chalk-dashed ghost page beside the hung page",
   "draws itself dash by dash on the wall beside step one on 'two', a page that is not there yet, carrying its own estimate, the scale's face turning up to it",
   "hopeful", "STEP TWO · ABOUT $7M ESTIMATE · PER ALASKA'S NEWS SOURCE", "its dashes march once and hold", ""),
- (25, 6, 0.98, "ring", "the torn page's brass grommet",
+ (25, 6, W("estimated"), "ring", "the torn page's brass grommet",
   "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook beside the dashed step two into the fade, the never-level beam and the scale's face in frame below, no hand in the last frame",
   "hopeful", "", "the page sways and settles", ""),
 ]
@@ -169,6 +170,7 @@ HERO = {
  6: ("toppled bar step one + TearCalendar pages + dashed step two + small faced scale", "primary step one and the scale's reach 60%, secondary the phase chip and the pages 25%, tertiary the dashed steps 15%"),
  7: ("faced copper ScalePans + gloved palm + BrassPlate + torn page on the hook + dashed ghost page", "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"),
 }
+HITS = {11: [0.1, 0.2, 0.3, 0.4]}
 PARTS = {1: 36, 2: 64, 3: 36, 4: 56, 5: 40, 6: 46, 7: 52}
 KICKS = (2, 17)
 CAMERA = {1: "dollyThrough:a slow push on the total line as it locks",
@@ -269,6 +271,12 @@ def main():
     lb["t"] = f"{lb['at_s']:.3f}-{total:.3f}"
     ls["t"] = f"{ls['start_s']:.3f}-{total:.3f}"
     ids = board.pop("_ids")
+    # panel round 2 (flow-critic): the $725,000 figure is struck in five punches ($725, then , 0 0 0 three
+    # frames apart), each with its own metal strike; dispatch_mix plays the beat's take again at each offset
+    for key, offs in HITS.items():
+        for bt in board["beats"]:
+            if bt["id"] == ids.get(key):
+                bt["sfx_hits"] = offs
     (ROOT / "video-engine" / "src" / "Ep1229Ids.ts").write_text(
         "// GENERATED by scripts/board_1229.py. Authoring beat key -> storyboard beat id (time order).\nexport const IDS: Record<number, number> = "
         + json.dumps({str(k): v for k, v in sorted(ids.items())}) + ";\n")

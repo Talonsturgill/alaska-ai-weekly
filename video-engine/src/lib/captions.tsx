@@ -29,7 +29,7 @@ export const CaptionBar: React.FC<{
   const y0 = rows.length === 1 ? 1420 : rows.length === 2 ? 1390 : rows.length === 3 ? 1378 : 1366;
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
-      <rect x={68} y={1336} width={944} height={136} rx={16} fill={bar} stroke={edge ?? ink} strokeWidth={3} opacity={opacity} data-band="ok" />
+      <rect x={68} y={1336} width={944} height={136} rx={16} fill={bar} stroke={edge ?? ink} strokeWidth={3} opacity={opacity} data-band="ok" data-caption="card" />
       {rows.map((s, i) => (
         <text key={i} x={540} y={y0 + i * step} textAnchor="middle" fontFamily={font} fontWeight={700} fontSize={fs} fill={ink} data-band="ok">{s}</text>
       ))}

@@ -165,7 +165,10 @@ function measureLabels() {
           if (!(e instanceof SVGElement) || t.contains(e) || (mine && mine.contains(e))) continue;
           const tag = e.tagName.toLowerCase();
           if (tag === 'svg' || tag === 'g' || tag === 'defs' || tag === 'clippath') continue;
-          if (isCaption(e)) continue;               // caption_band_check owns the caption band
+          // caption_band_check owns the caption band, EXCEPT the caption card itself: a label the card sits on is type
+          // under type (2026-12-29 panel round 2 hard blocker: the S7 GOAL tag's text read through the card for 4 s while
+          // every source gate passed, because the tag's position is computed and caption_band_check reads literals)
+          if (isCaption(e) && !e.hasAttribute('data-caption')) continue;
           const er = e.getBoundingClientRect();
           if (er.width * er.height > 0.5 * FA) continue;     // full-frame grade, sky or wipe
           if (er.width < 10 && er.height < 10) continue;     // a flake or a spark passing over
