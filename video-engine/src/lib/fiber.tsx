@@ -313,6 +313,10 @@ export interface ScaleExt {
   rim?: string;
   ink?: string;
   shadow?: boolean;
+  /** -1..1 three-quarter cheat: >0 draws the LEFT pan nearer (larger, longer chain) and the right one farther */
+  persp?: number;
+  /** bowl width at s 1 (default 300), for a small scale with a short arm */
+  bowlW?: number;
 }
 
 export const SCALE_METAL = {
@@ -445,7 +449,7 @@ const Chain: React.FC<{x1: number; y1: number; x2: number; y2: number; link: num
 
 const ArchedScale: React.FC<{x: number; y: number; s?: number; tilt: number; f: number; left?: React.ReactNode; right?: React.ReactNode; labels?: [string, string]} & ScaleExt> = ({
   x, y, s = 1, tilt, f, left, right, metal = 'copper', chain = ARCHED.chain, arm = ARCHED.arm, face, reach = 0, reachSide = 1,
-  cues = [], toward, gain = 1, seed = 0, onBeam, halo, rim = '#FFF3D6', ink = '#241A17', shadow = true,
+  cues = [], toward, gain = 1, seed = 0, onBeam, halo, rim = '#FFF3D6', ink = '#241A17', shadow = true, persp = 0, bowlW = ARCHED.bowlW,
 }) => {
   const m = SCALE_METAL[metal];
   const act = objectAct(f, cues, {toward, seed, gain});
@@ -463,8 +467,10 @@ const ArchedScale: React.FC<{x: number; y: number; s?: number; tilt: number; f: 
   const lean = act.lean * 0.5;
   const pan = (P: {x: number; y: number}, kids: React.ReactNode, k: number) => {
     const sw = (swing(k) * Math.PI) / 180;
-    const bx = P.x + Math.sin(sw) * chain, by = P.y + Math.cos(sw) * chain;
-    const W = ARCHED.bowlW, D = ARCHED.bowlD, ry = 26;
+    const ps = 1 + persp * (k ? -0.16 : 0.16);
+    const ch = chain * (1 + persp * (k ? -0.1 : 0.1));
+    const bx = P.x + Math.sin(sw) * ch, by = P.y + Math.cos(sw) * ch;
+    const W = bowlW * ps, D = ARCHED.bowlD * ps * (bowlW / ARCHED.bowlW) ** 0.5, ry = 26 * ps;
     return (
       <g key={k}>
         <Chain x1={P.x} y1={P.y} x2={bx - W * 0.46} y2={by} link={13} ink={ink} m={m} />
@@ -472,7 +478,7 @@ const ArchedScale: React.FC<{x: number; y: number; s?: number; tilt: number; f: 
         <g transform={`translate(${bx} ${by})`}>
           {/* the bowl's far rim and its dark inside, then the load, then the near wall over the load's foot */}
           <ellipse cx={0} cy={0} rx={W / 2} ry={ry} fill={m.deep} stroke={ink} strokeWidth={6} />
-          <g transform="translate(0 10)">{kids}</g>
+          <g transform={`translate(0 10) scale(${ps})`}>{kids}</g>
           <path d={`M${-W / 2},0 C${-W / 2},${D * 0.9} ${-W * 0.22},${D} 0,${D} C${W * 0.22},${D} ${W / 2},${D * 0.9} ${W / 2},0 A${W / 2},${ry} 0 0 1 ${-W / 2},0 Z`}
             fill={`url(#${id}bowl)`} stroke={ink} strokeWidth={7} strokeLinejoin="round" />
           <path d={`M${-W * 0.4},${ry * 0.9} C${-W * 0.38},${D * 0.6} ${-W * 0.2},${D * 0.82} ${-W * 0.02},${D * 0.86}`} fill="none" stroke={m.hi} strokeWidth={7} strokeLinecap="round" opacity={0.75} />

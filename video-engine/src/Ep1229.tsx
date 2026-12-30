@@ -6,23 +6,29 @@ import {EndCredits} from './lib/EndCredits';
 import {assertCropSafe} from './lib/cropsafe';
 import {CaptionBar} from './lib/captions';
 import {MONO, monoW, HangTag} from './lib/prospect';
-import {ScalePans} from './lib/fiber';
-import {BrassPlate} from './lib/bench';
+import {ScalePans, archedGeom} from './lib/fiber';
 import {CorkBoard, PushPin} from './lib/groundstop';
 import {Sheet} from './lib/paper';
 import {Genset} from './lib/chalkline';
 import {Staircase} from './lib/canary';
+import {ForecastTrace} from './lib/forecast';
+import {Hand} from './lib/hand';
+import {BrassWeight} from './lib/nib';
+import {HeldTravel} from './lib/heldidle';
+import {ContactShadow} from './lib/lighting';
 import {IDS} from './Ep1229Ids';
 
-// Nothing To Lean On, 2026-12-29. Phase 5 step 3a ROUGH CUT: every shot blocked from the shelf at the board's real
-// beat times (105 w take 3, 42.6 s), zero polish. Worlds: oxblood bill wall (S1), saffron chart room (S2, S3, S4, S7),
-// terracotta chalkboard (S5, S6). The bespoke faced copper scale, the ForecastTrace and the Hand come in step 4.
+// Nothing To Lean On, 2026-12-29. Phase 5 step 4, scene pass 1 (breadth-first, every shot to the board and the art
+// direction). Worlds: oxblood bill wall (S1), saffron chart room (S2, S3, S4, S7), terracotta chalkboard (S5, S6).
+// Hero: lib ScalePans build 'arched', copper, faced. Accent: forecast magenta. Keys are authoring keys (Ep1229Ids).
 const W = 1080, H = 1920;
 const CAPTION_TOP = 1336;
 const CAP_GUARD = CAPTION_TOP - 36;
 const C = {
-  saffron: '#F4C24F', lamp: '#FBE7A8', ochre: '#C08F4E', copper: '#C46A35', iron: '#3A3236', terra: '#8E3B27',
-  chalk: '#F3EEE2', oxblood: '#4E1A22', ink: '#241A17', mag: '#F27AAA', magD: '#D93A7E', manila: '#E8D3A2', cream: '#F6EEDC',
+  saffron: '#F4C24F', saffronD: '#D9A436', lamp: '#FBE7A8', ochre: '#C08F4E', ochreD: '#9C6E36', copper: '#C46A35', copperD: '#8A4422',
+  iron: '#3A3236', terra: '#8E3B27', terraD: '#6C2B1B', terraL: '#B5573A', chalk: '#F3EEE2', oxblood: '#4E1A22', oxbloodD: '#33101A',
+  ink: '#241A17', umber: '#3B2318', mag: '#F27AAA', magD: '#D93A7E', manila: '#E8D3A2', manilaD: '#C9AE74', cream: '#FBEFD0',
+  rim: '#FFF3D6', cork: '#A97C50', slate: '#5B5560', glove: '#CDAE7A', brass: '#B8963A', brassL: '#E8CC7A', brassD: '#6F5A1E',
 };
 const INK = C.ink;
 
@@ -30,6 +36,12 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const EZ = Easing.bezier(0.2, 1.16, 0.3, 1);
 const ease = (f: number, a: number, d = 18) => interpolate(f, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EZ});
 const easeIO = (f: number, a: number, d = 24) => interpolate(f, [a, a + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+/** a damped spring that starts at 1 on frame a and rings down to 0 */
+const ring = (f: number, a: number, tau = 12, hz = 3) => (f < a ? 0 : Math.exp(-(f - a) / tau) * Math.cos((f - a) / hz));
+const hash = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
 
 type SP = {f: number; from: number; dur: number; b: (id: number) => number; kicks: number[]; bt: (id: number) => number; acc: number; end?: number};
 type SceneProps = {p: SP};
@@ -39,151 +51,547 @@ const SVG: React.FC<{children: React.ReactNode}> = ({children}) => (
 );
 
 /** THE PLATE, sized to its string by arithmetic. */
-const Plate: React.FC<{lines: string[]; x?: number; y: number; size?: number; p?: number; tone?: 'ink' | 'cream'}> =
-({lines, x = 540, y, size = 34, p = 1, tone = 'cream'}) => {
-  const w = Math.min(1020, Math.max(...lines.map((l) => monoW(l, size))) + 56);
-  const h = lines.length * (size + 16) + 14;
+const Plate: React.FC<{lines: string[]; x?: number; y: number; size?: number; p?: number; tone?: 'ink' | 'cream'; sizes?: number[]}> =
+({lines, x = 540, y, size = 34, p = 1, tone = 'cream', sizes}) => {
+  const sz = (i: number) => sizes?.[i] ?? size;
+  const w = Math.min(1020, Math.max(...lines.map((l, i) => monoW(l, sz(i)))) + 56);
+  const h = lines.reduce((a, _, i) => a + sz(i) + 16, 0) + 14;
   const yy = Math.min(y, CAP_GUARD - h / 2);
   assertCropSafe(lines.join(' '), yy - h / 2, yy + h / 2);
   const k = clamp01(p);
   if (k <= 0.01) return null;
   const bg = tone === 'cream' ? C.cream : INK, fg = tone === 'cream' ? INK : C.cream;
+  let acc = -h / 2 + 7;
   return (
     <g opacity={Math.min(1, k * 1.7)} transform={`translate(${x} ${yy}) scale(${0.88 + 0.12 * Math.min(1, k * 1.15)})`}>
-      <rect x={-w / 2 + 6} y={-h / 2 + 8} width={w} height={h} rx={6} fill="#000" opacity={0.3} />
-      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={6} fill={bg} stroke={fg} strokeWidth={1.5} />
-      {lines.map((l, i) => (
-        <text key={i} x={0} y={-h / 2 + 7 + (size + 16) * (i + 0.5) + size * 0.36} textAnchor="middle" fontFamily={MONO} fontWeight={800}
-          fontSize={size} letterSpacing={1.5} fill={fg}>{l}</text>
-      ))}
+      <rect x={-w / 2 + 6} y={-h / 2 + 8} width={w} height={h} rx={6} fill={C.umber} opacity={0.35} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={6} fill={bg} stroke={fg === INK ? INK : C.rim} strokeWidth={2} />
+      {lines.map((l, i) => {
+        const row = sz(i) + 16;
+        const ty = acc + row / 2 + sz(i) * 0.36;
+        acc += row;
+        return (
+          <text key={i} x={0} y={ty} textAnchor="middle" fontFamily={MONO} fontWeight={800}
+            fontSize={sz(i)} letterSpacing={1.5} fill={fg}>{l}</text>
+        );
+      })}
     </g>
   );
 };
 
-const Wall: React.FC<{fill: string; floor?: string; floorY?: number}> = ({fill, floor, floorY = 1180}) => (
+/** drifting window-shaft dust motes, the world's own idle (never still) */
+const Motes: React.FC<{f: number; n?: number; x0?: number; y0?: number; w?: number; h?: number; color?: string; seed?: number}> =
+({f, n = 26, x0 = 0, y0 = 300, w = 900, h = 900, color = C.rim, seed = 1}) => (
   <g>
-    <rect data-band="ok" x={0} y={0} width={W} height={H} fill={fill} />
-    {floor && <rect data-band="ok" x={0} y={floorY} width={W} height={H - floorY} fill={floor} />}
+    {Array.from({length: n}).map((_, i) => {
+      const u = hash(i + seed * 50), v = hash(i * 3.1 + seed);
+      const x = x0 + ((u * w + f * (0.6 + v * 0.8)) % w);
+      const y = y0 + ((v * h + Math.sin(f / 40 + i) * 30 - f * 0.25 * (0.5 + u)) % h + h) % h;
+      return <circle key={i} cx={x} cy={y} r={1.6 + 2.4 * hash(i + 9)} fill={color} opacity={0.25 + 0.45 * (0.5 + 0.5 * Math.sin(f / 11 + i))} />;
+    })}
   </g>
 );
+
+// ================================================================== world B, the chart room
+/** the window onto the Alaska Range: pale saffron haze, cream snow with umber rock, terracotta-umber spruce */
+const RangeWindow: React.FC<{x: number; y: number; w: number; h: number; f: number}> = ({x, y, w, h, f}) => {
+  const id = `win${x}${y}`;
+  const peaks = [[0, 0.62], [0.12, 0.38], [0.22, 0.5], [0.36, 0.2], [0.5, 0.44], [0.62, 0.3], [0.76, 0.52], [0.9, 0.34], [1, 0.5]];
+  const ridge = peaks.map(([u, v], i) => `${i ? 'L' : 'M'}${(u * w).toFixed(1)},${(v * h).toFixed(1)}`).join(' ') + ` L${w},${h} L0,${h} Z`;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <clipPath id={id}><rect x={0} y={0} width={w} height={h} /></clipPath>
+      <rect x={-18} y={-18} width={w + 36} height={h + 36} rx={6} fill={C.ochreD} stroke={INK} strokeWidth={6} />
+      <g clipPath={`url(#${id})`}>
+        <rect x={0} y={0} width={w} height={h} fill={C.lamp} />
+        <ellipse cx={w * 0.8 + Math.sin(f / 90) * 8} cy={h * 0.18} rx={w * 0.22} ry={h * 0.06} fill={C.rim} opacity={0.7} />
+        <path d={ridge} fill={C.rim} stroke={INK} strokeWidth={3} />
+        {peaks.slice(1, -1).map(([u, v], i) => (
+          <path key={i} d={`M${u * w},${v * h} l${w * 0.05},${h * 0.18} l${-w * 0.03},${h * 0.04} Z`} fill="#6C4A30" opacity={0.8} />
+        ))}
+        {Array.from({length: 14}).map((_, i) => {
+          const sx = (i / 13) * w + (hash(i) - 0.5) * 14, sh = h * (0.18 + 0.12 * hash(i + 4));
+          return <path key={i} d={`M${sx},${h - sh} l${-12},${sh} l24,0 Z`} fill={C.terraD} stroke={INK} strokeWidth={1.5} />;
+        })}
+      </g>
+      <path d={`M${w / 2},0 V${h} M0,${h / 2} H${w}`} stroke={C.ochreD} strokeWidth={10} />
+      <path d={`M${w / 2},0 V${h} M0,${h / 2} H${w}`} stroke={INK} strokeWidth={2} />
+      <rect x={-30} y={h + 14} width={w + 60} height={20} rx={4} fill={C.ochre} stroke={INK} strokeWidth={5} />
+    </g>
+  );
+};
+
+/** saffron wall with the window, a warm shaft of light down-right, plank floor or the island, a near sill */
+const ChartRoom: React.FC<{f: number; win: [number, number, number, number]; floorY?: number; island?: {cx: number; cy: number; rx: number}; sill?: boolean; motes?: boolean}> =
+({f, win, floorY = 1150, island, sill = true, motes = true}) => {
+  const [wx, wy, ww, wh] = win;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="crWall" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor={C.lamp} /><stop offset="0.35" stopColor={C.saffron} /><stop offset="1" stopColor={C.saffronD} />
+        </linearGradient>
+        <linearGradient id="crHaze" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor={C.saffronD} /><stop offset="1" stopColor="#B98A2C" />
+        </linearGradient>
+      </defs>
+      <rect data-band="ok" x={0} y={0} width={W} height={H} fill="url(#crWall)" />
+      {/* wainscot rail and faint plaster seams so the wall is never one flat fill */}
+      {[220, 540, 860].map((x) => <path key={x} d={`M${x},0 V${floorY}`} stroke={C.saffronD} strokeWidth={3} opacity={0.35} />)}
+      <rect x={0} y={floorY - 150} width={W} height={18} fill={C.saffronD} stroke={INK} strokeWidth={3} opacity={0.8} />
+      <RangeWindow x={wx} y={wy} w={ww} h={wh} f={f} />
+      {/* the window shaft, warm, falling down-right */}
+      <path d={`M${wx},${wy} L${wx + ww},${wy} L${wx + ww + 700},${floorY + 300} L${wx + 300},${floorY + 300} Z`} fill={C.rim} opacity={0.13 + 0.02 * Math.sin(f / 37)} />
+      {island ? (
+        <g>
+          <rect data-band="ok" x={0} y={floorY} width={W} height={H - floorY} fill="url(#crHaze)" />
+          {[0, 1, 2].map((i) => <ellipse key={i} cx={540 + Math.sin(f / 60 + i) * 40} cy={floorY + 260 + i * 180} rx={700} ry={60} fill={C.lamp} opacity={0.12} />)}
+          <path d={`M${island.cx - island.rx},${island.cy} L${island.cx - island.rx + 18},${island.cy + 80} Q${island.cx},${island.cy + 150} ${island.cx + island.rx - 14},${island.cy + 74} L${island.cx + island.rx},${island.cy} Z`}
+            fill={C.ochreD} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          {[-0.6, -0.2, 0.25, 0.6].map((u, i) => <path key={i} d={`M${island.cx + u * island.rx},${island.cy + 30} l${8 - i * 4},${50 + i * 6}`} stroke={INK} strokeWidth={3} opacity={0.5} />)}
+          <ellipse cx={island.cx} cy={island.cy} rx={island.rx} ry={island.rx * 0.2} fill={C.ochre} stroke={INK} strokeWidth={6} />
+          {[-0.5, -0.15, 0.2, 0.55].map((u, i) => <path key={i} d={`M${island.cx - island.rx * 0.9},${island.cy + u * island.rx * 0.17} H${island.cx + island.rx * 0.9}`} stroke={C.ochreD} strokeWidth={3} opacity={0.7} />)}
+        </g>
+      ) : (
+        <g>
+          <rect data-band="ok" x={0} y={floorY} width={W} height={H - floorY} fill={C.ochre} />
+          {Array.from({length: 9}).map((_, i) => {
+            const yy = floorY + 18 + i * i * 9 + i * 14;
+            return <path key={i} d={`M0,${yy} H${W}`} stroke={C.ochreD} strokeWidth={2 + i * 0.5} opacity={0.8} />;
+          })}
+          {Array.from({length: 8}).map((_, i) => <path key={`v${i}`} d={`M${i * 160 + (i % 2) * 60},${floorY + 30 + (i % 3) * 40} v40`} stroke={C.ochreD} strokeWidth={3} opacity={0.6} />)}
+        </g>
+      )}
+      {sill && (
+        <g>
+          <rect x={-10} y={1790} width={W + 20} height={140} fill={C.umber} stroke={INK} strokeWidth={6} />
+          <rect x={-10} y={1790} width={W + 20} height={16} fill="#6C4A30" />
+          {[120, 420, 760].map((x, i) => <path key={i} d={`M${x},1830 q30,-6 60,0`} stroke="#6C4A30" strokeWidth={4} fill="none" />)}
+        </g>
+      )}
+      {motes && <Motes f={f} x0={wx} y0={wy + 40} w={760} h={900} />}
+    </g>
+  );
+};
+
+/** the empty brass hook on the wall (the open loop's plant and pay) */
+const BrassHook: React.FC<{x: number; y: number; s?: number; swing?: number; glint?: number}> = ({x, y, s = 1, swing = 0, glint = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-22} y={-14} width={44} height={28} rx={6} fill={C.brassD} stroke={INK} strokeWidth={4} />
+    <circle cx={-11} cy={0} r={3} fill={C.brassL} /><circle cx={11} cy={0} r={3} fill={C.brassL} />
+    <g transform={`rotate(${swing})`}>
+      <path d="M0,8 L0,44 Q0,72 24,72 Q44,72 44,52" fill="none" stroke={INK} strokeWidth={14} strokeLinecap="round" />
+      <path d="M0,8 L0,44 Q0,72 24,72 Q44,72 44,52" fill="none" stroke={C.brass} strokeWidth={8} strokeLinecap="round" />
+      <path d="M-2,14 L-2,40" stroke={C.brassL} strokeWidth={3} strokeLinecap="round" />
+      {glint > 0.02 && (
+        <g transform="translate(-2 30)" opacity={glint}>
+          <path d="M0,-26 L4,-4 L26,0 L4,4 L0,26 L-4,4 L-26,0 L-4,-4 Z" fill={C.rim} />
+        </g>
+      )}
+    </g>
+  </g>
+);
+
+/** three plain cream houses with slate roofs (no village named); one window lights for demand */
+const Houses: React.FC<{lit: number; f: number}> = ({lit, f}) => (
+  <g>
+    {[[-78, 0, 62, 54], [0, -12, 70, 70], [78, 0, 58, 50]].map(([x, y, w, h], i) => (
+      <g key={i} transform={`translate(${x} ${y})`}>
+        <rect x={-w / 2} y={-h} width={w} height={h} fill={C.cream} stroke={INK} strokeWidth={5} />
+        <rect x={w * 0.12} y={-h} width={w * 0.38} height={h} fill="#E3D3AE" opacity={0.8} />
+        <path d={`M${-w / 2 - 8},${-h} L0,${-h - w * 0.55} L${w / 2 + 8},${-h} Z`} fill={C.slate} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        <rect x={-w * 0.18} y={-h * 0.66} width={w * 0.3} height={h * 0.3} fill={i === 1 ? (lit > 0.5 ? C.lamp : '#7A6E62') : '#7A6E62'} stroke={INK} strokeWidth={3} />
+        {i === 1 && lit > 0.02 && <circle cx={-w * 0.03} cy={-h * 0.51} r={26 + 4 * Math.sin(f / 5)} fill={C.lamp} opacity={0.45 * lit} />}
+      </g>
+    ))}
+  </g>
+);
+
+/** the forecast's SUGGESTION tag: cream face, 4 px magenta border, ink type; PEOPLE DECIDE on its back */
+const SuggestTag: React.FC<{flip: number}> = ({flip}) => {
+  const sx = Math.cos(Math.PI * clamp01(flip));
+  const back = flip > 0.5;
+  const txt = back ? 'PEOPLE DECIDE' : 'SUGGESTION';
+  const size = 30;
+  const w = monoW(txt, size) + 48, h = 64;
+  return (
+    <g transform={`scale(${Math.max(0.04, Math.abs(sx))} 1)`}>
+      <path d="M0,-40 L0,0" stroke={C.mag} strokeWidth={4} />
+      <rect x={-w / 2 + 6} y={6} width={w} height={h} rx={8} fill={C.umber} opacity={0.3} />
+      <rect x={-w / 2} y={0} width={w} height={h} rx={8} fill={back ? C.rim : C.cream} stroke={C.mag} strokeWidth={4} />
+      <circle cx={0} cy={12} r={5} fill={INK} />
+      {Math.abs(sx) > 0.3 && <text x={0} y={h / 2 + 18} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={size} letterSpacing={1.2} fill={INK}>{txt}</text>}
+    </g>
+  );
+};
 
 // ================================================================== S1 the bill on the oxblood wall
 const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const cam = 1 + 0.08 * easeIO(f, 0, p.dur);
   const lock = b(2);
-  const total = Math.round(interpolate(f, [0, lock], [212, 1000], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}));
-  const jolt = f >= lock ? 18 * Math.exp(-(f - lock) / 6) * Math.cos((f - lock) / 2) : 0;
-  const tear = ease(f, b(3), 14);
-  const swing = Math.sin(f / 14) * 2.5 + tear * 4;
-  const head = 1 - easeIO(f, b(3), 20);
+  const cam = 1.24 + 0.1 * easeIO(f, 0, p.dur);
+  const jolt = f >= lock ? 22 * Math.exp(-(f - lock) / 7) * Math.cos((f - lock) / 2.2) : 0;
+  const tear = ease(f, b(3), 12);
+  const swing = Math.sin(f / 15) * 1.6 + 5 * ring(f, b(3), 26, 5) + tear * 3;
+  const head = 1 - easeIO(f, b(3), 18);
+  const cord = Math.sin(f / 21) * 4;
+  const glow = 0.85 + 0.15 * Math.sin(f / 7) * Math.sin(f / 13);
+  // the digit drums spin (blurred, no readable value) until the lock, then the last drum drops in
+  const drum = (i: number) => {
+    const stop = lock - (3 - i) * 3;
+    if (f >= stop) return null;
+    return (
+      <g key={i} transform={`translate(${330 + i * 66} 452)`}>
+        {[0, 1, 2].map((k) => <rect key={k} x={4} y={-70 + ((f * 23 + k * 33 + i * 17) % 99) - 20} width={46} height={12} rx={4} fill={INK} opacity={0.55} />)}
+      </g>
+    );
+  };
   return (
     <SVG>
-      <Wall fill={C.oxblood} />
-      <g transform={`translate(540 860) scale(${cam}) translate(-540 -860)`}>
-        <CorkBoard x={140} y={420} w={800} h={820} seed={29} />
-        <g transform={`translate(540 ${520 + jolt + tear * 26}) rotate(${swing})`}>
-          <Sheet x={-250} y={0} w={500} h={640} fill={C.manila} rot={0} curl={0.2}>
-            <text x={250} y={70} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>ELECTRIC BILL</text>
-            {[150, 200, 250, 300].map((yy) => <rect key={yy} x={50} y={yy} width={400} height={10} rx={3} fill={INK} opacity={0.18} />)}
-            <text x={60} y={440} fontFamily={MONO} fontWeight={800} fontSize={30} fill={INK}>TOTAL DUE</text>
-            <text x={440} y={540} textAnchor="end" fontFamily={MONO} fontWeight={900} fontSize={84} fill={f >= lock ? C.oxblood : INK}>
-              {`$${total.toLocaleString('en-US')}${f >= lock ? '+' : ''}`}</text>
-          </Sheet>
-          <PushPin x={-210} y={20} color={C.copper} />
-        </g>
-        <PushPin x={720} y={1170} drop={ease(f, b(4), 12)} color={C.copper} />
+      <rect data-band="ok" x={0} y={0} width={W} height={H} fill={C.oxblood} />
+      <rect data-band="ok" x={0} y={1520} width={W} height={400} fill={C.oxbloodD} />
+      <path d="M0,1520 H1080" stroke={INK} strokeWidth={6} />
+      {/* kitchen counter edge under the board: the floor of the frame has a job */}
+      <rect x={0} y={1600} width={W} height={60} fill="#6B3A2A" stroke={INK} strokeWidth={5} />
+      <rect x={0} y={1600} width={W} height={10} fill="#8A5440" />
+      {[160, 520, 860].map((x) => <rect key={x} x={x} y={1700} width={140} height={220} rx={6} fill="#5A2A22" stroke={INK} strokeWidth={4} />)}
+      {/* the bare bulb, low left, raking up across the board */}
+      <radialGradient id="s1bulb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#FFF1C9" stopOpacity={0.75} /><stop offset="1" stopColor="#FFF1C9" stopOpacity={0} /></radialGradient>
+      <g transform={`translate(${120 + cord} 0)`}>
+        <path d={`M0,0 Q${cord * 3},600 0,1130`} stroke={INK} strokeWidth={5} fill="none" />
+        <circle cx={0} cy={1190} r={300 * glow} fill="url(#s1bulb)" />
+        <rect x={-14} y={1126} width={28} height={30} rx={4} fill="#6B6157" stroke={INK} strokeWidth={4} />
+        <ellipse cx={0} cy={1182} rx={30} ry={36} fill="#FFF1C9" stroke={INK} strokeWidth={4} />
+        <ellipse cx={-8} cy={1172} rx={9} ry={14} fill="#FFFFFF" opacity={0.9} />
       </g>
-      <Plate lines={['SOME RURAL BILLS TOPPED $1,000']} y={470} size={38} p={head} tone="ink" />
-      <Plate lines={['PER ANCHORAGE PRESS · DECEMBER 23RD']} y={1250} size={26} p={ease(f, b(4))} />
+      <g transform={`translate(540 960) scale(${cam}) translate(-540 -960)`}>
+        <CorkBoard x={120} y={640} w={840} h={680} seed={29} />
+        <g transform={`translate(250 ${720 + jolt + tear * 24}) rotate(${swing})`}>
+          <Sheet x={-30} y={-20} w={640} h={500} fill={C.manila} rot={0} curl={0.25}>
+            {/* creases throwing hard little shadows under the raking bulb */}
+            <path d="M0,166 L640,172" stroke={C.manilaD} strokeWidth={5} /><path d="M0,170 L640,176" stroke="#FFF6DE" strokeWidth={2} opacity={0.8} />
+            <path d="M0,332 L640,328" stroke={C.manilaD} strokeWidth={5} /><path d="M0,336 L640,332" stroke="#FFF6DE" strokeWidth={2} opacity={0.8} />
+            <path d="M320,0 L326,500" stroke={C.manilaD} strokeWidth={3} opacity={0.6} />
+            <text x={40} y={70} fontFamily={MONO} fontWeight={800} fontSize={34} fill={INK}>ELECTRIC BILL</text>
+            {/* envelope window strip, still attached */}
+            <rect x={70} y={96} width={300} height={56} rx={4} fill="#F4E8C6" stroke={INK} strokeWidth={3} opacity={0.9} />
+            {[112, 128].map((yy) => <rect key={yy} x={90} y={yy} width={yy === 112 ? 200 : 150} height={8} rx={3} fill={INK} opacity={0.35} />)}
+            {[196, 226, 256, 286].map((yy, i) => (
+              <g key={yy}>
+                <rect x={40} y={yy} width={260 - i * 20} height={10} rx={3} fill={INK} opacity={0.25} />
+                <rect x={470} y={yy} width={110} height={10} rx={3} fill={INK} opacity={0.25} />
+              </g>
+            ))}
+            <rect x={30} y={350} width={580} height={120} rx={6} fill="#F1DDAE" stroke={INK} strokeWidth={4} />
+            <text x={50} y={400} fontFamily={MONO} fontWeight={800} fontSize={28} fill={INK}>TOTAL DUE</text>
+            {f < lock - 9 && Array.from({length: 4}).map((_, i) => drum(i))}
+            <g transform={`translate(0 ${f >= lock ? -18 * Math.exp(-(f - lock) / 4) : 0})`}>
+              {f >= lock - 9 && <text x={590} y={452} textAnchor="end" fontFamily={MONO} fontWeight={900} fontSize={76} fill={C.oxblood}>$1,000+</text>}
+            </g>
+          </Sheet>
+          {/* the tear notch at the pin */}
+          {tear > 0.02 && <path d={`M-8,-14 l14,${10 + 14 * tear} l10,-8 l6,${12 * tear}`} fill={C.oxbloodD} stroke={INK} strokeWidth={3} />}
+          <PushPin x={0} y={0} color={C.copper} />
+        </g>
+        {/* the source chip, pinned under the bill with a second pin */}
+        <g opacity={ease(f, b(4), 10)} transform={`translate(0 ${-24 * (1 - ease(f, b(4), 14))})`}>
+          <g transform="rotate(-1.5 540 1250)">
+            <rect x={286} y={1214} width={508} height={68} rx={4} fill={C.cream} stroke={INK} strokeWidth={4} />
+            <text x={540} y={1258} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>PER ANCHORAGE PRESS · DECEMBER 23RD</text>
+          </g>
+          <PushPin x={300} y={1220} drop={ease(f, b(4), 12)} color={C.copper} />
+        </g>
+      </g>
+      <Plate lines={['SOME RURAL BILLS TOPPED $1,000']} y={500} size={40} p={head} tone="ink" />
     </SVG>
   );
 };
 
 // ================================================================== S2 the scale with nothing to lean on
+const S2_SCALE = {x: 480, y: 1320, s: 1.1, arm: 380};
 const S2: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const pull = 1.5 - 0.5 * easeIO(f, 0, 40);
-  const reach = easeIO(f, b(6), 30);
-  const spring = f >= b(7) ? 0.5 * Math.exp(-(f - b(7)) / 14) * Math.cos((f - b(7)) / 3) : 0;
-  const tilt = -0.25 - 0.35 * reach * (f < b(7) ? 1 : 0) + spring;
-  const post = 1 - ease(f, b(7), 10);
+  const b5 = b(5), b6 = b(6), b7 = b(7);
+  // opens tight on the hub face, dollies back to the whole beam by b6, then a small push on the gulp
+  const back = easeIO(f, b5 + 2, Math.max(20, b6 - b5 + 6));
+  const zoom = 2.1 - 0.98 * back + 0.06 * easeIO(f, b7 + 6, 30);
+  const hubY = S2_SCALE.y - 470 * S2_SCALE.s;
+  const cx = S2_SCALE.x + (540 - S2_SCALE.x) * back, cy = hubY + (900 - hubY) * back;
+  const lit = ease(f, b6, 8);
+  const reachIn = easeIO(f, b6 + 4, Math.max(16, b7 - b6 - 4));
+  const reach = f < b7 ? reachIn : -0.35 * ring(f, b7, 16, 3.2) + 0.25 * ring(f, b7, 30, 6);
+  const shiver = lit * (1 - back * 0.5) * 0.04 * Math.sin(f * 2.3);
+  const tilt = -0.42 + shiver;
+  const post = 1 - easeIO(f, b7 + 1, 10);
+  const emotion = f < b6 ? 'strain' : f < b7 ? 'worried' : 'gulp';
+  const g = archedGeom({x: S2_SCALE.x, y: S2_SCALE.y, s: S2_SCALE.s, tilt, f, reach: Math.max(0, reach), arm: S2_SCALE.arm});
+  const plate1 = ease(f, b5 + 8) * (1 - ease(f, b7 - 6, 6));
   return (
     <SVG>
-      <Wall fill={C.saffron} floor={C.ochre} floorY={1120} />
-      <g transform={`translate(540 900) scale(${pull}) translate(-540 -900)`}>
-        <rect x={300} y={1100} width={480} height={60} rx={8} fill={C.ochre} stroke={INK} strokeWidth={6} />
-        <ScalePans x={540} y={1100} s={1.35} tilt={tilt} f={f}
-          left={<Genset f={f} x={0} y={-40} scale={0.32} puff={0.6} />}
-          right={<rect x={-60} y={-80} width={120} height={70} rx={6} fill={C.lamp} stroke={INK} strokeWidth={5} opacity={0.4 + 0.6 * reach} />} />
-        <g opacity={post}><line x1={980} y1={520} x2={980} y2={1100} stroke={INK} strokeWidth={8} strokeDasharray="22 16" /></g>
-        <circle cx={860} cy={420} r={10} fill={C.copper} stroke={INK} strokeWidth={4} />
+      <g transform={`translate(540 900) scale(${zoom}) translate(${-cx} ${-cy})`}>
+        <ChartRoom f={f + 220} win={[40, 600, 260, 180]} floorY={1110} island={{cx: 470, cy: 1316, rx: 330}} sill={false} />
+        <BrassHook x={640} y={580} glint={Math.max(ring(f, 2, 10, 99), 0) * 0.9} swing={Math.sin(f / 19) * 1.5} />
+        {/* the dashed neighbour grid post standing on nothing, deep in frame */}
+        <g opacity={post} transform={`translate(${940} 560)`}>
+          {[0, 1].map((k) => (
+            <g key={k} stroke={k ? C.rim : INK} strokeWidth={k ? 3 : 9} fill="none" strokeDasharray="18 12" strokeDashoffset={-f * 0.8}>
+              <path d="M-12,0 L-12,340 M12,0 L12,340" />
+              <path d="M-60,30 H60 M-46,70 H46" />
+              <path d="M-52,30 l-8,-16 M52,30 l8,-16" />
+            </g>
+          ))}
+          {post < 0.98 && Array.from({length: 14}).map((_, i) => (
+            <circle key={i} cx={(hash(i) - 0.5) * 90 + (1 - post) * (hash(i + 3) - 0.5) * 120} cy={hash(i + 7) * 340 - (1 - post) * 60} r={4} fill={INK} opacity={post} />
+          ))}
+        </g>
+        <ScalePans x={S2_SCALE.x} y={S2_SCALE.y} s={S2_SCALE.s} tilt={tilt} f={f} build="arched" metal="copper" arm={S2_SCALE.arm}
+          face={{emotion, look: f < b6 ? 0 : 0.8}} reach={Math.max(0, reach)} persp={0.8} cues={[b5, b6, b7]} toward={[0, 1, 1]} seed={2}
+          left={<Genset f={f} x={0} y={0} scale={0.4} puff={0.65} />}
+          right={<Houses lit={lit} f={f} />} />
+        {/* touch spark at the post */}
+        {f >= b7 && f < b7 + 10 && <circle cx={g.right.x} cy={g.right.y} r={14 + (f - b7) * 5} fill="none" stroke={C.rim} strokeWidth={5} opacity={1 - (f - b7) / 10} />}
       </g>
-      <Plate lines={['A REMOTE MICROGRID']} y={500} p={ease(f, b(5) + 6)} tone="ink" />
-      <Plate lines={['NO BIGGER GRID TO LEAN ON']} y={1240} p={ease(f, b(7))} />
+      <Plate lines={['A REMOTE MICROGRID']} y={490} p={plate1} tone="ink" />
+      <Plate lines={['NO BIGGER GRID TO LEAN ON']} y={490} p={ease(f, b7)} tone="ink" />
     </SVG>
   );
 };
 
 // ================================================================== S3 the plate and its empty hook
+/** the brass project plate on its ink backing board; rows engrave in left to right behind a spark */
+const ProjectPlate: React.FC<{f: number; x: number; y: number; t: number[]; sweep?: number; blur?: number}> = ({f, x, y, t, sweep = -1, blur = 0}) => {
+  const rows: {parts: [string, number][]; y: number}[] = [
+    {parts: [['AURORA-AI · UAF-LED · IN AUGUST', 36]], y: 70},
+    {parts: [['WITH CORDOVA ELECTRIC', 36]], y: 150},
+    {parts: [['$725,000', 64], [' PROJECT TOTAL · PER UAF', 30]], y: 254},
+  ];
+  const PW = 800, PH = 320;
+  return (
+    <g transform={`translate(${x} ${y})`} filter={blur > 0.3 ? `url(#s3blur${Math.round(blur)})` : undefined}>
+      <defs>
+        <filter id={`s3blur${Math.round(blur)}`}><feGaussianBlur stdDeviation={blur} /></filter>
+        <linearGradient id="ppBrass" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor={C.brassL} /><stop offset="0.45" stopColor={C.brass} /><stop offset="1" stopColor={C.brassD} />
+        </linearGradient>
+        <clipPath id="ppClip"><rect x={-PW / 2} y={0} width={PW} height={PH} rx={10} /></clipPath>
+      </defs>
+      <ContactShadow cx={0} cy={PH + 66} rx={460} ry={26} opacity={0.35} />
+      <rect x={-PW / 2 - 40} y={-40} width={PW + 80} height={PH + 80} rx={12} fill={INK} stroke="#000" strokeWidth={2} />
+      <rect x={-PW / 2 - 40} y={-40} width={PW + 80} height={10} rx={5} fill="#3A2C26" />
+      <rect x={-PW / 2 + 8} y={10} width={PW} height={PH} rx={10} fill="#000" opacity={0.4} />
+      <rect x={-PW / 2} y={0} width={PW} height={PH} rx={10} fill="url(#ppBrass)" stroke={C.brassD} strokeWidth={4} />
+      <rect x={-PW / 2 + 10} y={10} width={PW - 20} height={PH - 20} rx={6} fill="none" stroke={C.brassL} strokeWidth={3} opacity={0.8} />
+      {/* the top engraved rule: S2's beam lands here on the graphic match */}
+      <path d={`M${-PW / 2 + 40},28 H${PW / 2 - 40}`} stroke={INK} strokeWidth={5} /><path d={`M${-PW / 2 + 40},31 H${PW / 2 - 40}`} stroke={C.brassL} strokeWidth={2} />
+      {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], i) => (
+        <g key={i} transform={`translate(${sx * (PW / 2 - 22)} ${sy > 0 ? PH - 22 : 22})`}>
+          <circle r={9} fill={C.brassD} stroke={INK} strokeWidth={2} /><path d="M-6,0 H6" stroke={INK} strokeWidth={2} transform={`rotate(${30 + i * 40})`} />
+        </g>
+      ))}
+      {rows.map((r, i) => {
+        const k = clamp01((f - t[i]) / 26);
+        if (k <= 0) return null;
+        const total = r.parts.reduce((a, [s, z]) => a + monoW(s, z), 0);
+        let cx = -total / 2;
+        const cut = -total / 2 + total * k;
+        return (
+          <g key={i}>
+            <clipPath id={`ppRow${i}`}><rect x={-PW / 2} y={r.y - 70} width={cut + PW / 2} height={90} /></clipPath>
+            <g clipPath={`url(#ppRow${i})`}>
+              {r.parts.map(([s, z], j) => {
+                const x0 = cx;
+                cx += monoW(s, z);
+                return (
+                  <g key={j}>
+                    <text x={x0 + 1.5} y={r.y + 2} fontFamily={MONO} fontWeight={800} fontSize={z} fill={C.brassL} xmlSpace="preserve">{s}</text>
+                    <text x={x0} y={r.y} fontFamily={MONO} fontWeight={800} fontSize={z} fill={INK} xmlSpace="preserve">{s}</text>
+                  </g>
+                );
+              })}
+            </g>
+            {k < 1 && (
+              <g transform={`translate(${cut} ${r.y - 14})`}>
+                <circle r={10 + 4 * Math.sin(f * 1.7)} fill={C.rim} opacity={0.9} />
+                {[0, 1, 2, 3].map((q) => <path key={q} d={`M0,0 l${Math.cos(q * 1.6 + f) * 24},${Math.sin(q * 1.6 + f) * 24}`} stroke={C.lamp} strokeWidth={3} />)}
+              </g>
+            )}
+          </g>
+        );
+      })}
+      {sweep >= 0 && sweep <= 1 && (
+        <g clipPath="url(#ppClip)">
+          <path d={`M${-PW / 2 - 200 + (PW + 400) * sweep},0 l90,0 l-140,${PH} l-90,0 Z`} fill={C.rim} opacity={0.5} />
+        </g>
+      )}
+    </g>
+  );
+};
+
 const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const drift = interpolate(f, [0, p.dur], [30, -30]);
-  const rows = ['AURORA-AI · UAF-LED · IN AUGUST', 'WITH CORDOVA ELECTRIC', '$725,000 PROJECT TOTAL · PER UAF'];
-  const shown = [b(8), b(10), b(11)].filter((t) => f >= t).length;
-  const hookSwing = f >= b(9) ? 10 * Math.exp(-(f - b(9)) / 20) * Math.sin((f - b(9)) / 4) : 0;
+  const drift = interpolate(f, [0, p.dur], [26, -26]);
+  const land = ease(f, 0, 12);
+  const b9 = b(9);
+  const rack = clamp01(ease(f, b9 - 4, 8) * (1 - easeIO(f, b9 + 34, 12)));
+  const hookSwing = f >= b9 ? 16 * Math.exp(-(f - b9) / 22) * Math.sin((f - b9) / 3.5) : Math.sin(f / 23) * 1.2;
+  const glint = ring(f, b(11) + 22, 8, 99);
+  const sweep = interpolate(f, [b(11) + 8, b(11) + 40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const spark = clamp01((f - b(10) - 20) / 20);
   return (
     <SVG>
-      <Wall fill={C.saffron} />
       <g transform={`translate(${drift} 0)`}>
-        <rect x={120} y={560} width={840} height={420} rx={10} fill={INK} />
-        <BrassPlate x={540} y={760} lines={rows.slice(0, Math.max(1, shown))} set={ease(f, 0, 14)} w={760} size={30} />
-        <g transform={`translate(540 1010) rotate(${hookSwing})`}>
-          <path d="M0,0 L0,40 Q0,70 24,70 Q44,70 44,50" fill="none" stroke={C.copper} strokeWidth={9} strokeLinecap="round" />
+        <ChartRoom f={f + 361} win={[80, 600, 340, 140]} floorY={1480} sill={false} />
+        <HeldTravel f={f} x={140} y={760} w={800} h={320} mode="sweep" strength={0.32} period={2.6}>
+          <g transform={`translate(0 ${-30 * (1 - land)})`} opacity={land}>
+            <ProjectPlate f={f} x={540} y={800} t={[b(8) + 4, b(10), b(11)]} sweep={sweep < 1 && sweep > 0 ? sweep : -1} blur={rack * 6} />
+          </g>
+        </HeldTravel>
+        <g filter={rack < 0.3 && f > b9 + 40 ? undefined : undefined}>
+          <BrassHook x={540} y={1222} s={1.3} swing={hookSwing} glint={Math.max(0, glint) + (rack > 0.5 ? 0.25 : 0)} />
         </g>
+        {/* the spark off the second row drops to the sill */}
+        {spark > 0 && spark < 1 && <circle cx={560 + 40 * spark} cy={950 + 520 * spark * spark} r={6} fill={C.rim} />}
+        {/* sill and wainscot: the floor under the caption keeps a job */}
+        <rect x={-60} y={1440} width={W + 120} height={40} fill={C.ochre} stroke={INK} strokeWidth={6} />
+        <rect x={-60} y={1480} width={W + 120} height={440} fill={C.ochreD} />
+        {Array.from({length: 6}).map((_, i) => <rect key={i} x={-40 + i * 200} y={1530} width={170} height={320} rx={6} fill="none" stroke={INK} strokeWidth={4} opacity={0.6} />)}
       </g>
     </SVG>
   );
 };
 
 // ================================================================== S4 the forecast suggests, the hand decides
+const S4_SCALE = {x: 470, y: 1330, s: 1.15, arm: 350};
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const push = 1 + 0.1 * easeIO(f, b(13), 40);
-  const trace = easeIO(f, 0, 20);
-  const flip = easeIO(f, b(13), 12);
-  const tilt = -0.2 * (1 - easeIO(f, b(13) + 10, 30));
-  const pts = Array.from({length: 24}, (_, i) => `${i ? 'L' : 'M'}${120 + i * 36},${560 - 60 * Math.sin(i / 3) - i * 4}`).slice(0, Math.max(2, Math.round(24 * trace))).join(' ');
+  const b12 = b(12), b13 = b(13), b14 = b(14);
+  const push = 1 + 0.08 * easeIO(f, b14 - 10, 40);
+  const trace = easeIO(f, b12, 16);
+  const flip = easeIO(f, b13 + 14, 12);
+  // the weight slides from x+200 toward the hub along the beam (in beam px) between flip and b14
+  const slide = easeIO(f, b13 + 30, Math.max(10, b14 - b13 - 34));
+  const wx = 230 - 70 * slide;
+  const tilt = -0.32 + 0.18 * slide;
+  const g = archedGeom({x: S4_SCALE.x, y: S4_SCALE.y, s: S4_SCALE.s, tilt, f, arm: S4_SCALE.arm});
+  const weightPt = g.at(wx / S4_SCALE.arm);
+  const tagRest = {x: 860, y: 640};
+  // the hand: reaches in from the right to the tag, takes it, flips it, moves to the weight, then leaves with the tag
+  const reachIn = easeIO(f, b13 - 6, 18);
+  const toWeight = easeIO(f, b13 + 24, 10);
+  const leave = easeIO(f, b14, 22);
+  const hx = interpolate(reachIn, [0, 1], [1260, tagRest.x]) + (weightPt.x - tagRest.x + 10) * toWeight * (1 - leave) + 520 * leave;
+  const hy = interpolate(reachIn, [0, 1], [560, tagRest.y]) + (weightPt.y - 40 - tagRest.y) * toWeight * (1 - leave) - 120 * leave;
+  const held = f >= b13 + 10;
+  const emotion = f < b13 ? 'look' : f < b14 ? 'relieved' : 'steady';
+  const goal = ease(f, b14, 16);
   return (
     <SVG>
-      <Wall fill={C.saffron} floor={C.ochre} floorY={1160} />
-      <g transform={`translate(540 900) scale(${push}) translate(-540 -900)`}>
-        <ScalePans x={540} y={1160} s={1.2} tilt={tilt} f={f}
-          left={<Genset f={f} x={0} y={-40} scale={0.3} puff={0.5} />}
-          right={<g transform="translate(0 -70)"><HangTag text="GOAL · LESS DIESEL · PER UAF" size={20} tone="bone" f={f} k={ease(f, b(14))} /></g>} />
-        <path d={pts} fill="none" stroke={C.mag} strokeWidth={8} strokeLinecap="round" />
+      <g transform={`translate(540 860) scale(${push}) translate(-540 -860)`}>
+        <ChartRoom f={f + 643} win={[60, 560, 240, 160]} floorY={1150} />
+        <ContactShadow cx={S4_SCALE.x} cy={S4_SCALE.y + 6} rx={260} ry={32} opacity={0.35} />
+        <ScalePans x={S4_SCALE.x} y={S4_SCALE.y} s={S4_SCALE.s} tilt={tilt} f={f} build="arched" metal="copper" arm={S4_SCALE.arm} persp={0.5}
+          face={{emotion, look: f < b14 ? 1 : 0.3}} cues={[b12, b13, b14]} toward={[1, 1, -1]} seed={4}
+          left={<g><Genset f={f} x={0} y={0} scale={0.4} puff={0.6} /></g>}
+          right={<Houses lit={1} f={f} />}
+          onBeam={<g transform={`translate(${wx} 18)`}><BrassWeight x={0} y={0} w={60} tint={C.iron} band={C.copper} /></g>} />
+        {/* GOAL tag swings onto the Genset bowl's chain */}
+        <g transform={`translate(${g.left.x + 70} ${g.left.y + 150}) rotate(${10 * ring(f, b14, 18, 4)})`}>
+          <HangTag text="GOAL · LESS DIESEL · PER UAF" size={22} tone="bone" f={f} k={goal} border="dashed" borderColor={C.ink} string={INK} drop={40} />
+        </g>
+        {/* the forecast: an observed run in ink, then the magenta prediction and its cone, ahead of the demand bowl */}
+        <ForecastTrace f={f} observed={[[600, 700], [650, 690], [700, 705], [740, 680]]} predicted={[[740, 680], [800, 650], [860, 630], [920, 600], [980, 585]]}
+          spread={46} drawn={trace} observedDrawn={clamp01(trace * 2)} strokeWidth={9}
+          colors={{observed: INK, observedOpacity: 0.6, line: C.mag, cone: C.magD}} />
+        {/* the trace's tip curls round like a waiter's arm and holds out the tag */}
+        {trace > 0.9 && !held && (
+          <g>
+            <path d={`M980,585 C1030,590 1020,${tagRest.y - 70} ${tagRest.x + 20},${tagRest.y - 60}`} fill="none" stroke={C.mag} strokeWidth={8} strokeLinecap="round" />
+            <g transform={`translate(${tagRest.x} ${tagRest.y + Math.sin(f / 9) * 4}) rotate(${Math.sin(f / 13) * 4})`}><SuggestTag flip={0} /></g>
+          </g>
+        )}
+        {f >= b13 - 8 && leave < 1 && (
+          <g>
+            {held && (
+              <g transform={`translate(${hx} ${hy + 30}) rotate(${-8 + 6 * Math.sin(f / 9)})`}><SuggestTag flip={flip} /></g>
+            )}
+            <Hand f={f} x={hx} y={hy} s={1.35} angle={55} grip="pinch" cues={[b13 + 8, b13 + 32]} strength={0.5} skin={C.glove} sleeve={C.ochre} cuff={C.oxblood} fold rimColor={C.rim} arm={520} seed={3} />
+          </g>
+        )}
       </g>
-      <Plate lines={[flip < 0.5 ? 'SUGGESTION' : 'PEOPLE DECIDE']} y={500} p={ease(f, b(12), 10)} tone={flip < 0.5 ? 'cream' : 'ink'} />
     </SVG>
   );
+};
+
+// ================================================================== world C, the terracotta chalkboard
+const Board: React.FC<{f: number; lift?: number}> = ({f, lift = 0}) => (
+  <g>
+    <rect data-band="ok" x={0} y={-1400} width={W} height={H + 1400} fill={C.terra} />
+    {Array.from({length: 18}).map((_, i) => (
+      <path key={i} d={`M${hash(i) * 1080},${-1400 + hash(i + 2) * 2800} q${80 + 60 * hash(i + 5)},${-10 + 20 * hash(i + 6)} ${180 + 120 * hash(i + 7)},0`} stroke={C.terraL} strokeWidth={14 + 20 * hash(i + 8)} opacity={0.18} fill="none" strokeLinecap="round" />
+    ))}
+    {Array.from({length: 7}).map((_, i) => <path key={`g${i}`} d={`M0,${-1300 + i * 400} H1080`} stroke={C.terraD} strokeWidth={2} opacity={0.4} />)}
+    <Motes f={f} n={18} x0={0} y0={400 - lift} w={1080} h={1000} color={C.chalk} seed={3} />
+    {/* chalk ledge, chalk sticks and an eraser: the floor under the caption */}
+    <g transform={`translate(0 ${lift})`}>
+      <rect x={-10} y={1500} width={W + 20} height={46} fill={C.ochre} stroke={INK} strokeWidth={6} />
+      <rect x={-10} y={1546} width={W + 20} height={380} fill="#5A2418" />
+      <path d="M-10,1546 H1090" stroke={INK} strokeWidth={4} />
+      {[[180, 0], [250, 8], [700, -4]].map(([x, r], i) => <rect key={i} x={x} y={1484} width={70} height={16} rx={6} fill={C.chalk} stroke={INK} strokeWidth={3} transform={`rotate(${r} ${x} 1492)`} />)}
+      <rect x={820} y={1462} width={150} height={40} rx={6} fill={C.umber} stroke={INK} strokeWidth={4} />
+      <rect x={820} y={1490} width={150} height={12} fill="#E9E2D2" opacity={0.6} />
+    </g>
+  </g>
+);
+
+/** a chalk rect outline with a hand wobble; dashed or solid */
+const chalkRect = (x: number, y: number, w: number, h: number, seed: number, wob = 1.5) => {
+  const j = (i: number) => (hash(seed + i) - 0.5) * 2 * wob;
+  return `M${x + j(1)},${y + h} L${x + j(2)},${y + j(3)} L${x + w + j(4)},${y + j(5)} L${x + w + j(6)},${y + h}`;
 };
 
 // ================================================================== S5 solid funded, dashed estimate
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const solid = easeIO(f, 0, 20);
-  const dash = easeIO(f, b(16), 50);
-  const tiltUp = 120 * easeIO(f, b(17), 40);
+  const b15 = b(15), b16 = b(16), b17 = b(17);
+  const solid = easeIO(f, 0, 16);
+  const climb = interpolate(f, [b16, b17 + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
+  const dashTop = 1280 - 2400 * climb;
+  const tiltUp = 420 * easeIO(f, b17 - 4, 40);
+  const key = ease(f, b15 + 4) * (1 - easeIO(f, b16 + 20, 14));
+  const boil = Math.floor(f / 4);
+  const lean = easeIO(f, b16, 20);
+  const emotion = f < b16 ? 'steady' : f < b17 ? 'curious' : 'awe';
+  const est = ease(f, b17, 14);
+  const estY = Math.max(dashTop + tiltUp + 80, 560);
   return (
     <SVG>
-      <Wall fill={C.terra} />
       <g transform={`translate(0 ${tiltUp})`}>
-        <rect x={240} y={1150 - 160 * solid} width={200} height={160 * solid} fill={C.saffron} stroke={INK} strokeWidth={6} />
-        <rect x={620} y={1150 - 1100 * dash} width={200} height={1100 * dash} fill="none" stroke={C.chalk} strokeWidth={6} strokeDasharray="20 14" />
-        <line x1={160} y1={1150} x2={920} y2={1150} stroke={C.chalk} strokeWidth={6} />
+        <Board f={f} />
+        <path d="M80,1280 H1000" stroke={C.chalk} strokeWidth={6} strokeLinecap="round" />
+        {/* the funded bar: solid saffron, ink outline, $725,000 chalked on its face */}
+        <g transform={`translate(0 ${(1 - solid) * 580})`}>
+          <rect x={300} y={700} width={220} height={580} fill={C.saffron} stroke={INK} strokeWidth={7} />
+          <rect x={300} y={700} width={56} height={580} fill={C.lamp} opacity={0.5} />
+          <rect x={470} y={700} width={50} height={580} fill={C.saffronD} opacity={0.7} />
+          <text x={410} y={980} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={40} fill={INK} transform="rotate(-90 410 980)">$725,000</text>
+        </g>
+        <ContactShadow cx={410} cy={1286} rx={130} ry={10} opacity={0.35} />
+        {/* the dashed estimate climbs dash by dash, a dust puff at its head */}
+        {climb > 0 && (
+          <g>
+            <path d={chalkRect(600, dashTop, 220, 1280 - dashTop, boil)} fill="none" stroke={C.chalk} strokeWidth={7} strokeDasharray="24 16" strokeLinecap="round" />
+            <circle cx={600} cy={dashTop} r={16 + 6 * Math.sin(f)} fill={C.chalk} opacity={0.35} />
+            <circle cx={820} cy={dashTop} r={12 + 6 * Math.cos(f)} fill={C.chalk} opacity={0.35} />
+          </g>
+        )}
+        {/* the small faced scale at the bar's foot, a cream rim and a chalk-dust halo, the mini GOAL tag blank */}
+        <ScalePans x={150} y={1280} s={0.66} tilt={-0.2 + 0.1 * Math.sin(f / 30)} f={f} build="arched" metal="copper" arm={140} bowlW={160} chain={220}
+          face={{emotion, look: f < b16 ? 0.6 : 1, knit: 12}} halo={C.chalk} cues={[b15, b16, b17]} toward={[1, 1, 1]} seed={6}
+          left={<g transform="translate(0 -10)"><rect x={-26} y={-30} width={52} height={30} rx={4} fill={C.cream} stroke={INK} strokeWidth={4} strokeDasharray="6 4" /></g>} />
+        <g transform={`rotate(${-6 * lean} 150 1280)`} />
       </g>
-      <Plate lines={['$725,000 · SOLID = FUNDED · DASHED = ESTIMATE']} y={1250} size={26} p={ease(f, b(15) + 4)} />
-      <Plate lines={['ABOUT $7M ESTIMATE · PER ALASKA\'S NEWS SOURCE']} y={520} size={26} p={ease(f, b(17))} tone="ink" />
+      <Plate lines={['SOLID = FUNDED · DASHED = ESTIMATE']} y={1250} size={24} p={key} />
+      <Plate lines={['ABOUT $7M ESTIMATE', "PER ALASKA'S NEWS SOURCE"]} sizes={[34, 22]} x={710} y={estY} p={est} tone="ink" />
     </SVG>
   );
 };
@@ -191,52 +599,125 @@ const S5: React.FC<SceneProps> = ({p}) => {
 // ================================================================== S6 the bar topples into step one
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const topple = easeIO(f, 0, 18);
-  const crouch = easeIO(f, b(22), 10) * (1 - easeIO(f, b(22) + 30, 16));
+  const b19 = b(19), b20 = b(22);
+  const topple = easeIO(f, 0, 16);
+  const thud = ring(f, 16, 6, 2);
+  const fold = easeIO(f, 6, 22);
+  const est = 1 - ease(f, b19 - 2, 6);
+  const chip = ease(f, b19 + 2, 12);
+  // the hop onto step one, the crouch on 'one', reach and tap on 'mostly', abort on 'research'
+  const hop = easeIO(f, b19 - 10, 14);
+  const hopArc = Math.sin(Math.PI * hop) * 90;
+  const sx = interpolate(hop, [0, 1], [130, 480]);
+  const sy = interpolate(hop, [0, 1], [1280, 1060]) - hopArc;
+  const crouch = easeIO(f, b20, 8) * (1 - easeIO(f, b20 + 40, 14));
+  const reachUp = easeIO(f, b20 + 14, 12) * (1 - easeIO(f, b20 + 34, 12));
+  const tapFlick = f > b20 + 24 && f < b20 + 36 ? 0.4 + 0.6 * ((f % 4) / 3) : 1;
+  const emotion = f < b19 ? 'earnest' : f < b20 ? 'earnest' : 'cautious';
+  const step2Top = interpolate(fold, [0, 1], [-400, 900]);
   return (
     <SVG>
-      <Wall fill={C.terra} />
-      <Staircase f={f} x={180} y={1150} x2={900} y2={500} reveal={0.25 + 0.15 * topple} steps={4} color={C.chalk} />
-      <Staircase f={f} x={540} y={830} x2={900} y2={500} reveal={topple} steps={2} dashed color={C.chalk} />
-      <g transform={`translate(330 1080) rotate(${-90 + 90 * topple})`}>
-        <rect x={-100} y={-40} width={200} height={80} fill={C.saffron} stroke={INK} strokeWidth={6} />
+      <Board f={f} />
+      <path d="M40,1280 H1040" stroke={C.chalk} strokeWidth={6} strokeLinecap="round" />
+      {/* step one: the funded bar toppling about its bottom-right corner, then lying as the step */}
+      <g transform={`rotate(${90 * topple - 90} 260 1280) translate(0 ${thud * -6})`}>
+        <rect x={260} y={1060} width={500} height={220} fill={C.saffron} stroke={INK} strokeWidth={7} opacity={topple > 0.98 ? 0.0 : 1} />
       </g>
-      <g transform={`translate(360 ${1000 + 30 * crouch})`}>
-        <ScalePans x={0} y={0} s={0.35} tilt={-0.1 + 0.2 * crouch} f={f} />
+      {topple > 0.98 && (
+        <g>
+          <rect x={260} y={1060} width={500} height={220} fill={C.saffron} opacity={0.35} />
+          {/* nine torn pages stacked inside step one (about nine months, c-20) */}
+          {Array.from({length: 9}).map((_, i) => {
+            const land = easeIO(f, 18 + i * 2.2, 8);
+            const yy = 1176 - i * 12;
+            return (
+              <g key={i} opacity={land} transform={`translate(${(hash(i) - 0.5) * 30 * (1 - land)} ${-200 * (1 - land)}) rotate(${(hash(i + 4) - 0.5) * 4 * land + 20 * (1 - land)} 510 ${yy})`}>
+                <path d={`M290,${yy} L730,${yy} L726,${yy - 11} ${Array.from({length: 10}).map((_, k) => `L${726 - k * 44},${yy - 11 - (k % 2) * 3}`).join(' ')} L294,${yy - 11} Z`} fill={C.cream} stroke={INK} strokeWidth={2} />
+                <rect x={290} y={yy - 4} width={440} height={3} fill={C.oxblood} opacity={0.5} />
+              </g>
+            );
+          })}
+          <Staircase f={f} x={260} y={1280} x2={760} y2={1060} stepStyle={['solid']} wobble={1.2} color={C.chalk} ink={INK} />
+        </g>
+      )}
+      {/* the dashed estimate folds down out of the sky into one dashed step two, a faint edge of step three */}
+      <path d={chalkRect(760, step2Top, 260, 1060 - step2Top, Math.floor(f / 4))} fill="none" stroke={C.chalk} strokeWidth={7}
+        strokeDasharray="22 15" strokeLinecap="round" opacity={0.95 * tapFlick} />
+      {fold > 0.9 && <path d="M1020,900 L1020,760 L1080,760" fill="none" stroke={C.chalk} strokeWidth={5} strokeDasharray="14 14" opacity={0.4} />}
+      {/* the small scale hops onto step one, crouches, reaches, aborts */}
+      <g transform={`translate(${sx} ${sy}) scale(1 ${1 - 0.12 * crouch}) translate(${-sx} ${-sy})`}>
+        <ScalePans x={sx} y={sy} s={0.6} tilt={-0.15 + 0.12 * crouch} f={f} build="arched" metal="copper" arm={140} bowlW={160} chain={200}
+          face={{emotion, look: reachUp > 0.2 ? 1 : 0.5, knit: 12}} halo={C.chalk} reach={reachUp} cues={[b19, b20, b20 + 18, b20 + 38]} toward={[1, 1, 1, -1]} seed={6}
+          left={<g transform="translate(0 -10)"><rect x={-26} y={-30} width={52} height={30} rx={4} fill={C.cream} stroke={INK} strokeWidth={4} strokeDasharray="6 4" /></g>} />
       </g>
-      <Plate lines={['PHASE ONE · MOSTLY RESEARCH', 'PER ALASKA\'S NEWS SOURCE']} y={480} size={28} p={ease(f, b(19))} />
+      {/* the phase chip on step one's riser */}
+      {chip > 0.01 && (
+        <g opacity={chip} transform={`translate(0 ${-18 * (1 - chip)})`}>
+          <rect x={290} y={1188} width={440} height={80} rx={6} fill={C.cream} stroke={INK} strokeWidth={4} />
+          <text x={510} y={1222} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK}>PHASE ONE · MOSTLY RESEARCH</text>
+          <text x={510} y={1254} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>PER ALASKA'S NEWS SOURCE</text>
+        </g>
+      )}
+      <Plate lines={['ABOUT $7M ESTIMATE', "PER ALASKA'S NEWS SOURCE"]} sizes={[34, 22]} x={760} y={Math.max(560, step2Top - 80)} p={est} tone="ink" />
     </SVG>
   );
 };
 
 // ================================================================== S7 steadied, not level, the hook holds step one
+const S7_SCALE = {x: 480, y: 1226, s: 0.95, arm: 420};
 const S7: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
-  const end = p.end ?? p.dur;
-  const crane = easeIO(f, b(24) - 20, 40);
-  const page = ease(f, b(24), 16);
-  const ring = f >= b(25) ? Math.exp(-(f - b(25)) / 12) : 0;
-  const tilt = -0.08 + 0.04 * Math.sin(f / 20);
-  void end;
+  const b21 = b(23), b22 = b(24), b23 = b(25);
+  const crane = easeIO(f, b22 - 24, 40);
+  const lift = 1240 * crane;
+  const drift = Math.sin(f / 26) * 0.08;
+  const caught = easeIO(f, b21 - 2, 10);
+  const tilt = -0.12 + drift * (1 - 0.6 * caught) + 0.06 * ring(f, b21, 12, 4);
+  const g = archedGeom({x: S7_SCALE.x, y: S7_SCALE.y, s: S7_SCALE.s, tilt, f, arm: S7_SCALE.arm});
+  const palm = g.at(220 / (S7_SCALE.arm * S7_SCALE.s));
+  const handIn = easeIO(f, -6, 12);
+  const pageIn = easeIO(f, b22 - 14, 16);
+  const pageSwing = f >= b22 ? 9 * Math.exp(-(f - b22) / 40) * Math.sin((f - b22) / 7) + 1.6 * Math.sin(f / 21) : 0;
+  const tick = ring(f, b23, 10, 2.4);
   return (
     <SVG>
-      <Wall fill={C.saffron} floor={C.ochre} floorY={1200} />
-      <g transform={`translate(0 ${-700 * crane})`}>
-        <ScalePans x={540} y={1180} s={1.2} tilt={tilt} f={f} />
-      </g>
-      <g transform={`translate(0 ${1100 - 1100 * crane})`}>
-        <rect x={120} y={-140} width={840} height={420} rx={10} fill={INK} />
-        <BrassPlate x={540} y={40} lines={['AURORA-AI · UAF-LED · IN AUGUST', 'WITH CORDOVA ELECTRIC', '$725,000 PROJECT TOTAL · PER UAF']} w={760} size={30} />
-        <g transform={`translate(540 ${300}) scale(${1 + 0.06 * ring})`} opacity={page}>
-          <circle cx={0} cy={0} r={12} fill="none" stroke={C.copper} strokeWidth={6} />
+      <g transform={`translate(0 ${lift})`}>
+        <ChartRoom f={f + 1094} win={[40, 520, 280, 180]} floorY={1150} />
+        {/* the S3 plate frame, above: only its bottom row comes into frame at the crane's stop */}
+        <g transform="translate(0 -1240)">
+          <rect x={-60} y={-200} width={W + 120} height={1440} fill={C.saffron} />
+          <rect x={-60} y={-200} width={W + 120} height={1440} fill={C.lamp} opacity={0.25} />
+          {[220, 540, 860].map((x) => <path key={x} d={`M${x},-200 V1240`} stroke={C.saffronD} strokeWidth={3} opacity={0.35} />)}
+          <Motes f={f} x0={0} y0={0} w={1080} h={1200} seed={7} />
+          <ProjectPlate f={9999} x={540} y={-170} t={[0, 0, 0]} sweep={interpolate(f, [b23 - 4, b23 + 26], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+          <BrassHook x={540} y={300} s={1.3} swing={pageSwing * 0.6 + tick * 4} glint={Math.max(0, tick)} />
+          {/* the torn page with a brass grommet drifts in and catches on the hook */}
+          <g transform={`translate(${interpolate(pageIn, [0, 1], [880, 556])} ${interpolate(pageIn, [0, 1], [180, 370])}) rotate(${(1 - pageIn) * 28 + pageSwing})`} opacity={pageIn > 0.01 ? 1 : 0}>
+            <path d="M-210,0 L210,0 L210,360 L-210,360 Z" fill={C.cream} stroke={INK} strokeWidth={4} />
+            <path d={`M-210,0 ${Array.from({length: 14}).map((_, k) => `L${-210 + k * 30 + 15},${(k % 2) * 8 + 2}`).join(' ')} L210,0`} fill="none" stroke={INK} strokeWidth={3} />
+            <rect x={-210} y={300} width={420} height={60} fill={C.manila} opacity={0.6} />
+            <circle cx={0} cy={26} r={15} fill={C.brass} stroke={INK} strokeWidth={4} /><circle cx={0} cy={26} r={6} fill={C.saffronD} stroke={INK} strokeWidth={2} />
+            <text x={0} y={160} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill={INK}>STEP ONE</text>
+            <text x={0} y={226} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={34} fill={INK}>MOSTLY RESEARCH</text>
+          </g>
+        </g>
+        <ContactShadow cx={S7_SCALE.x} cy={S7_SCALE.y + 6} rx={240} ry={30} opacity={0.35} />
+        <ScalePans x={S7_SCALE.x} y={S7_SCALE.y} s={S7_SCALE.s} tilt={tilt} f={f} build="arched" metal="copper" arm={S7_SCALE.arm} persp={0.4}
+          face={{emotion: f < b21 ? 'worried' : 'grateful', look: 0.7}} cues={[b21, b22 - 20]} toward={[1, 0]} seed={8}
+          left={<Genset f={f} x={0} y={0} scale={0.4} puff={0.6} />}
+          right={<Houses lit={1} f={f} />}
+          onBeam={<g transform="translate(150 18)"><BrassWeight x={0} y={0} w={56} tint={C.iron} band={C.copper} /></g>} />
+        <g transform={`translate(${g.left.x + 70} ${g.left.y + 150}) rotate(${3 * Math.sin(f / 17)})`}>
+          <HangTag text="GOAL · LESS DIESEL · PER UAF" size={22} tone="bone" f={f} border="dashed" borderColor={C.ink} string={INK} drop={40} />
+        </g>
+        <g transform={`translate(${(1 - handIn) * 400} ${(1 - handIn) * -200})`}>
+          <Hand f={f} x={palm.x} y={palm.y - 14} s={1.25} grip="palm" cues={[b21]} skin={C.glove} sleeve={C.ochre} cuff={C.oxblood} fold rimColor={C.rim} arm={560} seed={5} />
         </g>
       </g>
-      <Plate lines={['STEP ONE · MOSTLY RESEARCH']} y={1180} size={30} p={page} />
     </SVG>
   );
 };
 
-// ================================================================== EPISODE
 const SHOTS: Record<number, React.FC<SceneProps>> = {1: S1, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7};
 const SHOT_ORDER = [1, 2, 3, 4, 5, 6, 7];
 
