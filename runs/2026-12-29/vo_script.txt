@@ -1,7 +1,7 @@
 A diesel price spike pushed some rural Alaska power bills past a thousand dollars, the Anchorage Press reported.
 Alaska's remote microgrids balance supply and demand on their own, with no bigger grid to lean on.
 In August AURORA-AI, a University of Alaska Fairbanks project with the utility Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.
-U A F says it's expected to improve forecasting and reduce diesel use.
+The university says it's expected to improve forecasting and reduce diesel use.
 But project lead Richard Wies estimated a usable product would need a second phase of around seven million dollars.
 He said in August that phase one was mostly research.
 Wies said the project brings together AI with decades of real-world utility data.

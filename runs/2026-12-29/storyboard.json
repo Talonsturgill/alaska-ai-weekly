@@ -5,7 +5,7 @@
   "concept": "The Anchorage Press reported December 23rd that a diesel price spike pushed some rural Alaska electric bills past $1,000. Separately, Alaska's remote microgrids balance supply and demand on their own, with no bigger grid to lean on, and in August a University of Alaska Fairbanks project, AURORA-AI, won a $725,000 federal award (the project total, Department of Energy) with partners including the utility Cordova Electric. UAF says it's expected to improve forecasting and reduce diesel use, an expectation with no figure. Project lead Richard Wies estimated a usable product would need a second phase of around $7 million and said in August that phase one was mostly research. The one point, the goal is less diesel and the work is at step one. Diesel is the thread from the hook (the spike) to the goal (less diesel use), and nothing says the project answers or will lower those bills. Drawn as a big faced copper scale on a plinth island with nothing under its beam, a magenta forecast that only suggests and a gloved hand that decides, a solid $725,000 bar against a dashed $7M estimate climbing out of frame, and a toppled bar that becomes step one. The bill is seen once and never joined to the project. No village, no Cordova label on the scale, no savings figure.",
   "derived_from": "scratch",
   "engine": "infographic-2.5d",
-  "total_seconds": 57.4,
+  "total_seconds": 57.0,
   "fingerprint": {
     "pov": "exploded-diagram",
     "motion_vector": "assemble-build",
@@ -180,7 +180,7 @@
   },
   "open_loop": {
     "plant_t": 15.5,
-    "pay_t": 54.85,
+    "pay_t": 54.45,
     "plant_glow_s": 0.5,
     "plant_sfx": "clank",
     "what": "The plate lands with an empty brass hook under it, so a viewer sees something is still to hang there, and asks what one AI research bet on remote grids actually promises. The scale shows the job, the forecast and the hand show it helps and people decide, the GOAL tag says less diesel with no figure, the dashed bar shows a usable product estimated at around $7 million, the toppled bar shows the funded part is step one, and the button pays it on the plate's hook with STEP ONE \u00b7 RESEARCH. It never pays the bill."
@@ -198,36 +198,36 @@
         "state": "T1 reaching for a neighbor post that dissolves, springing back unlevel"
       },
       {
-        "at_s": 26.823,
+        "at_s": 26.375,
         "state": "T2 eased by the hand's move on a suggestion, still not level"
       },
       {
-        "at_s": 38.432,
+        "at_s": 38.032,
         "state": "T3 small at the foot of the bars, gaping up at the estimate"
       },
       {
-        "at_s": 43.55,
+        "at_s": 43.15,
         "state": "T3b hopping onto step one"
       },
       {
-        "at_s": 49.992,
+        "at_s": 49.592,
         "state": "T3c reaching for the dashed step two and pulling back, the rhyme of the post reach"
       },
       {
-        "at_s": 50.45,
+        "at_s": 50.05,
         "state": "T4 steadied by the hand, never level"
       }
     ]
   },
   "reveals": [
     {
-      "t": 38.432,
+      "t": 38.032,
       "type": "build-on",
       "what": "the dashed ABOUT $7M ESTIMATE outline builds up past the lit $725,000 bar and out of the top of the frame",
       "hold_s": 0.8
     },
     {
-      "t": 39.75,
+      "t": 39.35,
       "type": "build-on",
       "what": "the solid bar topples into step one, nine calendar pages stack inside it and the dashed outline folds into a dashed step two",
       "hold_s": 0.6
@@ -247,15 +247,15 @@
         "level": 1.0
       },
       {
-        "at_s": 34.076,
+        "at_s": 33.676,
         "level": 0.55
       },
       {
-        "at_s": 38.132,
+        "at_s": 37.732,
         "level": 0.0
       },
       {
-        "at_s": 40.05,
+        "at_s": 39.65,
         "level": 0.6
       },
       {
@@ -269,10 +269,10 @@
       }
     ],
     "build_steps": 3,
-    "dip_at": 34.076,
-    "riser_at": 34.476,
-    "silence_at": 38.132,
-    "payoff_at": 38.432,
+    "dip_at": 33.676,
+    "riser_at": 34.076,
+    "silence_at": 37.732,
+    "payoff_at": 38.032,
     "vo_gaps": [],
     "riser_source": "the chalk scrape of the dashed outline climbing, rising in pitch and cut dead into the silence about 0.3 s before 'seven'",
     "button_pattern": "callback",
@@ -393,7 +393,7 @@
       },
       "id": 4,
       "start_s": 25.45,
-      "t": "25.450-31.400"
+      "t": "25.450-31.000"
     },
     {
       "title": "The climb",
@@ -420,8 +420,8 @@
         "detail_note": "primary the dashed outline's climb 60%, secondary the solid bar 25%, tertiary the gaping scale 15%"
       },
       "id": 5,
-      "start_s": 31.4,
-      "t": "31.400-39.750"
+      "start_s": 31.0,
+      "t": "31.000-39.350"
     },
     {
       "title": "Step one",
@@ -448,8 +448,8 @@
         "detail_note": "primary step one and the scale's reach 60%, secondary the quote strip 25%, tertiary the dashed steps 15%"
       },
       "id": 6,
-      "start_s": 39.75,
-      "t": "39.750-50.450"
+      "start_s": 39.35,
+      "t": "39.350-50.050"
     },
     {
       "title": "Steadied, not level",
@@ -476,8 +476,8 @@
         "detail_note": "primary the steadied beam then the page on the plate 70%, secondary the glove 20%, tertiary the wall 10%"
       },
       "id": 7,
-      "start_s": 50.45,
-      "t": "50.450-57.400"
+      "start_s": 50.05,
+      "t": "50.050-57.000"
     }
   ],
   "beats": [
@@ -879,8 +879,8 @@
         "offset": -0.0
       },
       "offset": -0.0,
-      "vo": "U A F says it's expected to improve forecasting and reduce diesel use.",
-      "phrase": "U A F says",
+      "vo": "The university says it's expected to improve forecasting and reduce diesel use.",
+      "phrase": "The university says it's",
       "shows": "a magenta ForecastTrace draws a curve ahead of the demand bowl on a hard cut to a low three-quarter close on the scale, its cone widening, then curls its tip round like a waiter's arm and holds out a small SUGGESTION tag to the scale, a plate reads SUGGESTION",
       "sfx": "swoosh",
       "means": "suggestion",
@@ -900,21 +900,21 @@
         "reaction": "the scale's eyes follow the tag",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "25.450-26.823",
+      "t": "25.450-26.375",
       "key": 12
     },
     {
       "id": 13,
       "shot": 4,
-      "at_s": 26.823,
+      "at_s": 26.375,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
         "fraction": 0.0,
-        "offset": 1.373
+        "offset": 0.925
       },
-      "offset": 1.373,
-      "vo": "U A F says it's expected to improve forecasting and reduce diesel use.",
+      "offset": 0.925,
+      "vo": "The university says it's expected to improve forecasting and reduce diesel use.",
       "phrase": "says it's expected to",
       "shows": "a canvas work-gloved hand on a charcoal sleeve reaches in from the right, takes the tag between finger and thumb, reads it with a tilt of the wrist and flips it to its back, then pinches the ink-iron weight and slides it along the beam before the bowl dips, the SUGGESTION side gone with the flip, while the scale's face eases, a plate reads PEOPLE DECIDE",
       "sfx": "slide",
@@ -935,21 +935,21 @@
         "reaction": "the beam settles a notch, still not level",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "26.823-30.027",
+      "t": "26.375-29.613",
       "key": 13
     },
     {
       "id": 14,
       "shot": 4,
-      "at_s": 30.027,
+      "at_s": 29.613,
       "vo_line": 3,
       "anchor": {
         "vo_line": 3,
         "fraction": 0.0,
-        "offset": 4.577
+        "offset": 4.163
       },
-      "offset": 4.577,
-      "vo": "U A F says it's expected to improve forecasting and reduce diesel use.",
+      "offset": 4.163,
+      "vo": "The university says it's expected to improve forecasting and reduce diesel use.",
       "phrase": "reduce diesel use.",
       "shows": "a cream HangTag with a dashed border swings onto the Genset bowl's chain as the hand leaves with its tag, the only text on the Genset bowl, the soot plume unchanged, a plate reads GOAL \u00b7 LESS DIESEL \u00b7 PER UAF",
       "sfx": "rattle",
@@ -970,13 +970,13 @@
         "reaction": "the tag rocks on the chain",
         "ambient": "a bright daylight room tone and the chains ticking"
       },
-      "t": "30.027-31.400",
+      "t": "29.613-31.000",
       "key": 14
     },
     {
       "id": 15,
       "shot": 5,
-      "at_s": 31.4,
+      "at_s": 31.0,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -1006,13 +1006,13 @@
         "reaction": "chalk dust drifts off the key",
         "ambient": "a quiet room tone and chalk on a board"
       },
-      "t": "31.400-34.476",
+      "t": "31.000-34.076",
       "key": 15
     },
     {
       "id": 16,
       "shot": 5,
-      "at_s": 34.476,
+      "at_s": 34.076,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -1041,13 +1041,13 @@
         "reaction": "chalk dust puffs at each dash",
         "ambient": "a quiet room tone and chalk on a board"
       },
-      "t": "34.476-38.432",
+      "t": "34.076-38.032",
       "key": 16
     },
     {
       "id": 17,
       "shot": 5,
-      "at_s": 38.432,
+      "at_s": 38.032,
       "vo_line": 4,
       "anchor": {
         "vo_line": 4,
@@ -1077,20 +1077,20 @@
         "ambient": "a quiet room tone and chalk on a board"
       },
       "kick": true,
-      "t": "38.432-39.750",
+      "t": "38.032-39.350",
       "key": 17
     },
     {
       "id": 18,
       "shot": 6,
-      "at_s": 39.75,
+      "at_s": 39.35,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
         "fraction": 0.0,
-        "offset": 0.0
+        "offset": -0.0
       },
-      "offset": 0.0,
+      "offset": -0.0,
       "vo": "He said in August that phase one was mostly research.",
       "phrase": "He said in August",
       "shows": "the solid $725,000 bar tips over and lies down as step one's outline, nine torn calendar pages drift down and stack inside it, and the dashed outline folds down out of the sky into one dashed second step above it",
@@ -1113,13 +1113,13 @@
         "reaction": "the stack squashes and settles",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "39.750-43.550",
+      "t": "39.350-43.150",
       "key": 18
     },
     {
       "id": 19,
       "shot": 6,
-      "at_s": 43.55,
+      "at_s": 43.15,
       "vo_line": 5,
       "anchor": {
         "vo_line": 5,
@@ -1148,20 +1148,20 @@
         "reaction": "the dust settles on the tread",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "43.550-44.500",
+      "t": "43.150-44.100",
       "key": 19
     },
     {
       "id": 20,
       "shot": 6,
-      "at_s": 44.5,
+      "at_s": 44.1,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
         "fraction": 0.0,
-        "offset": 0.0
+        "offset": -0.0
       },
-      "offset": 0.0,
+      "offset": -0.0,
       "vo": "Wies said the project brings together AI with decades of real-world utility data.",
       "phrase": "Wies said the project",
       "shows": "a cream ledger strip unrolls across the board above the steps and types its quote in one row as the phase chip shrinks away, an attribution chip ticking on under it, a plate reads \"DECADES OF REAL-WORLD UTILITY DATA\" \u00b7 RICHARD WIES, UAF, AUGUST",
@@ -1184,13 +1184,13 @@
         "reaction": "the strip's curl flattens",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "44.500-46.788",
+      "t": "44.100-46.388",
       "key": 20
     },
     {
       "id": 21,
       "shot": 6,
-      "at_s": 46.788,
+      "at_s": 46.388,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
@@ -1219,13 +1219,13 @@
         "reaction": "the dashed step's chalk shivers",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "46.788-49.992",
+      "t": "46.388-49.592",
       "key": 21
     },
     {
       "id": 22,
       "shot": 6,
-      "at_s": 49.992,
+      "at_s": 49.592,
       "vo_line": 6,
       "anchor": {
         "vo_line": 6,
@@ -1255,20 +1255,20 @@
         "reaction": "the dashes flicker and hold",
         "ambient": "a quiet room tone and paper settling"
       },
-      "t": "49.992-50.450",
+      "t": "49.592-50.050",
       "key": 22
     },
     {
       "id": 23,
       "shot": 7,
-      "at_s": 50.45,
+      "at_s": 50.05,
       "vo_line": 7,
       "anchor": {
         "vo_line": 7,
         "fraction": 0.0,
-        "offset": 0.0
+        "offset": -0.0
       },
-      "offset": 0.0,
+      "offset": -0.0,
       "vo": "Less diesel is the goal. Research is step one.",
       "phrase": "Less diesel is the",
       "shows": "a canvas work-gloved hand on a charcoal sleeve on the match cut from the small scale's beam to the big scale's beam at the same screen height, back in the daylight room under the window onto the Alaska Range, rests its flat palm on the beam beside the ink-iron weight and steadies it, the beam swaying a degree under the glove and never coming level, while the scale's face looks up at the hand and the GOAL tag sways",
@@ -1291,13 +1291,13 @@
         "reaction": "the bowls swing gently",
         "ambient": "a bright daylight room tone"
       },
-      "t": "50.450-54.850",
+      "t": "50.050-54.450",
       "key": 23
     },
     {
       "id": 24,
       "shot": 7,
-      "at_s": 54.85,
+      "at_s": 54.45,
       "vo_line": 7,
       "anchor": {
         "vo_line": 7,
@@ -1326,7 +1326,7 @@
         "reaction": "the page turns once and settles",
         "ambient": "a bright daylight room tone"
       },
-      "t": "54.850-57.400",
+      "t": "54.450-57.000",
       "key": 24
     }
   ]
