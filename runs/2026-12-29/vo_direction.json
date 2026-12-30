@@ -1,0 +1,85 @@
+{
+ "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+ "notes": "Style: Warm, natural, conversational public-radio read, even-handed and plainspoken, neither hype nor gloom. Open with real concern on the bill spike, then move straight into the next line with only a short breath at the period. When the project comes in, shift to a fresh, neutral reporting color so it never sounds like the answer to those bills, and carry the award line forward in one easy run through to the figure. Give the federal award and the university's expectation genuine credit, a small lift and some warmth. On 'But project lead Richard Wies estimated', settle lower and firmer without slowing, plain fact, no gotcha. The August line is light and factual, a half-smile at most, never mocking, with weight on 'mostly'. The last three short sentences are the landing and each gets its own color, not a list and never sing-song, with just a quick breath between them. 'Less diesel is the goal' is warm and clear. 'Step one is mostly research' is lighter and honest, with real weight on 'mostly'. 'Step two has an estimated cost' settles, level and plain, landing on 'estimated'. In the award line only, say 'University of Alaska Fairbanks' in full, every word. In the line after it, 'UAF' is just the three letters, U A F.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "style_prompt": "### DIRECTOR'S NOTES\nStyle: Warm, natural, conversational public-radio read, even-handed and plainspoken, neither hype nor gloom. Open with real concern on the bill spike, then move straight into the next line with only a short breath at the period. When the project comes in, shift to a fresh, neutral reporting color so it never sounds like the answer to those bills, and carry the award line forward in one easy run through to the figure. Give the federal award and the university's expectation genuine credit, a small lift and some warmth. On 'But project lead Richard Wies estimated', settle lower and firmer without slowing, plain fact, no gotcha. The August line is light and factual, a half-smile at most, never mocking, with weight on 'mostly'. The last three short sentences are the landing and each gets its own color, not a list and never sing-song, with just a quick breath between them. 'Less diesel is the goal' is warm and clear. 'Step one is mostly research' is lighter and honest, with real weight on 'mostly'. 'Step two has an estimated cost' settles, level and plain, landing on 'estimated'. In the award line only, say 'University of Alaska Fairbanks' in full, every word. In the line after it, 'UAF' is just the three letters, U A F.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+ "pronunciations": {
+  "AURORA-AI": "uh-ROAR-uh A I",
+  "UAF": "U A F"
+ },
+ "heard": {
+  "Cordova": ["cordoba"]
+ },
+ "lines": [
+  {
+   "idx": 0,
+   "text": "A diesel price spike pushed some rural Alaska power bills past a thousand dollars, the Anchorage Press reported.",
+   "intent": "hook",
+   "emphasis": "thousand",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The peg pulls with forward concern and lands the bill figure, then closes on the attribution and moves on with only a short breath, so it sits beside the project without a held beat setting it up as the project's problem."
+  },
+  {
+   "idx": 1,
+   "text": "Remote microgrids balance supply and demand with no bigger grid to lean on.",
+   "intent": "setup",
+   "emphasis": "no",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "A calm, explanatory drop after the hook resets the register to neutral context, and 'no bigger grid' carries the title's idea without drama, flowing on into the project line."
+  },
+  {
+   "idx": 2,
+   "text": "In August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.",
+   "intent": "stat",
+   "emphasis": "won",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The project enters in a fresh, brighter color (credit where it's earned), the full university name said out here only, and the line carried in one run to the award figure so its 10 second read tightens without clipping the number."
+  },
+  {
+   "idx": 3,
+   "text": "UAF says it's expected to improve forecasting and reduce diesel use.",
+   "intent": "setup",
+   "emphasis": "reduce",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "The attributed expectation, read warm and level, with 'UAF' as three letters so the credit stays sincere and brief without being sold as a result."
+  },
+  {
+   "idx": 4,
+   "text": "But project lead Richard Wies estimated a usable product would need a second phase, around seven million dollars.",
+   "intent": "reveal",
+   "emphasis": "million",
+   "energy": 2,
+   "tags": [],
+   "pause_before": false,
+   "why": "The turn settles lower and firmer, not sharper and not slower. Saying 'estimated' plainly and letting 'seven million' land makes the distance a fact, not a gotcha."
+  },
+  {
+   "idx": 5,
+   "text": "In August he called phase one mostly research.",
+   "intent": "wry",
+   "emphasis": "mostly",
+   "energy": 3,
+   "tags": [],
+   "pause_before": false,
+   "why": "A lighter, quicker lift off the low reveal, with at most a half-smile. Weight on 'mostly' keeps the hedge alive for the button's callback, and the next line follows on a short breath."
+  },
+  {
+   "idx": 6,
+   "text": "Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.",
+   "intent": "button",
+   "emphasis": "estimated",
+   "energy": 4,
+   "tags": [],
+   "pause_before": false,
+   "why": "The line to land. Warm and clear on the goal, lighter on 'mostly research', then level on 'estimated cost': three colors, not a list, each period a quick breath rather than a held rest."
+  }
+ ],
+ "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: Warm, natural, conversational public-radio read, even-handed and plainspoken, neither hype nor gloom. Open with real concern on the bill spike, then move straight into the next line with only a short breath at the period. When the project comes in, shift to a fresh, neutral reporting color so it never sounds like the answer to those bills, and carry the award line forward in one easy run through to the figure. Give the federal award and the university's expectation genuine credit, a small lift and some warmth. On 'But project lead Richard Wies estimated', settle lower and firmer without slowing, plain fact, no gotcha. The August line is light and factual, a half-smile at most, never mocking, with weight on 'mostly'. The last three short sentences are the landing and each gets its own color, not a list and never sing-song, with just a quick breath between them. 'Less diesel is the goal' is warm and clear. 'Step one is mostly research' is lighter and honest, with real weight on 'mostly'. 'Step two has an estimated cost' settles, level and plain, landing on 'estimated'. In the award line only, say 'University of Alaska Fairbanks' in full, every word. In the line after it, 'UAF' is just the three letters, U A F.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nA diesel price spike pushed some rural Alaska power bills past a thousand dollars, the Anchorage Press reported.\nRemote microgrids balance supply and demand with no bigger grid to lean on.\nIn August AURORA-AI, a University of Alaska Fairbanks project with Cordova Electric, won a seven hundred twenty-five thousand dollar federal award.\nUAF says it's expected to improve forecasting and reduce diesel use.\nBut project lead Richard Wies estimated a usable product would need a second phase, around seven million dollars.\nIn August he called phase one mostly research.\nLess diesel is the goal. Step one is mostly research. Step two has an estimated cost."
+}

@@ -48,6 +48,7 @@ HAND = "a canvas work-gloved hand on an ochre canvas work-jacket sleeve with an 
 # Gate 0F round 2 (runner 11): line 5 'In August he called phase one mostly research.' (crouch, key 22, now on 'one'),
 # line 6 'Less diesel is the goal. Step one is mostly research. Step two has an estimated cost.' (ring, key 25, on 'estimated',
 # the second last word, so the b22 to b23 gap stays under 5.0 s). Plates say MOSTLY RESEARCH so the screen keeps c-20's hedge. 109 words.
+# Phase 5 synth (105 w, 42.6 s, runner 13): key 9 (hook rack focus) re-anchored University to Alaska to break a 4-gap metronome run, and key 25 (ring, loop pay) moved to fraction 0.98 of line 6 (the close of cost., about 42.46 s) so the open loop spans 35 s or more (plant 7.34 s).
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 B = [
  (1, 0, 0.0, "ratchet", BILL,
@@ -74,7 +75,7 @@ B = [
  (8, 2, 0.0, "clank", "a brass BrassPlate on an ink backing board",
   "lands on the graphic match, its top engraved rule exactly where the beam just was, set low and close into the saffron wall with weight beside a small window onto the Alaska Range with flat terracotta-umber spruce, its first row engraving letter by letter with a spark at the cutter, an empty brass hook under it",
   "proud", "AURORA-AI · UAF-LED · IN AUGUST", "window-shaft motes drift across the plate", ""),
- (9, 2, W("University"), "clink", "the empty brass hook under the plate",
+ (9, 2, W("Alaska"), "clink", "the empty brass hook under the plate",
   "takes the frame's focus in a rack focus, swings once and ticks the ink backing board, still empty, and holds a full second, the same hook that glinted beside the scale's face",
   "steady", "", "the hook rocks to rest", ""),
  (10, 2, W("Cordova"), "scribble", "the plate's second row",
@@ -117,7 +118,7 @@ B = [
  (24, 6, W("Step"), "swish", "one torn calendar page with a brass grommet",
   "drifts in as the camera cranes up off the scale and stops on the bottom of the plate (the $725,000 row, the hook), and catches on the plate's empty hook on 'one', the never-level beam and the glove held below frame, the Cordova row above the top edge and no hand in the last frame",
   "hopeful", "STEP ONE · MOSTLY RESEARCH", "the page turns once on the hook", ""),
- (25, 6, W("estimated"), "ring", "the torn page's brass grommet",
+ (25, 6, 0.98, "ring", "the torn page's brass grommet",
   "settles against the plate and ticks the brass once on 'estimated' as the last line closes, the page swaying on the hook into the fade, the beam and glove still below frame and no hand in the last frame",
   "hopeful", "", "the page sways and settles", ""),
 ]
