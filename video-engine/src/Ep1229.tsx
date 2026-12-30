@@ -234,8 +234,13 @@ const S1: React.FC<SceneProps> = ({p}) => {
   const cam = 1.24 + 0.1 * easeIO(f, 0, p.dur);
   const jolt = f >= lock ? 22 * Math.exp(-(f - lock) / 7) * Math.cos((f - lock) / 2.2) : 0;
   const tear = ease(f, b(3), 12);
-  const swing = Math.sin(f / 15) * 1.6 + 5 * ring(f, b(3), 26, 5) + tear * 3;
+  // the hook frame moves from frame one: the bill is still swinging from being pinned up, damping into the lock
+  const swing = Math.sin(f / 15) * 1.6 + 5 * ring(f, b(3), 26, 5) + tear * 3 - 6 * Math.exp(-f / 14);
   const head = 1 - easeIO(f, b(3), 18);
+  // the source chip enters as the headline (and its PER ANCHORAGE PRESS line) fades, hanging from one pin until b4
+  const chipIn = b(3) + 6;
+  const settle = ease(f, b(4), 12);
+  const hang = (1 - settle) * (2.2 + 0.6 * Math.sin(f / 9)) + 0.8 * ring(f, b(4), 18, 4);
   const cord = Math.sin(f / 14 + 0.9) * 30 + 14 * ring(f, lock, 20, 6);
   const glow = 0.85 + 0.15 * Math.sin(f / 7) * Math.sin(f / 13);
   // the digit drums spin (blurred, no readable value) until the lock, then the last drum drops in
@@ -244,7 +249,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
     if (f >= stop) return null;
     return (
       <g key={i} transform={`translate(${330 + i * 66} 452)`}>
-        {[0, 1, 2].map((k) => <rect key={k} x={4} y={-70 + ((f * 23 + k * 33 + i * 17) % 99) - 20} width={46} height={12} rx={4} fill={INK} opacity={0.55} />)}
+        {[0, 1, 2, 3].map((k) => <rect key={k} x={2} y={-78 + ((f * 29 + k * 27 + i * 17) % 108) - 20} width={52} height={16} rx={4} fill={INK} opacity={0.55} />)}
       </g>
     );
   };
@@ -299,12 +304,17 @@ const S1: React.FC<SceneProps> = ({p}) => {
           <PushPin x={0} y={0} color={C.copper} />
         </g>
         {/* the source chip, pinned under the bill with a second pin */}
-        <g transform={`translate(0 ${-24 * (1 - ease(f, b(4), 14))})`}>
-          <Plate text="PER ANCHORAGE PRESS · DECEMBER 23RD" y={1276} size={24} rot={-1.5} p={ease(f, b(4), 10)} />
-          <PushPin x={300} y={1258} drop={ease(f, b(4), 12)} color={C.copper} />
+        {/* c-01's attribution never leaves while the figure is up: the headline carries PER ANCHORAGE PRESS until the tear,
+            the chip drops in on one pin as the headline fades, and on 'Anchorage' (b4) its second pin lands and it settles flat */}
+        <g transform={`translate(0 ${-24 * (1 - ease(f, chipIn, 14))})`}>
+          <g transform={`rotate(${hang} 254 1256)`}>
+            <Plate text="PER ANCHORAGE PRESS · DECEMBER 23RD" y={1276} size={24} rot={-1.5} p={ease(f, chipIn, 10)} />
+          </g>
+          <PushPin x={254} y={1256} drop={ease(f, chipIn, 12)} color={C.copper} />
+          <PushPin x={838} y={1256} drop={ease(f, b(4), 12)} color={C.copper} />
         </g>
       </g>
-      <Plate text="SOME RURAL BILLS TOPPED $1,000" y={500} size={40} p={head} tone="ink" />
+      <Plate text="SOME RURAL BILLS TOPPED $1,000" sub="PER ANCHORAGE PRESS" subSize={24} y={500} size={40} p={head} tone="ink" />
     </SVG>
   );
 };
@@ -363,7 +373,7 @@ const S2: React.FC<SceneProps> = ({p}) => {
 
 // ================================================================== S3 the plate and its empty hook
 /** the brass project plate on its ink backing board; rows engrave in left to right behind a spark */
-const ROW3 = '$725,000 PROJECT TOTAL · PER UAF';
+const ROW3 = '$725,000 PROJECT AWARD · PER UAF';
 const ProjectPlate: React.FC<{f: number; x: number; y: number; t: number[]; sweep?: number; blur?: number}> = ({f, x, y, t, sweep = -1, blur = 0}) => {
   const rows: {parts: [string, number][]; y: number}[] = [
     {parts: [['AURORA-AI · UAF-LED · IN AUGUST', 36]], y: 70},
