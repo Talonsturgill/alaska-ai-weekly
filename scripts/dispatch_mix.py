@@ -932,9 +932,7 @@ def main():
             "recast": [{"beat": r["id"], "board_name": r["name"], "asked": r["asked"], "played": r["played"],
                         "why": r["why"]} for r in RECASTS],
             "events": [{"t": t, "kind": k, "class": c, "pan": p, "label": EVENT_LABELS[i],
-                        **event_timing(i, t),
-                        **({"hits_s": [round(t + float(h), 3) for h in _board["beats"][i]["sfx_hits"]]}
-                           if _board["beats"][i].get("sfx_hits") else {})}
+                        **event_timing(i, t)}
                        for i, (t, k, c, p) in enumerate(EVENTS)],
             "ambience": {
                 "note": "continuous layers under the whole film, faded in over 1.8 s and out over 2.6 s",
