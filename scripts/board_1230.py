@@ -36,7 +36,7 @@ STAT = "100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS"
 # Box scatters are proportion only, never countable, and no numeral other than 100, 35 and 90 is painted (the sites
 # plate reads THREE SITES, the date plate OCTOBER 8TH). The cursor checks at an even pace, never zipping. No taffy
 # gag, no AlaskaOutline locator, no stamp (the hook plate slides in with a tick). It's a study: TESTED is on screen.
-# 'A person checks every box' is the film's own line, the authors' attribution chip only rides the upside line.
+# 'So every box needs a human check' is the film's own line, the authors' attribution chip only rides the upside line.
 # key, line, anchor, sfx, subject, action, emotion, annotation (plate text), reaction, rehook
 # Round 2 (Gate 0B/0C/0D round 1 fixes): keys renumbered 1 to 22 in time order. S2 ends in orbit, S3 is a
 # validation print in a steel inspection frame (no light table, no brass), the fair case stays in the analyst's
@@ -53,38 +53,38 @@ B = [
   "smug", "", "the boxes bob once as they land", ""),
  (4, 1, 0.0, "creak", BEAR,
   "rolls its head up inside Brack and stares flat at the camera while the bearless boxes around it stay cyan and proud, because nobody has looked yet",
-  "unimpressed", "", "the bearless boxes blink their dot eyes", ""),
+  "unimpressed", "", "the bearless boxes blink their dot eyes as the plate's 35% chip pulses once on 'thirty-five'", ""),
  (5, 2, 0.0, "swoosh", "the camera",
   "rises straight up off the tile through a cloud wisp into orbit, the tile shrinking into the Beaufort Sea coastline under a cyan-lensed SatelliteEye looking down",
   "focused", "TESTED · SATELLITE + DEEP LEARNING · PER USGS", "the satellite's solar wings tilt and the limb glows", ""),
- (6, 2, W("deep"), "blip", "the SatelliteEye",
-  "clicks its shutter and a thin cyan scanline sweeps down onto the coastline below, a scatter of tiny cyan box glints pricking on along the shore",
+ (6, 2, W("deep"), "tick", "the SatelliteEye",
+  "clicks its shutter with a dry mechanical click and a tiny descending scan tick, and a thin cyan scanline sweeps down onto the coastline below, a scatter of tiny cyan box glints pricking on along the shore",
   "focused", "", "the solar wings recoil a hair", ""),
  (7, 2, W("three"), "ding", "the SatelliteEye",
-  "tracks its lens along the unlabelled coast and three soft ink rings bloom one after another, each one where its shutter clicks, no name on any of them",
+  "tracks its lens along the unlabelled coast and three cream #FBF3DE rings (4 px stroke, 1.5 px ink outer edge, at most 90 px across, on the box-glint plane z -130) bloom one after another at 0, 0.55 and 1.1 s, each in 10 frames on a shutter click and rippling once, centred on lit tundra or shore and never on open sea, no name, label or dot on any of them",
   "curious", "THREE SITES · BEAUFORT SEA COAST · PER USGS", "each ring ripples as the lens passes", ""),
- (8, 2, W("October"), "paper", "the SatelliteEye",
+ (8, 2, W("in"), "paper", "the SatelliteEye",
   "holds in orbit as a cream plate slides in under it and its square lens irises down toward the coast, framing the next picture",
   "focused", "MARINE MAMMAL SCIENCE · OCTOBER 8TH", "the plate settles and the lens glints once", ""),
  (9, 3, 0.0, "thud", "a cream plate with an ink border",
   "lands on the bottom rail of a steel inspection frame holding a validation print, and Brack, small and eager on the print's corner, lunges to box the PER USGS chip on it, aims with one corner, catches itself mid-squeeze and backs off with an innocent face",
   "innocent", "90% AVERAGE PRECISION · VALIDATION · PLEIADES NEO · PER USGS", "the plate wobbles where Brack nearly boxed it", ""),
  (10, 3, W("ninety"), "ratchet", BRACK,
-  "pinches the nickel tape's pull tab between two bracket corners and drags the 90 tape sideways toward a new-imagery tile clipped beside the print, the tape's ticks visibly failing to line up with the new tile's own ruler for a held half second, then the tape snaps back into its case while Brack blinks",
+  "pinches the nickel tape's pull tab between two bracket corners and drags the 90 tape sideways toward a new-imagery tile clipped beside the print, the tape's ticks visibly failing to line up with the new tile's own ruler for a held half second, then the tape snaps back into its case on the word 'measure' (its own sub-cue, never a fixed offset) while Brack blinks",
   "sheepish", "", "the tape case spins once and settles", ""),
  (11, 4, 0.0, "slam", TILE,
   "slams in fresh over the inspection frame like a slide in a projector, the 90 plate gone with the frame, bears lying on the tundra and a long empty shore",
   "eager", STAT, "the tile's edge shudders and settles", ""),
- (12, 4, W("box"), "boing", BRACK,
+ (12, 4, W("images"), "boing", BRACK,
   "spawns sibling boxes off its corners, two of them bonking corners and springing apart, until every bear is inside a box, and the whole field holds one proud lit second",
   "eager", "", "the siblings bob and settle", ""),
  (13, 4, W("two"), "hiss", "the field of boxes",
   "wilts box by box, staggered and uncountable, each empty box dropping its brackets and sagging down onto the coast, until about 1 in 3 stays lit cyan around a bear and the other 2 in 3 lie dark grey with sheepish faces around plain coast, the field holding still at the end as the plate's 35% chip pulses once",
   "sheepish", "", "each grey box lets out a soft sag", ""),
  (14, 5, 0.0, "ping", "the camera",
-  "pulls out off the tile to reveal it on a monitor at an analyst's desk in a dim room, a rust-sleeved hand under a warm lamp sliding the mouse, and that motion driving a warm amber cursor in from the screen's right edge",
+  "pulls out off the tile to reveal it on a monitor at an analyst's desk in a dim room, an oatmeal-sleeved hand under a warm lamp sliding the mouse, and that motion driving a warm amber cursor in from the screen's right edge",
   "tense", "A PERSON CHECKS", "the lamp pool warms on the hand", ""),
- (15, 5, W("checks"), "swish", "every box on the screen, grey and cyan",
+ (15, 5, W("needs"), "swish", "every box on the screen, grey and cyan",
   "turns its face tab toward the amber cursor at once in one tight flick and holds for a full beat while Brack sweats at the centre, the hand stopped dead, index finger raised over the button, not clicking yet",
   "nervous", "", "a bead of sweat drops off Brack's face tab", "rehook: a new actor, the person, turns the number into a job"),
  (16, 6, 0.0, "click", "the analyst's index finger",
@@ -92,12 +92,12 @@ B = [
   "steady", "PER THE AUTHORS", "the cursor's click ring opens with each press", ""),
  (17, 6, W("bears"), "chime", "the checked boxes",
   "change one click at a time at an even pace, the PER THE AUTHORS chip still pinned to the cursor: where a person finds a bear the four brackets close into one rounded amber frame with an ink check tick, and where they find plain coast the box deflates with a soft pff, its face tab folding flat",
-  "relieved", "FEW MISSES · MANY FALSE ALARMS · A PERSON CHECKS", "the bear inside a closed frame lifts its head", ""),
+  "relieved", "FEW MISSES · MANY FALSE ALARMS · A PERSON CHECKS", "the bear inside a closed frame lifts its head, and in this beat's last 0.8 s the camera starts its crane down toward the desk", ""),
  (18, 7, 0.0, "clunk", "a graphite stopwatch with a blank face",
-  "drops onto the desk in the lamp pool with a clunk as the camera cranes down to a low eye-level macro, its hand parked inside a slowly rotating dotted pending ring, beside the rust-sleeved hand, which rests flat and doesn't reach for it",
+  "drops onto the desk in the lamp pool with a clunk as the camera cranes down to a low eye-level macro, its hand parked inside a slowly rotating dotted pending ring, beside the oatmeal-sleeved hand, which rests flat and doesn't reach for it, the crane already settled as it lands",
   "blank", "THE ABSTRACT DOESN'T SAY", "the stopwatch rocks on its back and stills", ""),
- (19, 7, W("measured"), "glass", BRACK,
-  "comes into focus as the focus racks from the stopwatch's blank face to the monitor behind, pressed against the inside of the glass and tapping it with one corner toward the stopwatch, which doesn't budge, while a line of grey boxes shuffles forward on the screen, still waiting for the cursor",
+ (19, 7, W("gives"), "glass", BRACK,
+  "comes into focus, THE ABSTRACT DOESN'T SAY still up, as the focus racks from the stopwatch's blank face to the monitor behind, pressed against the inside of the glass and tapping it with one corner toward the stopwatch, which doesn't budge, while a line of grey boxes shuffles forward on the screen, still waiting for the cursor",
   "uneasy", "", "the waiting boxes shuffle forward a step", ""),
  (20, 8, 0.0, "clack", "one cyan box holding a bear beside one empty dark grey box",
   "land side by side on a hard cut to a straight top-down view of the tile, cyan then grey a tenth of a second apart, the amber cursor resting unclicked between them, the plate up again",
@@ -127,7 +127,7 @@ S = [
  (4, 4, "wide-establish", "wide", "overhead", "summer-coast-tile", "top-down-map", "grid-modular", "assemble-build", "multiplicity-swarm", "mask-wipe", "build", "Two in three",
   "A fresh new-imagery tile slams in over the inspection frame, Brack spawning sibling boxes until every bear is in one, one proud lit second, then about 1 in 3 staying lit around a bear and 2 in 3 wilting dark grey around plain coast, the whole field held in frame, 100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS"),
  (5, 5, "alt-vantage", "medium", "eye", "analyst-desk-monitor", "instrument-screen", "hud-instrument-frame", "horizontal-traverse", "instrument-as-subject", "pull-out", "carry", "A person checks",
-  "A pull out off the tile to a monitor at an analyst's desk in a dim room, the rust-sleeved hand sliding the mouse and driving an amber cursor in, every box on the screen turning to face it while the finger hangs over the button and Brack sweats, A PERSON CHECKS, then the finger pressing at an even pace under PER THE AUTHORS, bear boxes closing into amber frames and empty ones deflating, FEW MISSES · MANY FALSE ALARMS · A PERSON CHECKS, then a crane down to a low macro on the desk where a blank graphite stopwatch drops beside the resting hand, THE ABSTRACT DOESN'T SAY, and the focus racks to Brack tapping the inside of the screen while grey boxes wait in line"),
+  "A pull out off the tile to a monitor at an analyst's desk in a dim room, the oatmeal-sleeved hand sliding the mouse and driving an amber cursor in, every box on the screen turning to face it while the finger hangs over the button and Brack sweats, A PERSON CHECKS, then the finger pressing at an even pace under PER THE AUTHORS, bear boxes closing into amber frames and empty ones deflating, FEW MISSES · MANY FALSE ALARMS · A PERSON CHECKS, then a crane down to a low macro on the desk where a blank graphite stopwatch drops beside the resting hand, THE ABSTRACT DOESN'T SAY, and the focus racks to Brack tapping the inside of the screen while grey boxes wait in line"),
  (6, 8, "two-up", "close", "overhead", "summer-coast-tile", "top-down-map", "fullbleed-split", "push-in-only", "single-organic-hero", "hard-cut", "match", "Not every box a bear",
   "A hard cut on 'Every' to a straight top-down two-up of one cyan box with a bear beside one empty dark grey box, the cursor unclicked between them, 100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS, held, then the bear peeking into the empty box and shrugging, then yawning back and the camera pushing into the cyan box to loop"),
 ]
@@ -140,7 +140,7 @@ CENTER = {1: "the headline y440 to 600, the tile full frame, the bear x400 to 68
           2: "orbit indigo above y700, the Earth limb arcing y700 to 820, the coastline below y820 to 1300 with three ink rings at about x300, x540 and x780 along it, the SatelliteEye x380 to 700 y480 to 700 looking down with its square lens at about x540 y640, the plates y1200 to 1300, and the shot ends in orbit",
           3: "the slate wall full frame, the steel inspection frame x80 to 1000 y600 to 1180, the validation print x140 to 520 y680 to 1100 with Brack small on its corner, its edges registered to where the satellite's square lens sat, the cream 90 plate on the frame's bottom rail x120 to 960 y1190 to 1290, the tape case x560 y1000 with the tape running right toward the new-imagery tile x620 to 980 y680 to 1100 whose Tick ruler runs down its left edge, never below the 90 row",
           4: "the tile full frame and held wide through the wilt, the bears at about x260 y800, x560 y1040 and x820 y760 each in a lit box, the field of boxes x60 to 1020 y600 to 1300, at least 90 px each, empty boxes only on tundra and sand, never on the sea, the plate y1200 to 1300",
-          5: "the dim olive-grey wall, the monitor screen x60 to 1020 y520 to 1180 holding at most 9 boxes each at least 120 px with face tabs at least 40 px and eyes at least 9 px, Brack centred x440 to 640 at least 200 px, the cursor at least 72 px entering from the right edge to x820 y760, the hand and mouse x700 to 1000 y1150 to 1325 above the caption band, plates y420 to 505 above the monitor; then the desk macro, the stopwatch x200 to 480 y860 to 1140 in the lamp pool, the resting hand x560 to 960 y1000 to 1300, the monitor soft behind y380 to 820 with the waiting grey boxes and Brack against the glass, the chip x80 to 520 y1190 to 1290",
+          5: "the dim olive-grey wall showing at x0 to 116, x964 to 1080 and y420 to 536, the monitor screen x140 to 940 y560 to 1100 in a graphite bezel 24 px outside it, holding at most 9 boxes each at least 120 px with face tabs at least 40 px and eyes at least 9 px, Brack centred x440 to 640 at least 200 px, the cursor at least 72 px entering from the right edge to x820 y760, the hand and mouse x700 to 1000 y1150 to 1325 on the desk plane clear of the bezel and above the caption band, plates on the wall band y420 to 520 above the monitor; then the desk macro, the stopwatch x300 to 560 y900 to 1160 (at least 240 px, blank face to camera) in the lamp pool with its contact shadow, the resting hand x620 to 1000 y1000 to 1300, the monitor soft behind y420 to 860 with the waiting grey boxes (at least 90 px) and Brack against the glass (at least 160 px, eyes at least 9 px after the rack), the chip x80 to 520 y1190 to 1290",
           6: "the hard top-down two-up, the cyan box with the bear x120 to 520 y760 to 1160 (at least 240 px, face tab 70 px) and the empty dark grey box x560 to 960 y760 to 1160, both on tundra, the cursor at x540 y1180 between them, the plate y460 to 560"}
 HERO = {
  1: ("Brack + TopPolarBear + CoastTile + popcorn boxes + VisionGrid", "primary Brack and the bear 60%, secondary the popcorn boxes 30%, tertiary the tile and scanline 10%"),
@@ -150,20 +150,20 @@ HERO = {
  5: ("monitor + MouseCursor + MouseHand + Brack and the boxes on screen + ClaimChip + Stopwatch + PendingMark", "primary the boxes turning to the cursor 50%, secondary the hand and the stopwatch 35%, tertiary the room 15%"),
  6: ("Brack + empty grey box + TopPolarBear + MouseCursor + CoastTile", "primary the two boxes side by side 60%, secondary the bear's peek and shrug 25%, tertiary the cursor 15%"),
 }
-HITS = {}
+HITS = {6: [0.12], 7: [0.55, 1.1]}
 PARTS = {1: 44, 2: 42, 3: 38, 4: 52, 5: 50, 6: 40}
 KICKS = (11,)
 CAMERA = {1: "craneDown+dollyThrough:straight down through the scanline onto the tile in under a second and then a slow push on Brack",
           2: "riseWith+truckAcross:rises off the tile to orbit and then trucks slowly along the coast with the satellite's lens and ends in orbit",
           3: "truckAcross:a slow truck right following the tape toward the new tile",
           4: "riseWith:a slight rise off the field as the boxes grey so the whole proportion stays in frame",
-          5: "orbitReveal+dollyThrough+craneDown:pulls back and swings off the tile to reveal the monitor on the desk and pushes slowly on the screen as the boxes turn and then cranes down to a low macro on the desk and racks focus from the stopwatch to the screen",
+          5: "orbitReveal+dollyThrough+craneDown:pulls back and swings off the tile to reveal the monitor on the desk and pushes slowly on the screen as the boxes turn and then cranes down from the last 0.8 s of the authors' upside to a low macro on the desk and racks focus from the stopwatch to the screen",
           6: "dollyThrough:a hard top-down hold on the two-up through the shrug and then a push straight down into the cyan box to loop"}
 
 PALETTE = ("A summer Beaufort Sea coast in khaki-olive tundra #A3A05E (shade #7C7A42), sand shore #D8C7A0 and slate-teal sea #2E5E63, the hero Brack in cyan #39D7E6 (highlight #A6F2F8, shade #1A96A6) "
            "that wilts to dark grey #5F6369, a cream polar bear #F3EAD3, orbit indigo #1E2440 for the one orbit shot, a nickel-steel inspection frame #9AA0A6 on a slate panel #46525C, a warm-grey desk #8A8478 under a graphite bezel #2B2E31, "
-           "ink #14181F outlines, olive-umber #2C2A1A shadows, and human amber #FFB02E only on the cursor, its click ring, a checked bear frame and the analyst's rust sleeve #B5532E, with no brass or gold anywhere")
-FP_PALETTE = "Khaki-olive tundra #A3A05E, sand #D8C7A0, slate-teal sea #2E5E63, cyan #39D7E6, dark ash #5F6369, cream bear #F3EAD3, orbit indigo #1E2440, slate panel #46525C, gunmetal #2B2E31, amber #FFB02E, rust #B5532E, ink #14181F"
+           "ink #14181F outlines, olive-umber #2C2A1A shadows, and human amber #FFB02E only on the cursor, its click ring, and a checked bear frame, the analyst in an oatmeal heather fleece #D3C8B0 (shade #A99E86) with an amber zip pull, with no brass, gold, rust, copper or terracotta anywhere")
+FP_PALETTE = "Khaki-olive tundra #A3A05E, sand #D8C7A0, slate-teal sea #2E5E63, cyan #39D7E6, dark ash #5F6369, cream bear #F3EAD3, orbit indigo #1E2440, slate panel #46525C, gunmetal #2B2E31, amber #FFB02E, oatmeal #D3C8B0, ink #14181F"
 
 
 def BOARD_HEAD(b_at, end, ad, tr):
@@ -172,9 +172,9 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "run_date": "2026-12-30", "slug": "every-bear-in-a-box", "title": "Every Bear in a Box",
         "concept": ("USGS scientists tested a deep learning detector (a faster region based convolutional neural network) on satellite images of three sites on "
                     "Alaska's Beaufort Sea coast, in a study out October 8th in Marine Mammal Science. In validation, Pleiades Neo images reached 90 percent average "
-                    "precision, a different measure. On new images it found every bear, 100 percent recall, but only 35 percent of its flags were bears. The authors "
-                    "say that trade could speed up people looking for bears, because it rarely misses one, and the abstract gives no measured speedup. The one point, "
-                    "it found every bear and a person still checks every box. Drawn as Brack, a faced cyan bounding box that boxes a bear and a lot of plain coast, "
+                    "precision, a different measure than the 35 percent. On new images it boxed every bear, 100 percent recall, but only 35 percent of its boxes held bears. The authors "
+                    "say the detector could speed up people looking for bears, since it rarely misses, and the abstract gives no measured speedup. The one point, "
+                    "it boxed every bear and every box still needs a human check. Drawn as Brack, a faced cyan bounding box that boxes a bear and a lot of plain coast, "
                     "a nickel 90 tape that won't line up with the new tile's ruler, a field of boxes that wilts grey, an amber cursor on an analyst's monitor that every "
                     "box turns to face, a blank stopwatch on the analyst's desk, and one bear box beside one empty box. A study, never a deployed system. No avian flu, no community named."),
         "derived_from": "scratch", "engine": "infographic-2.5d", "total_seconds": round(end + 2.0, 2),
@@ -189,7 +189,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "divergence_note": ("Against 12-29 (a saffron daylight wall, an ochre floor cut away around a plinth, a big faced copper ScalePans, a terracotta chalkboard, an oxblood bill wall "
                             "and forecast magenta, shot low three-quarter as an exploded diagram) and 12-28 (a cool white void, near-black phone glass, fern fields, a plum enamel Tote, "
                             "a walnut desk, mustard and vermilion, an instrument-screen film). This one is a satellite's straight-down view of a khaki-olive and slate-teal summer coast, "
-                            "an indigo orbit, a bone light table and a warm-grey desk, with a cool cyan machine and a warm amber person as its only loud colours. Its film-level axes are "
+                            "an indigo orbit, a nickel-steel inspection frame on a slate panel and a warm-grey desk, with a cool cyan machine and a warm amber person as its only loud colours. Its film-level axes are "
                             "orbital-aerial, grid-modular, radial-emanate and a multiplicity swarm, none of which the last four films used as their fingerprint. Against 12-26's top-down "
                             "map film, this is imagery seen as the satellite saw it, with a box layer floating on its own plane above it, and only two of its six shots are flat plan views. "
                             "No stamp anywhere, no saffron, copper, terracotta, magenta, oxblood, white void, fern, plum or walnut. Against 07-23's 'Counting Belugas From Orbit' the "
