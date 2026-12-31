@@ -451,16 +451,31 @@ def ambience_input(name, secs):
                                  f"duration={secs:.3f}:seed={sp['seed']}"]
 
 
-def ambience_filter(name, idx, amb_in, amb_out):
+# AMBIENCE BY SHOT (2026-12-31, Ep1230 round 1: the lab and the office played the same coastal wind as the tile). A board
+# may set audio_arc.ambience_windows to {"<layer>": [[t0, t1], ...]}: that layer then plays only inside its windows, each
+# edge a 0.4 s crossfade centred on the time, so wind can hand over to room tone at a cut. A layer with no entry plays the
+# whole film as before, and a board without the key builds the identical filtergraph it always did.
+AMB_XFADE = 0.4
+
+
+def window_gate(windows):
+    """An ffmpeg volume expression that is 1 inside the windows and 0 outside, with AMB_XFADE edges."""
+    d = AMB_XFADE
+    terms = [f"clip((t-{t0 - d / 2:.3f})/{d},0,1)*clip(({t1 + d / 2:.3f}-t)/{d},0,1)" for t0, t1 in windows]
+    return f"min(1,{'+'.join(terms)})"
+
+
+def ambience_filter(name, idx, amb_in, amb_out, windows=None):
     """The filter chain of one synthesised ambience layer. Rain is its original chain, unchanged."""
     if name == "rain":
         return rain_filter(idx, "rain", amb_in, amb_out)
     sp = AMBIENCE_SPEC[name]
     if name == "storm":
         sp = dict(sp, drift=storm_envelope(STORM_ROLLS, sp["floor"]))
+    gate = (f"volume=volume={window_gate(windows).replace(',', chr(92) + ',')}:eval=frame," if windows else "")
     return (f"[{idx}:a]aformat=sample_rates={SR}:channel_layouts=stereo,{sp['chain']},"
             f"volume=volume={sp['drift'].replace(',', chr(92) + ',')}:eval=frame,"
-            f"volume={sp['level']},"
+            f"{gate}volume={sp['level']},"
             f"afade=t=in:st={amb_in}:d=1.8,afade=t=out:st={amb_out}:d=2.6[{name}]")
 
 
@@ -509,6 +524,11 @@ def stem_filter(idx, out_label, level, secs, amb_in, amb_out):
 
 
 AMB_LAYERS = ambience_layers(_board)
+AMB_WINDOWS = {k: [(float(a), float(b)) for a, b in v]
+               for k, v in ((_board.get("audio_arc") or {}).get("ambience_windows") or {}).items()}
+for _k, _v in AMB_WINDOWS.items():
+    if _k not in AMB_LAYERS or not _v or any(not (0 <= a < b) for a, b in _v):
+        raise SystemExit(f"dispatch_mix: audio_arc.ambience_windows[{_k!r}] must name a played layer with [t0, t1] windows")
 
 # MUSIC-ONLY DUCKS (2026-12-24, Ep1222 round 3 panel: "duck the bed in the hush before the slam"). A board may set
 # audio_arc.music_ducks to [[t0, t1, gain], ...]: the music bed alone takes that gain inside each window while the
@@ -945,6 +965,7 @@ def main():
                               if AMB_STEM else [])),
                 **({"thunder_rolls": [{"t": t, "decay_s": d, "gain": g} for t, d, g in STORM_ROLLS]}
                    if "storm" in AMB_LAYERS else {}),
+                **({"windows_s": {k: [[a, b] for a, b in v] for k, v in AMB_WINDOWS.items()}} if AMB_WINDOWS else {}),
             },
         }, open(_sfx_out, "w"), indent=1)
         print(f"sfx_events.json written: {len(EVENTS)} events, {len(set(k for _, k, _, _ in EVENTS))} kinds")
@@ -1120,7 +1141,7 @@ def main():
     amb_labels = ""
     for name, idx in extra_amb:
         if name in AMBIENCE_SPEC:
-            fc.append(ambience_filter(name, idx, AMB_IN, AMB_OUT))
+            fc.append(ambience_filter(name, idx, AMB_IN, AMB_OUT, AMB_WINDOWS.get(name)))
         else:
             fc.append(stem_filter(idx, "stem", AMB_STEM_LEVEL, VIDEO_SECS, AMB_IN, AMB_OUT))
         amb_labels += f"[{name}]"

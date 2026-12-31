@@ -221,6 +221,8 @@ export interface HandProps {
   curl?: number;
   /** extra press 0..1 a caller can drive directly (added to the cue envelope) */
   press?: number;
+  /** grip 'point' only (2026-12-31): 0..1 holds the index cocked up off its point, the other fingers still, 0 = off */
+  raise?: number;
   /** between-cue life; 0 = a statue */
   gain?: number;
   seed?: number;
@@ -400,7 +402,7 @@ const GloveBack: React.FC<{c: string; tb: V}> = ({c, tb}) => (
 const HandBody: React.FC<HandProps> = ({
   f, x, y, s = 1, angle = 0, cues = [], fps = 30, strength = 1, grip = 'tool', curl, press = 0,
   gain = 1, seed = 0, skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', arm = 300,
-  side = 1, shadow = true, children, write = 0, detent = 0, knit = false, fold = false, rimColor = '#C9D2D6',
+  side = 1, shadow = true, children, write = 0, detent = 0, knit = false, fold = false, rimColor = '#C9D2D6', raise = 0,
 }) => {
   const glove = React.useContext(GloveCtx);
   if (grip === 'tripod') {
@@ -427,8 +429,9 @@ const HandBody: React.FC<HandProps> = ({
   const fingers = KNUCKLES.map((k, i) => {
     const extended = point && i === 0;
     const c = extended ? clamp01(0.05 + act.curl * 0.3 + hold.ripple(i) * 0.3) : clamp01(baseCurl + act.curl + hold.ripple(i));
-    const a1 = extended ? POINT_DEG : 186 - 34 * c;
-    const a2 = a1 - (extended ? 10 + 25 * c : 30 + 95 * c);
+    const rz = extended ? Math.max(0, Math.min(1, raise)) : 0;
+    const a1 = extended ? POINT_DEG - 16 * rz : 186 - 34 * c;
+    const a2 = a1 - (extended ? 10 + 25 * c - 14 * rz : 30 + 95 * c);
     const l1 = extended ? L1[i] * POINT_LEN : L1[i], l2 = extended ? L2[i] * POINT_LEN : L2[i];
     const j = add(k, dir(a1, l1));
     const tip = add(j, dir(a2, l2));

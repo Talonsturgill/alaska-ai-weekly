@@ -2393,7 +2393,9 @@ export const Groundfish: React.FC<{
 export const TopPolarBear: React.FC<{
   x: number; y: number; f: number; scale?: number; heading?: number; headLift?: number; peek?: number;
   breathe?: number; shrug?: number; shadow?: number; seed?: number;
-}> = ({x, y, f, scale = 1, heading = 0, headLift = 0, peek = 0, breathe = 1, shrug = 0, shadow = 1, seed = 0}) => {
+  /** 2026-12-31: 0..1 folds the ears down and back (a shrug's ears), 0 = off */
+  earDrop?: number;
+}> = ({x, y, f, scale = 1, heading = 0, headLift = 0, peek = 0, breathe = 1, shrug = 0, shadow = 1, seed = 0, earDrop = 0}) => {
   const id = uid(`tpb${seed}${Math.round(x)}${Math.round(y)}`);
   const fur = tones('#F3EAD3');
   const br = 1 + 0.025 * breathe * Math.sin(f / 22 + seed);
@@ -2423,7 +2425,7 @@ export const TopPolarBear: React.FC<{
       </g>
       {/* head */}
       <g transform={`translate(${hx} ${hy})`}>
-        {[-1, 1].map((s) => <circle key={s} cx={s * hr * 0.62} cy={-hr * 0.55} r={hr * 0.26} fill={fur.shade} stroke={INK} strokeWidth={3} />)}
+        {[-1, 1].map((s) => <circle key={s} cx={s * hr * (0.62 + 0.14 * earDrop)} cy={-hr * (0.55 - 0.45 * earDrop)} r={hr * 0.26 * (1 - 0.25 * earDrop)} fill={fur.shade} stroke={INK} strokeWidth={3} />)}
         <ellipse cx={0} cy={0} rx={hr * 0.88} ry={hr} fill={`url(#${id})`} stroke={INK} strokeWidth={4} />
         <ellipse cx={0} cy={-hr * 0.62 + hl * hr * 0.55} rx={hr * 0.32} ry={hr * 0.24} fill={fur.shade} opacity={0.8} />
         <circle cx={0} cy={-hr * 0.82 + hl * hr * 0.6} r={hr * 0.17} fill={INK} />

@@ -119,20 +119,25 @@ const field = (n: number, bears: number, seed: number, x0 = 80, y0 = 560, w = 92
 
 // ================================================================== S1, the cold open: every bear in a box
 const S1_BEAR = {x: 540, y: 820};
-const S1_FIELD = field(9, 2, 3, 250, 690, 580, 440).map((b, i) => (i === 4 ? {...b, bear: false} : b)).filter((b) => Math.hypot(b.x - 540, (b.y - 820) * 1.2) > 175);
+// eight popcorn boxes, two around a bear, plus the hero box: 3 in 9 lit around a bear, the board's about 1 in 3. Every box
+// sits inside the camera's end framing (cam 1.67 about y820) and clear of the hero box and the plate (screen y < 1150).
+const S1_FIELD: Bx[] = ([[300, 590, false], [480, 600, true], [680, 580, false], [790, 760, false], [295, 770, false], [330, 950, true], [535, 978, false], [760, 940, false]] as [number, number, boolean][])
+  .map(([x, y, bear], i) => ({x, y, w: 132 + 14 * hash(i + 5), h: 108 + 10 * hash(i + 9), bear, seed: i}));
 const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const drop = easeIO(f, 0, 24);
   const cam = 0.95 + 0.6 * drop + 0.12 * easeIO(f, 24, p.dur - 24);
   const lock = ease(f, b(2) - 6, 12);
   const sq = 0.6 * ring(f, b(2) + 4, 9, 2.2);
-  const lift = easeIO(f, b(4), 14);
+  // the head-roll: up to a full-face stare, a 4 frame hold, then one slow blink (the head dips a hair as the eyes close)
+  const blinkS = f > b(4) + 20 && f < b(4) + 29 ? Math.sin(((f - b(4) - 20) / 9) * Math.PI) : 0;
+  const lift = easeIO(f, b(4), 12) * (1 - 0.75 * blinkS) + 0.12 * ring(f, b(4) + 12, 5, 1.4);
   return (
     <SVG>
       <g transform={`translate(540 ${S1_BEAR.y}) scale(${cam}) translate(-540 ${-S1_BEAR.y})`}>
         <HeldTravel f={f} x={0} y={0} w={W} h={H} mode="shadow" seed={1}><CoastTile f={f} seed={2} /></HeldTravel>
         {S1_FIELD.map((bx, i) => bx.bear ? <TopPolarBear key={`b${i}`} x={bx.x} y={bx.y} f={f} scale={0.5} heading={hash(i) * 80 - 40} seed={i} /> : null)}
-        <TopPolarBear x={S1_BEAR.x} y={S1_BEAR.y} f={f} scale={1.3} heading={-20} headLift={lift} />
+        <TopPolarBear x={S1_BEAR.x} y={S1_BEAR.y} f={f} scale={1.3} heading={-20 + 20 * easeIO(f, b(4), 12)} headLift={lift} />
         {S1_FIELD.map((bx, i) => {
           const at = b(3) + i * 3;
           const k = ease(f, at, 10);
@@ -156,9 +161,20 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const truck = -60 * easeIO(f, 22, p.dur - 22);
   const cone = ease(f, b(6), 8) * (1 - 0.4 * easeIO(f, b(8), 20));
   const iris = easeIO(f, b(8), 20);
+  // THE GRAPHIC MATCH (round 1): the camera pushes into the lens through b8, a square cyan aperture locks around it, then
+  // over the last 22 frames the aperture opens onto S3's validation print, edges landing on the print's frame-0 rectangle
+  const lens = {x: 540 + 30 * Math.sin(f / 50), y: 679};
+  const zoom = 1 + 1.3 * easeIO(f, b(8) + 6, p.dur - b(8) - 30);
+  const sqOn = ease(f, b(8) + 24, 10);
+  const op = easeIO(f, p.dur - 23, 22);
+  const T = {x0: 85, y0: 649, x1: 531, y1: 1140};
+  const half = 24 + 6 * Math.sin(f / 4) * (1 - op);
+  const ax0 = lens.x - half + (T.x0 - lens.x + half) * op, ax1 = lens.x + half + (T.x1 - lens.x - half) * op;
+  const ay0 = lens.y - half + (T.y0 - lens.y + half) * op, ay1 = lens.y + half + (T.y1 - lens.y - half) * op;
   return (
     <SVG>
-      <rect data-band="ok" x={0} y={0} width={W} height={H} fill={C.indigo} />
+      <g transform={`translate(${lens.x} ${lens.y}) scale(${zoom}) translate(${-lens.x} ${-lens.y})`}>
+      <rect data-band="ok" x={-200} y={-200} width={W + 400} height={H + 400} fill={C.indigo} />
       {Array.from({length: 60}).map((_, i) => (
         <circle key={i} cx={hash(i) * W} cy={hash(i + 40) * 700} r={2 + 3 * hash(i + 3)} fill={C.rim} opacity={0.15 + 0.85 * (0.5 + 0.5 * Math.sin(f / 5 + i * 1.7))} />
       ))}
@@ -228,10 +244,34 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <CoastTile f={f} seed={2} />
         </g>
       )}
+      {/* a cloud wisp crossing the handoff, so the shrinking tile reads as terrain receding, not a card */}
+      {rise > 0.05 && rise < 0.98 && <ellipse cx={540 - 300 + 600 * rise} cy={1040} rx={520} ry={150} fill={C.rim} opacity={0.6 * Math.sin(Math.PI * rise)} filter="url(#s2atm)" />}
       <g transform={`translate(0 ${(1 - rise) * -500})`}>
-        <SatelliteEye x={540 + 30 * Math.sin(f / 50)} y={560} scale={1.7} f={f} scanCone={cone} lensGlow={0.4 + 0.5 * cone + 0.4 * iris} lensColor={CYAN} dishColor={C.gun} coneColor={CYAN} />
+        <SatelliteEye x={lens.x} y={560} scale={1.7} f={f} scanCone={cone} lensGlow={0.4 + 0.5 * cone + 0.4 * iris} lensColor={CYAN} dishColor={C.gun} coneColor={CYAN} />
       </g>
-      <Plate text="SATELLITE + DEEP LEARNING" sub="POLAR BEARS ON LAND · USGS" y={1225} size={28} subSize={24} p={Math.min(ease(f, 4, 10), 1 - easeIO(f, b(7) - 6, 6))} /> {/* plate-overlap-ok: sequenced, retires before the next lands */}
+      </g>
+      {/* the square aperture: slate closes in around it, the print's coast fills it, its cream border lands on S3's print */}
+      {sqOn > 0.01 && (
+        <g>
+          {op > 0.01 && <path d={`M-10,-10 H1090 V1930 H-10 Z M${ax0},${ay0} V${ay1} H${ax1} V${ay0} Z`} fill={C.slate} fillRule="evenodd" opacity={Math.min(1, op * 1.6)} />}
+          {op > 0.2 && (
+            <g opacity={clamp01((op - 0.2) / 0.5)}>
+              <svg x={ax0} y={ay0} width={Math.max(1, ax1 - ax0)} height={Math.max(1, ay1 - ay0)} viewBox="0 0 446 491" preserveAspectRatio="none">
+                <rect x={0} y={0} width={446} height={491} fill="#F2EEE4" />
+                <CoastTile x={6} y={6} w={434} h={448} seed={7} f={f} shore={0.2} />
+              </svg>
+            </g>
+          )}
+          <rect x={ax0} y={ay0} width={ax1 - ax0} height={ay1 - ay0} fill="none" stroke={INK} strokeWidth={4 + 3 * (1 - op)} />
+          {[[ax0, ay0, 0], [ax1, ay0, 90], [ax1, ay1, 180], [ax0, ay1, 270]].map(([x, y, r], i) => (
+            <g key={i} transform={`translate(${x} ${y}) rotate(${r})`} opacity={sqOn * (1 - op)}>
+              <path d="M0,22 L0,0 L22,0" fill="none" stroke={INK} strokeWidth={11} strokeLinecap="round" />
+              <path d="M0,22 L0,0 L22,0" fill="none" stroke={CYAN} strokeWidth={6} strokeLinecap="round" />
+            </g>
+          ))}
+        </g>
+      )}
+      <Plate text="TESTED · SATELLITE + DEEP LEARNING" sub="POLAR BEARS ON LAND · USGS STUDY" y={1225} size={28} subSize={24} p={Math.min(ease(f, 4, 10), 1 - easeIO(f, b(7) - 6, 6))} /> {/* plate-overlap-ok: sequenced, retires before the next lands */}
       <Plate text="THREE SITES · BEAUFORT SEA COAST · PER USGS" y={1240} size={26} p={Math.min(ease(f, b(7), 10), 1 - easeIO(f, b(8) - 6, 6))} /> {/* plate-overlap-ok: sequenced */}
       <Plate text="MARINE MAMMAL SCIENCE · OCTOBER 8TH" y={1240} size={26} p={ease(f, b(8), 10)} />
     </SVG>
@@ -270,8 +310,11 @@ const NickelTape: React.FC<{f: number; x: number; y: number; len: number; jolt?:
 const S3: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const snapAt = b(10) + 46;
-  const truck = -20 * easeIO(f, 0, p.dur);
-  const push = 1.12 + 0.04 * easeIO(f, 0, p.dur);
+  // the camera: frame 0 holds the S2 aperture's rectangle (1.12 about the frame centre), trucks in on the print and tape,
+  // then pushes onto the tape and the new tile's ruler so the mismatched ticks fill the frame, and backs off after the snap
+  const k1 = easeIO(f, 8, 60), k2 = easeIO(f, b(10) - 24, 32), k3 = easeIO(f, snapAt + 6, 26);
+  const push = 1.12 + 0.16 * k1 + 0.6 * k2 - 0.62 * k3;
+  const camX = 540 + 20 * k1 + 220 * k2 - 230 * k3, camY = 880 + 20 * k1 + 150 * k2 - 150 * k3;
   const lunge = ease(f, b(9) + 22, 9) * (1 - ease(f, b(9) + 36, 14));
   const toTab = easeIO(f, b(10) - 22, 20);
   const drag = easeIO(f, b(10) + 2, 24);
@@ -293,7 +336,7 @@ const S3: React.FC<SceneProps> = ({p}) => {
         <linearGradient id="s3steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={NK.steelL} /><stop offset="0.5" stopColor={NK.steel} /><stop offset="1" stopColor={NK.steelD} /></linearGradient>
       </defs>
       <HeldTravel f={f} x={0} y={0} w={W} h={H} mode="sweep" seed={2}><rect data-band="ok" x={0} y={0} width={W} height={H} fill={C.slate} /></HeldTravel>
-      <g transform={`translate(${540 + truck} 880) scale(${push}) translate(-540 -880)`}>
+      <g transform={`translate(540 880) scale(${push}) translate(${-camX} ${-camY})`}>
         {/* the slate panel: seams and bolts */}
         {[-200, 380, 1420].map((y, i) => <path key={i} d={`M-200,${y} H1400`} stroke={C.slateD} strokeWidth={5} />)}
         {[-120, 1300].map((x, i) => <path key={i} d={`M${x},-200 V2200`} stroke={C.slateD} strokeWidth={5} />)}
@@ -371,24 +414,27 @@ const S3: React.FC<SceneProps> = ({p}) => {
 // three bears each in a lit box (board centred), seven empty boxes on tundra and sand, never on the sea: 3 of 10 stay lit
 const S4_BOXES: {x: number; y: number; w: number; h: number; bear: boolean}[] = [
   {x: 560, y: 1040, w: 200, h: 170, bear: true}, {x: 260, y: 800, w: 170, h: 150, bear: true}, {x: 820, y: 760, w: 170, h: 150, bear: true},
-  {x: 150, y: 1070, w: 150, h: 120, bear: false}, {x: 420, y: 640, w: 150, h: 120, bear: false}, {x: 640, y: 830, w: 140, h: 120, bear: false},
-  {x: 930, y: 1000, w: 140, h: 130, bear: false}, {x: 790, y: 1200, w: 150, h: 110, bear: false}, {x: 330, y: 1190, w: 140, h: 110, bear: false},
+  {x: 150, y: 1000, w: 150, h: 120, bear: false}, {x: 420, y: 640, w: 150, h: 120, bear: false}, {x: 640, y: 830, w: 140, h: 120, bear: false},
+  {x: 955, y: 925, w: 140, h: 130, bear: false}, {x: 800, y: 1050, w: 150, h: 110, bear: false}, {x: 320, y: 1040, w: 140, h: 110, bear: false},
   {x: 900, y: 600, w: 130, h: 110, bear: false},
 ];
 const STAT_ADV = 27 * 0.602 + 1.5;
 const S4: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   // the slam: a slide shoved into a projector gate, hard from the right with one overshoot
-  const slide = f < 7 ? 1100 * (1 - Easing.in(Easing.quad)(f / 7)) : -26 * ring(f, 7, 4, 1.4);
+  // lands on frame 5 (frame 751 of the cut), so from frame 752 on nothing of the S3 inspection frame shows
+  const slide = f < 5 ? 1100 * (1 - Easing.in(Easing.quad)(f / 5)) : -26 * ring(f, 5, 4, 1.4);
+  // the camera pull-out at the end re-lights the field: the wilt was the preview, the person still has to check every box
+  const relight = easeIO(f, p.dur - 14, 12);
   const cam = 1 - 0.07 * easeIO(f, b(13), p.dur - b(13));
   const hero = S4_BOXES[0];
-  const chipX = 540 - ('35% PRECISION · NEW IMAGERY · PER USGS'.length * STAT_ADV) / 2;
+  const chipX = 540 - (STAT.length * STAT_ADV) / 2 + '100% RECALL · '.length * STAT_ADV;
   const chipW = 13 * STAT_ADV;
   const pulse = ring(f, b(13) + 48, 6, 2.2);
   return (
     <SVG>
       {/* behind the slide for its first frames: the S3 steel frame on the slate panel, 90 plate already gone */}
-      {f < 8 && (
+      {f < 5 && (
         <g>
           <rect data-band="ok" x={0} y={0} width={W} height={H} fill={C.slate} />
           <rect x={80} y={600} width={920} height={580} rx={10} fill="#9AA0A6" stroke={INK} strokeWidth={6} />
@@ -411,7 +457,7 @@ const S4: React.FC<SceneProps> = ({p}) => {
             const bonk = i === 4 || i === 5 ? (i === 4 ? -1 : 1) * 22 * ring(f, at + 10, 5, 1.6) : 0;
             const x = hero.x + (bx.x - hero.x) * k + bonk, y = hero.y + (bx.y - hero.y) * k;
             const ga = b(13) + Math.floor(hash(i * 7 + 3) * 34);
-            const g = bx.bear ? 0 : easeIO(f, ga, 12);
+            const g = bx.bear ? 0 : easeIO(f, ga, 12) * (1 - relight);
             const sag = 14 * g;
             return <Brack key={i} x={x} y={y + sag} w={bx.w * (0.5 + 0.5 * k)} h={bx.h * (0.5 + 0.5 * k)} f={f} lock={i === 0 ? ease(f, 0, 8) : k} grey={g}
               emotion={g > 0.5 ? 'sheepish' : bx.bear && f > b(13) + 20 ? 'proud' : 'eager'} squash={0.5 * ring(f, at + 10, 6, 2) + (bx.bear ? 0.2 * pulse : 0)} seed={i} stroke={i === 0 ? 9 : 7}
@@ -420,11 +466,12 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* speed streaks off the slide's trailing edge on the slam */}
         {f < 10 && Array.from({length: 7}).map((_, i) => (
-          <rect key={i} x={W - 40 + 1100 * (1 - clamp01(f / 7))} y={300 + i * 210} width={260 * (1 - clamp01((f - 6) / 4))} height={6} fill={C.cream} opacity={0.6} />
+          <rect key={i} x={W - 40 + 1100 * (1 - clamp01(f / 5))} y={300 + i * 210} width={260 * (1 - clamp01((f - 4) / 4))} height={6} fill={C.cream} opacity={0.6} />
         ))}
       </g>
-      <Plate text="100% RECALL · NEW IMAGERY" y={1166} size={27} p={ease(f, b(12) + 4, 8)} />
-      <Plate text="35% PRECISION · NEW IMAGERY · PER USGS" y={1240} size={27} p={ease(f, b(13), 8)} />
+      {/* one plate line: 100% RECALL · NEW IMAGERY on 'images', then the canonical stat plate on 'two', in the same slot */}
+      <Plate text="100% RECALL · NEW IMAGERY" y={1240} size={27} p={Math.min(ease(f, b(12) + 4, 8), 1 - easeIO(f, b(13) - 5, 5))} /> {/* plate-overlap-ok: sequenced, retires before the next lands */}
+      <Plate text={STAT} y={1240} size={27} p={ease(f, b(13), 8)} />
       {f > b(13) + 44 && (
         <g transform={`translate(${chipX + chipW / 2} 1240) scale(${1 + 0.06 * Math.abs(pulse)})`} opacity={clamp01(1 - (f - b(13) - 44) / 30)}>
           <rect x={-chipW / 2 - 10} y={-24} width={chipW + 20} height={48} rx={6} fill="none" stroke={INK} strokeWidth={4} />
@@ -458,13 +505,16 @@ const GraphiteWatch: React.FC<{f: number; x: number; y: number; r: number; sq?: 
     <circle r={r + 14} fill={DESK.bezel} stroke={INK} strokeWidth={7} />
     <path d={`M ${-r - 6} -18 A ${r + 8} ${r + 8} 0 0 1 -18 ${-r - 6}`} stroke={DESK.bezelL} strokeWidth={7} fill="none" strokeLinecap="round" />
     <path d={`M ${r * 0.5} ${r * 0.95} A ${r + 8} ${r + 8} 0 0 0 ${r * 0.95} ${r * 0.5}`} stroke="#1A1C1F" strokeWidth={8} fill="none" strokeLinecap="round" />
-    <circle r={r} fill="#D9D4C8" stroke={INK} strokeWidth={4} />
-    <path d={`M ${-r * 0.8} ${-r * 0.2} A ${r * 0.85} ${r * 0.85} 0 0 1 ${-r * 0.2} ${-r * 0.8}`} stroke="#F2EEE4" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8} />
-    <circle r={r} fill="#14181F" opacity={0.08} transform={`translate(${r * 0.12} ${r * 0.12})`} />
-    <PendingMark x={0} y={0} f={f} r={r * 0.62} color={INK} />
+    <defs><radialGradient id="gwface" cx="0.38" cy="0.34" r="0.75"><stop offset="0" stopColor="#6A7076" /><stop offset="0.6" stopColor="#474C52" /><stop offset="1" stopColor="#2E3236" /></radialGradient></defs>
+    <circle r={r} fill="url(#gwface)" stroke={INK} strokeWidth={4} />
+    <circle r={r * 0.86} fill="none" stroke="#5C6268" strokeWidth={3} />
+    <path d={`M ${-r * 0.8} ${-r * 0.2} A ${r * 0.85} ${r * 0.85} 0 0 1 ${-r * 0.2} ${-r * 0.8}`} stroke="#AEB4BA" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.55} />
+    <ellipse cx={-r * 0.3} cy={-r * 0.42} rx={r * 0.26} ry={r * 0.1} transform={`rotate(-35 ${-r * 0.3} ${-r * 0.42})`} fill="#FFF3D6" opacity={0.35} />
+    <PendingMark x={0} y={0} f={f} r={r * 0.62} color={C.cream} />
     <path d={`M 0 6 L 0 ${-r * 0.7}`} stroke={INK} strokeWidth={7} strokeLinecap="round" />
     <path d={`M 0 6 L 0 ${-r * 0.7}`} stroke={C.amber} strokeWidth={3} strokeLinecap="round" />
     <circle r={9} fill={INK} />
+    <circle r={4} fill={C.amber} />
   </g>
 );
 
@@ -502,11 +552,13 @@ const S5: React.FC<SceneProps> = ({p}) => {
   const [ccx, ccy] = cursorAt(m, {x0: CUR.x0, y0: CUR.y0, gain: CUR.gain});
   const press = mouseClick(f, clicks).press;
   const checkedAt = (i: number) => (i < 5 ? b(16) + S5_STEP * i + 2 : Infinity);
+  // the index finger cocks up off the button on 'needs' and hangs there until the first press
+  const raiseI = easeIO(f, b(15), 6) * (1 - easeIO(f, b(16) - 9, 5));
   const turnT = interpolate(f, [b(15) - 2, b(15) + 3, b(15) + 7], [0, 1.15, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   // the rack: monitor soft once the crane lands, sharp from b19; the stopwatch the reverse
   const rack = easeIO(f, b(19), 14);
   const blurM = 10 * crane * (1 - rack);
-  const blurW = 10 * rack;
+  const blurW = 4 * rack;
   const drop = f < b(18) - 3 ? -1 : clamp01((f - (b(18) - 3)) / 8);
   const land = ring(f, b(18) + 5, 6, 1.6);
   const tap = f > b(19) + 8 ? Math.max(0, Math.sin((f - b(19) - 8) / 3.4)) ** 2 : 0;
@@ -534,7 +586,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           <path d="M-600,1150 H1680" stroke={INK} strokeWidth={6} />
           <path d="M-600,1156 H1680" stroke={DESK.lamL} strokeWidth={3} opacity={0.6} />
           {Array.from({length: 9}).map((_, i) => <path key={i} d={`M-600,${1220 + i * 70 + i * i * 6} H1680`} stroke={DESK.lamD} strokeWidth={2} opacity={0.35} />)}
-          <ellipse cx={840 - 320 * crane} cy={1230 - 30 * crane} rx={520} ry={300} fill="url(#s5lamp)" />
+          <ellipse cx={840 - 100 * crane} cy={1230 + 90 * crane} rx={520 - 60 * crane} ry={300 - 40 * crane} fill="url(#s5lamp)" />
           {/* the floor of the frame under the caption: a ruled notepad, a pen, a mug */}
           <g transform="translate(150 1560) rotate(-6)">
             <ContactShadow cx={150} cy={190} rx={170} ry={12} opacity={0.4} />
@@ -557,8 +609,19 @@ const S5: React.FC<SceneProps> = ({p}) => {
             <ellipse cx={0} cy={-10} rx={70} ry={16} fill="#3B2A20" stroke={INK} strokeWidth={6} />
             <ellipse cx={-14} cy={-14} rx={30} ry={5} fill="#6B4A35" opacity={0.7} />
           </g>
-          <path d="M-600,1880 H1680" stroke={INK} strokeWidth={8} />
-          <rect x={-600} y={1884} width={2280} height={80} fill="#4F4B44" />
+        </g>
+        {/* the near desk props ride the crane less, so after it the lower half is desk top, not an empty plane */}
+        <g transform={`translate(0 ${-250 * crane}) translate(0 ${130 * crane})`}>
+          <g transform="translate(120 1700) rotate(4)">
+            <ContactShadow cx={170} cy={92} rx={190} ry={12} opacity={0.4} />
+            {[0, 1, 2].map((i) => <rect key={i} x={i * 6} y={-i * 10} width={330} height={90} fill={['#E4DED0', '#ECE6D8', '#F2EEE4'][i]} stroke={INK} strokeWidth={4} />)}
+            {Array.from({length: 3}).map((_, i) => <path key={i} d={`M30,${-4 + i * 22} H${250 - i * 40}`} stroke="#9AA0A6" strokeWidth={4} />)}
+          </g>
+          <g transform="translate(760 1800) rotate(-8)">
+            <ContactShadow cx={60} cy={58} rx={80} ry={10} opacity={0.4} />
+            <rect x={0} y={0} width={120} height={110} fill="#F0D77A" stroke={INK} strokeWidth={4} />
+            <path d="M18,34 H96 M18,58 H80" stroke="#8A7A3A" strokeWidth={4} />
+          </g>
         </g>
         {/* the monitor: bezel, screen, stand. Soft behind the stopwatch after the crane, sharp again on the rack */}
         <g transform={mon} filter={blurM > 0.3 ? 'url(#s5bm)' : undefined}>
@@ -609,13 +672,13 @@ const S5: React.FC<SceneProps> = ({p}) => {
             <rect x={SCR.x} y={SCR.y + ((f * 6) % SCR.h)} width={SCR.w} height={3} fill="#FFFFFF" opacity={0.08} />
           </g>
           {f >= b(16) - 4 && f < b(18) - 24 && (
-            <Plate text="PER THE AUTHORS" x={Math.max(300, Math.min(780, ccx - 150))} y={ccy + 92} size={24} tone="ink"
+            <Plate text="PER THE AUTHORS" x={Math.max(SCR.x + 160, Math.min(SCR.x + SCR.w - 160, ccx - 150))} y={ccy + 119 > SCR.y + SCR.h - 8 ? ccy - 62 : ccy + 92} size={24} tone="ink"
               p={Math.min(ease(f, b(16) - 4, 8), 1 - easeIO(f, b(18) - 32, 8))} />
           )}
         </g>
         {/* the person's hand on the mouse, lamp-lit, the near plane */}
         <g transform={`translate(${-40 * crane} ${-90 * crane})`} opacity={1}>
-          <MouseHand f={f} x={HAND.x} y={HAND.y} s={HAND.s} keys={keys} clicks={clicks} gain={0.6} seed={5}
+          <MouseHand f={f} x={HAND.x} y={HAND.y} s={HAND.s} keys={keys} clicks={clicks} gain={0.6} seed={5} strength={0.8} raise={raiseI}
             shell="#E4E7EA" skin="#C98E6A" sleeve={C.oatmeal} cuff="#A99E86" ink={INK} cord={-1} side={1} arm={420} />
         </g>
         <g transform={`translate(${-60 * crane} ${220 * crane})`} opacity={1 - crane}>
@@ -625,8 +688,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
       {/* the desk macro: the blank stopwatch drops into the lamp pool, sharp, then soft on the rack */}
       {drop >= 0 && (
         <g filter={blurW > 0.3 ? 'url(#s5bw)' : undefined} transform={`translate(0 ${-520 * (1 - drop) * (1 - drop)})`}>
-          <HeldTravel f={f} x={300} y={880} w={260} h={290} mode="sweep" seed={3}>
-            <GraphiteWatch f={f} x={430} y={1030} r={112} sq={land} />
+          <HeldTravel f={f} x={540} y={940} w={250} h={290} mode="sweep" seed={3}>
+            <GraphiteWatch f={f} x={660} y={1080} r={100} sq={land} />
           </HeldTravel>
         </g>
       )}
@@ -641,21 +704,32 @@ const S5: React.FC<SceneProps> = ({p}) => {
 const S6: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
   const end = p.end ?? p.dur;
+  // the push biases toward the cyan box and stops at 1.25, so the grey box's brackets and face tab stay in frame
   const push = easeIO(f, b(22), Math.max(10, end - b(22)));
-  const cam = 1 + 0.6 * push;
-  const peek = Math.sin(clamp01((f - b(21)) / 30) * Math.PI);
-  const shrug = Math.sin(clamp01((f - b(21) - 24) / 18) * Math.PI);
-  const L = {x: 320, y: 960}, R = {x: 760, y: 960};
+  const cam = 1 + 0.25 * push;
+  const L = {x: 300, y: 960}, R = {x: 790, y: 960};
+  const CC = {x: 470, y: 960};
+  // b21: the bear leans out, its head about 100 px into the grey box, holds 6 frames, shrugs with both shoulders
+  // (ears dropping), then settles back and yawns on b22
+  const reach = easeIO(f, b(21), 10) * (1 - easeIO(f, b(21) + 34, 12));
+  const shrug = Math.sin(clamp01((f - b(21) - 16) / 16) * Math.PI);
   const yawn = Math.sin(clamp01((f - b(22) - 10) / 40) * Math.PI);
   const squeeze = ring(f, b(22) + 48, 7, 1.8);
+  // b20 idle: a breath, a chin settle with overshoot on the land, a slow sag-breath in the grey box, Brack's blink and brow
+  const chin = 0.35 * ring(f, 3, 7, 1.6);
+  const greySag = 0.22 * Math.sin(f / 13) + 0.35 * shrug;
+  const emoL = f >= 22 && f < 26 ? 'blink' : f >= 30 && f < 48 ? 'innocent' : 'proud';
   return (
     <SVG>
-      <g transform={`translate(${L.x} ${L.y}) scale(${cam}) translate(${-L.x} ${-L.y})`}>
+      <g transform={`translate(${CC.x} ${CC.y}) scale(${cam}) translate(${-CC.x} ${-CC.y})`}>
         <HeldTravel f={f} x={0} y={0} w={W} h={H} mode="shadow" seed={6}><CoastTile f={f} seed={9} shore={0.24} /></HeldTravel>
-        <TopPolarBear x={L.x + 120 * peek} y={L.y} f={f} scale={1.6} heading={-10 + 60 * peek - 25 * yawn} peek={peek} shrug={shrug} headLift={0.3 * shrug + 0.8 * yawn} />
-        <Brack x={L.x} y={L.y - 6} w={370} h={370} f={f} lock={ease(f, 0, 8)} squash={0.3 * ring(f, b(22), 8, 2) + 0.6 * squeeze} emotion="proud" stroke={10} cues={[b(21), b(22)]} toward={[1, 0]} />
-        <Brack x={R.x} y={R.y} w={360} h={360} f={f} lock={ease(f, 3, 8)} grey={1} emotion="sheepish" stroke={10} seed={4} cues={[b(21) + 10]} toward={[-1]} />
-        <MouseCursor x={530} y={1190} s={1.4} fill={C.amber} ink={INK} ring={C.amber} press={0.35 + 0.25 * Math.sin(f / 9)} />
+        <g transform={`translate(${L.x + 290 * reach} ${L.y}) scale(${1 + 0.06 * shrug} ${1 - 0.05 * shrug}) translate(${-(L.x + 290 * reach)} ${-L.y})`}>
+          <TopPolarBear x={L.x + 290 * reach} y={L.y} f={f} scale={1.6} heading={-10 + 98 * reach - 25 * yawn} breathe={2.6} shrug={4 * shrug}
+            earDrop={shrug} headLift={0.25 + chin + 0.3 * shrug + 0.8 * yawn} />
+        </g>
+        <Brack x={L.x} y={L.y - 6} w={360} h={360} f={f} lock={1} squash={0.3 * ring(f, b(22), 8, 2) + 0.6 * squeeze} emotion={emoL} stroke={10} cues={[b(21), b(22)]} toward={[1, 0]} />
+        <Brack x={R.x} y={R.y} w={340} h={340} f={f} lock={1} grey={1} squash={greySag} emotion="sheepish" stroke={10} seed={4} cues={[b(21) + 10]} toward={[-1]} />
+        <MouseCursor x={545} y={1190} s={1.4} fill={C.amber} ink={INK} ring={C.amber} press={0.35 + 0.25 * Math.sin(f / 9)} />
       </g>
       <Plate text={STAT} y={510} size={27} p={1 - easeIO(f, end - 4, 4)} />
     </SVG>
