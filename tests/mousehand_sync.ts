@@ -6,7 +6,7 @@
 // button sinks on the click frame.
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {MouseHand, MouseCursor, mousePath, cursorAt, mouseClick, minJerk, MouseKey} from '../video-engine/src/lib/mousehand';
+import {MouseHand, MouseCursor, mousePath, cursorAt, mouseClick, minJerk, mouseRestLife, MouseKey} from '../video-engine/src/lib/mousehand';
 
 let bad = 0;
 const check = (name: string, ok: boolean) => { console.log(`  [${ok ? 'x' : ' '}] ${name}`); if (!ok) bad++; };
@@ -52,6 +52,27 @@ check('the drawn hand and mouse move between frame 17 and frame 24', html(17) !=
 check('the drawn button changes on the click frame', html(36) !== html(40));
 const cur = renderToStaticMarkup(React.createElement('svg', null, React.createElement(MouseCursor, {x: 10, y: 20, press: 1})));
 check('the cursor draws its click ring when pressed', cur.includes('<circle'));
+
+// REST LIFE (machine pass 2026-12-31): 12-30 S5 read "pixel-frozen across the whole 2.3 s desk macro" once
+// the clicks ended at gain 0.6. Every 69-frame rest window must carry a wrist breath and an index twitch,
+// the life must stand down for a reach and a click, and gain 0 stays a statue. The life is the Hand's
+// only (mousePath is untouched), so the cursor law above still holds.
+const RK: MouseKey[] = [{f: 0, x: 0, y: 0}, {f: 20, x: -40, y: 0}, {f: 30, x: -40, y: 0}];
+const RC = [40];
+let everyWindow = true, worst = 99;
+for (let w0 = 60; w0 < 400; w0 += 7) {
+  const xs = Array.from({length: 69}, (_, d) => mouseRestLife(w0 + d, RK, RC, 30, 0.6, 5));
+  const rocks = xs.map((x) => x.rock), tw = Math.max(...xs.map((x) => x.twitch));
+  const swing = ((Math.max(...rocks) - Math.min(...rocks)) * Math.PI / 180) * 160 * 1.17;
+  worst = Math.min(worst, swing);
+  if (swing < 2.5 || tw < 0.5) everyWindow = false;
+}
+check(`a 2.3 s rest at gain 0.6 swings the palm >= 2.5 px and twitches the index in every window (worst ${worst.toFixed(1)} px)`, everyWindow);
+check('rest life stands down mid-reach and inside the click window', mouseRestLife(10, RK, RC, 30, 1, 5).rest < 0.05 && mouseRestLife(40, RK, RC, 30, 1, 5).rest === 0);
+check('gain 0 has no rest life', Array.from({length: 120}, (_, d) => mouseRestLife(100 + d, RK, RC, 30, 0, 5)).every((x) => x.rock === 0 && x.twitch === 0));
+const restHtml = (f: number) => renderToStaticMarkup(React.createElement('svg', null, React.createElement(MouseHand, {f, x: 900, y: 1215, s: 1.5, keys: RK, clicks: RC, gain: 0.6, seed: 5})));
+const restFrames = Array.from({length: 8}, (_, i) => restHtml(120 + i * 9));
+check('eight frames across a 2.3 s rest draw eight different hands', new Set(restFrames).size === 8);
 
 console.log(bad ? `mousehand_sync: FAIL (${bad})` : 'mousehand_sync: PASS');
 process.exit(bad ? 1 : 0);

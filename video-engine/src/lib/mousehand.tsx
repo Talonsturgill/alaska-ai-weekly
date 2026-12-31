@@ -24,7 +24,7 @@ import {Hand, handAction} from './hand';
  * lib strike envelope at tap strength and the button sinks for the press frames.
  *
  * Proof: tests/mousehand_sync.ts (cursor = map(mouse) on every frame, keys landed, an eight-frame
- * strip inside a travel moves, the button sinks on the click). Look-dev: MouseHandLook.
+ * strip inside a travel moves, the button sinks on the click, and a held rest is never a statue). Look-dev: MouseHandLook.
  */
 
 export interface MouseKey {
@@ -113,6 +113,31 @@ export function mouseClick(f: number, clicks: number[] = [], fps = 30) {
   return handAction(f, clicks, fps, 0.3);
 }
 
+/**
+ * REST LIFE (machine pass 2026-12-31, queue character-finish-lags-props, repeat 2). On 12-30 j2 read the
+ * S5 desk macro hand as "pixel-frozen across the whole 2.3 s ... no breath and no settle" (37.8 to 40.2 s):
+ * after the last click the keys hold, the pad drift at gain 0.6 moved the hand about 1 px across an
+ * eight-frame strip, and the Hand's own hold life rode at gain 0.36. The cursor law forbids moving the
+ * MOUSE for life (the cursor is map(mousePath)), so the life is the HAND's: a breathing wrist rock about the
+ * fingertip on the button (the palm and forearm swing, the tip stays put) and an index twitch, a short lift
+ * off the button about every 1.6 s. Both fade out while the mouse travels or a click is in its window, so
+ * a reach or a press reads exactly as before, and `gain` 0 is still a statue.
+ */
+export function mouseRestLife(f: number, keys: MouseKey[] = [], clicks: number[] = [], fps = 30, gain = 1, seed = 0) {
+  const still = mousePath(f, keys, 0);
+  const moving = clamp01(Math.hypot(still.vx, still.vy) / 1.5);
+  const ph = handAction(f, clicks, fps, 1).phase;
+  const rest = gain * (1 - moving) * (ph >= 0 && ph <= 1 ? 0 : 1);
+  const k = fps / 30, s = seed * 2.399963;
+  // wrist breath, degrees about the work point: a 3.2 s breath plus a slower sway
+  const rock = rest * (1.6 * Math.sin((2 * Math.PI * f) / (96 * k) + s) + 0.6 * Math.sin((2 * Math.PI * f) / (157 * k) + s * 1.9));
+  // index twitch: a 12-frame lift and drop once per 48 frames, phased by the seed
+  const P = 48 * k, D = 12 * k;
+  const u = (((f + seed * 17) % P) + P) % P / D;
+  const twitch = rest * (u < 1 ? Math.sin(Math.PI * u) : 0);
+  return {rock, twitch, rest};
+}
+
 export interface MouseHandProps {
   f: number;
   /** the pad point where the mouse sits at displacement 0,0 */
@@ -158,6 +183,7 @@ export const MouseHand: React.FC<MouseHandProps> = ({
   const lean = Math.max(-9, Math.min(9, -m.vx * 0.9));
   const mx = x + m.x * s, my = y + m.y * s;
   const btn = side * -26;
+  const life = mouseRestLife(f, keys, clicks, fps, gain, seed);
   return (
     <g>
       {cord !== 0 && (
@@ -178,8 +204,8 @@ export const MouseHand: React.FC<MouseHandProps> = ({
         <rect x={-4} y={-MH / 2 + 4} width={8} height={12} rx={4} fill="#5A616B" stroke={ink} strokeWidth={2} />
       </g>
       {/* the hand: index fingertip on the left button, palm over the shell, the arm from the side */}
-      <Hand f={f} x={mx + side * -MW * 0.34 * s} y={my - MH * 0.12 * s + sink * s} s={0.78 * s} angle={HAND_ANGLE + lean * side}
-        grip="point" cues={clicks} fps={fps} strength={strength} raise={raise} gain={gain * 0.6} seed={seed} side={side}
+      <Hand f={f} x={mx + side * -MW * 0.34 * s} y={my - MH * 0.12 * s + sink * s} s={0.78 * s} angle={HAND_ANGLE + lean * side + life.rock * side}
+        grip="point" cues={clicks} fps={fps} strength={strength} raise={Math.min(1, raise + 0.45 * life.twitch)} gain={gain} seed={seed} side={side}
         skin={skin} sleeve={sleeve} cuff={cuff} ink={ink} arm={arm} shadow={false} />
     </g>
   );
