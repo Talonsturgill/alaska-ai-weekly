@@ -1,0 +1,65 @@
+{
+ "ship": false,
+ "findings": [
+  {
+   "t": "9.44-13.04 s (S2 b5, still f010.4)",
+   "surface": "plate",
+   "text": "SATELLITE + DEEP LEARNING / POLAR BEARS ON LAND · USGS",
+   "risk": "Low. The wording matches the c-01 on_screen line, but the plate drops the board's TESTED and gives a bare USGS where the claim asks for PER USGS. With TESTED gone, a viewer who mutes the sound or skips the caption can read the plate as describing a working system. The fact is not false.",
+   "fix": "Change the plate text to: TESTED · SATELLITE + DEEP LEARNING · POLAR BEARS ON LAND · PER USGS"
+  },
+  {
+   "t": "frame 752 (S4 b11 +6)",
+   "surface": "frame",
+   "text": "(no plate) the slate wall and the inspection frame's steel edge show in a band about 130 px wide on the left (x 0-132, frame edge at about x 78-132, y 598-1182)",
+   "risk": "No false fact, and neither the 90 plate nor the 35 plate is on screen. But the Gate 0D rule says no inspection-frame rail by frame 752, and the tile has not reached full width yet.",
+   "fix": "Finish the b11 slam so the new-imagery tile covers x 0 to 1080 by frame 752 at the latest (end the slide-in by frame 751). Nothing from the S3 inspection frame may be visible from frame 752 on."
+  },
+  {
+   "t": "frames 535-536 (S2 to S3 cut)",
+   "surface": "frame",
+   "text": "(no plate) frame 535 shows the SatelliteEye with a small round cyan lens at about (514, 680) full size. There is no square aperture and no iris-down",
+   "risk": "No accuracy risk. The board's graphic match (the square lens irising down onto the validation print) is missing, so the cut reads as a jump.",
+   "fix": "Over frames about 515 to 535, push into the SatelliteEye lens and iris a square aperture down so that on frame 535 its inner edges sit on the left print window of S3's first frame, about x 90-530 and y 650-1140 at 1080x1920. Then cut on 536."
+  }
+ ],
+ "render_checks": [
+  {
+   "check": 1,
+   "pass": false,
+   "file": "out/panel/round1/render_checks/s4_b11_plus6_f752_full.jpg, out/panel/round1/render_checks/s4_b11_slam_f746-755.jpg",
+   "saw": "Frame 752 has no 90 plate and no 35 plate. Only the caption 'On new images about two in three boxes held no bear.' is up. But a band about 130 px wide on the left still shows the slate wall and the inspection frame's steel edge (x about 78-132, y 598-1182). At 746 and 749 the grey frame panel fills most of the left side. By 755 the tile covers the frame. The rule is broken in letter: rail still visible at 752. The 90 never shares the screen with the 35."
+  },
+  {
+   "check": 2,
+   "pass": true,
+   "file": "out/panel/round1/render_checks/s1s2_pullout_f277-313.jpg",
+   "saw": "The SatelliteEye enters at the top of frame 289. The Earth limb and orbit dominate from frame 301, well before 313. It reads as travel, not a zoom on the tile."
+  },
+  {
+   "check": 3,
+   "pass": true,
+   "file": "out/panel/round1/render_checks/s4s5_pullout_f866-902.jpg",
+   "saw": "Monitor bezel and keyboard are in frame at 878. Desk, notepad, mug and hand on the mouse are in at 890-896. The full monitor is on the desk by 902. It reads as travel."
+  },
+  {
+   "check": 4,
+   "pass": true,
+   "file": "out/panel/round1/render_checks/s5_last_f1218_full.jpg, out/panel/round1/render_checks/s5s6_cut_f1218-1219.jpg",
+   "saw": "At 1218 the stopwatch is clearly defocused. Brack on the monitor, the grey queue boxes, the amber checked frame and the cursor are sharp. 'THE ABSTRACT DOESN'T SAY' is legible. Frame 1219 cuts hard to the top-down two-up under '100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS'."
+  },
+  {
+   "check": 5,
+   "pass": false,
+   "file": "out/panel/round1/render_checks/s2s3_cut_f535-536.jpg",
+   "saw": "Frame 535 is still the satellite in orbit with a round cyan lens, rings on the shore and the 'MARINE MAMMAL SCIENCE · OCTOBER 8TH' plate. There is no square aperture, so there is nothing to match the validation print's frame edges in frame 536 (left print window about x 90-530, y 650-1140)."
+  },
+  {
+   "check": 6,
+   "pass": true,
+   "file": "out/evidence/filmstrip_every_box_on_the_screen_grey_and_cya_15.jpg, out/evidence/filmstrip_action_the_analyst_s_index_finger_16.jpg, out/evidence/filmstrip_action_brack_the_cyan_faced_bounding_box_wi_19.jpg, out/evidence/contact_square.jpg, out/panel/round1/render_checks/s4_b11_slam_f746-755.jpg",
+   "saw": "S4: the new tile slides in over the frame, so the frame sits behind the tile. S5: the hand is on the mouse under the lamp pool. On b15 the hand holds still while the boxes face the cursor. On b16 the cursor advances box by box at an even pace with PER THE AUTHORS pinned. The monitor spans about x 110-970 with dim wall either side, and the plates sit on the wall band above it. The sleeve is oatmeal/cream with no rust, copper or terracotta. On b18/b19 the stopwatch drops in sharp, then the focus racks to the monitor and Brack is legible after the rack. The stopwatch sits at the left edge of the warm pool, not centred in it. S2: the rings are cream, about 90 px, on the shore and tundra, never on open sea. At strip resolution I can't confirm the cursor tracks the mouse 1:1 or that the finger is raised on b15. Nothing visibly contradicts either."
+  }
+ ],
+ "false_fact_or_plate": false
+}

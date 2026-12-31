@@ -4364,3 +4364,13 @@ Not done:
 - story-guard-manifest-pinterest-boards: manifest crashes on an Alaska pin, and this repo's shared story_guard.py is behind the alaskaaicarousels copy; both repos have to change together (165ea524)
 - make_cut drift warning for a source edited after the render, one-face-type-system, and the older repeat offenders (five-item cap)
 - no engine system advance this pass
+
+## 2026-12-30 dispatch (Every Bear in a Box)
+
+Shipped: a USGS-led deep learning polar bear detector on satellite images of three Beaufort Sea coast sites (Marine Mammal Science, October 8th), 100 percent recall and 35 percent precision on new imagery. Hero Brack, a faced bounding box (new in lib/vision.tsx), with TopPolarBear (lib/fauna.tsx). 58.5 s delivered, Gemini Sulafat, "Hidden Agenda" Kevin MacLeod.
+
+- Panel: round 1 seat 1 7.00, round 2 7.15 / 7.58 / 7.60, median 7.58 over the 7.0 bar, no hard blockers, editor ship true, flow critic POST ship false (S2 to S3 iris stand-in). Ship gate PASS, sealed (6f0455f3).
+- Gates: Gate 0E five rounds and 0F five rounds on VO lines 2 and 3; 0B, 0C two rounds, 0D carried open notes to the render checks. Caption Gate B three rounds 8.18, 8.30, 8.39, shipped below the 8.5 bar at the cap.
+- In-run fixes: round 1 repairs in Ep1230 and lib (hand raise, MouseHand strength and raise, TopPolarBear earDrop), dispatch_mix ambience_windows per shot (3df08550, 518e84b4). DISPATCH_STANDARD 12-30 block from the r2 panel (6f0455f3).
+- Queued for the machine pass: 9 (transition stand-in, layers surviving a cut, pull-out tile edge, box overlap, sfx kinds, tundra banding, caption phase mark, and repeat offenders one-face-type-system at 2 and character-finish-lags-props at 2).
+- Film test: hook_headline=tease running, 0 of 4 films measured (baseline 5).

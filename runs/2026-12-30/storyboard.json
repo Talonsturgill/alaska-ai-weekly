@@ -1,0 +1,1303 @@
+{
+  "run_date": "2026-12-30",
+  "slug": "every-bear-in-a-box",
+  "title": "Every Bear in a Box",
+  "concept": "USGS scientists tested a deep learning detector (a faster region based convolutional neural network) on satellite images of three sites on Alaska's Beaufort Sea coast, in an October 8th study in Marine Mammal Science. In validation on Pleiades Neo images, the detector scored 90 percent on a different measure, average precision, not the 35 percent. On new images it boxed every bear, 100 percent recall, but only 35 percent of its boxes held bears. The authors say the detector could speed up people looking for bears, since it rarely misses, and the abstract gives no measured speedup. The one point, it boxed every bear and every box still needs a human check. Drawn as Brack, a faced cyan bounding box that boxes a bear and a lot of plain coast, a nickel 90 tape that won't line up with the new tile's ruler, a field of boxes that wilts grey, an amber cursor on an analyst's monitor that every box turns to face, a blank stopwatch on the analyst's desk, and one bear box beside one empty box. A study, never a deployed system. No avian flu, no community named.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 46.2,
+  "fingerprint": {
+    "pov": "orbital-aerial",
+    "motion_vector": "radial-emanate",
+    "hero_treatment": "multiplicity-swarm",
+    "layout": "grid-modular",
+    "register": "a proud faced bounding box that boxes every bear on a satellite tile and a lot of empty coast, and a person's cursor that has to open every box",
+    "palette": "Khaki-olive tundra #A3A05E, sand #D8C7A0, slate-teal sea #2E5E63, cyan #39D7E6, dark ash #5F6369, cream bear #F3EAD3, orbit indigo #1E2440, slate panel #46525C, gunmetal #2B2E31, amber #FFB02E, oatmeal #D3C8B0, ink #14181F",
+    "camera_strategy": "a straight-down crane through a scanline onto a satellite tile, a rise to orbit that ends in orbit with a truck along the coast, a graphic match from the satellite's square lens to a print in a steel inspection frame with a truck along a tape, a mask-wipe slam of a new tile held wide, a pull out to a monitor on a desk that cranes down to a desk macro with a rack focus, and a hard cut to a top-down two-up with a push into one box to loop",
+    "light_story": "a low northwest summer sun throwing long shadows across the tile, space-dark indigo above a sunlit limb, one raking key across a print in a steel frame, one warm desk lamp where the person's amber enters, and on the button tile the lamp's warmth comes back only as the cursor, parked between a cyan box and a grey one",
+    "metaphor": "an object detector as a proud faced box that snaps around everything, its false alarms as boxes around nothing, and the human check as a cursor every box has to face"
+  },
+  "signature_shot": 5,
+  "palette": "Khaki-olive tundra #A3A05E, sand #D8C7A0, slate-teal sea #2E5E63, cyan #39D7E6, dark ash #5F6369, cream bear #F3EAD3, orbit indigo #1E2440, slate panel #46525C, gunmetal #2B2E31, amber #FFB02E, oatmeal #D3C8B0, ink #14181F",
+  "divergence_note": "Against 12-29 (a saffron daylight wall, an ochre floor cut away around a plinth, a big faced copper ScalePans, a terracotta chalkboard, an oxblood bill wall and forecast magenta, shot low three-quarter as an exploded diagram) and 12-28 (a cool white void, near-black phone glass, fern fields, a plum enamel Tote, a walnut desk, mustard and vermilion, an instrument-screen film). This one is a satellite's straight-down view of a khaki-olive and slate-teal summer coast, an indigo orbit, a nickel-steel inspection frame on a slate panel and a warm-grey desk, with a cool cyan machine and a warm amber person as its only loud colours. Its film-level axes are orbital-aerial, grid-modular, radial-emanate and a multiplicity swarm, none of which the last four films used as their fingerprint. Against 12-26's top-down map film, this is imagery seen as the satellite saw it, with a box layer floating on its own plane above it, and only two of its six shots are flat plan views. No stamp anywhere, no saffron, copper, terracotta, magenta, oxblood, white void, fern, plum or walnut. Against 07-23's 'Counting Belugas From Orbit' the satellite is a one-shot cameo in cyan and graphite, not a gold hero, and the hero is the detection box itself. Against 12-05 'Dottie and the Rock' (top-down survey photo, graphite under-lit light table, faced false alarms on the ground, a person checking marks): no light table here, the face lives on the machine's box and never on the empty coast, S2 stays in orbit, S3 is a print in a steel frame on a slate wall, and the person's half of the film plays at a desk, so the tile is three of six shots and never two in a row. Against 11-28 (LandsatTile, TapeMeasure, CheckHand) and 11-29 (SatelliteEye rings that wait to be checked): no CheckHand, the tape is a gag about a different measure, and the satellite never waits on a person.",
+  "treatment": {
+    "title": "Every Bear in a Box",
+    "summary": "1 (0 to 3s) Straight down through a VisionGrid scanline onto a summer CoastTile. A cream TopPolarBear lies on tundra. Brack snaps shut around it with a tick and puffs up. Boxes pop on across the tile like popcorn, some with no bear. Stamp 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS lands. VO begins 'On new images, it found 100 percent of the bears.' 2 (3 to 6.5s) 'Only 35 percent of its flags were bears.' The boxed bear rolls its head up at the camera with a flat stare. The bearless boxes stay cyan because nobody has looked yet. The stamp holds. 3 (6.5 to 15s) Pull back to SatelliteEye in orbit (cameo, the camera only), then drop back into the tile as the one picture-only scale reveal. Plates TESTED \u00b7 SATELLITE + DEEP LEARNING \u00b7 PER USGS, 3 SITES \u00b7 BEAUFORT SEA COAST \u00b7 PER USGS, MARINE MAMMAL SCIENCE \u00b7 OCTOBER 8TH. At about 12s Brack starts boxing the PER USGS chip, catches itself and backs off. VO 'USGS scientists tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in a study out October 8th.' 4 (15 to 19.5s) Practice bench. BrassPlate 90% AVERAGE PRECISION \u00b7 VALIDATION \u00b7 PLEIADES NEO \u00b7 PER USGS. Brack drags the brass 90 tape toward the new tile, its ticks won't line up with the second ruler and it snaps back into its case. Brack blinks. VO 'In validation it reached 90 percent average precision, a different measure.' 5 (19.5 to 26.5s, the proof) A fresh tile slams in. Brack spawns sibling boxes (two bonk corners and spring apart) until every bear is inside one, then holds one proud lit second. Box by box, about two in three go grey with drooping brackets and sheepish faces around plain coast texture, with no count. Plate 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY. VO 'On new images, every bear got a box. About two in three boxes held no bear.' 6 (26.5 to 29.5s, the rehook) A warm amber MouseCursor and MouseHand arrive from the frame edge. Every box, grey and cyan, turns to face them for at least 0.6s, and Brack sweats. Chip A PERSON CHECKS. VO 'So a person checks every box.' 7 (29.5 to 35s, the upside) A ClaimChip PER THE AUTHORS is pinned to the cursor as it checks boxes at an even pace. Bear boxes flip warm, empty ones deflate with a soft pff. Plate FEW MISSES \u00b7 MANY FALSE ALARMS \u00b7 A PERSON CHECKS. VO 'The authors say that could speed up people looking for bears, because it rarely misses one.' 8 (35 to 38.5s, the fair case) A Stopwatch drops onto the tile with a clunk, blank face, hand parked inside a slowly rotating PendingMark. Brack taps it and it doesn't move. Behind it a few grey boxes still wait in line for the cursor. Chip THE ABSTRACT DOESN'T SAY. VO 'The abstract gives no measured speedup.' 9 (38.5 to 43s, the button) Hard top-down. One cyan Brack holds the bear, an empty grey box sits beside it, and the cursor rests unclicked between them with the NEW IMAGERY plate still up. The bear peeks into the grey box, finds nothing and shrugs at the camera, then yawns back in its own box. The camera pushes into the cyan box, matching the cold open snap, and the loop restarts. VO 'Every bear in a box. Not every box a bear.'",
+    "judge_reasoning": "Three of four seats ranked p2 first, and rt2 put it second behind p1. I weighed the findings, not just the votes, and p2 still wins. It is the only pitch with a verbatim, counted voice draft (105 words). Its spoken hook scopes the 100 percent to 'new images'. Its rehook reads with the sound off: the amber cursor arrives and every box turns to face it. Its fair case gets its own drawn beat after the upside, not a shared frame. Its button, 'Every bear in a box. Not every box a bear.', is the only one that pays the hook's puzzle instead of restating it, and it loops on a matched frame. Its faults can all be fixed by staging. 'How much faster' assumes a speedup, so it is replaced with p4's line. The cursor 'zipping' to the bears acts out a speedup, so the pace is made even. The taffy gag reads as 'never misses' and live tracking, so it is cut. The 8.5s setup runs long, so the AlaskaOutline is cut. p1 has the best character comedy and an equally good fair case. But its voice is paraphrase only, its hook drops 'new images', and its button recaps the hook. p3 is the cheapest build and has the best gag for 'different measure'. But its rulers change meaning at the button, its hook spells out the number and has no verb, and its declared rehook is a lighting change. p4 adds an unsourced second idea ('a bear is a speck'), puts an absence on a plate as fact (SPEEDUP \u00b7 NOT MEASURED), crowds three jobs into 8s and has the heaviest build. On the hero, all four pitches proposed the same faced box under four names. I keep the name Brack. It differs from Tote and ScalePans and it is the tool's real output. Build it once in lib/vision.tsx on top of SearchReticle's existing four-bracket lock geometry: a face, a grey/droop state and spawn, rather than a fresh rig. That puts the real build budget on the one unavoidable asset, a top-down polar bear. On stance, mixed is the angle's earned valence and isn't re-argued here, but it is the third mixed in a row, so the next angle should rotate. One ruling for the whole room on c-02: the angle's own thesis and hero_image name the Beaufort Sea coast, so the voice says it in c-02's full form, 'three sites on Alaska's Beaufort Sea coast', which satisfies c-02's spoken_contains. The tile itself stays unlabeled apart from the attributed plate."
+  },
+  "angle": {
+    "thesis": "On new satellite images of Alaska's Beaufort Sea coast, the USGS and Fish and Wildlife detector found every bear while only 35 percent of its flags were bears, and the authors say that trade could speed up people looking for bears, with a person checking the flags.",
+    "falsifiability": "False if the detector had missed bears on new images (c-07 reports 100 percent recall, so it didn't), or if the authors had judged the false alarms too costly to help (c-09 says the opposite, it could speed up people looking for bears). The open half is the speedup itself, which no reachable source measures. The USGS publication page, the Crossref abstract and the USGS data release page were searched (a1 to a3, x1 to x3). Every Wiley route and pubs.usgs.gov returned 403, so the results tables were never searched, and any absence is said as 'the abstract doesn't say', never as fact.",
+    "one_point": "It found every bear on new images and about two in three of its flags weren't bears, the trade its authors say could speed up people looking for bears, with a person checking the flags.",
+    "proof_fact": "c-07",
+    "supporting_facts": [
+      "c-08, ships with c-07 in the same beat. Only 35 percent of flags were bears on new images. 'About two in three flags weren't bears' is the one permitted arithmetic form, never 'a third were wrong'.",
+      "c-09, the authors' own reading, could speed up people looking for bears since it rarely misses one but often raises false alarms. The value claim stays theirs (PER THE AUTHORS), with A PERSON CHECKS on screen.",
+      "c-06, must ship, said as 'in validation, 90 percent average precision' beside c-07 and c-08, with the measure named. Never framed as a fall or drop to 35 percent, since average precision and precision aren't the same measure."
+    ],
+    "fair_counterpoint": "Nobody has shown yet that it saves a reviewer any time, because the abstract gives no measured speedup and about two in three flags cost a person a look.",
+    "valence": "mixed",
+    "valence_defense": "All six analysts landed mixed, and the cross-challenge judged the agreement earned, not reflex. c-07 and c-08 must ship together and the authors' own sentence (c-09) is this same trade. Celebration isn't earned (a test, no measured speedup) and a scold isn't earned (100 percent recall on new images is the hard half, and the authors call it useful). The reflex was wording, and the synthesis strips each proposal's verdict verb ('works', 'counts only because', 'useful kind of wrong') back to the authors' modal 'could'.",
+    "stake": "Alaskans will see more AI wildlife claims. This one teaches the two numbers to ask for, what it misses and how many of its flags are wrong, and who checks them.",
+    "who_it_serves": "Biologists and managers at the USGS Alaska Science Center and Fish and Wildlife in Anchorage (c-13), North Slope and coastal readers who know bears on land (c-03, no community named), and any Alaskan judging an AI wildlife claim by asking for the miss rate and the false-flag rate together.",
+    "hero_image": "A satellite tile of Alaska's Beaufort Sea coast with a scatter of detection boxes. Every bear sits inside a box, and about two in three boxes go grey as a person's cursor checks them, shown as a proportion only with no count and no named false-alarm object. Stamp 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS.",
+    "hook_candidates": [
+      "100 percent of bears found, 35 percent of flags right.",
+      "35 percent of its flags were bears. It missed none.",
+      "100 percent recall on new Beaufort Sea satellite images, 35 percent precision.",
+      "3 Beaufort Sea sites, every bear found on new images."
+    ],
+    "never_say": [
+      "100 percent or 'found every bear' without 35 percent in the same beat (c-07 and c-08 ship together)",
+      "'found every bear' or 'never misses' as a general claim. It's the new images in this test only",
+      "'a third were wrong' or any rounding of 35 percent other than 'about two in three flags weren't bears'",
+      "'100 percent accurate'",
+      "that it counts bears or a population, replaces surveys or replaces people, even to deny it on a plate",
+      "deployed, in use, operational, watching bears now, or an early warning system (c-01 says tested)",
+      "'works', 'built to', 'designed to', 'chose' or 'tuned to miss nothing' (no source states intent or a threshold choice)",
+      "that it saves time, cuts review hours, or any count of bears, flags, images, hours or dollars (none is in the claims)",
+      "a fall, drop or 'didn't travel' from 90 percent to 35 percent (different measures)",
+      "what the false alarms were (rocks, ice, debris), since the abstract doesn't say",
+      "'visually detected' or 'visual interpretation' from the data release page (not in claims.json)",
+      "the 55 percent and 11 percent satellite comparison (cut)",
+      "any link between the avian flu deaths and the AI paper as cause, purpose, need or justification, including 'tracking sick bears'",
+      "'Alaska bears' about the 13 of 14 antibody result (c-15)",
+      "human and bear encounters or village safety as a purpose (not in the claims set)",
+      "a named village or North Slope community, or any invented local or Alaska Native view",
+      "Wilson's middle initial"
+    ],
+    "peg": "The avian flu story (c-14, c-15) stays out of the film. Under one minute it is a second movement and invites the banned link (a3, x1, x2, x3). It may appear in the post copy only, labeled 'separate' and credited to the Alaska Beacon via ADN. The film says October 8th aloud (c-12) and owns being background.",
+    "post_copy_only": [
+      "c-02",
+      "c-03",
+      "c-04",
+      "c-05",
+      "c-10",
+      "c-11",
+      "c-13",
+      "c-14",
+      "c-15"
+    ],
+    "runner_ups": [
+      {
+        "angle": "a1 capability: a first pass that works and could speed up the search, as long as a person checks",
+        "why_lost": "Same facts as the winner, but 'works as a first pass' and 'as long as' make the film vouch for a speedup only the authors offer as a 'could', 'a pile of flags' implies a count no claim gives, and it carried the flu peg as support. Its lead and proof fact survive."
+      },
+      {
+        "angle": "a2 limits: a sieve for human eyes, not a bear counter (c-08 as proof)",
+        "why_lost": "It leads with the cost against the authors' own emphasis, argues against a counting claim nobody made and puts the banned counting word on screen to deny it, and misapplies 'only'. Its insistence that 35 percent rides in the same breath survives."
+      },
+      {
+        "angle": "a3 trade: the useful kind of wrong",
+        "why_lost": "Closest in spirit and its trade framing is the spine of the winner, but 'useful', 'built to' and 'right way round' are the film's verdict in the authors' voice, and 'built to' asserts design intent no source states. Its peg recommendation (flu out of the film) is adopted."
+      },
+      {
+        "angle": "the lab score didn't travel: 90 percent in validation, 35 percent on new images",
+        "why_lost": "Average precision and precision are different measures, so 'a drop' would say something the paper doesn't, it needs c-11 as a second movement, and it shrugs at the 100 percent recall (x1, x2, x3)."
+      },
+      {
+        "angle": "the miss is the expensive error (x2)",
+        "why_lost": "It powers the winner's trade, but the asymmetry is our reasoning, not a stated finding, and no claim measures review cost, so it stays attributed to c-09."
+      },
+      {
+        "angle": "avian flu peg as the lead, then the detector",
+        "why_lost": "c-14 has no AI in it, must be labeled separate, and leading with it invites the banned link and a second movement."
+      },
+      {
+        "angle": "c-11 right satellite and resolution, or c-03 rising land use, as the point",
+        "why_lost": "c-11 is a list of four factors with no numbers (the 55 and 11 comparison is cut), and c-03 has no trend number, so neither has a proof fact or a hero image. Post copy."
+      }
+    ],
+    "synthesis": "Round one a1 (capability), a2 (limits), a3 (trade and peg). Round two x1 (credulity), x2 (sourness and peg tone), x3 (more interesting story). All three cross-challengers recommended the same merge, the trade framing with c-07 as proof, the value claim attributed to the authors' 'could speed up', c-06 named as average precision and never a drop, and the flu peg out of the film. Committed that merge, worded with c-07's 'found every bear' and c-08's 'only 35 percent'.",
+    "must_ship": [
+      "c-01",
+      "c-06",
+      "c-07",
+      "c-08",
+      "c-12"
+    ],
+    "sources": [
+      "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+      "https://api.crossref.org/works/10.1111/mms.70289",
+      "https://www.usgs.gov/data/putative-polar-bear-locations-detected-satellite-imagery-beaufort-sea-coast-alaska",
+      "https://www.adn.com/alaska-news/wildlife/2026/12/24/alaska-is-a-mixing-zone-for-potentially-dangerous-strains-of-avian-influenza/"
+    ]
+  },
+  "claim_map": {
+    "1": [
+      "c-07",
+      "c-08"
+    ],
+    "2": [
+      "c-07"
+    ],
+    "3": [
+      "c-07",
+      "c-08"
+    ],
+    "4": [
+      "c-08"
+    ],
+    "5": [
+      "c-01"
+    ],
+    "6": [
+      "c-01"
+    ],
+    "7": [
+      "c-02"
+    ],
+    "8": [
+      "c-12"
+    ],
+    "9": [
+      "c-06"
+    ],
+    "10": [
+      "c-06"
+    ],
+    "11": [
+      "c-07",
+      "c-08"
+    ],
+    "12": [
+      "c-07"
+    ],
+    "13": [
+      "c-07",
+      "c-08"
+    ],
+    "14": [
+      "c-09"
+    ],
+    "15": [
+      "c-09"
+    ],
+    "16": [
+      "c-09"
+    ],
+    "17": [
+      "c-09"
+    ],
+    "18": [
+      "c-09"
+    ],
+    "19": [
+      "c-09"
+    ],
+    "20": [
+      "c-07",
+      "c-08"
+    ],
+    "21": [
+      "c-08"
+    ],
+    "22": [
+      "c-07",
+      "c-08"
+    ]
+  },
+  "hook": {
+    "pattern": "anomaly-question",
+    "arm": "tease",
+    "frame1": "Straight down through a thin cyan scanline onto a summer Beaufort Sea coast satellite tile, a cream polar bear on khaki-olive tundra, Brack already closing around it by about 0.5 s and shut by 1.0 s, the tease headline IT BOXED EVERY BEAR AND EMPTY COAST burned in above and the plate 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS up from frame one, so every bear is never on screen without 35 and new imagery",
+    "headline": "IT BOXED EVERY BEAR AND EMPTY COAST",
+    "name": "",
+    "name_note": "tease arm, frame one names no agency and no method, it says what happens, and the 100 and 35 plate scoped to NEW IMAGERY is up from frame one",
+    "motion_by_s": 0.5,
+    "loopback": "The last beat pushes straight down into the cyan box holding the bear, matching the cold-open snap at frame one, so the film loops on the same box and the same bear with the empty grey box now beside it."
+  },
+  "open_loop": {
+    "plant_t": 4.23,
+    "pay_t": 42.51,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "pop",
+    "what": "If it found 100 percent of the bears, why were only 35 percent of its flags bears, and who sorts out the empty boxes? Planted by the boxes popping on around plain coast under the 100 and 35 plate. Paid by the button, one bear box beside one empty box with the person's cursor unclicked between them, held from 'Every bear in a box', and the bear finding nothing in the empty box on 'Not every box a bear'."
+  },
+  "throughline": {
+    "object": "Brack, the proud cyan box",
+    "lands_in_button": "holding the bear beside an empty grey box, the cursor between them",
+    "states": [
+      {
+        "at_s": 0.896,
+        "state": "T0 snapping shut around the bear, proud"
+      },
+      {
+        "at_s": 17.86,
+        "state": "T1 nearly boxing the source chip, innocent"
+      },
+      {
+        "at_s": 21.17,
+        "state": "T2 its 90 tape won't fit the new tile, sheepish"
+      },
+      {
+        "at_s": 26.23,
+        "state": "T3 watching its siblings go grey"
+      },
+      {
+        "at_s": 30.09,
+        "state": "T4 sweating as every box faces the cursor"
+      },
+      {
+        "at_s": 37.77,
+        "state": "T5 tapping the screen glass at a stopwatch that doesn't move"
+      },
+      {
+        "at_s": 43.99,
+        "state": "T6 holding its bear beside an empty box"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 9.44,
+      "type": "scale-from-anchor",
+      "what": "context: the camera rises from one bear on one tile to the whole Beaufort Sea coast from orbit",
+      "hold_s": 0.8
+    },
+    {
+      "t": 28.16,
+      "type": "build-on",
+      "what": "the end of the wilt, the field held still with about 1 in 3 lit around a bear and the plate's 35% chip pulsing once",
+      "hold_s": 0.6
+    },
+    {
+      "t": 29.06,
+      "type": "scale-pullback",
+      "what": "the escalation: the tile pulls out to a monitor on an analyst's desk, so every box is a look a person has to give",
+      "hold_s": 0.6
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 0.7
+      },
+      {
+        "line": 1,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "at_s": 24.93,
+        "level": 0.55
+      },
+      {
+        "at_s": 25.93,
+        "level": 0.0
+      },
+      {
+        "at_s": 26.53,
+        "level": 0.6
+      },
+      {
+        "line": 8,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.25,
+        "level": 0.0
+      }
+    ],
+    "build_steps": 3,
+    "dip_at": 24.93,
+    "riser_at": 25.33,
+    "silence_at": 25.93,
+    "payoff_at": 26.23,
+    "vo_gaps": [],
+    "riser_source": "the sibling boxes' bonks speeding up into a rising whir, cut dead about 0.3 s before 'two' as the field holds its proud lit second",
+    "button_pattern": "callback",
+    "button_sfx": "a soft bracket snap as the camera pushes into the cyan box, the cold open's own snap, so the loop rhymes",
+    "extra_dips": [],
+    "ambience": [
+      "wind",
+      "room"
+    ],
+    "ambience_windows": {
+      "wind": [
+        [
+          0.0,
+          17.86
+        ],
+        [
+          24.88,
+          29.06
+        ],
+        [
+          40.64,
+          120.0
+        ]
+      ],
+      "room": [
+        [
+          17.86,
+          24.88
+        ],
+        [
+          29.06,
+          40.64
+        ]
+      ]
+    }
+  },
+  "shots": [
+    {
+      "title": "Every bear in a box",
+      "vo_line": 0,
+      "framing": "subject-portrait",
+      "scale": "medium",
+      "height": "overhead",
+      "stage": "summer-coast-tile",
+      "pov": "orbital-aerial",
+      "layout": "grid-modular",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "craneDown+dollyThrough:straight down through the scanline onto the tile in under a second and then a slow push on Brack",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "the headline y440 to 600, the tile full frame, the bear x400 to 680 y860 to 1060 with Brack around it x360 to 720 y820 to 1100 (at least 240 px across, face tab 70 px or more on its top edge), popcorn boxes x80 to 1000 y640 to 1300 never countable, the plate y1200 to 1300 from frame one",
+      "means": "Straight down through a cyan scanline onto a summer Beaufort Sea coast satellite tile under the plate 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS from frame one, a cream polar bear on the tundra, Brack snapping shut around it and puffing up proud, cyan boxes popping on across plain coast, and the bear rolling its head up to stare flat at the camera",
+      "ambient": "a thin coastal wind over the tile and a faint scanline hum",
+      "hero": {
+        "name": "Brack + TopPolarBear + CoastTile + popcorn boxes + VisionGrid",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Brack and the bear 60%, secondary the popcorn boxes 30%, tertiary the tile and scanline 10%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-9.440"
+    },
+    {
+      "title": "From orbit",
+      "vo_line": 2,
+      "framing": "map-territory",
+      "scale": "extreme-wide",
+      "height": "high",
+      "stage": "orbit-over-beaufort",
+      "pov": "orbital-aerial",
+      "layout": "map-territory",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "landscape-as-subject",
+      "camera": "riseWith+truckAcross:rises off the tile to orbit and then trucks slowly along the coast with the satellite's lens and ends in orbit",
+      "transition_in": "pull-out",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "orbit indigo above y700, the Earth limb arcing y700 to 820, the coastline below y820 to 1300 with three ink rings at about x300, x540 and x780 along it, the SatelliteEye x380 to 700 y480 to 700 looking down with its square lens at about x540 y640, the plates y1200 to 1300, and the shot ends in orbit",
+      "means": "The camera rises off the tile into orbit, the tile shrinking into the Beaufort Sea coastline under a cyan-lensed SatelliteEye, TESTED \u00b7 SATELLITE + DEEP LEARNING \u00b7 PER USGS, its shutter sweeping a scanline down and pricking tiny box glints along the shore, its lens tracking the coast as three unlabelled ink rings bloom, THREE SITES \u00b7 BEAUFORT SEA COAST \u00b7 PER USGS, and the shot ending in orbit as MARINE MAMMAL SCIENCE \u00b7 OCTOBER 8TH slides in and the square lens irises down",
+      "ambient": "a soft orbital hush and the satellite's servo whir",
+      "hero": {
+        "name": "SatelliteEye + Beaufort coastline from orbit + ink rings + box glints",
+        "parts": 42,
+        "zones": 3,
+        "detail_note": "primary the shrinking tile and coast 55%, secondary the satellite and its lens 30%, tertiary the rings and glints 15%"
+      },
+      "id": 2,
+      "start_s": 9.44,
+      "t": "9.440-17.860"
+    },
+    {
+      "title": "A different measure",
+      "vo_line": 3,
+      "framing": "push-detail",
+      "scale": "close",
+      "height": "eye",
+      "stage": "validation-inspection-frame",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "truckAcross:a slow truck right following the tape toward the new tile",
+      "transition_in": "graphic-match",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the slate wall full frame, the steel inspection frame x80 to 1000 y600 to 1180, the validation print x140 to 520 y680 to 1100 with Brack small on its corner, its edges registered to where the satellite's square lens sat, the cream 90 plate on the frame's bottom rail x120 to 960 y1190 to 1290, the tape case x560 y1000 with the tape running right toward the new-imagery tile x620 to 980 y680 to 1100 whose Tick ruler runs down its left edge, never below the 90 row",
+      "means": "A graphic match from the satellite's square lens to a validation print held in a steel inspection frame on a slate wall, a cream plate 90% AVERAGE PRECISION \u00b7 VALIDATION \u00b7 PLEIADES NEO \u00b7 PER USGS landing on the frame's rail, Brack nearly boxing its PER USGS chip and backing off, then pinching the nickel 90 tape toward a new-imagery tile whose own ruler has different ticks, and the tape snapping back into its case",
+      "ambient": "a quiet lab room tone and the tape case's faint spring tick",
+      "hero": {
+        "name": "steel inspection frame + validation print + TapeMeasure + Tick ruler + Brack + cream plate",
+        "parts": 38,
+        "zones": 3,
+        "detail_note": "primary the tape and the two rulers 60%, secondary Brack's near-miss on the chip 25%, tertiary the frame 15%"
+      },
+      "id": 3,
+      "start_s": 17.86,
+      "t": "17.860-24.880"
+    },
+    {
+      "title": "Two in three",
+      "vo_line": 4,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "overhead",
+      "stage": "summer-coast-tile",
+      "pov": "top-down-map",
+      "layout": "grid-modular",
+      "motion_vector": "assemble-build",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "riseWith:a slight rise off the field as the boxes grey so the whole proportion stays in frame",
+      "transition_in": "mask-wipe",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the tile full frame and held wide through the wilt, the bears at about x260 y800, x560 y1040 and x820 y760 each in a lit box, the field of boxes x60 to 1020 y600 to 1300, at least 90 px each, empty boxes only on tundra and sand, never on the sea, the plate y1200 to 1300",
+      "means": "A fresh new-imagery tile slams in over the inspection frame, Brack spawning sibling boxes until every bear is in one, one proud lit second, then about 1 in 3 staying lit around a bear and 2 in 3 wilting dark grey around plain coast, the whole field held in frame, 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS",
+      "ambient": "a thin coastal wind over the tile and a faint scanline hum",
+      "hero": {
+        "name": "CoastTile + Brack and siblings + three TopPolarBears",
+        "parts": 52,
+        "zones": 3,
+        "detail_note": "primary the boxes greying 60%, secondary the bears in lit boxes 30%, tertiary the tile 10%"
+      },
+      "id": 4,
+      "start_s": 24.88,
+      "t": "24.880-29.060"
+    },
+    {
+      "title": "A person checks",
+      "vo_line": 5,
+      "framing": "alt-vantage",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "analyst-desk-monitor",
+      "pov": "instrument-screen",
+      "layout": "hud-instrument-frame",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "instrument-as-subject",
+      "camera": "orbitReveal+dollyThrough+craneDown:pulls back and swings off the tile to reveal the monitor on the desk and pushes slowly on the screen as the boxes turn and then cranes down from the last 0.8 s of the authors' upside to a low macro on the desk and racks focus from the stopwatch to the screen",
+      "transition_in": "pull-out",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the dim olive-grey wall showing at x0 to 116, x964 to 1080 and y420 to 536, the monitor screen x140 to 940 y560 to 1100 in a graphite bezel 24 px outside it, holding at most 9 boxes each at least 120 px with face tabs at least 40 px and eyes at least 9 px, Brack centred x440 to 640 at least 200 px, the cursor at least 72 px entering from the right edge to x820 y760, the hand and mouse x700 to 1000 y1150 to 1325 on the desk plane clear of the bezel and above the caption band, plates on the wall band y420 to 520 above the monitor; then the desk macro, the stopwatch x300 to 560 y900 to 1160 (at least 240 px, blank face to camera) in the lamp pool with its contact shadow, the resting hand x620 to 1000 y1000 to 1300, the monitor soft behind y420 to 860 with the waiting grey boxes (at least 90 px) and Brack against the glass (at least 160 px, eyes at least 9 px after the rack), the chip x80 to 520 y1190 to 1290",
+      "means": "A pull out off the tile to a monitor at an analyst's desk in a dim room, the oatmeal-sleeved hand sliding the mouse and driving an amber cursor in, every box on the screen turning to face it while the finger hangs over the button and Brack sweats, A PERSON CHECKS, then the finger pressing at an even pace under PER THE AUTHORS, bear boxes closing into amber frames and empty ones deflating, FEW MISSES \u00b7 MANY FALSE ALARMS \u00b7 A PERSON CHECKS, then a crane down to a low macro on the desk where a blank graphite stopwatch drops beside the resting hand, THE ABSTRACT DOESN'T SAY, and the focus racks to Brack tapping the inside of the screen while grey boxes wait in line",
+      "ambient": "a quiet office room tone and a computer fan, the stopwatch's dotted pending ring rotating and the queued grey boxes' slow breathing sag once the desk macro is up",
+      "hero": {
+        "name": "monitor + MouseCursor + MouseHand + Brack and the boxes on screen + ClaimChip + Stopwatch + PendingMark",
+        "parts": 50,
+        "zones": 3,
+        "detail_note": "primary the boxes turning to the cursor 50%, secondary the hand and the stopwatch 35%, tertiary the room 15%"
+      },
+      "id": 5,
+      "start_s": 29.06,
+      "t": "29.060-40.640"
+    },
+    {
+      "title": "Not every box a bear",
+      "vo_line": 8,
+      "framing": "two-up",
+      "scale": "close",
+      "height": "overhead",
+      "stage": "summer-coast-tile",
+      "pov": "top-down-map",
+      "layout": "fullbleed-split",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "single-organic-hero",
+      "camera": "dollyThrough:a hard top-down hold on the two-up through the shrug and then a push straight down into the cyan box to loop",
+      "transition_in": "hard-cut",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "the hard top-down two-up, the cyan box with the bear x120 to 520 y760 to 1160 (at least 240 px, face tab 70 px) and the empty dark grey box x560 to 960 y760 to 1160, both on tundra, the cursor at x540 y1180 between them, the plate y460 to 560",
+      "means": "A hard cut on 'Every' to a straight top-down two-up of one cyan box with a bear beside one empty dark grey box, the cursor unclicked between them, 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS, held, then the bear peeking into the empty box and shrugging, then yawning back and the camera pushing into the cyan box to loop",
+      "ambient": "a thin coastal wind over the tile and the cursor's click ring breathing",
+      "hero": {
+        "name": "Brack + empty grey box + TopPolarBear + MouseCursor + CoastTile",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the two boxes side by side 60%, secondary the bear's peek and shrug 25%, tertiary the cursor 15%"
+      },
+      "id": 6,
+      "start_s": 40.64,
+      "t": "40.640-46.200"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "On new images a polar bear detector boxed one hundred percent of bears.",
+      "phrase": "On new images a",
+      "shows": "a cream polar bear seen from straight above is found as the camera drops straight down through a thin cyan scanline onto a summer Beaufort Sea coast satellite tile of khaki-olive tundra, a sand shore and slate-teal sea, plain featureless texture in under a second, the bear lying on the tundra near the shore, breathing, its long shadow running down-right, as a cream plate already sits at the tile's foot from frame one, a plate reads 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS",
+      "sfx": "whoosh",
+      "means": "100% recall \u00b7 35% precision \u00b7 new imagery \u00b7 per usgs",
+      "rehook": "",
+      "draw": {
+        "subject": "a cream polar bear seen from straight above",
+        "action": "is found as the camera drops straight down through a thin cyan scanline onto a summer Beaufort Sea coast satellite tile of khaki-olive tundra, a sand shore and slate-teal sea, plain featureless texture in under a second, the bear lying on the tundra near the shore, breathing, its long shadow running down-right, as a cream plate already sits at the tile's foot from frame one",
+        "emotion": "calm",
+        "annotation": "100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07",
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "a cream polar bear seen from straight above is found as the camera drops straight down through a thin cyan scanline onto a summer Beaufort Sea coast satellite tile of khaki-olive tundra, a sand shore and slate-teal sea, plain featureless texture in under a second, the bear lying on the tundra near the shore, breathing, its long shadow running down-right, as a cream plate already sits at the tile's foot from frame one, a plate reads 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS",
+        "reaction": "the scanline sweeps past and the grid fades",
+        "ambient": "a thin coastal wind over the tile and a faint scanline hum"
+      },
+      "t": "0.000-0.896",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 0.896,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.16,
+        "offset": 0.896
+      },
+      "offset": 0.896,
+      "vo": "On new images a polar bear detector boxed one hundred percent of bears.",
+      "phrase": "On new images a",
+      "shows": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars snaps shut around the bear with an anticipation squeeze and an overshoot, then puffs up proud, its brow bars lifting",
+      "sfx": "snap",
+      "means": "snaps shut around the bear with an anticipation squeeze and an overshoot, then puffs up proud, its brow bars lifting",
+      "rehook": "",
+      "draw": {
+        "subject": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars",
+        "action": "snaps shut around the bear with an anticipation squeeze and an overshoot, then puffs up proud, its brow bars lifting",
+        "emotion": "proud",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07"
+      ],
+      "choreo": {
+        "primary": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars snaps shut around the bear with an anticipation squeeze and an overshoot, then puffs up proud, its brow bars lifting",
+        "reaction": "the bear's ear flicks",
+        "ambient": "a thin coastal wind over the tile and a faint scanline hum"
+      },
+      "t": "0.896-4.230",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 4.23,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 4.23
+      },
+      "offset": 4.23,
+      "vo": "On new images a polar bear detector boxed one hundred percent of bears.",
+      "phrase": "percent of bears.",
+      "shows": "a scatter of cyan faced boxes pop on across the tile like popcorn, only about 1 in 3 of them landing around a bear near the tile's edges and the other 2 in 3 on plain coast with no bear inside, each face proud, under the plate that stays up",
+      "sfx": "pop",
+      "means": "pop on across the tile like popcorn, only about 1 in 3 of them landing around a bear near the tile's edges and the other 2 in 3 on plain coast with no bear inside, each face proud, under the plate that stays up",
+      "rehook": "",
+      "draw": {
+        "subject": "a scatter of cyan faced boxes",
+        "action": "pop on across the tile like popcorn, only about 1 in 3 of them landing around a bear near the tile's edges and the other 2 in 3 on plain coast with no bear inside, each face proud, under the plate that stays up",
+        "emotion": "smug",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07",
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "a scatter of cyan faced boxes pop on across the tile like popcorn, only about 1 in 3 of them landing around a bear near the tile's edges and the other 2 in 3 on plain coast with no bear inside, each face proud, under the plate that stays up",
+        "reaction": "the boxes bob once as they land",
+        "ambient": "a thin coastal wind over the tile and a faint scanline hum"
+      },
+      "t": "4.230-5.600",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 1,
+      "at_s": 5.6,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Only thirty-five percent of boxes held bears.",
+      "phrase": "Only thirty-five percent of",
+      "shows": "a cream polar bear seen from straight above rolls its head up inside Brack and stares flat at the camera while the bearless boxes around it stay cyan and proud, because nobody has looked yet",
+      "sfx": "creak",
+      "means": "rolls its head up inside brack and stares flat at the camera while the bearless boxes around it stay cyan and proud, because nobody has looked yet",
+      "rehook": "",
+      "draw": {
+        "subject": "a cream polar bear seen from straight above",
+        "action": "rolls its head up inside Brack and stares flat at the camera while the bearless boxes around it stay cyan and proud, because nobody has looked yet",
+        "emotion": "unimpressed",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "a cream polar bear seen from straight above rolls its head up inside Brack and stares flat at the camera while the bearless boxes around it stay cyan and proud, because nobody has looked yet",
+        "reaction": "the bearless boxes blink their dot eyes as the plate's 35% chip pulses once on 'thirty-five'",
+        "ambient": "a thin coastal wind over the tile and a faint scanline hum"
+      },
+      "t": "5.600-9.440",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 9.44,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.",
+      "phrase": "USGS tested this deep",
+      "shows": "the camera rises straight up off the tile through a cloud wisp into orbit, the tile shrinking into the Beaufort Sea coastline under a cyan-lensed SatelliteEye looking down, a plate reads TESTED \u00b7 SATELLITE + DEEP LEARNING \u00b7 PER USGS",
+      "sfx": "swoosh",
+      "means": "tested \u00b7 satellite + deep learning \u00b7 per usgs",
+      "rehook": "",
+      "draw": {
+        "subject": "the camera",
+        "action": "rises straight up off the tile through a cloud wisp into orbit, the tile shrinking into the Beaufort Sea coastline under a cyan-lensed SatelliteEye looking down",
+        "emotion": "focused",
+        "annotation": "TESTED \u00b7 SATELLITE + DEEP LEARNING \u00b7 PER USGS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-01"
+      ],
+      "choreo": {
+        "primary": "the camera rises straight up off the tile through a cloud wisp into orbit, the tile shrinking into the Beaufort Sea coastline under a cyan-lensed SatelliteEye looking down, a plate reads TESTED \u00b7 SATELLITE + DEEP LEARNING \u00b7 PER USGS",
+        "reaction": "the satellite's solar wings tilt and the limb glows",
+        "ambient": "a soft orbital hush and the satellite's servo whir"
+      },
+      "t": "9.440-10.050",
+      "key": 5
+    },
+    {
+      "id": 6,
+      "shot": 2,
+      "at_s": 10.05,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.61
+      },
+      "offset": 0.61,
+      "vo": "USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.",
+      "phrase": "tested this deep learning",
+      "shows": "the SatelliteEye clicks its shutter with a dry mechanical click and a tiny descending scan tick, and a thin cyan scanline sweeps down onto the coastline below, a scatter of tiny cyan box glints pricking on along the shore",
+      "sfx": "tick",
+      "means": "clicks its shutter with a dry mechanical click and a tiny descending scan tick, and a thin cyan scanline sweeps down onto the coastline below, a scatter of tiny cyan box glints pricking on along the shore",
+      "rehook": "",
+      "draw": {
+        "subject": "the SatelliteEye",
+        "action": "clicks its shutter with a dry mechanical click and a tiny descending scan tick, and a thin cyan scanline sweeps down onto the coastline below, a scatter of tiny cyan box glints pricking on along the shore",
+        "emotion": "focused",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-01"
+      ],
+      "choreo": {
+        "primary": "the SatelliteEye clicks its shutter with a dry mechanical click and a tiny descending scan tick, and a thin cyan scanline sweeps down onto the coastline below, a scatter of tiny cyan box glints pricking on along the shore",
+        "reaction": "the solar wings recoil a hair",
+        "ambient": "a soft orbital hush and the satellite's servo whir"
+      },
+      "t": "10.050-13.270",
+      "key": 6,
+      "sfx_hits": [
+        0.12
+      ]
+    },
+    {
+      "id": 7,
+      "shot": 2,
+      "at_s": 13.27,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 3.83
+      },
+      "offset": 3.83,
+      "vo": "USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.",
+      "phrase": "three sites on Alaska's",
+      "shows": "the SatelliteEye tracks its lens along the unlabelled coast and three cream #FBF3DE rings (4 px stroke, 1.5 px ink outer edge, at most 90 px across, on the box-glint plane z -130) bloom one after another at 0, 0.55 and 1.1 s, each in 10 frames on a shutter click and rippling once, centred on lit tundra or shore and never on open sea, no name, label or dot on any of them, a plate reads THREE SITES \u00b7 BEAUFORT SEA COAST \u00b7 PER USGS",
+      "sfx": "ding",
+      "means": "three sites \u00b7 beaufort sea coast \u00b7 per usgs",
+      "rehook": "",
+      "draw": {
+        "subject": "the SatelliteEye",
+        "action": "tracks its lens along the unlabelled coast and three cream #FBF3DE rings (4 px stroke, 1.5 px ink outer edge, at most 90 px across, on the box-glint plane z -130) bloom one after another at 0, 0.55 and 1.1 s, each in 10 frames on a shutter click and rippling once, centred on lit tundra or shore and never on open sea, no name, label or dot on any of them",
+        "emotion": "curious",
+        "annotation": "THREE SITES \u00b7 BEAUFORT SEA COAST \u00b7 PER USGS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-02"
+      ],
+      "choreo": {
+        "primary": "the SatelliteEye tracks its lens along the unlabelled coast and three cream #FBF3DE rings (4 px stroke, 1.5 px ink outer edge, at most 90 px across, on the box-glint plane z -130) bloom one after another at 0, 0.55 and 1.1 s, each in 10 frames on a shutter click and rippling once, centred on lit tundra or shore and never on open sea, no name, label or dot on any of them, a plate reads THREE SITES \u00b7 BEAUFORT SEA COAST \u00b7 PER USGS",
+        "reaction": "each ring ripples as the lens passes",
+        "ambient": "a soft orbital hush and the satellite's servo whir"
+      },
+      "t": "13.270-15.490",
+      "key": 7,
+      "sfx_hits": [
+        0.55,
+        1.1
+      ]
+    },
+    {
+      "id": 8,
+      "shot": 2,
+      "at_s": 15.49,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 6.05
+      },
+      "offset": 6.05,
+      "vo": "USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.",
+      "phrase": "in an October eighth",
+      "shows": "the SatelliteEye holds in orbit as a cream plate slides in under it and its square lens irises down toward the coast, framing the next picture, a plate reads MARINE MAMMAL SCIENCE \u00b7 OCTOBER 8TH",
+      "sfx": "paper",
+      "means": "marine mammal science \u00b7 october 8th",
+      "rehook": "",
+      "draw": {
+        "subject": "the SatelliteEye",
+        "action": "holds in orbit as a cream plate slides in under it and its square lens irises down toward the coast, framing the next picture",
+        "emotion": "focused",
+        "annotation": "MARINE MAMMAL SCIENCE \u00b7 OCTOBER 8TH"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-12"
+      ],
+      "choreo": {
+        "primary": "the SatelliteEye holds in orbit as a cream plate slides in under it and its square lens irises down toward the coast, framing the next picture, a plate reads MARINE MAMMAL SCIENCE \u00b7 OCTOBER 8TH",
+        "reaction": "the plate settles and the lens glints once",
+        "ambient": "a soft orbital hush and the satellite's servo whir"
+      },
+      "t": "15.490-17.860",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 3,
+      "at_s": 17.86,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "In validation on Pleiades Neo images, the detector scored ninety percent on a different measure, average precision.",
+      "phrase": "In validation on Pleiades",
+      "shows": "a cream plate with an ink border lands on the bottom rail of a steel inspection frame holding a validation print, and Brack, small and eager on the print's corner, lunges to box the PER USGS chip on it, aims with one corner, catches itself mid-squeeze and backs off with an innocent face, a plate reads 90% AVERAGE PRECISION \u00b7 VALIDATION \u00b7 PLEIADES NEO \u00b7 PER USGS",
+      "sfx": "thud",
+      "means": "90% average precision \u00b7 validation \u00b7 pleiades neo \u00b7 per usgs",
+      "rehook": "",
+      "draw": {
+        "subject": "a cream plate with an ink border",
+        "action": "lands on the bottom rail of a steel inspection frame holding a validation print, and Brack, small and eager on the print's corner, lunges to box the PER USGS chip on it, aims with one corner, catches itself mid-squeeze and backs off with an innocent face",
+        "emotion": "innocent",
+        "annotation": "90% AVERAGE PRECISION \u00b7 VALIDATION \u00b7 PLEIADES NEO \u00b7 PER USGS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-06"
+      ],
+      "choreo": {
+        "primary": "a cream plate with an ink border lands on the bottom rail of a steel inspection frame holding a validation print, and Brack, small and eager on the print's corner, lunges to box the PER USGS chip on it, aims with one corner, catches itself mid-squeeze and backs off with an innocent face, a plate reads 90% AVERAGE PRECISION \u00b7 VALIDATION \u00b7 PLEIADES NEO \u00b7 PER USGS",
+        "reaction": "the plate wobbles where Brack nearly boxed it",
+        "ambient": "a quiet lab room tone and the tape case's faint spring tick"
+      },
+      "t": "17.860-21.170",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 3,
+      "at_s": 21.17,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 3.31
+      },
+      "offset": 3.31,
+      "vo": "In validation on Pleiades Neo images, the detector scored ninety percent on a different measure, average precision.",
+      "phrase": "ninety percent on a",
+      "shows": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars pinches the nickel tape's pull tab between two bracket corners and drags the 90 tape sideways toward a new-imagery tile clipped beside the print, the tape's ticks visibly failing to line up with the new tile's own ruler for a held half second, then the tape snaps back into its case on the word 'measure' (its own sub-cue, never a fixed offset) while Brack blinks",
+      "sfx": "tick",
+      "means": "pinches the nickel tape's pull tab between two bracket corners and drags the 90 tape sideways toward a new-imagery tile clipped beside the print, the tape's ticks visibly failing to line up with the new tile's own ruler for a held half second, then the tape snaps back into its case on the word 'measure' (its own sub-cue, never a fixed offset) while brack blinks",
+      "rehook": "",
+      "draw": {
+        "subject": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars",
+        "action": "pinches the nickel tape's pull tab between two bracket corners and drags the 90 tape sideways toward a new-imagery tile clipped beside the print, the tape's ticks visibly failing to line up with the new tile's own ruler for a held half second, then the tape snaps back into its case on the word 'measure' (its own sub-cue, never a fixed offset) while Brack blinks",
+        "emotion": "sheepish",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-06"
+      ],
+      "choreo": {
+        "primary": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars pinches the nickel tape's pull tab between two bracket corners and drags the 90 tape sideways toward a new-imagery tile clipped beside the print, the tape's ticks visibly failing to line up with the new tile's own ruler for a held half second, then the tape snaps back into its case on the word 'measure' (its own sub-cue, never a fixed offset) while Brack blinks",
+        "reaction": "the tape case spins once and settles",
+        "ambient": "a quiet lab room tone and the tape case's faint spring tick"
+      },
+      "t": "21.170-24.880",
+      "key": 10
+    },
+    {
+      "id": 11,
+      "shot": 4,
+      "at_s": 24.88,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "On new images about two in three boxes held no bear.",
+      "phrase": "On new images about",
+      "shows": "a summer Beaufort Sea coast satellite tile of khaki-olive tundra, a sand shore and slate-teal sea, plain featureless texture slams in fresh over the inspection frame like a slide in a projector, the 90 plate gone with the frame, bears lying on the tundra and a long empty shore, a plate reads 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS",
+      "sfx": "slam",
+      "means": "100% recall \u00b7 35% precision \u00b7 new imagery \u00b7 per usgs",
+      "rehook": "",
+      "draw": {
+        "subject": "a summer Beaufort Sea coast satellite tile of khaki-olive tundra, a sand shore and slate-teal sea, plain featureless texture",
+        "action": "slams in fresh over the inspection frame like a slide in a projector, the 90 plate gone with the frame, bears lying on the tundra and a long empty shore",
+        "emotion": "eager",
+        "annotation": "100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07",
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "a summer Beaufort Sea coast satellite tile of khaki-olive tundra, a sand shore and slate-teal sea, plain featureless texture slams in fresh over the inspection frame like a slide in a projector, the 90 plate gone with the frame, bears lying on the tundra and a long empty shore, a plate reads 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS",
+        "reaction": "the tile's edge shudders and settles",
+        "ambient": "a thin coastal wind over the tile and a faint scanline hum"
+      },
+      "kick": true,
+      "t": "24.880-25.330",
+      "key": 11
+    },
+    {
+      "id": 12,
+      "shot": 4,
+      "at_s": 25.33,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.45
+      },
+      "offset": 0.45,
+      "vo": "On new images about two in three boxes held no bear.",
+      "phrase": "images about two in",
+      "shows": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars spawns sibling boxes off its corners, two of them bonking corners and springing apart, until every bear is inside a box, and the whole field holds one proud lit second",
+      "sfx": "boing",
+      "means": "spawns sibling boxes off its corners, two of them bonking corners and springing apart, until every bear is inside a box, and the whole field holds one proud lit second",
+      "rehook": "",
+      "draw": {
+        "subject": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars",
+        "action": "spawns sibling boxes off its corners, two of them bonking corners and springing apart, until every bear is inside a box, and the whole field holds one proud lit second",
+        "emotion": "eager",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07"
+      ],
+      "choreo": {
+        "primary": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars spawns sibling boxes off its corners, two of them bonking corners and springing apart, until every bear is inside a box, and the whole field holds one proud lit second",
+        "reaction": "the siblings bob and settle",
+        "ambient": "a thin coastal wind over the tile and a faint scanline hum"
+      },
+      "t": "25.330-26.230",
+      "key": 12
+    },
+    {
+      "id": 13,
+      "shot": 4,
+      "at_s": 26.23,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 1.35
+      },
+      "offset": 1.35,
+      "vo": "On new images about two in three boxes held no bear.",
+      "phrase": "two in three boxes",
+      "shows": "the field of boxes wilts box by box, staggered and uncountable, each empty box dropping its brackets and sagging down onto the coast, until about 1 in 3 stays lit cyan around a bear and the other 2 in 3 lie dark grey with sheepish faces around plain coast, the field holding still at the end as the plate's 35% chip pulses once",
+      "sfx": "thud",
+      "means": "wilts box by box, staggered and uncountable, each empty box dropping its brackets and sagging down onto the coast, until about 1 in 3 stays lit cyan around a bear and the other 2 in 3 lie dark grey with sheepish faces around plain coast, the field holding still at the end as the plate's 35% chip pulses once",
+      "rehook": "",
+      "draw": {
+        "subject": "the field of boxes",
+        "action": "wilts box by box, staggered and uncountable, each empty box dropping its brackets and sagging down onto the coast, until about 1 in 3 stays lit cyan around a bear and the other 2 in 3 lie dark grey with sheepish faces around plain coast, the field holding still at the end as the plate's 35% chip pulses once",
+        "emotion": "sheepish",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07",
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "the field of boxes wilts box by box, staggered and uncountable, each empty box dropping its brackets and sagging down onto the coast, until about 1 in 3 stays lit cyan around a bear and the other 2 in 3 lie dark grey with sheepish faces around plain coast, the field holding still at the end as the plate's 35% chip pulses once",
+        "reaction": "each grey box lets out a soft sag",
+        "ambient": "a thin coastal wind over the tile and a faint scanline hum"
+      },
+      "t": "26.230-29.060",
+      "key": 13
+    },
+    {
+      "id": 14,
+      "shot": 5,
+      "at_s": 29.06,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "So every box needs a human check.",
+      "phrase": "So every box needs",
+      "shows": "the camera pulls out off the tile to reveal it on a monitor at an analyst's desk in a dim room, an oatmeal-sleeved hand under a warm lamp sliding the mouse, and that motion driving a warm amber cursor in from the screen's right edge, a plate reads A PERSON CHECKS",
+      "sfx": "ping",
+      "means": "a person checks",
+      "rehook": "",
+      "draw": {
+        "subject": "the camera",
+        "action": "pulls out off the tile to reveal it on a monitor at an analyst's desk in a dim room, an oatmeal-sleeved hand under a warm lamp sliding the mouse, and that motion driving a warm amber cursor in from the screen's right edge",
+        "emotion": "tense",
+        "annotation": "A PERSON CHECKS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-09"
+      ],
+      "choreo": {
+        "primary": "the camera pulls out off the tile to reveal it on a monitor at an analyst's desk in a dim room, an oatmeal-sleeved hand under a warm lamp sliding the mouse, and that motion driving a warm amber cursor in from the screen's right edge, a plate reads A PERSON CHECKS",
+        "reaction": "the lamp pool warms on the hand",
+        "ambient": "a quiet office room tone and a computer fan, the stopwatch's dotted pending ring rotating and the queued grey boxes' slow breathing sag once the desk macro is up"
+      },
+      "t": "29.060-30.090",
+      "key": 14
+    },
+    {
+      "id": 15,
+      "shot": 5,
+      "at_s": 30.09,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 1.03
+      },
+      "offset": 1.03,
+      "vo": "So every box needs a human check.",
+      "phrase": "needs a human check.",
+      "shows": "every box on the screen, grey and cyan turns its face tab toward the amber cursor at once in one tight flick and holds for a full beat while Brack sweats at the centre, the hand stopped dead, index finger raised over the button, not clicking yet",
+      "sfx": "swish",
+      "means": "turns its face tab toward the amber cursor at once in one tight flick and holds for a full beat while brack sweats at the centre, the hand stopped dead, index finger raised over the button, not clicking yet",
+      "rehook": "rehook: a new actor, the person, turns the number into a job",
+      "draw": {
+        "subject": "every box on the screen, grey and cyan",
+        "action": "turns its face tab toward the amber cursor at once in one tight flick and holds for a full beat while Brack sweats at the centre, the hand stopped dead, index finger raised over the button, not clicking yet",
+        "emotion": "nervous",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-09"
+      ],
+      "choreo": {
+        "primary": "every box on the screen, grey and cyan turns its face tab toward the amber cursor at once in one tight flick and holds for a full beat while Brack sweats at the centre, the hand stopped dead, index finger raised over the button, not clicking yet",
+        "reaction": "a bead of sweat drops off Brack's face tab",
+        "ambient": "a quiet office room tone and a computer fan, the stopwatch's dotted pending ring rotating and the queued grey boxes' slow breathing sag once the desk macro is up"
+      },
+      "t": "30.090-31.980",
+      "key": 15
+    },
+    {
+      "id": 16,
+      "shot": 5,
+      "at_s": 31.98,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The authors say the detector could speed up people looking for bears, since it rarely misses.",
+      "phrase": "The authors say the",
+      "shows": "the analyst's index finger presses and lifts at an even pace and the amber cursor clicks the first box with a small chip pinned to it, then moves to the next at the same pace, a plate reads PER THE AUTHORS",
+      "sfx": "click",
+      "means": "per the authors",
+      "rehook": "",
+      "draw": {
+        "subject": "the analyst's index finger",
+        "action": "presses and lifts at an even pace and the amber cursor clicks the first box with a small chip pinned to it, then moves to the next at the same pace",
+        "emotion": "steady",
+        "annotation": "PER THE AUTHORS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-09"
+      ],
+      "choreo": {
+        "primary": "the analyst's index finger presses and lifts at an even pace and the amber cursor clicks the first box with a small chip pinned to it, then moves to the next at the same pace, a plate reads PER THE AUTHORS",
+        "reaction": "the cursor's click ring opens with each press",
+        "ambient": "a quiet office room tone and a computer fan, the stopwatch's dotted pending ring rotating and the queued grey boxes' slow breathing sag once the desk macro is up"
+      },
+      "t": "31.980-34.850",
+      "key": 16
+    },
+    {
+      "id": 17,
+      "shot": 5,
+      "at_s": 34.85,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 2.87
+      },
+      "offset": 2.87,
+      "vo": "The authors say the detector could speed up people looking for bears, since it rarely misses.",
+      "phrase": "bears, since it rarely",
+      "shows": "the checked boxes change one click at a time at an even pace, the PER THE AUTHORS chip still pinned to the cursor: where a person finds a bear the four brackets close into one rounded amber frame with an ink check tick, and where they find plain coast the box deflates with a soft pff, its face tab folding flat, a plate reads FEW MISSES \u00b7 MANY FALSE ALARMS \u00b7 A PERSON CHECKS",
+      "sfx": "chime",
+      "means": "few misses \u00b7 many false alarms \u00b7 a person checks",
+      "rehook": "",
+      "draw": {
+        "subject": "the checked boxes",
+        "action": "change one click at a time at an even pace, the PER THE AUTHORS chip still pinned to the cursor: where a person finds a bear the four brackets close into one rounded amber frame with an ink check tick, and where they find plain coast the box deflates with a soft pff, its face tab folding flat",
+        "emotion": "relieved",
+        "annotation": "FEW MISSES \u00b7 MANY FALSE ALARMS \u00b7 A PERSON CHECKS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-09"
+      ],
+      "choreo": {
+        "primary": "the checked boxes change one click at a time at an even pace, the PER THE AUTHORS chip still pinned to the cursor: where a person finds a bear the four brackets close into one rounded amber frame with an ink check tick, and where they find plain coast the box deflates with a soft pff, its face tab folding flat, a plate reads FEW MISSES \u00b7 MANY FALSE ALARMS \u00b7 A PERSON CHECKS",
+        "reaction": "the bear inside a closed frame lifts its head, and in this beat's last 0.8 s the camera starts its crane down toward the desk",
+        "ambient": "a quiet office room tone and a computer fan, the stopwatch's dotted pending ring rotating and the queued grey boxes' slow breathing sag once the desk macro is up"
+      },
+      "t": "34.850-37.360",
+      "key": 17
+    },
+    {
+      "id": 18,
+      "shot": 5,
+      "at_s": 37.36,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "The abstract gives no measured speedup.",
+      "phrase": "The abstract gives no",
+      "shows": "a graphite stopwatch with a blank face drops onto the desk in the lamp pool with a clunk as the camera cranes down to a low eye-level macro, its hand parked inside a slowly rotating dotted pending ring, beside the oatmeal-sleeved hand, which rests flat and doesn't reach for it, the crane already settled as it lands, a plate reads THE ABSTRACT DOESN'T SAY",
+      "sfx": "clunk",
+      "means": "the abstract doesn't say",
+      "rehook": "",
+      "draw": {
+        "subject": "a graphite stopwatch with a blank face",
+        "action": "drops onto the desk in the lamp pool with a clunk as the camera cranes down to a low eye-level macro, its hand parked inside a slowly rotating dotted pending ring, beside the oatmeal-sleeved hand, which rests flat and doesn't reach for it, the crane already settled as it lands",
+        "emotion": "blank",
+        "annotation": "THE ABSTRACT DOESN'T SAY"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-09"
+      ],
+      "choreo": {
+        "primary": "a graphite stopwatch with a blank face drops onto the desk in the lamp pool with a clunk as the camera cranes down to a low eye-level macro, its hand parked inside a slowly rotating dotted pending ring, beside the oatmeal-sleeved hand, which rests flat and doesn't reach for it, the crane already settled as it lands, a plate reads THE ABSTRACT DOESN'T SAY",
+        "reaction": "the stopwatch rocks on its back and stills",
+        "ambient": "a quiet office room tone and a computer fan, the stopwatch's dotted pending ring rotating and the queued grey boxes' slow breathing sag once the desk macro is up"
+      },
+      "t": "37.360-37.770",
+      "key": 18
+    },
+    {
+      "id": 19,
+      "shot": 5,
+      "at_s": 37.77,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.41
+      },
+      "offset": 0.41,
+      "vo": "The abstract gives no measured speedup.",
+      "phrase": "gives no measured speedup.",
+      "shows": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars comes into focus, THE ABSTRACT DOESN'T SAY still up, as the focus racks from the stopwatch's blank face to the monitor behind, pressed against the inside of the glass and tapping it with one corner toward the stopwatch, which doesn't budge, while a line of grey boxes shuffles forward on the screen, still waiting for the cursor",
+      "sfx": "pop",
+      "means": "comes into focus, the abstract doesn't say still up, as the focus racks from the stopwatch's blank face to the monitor behind, pressed against the inside of the glass and tapping it with one corner toward the stopwatch, which doesn't budge, while a line of grey boxes shuffles forward on the screen, still waiting for the cursor",
+      "rehook": "",
+      "draw": {
+        "subject": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars",
+        "action": "comes into focus, THE ABSTRACT DOESN'T SAY still up, as the focus racks from the stopwatch's blank face to the monitor behind, pressed against the inside of the glass and tapping it with one corner toward the stopwatch, which doesn't budge, while a line of grey boxes shuffles forward on the screen, still waiting for the cursor",
+        "emotion": "uneasy",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-09"
+      ],
+      "choreo": {
+        "primary": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars comes into focus, THE ABSTRACT DOESN'T SAY still up, as the focus racks from the stopwatch's blank face to the monitor behind, pressed against the inside of the glass and tapping it with one corner toward the stopwatch, which doesn't budge, while a line of grey boxes shuffles forward on the screen, still waiting for the cursor",
+        "reaction": "the waiting boxes shuffle forward a step",
+        "ambient": "a quiet office room tone and a computer fan, the stopwatch's dotted pending ring rotating and the queued grey boxes' slow breathing sag once the desk macro is up"
+      },
+      "t": "37.770-40.640",
+      "key": 19
+    },
+    {
+      "id": 20,
+      "shot": 6,
+      "at_s": 40.64,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Every bear in a box. Not every box a bear.",
+      "phrase": "Every bear in a",
+      "shows": "one cyan box holding a bear beside one empty dark grey box land side by side on a hard cut to a straight top-down view of the tile, cyan then grey a tenth of a second apart, the amber cursor resting unclicked between them, the plate up again, a plate reads 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS",
+      "sfx": "stamp",
+      "means": "100% recall \u00b7 35% precision \u00b7 new imagery \u00b7 per usgs",
+      "rehook": "",
+      "draw": {
+        "subject": "one cyan box holding a bear beside one empty dark grey box",
+        "action": "land side by side on a hard cut to a straight top-down view of the tile, cyan then grey a tenth of a second apart, the amber cursor resting unclicked between them, the plate up again",
+        "emotion": "proud",
+        "annotation": "100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07",
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "one cyan box holding a bear beside one empty dark grey box land side by side on a hard cut to a straight top-down view of the tile, cyan then grey a tenth of a second apart, the amber cursor resting unclicked between them, the plate up again, a plate reads 100% RECALL \u00b7 35% PRECISION \u00b7 NEW IMAGERY \u00b7 PER USGS",
+        "reaction": "the bear inside the cyan box settles its chin",
+        "ambient": "a thin coastal wind over the tile and the cursor's click ring breathing"
+      },
+      "t": "40.640-42.510",
+      "key": 20
+    },
+    {
+      "id": 21,
+      "shot": 6,
+      "at_s": 42.51,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 1.87
+      },
+      "offset": 1.87,
+      "vo": "Every bear in a box. Not every box a bear.",
+      "phrase": "Not every box a",
+      "shows": "a cream polar bear seen from straight above leans its head into the empty grey box next door, finds nothing, and shrugs at the camera",
+      "sfx": "pop",
+      "means": "leans its head into the empty grey box next door, finds nothing, and shrugs at the camera",
+      "rehook": "",
+      "draw": {
+        "subject": "a cream polar bear seen from straight above",
+        "action": "leans its head into the empty grey box next door, finds nothing, and shrugs at the camera",
+        "emotion": "amused",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "a cream polar bear seen from straight above leans its head into the empty grey box next door, finds nothing, and shrugs at the camera",
+        "reaction": "the grey box sags a little more",
+        "ambient": "a thin coastal wind over the tile and the cursor's click ring breathing"
+      },
+      "t": "42.510-43.990",
+      "key": 21
+    },
+    {
+      "id": 22,
+      "shot": 6,
+      "at_s": 43.99,
+      "vo_line": 8,
+      "anchor": {
+        "vo_line": 8,
+        "fraction": 0.0,
+        "offset": 3.35
+      },
+      "offset": 3.35,
+      "vo": "Every bear in a box. Not every box a bear.",
+      "phrase": "bear.",
+      "shows": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars holds the bear as it yawns back into its own box, Brack gives a small proud squeeze, and the camera pushes straight down into the cyan box to match the cold-open snap and loop",
+      "sfx": "snap",
+      "means": "holds the bear as it yawns back into its own box, brack gives a small proud squeeze, and the camera pushes straight down into the cyan box to match the cold-open snap and loop",
+      "rehook": "",
+      "draw": {
+        "subject": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars",
+        "action": "holds the bear as it yawns back into its own box, Brack gives a small proud squeeze, and the camera pushes straight down into the cyan box to match the cold-open snap and loop",
+        "emotion": "proud",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07",
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "Brack, the cyan faced bounding box with thick bracket corners and a face tab with dot eyes and brow bars holds the bear as it yawns back into its own box, Brack gives a small proud squeeze, and the camera pushes straight down into the cyan box to match the cold-open snap and loop",
+        "reaction": "the scanline sweeps across as the loop restarts",
+        "ambient": "a thin coastal wind over the tile and the cursor's click ring breathing"
+      },
+      "t": "43.990-46.200",
+      "key": 22
+    }
+  ]
+}

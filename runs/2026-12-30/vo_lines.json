@@ -1,0 +1,61 @@
+{
+  "total": 44.2,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "On new images a polar bear detector boxed one hundred percent of bears.",
+      "start": 0.0,
+      "end": 4.78
+    },
+    {
+      "idx": 1,
+      "text": "Only thirty-five percent of boxes held bears.",
+      "start": 5.6,
+      "end": 8.62
+    },
+    {
+      "idx": 2,
+      "text": "USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.",
+      "start": 9.44,
+      "end": 17.12
+    },
+    {
+      "idx": 3,
+      "text": "In validation on Pleiades Neo images, the detector scored ninety percent on a different measure, average precision.",
+      "start": 17.86,
+      "end": 24.02
+    },
+    {
+      "idx": 4,
+      "text": "On new images about two in three boxes held no bear.",
+      "start": 24.88,
+      "end": 28.68
+    },
+    {
+      "idx": 5,
+      "text": "So every box needs a human check.",
+      "start": 29.06,
+      "end": 31.06
+    },
+    {
+      "idx": 6,
+      "text": "The authors say the detector could speed up people looking for bears, since it rarely misses.",
+      "start": 31.98,
+      "end": 36.44
+    },
+    {
+      "idx": 7,
+      "text": "The abstract gives no measured speedup.",
+      "start": 37.36,
+      "end": 39.7
+    },
+    {
+      "idx": 8,
+      "text": "Every bear in a box. Not every box a bear.",
+      "start": 40.64,
+      "end": 44.2
+    }
+  ]
+}

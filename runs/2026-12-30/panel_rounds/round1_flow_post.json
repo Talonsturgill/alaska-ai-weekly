@@ -1,0 +1,229 @@
+{
+ "mode": "post",
+ "verdict": "revise",
+ "arc_assessment": "The cut tells the promised story in order. The hook is the 100/35 split over one boxed bear and a scatter of empty boxes. Context comes from orbit, the 90 AP aside is fenced off as a different measure, the wilt to 1-in-3 is the proof, the pull-out to a person at a desk is the turn (the rehook at 29.06 s, inside the 25 to 38 s window), and the button 'Every bear in a box. Not every box a bear.' pays the hook over the same tile and loops on the push into the cyan box. The rising action sags in S3, a held, jargon-heavy lab detour, and the planned graphic match from S2 into S3 is missing, so the middle third reads as a topic change rather than one moving scene.",
+ "render_checks": [
+  {
+   "check": 1,
+   "pass": false,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round1/render_checks/s4_b11_plus6_f752_full.jpg",
+   "saw": "No 90 plate anywhere at f752, and no 35 on screen either, so the 90 and the 35 never share a frame. But the slam is still sliding in. A slate wall strip (x 0 to 132) and the steel inspection frame's bezel and inner edge (x 78 to 132, y 598 to 1182) are still visible at f752 and f755 (s4_b11_slam_f746-755.jpg), so the 'no inspection-frame rail' condition fails. Fix: finish the tile's slide by about b11+4 or start it from full width so the frame has left the frame by f752."
+  },
+  {
+   "check": 2,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round1/render_checks/s1s2_pullout_f277-313.jpg",
+   "saw": "The SatelliteEye is in at the top from the cut (f283). The Earth limb and the coast replace the tile by about f295, and the satellite and limb dominate well before f313. It reads as travel. Polish: at f283 to f289 the tile shrinks as a hard-edged rectangle against the stars, which reads briefly as a card scaling down, not ground falling away."
+  },
+  {
+   "check": 3,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round1/render_checks/s4s5_pullout_f866-902.jpg",
+   "saw": "The bezel shows at f878, the keyboard and desk at f878 to f884, and the hand, mouse, notepad and mug at f890. Everything is in by about f890, ahead of the f898 target, and the camera lingers on the tile about 0.4 s. Reads as travel."
+  },
+  {
+   "check": 4,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round1/render_checks/s5_last_f1218_full.jpg",
+   "saw": "f1218: the stopwatch is a heavily defocused disc, while Brack, the grey queue and the amber checked frame are sharp on the monitor. s5s6_cut_f1218-1219.jpg shows a clean hard cut to the top-down two-up with the plate up. Polish: on S6's first frame the grey box's left brackets overlap the cyan box's right edge, and the cursor sits on the cyan box's lower-right corner instead of between the two boxes. They separate within about 0.2 s."
+  },
+  {
+   "check": 5,
+   "pass": false,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round1/render_checks/s2s3_cut_f535-536.jpg",
+   "saw": "There is no square lens aperture at f535. The SatelliteEye's lens is still the round cyan lens with its beam cone, and filmstrip_action_the_satelliteeye_8.jpg shows it never irises down across b8 (15.56 to 17.86 s). The S3 print's frame edges at f536 (about x 570 to 1060, y 285 to 670 in the split) have nothing to match against, so the junction is a plain hard cut from orbit to a lab wall. Fix: render the b8 iris, a square aperture closing over the coast whose final edges land on the validation print's frame rectangle at f536."
+  },
+  {
+   "check": 6,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round1/render_checks/s5_last_f1218_full.jpg",
+   "saw": "S4 z order is right, with the tile over the frame. The S5 monitor spans about x 105 to 970 with wall either side, and the plates (A PERSON CHECKS, FEW MISSES...) sit on the wall band above the bezel. The hand is on the mouse with a warm pool on it, and filmstrip_action_the_analyst_s_index_finger_16.jpg shows the cursor stepping box to box at an even pace, with PER THE AUTHORS pinned to it and a closed amber frame with a tick by the end. The sleeve is oatmeal with a grey cuff, with no rust, copper or terracotta. The S2 rings are cream, about 90 px, on the lit sand or shore band and none sit on open sea. Caveats: the wall reads light, not dim. The b18 stopwatch hangs in front of the monitor stand, left of the lamp pool and with no contact shadow, so it doesn't read as 'dropped onto the desk in the pool'. The b18/b19 'low eye-level macro' is only a modest crane, with the desk still seen from above. Brack is legible after the rack."
+  }
+ ],
+ "cadence": {
+  "beat_gaps_s": [
+   0.9,
+   3.33,
+   1.37,
+   3.84,
+   0.61,
+   3.22,
+   2.22,
+   2.37,
+   3.31,
+   3.71,
+   0.45,
+   0.9,
+   2.83,
+   1.03,
+   1.89,
+   2.87,
+   2.51,
+   0.41,
+   2.87,
+   1.87,
+   1.48
+  ],
+  "median_gap_s": 2.22,
+  "max_gap_s": 3.84,
+  "note": "The median is just under the 2.5 s floor (busy, not slow) and no gap is over 5 s. The VO's longest silence is 0.94 s at 39.7 s, and every gap carries a bed (audio_report gap_beds, 0 dead-air gaps). Every shot is sonified: 22 sfx hits, one or more per beat. Story ends at 46.2 s and credits run about 12.3 s, out of scope for motion."
+ },
+ "junction_pulls": [
+  {
+   "from": 1,
+   "to": 2,
+   "pull": "the bear rolls its head up and stares at the lens under the 100/35 plate, then the camera rises off the tile into orbit on the whoosh",
+   "strength": "strong"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "pull": "only the MARINE MAMMAL SCIENCE plate. The lens iris that should frame the next picture never happens, so b8 is a 2.3 s hold and the cut to the lab is unmotivated",
+   "strength": "weak"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "pull": "the 90 tape refuses the new tile's ruler and snaps back on 'measure', then a fresh tile slams in on the hero stamp",
+   "strength": "strong"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "pull": "the field holds at 1-in-3 lit as the 35 chip pulses, then the pull-out reveals it's a screen someone has to check",
+   "strength": "strong"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "pull": "Brack taps the glass at a stopwatch that won't move while grey boxes queue, then a hard cut on 'Every' to the two-up",
+   "strength": "strong"
+  }
+ ],
+ "continuity_findings": [
+  {
+   "severity": "major",
+   "where": "S2 to S3 cut (f535 to f536)",
+   "problem": "The planned graphic match from the satellite's square lens to the validation print is absent. The lens never irises, and b8 (15.49 to 17.86 s) is a near-static hold where only the plate moves.",
+   "fix": "Animate the square aperture closing over the coast through b8 so its final edges sit on the print frame's rectangle at f536."
+  },
+  {
+   "severity": "major",
+   "where": "S4 b11 slam, f746 to f755",
+   "problem": "The inspection frame's bezel and the slate wall stay visible on the left through f755, so the frame doesn't leave with the slam.",
+   "fix": "Complete the slide in 4 frames or overscan the tile so the frame is gone by f752."
+  },
+  {
+   "severity": "polish",
+   "where": "S1 to S2 pull-out, f283 to f289",
+   "problem": "The shrinking tile is a hard rectangle against the stars, so it reads as a card, not terrain receding.",
+   "fix": "Feather the tile into the coastline (or cover the handoff with the planned cloud wisp) before the limb appears."
+  },
+  {
+   "severity": "polish",
+   "where": "S6 first frame, f1219",
+   "problem": "The grey box overlaps the cyan box and the cursor sits on the cyan box corner, not between them.",
+   "fix": "Land both boxes at their final separation on the cut and park the cursor in the gutter."
+  },
+  {
+   "severity": "polish",
+   "where": "S5 b18",
+   "problem": "The stopwatch floats in front of the monitor stand outside the lamp pool with no contact shadow.",
+   "fix": "Set it on the desk inside the warm pool beside the hand, with a contact shadow and the rock-and-still."
+  }
+ ],
+ "rhythm_findings": [
+  {
+   "severity": "major",
+   "where": "S3, 17.86 to 24.88 s",
+   "problem": "This is the densest copy (Pleiades Neo, average precision, different measure) on the stillest picture. The lab is a wide locked frame where the action, the tape gag, happens in a strip a fifth of the screen tall. Motion is 26 to 33 percent changed, mostly Brack, so only one small region moves for about 7 s.",
+   "fix": "Truck in so the print and tape fill the frame width, and make the tape's mismatched ticks big enough to read at phone size. Or trim the hold so S3 runs about 5 s."
+  },
+  {
+   "severity": "polish",
+   "where": "S6 b20, 40.64 to 42.34 s",
+   "problem": "Motion measures 9.1 percent frame 1 to last: the two-up sits nearly still for 1.7 s apart from the click ring.",
+   "fix": "Give the cyan box's bear a breath and chin settle, and let the grey box sag once during the hold."
+  }
+ ],
+ "consistency_findings": [
+  {
+   "severity": "major",
+   "where": "S4 plate, 27.2 and 28.6 s",
+   "problem": "The plate is split into two lines that read '100% RECALL · NEW IMAGERY' and '35% PRECISION · NEW IMAGERY · PER USGS'. NEW IMAGERY appears twice, and the plate doesn't match the single-line S1/S6 plate it's meant to repeat.",
+   "fix": "Render the single canonical plate '100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS' exactly as in S1 and S6."
+  },
+  {
+   "severity": "polish",
+   "where": "S2 b5 plate",
+   "problem": "The plate on screen reads 'SATELLITE + DEEP LEARNING / POLAR BEARS ON LAND · USGS', but the board says 'TESTED · SATELLITE + DEEP LEARNING · PER USGS'.",
+   "fix": "Restore the board's plate text, or confirm 'POLAR BEARS ON LAND' against claims.json."
+  },
+  {
+   "severity": "polish",
+   "where": "S1, S4, S6 tundra",
+   "problem": "Soft vertical dark bands run full height across the tundra (light-shaft gradient), most visible in the S6 lower half, and read as banding, not light.",
+   "fix": "Break the bands with a diagonal falloff matched to the down-right shadow direction, or drop them on the overhead tile."
+  }
+ ],
+ "predicted_bail_point": {
+  "slide": 3,
+  "why": "At about 19 to 22 s the viewer has the hook and the setting, then gets 'Pleiades Neo' and 'average precision' over a locked, grey lab wide where the gag is tiny. It's the only stretch with no new picture idea and no clear payoff promise, and the missing iris makes it feel like a new video starting.",
+  "fix": "Land the lens-to-print match, push the camera onto the tape so the mismatch fills the frame, and tighten S3 toward 5 s."
+ },
+ "craft": {
+  "predicted_artwork_score": 7.0,
+  "weakest_frames": [
+   {
+    "slide": 6,
+    "score": 6.5,
+    "cause": "c",
+    "problem": "The button frame's lower 55 percent (below the boxes, y about 1150 to 1920) is flat khaki tundra with sparse dabs and vertical banding. Its largest element, the tile, is its least modelled, and the motion is near-still in b20.",
+    "fix": "Fill the lower third with modelled terrain: tussock texture, melt ponds and the bear's long down-right shadow, with the shadow direction and grain matching S2's richer ground."
+   },
+   {
+    "slide": 4,
+    "score": 6.5,
+    "cause": "b",
+    "problem": "The proof frame is the same flat tile at a wider scale with small boxes scattered on it. The ground has no depth or light, the bottom 40 percent is eventless, and the slam leaves the frame remnant at the left.",
+    "fix": "Light the tile with one raking key (down-right shadows on every bear and box) and add terrain detail so the wilt plays over a real coast."
+   },
+   {
+    "slide": 1,
+    "score": 7.0,
+    "cause": "d",
+    "problem": "Same tile drawing: vertical dark bands across the tundra and a flat lower half under the caption.",
+    "fix": "Replace the vertical bands with directional light and add ground detail below the caption band."
+   }
+  ],
+  "cross_frame": [
+   {
+    "cause": "a",
+    "slides": [
+     1,
+     3,
+     4,
+     5,
+     6
+    ],
+    "problem": "One tundra-tile drawing (khaki fill, oval dabs, cyan bracket boxes) carries S1, S4 and S6 full frame and the screens in S3 and S5. On the sheet 9 of 16 story stills are the same drawing. The loop justifies the S1/S6 repeat, but S4 has no change of mark-making.",
+    "fix": "Give S4 its own treatment, such as the tile seen through the projector-slide frame with grain and a different scale of terrain, and keep the S1/S6 match as the deliberate rhyme."
+   },
+   {
+    "cause": "e",
+    "slides": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "problem": "No tonal census was supplied with this brief. By eye the sheet runs light khaki, dark indigo, cool slate, light khaki, warm mid, light khaki. Warmth arrives only in S5, and the button returns to the opener's flat light rather than landing on a lit or held tone.",
+    "fix": "Carry a trace of S5's warm lamp key into S6 (a warm rim on the cyan box) so the ending lands tonally as well as verbally."
+   }
+  ],
+  "masterful_depth_frame": 5
+ },
+ "score_0_10": 7.0
+}

@@ -1,0 +1,73 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 1,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.995,
+    "heard": "On new images, a polar bear detector boxed 100% of bears, only 35% of boxes, held bears. USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea Coast in an October 8 study. In validation on Pleiades Neo images, the detector scored 90% on a different measure, average precision. On new images, about two in three boxes held no bear. So every box needs a human check. The authors say the detector could speed up people looking for bears, since it rarely misses. The abstract gives no measured speed up. Every bear in a box? Not every box a bear.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.009,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 7.29,
+        "voiced_frac": 0.51,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 44.64,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 44.64,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 2 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (3 entries)",
+    "the Pace line did not name the target runtime, which is the format's only reliable length control; replaced with the required 43s paragraph"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 14,
+    "seconds": 9.44,
+    "runtime_s": 44.2,
+    "share": 0.2136,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 0.94
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.991,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.995,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}

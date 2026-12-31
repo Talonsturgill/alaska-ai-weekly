@@ -137,6 +137,9 @@ export interface MouseHandProps {
   side?: 1 | -1;
   /** forearm length before the frame edge */
   arm?: number;
+  /** click size passed to the Hand (default 0.3, a light tap), and 0..1 to hold the index raised off the button */
+  strength?: number;
+  raise?: number;
 }
 
 const MW = 112, MH = 66;
@@ -145,7 +148,7 @@ const HAND_ANGLE = 58;
 
 export const MouseHand: React.FC<MouseHandProps> = ({
   f, x, y, s = 1, keys = [], clicks = [], fps = 30, gain = 1, seed = 0, shell = '#E4E7EA',
-  skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', cord = 1, side = 1, arm = 320,
+  skin = '#C98E6A', sleeve = '#5E6E7A', cuff, ink = '#15161D', cord = 1, side = 1, arm = 320, strength = 0.3, raise = 0,
 }) => {
   const m = mousePath(f, keys, gain, seed);
   const ck = mouseClick(f, clicks, fps);
@@ -176,7 +179,7 @@ export const MouseHand: React.FC<MouseHandProps> = ({
       </g>
       {/* the hand: index fingertip on the left button, palm over the shell, the arm from the side */}
       <Hand f={f} x={mx + side * -MW * 0.34 * s} y={my - MH * 0.12 * s + sink * s} s={0.78 * s} angle={HAND_ANGLE + lean * side}
-        grip="point" cues={clicks} fps={fps} strength={0.3} gain={gain * 0.6} seed={seed} side={side}
+        grip="point" cues={clicks} fps={fps} strength={strength} raise={raise} gain={gain * 0.6} seed={seed} side={side}
         skin={skin} sleeve={sleeve} cuff={cuff} ink={ink} arm={arm} shadow={false} />
     </g>
   );

@@ -1,0 +1,120 @@
+{
+ "winner": "p2",
+ "lens": "dramatist",
+ "title": "Every Bear in a Box",
+ "logline": "Brack, a faced bounding box, draws boxes on satellite images of Alaska's Beaufort Sea coast. On new images every bear ends up inside a box, but about two in three boxes hold no bear. A person has to open every box. The authors say that trade could speed up the search, and the abstract gives no measured speedup.",
+ "hero": "Brack",
+ "scores": {
+  "1": {
+   "scroll_stop": 7,
+   "emotional_arc": 8,
+   "retention_plan": 6,
+   "fairness": 8,
+   "feasibility": 6,
+   "freshness": 7,
+   "total": 42
+  },
+  "2": {
+   "scroll_stop": 8,
+   "emotional_arc": 8,
+   "retention_plan": 8,
+   "fairness": 7,
+   "feasibility": 6,
+   "freshness": 7,
+   "total": 44
+  },
+  "3": {
+   "scroll_stop": 6,
+   "emotional_arc": 6,
+   "retention_plan": 6,
+   "fairness": 7,
+   "feasibility": 8,
+   "freshness": 6,
+   "total": 39
+  },
+  "4": {
+   "scroll_stop": 7,
+   "emotional_arc": 6,
+   "retention_plan": 5,
+   "fairness": 5,
+   "feasibility": 5,
+   "freshness": 6,
+   "total": 34
+  }
+ },
+ "reasoning": "Three of four seats ranked p2 first, and rt2 put it second behind p1. I weighed the findings, not just the votes, and p2 still wins. It is the only pitch with a verbatim, counted voice draft (105 words). Its spoken hook scopes the 100 percent to 'new images'. Its rehook reads with the sound off: the amber cursor arrives and every box turns to face it. Its fair case gets its own drawn beat after the upside, not a shared frame. Its button, 'Every bear in a box. Not every box a bear.', is the only one that pays the hook's puzzle instead of restating it, and it loops on a matched frame. Its faults can all be fixed by staging. 'How much faster' assumes a speedup, so it is replaced with p4's line. The cursor 'zipping' to the bears acts out a speedup, so the pace is made even. The taffy gag reads as 'never misses' and live tracking, so it is cut. The 8.5s setup runs long, so the AlaskaOutline is cut. p1 has the best character comedy and an equally good fair case. But its voice is paraphrase only, its hook drops 'new images', and its button recaps the hook. p3 is the cheapest build and has the best gag for 'different measure'. But its rulers change meaning at the button, its hook spells out the number and has no verb, and its declared rehook is a lighting change. p4 adds an unsourced second idea ('a bear is a speck'), puts an absence on a plate as fact (SPEEDUP · NOT MEASURED), crowds three jobs into 8s and has the heaviest build. On the hero, all four pitches proposed the same faced box under four names. I keep the name Brack. It differs from Tote and ScalePans and it is the tool's real output. Build it once in lib/vision.tsx on top of SearchReticle's existing four-bracket lock geometry: a face, a grey/droop state and spawn, rather than a fresh rig. That puts the real build budget on the one unavoidable asset, a top-down polar bear. On stance, mixed is the angle's earned valence and isn't re-argued here, but it is the third mixed in a row, so the next angle should rotate. One ruling for the whole room on c-02: the angle's own thesis and hero_image name the Beaufort Sea coast, so the voice says it in c-02's full form, 'three sites on Alaska's Beaufort Sea coast', which satisfies c-02's spoken_contains. The tile itself stays unlabeled apart from the attributed plate.",
+ "grafts": [
+  {
+   "from": 4,
+   "beat": "Fair-case voice line 'The abstract gives no measured speedup.', replacing p2's 'The abstract doesn't say how much faster', which assumed the speedup exists",
+   "where": "Fair case, 35 to 38.5s, over the parked Stopwatch"
+  },
+  {
+   "from": 4,
+   "beat": "A few grey boxes still wait in line for the cursor during the fair case, each one a look a person has to give, so the cost stays open and is never cleared",
+   "where": "Fair case, 35 to 38.5s, behind the Stopwatch"
+  },
+  {
+   "from": 3,
+   "beat": "The proud box drags the brass 90 percent TapeMeasure toward the new tile. Its ticks won't line up with the second ruler's, and it snaps back into its case while Brack blinks. This draws 'different measure' instead of just labelling it.",
+   "where": "Validation, 15 to 19.5s, replacing the static A DIFFERENT MEASURE tag (the plate stays, and nothing moves downward)"
+  },
+  {
+   "from": 1,
+   "beat": "Brack is so eager it starts boxing the on-screen PER USGS chip, catches itself mid-snap and backs off with an innocent face",
+   "where": "Setup, about 12s, in the time freed by cutting the AlaskaOutline locator"
+  },
+  {
+   "from": 1,
+   "beat": "The bear walks to the empty grey box next to its own, peeks inside, finds nothing and shrugs at the camera",
+   "where": "Button, 39 to 41.5s, before the push into the cyan box"
+  },
+  {
+   "from": 4,
+   "beat": "The orbit-to-tile pull-back as the film's one scale reveal, picture only and never spoken. The 'a bear is a speck' line is cut.",
+   "where": "Setup, 6.5 to 10s, under the setup voice line"
+  },
+  {
+   "from": 4,
+   "beat": "One clean held second where every bear sits lit and proud in a cyan box before anything greys (the enthusiast seat's honest upside, the real 100 percent result)",
+   "where": "Proof, about 21 to 22s"
+  }
+ ],
+ "fixes_owed": [
+  "The voice changes from p2's draft. Hook 'On new images, it found 100 percent of the bears. Only 35 percent of its flags were bears.' (the number is word 6, it is not a question, and it answers rt1's passive-fragment note). Setup 'USGS scientists tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in a study out October 8th.' Proof 'On new images, every bear got a box. About two in three boxes held no bear.' Fair case 'The abstract gives no measured speedup.' My count is 107 words (18+24+11+16+6+16+6+10), inside 99 to 109. Recount after any edit.",
+  "Fair case plate reads THE ABSTRACT DOESN'T SAY. Never SPEEDUP · NOT MEASURED or any plate that states the absence as fact.",
+  "The upside beat never acts out a speedup. The cursor checks boxes at an even pace under the PER THE AUTHORS chip, never 'zipping past the empty coast straight to the bears'.",
+  "Cut the 23.5s taffy-stretch gag, which reads as never misses, tuned to miss nothing or live tracking.",
+  "Cut the AlaskaOutline locator and trim the setup to the c-01, c-02 and c-12 plates plus the picture-only pull-back.",
+  "The NEW IMAGERY plate stays in frame through the button, because 'Every bear in a box' isn't scoped in its own sentence. 100 percent never appears on screen without 35 percent.",
+  "'A person checks every box' stays the film's own line, outside the authors' attribution (it comes from ai_angle and c-09's on-screen A PERSON CHECKS). The authors' clause ends at 'rarely misses one'.",
+  "The 90 percent tape never moves downward, never stacks with the 35 and shares no arrow or axis with it. Plate 90% AVERAGE PRECISION · VALIDATION · PLEIADES NEO · PER USGS.",
+  "Empty boxes hold featureless coast texture only. No rocks, ice, snow patches, debris or sea ice anywhere, and no ringed seals or drones (the 12-24 film). Summer coast palette.",
+  "Box scatters are proportion only, never countable. No numeral other than 100, 35 and 90 appears anywhere.",
+  "c-01 'tested' and c-12 'October 8th' are spoken, and MARINE MAMMAL SCIENCE · OCTOBER 8TH is on screen. The film is a study, never deployed or watching bears now.",
+  "No avian flu peg, no named community, nothing Native, no Fish and Wildlife or Anchorage in the voice (post copy, c-13), no middle initial.",
+  "Build Brack in lib/vision.tsx on SearchReticle's lock geometry (face tab with dot eyes and brow bars, grey 0..1 droop, spawn, moods proud/sheepish/sweat). Build TopPolarBear in lib/fauna.tsx with a top view only (head lift, peek, shrug). Build CoastTile as a featureless coast variant of LandsatTile. No measuring cup and no side-view bear.",
+  "Run dedupe.py check --hero Brack, and add the Brack and TopPolarBear entries to ASSET_MANIFEST.md before the storyboard.",
+  "No dashes, semicolons, colons, 'cannot', 'gap', 'matters' or 'pattern' in any voice or screen line, and straight quotes only."
+ ],
+ "treatment": "1 (0 to 3s) Straight down through a VisionGrid scanline onto a summer CoastTile. A cream TopPolarBear lies on tundra. Brack snaps shut around it with a tick and puffs up. Boxes pop on across the tile like popcorn, some with no bear. Stamp 100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS lands. VO begins 'On new images, it found 100 percent of the bears.' 2 (3 to 6.5s) 'Only 35 percent of its flags were bears.' The boxed bear rolls its head up at the camera with a flat stare. The bearless boxes stay cyan because nobody has looked yet. The stamp holds. 3 (6.5 to 15s) Pull back to SatelliteEye in orbit (cameo, the camera only), then drop back into the tile as the one picture-only scale reveal. Plates TESTED · SATELLITE + DEEP LEARNING · PER USGS, 3 SITES · BEAUFORT SEA COAST · PER USGS, MARINE MAMMAL SCIENCE · OCTOBER 8TH. At about 12s Brack starts boxing the PER USGS chip, catches itself and backs off. VO 'USGS scientists tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in a study out October 8th.' 4 (15 to 19.5s) Practice bench. BrassPlate 90% AVERAGE PRECISION · VALIDATION · PLEIADES NEO · PER USGS. Brack drags the brass 90 tape toward the new tile, its ticks won't line up with the second ruler and it snaps back into its case. Brack blinks. VO 'In validation it reached 90 percent average precision, a different measure.' 5 (19.5 to 26.5s, the proof) A fresh tile slams in. Brack spawns sibling boxes (two bonk corners and spring apart) until every bear is inside one, then holds one proud lit second. Box by box, about two in three go grey with drooping brackets and sheepish faces around plain coast texture, with no count. Plate 100% RECALL · 35% PRECISION · NEW IMAGERY. VO 'On new images, every bear got a box. About two in three boxes held no bear.' 6 (26.5 to 29.5s, the rehook) A warm amber MouseCursor and MouseHand arrive from the frame edge. Every box, grey and cyan, turns to face them for at least 0.6s, and Brack sweats. Chip A PERSON CHECKS. VO 'So a person checks every box.' 7 (29.5 to 35s, the upside) A ClaimChip PER THE AUTHORS is pinned to the cursor as it checks boxes at an even pace. Bear boxes flip warm, empty ones deflate with a soft pff. Plate FEW MISSES · MANY FALSE ALARMS · A PERSON CHECKS. VO 'The authors say that could speed up people looking for bears, because it rarely misses one.' 8 (35 to 38.5s, the fair case) A Stopwatch drops onto the tile with a clunk, blank face, hand parked inside a slowly rotating PendingMark. Brack taps it and it doesn't move. Behind it a few grey boxes still wait in line for the cursor. Chip THE ABSTRACT DOESN'T SAY. VO 'The abstract gives no measured speedup.' 9 (38.5 to 43s, the button) Hard top-down. One cyan Brack holds the bear, an empty grey box sits beside it, and the cursor rests unclicked between them with the NEW IMAGERY plate still up. The bear peeks into the grey box, finds nothing and shrugs at the camera, then yawns back in its own box. The camera pushes into the cyan box, matching the cold open snap, and the loop restarts. VO 'Every bear in a box. Not every box a bear.'",
+ "hook_tease_line": "100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS",
+ "rehook": {
+  "t": "26.5-29.5s",
+  "what": "The amber cursor and hand enter for the first time and every box, grey and cyan, turns to face them while Brack sweats under A PERSON CHECKS. A new actor makes the statistic into a job, and it reads with the sound off."
+ },
+ "fair_case_beat": {
+  "t": "35-38.5s",
+  "what": "A blank-faced Stopwatch with its hand parked in a PendingMark, tapped by Brack with nothing moving, and a few grey boxes still waiting in line for the cursor. Chip THE ABSTRACT DOESN'T SAY. VO 'The abstract gives no measured speedup.'"
+ },
+ "button": {
+  "t": "38.5-43s",
+  "line": "Every bear in a box. Not every box a bear.",
+  "image": "One cyan box holding a bear beside an empty grey box, the cursor resting unclicked between them, NEW IMAGERY plate up. The bear peeks into the empty box and shrugs, then the camera pushes into the cyan box to match the cold-open snap."
+ },
+ "open_loop": {
+  "plant_t": 3,
+  "pay_t": 41,
+  "what": "If it found 100 percent of the bears, why were only 35 percent of its flags bears, and who sorts out the empty boxes? Planted by the cold-open stamp and hook. Paid by the chiasmus button over a bear box, an empty box and the unclicked cursor between them."
+ }
+}

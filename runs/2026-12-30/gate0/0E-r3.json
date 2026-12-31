@@ -1,0 +1,16 @@
+{
+ "gate": "0E",
+ "round": 3,
+ "ship": false,
+ "retelling": "A deep learning polar bear detector put a box around every bear on new satellite images, but only thirty-five percent of its boxes actually held bears, because about two in three boxes held no bear. Therefore every box needs a human check. The authors argue the detector could still speed up people looking for bears, because it rarely misses, but the abstract gives no measured speedup, therefore the speed claim is untested.",
+ "actors": {
+  "USGS": "the organization that tested the detector on satellite images of three sites on Alaska's Beaufort Sea coast, in a study out October eighth (the acronym is never expanded, so the text alone does not say what kind of body it is)",
+  "the detector": "a deep learning polar bear detector that draws boxes on satellite images",
+  "Pleiades Neo": "a kind of satellite image used in validation (the text never says it is a satellite or who runs it)",
+  "the authors": "the people who wrote the study, presumably the USGS testers, though the text never ties them together",
+  "a human": "whoever checks each box the detector draws"
+ },
+ "question": "If the detector finds every bear but most of its boxes are empty, is it actually useful for finding polar bears?",
+ "lost_at": "In validation, Pleiades Neo satellite images reached ninety percent average precision, another score on other images.",
+ "notes": "Every line except line 4 retells cleanly, and the closing line lands. Line 4 is where I lost the thread. (1) 'Pleiades Neo satellite images reached ninety percent average precision' says the images scored, when the detector is what scored, so I had to guess the subject. (2) 'another score on other images' is a dangling fragment. I can't tell whether it means the ninety percent comes from a different metric on a different image set than the 100 percent and 35 percent figures, or whether it is a second score still to come. (3) A listener hears ninety percent next to thirty-five percent and gets no help squaring them, since 'average precision' is never explained and is not the same measure as 'boxes that held bears'. Suggested fix: make the detector the subject and say outright that it is a different test, for example 'On earlier validation images, the detector scored ninety percent on a different measure, average precision.' Or cut the line, because the piece's chain (finds every bear, therefore needs a human check, but no speedup measured) holds up without it. Minor point: 'USGS' is never expanded and the authors are never linked to USGS. A general listener will probably infer both, so neither blocks the gate."
+}

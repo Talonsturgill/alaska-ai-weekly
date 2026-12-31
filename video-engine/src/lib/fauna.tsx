@@ -2381,3 +2381,58 @@ export const Groundfish: React.FC<{
     </g>
   );
 };
+
+/**
+ * TopPolarBear, NET-NEW 2026-12-30 ("Every Bear in a Box"). A polar bear seen from straight above, the
+ * satellite's own view: a cream oval body with a warm shade side, a round head with two small ears and a
+ * dark nose, four paw ovals and a short tail. Origin is the body centre, heading 0 = head up (north).
+ * `headLift` 0..1 rolls the head up toward the camera (the head grows and the face shows two eyes),
+ * `peek` -1..1 leans the head sideways, `breathe` scales the ribcage idle, `shrug` lifts the shoulders,
+ * `shadow` lays the long low-sun shadow down-right.
+ */
+export const TopPolarBear: React.FC<{
+  x: number; y: number; f: number; scale?: number; heading?: number; headLift?: number; peek?: number;
+  breathe?: number; shrug?: number; shadow?: number; seed?: number;
+  /** 2026-12-31: 0..1 folds the ears down and back (a shrug's ears), 0 = off */
+  earDrop?: number;
+}> = ({x, y, f, scale = 1, heading = 0, headLift = 0, peek = 0, breathe = 1, shrug = 0, shadow = 1, seed = 0, earDrop = 0}) => {
+  const id = uid(`tpb${seed}${Math.round(x)}${Math.round(y)}`);
+  const fur = tones('#F3EAD3');
+  const br = 1 + 0.025 * breathe * Math.sin(f / 22 + seed);
+  const hl = Math.max(0, Math.min(1, headLift));
+  const hx = peek * 16, hy = -62 - 6 * hl;
+  const hr = 25 * (1 + 0.28 * hl);
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${heading}) scale(${scale})`}>
+      <FormGradient id={id} t={fur} />
+      {shadow > 0 && (
+        <g transform="translate(26 22) skewX(-18)" opacity={0.32 * shadow}>
+          <ellipse cx={0} cy={6} rx={36} ry={56} fill="#1E2A20" />
+          <circle cx={hx * 0.8} cy={hy + 6} r={22} fill="#1E2A20" />
+        </g>
+      )}
+      {/* paws */}
+      {[[-30, -30], [30, -30], [-28, 34], [28, 34]].map(([px, py], i) => (
+        <ellipse key={i} cx={px} cy={py + (i < 2 ? -shrug * 4 : 0)} rx={11} ry={15} fill={fur.shade} stroke={INK} strokeWidth={3} />
+      ))}
+      {/* tail */}
+      <ellipse cx={0} cy={56} rx={7} ry={6} fill={fur.shade} stroke={INK} strokeWidth={2.5} />
+      {/* body */}
+      <g transform={`scale(${br} ${1 + (br - 1) * 0.5})`}>
+        <ellipse cx={0} cy={4} rx={34 + shrug * 3} ry={52} fill={`url(#${id})`} stroke={INK} strokeWidth={4} />
+        <path d="M14,-36 Q30,4 14,46" fill="none" stroke={fur.shade} strokeWidth={8} opacity={0.6} />
+        <path d="M-18,-30 Q-26,2 -16,34" fill="none" stroke="#FFFCF2" strokeWidth={4} opacity={0.6} />
+      </g>
+      {/* head */}
+      <g transform={`translate(${hx} ${hy})`}>
+        {[-1, 1].map((s) => <circle key={s} cx={s * hr * (0.62 + 0.14 * earDrop)} cy={-hr * (0.55 - 0.45 * earDrop)} r={hr * 0.26 * (1 - 0.25 * earDrop)} fill={fur.shade} stroke={INK} strokeWidth={3} />)}
+        <ellipse cx={0} cy={0} rx={hr * 0.88} ry={hr} fill={`url(#${id})`} stroke={INK} strokeWidth={4} />
+        <ellipse cx={0} cy={-hr * 0.62 + hl * hr * 0.55} rx={hr * 0.32} ry={hr * 0.24} fill={fur.shade} opacity={0.8} />
+        <circle cx={0} cy={-hr * 0.82 + hl * hr * 0.6} r={hr * 0.17} fill={INK} />
+        {hl > 0.25 && [-1, 1].map((s) => (
+          <ellipse key={s} cx={s * hr * 0.34} cy={-hr * 0.15 + hl * 4} rx={hr * 0.1} ry={hr * 0.1 * (0.4 + 0.6 * hl)} fill={INK} opacity={Math.min(1, (hl - 0.25) * 3)} />
+        ))}
+      </g>
+    </g>
+  );
+};

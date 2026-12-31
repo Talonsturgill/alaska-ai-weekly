@@ -55,8 +55,12 @@ class AnchorBook:
         # Estimated timing (no voice yet), or an orphan that raise_if_missing() will refuse.
         text = self.lines[line] if line < len(self.lines) else ""
         toks = [norm(t) for t in text.split()]
-        if norm(want) in toks:
-            return line_start + (line_end - line_start) * (toks.index(norm(want)) / max(1, len(toks)))
+        idx = [i for i, t in enumerate(toks) if t == norm(want)]
+        if idx:
+            # The nth occurrence, not the first (2026-12-30: "bear" occurrence 2 of "Every bear in a box. Not
+            # every box a bear." estimated at the first "bear", so the loop push sat before the shrug on gen).
+            i = idx[min(nth, len(idx)) - 1]
+            return line_start + (line_end - line_start) * (i / max(1, len(toks)))
         return line_start + 0.5 * (line_end - line_start)
 
     def raise_if_missing(self, who="board conform"):
@@ -86,6 +90,8 @@ def _self_test():
         assert "favors" in str(exc) and "Nothing was written" in str(exc)
     est = AnchorBook({}, real=False, lines=lines)  # gen: no voice yet, estimates are expected
     assert abs(est.word(1, "builds", 1, 4.0, 8.0) - (4.0 + 4.0 / 3)) < 1e-9
+    est2 = AnchorBook({}, real=False, lines=["Every bear in a box. Not every box a bear."])
+    assert abs(est2.word(0, "bear", 2, 0.0, 10.0) - 9.0) < 1e-9, "gen must estimate the nth occurrence"
     est.raise_if_missing()
     print("board_anchor self-test: PASS (resolve, orphan refused on conform, estimate allowed on gen)")
 

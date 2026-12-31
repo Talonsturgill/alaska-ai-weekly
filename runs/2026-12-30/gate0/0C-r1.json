@@ -1,0 +1,49 @@
+{
+ "mode": "pre",
+ "gate": "0C",
+ "round": 1,
+ "flows": false,
+ "orphan_sentences": [],
+ "resting_or_meaningless_beats": [
+  {
+   "t": "46.135 (b20) and 48.275 (b21)",
+   "why": "The button runs in the wrong order. b20, on the first sentence's last word 'bear.', already pushes the camera straight down into the cyan box to 'match the cold-open snap and loop'. b21 then shows the bear leaning into the empty grey box next door, which is no longer in frame once the camera is inside the cyan box. The loop closes before 'Not every box a bear' is spoken, the open loop pays 2.5 s early (open_loop.pay_t 46.135), and the treatment's own order (peek, shrug, yawn back, then push) is reversed. The beat keys (b20 key 24, b21 key 23) show the swap."
+  },
+  {
+   "t": "23.664 (b9)",
+   "why": "The film's only guard against reading 90 to 35 as a drop (the tape won't line up with the new tile's ruler) gets about 0.94 s before the slam at 24.6, or about 0.8 s at the real read. A drag, a visible mismatch and a snap-back can't read in that time. Meanwhile b8's plate and a sitting Brack hold 4.2 s. The gag is starved and the plate is overfed."
+  },
+  {
+   "t": "9.100-18.588 (b5, b6)",
+   "why": "The two longest consecutive gaps in the film (4.744 s and 4.744 s, about 4.0 s each at the real read) sit back to back over the 26-word provenance sentence. Under 'deep learning detector on satellite images' nothing new arrives after the rise: the satellite just hangs over the coast. This is the stretch where a muted viewer drifts, and the weakest third of the film."
+  },
+  {
+   "t": "45.600 (b19)",
+   "why": "The reaction 'the cursor's click ring breathes' is an ambient loop, not a consequence of the two-up arriving. The two-up lands with nothing reacting to it."
+  }
+ ],
+ "silent_or_generic_sfx_beats": [
+  {
+   "t": "45.600 (b19)",
+   "why": "'drone' is a bed, not an event. The two-up of one cyan box and one grey box landing in hard top-down needs a concrete arrival sound: two soft bracket clacks, cyan then grey, staggered about 0.1 s apart."
+  },
+  {
+   "t": "33.725 (b14)",
+   "why": "'boing' is the wrong sound for the rehook. It is a comic spring, it has already been used for the corner bonk at b11, and it undercuts a tense unison stare that holds a full beat. Use one tight unison whip-flick as every face tab turns, then let only the office fan room tone play under the hold."
+  }
+ ],
+ "notes": [
+  "BUTTON REORDER (the one fix). Make b20 the bear's peek on 'Not every box a' (about 48.0 s board time): the bear leans into the empty grey box, finds nothing and shrugs, sfx bloop, reaction 'the grey box sags a little more'. Make b21 land on the final 'bear.': the bear yawns back into Brack, Brack gives a small proud squeeze, and the camera pushes straight down into the cyan box, sfx snap (the cold open's own snap, per audio_arc.button_sfx), reaction 'the scanline sweeps across as the loop restarts'. Re-anchor b19 to stay on 'Every bear in a' and add a reaction to b19 on 'box.': the bear inside the cyan box settles its chin, so the first sentence gets its own small event. Move open_loop.pay_t to the new final beat.",
+  "TAPE GAG RE-ANCHOR. Move b9's anchor from 'different measure.' to 'average precision,' (about 21.6 s board time). Brack starts dragging the 90 tape on 'average precision', the ticks visibly fail to line up on 'a different' (hold both rulers in frame at least 0.5 s), and the tape snaps back into its case on 'measure.' with the ratchet. That leaves b8 about 2.2 s for the plate landing, and the mismatch reads before the 35 percent tile slams in.",
+  "SHOT 2 SPLIT. Add a beat at 'deep learning detector' (about 11.5 s board time). SatelliteEye's shutter click fires a thin cyan scanline sweep down onto the coastline, and a scatter of tiny cyan box glints pricks on along the shore, sfx shutter click, reaction 'the solar wings recoil a hair'. That breaks the 4.744 s run and draws 'deep learning' as the same box language rather than only a plate word. Keep b5 for the rise (swoosh) and b6 for the three rings (ding).",
+  "REHOOK SOUND. b14: replace 'boing' with a single tight unison whip-flick of every face tab turning, then dead air apart from the fan for the full-beat hold, so the turn lands as the film's real 'that's the job' turn. The rehook itself is genuine (a new actor turns the number into labour) and sits inside the 25 to 38 s window at the real read.",
+  "CARRIED ELEMENT NOT DRAWN. Shot 6's transition_in is carried-element ('the amber cursor carries back to the tile'), but no beat shows it. b17 opens on the stopwatch drop. Prefix b17's shows with the amber cursor gliding off the monitor and back onto the tile in the first ~0.4 s, so the stopwatch drops beside it. Without that, the cut from the desk to the tile is a hard cut that loses the person's thread the button depends on.",
+  "REVEAL HOLD PLACEMENT. The build-on reveal at 29.041 is a staggered wilt over about 3 s. Its 0.6 s still hold has to land at the END of the wilt (just before the 32.15 pull-out, with the plate's 35% chip pulsing once), not at its start. Otherwise the field is still moving through the hold and the 1-in-3 end state never sits still long enough to read.",
+  "SHOT 6 AMBIENT. Shot 6 lists only 'a thin coastal wind'. Name two more life loops: the stopwatch's dotted pending ring rotating, and the queued grey boxes' slow breathing sag. Then the two-up never reads as one ticker over a frozen frame.",
+  "90 THEN 35 ADJACENCY. b10 slams the 35% plate in directly after the 90% brass plate. With the tape gag re-anchored this is covered. Also keep the brass 90 plate off screen once the new tile slams in (no lingering brass in the b10 frame), so the two numbers never share a frame as a before and after.",
+  "PLATE REPEATS. The 100% RECALL / 35% PRECISION plate lands at b3, b10, b12 and b19. At b12 it is the same shot as b10, so don't re-land it. Let it stay up and pulse its 35% chip at the end of the wilt instead of sliding in again.",
+  "ARC. One point, held all the way through. The hook stake is in second one (the tease headline plus Brack by 0.5 s), it escalates through the wilt, the rehook turns it into a person's job, the fair case is its own drawn beat (the blank stopwatch that Brack taps and nothing moves), and the button pays the hook's puzzle. Nothing changes subject. The weakest third is the opening third's provenance block, shot 2, fixed by the added beat above. The scale-pullback at 9.1 s is a context reveal rather than an escalation. Accepted, because the wilt carries the escalation."
+ ],
+ "ship": false,
+ "one_fix": "Reorder the button. The bear peeks into the empty grey box and shrugs on 'Not every box a' (bloop). Then, on the final 'bear.', it yawns back into Brack and the camera pushes straight down into the cyan box with the cold-open snap. Move open_loop.pay_t to that last beat, so the loop closes after the line, not 2.5 s before it."
+}

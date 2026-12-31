@@ -1,0 +1,171 @@
+{
+ "edition_id": "2026-12-29",
+ "checked_at_utc": "2026-12-31T05:04Z",
+ "entries": [
+  {
+   "platform": "bluesky",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-31T06:00:00Z",
+   "job_id": "798697bbefc9447aac0ad41ee3849aab",
+   "request_id": "2de365bb11a345248ba036d4596bb5b8",
+   "status": "AHEAD (left alone)"
+  },
+  {
+   "platform": "instagram",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T21:00:00Z",
+   "job_id": "2f29d8faf0db43b5a9ddcb74b39ee753",
+   "request_id": "b762beb94a784c3da5ce46881d5b4f4f",
+   "status": "PUBLISHED",
+   "post_id": "17904599970612421",
+   "url": "https://www.instagram.com/reel/DhlkXBTyCVy/",
+   "error": null
+  },
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T18:00:00Z",
+   "job_id": "a8d2461cee4a40858934407f60733f75",
+   "request_id": "676ab5401fb9416c897f6530099cac7e",
+   "status": "PUBLISHED",
+   "post_id": "2138334657011720652",
+   "url": "https://x.com/alaskaaihq/status/2138334657011720652",
+   "error": null
+  },
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 2,
+   "scheduled_date": "2026-12-31T01:15:00Z",
+   "job_id": "01852a466a2e42de8ff92636ccd5d35b",
+   "request_id": "51d707609d034ea5a2be464fbc5113db",
+   "status": "PUBLISHED",
+   "post_id": "2138443786069881009",
+   "url": "https://x.com/alaskaaihq/status/2138443786069881009",
+   "error": null
+  },
+  {
+   "platform": "pinterest",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-31T04:00:00Z",
+   "job_id": "8972f022635540d68b97d0667e096745",
+   "request_id": "db6c2d58584d4917967e860823a12d72",
+   "status": "PUBLISHED",
+   "post_id": "257760778671988035",
+   "url": "https://www.pinterest.com/pin/257760778671988035/",
+   "error": null
+  },
+  {
+   "platform": "threads",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T19:00:00Z",
+   "job_id": "9ac4d3b1463f445e899155f3e554ef5b",
+   "request_id": "fa6447061d6b4d35b02fa12d9c4c740b",
+   "status": "PUBLISHED",
+   "post_id": "18346250044273290",
+   "url": "https://www.threads.com/@alaskaai_/post/DhlWozGsn40",
+   "error": null
+  },
+  {
+   "platform": "telegram",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T22:00:00Z",
+   "job_id": "6d09562d6e774f18b7840e2fe10f9179",
+   "request_id": "a3840fc3b88d463d80ce8724ff70323e",
+   "status": "PUBLISHED",
+   "post_id": "172",
+   "url": "https://t.me/alaskaaihq/172",
+   "error": null
+  },
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 1,
+   "scheduled_date": "2026-12-30T15:30:00Z",
+   "job_id": "0e3c461e54f94c9aaf8ea6d1f437425f",
+   "request_id": "55b250219b3647aa894648a3201eeb39",
+   "status": "PUBLISHED",
+   "post_id": "2138296561104716087",
+   "url": "https://x.com/alaskaaihq/status/2138296561104716087",
+   "error": null
+  },
+  {
+   "platform": "facebook",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T18:00:00Z",
+   "job_id": "37e46f8b80fe4b5a8ccd791aaae65ea2",
+   "request_id": "aaed916be93048f0a0d3e6220741cc0a",
+   "status": "PUBLISHED",
+   "post_id": "1149993448138637",
+   "url": "https://www.facebook.com/2003130316607965/videos/1149993448138637",
+   "error": null
+  },
+  {
+   "platform": "linkedin",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T23:00:00Z",
+   "job_id": "bd8e04da878a4426a7d5fa09bdcd5f0f",
+   "request_id": "f023b392e6a74ac79315618ce57b992d",
+   "status": "PUBLISHED",
+   "post_id": "urn:li:ugcPost:7544175594075275264",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544175594075275264/",
+   "error": null
+  },
+  {
+   "platform": "youtube",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T16:00:00Z",
+   "job_id": "07a1cdd762624619b258aa1ac8bf1d34",
+   "request_id": "ca712e65f52649a094235275782f05b9",
+   "status": "PUBLISHED",
+   "post_id": "7SN0gybqqiY",
+   "url": "https://www.youtube.com/watch?v=7SN0gybqqiY",
+   "error": null
+  },
+  {
+   "platform": "tiktok",
+   "placement": "feed",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-31T00:00:00Z",
+   "job_id": "1ba4ba3889cd44d296f98237737bd8b3",
+   "request_id": "0374968f4dae4fde8ee3885fd662421d",
+   "status": "PUBLISHED",
+   "post_id": "7725251166405168397",
+   "url": "https://www.tiktok.com/@alaskaai_/video/7725251166405168397",
+   "error": null
+  },
+  {
+   "platform": "facebook",
+   "placement": "story",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T18:01:00Z",
+   "job_id": "3463f385aa2e40c8891a168a1cc8f74a",
+   "request_id": "4ef598aaa8914978a97bc1adfeb24dbb",
+   "status": "PUBLISHED",
+   "post_id": "3027319277651309",
+   "url": null,
+   "error": null
+  },
+  {
+   "platform": "instagram",
+   "placement": "story",
+   "segment_index": 0,
+   "scheduled_date": "2026-12-30T21:01:00Z",
+   "job_id": "f9cc982e886d413c95f8205e129c3ca2",
+   "request_id": "058fb7f8f9584156af471845d77ea110",
+   "status": "PUBLISHED",
+   "post_id": "18129704914927411",
+   "url": "https://www.instagram.com/stories/alaskaai_/",
+   "error": null
+  }
+ ]
+}

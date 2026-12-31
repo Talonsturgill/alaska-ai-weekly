@@ -1,0 +1,16 @@
+{
+ "gate": "0E",
+ "round": 4,
+ "ship": true,
+ "retelling": "USGS tested a deep learning polar bear detector on satellite images of three sites on Alaska's Beaufort Sea coast (October 8th study). On new images it boxed every bear, BUT only 35 percent of its boxes actually held bears, so about two in three boxes were empty. It scored 90 percent average precision in validation on Pleiades Neo images, BUT that is a different measure from the new-image result. Because so many boxes are false alarms, every box needs a human check. The authors say it could still speed up people searching for bears BECAUSE it rarely misses, BUT the abstract gives no measured speedup. Therefore: every bear lands in a box, but not every box is a bear.",
+ "actors": {
+  "USGS": "the organization that tested the detector and ran the October 8th study (the text never spells out the acronym; it reads as the US Geological Survey only from outside knowledge)",
+  "the polar bear detector": "a deep learning model that draws boxes around polar bears in satellite images",
+  "Pleiades Neo": "the satellite images used in validation",
+  "the authors": "the people who wrote the USGS study and its abstract",
+  "a human / people looking for bears": "the reviewers who would check each box and who the detector might speed up"
+ },
+ "question": "Can USGS's polar bear detector find bears in satellite images on its own, or does it still need people to check its work?",
+ "lost_at": null,
+ "notes": "Followed without guessing. Two soft spots, neither fatal. (1) Line 4: 'average precision' is jargon, and a naive listener may hear 90 percent precision as contradicting the 35 percent in line 2. 'A different measure' heads off most of that, but the listener can't tell which number to trust; the validation-vs-new-images split carries it. (2) Line 1: 'On new images' only makes sense once line 4 brings in validation. Line 5 repeats line 2 (35 percent vs two in three empty), which helps a cold listener but costs a few seconds. USGS is never spelled out; it's fine for a US audience but is outside knowledge."
+}

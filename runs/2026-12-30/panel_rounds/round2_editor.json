@@ -1,0 +1,78 @@
+{
+ "ship": true,
+ "findings": [
+  {
+   "t": "37.36-39.96 s (frames 1121-1199)",
+   "surface": "plate",
+   "text": "THE ABSTRACT DOESN'T SAY",
+   "risk": "Low. It's accurate, since claims.json ai_angle says the authors say only that it 'could speed up' detection. But the plate has no object. A muted viewer who misses the caption can't tell what the abstract doesn't say. It is also a claim of absence, resting on an abstract read through a fetch tool's paraphrase.",
+   "fix": "Replace the plate text with NO MEASURED SPEEDUP · PER THE ABSTRACT. Keep the timing."
+  },
+  {
+   "t": "frames 527-535",
+   "surface": "frame",
+   "text": "MARINE MAMMAL SCIENCE · OCTOBER 8TH (plate carried over from S2)",
+   "risk": "Low. For about 9 frames the S2 journal plate sits on the bare steel frame and validation print, on the rail where the 90% plate lands at frame 536. It can briefly read as a caption for the validation print. Nothing false.",
+   "fix": "Fade the S2 plate out by frame 526, so the aperture opens onto the frame with no plate. The 90% AVERAGE PRECISION plate then lands at 536 as now."
+  },
+  {
+   "t": "9.44-13.04 s",
+   "surface": "caption",
+   "text": "USGS tested this deep learning detector on satellite images",
+   "risk": "Low. The study is USGS-led, but one author is from USFWS (c-13). 'USGS tested' slightly narrows the attribution. It stays within c-01's spoken 'USGS scientists tested', so no change is required.",
+   "fix": "Optional: change the caption and VO to 'USGS scientists tested this deep learning detector on satellite images'. Accept as is if the VO can't be re-cut."
+  },
+  {
+   "t": "frames 752-829 (S4 opening, after b11)",
+   "surface": "plate",
+   "text": "100% RECALL · NEW IMAGERY (interim plate before the canonical stat plate on 'two')",
+   "risk": "Low. c-07 says recall must not ship alone. In the cut, the caption 'On new images about two in three boxes held no bear' runs over the same frames, so precision is on screen at the same time. Frame 752 shows no plate at all, and frame 830 shows the full 100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS plate.",
+   "fix": "None required. If re-cut, bring up the canonical plate from 752 and skip the recall-only plate."
+  }
+ ],
+ "render_checks": [
+  {
+   "check": 1,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round2/render_checks/s2s3_iris_f515-536.jpg, s2s3_f535.jpg, s2s3_f536.jpg",
+   "saw": "At 515 the square sits on the lens. By 521 it has drifted left of the lens (also visible in f017.4.jpg), so it isn't locked through the iris. That's minor. From 527 to 535 the aperture opens onto the steel frame and print. In 535 and 536 the outer frame (x 22-1058, y 565-1350) and the validation print (x 85-530, y 650-1140) match within a few pixels, so the graphic match lands. The S2 journal plate stays on the frame through 535 (see findings)."
+  },
+  {
+   "check": 2,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round2/render_checks/s4_f752.jpg",
+   "saw": "No inspection-frame rail, slate wall or 90 plate. The fresh tile shows Brack boxing one bear and two bears not yet boxed. A column of evenly spaced white tick marks runs down the far right edge (x about 1025-1080, every ~210 px), which looks like ruler residue from S3. It isn't one of the banned elements, but the ticks should be removed."
+  },
+  {
+   "check": 3,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round2/render_checks/s4_plate_f830.jpg",
+   "saw": "One plate line, 100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS. The box field sits wholly above it, with no box under the plate. 3 lit bear boxes of 10, consistent with about 1 in 3."
+  },
+  {
+   "check": 4,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round2/render_checks/s1_ratio_f200.jpg",
+   "saw": "8 boxes. 3 hold a bear (hero centre, top middle, bottom left) and 5 are empty, about 1 in 3. All boxes sit above the plate, with none under it."
+  },
+  {
+   "check": 5,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round2/render_checks/s5_watch_f1185.jpg",
+   "saw": "Graphite stopwatch with crown, side pusher, blank face, dotted ring and amber hand, in the warm lamp pool beside the hand on the mouse. It is moderately soft, still clearly a stopwatch. Brack and the monitor are sharp. Desk props fill the lower half. Matches f039.7.jpg."
+  },
+  {
+   "check": 6,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/panel/round2/render_checks/s6_f1219.jpg, s6_b21_peek_f1275-1317.jpg, s6_push_f1370.jpg",
+   "saw": "At 1219 the boxes are apart, with the cursor in the gutter below them. In the peek strip, the bear's head reaches into the grey box, holds for several samples, then settles back into the cyan box. The ear drop in the shrug is too small to confirm at strip scale. At 1370 the grey box's four brackets and face tab are intact and together, with the right brackets close to the frame edge but inside it."
+  },
+  {
+   "check": 7,
+   "pass": true,
+   "file": "/home/user/alaska-ai-weekly/out/evidence/f039.7.jpg, s5_watch_f1185.jpg",
+   "saw": "Before the S5 to S6 cut the stopwatch is soft and Brack is sharp. Not called on the S1 to S2 and S4 to S5 travel. That's a motion judgment outside this editor's checks, and the strips weren't re-graded here."
+  }
+ ],
+ "false_fact_or_plate": false
+}

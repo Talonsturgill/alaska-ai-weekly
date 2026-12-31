@@ -1,5 +1,6 @@
 import React from 'react';
 import {INK} from './lighting';
+import {objectAct} from './objectact';
 
 // ============================================================================
 // VISION — the MACHINE-VISION OVERLAY layer (CRAFT ADVANCE 2026-08-07)
@@ -163,6 +164,100 @@ export const ClaimChip: React.FC<{
       {sub && (
         <text x={0} y={50} textAnchor="middle" fontFamily="JetBrains Mono, monospace"
               fontSize={subSize} fill={INK} opacity={0.72} letterSpacing={2}>{sub}</text>
+      )}
+    </g>
+  );
+};
+
+// ============================================================================
+// BRACK, NET-NEW 2026-12-30, HERO of "Every Bear in a Box". An object
+// detector's own output as a character: a cyan bounding box with thick bracket
+// corners (SearchReticle's four-bracket lock geometry, squared) and a face tab
+// on its top edge with dot eyes and brow bars. The box is the emissive layer,
+// so its cyan appears nowhere else in a frame.
+// ============================================================================
+export type BrackEmotion = 'proud' | 'eager' | 'sheepish' | 'sweat' | 'innocent' | 'unimpressed' | 'blink' | 'calm';
+export const BRACK = {cyan: CYAN, cyanD: '#1E9AAB', grey: '#5F6369', greyD: '#3E4146', amber: '#FFC861', ink: '#14181F', tab: '#0F2A33'};
+const mixHex = (a: string, b: string, t: number) => {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b), k = Math.max(0, Math.min(1, t));
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join('');
+};
+
+/**
+ * Brack. Origin is the box centre. `w`, `h` the box size. `lock` 0..1 closes the corners from a loose
+ * hunt (wide, dashed) to a snapped box with an overshoot ring. `grey` 0..1 cools cyan to dark ash and
+ * droops the brackets up to 18 degrees. `warm` 0..1 closes the brackets into one rounded amber frame with
+ * a check tick on the tab (a person found a bear inside). `turn` -1..1 swivels the face tab toward a
+ * point. `squash` is a one-off landing squash (+ wide, - tall). `face={false}` for tiny scatter boxes.
+ */
+export const Brack: React.FC<{
+  x: number; y: number; w?: number; h?: number; f: number; lock?: number; grey?: number; warm?: number;
+  emotion?: BrackEmotion; turn?: number; squash?: number; face?: boolean; seed?: number; stroke?: number; op?: number;
+  /** acting beats (lib/objectact.ts): frames to perform on, and the side each cue is on (-1..1) */
+  cues?: number[]; toward?: number[];
+}> = ({x, y, w = 160, h = 130, f, lock = 1, grey = 0, warm = 0, emotion = 'proud', turn: turn0 = 0, squash = 0, face = true, seed = 0, stroke = 9, op = 1, cues = [], toward}) => {
+  const A = cues.length ? objectAct(f, cues, {toward, seed}) : null;
+  const turn = A ? turn0 + (A.lookDir * A.lookMix + A.saccade) * 0.6 : turn0;
+  const L = Math.max(0, Math.min(1, lock));
+  const G = Math.max(0, Math.min(1, grey));
+  const Wm = Math.max(0, Math.min(1, warm));
+  const breathe = 1 + 0.015 * Math.sin(f / 9.3 + seed * 1.7);
+  const sx = (1 + 0.12 * squash) * breathe * (A ? A.sx : 1), sy = (1 - 0.12 * squash) * breathe * (A ? A.sy : 1);
+  const hunt = (1 - L);
+  const gw = w / 2 + 40 * hunt, gh = h / 2 + 34 * hunt;
+  const arm = Math.min(w, h) * (0.3 + 0.2 * Wm);
+  const col = Wm > 0.02 ? mixHex(CYAN, BRACK.amber, Wm) : mixHex(CYAN, BRACK.grey, G);
+  const droop = 18 * G * (1 - Wm);
+  const corners: [number, number, number][] = [[-1, -1, 0], [1, -1, 90], [1, 1, 180], [-1, 1, 270]];
+  const blinkOn = emotion === 'blink' || (A ? A.blink : Math.sin(f / 23 + seed * 3) > 0.985);
+  return (
+    <g transform={`translate(${x} ${y + (A ? A.lift * 0.5 : 0)}) rotate(${A ? A.lean * 0.4 : 0}) scale(${sx} ${sy})`} opacity={op}>
+      {/* soft emissive bloom inside, never washing the subject */}
+      <rect x={-gw} y={-gh} width={gw * 2} height={gh * 2} rx={8} fill={col} opacity={(0.05 + 0.06 * L) * (1 - 0.7 * G)} />
+      {Wm > 0.02 && (
+        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} fill="none" stroke={BRACK.amber} strokeWidth={6} opacity={Wm} />
+      )}
+      {corners.map(([cx, cy, rot], i) => {
+        const dr = (i % 2 ? -1 : 1) * droop;
+        return (
+          <g key={i} transform={`translate(${cx * gw} ${cy * gh}) rotate(${rot + dr})`}>
+            <path d={`M0,${arm} L0,0 L${arm},0`} fill="none" stroke={BRACK.ink} strokeWidth={stroke + 5} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} />
+            <path d={`M0,${arm} L0,0 L${arm},0`} fill="none" stroke={col} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round"
+              strokeDasharray={L < 0.6 ? '10 8' : undefined} />
+            <path d={`M${stroke * 0.25},${arm * 0.8} L${stroke * 0.25},${stroke * 0.25} L${arm * 0.8},${stroke * 0.25}`} fill="none" stroke="#E9FDFF" strokeWidth={2} opacity={0.5 * (1 - G)} />
+          </g>
+        );
+      })}
+      {face && (
+        <g transform={`translate(${turn * w * 0.18} ${-gh - 6}) rotate(${turn * 8}) scale(${1 - 0.25 * G * (1 - Wm)} ${1 - 0.55 * G * (1 - Wm)})`}>
+          <rect x={-34} y={-46} width={68} height={46} rx={10} fill={BRACK.ink} />
+          <rect x={-31} y={-43} width={62} height={40} rx={8} fill={Wm > 0.5 ? '#3A2A10' : BRACK.tab} stroke={col} strokeWidth={3} />
+          {Wm > 0.5 ? (
+            <path d="M-12,-23 l8,8 l16,-16" fill="none" stroke={BRACK.amber} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+          ) : (
+            <g>
+              {[-12, 12].map((ex, k) => {
+                const look = turn * 4;
+                const lid = emotion === 'unimpressed' ? 0.45 : emotion === 'sheepish' ? 0.3 : 0;
+                return blinkOn ? (
+                  <path key={k} d={`M${ex - 5 + look},-22 h10`} stroke={col} strokeWidth={3} strokeLinecap="round" />
+                ) : (
+                  <g key={k}>
+                    <ellipse cx={ex + look} cy={-22 + lid * 2} rx={4.5} ry={5.5 * (1 - lid)} fill="#E9FDFF" />
+                  </g>
+                );
+              })}
+              {[-12, 12].map((ex, k) => {
+                const side = k ? 1 : -1;
+                const tilt = emotion === 'proud' ? -side * 10 : emotion === 'sheepish' || emotion === 'sweat' ? side * 14 : emotion === 'eager' ? -side * 6 : emotion === 'unimpressed' ? 0 : -side * 4;
+                const lift = (emotion === 'proud' || emotion === 'eager' ? -4 : emotion === 'innocent' ? -6 : 0) + (A ? A.brow * 0.3 : 0);
+                return <path key={k} d={`M${ex - 7},${-33 + lift} h14`} stroke={col} strokeWidth={3.5} strokeLinecap="round" transform={`rotate(${tilt} ${ex} ${-33 + lift})`} />;
+              })}
+              {emotion === 'sweat' && <path d="M26,-40 q4,7 0,10 q-4,-3 0,-10 Z" fill="#BFF3FA" opacity={0.9} />}
+            </g>
+          )}
+        </g>
       )}
     </g>
   );
