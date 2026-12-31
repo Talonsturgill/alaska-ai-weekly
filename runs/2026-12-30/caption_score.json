@@ -1,0 +1,54 @@
+{
+ "hard_fails": [],
+ "criteria": [
+  {
+   "name": "Hook / scroll-stop",
+   "score": 8.5,
+   "weight": 0.2,
+   "notes": "Held at 8.5. Above the fold is line 1 (98c) plus the first 42 chars of the new line 2: '100 percent of polar bears found on new satellite images. Only 35 percent of the flags were bears. / For Alaska's Beaufort coast, that means sa'. It still follows the number, stall, stake pattern, and the take now opens on an Alaska place, which answers the round 2 note that line 2 was about how claims get reported. But 'For Alaska's Beaufort coast, that means' is a setup phrase. The verdict ('only if a person checks every flag') lands past the fold, so the visible part of line 2 sets up the take without stating it. 'Every AI wildlife claim owes readers both' at least promised a rule. 'Flags' still goes unexplained until line 10. Net change is zero, so it stays under 9."
+  },
+  {
+   "name": "Point of view / take",
+   "score": 8.5,
+   "weight": 0.18,
+   "notes": "Moved from 8.0 to 8.5. This was the target. The round 2 deduction was that the post never said what the result means for Alaska, and line 2 now does: 'For Alaska's Beaufort coast, that means satellite AI could speed up the search for bears on land only if a person checks every flag.' The condition 'only if a person checks every flag' is an arguable, flat claim. It ties forward to line 20 ('Its 35 percent is the job a person still does') and to the CTA's 'who should do that checking', so the post now argues one thing from start to finish. It isn't 9 because the position mostly restates the authors' own c-09 'could speed up' with a human-check condition added, and it is hedged twice ('could', 'only if'). The hive anchor (9.2) commits harder ('neither hype nor dismissal. Test... Then ask whether the value really stays here'). 'Satellite AI' is also broader than this one tested detector, which blurs the claim a little."
+  },
+  {
+   "name": "Substance & specificity",
+   "score": 8.5,
+   "weight": 0.16,
+   "notes": "Held. Line 2 adds no new fact. The specifics are unchanged: USGS Alaska Science Center, USFWS Anchorage, Marine Mammal Science on October 8th, three Beaufort Sea sites, Pleiades Neo, 90 percent average precision labeled as a different measure, and the four factors (c-11). It is still held back by the flu paragraph, which adds a fact but no meaning, and by not naming the detector type (c-05 Faster R-CNN)."
+  },
+  {
+   "name": "Readability & restraint",
+   "score": 8,
+   "weight": 0.12,
+   "notes": "Held, with one new cost. Line 2 grew from 82 to 133 chars, so the top block is now two dense lines, about 230 chars, before the first break. The old problems remain. The flu sentence (line 18) is the longest body line and breaks the run just before the verdict. The CTA is about 150 chars, asks two questions, and opens with 'With about two in three of its flags not bears', which repeats line 10 almost word for word. No cruft, no bold, no emoji."
+  },
+  {
+   "name": "Engagement design (CTA + comment-bait)",
+   "score": 8.5,
+   "weight": 0.12,
+   "notes": "Held. The CTA is unchanged. Its 'who should do that checking?' now echoes line 2's 'only if a person checks every flag', which ties it more tightly to the take, but the double question and the abstract 'what would show you that' still keep it short of 9."
+  },
+  {
+   "name": "Brand voice & accuracy",
+   "score": 8.5,
+   "weight": 0.12,
+   "notes": "Held. Line 2 keeps the modal 'could speed up' (c-09) and asserts no time saved and no count of flags or bears. 'Beaufort coast' matches c-02. The Gate B editor cleared the exact wording. There is no first person, and no em or en dash, semicolon or curly quote in the text as read. There are no banned words (gap, matters, pattern), no 'cannot', and dates are ordinal with no year. The one small slip is that line 2 gives the post's own voice a 'could speed up' that line 12 attributes to the authors, and widens 'this detector' to 'satellite AI'. That is acceptable, but it is why this isn't 9."
+  },
+  {
+   "name": "Hashtag craft",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Held. Four tags at the end, all on topic: #ArtificialIntelligence (broad), #Alaska and #PolarBears (mid), #RemoteSensing (probably above the 50K niche band). The mix leans mid to broad, with no truly niche tag."
+  }
+ ],
+ "calculation": "(8.5x0.20)+(8.5x0.18)+(8.5x0.16)+(8x0.12)+(8.5x0.12)+(8.5x0.12)+(8x0.10) = 1.70+1.53+1.36+0.96+1.02+1.02+0.80 = 8.39",
+ "weighted_total": 8.39,
+ "threshold": 8.5,
+ "ship": false,
+ "weakest_criterion": "Readability & restraint",
+ "one_sentence_fix": "Lighten the last screen. Cut the CTA's opening clause so it reads 'What would show you that checking every flag is worth a person's time, and who should do it?', and split line 2 after 'on land' so the Alaska take scans in two short lines.",
+ "editor_notes_for_email": "Round 3 of 3 scored 8.39 against the 8.5 bar, up from 8.30 in round 2 and 8.18 in round 1. Under the round cap, this is the best round and it ships. Rule by rule, no hard fail found. caption_check passed (GATE A PASS: 1600 chars, 98c hook, take inside the fold, 4 tags at the end). No first person. Every claim traces to claims.json c-01 to c-14, with c-07 and c-08 in the same beat and c-14 labeled separate with no AI link. There is a clear point of view. No AI-tells or filler. No savior framing, and no community is named. The hook delivers what it promises. The new line 2 moved Point of view / take from 8.0 to 8.5, as intended. Before posting, the human should know that line 2's 'satellite AI could speed up' is the authors' 'could' (c-09), not a measured result. Files: /home/user/alaska-ai-weekly/out/dispatch/post.txt, /home/user/alaska-ai-weekly/config/linkedin_caption_rubric.yaml, /home/user/alaska-ai-weekly/out/dispatch/gateB/caption_score-r2.json."
+}
