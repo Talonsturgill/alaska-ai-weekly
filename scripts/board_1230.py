@@ -57,7 +57,7 @@ B = [
  (5, 2, 0.0, "swoosh", "the camera",
   "rises straight up off the tile through a cloud wisp into orbit, the tile shrinking into the Beaufort Sea coastline under a cyan-lensed SatelliteEye looking down",
   "focused", "TESTED · SATELLITE + DEEP LEARNING · PER USGS", "the satellite's solar wings tilt and the limb glows", ""),
- (6, 2, W("deep"), "tick", "the SatelliteEye",
+ (6, 2, W("tested"), "tick", "the SatelliteEye",
   "clicks its shutter with a dry mechanical click and a tiny descending scan tick, and a thin cyan scanline sweeps down onto the coastline below, a scatter of tiny cyan box glints pricking on along the shore",
   "focused", "", "the solar wings recoil a hair", ""),
  (7, 2, W("three"), "ding", "the SatelliteEye",
