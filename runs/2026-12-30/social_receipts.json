@@ -1,0 +1,190 @@
+{
+ "edition_id": "2026-12-30",
+ "profile": "alaska_ai",
+ "checked_utc": "2026-12-31T08:49Z",
+ "not_connected": {
+  "discord": "no Discord account on profile alaska_ai"
+ },
+ "blocked": {
+  "youtube": "story guard REPEAT, matched the 2026-12-24 Beaufort Sea ringed seal drone film; no claim made, nothing sent"
+ },
+ "deliveries": [
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 1,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "5589f4de85b447999a47c1cac1ebd8a3",
+   "request_id": "4ed00a208e1f44c6a1f1d895879759ac",
+   "scheduled_utc": "2026-12-31T15:30:00Z",
+   "scheduled_alaska": "2026-12-31 06:30 AKST",
+   "fingerprint": "ff4a6192c98ca2d9c7780379e701a4ed938d5a308fabc6708471a5ada7bcdec3",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "5809cd4f4f03478ab8b63d453931a3ca",
+   "request_id": "a667f321b1bf43bdb66a050cebdf51a4",
+   "scheduled_utc": "2026-12-31T18:00:00Z",
+   "scheduled_alaska": "2026-12-31 09:00 AKST",
+   "fingerprint": "77f0cd6bee34d175c408ba3fc41353acd6a3c0ae77b5520ab2e2c499b4338e50",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "facebook",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "4c7d066cf6414d5fa56603e857dacdc6",
+   "request_id": "2862777029594f069684823622e57ff9",
+   "scheduled_utc": "2026-12-31T18:00:00Z",
+   "scheduled_alaska": "2026-12-31 09:00 AKST",
+   "fingerprint": "a7c8d38957906d0bfa4123933356e1cf9f5933d17cb9e6df884a5c880af63bf2",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "facebook",
+   "placement": "story",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "cfab1b9140f441c988bedd5cf2b348e1",
+   "request_id": "ac3e4516ccbb444cb4ab185fd2366907",
+   "scheduled_utc": "2026-12-31T18:01:00Z",
+   "scheduled_alaska": "2026-12-31 09:01 AKST",
+   "fingerprint": "79aecd336b7e129b8c115ba2ab224d3393395e72cf4e8ecd2655d7301194fa65",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "threads",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "5a87f494e8f444abb0e780d7f6b1ff08",
+   "request_id": "42f8608a55264b68956f88f899f9ff73",
+   "scheduled_utc": "2026-12-31T19:00:00Z",
+   "scheduled_alaska": "2026-12-31 10:00 AKST",
+   "fingerprint": "0caff20533fac10ae6a88e4bda40a96c45500e037e3173e4ea2e25b66a9ec17a",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "instagram",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "fc608e46e2bf40df9171b5cd281068ce",
+   "request_id": "c2228f3babeb47cd9f2c7b5f38e61f3b",
+   "scheduled_utc": "2026-12-31T21:00:00Z",
+   "scheduled_alaska": "2026-12-31 12:00 AKST",
+   "fingerprint": "ce9c02039fa931281ec540dbd4eeb8057d93a87c7a9f48a7947854078e31171f",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "instagram",
+   "placement": "story",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "bd59c99c3ff74306b96d4ea74342d628",
+   "request_id": "49520e84ade3448f959a620f5a57d430",
+   "scheduled_utc": "2026-12-31T21:01:00Z",
+   "scheduled_alaska": "2026-12-31 12:01 AKST",
+   "fingerprint": "6368013a70b0b2eab2429d751544baede3da917c0f578aabe2f7a02e536a81cb",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "telegram",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "a163735178af433f8579e6590fd33735",
+   "request_id": "9dcb12b6cdbf480daa5415ab749b4464",
+   "scheduled_utc": "2026-12-31T22:00:00Z",
+   "scheduled_alaska": "2026-12-31 13:00 AKST",
+   "fingerprint": "2be58016f3efb7287cd7a796944eec622593d6d6ff44bf9214441cd2166a08a9",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "linkedin",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "22e038da8a6c4eb1b07a778d9e6df900",
+   "request_id": "4d715a8ebcd84844ac89cab774a658ef",
+   "scheduled_utc": "2026-12-31T23:00:00Z",
+   "scheduled_alaska": "2026-12-31 14:00 AKST",
+   "fingerprint": "2fc0a5f5e0f2fb8a9ea1aaf7dc318869904561630b656a46c6f65304d099ddad",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "tiktok",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "6bfa272919a74602b7bd6611bb38f091",
+   "request_id": "1227dcc4d10b47228609418a24b942f8",
+   "scheduled_utc": "2027-01-01T00:00:00Z",
+   "scheduled_alaska": "2026-12-31 15:00 AKST",
+   "fingerprint": "4e7c9f70d97e17ea71d75257eb2deb124b10c2b97b6edc71a7cda6a0ee44a651",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 2,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "a8abbfc404e54b00b4403674afe393aa",
+   "request_id": "b238f474a76a4f239e560d7715694e55",
+   "scheduled_utc": "2027-01-01T01:15:00Z",
+   "scheduled_alaska": "2026-12-31 16:15 AKST",
+   "fingerprint": "cefa5a9244ff067844f0398061aee05b982b3a4a7a7333bac9cea8c281bd1537",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "pinterest",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "35daa482a0394070adf718f888619f30",
+   "request_id": "b02025f3a6674105ba950c7a536f36c4",
+   "scheduled_utc": "2027-01-01T04:00:00Z",
+   "scheduled_alaska": "2026-12-31 19:00 AKST",
+   "fingerprint": "f682792b7f56e6d281e9c8006aa3b4497dfb90cae02e026506f0ad2aa7850e2e",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "bluesky",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "b25ee29a6b604da587ef88bd819340b9",
+   "request_id": "77e0ef6ab0b8476dab6b62dd26cbc1bb",
+   "scheduled_utc": "2027-01-01T06:00:00Z",
+   "scheduled_alaska": "2026-12-31 21:00 AKST",
+   "fingerprint": "f7a27404abcf18debe232eea0ea3de82db40fb23e46d200cd0ec32e0e90901b2",
+   "job_status_read": "queued"
+  }
+ ],
+ "yesterday_reconciled": {
+  "bluesky": {
+   "job_id": "798697bbefc9447aac0ad41ee3849aab",
+   "status": "PUBLISHED",
+   "post_url": "https://bsky.app/profile/alaskaai.bsky.social/post/3n5wyyrazu72f"
+  }
+ },
+ "caption_audit": "0 fixed, 0 need the writer or cannot be edited"
+}
