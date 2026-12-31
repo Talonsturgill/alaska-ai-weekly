@@ -30,6 +30,10 @@ instead of the synth ones, automatically.
 - `paw_v1..v6.wav` — 0.34-0.34s — designed synth — no attribution needed
 - `klaxon_v1..v6.wav` — 0.50-0.50s — designed synth — no attribution needed
 - `caw_v1..v6.wav` — 1.08-1.15s — designed synth — no attribution needed
+- `ratchet_v1..v6.wav` — 0.60-0.65s — designed synth — no attribution needed
+- `glass_v1..v6.wav` — 0.80-0.80s — designed synth — no attribution needed
+- `bloop_v1..v6.wav` — 0.35-0.36s — designed synth — no attribution needed
+- `boing_v1..v6.wav` — 0.76-0.88s — designed synth — no attribution needed
 
 ## Real recordings (assets/sfx/real/ — win over synth, per kind)
 

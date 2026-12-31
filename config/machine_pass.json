@@ -1,21 +1,35 @@
 {
  "last_pass": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "shipped": [
-   "evidence-labels-by-board-shot-clock + plate-dwell-measured-on-engine-cut: props_fresh_check fails before the render when a board shot's start differs from the frame the engine cuts on; 12-29 had S5 at 26.75 s against a 25.40 s cut (19b6b94c)",
-   "whisper-splits-thousands: whisper_numbers.py rejoins a number split at its thousands comma for all three Whisper callers (fc753a8c)",
-   "caption-card-not-a-cover: the 12-29 label_footprint change kept, and its self-test now has a tag under the caption card (a10c2f52)",
-   "run-stamp-no-composition: the run stamp picks up the Dispatch<MMDD> composition once the episode is registered (b96b9cd0)",
-   "post-render-source-edit-breaks-provenance, label half: the hits_s report label re-landed with a test (034b185e)"
+   "one-face-type-system (repeat 2): display_face_check (make_cut block 1) fails a film that draws no string in Fraunces; Ep1229 and Ep1230 fail, Ep1228 passes (f40a190f)",
+   "character-finish-lags-props (repeat 2), freeze half: MouseHand rest life, a wrist breath and an index twitch between clicks, cursor untouched; engine advance registered as mouseRestLife (bf3b4fb0, 40095c6a)",
+   "post-render-source-edit-breaks-provenance: render_provenance.py drift names a source edited after the cut's render or mix receipt, run before each panel brief (b85e621c)",
+   "sfx-bank-missing-kinds: ratchet, glass, bloop and boing designed takes, played only when a board names them; 37 of 73 shipped boards named one (970b3076)"
   ],
   "not_done": [
-   "story-guard-manifest-pinterest-boards: manifest crashes on an Alaska pin, and this repo's shared story_guard.py is behind the alaskaaicarousels copy; both repos have to change together (165ea524)",
-   "make_cut drift warning for a source edited after the render, one-face-type-system, and the older repeat offenders (five-item cap)",
-   "no engine system advance this pass"
+   "story-guard-youtube-false-repeat, story-guard-manifest-pinterest-boards, story-guard-procurement-boilerplate: escalated, the shared story_guard.py changes in alaskaaicarousels first and is copied here byte for byte",
+   "character-finish-lags-props, redraw half: the lib Hand knuckle shade step and key/fill/rim pass",
+   "outgoing-shot-layers-survive-cut (probed, not an outgoing layer), transition-opens-on-stand-in, pullout-shows-tile-rectangle, box-field-overlap, tundra-vertical-banding, runner-phase-mark-skipped and the older queue"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-30",
+   "shipped": [
+    "evidence-labels-by-board-shot-clock + plate-dwell-measured-on-engine-cut: props_fresh_check fails before the render when a board shot's start differs from the frame the engine cuts on; 12-29 had S5 at 26.75 s against a 25.40 s cut (19b6b94c)",
+    "whisper-splits-thousands: whisper_numbers.py rejoins a number split at its thousands comma for all three Whisper callers (fc753a8c)",
+    "caption-card-not-a-cover: the 12-29 label_footprint change kept, and its self-test now has a tag under the caption card (a10c2f52)",
+    "run-stamp-no-composition: the run stamp picks up the Dispatch<MMDD> composition once the episode is registered (b96b9cd0)",
+    "post-render-source-edit-breaks-provenance, label half: the hits_s report label re-landed with a test (034b185e)"
+   ],
+   "not_done": [
+    "story-guard-manifest-pinterest-boards: manifest crashes on an Alaska pin, and this repo's shared story_guard.py is behind the alaskaaicarousels copy; both repos have to change together (165ea524)",
+    "make_cut drift warning for a source edited after the render, one-face-type-system, and the older repeat offenders (five-item cap)",
+    "no engine system advance this pass"
+   ]
+  },
   {
    "date": "2026-12-29",
    "shipped": [

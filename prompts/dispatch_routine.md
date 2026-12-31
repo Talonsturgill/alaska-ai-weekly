@@ -1795,6 +1795,9 @@ mid-delivery change.
     carrying their cards until the median clears or the round cap is reached.
   - **EVERY GRADED ROUND IS KEPT** (owner, 2026-12-09). Right after a round's cards are recorded,
     `python3 scripts/ship_gate.py snapshot --round <n>` keeps that cut's bytes, evidence and median.
+    Before briefing any panel round, `python3 scripts/render_provenance.py drift` must print no DRIFT
+    line: it names a source edited since the cut's render or mix receipt, which snapshot would refuse
+    after the cards are in (12-29 round 3). Put the rendered bytes back or re-cut first.
     A round whose cards or editor name a false fact or plate is withdrawn the same moment, with
     `snapshot --round <n> --withdraw "<reason>"` (kept or not yet kept): release-at-cap skips it and
     prints why, and `check` refuses a verdict bound to it (machine pass 2026-12-26, the 12-25 round 4).

@@ -353,12 +353,50 @@ def d_klaxon(rng):  # two-tone alert, band-limited square-ish
     y = np.tanh(1.8 * np.sin(ph)) * 0.8
     return lp(y, 2400) * env_ar(t.size, 0.02, 0.1)
 
+# Machine pass 2026-12-31 (queue sfx-bank-missing-kinds): the 12-30 r1 repair runner wanted a ratchet, a
+# glass tap and a bloop for S3 to S5 (a ruler snapping to a scale, a knuckle on a monitor, a box popping
+# open) and the bank had none, so each was recast to chain, ding or pop by the name table. Four kinds a
+# board names often enough to have rows in sfx_names.BY_NAME, each now its own designed take family.
+
+def d_ratchet(rng):  # pawl over a gear: a fast run of tight metal clicks, each a tiny modal strike
+    n_clicks = int(rng.integers(6, 10)); gap = u(rng, (0.022, 0.034))
+    f0 = u(rng, (2100, 2900))
+    out = np.zeros(int(SR * (n_clicks * gap + 0.12)))
+    tpos = 0.0
+    for i in range(n_clicks):
+        c = modal_metal(rng, f0 * u(rng, (0.96, 1.04)), u(rng, (0.01, 0.04)), 3, u(rng, (70, 110)), 0.04, 6000)
+        out = at(out, c * u(rng, (0.6, 1.0)) * (0.75 + 0.25 * (i % 2)), tpos)
+        tpos += gap * u(rng, (0.85, 1.15))
+    body = lp(rng.standard_normal(out.size), 900) * env_ar(out.size, 0.01, 0.08) * 0.12  # the housing
+    return reverb_tail(mix(out, body), 0.12, 0.12)
+
+def d_glass(rng):    # a knuckle or nail on glass: bright near-harmonic partials, short ring, hard tick
+    f0 = u(rng, (1500, 2200))
+    ring = modal_metal(rng, f0, u(rng, (0.0002, 0.0015)), 5, u(rng, (14, 22)), 0.35, 7000) * 0.8
+    tick = bp(rng.standard_normal(int(SR * 0.006)), 3000, 10000) * env_exp(int(SR * 0.006), 500)
+    return reverb_tail(mix(tick, ring), 0.18, 0.14, 6000)
+
+def d_bloop(rng):    # a soft rising water-drop blip: a sine swept up through a resonance, round edges
+    dur = u(rng, (0.09, 0.13)); f0 = u(rng, (240, 320)); f1 = f0 * u(rng, (2.6, 3.4))
+    tone = sweep_sine(f0, f1, dur, 0.6) * env_ar(int(SR * dur), 0.006, dur * 0.7)
+    body = bp(tone, f0 * 0.8, f1 * 1.4) * 0.5
+    return reverb_tail(mix(tone, body), 0.1, 0.1, 3500)
+
+def d_boing(rng):    # a spring: a low pluck whose pitch wobbles and settles, the cartoon sproing
+    dur = u(rng, (0.45, 0.6)); n = int(SR * dur); t = t_axis(dur)
+    f0 = u(rng, (150, 210)); depth = u(rng, (0.18, 0.28)); rate = u(rng, (11, 15))
+    f = f0 * (1 + depth * np.exp(-t * u(rng, (5, 7))) * np.sin(2 * np.pi * rate * t)) * (1 + 0.25 * np.exp(-t * 18))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env_ar(n, 0.004, dur * 0.85)
+    return reverb_tail(mix(click(rng, 0.004, 1800) * 0.5, y * 0.8), 0.12, 0.1)
+
 
 DESIGNS = {
     "thud": d_thud, "stamp": d_stamp, "boom": d_boom, "pop": d_pop, "snap": d_snap,
     "tick": d_tick, "ding": d_ding, "chime": d_chime, "clank": d_clank, "chain": d_chain,
     "whoosh": d_whoosh, "riser": d_riser, "creak": d_creak, "paper": d_paper,
     "paw": d_paw, "klaxon": d_klaxon, "caw": d_caw,
+    "ratchet": d_ratchet, "glass": d_glass, "bloop": d_bloop, "boing": d_boing,
 }
 
 

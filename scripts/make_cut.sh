@@ -161,6 +161,10 @@ step plate_claims      2 python3 scripts/plate_claims_check.py
 # FAR FROM CARE · with a middot hanging at each line end, named by all three seats. A wrapped plate breaks
 # AT its separators and drops them; the gate prints the corrected displayLines to paste.
 step plate_wrap        2 python3 scripts/plate_wrap_check.py
+# Machine pass 2026-12-31 (queue one-face-type-system, repeat 2): Ep1229 and Ep1230 loaded Fraunces and
+# drew every glyph in mono; j1, j2 (12-29) and j2, j3 (12-30) docked Typography for it. Fails a film with
+# no fontFamily that resolves to the display face, in the episode or a lib component it draws.
+step display_face      2 python3 scripts/display_face_check.py
 # Machine pass 2026-10-23, a repeat offender (10-02, 10-23 four cuts running). A label behind a
 # character, under a quote card, or past the frame after a push-in passed every gate above,
 # because each models one source relationship and none models a label against ART or reads the

@@ -293,3 +293,39 @@ class ReceiptTests(unittest.TestCase):
         rp.finish_encode(self.root)
         (self.root / 'video-engine/remotion.config.ts').unlink()
         self.assertFalse(rp.check_delivery(self.root)[0])
+
+
+class DriftTests(unittest.TestCase):
+    """render_provenance drift names a source edited after the cut's receipts (12-29 cut 5, round 3)."""
+
+    def _tree(self, root):
+        for rel in ('video-engine/src/Ep.tsx', 'scripts/dispatch_mix.py'):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text('v1 ' + rel)
+        out = root / 'out/dispatch/audio'
+        out.mkdir(parents=True)
+        rp.write(root / 'out/dispatch/render_mute.mp4.sources.json',
+                 {'manifest': {'sources': rp.snapshot(root)}})
+        rp.write(out / 'master.wav.mix.json', {'sources': rp.snapshot(root, rp.MIX_PATTERNS)})
+
+    def test_clean_tree_has_no_drift(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self._tree(root)
+            self.assertEqual(rp.drift(root), [])
+
+    def test_mix_source_edit_after_the_cut_is_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self._tree(root)
+            (root / 'scripts/dispatch_mix.py').write_text('v2 hits_s label')
+            found = rp.drift(root)
+            self.assertEqual([(k, c) for k, _, c in found], [('mix', ['scripts/dispatch_mix.py'])])
+
+    def test_episode_edit_after_the_cut_is_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self._tree(root)
+            (root / 'video-engine/src/Ep.tsx').write_text('v2')
+            found = rp.drift(root)
+            self.assertEqual([(k, c) for k, _, c in found], [('render', ['video-engine/src/Ep.tsx'])])
