@@ -70,7 +70,7 @@ B = [
   "lands on the bottom rail of a steel inspection frame holding a validation print, and Brack, small and eager on the print's corner, lunges to box the PER USGS chip on it, aims with one corner, catches itself mid-squeeze and backs off with an innocent face",
   "innocent", "90% AVERAGE PRECISION · VALIDATION · PLEIADES NEO · PER USGS", "the plate wobbles where Brack nearly boxed it", ""),
  (10, 3, W("ninety"), "ratchet", BRACK,
-  "pinches the nickel tape's pull tab between two bracket corners and drags the 90 tape sideways toward a new-imagery tile clipped beside the print, the tape's ticks visibly failing to line up with the new tile's own ruler for a held half second, then the tape snaps back into its case on the word 'score' (its own sub-cue, never a fixed offset) while Brack blinks",
+  "pinches the nickel tape's pull tab between two bracket corners and drags the 90 tape sideways toward a new-imagery tile clipped beside the print, the tape's ticks visibly failing to line up with the new tile's own ruler for a held half second, then the tape snaps back into its case on the word 'measure' (its own sub-cue, never a fixed offset) while Brack blinks",
   "sheepish", "", "the tape case spins once and settles", ""),
  (11, 4, 0.0, "slam", TILE,
   "slams in fresh over the inspection frame like a slide in a projector, the 90 plate gone with the frame, bears lying on the tundra and a long empty shore",
@@ -171,8 +171,8 @@ def BOARD_HEAD(b_at, end, ad, tr):
     return {
         "run_date": "2026-12-30", "slug": "every-bear-in-a-box", "title": "Every Bear in a Box",
         "concept": ("USGS scientists tested a deep learning detector (a faster region based convolutional neural network) on satellite images of three sites on "
-                    "Alaska's Beaufort Sea coast, in a study out October 8th in Marine Mammal Science. In validation, Pleiades Neo satellite images reached 90 percent average "
-                    "precision, another score on other images than the 35 percent. On new images it boxed every bear, 100 percent recall, but only 35 percent of its boxes held bears. The authors "
+                    "Alaska's Beaufort Sea coast, in an October 8th study in Marine Mammal Science. In validation on Pleiades Neo satellite images, it scored 90 percent on a "
+                    "different measure, average precision, not the 35 percent. On new images it boxed every bear, 100 percent recall, but only 35 percent of its boxes held bears. The authors "
                     "say the detector could speed up people looking for bears, since it rarely misses, and the abstract gives no measured speedup. The one point, "
                     "it boxed every bear and every box still needs a human check. Drawn as Brack, a faced cyan bounding box that boxes a bear and a lot of plain coast, "
                     "a nickel 90 tape that won't line up with the new tile's ruler, a field of boxes that wilts grey, an amber cursor on an analyst's monitor that every "
