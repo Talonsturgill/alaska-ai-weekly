@@ -171,7 +171,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
     return {
         "run_date": "2026-12-30", "slug": "every-bear-in-a-box", "title": "Every Bear in a Box",
         "concept": ("USGS scientists tested a deep learning detector (a faster region based convolutional neural network) on satellite images of three sites on "
-                    "Alaska's Beaufort Sea coast, in an October 8th study in Marine Mammal Science. In validation on Pleiades Neo satellite images, it scored 90 percent on a "
+                    "Alaska's Beaufort Sea coast, in an October 8th study in Marine Mammal Science. In validation on Pleiades Neo images, the detector scored 90 percent on a "
                     "different measure, average precision, not the 35 percent. On new images it boxed every bear, 100 percent recall, but only 35 percent of its boxes held bears. The authors "
                     "say the detector could speed up people looking for bears, since it rarely misses, and the abstract gives no measured speedup. The one point, "
                     "it boxed every bear and every box still needs a human check. Drawn as Brack, a faced cyan bounding box that boxes a bear and a lot of plain coast, "
