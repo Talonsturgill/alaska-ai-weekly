@@ -119,9 +119,9 @@ const field = (n: number, bears: number, seed: number, x0 = 80, y0 = 560, w = 92
 
 // ================================================================== S1, the cold open: every bear in a box
 const S1_BEAR = {x: 540, y: 820};
-// eight popcorn boxes, two around a bear, plus the hero box: 3 in 9 lit around a bear, the board's about 1 in 3. Every box
+// seven popcorn boxes, two around a bear, plus the hero box: 3 in 8 lit around a bear, the board's about 1 in 3. Every box
 // sits inside the camera's end framing (cam 1.67 about y820) and clear of the hero box and the plate (screen y < 1150).
-const S1_FIELD: Bx[] = ([[300, 590, false], [480, 600, true], [680, 580, false], [790, 760, false], [295, 770, false], [330, 950, true], [535, 978, false], [760, 940, false]] as [number, number, boolean][])
+const S1_FIELD: Bx[] = ([[300, 590, false], [480, 600, true], [680, 580, false], [790, 760, false], [295, 770, false], [330, 950, true], [760, 940, false]] as [number, number, boolean][])
   .map(([x, y, bear], i) => ({x, y, w: 132 + 14 * hash(i + 5), h: 108 + 10 * hash(i + 9), bear, seed: i}));
 const S1: React.FC<SceneProps> = ({p}) => {
   const {f, b} = p;
@@ -254,6 +254,13 @@ const S2: React.FC<SceneProps> = ({p}) => {
       {sqOn > 0.01 && (
         <g>
           {op > 0.01 && <path d={`M-10,-10 H1090 V1930 H-10 Z M${ax0},${ay0} V${ay1} H${ax1} V${ay0} Z`} fill={C.slate} fillRule="evenodd" opacity={Math.min(1, op * 1.6)} />}
+          {/* S3's steel frame and its dark window resolve around the aperture, at their frame-0 screen rectangles */}
+          {op > 0.4 && (
+            <path d={`M25,566 H1057 V1350 H25 Z M${ax0},${ay0} V${ay1} H${ax1} V${ay0} Z`} fill="#9AA0A6" stroke={INK} strokeWidth={6} fillRule="evenodd" opacity={clamp01((op - 0.4) / 0.5)} />
+          )}
+          {op > 0.4 && (
+            <path d={`M61,622 H1019 V1160 H61 Z M${ax0 - 6},${ay0 - 6} V${ay1 + 6} H${ax1 + 6} V${ay0 - 6} Z`} fill="#3B4249" fillRule="evenodd" opacity={clamp01((op - 0.4) / 0.5)} />
+          )}
           {op > 0.2 && (
             <g opacity={clamp01((op - 0.2) / 0.5)}>
               <svg x={ax0} y={ay0} width={Math.max(1, ax1 - ax0)} height={Math.max(1, ay1 - ay0)} viewBox="0 0 446 491" preserveAspectRatio="none">
@@ -558,7 +565,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
   // the rack: monitor soft once the crane lands, sharp from b19; the stopwatch the reverse
   const rack = easeIO(f, b(19), 14);
   const blurM = 10 * crane * (1 - rack);
-  const blurW = 4 * rack;
+  const blurW = 2 * rack;
   const drop = f < b(18) - 3 ? -1 : clamp01((f - (b(18) - 3)) / 8);
   const land = ring(f, b(18) + 5, 6, 1.6);
   const tap = f > b(19) + 8 ? Math.max(0, Math.sin((f - b(19) - 8) / 3.4)) ** 2 : 0;
@@ -586,7 +593,7 @@ const S5: React.FC<SceneProps> = ({p}) => {
           <path d="M-600,1150 H1680" stroke={INK} strokeWidth={6} />
           <path d="M-600,1156 H1680" stroke={DESK.lamL} strokeWidth={3} opacity={0.6} />
           {Array.from({length: 9}).map((_, i) => <path key={i} d={`M-600,${1220 + i * 70 + i * i * 6} H1680`} stroke={DESK.lamD} strokeWidth={2} opacity={0.35} />)}
-          <ellipse cx={840 - 100 * crane} cy={1230 + 90 * crane} rx={520 - 60 * crane} ry={300 - 40 * crane} fill="url(#s5lamp)" />
+          <ellipse cx={840 - 260 * crane} cy={1230 + 60 * crane} rx={520 - 60 * crane} ry={300 - 40 * crane} fill="url(#s5lamp)" />
           {/* the floor of the frame under the caption: a ruled notepad, a pen, a mug */}
           <g transform="translate(150 1560) rotate(-6)">
             <ContactShadow cx={150} cy={190} rx={170} ry={12} opacity={0.4} />
@@ -688,8 +695,8 @@ const S5: React.FC<SceneProps> = ({p}) => {
       {/* the desk macro: the blank stopwatch drops into the lamp pool, sharp, then soft on the rack */}
       {drop >= 0 && (
         <g filter={blurW > 0.3 ? 'url(#s5bw)' : undefined} transform={`translate(0 ${-520 * (1 - drop) * (1 - drop)})`}>
-          <HeldTravel f={f} x={540} y={940} w={250} h={290} mode="sweep" seed={3}>
-            <GraphiteWatch f={f} x={660} y={1080} r={100} sq={land} />
+          <HeldTravel f={f} x={350} y={940} w={250} h={290} mode="sweep" seed={3}>
+            <GraphiteWatch f={f} x={470} y={1080} r={100} sq={land} />
           </HeldTravel>
         </g>
       )}
@@ -706,9 +713,9 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const end = p.end ?? p.dur;
   // the push biases toward the cyan box and stops at 1.25, so the grey box's brackets and face tab stay in frame
   const push = easeIO(f, b(22), Math.max(10, end - b(22)));
-  const cam = 1 + 0.25 * push;
+  const cam = 1 + 0.15 * push;
   const L = {x: 300, y: 960}, R = {x: 790, y: 960};
-  const CC = {x: 470, y: 960};
+  const CC = {x: 480, y: 960};
   // b21: the bear leans out, its head about 100 px into the grey box, holds 6 frames, shrugs with both shoulders
   // (ears dropping), then settles back and yawns on b22
   const reach = easeIO(f, b(21), 10) * (1 - easeIO(f, b(21) + 34, 12));
