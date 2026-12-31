@@ -354,6 +354,37 @@ def check_delivery(root=ROOT):
         return False, str(exc)
 
 
+# DRIFT BEFORE THE PANEL (machine pass 2026-12-31, queue post-render-source-edit-breaks-provenance). On
+# 12-29 cut 5 rendered at 10:31Z and a runner edited scripts/dispatch_mix.py at 10:35Z; nothing said so
+# until `ship_gate.py snapshot` refused round 3 with "source contents changed" after the cards were in.
+# `drift` diffs the tree against every render and mix receipt in out/dispatch NOW, so the edit is named
+# while a cut is out (before the panel is briefed), not after it has been graded.
+def drift(root=ROOT):
+    """[(kind, receipt, changed files)] for each receipt whose sources no longer match the tree."""
+    root = Path(root)
+    out = []
+    for rec in sorted((root / 'out/dispatch').glob('*.sources.json')):
+        try:
+            data = read(rec)
+            expected = data['manifest']['sources']
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        cur = snapshot(root)
+        changed = sorted(k for k in expected.keys() | cur.keys() if expected.get(k) != cur.get(k))
+        if changed:
+            out.append(('render', str(rec.relative_to(root)), changed))
+    for rec in sorted((root / 'out/dispatch').glob('**/*.mix.json')):
+        try:
+            expected = read(rec)['sources']
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        cur = snapshot(root, MIX_PATTERNS)
+        changed = sorted(k for k in expected.keys() | cur.keys() if expected.get(k) != cur.get(k))
+        if changed:
+            out.append(('mix', str(rec.relative_to(root)), changed))
+    return out
+
+
 def self_test():
     """A prose edit to the board keeps the mix receipt; a timing, sound or new field breaks it."""
     mix_board_guard(ROOT)   # the real mix sources read no unhashed board field
@@ -428,7 +459,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['begin-render', 'finish-render', 'restore-chunk',
                         'begin-mix', 'finish-mix', 'begin-encode', 'finish-encode', 'check',
-                        'self-test'])
+                        'self-test', 'drift'])
     parser.add_argument('--video')
     parser.add_argument('--props', default=str(ROOT / 'out/dispatch/episode_props.json'))
     parser.add_argument('--composition')
@@ -458,6 +489,16 @@ def main():
         begin_encode(args.video, args.wav)
     elif args.action == 'finish-encode':
         finish_encode()
+    elif args.action == 'drift':
+        found = drift()
+        for kind, rec, changed in found:
+            more = f' and {len(changed) - 8} more' if len(changed) > 8 else ''
+            print(f'DRIFT [{kind} receipt {rec}] changed since the cut: ' + ', '.join(changed[:8]) + more)
+        if found:
+            print('render_provenance drift: snapshot and encode will refuse this cut. Put the rendered bytes '
+                  'back (git stash or checkout the file) or re-cut with make_cut.sh before the panel reads it.')
+            raise SystemExit(1)
+        print('render_provenance drift: every render and mix receipt matches the tree')
     elif args.action == 'self-test':
         self_test()
     else:
