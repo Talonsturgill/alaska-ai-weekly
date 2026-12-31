@@ -4374,3 +4374,18 @@ Shipped: a USGS-led deep learning polar bear detector on satellite images of thr
 - In-run fixes: round 1 repairs in Ep1230 and lib (hand raise, MouseHand strength and raise, TopPolarBear earDrop), dispatch_mix ambience_windows per shot (3df08550, 518e84b4). DISPATCH_STANDARD 12-30 block from the r2 panel (6f0455f3).
 - Queued for the machine pass: 9 (transition stand-in, layers surviving a cut, pull-out tile edge, box overlap, sfx kinds, tundra banding, caption phase mark, and repeat offenders one-face-type-system at 2 and character-finish-lags-props at 2).
 - Film test: hook_headline=tease running, 0 of 4 films measured (baseline 5).
+
+## 2026-12-31 machine pass (Phase 9)
+
+- one-face-type-system (repeat 2): display_face_check (make_cut block 1) fails a film that draws no string in Fraunces; Ep1229 and Ep1230 fail, Ep1228 passes (f40a190f)
+- character-finish-lags-props (repeat 2), freeze half: MouseHand rest life, a wrist breath and an index twitch between clicks, cursor untouched; engine advance registered as mouseRestLife (bf3b4fb0, 40095c6a)
+- post-render-source-edit-breaks-provenance: render_provenance.py drift names a source edited after the cut's render or mix receipt, run before each panel brief (b85e621c)
+- sfx-bank-missing-kinds: ratchet, glass, bloop and boing designed takes, played only when a board names them; 37 of 73 shipped boards named one (970b3076)
+
+Not done:
+
+- story-guard-youtube-false-repeat, story-guard-manifest-pinterest-boards, story-guard-procurement-boilerplate: escalated, the shared story_guard.py changes in alaskaaicarousels first and is copied here byte for byte
+- character-finish-lags-props, redraw half: the lib Hand knuckle shade step and key/fill/rim pass
+- outgoing-shot-layers-survive-cut (probed, not an outgoing layer), transition-opens-on-stand-in, pullout-shows-tile-rectangle, box-field-overlap, tundra-vertical-banding, runner-phase-mark-skipped and the older queue
+
+Every verify command in the engineer's report was rerun by the runner and passed (11 of 11). No model, effort, permission or gate-weakening change, and story_guard, caption_gate, post_windows and x_series untouched.
