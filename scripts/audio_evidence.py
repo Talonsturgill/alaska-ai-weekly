@@ -40,6 +40,7 @@ FAMILY_COLOR = {
     "snap": "#28b463", "pop": "#28b463", "clank": "#1e8449",
     "creak": "#b7950b", "chain": "#b7950b",
     "whoosh": "#8e44ad", "riser": "#8e44ad", "paper": "#7d3c98",
+    "ratchet": "#1e8449", "glass": "#2e86c1", "bloop": "#28b463", "boing": "#28b463",
 }
 
 

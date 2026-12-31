@@ -26,11 +26,19 @@ import sys
 
 FAM = {"thud": "sub", "stamp": "sub", "boom": "sub", "paw": "sub", "clank": "metal", "chain": "metal", "klaxon": "metal",
        "ding": "bell", "chime": "bell", "tick": "click", "pop": "blip", "snap": "pluck", "whoosh": "air", "riser": "air",
-       "paper": "texture", "creak": "texture", "caw": "bird"}
+       "paper": "texture", "creak": "texture", "caw": "bird",
+       # machine pass 2026-12-31 (queue sfx-bank-missing-kinds): four designed kinds the 12-30 board wanted
+       "ratchet": "metal", "glass": "bell", "bloop": "blip", "boing": "spring"}
+
+# NAMED ONLY (machine pass 2026-12-31). The four kinds above play when a board NAMES them (ratchet, glass,
+# bloop, boing) and are never a walk destination: the walk sends an unknown name or a recast to the
+# least-used kind, so a fresh kind would become every recast's sound (a `slide` played as a boing). They
+# stay out of ALT, and out of OBJECT_KINDS, which counts what the walk can reach.
+NAMED_ONLY = {"ratchet", "glass", "bloop", "boing"}
 BY_NAME = {"whoosh": "whoosh", "sizzle": "paper", "snap": "snap", "slide": "creak", "thunk": "stamp", "whirr": "whoosh",
            "click": "tick", "blip": "pop", "riser": "whoosh", "clunk": "clank", "clip": "snap", "hum": "creak", "thump": "thud",
            "splash": "whoosh", "cascade": "chain", "page": "paper", "scratch": "paper", "sonar": "ding", "hit": "boom",
-           "fade": "creak", "bloop": "chime", "silence": "creak", "tick": "tick", "stamp": "stamp", "creak": "creak",
+           "fade": "creak", "bloop": "bloop", "silence": "creak", "tick": "tick", "stamp": "stamp", "creak": "creak",
            # 2026-10-15 The Door With a Condition: this film's descriptive names, each to one bank kind
            "alarm": "klaxon", "swell": "whoosh", "sting": "boom", "tap": "tick", "thock": "tick", "bloom": "chime", "ping": "ding",
            "bell": "ding", "hush": "paper", "rumble": "boom", "crunch": "paper", "pulse": "ding", "crack": "snap", "clank": "clank",
@@ -45,8 +53,8 @@ BY_NAME = {"whoosh": "whoosh", "sizzle": "paper", "snap": "snap", "slide": "crea
            "ding": "ding", "paper": "paper", "chain": "chain", "klaxon": "klaxon",
            "swoosh": "whoosh", "swish": "whoosh", "swing": "whoosh", "rush": "whoosh", "clack": "tick",
            "tock": "tick", "pebble": "tick", "squeak": "creak", "scrape": "creak", "buzz": "creak",
-           "rattle": "chain", "ratchet": "chain", "coins": "chain", "ching": "ding", "ring": "ding",
-           "glass": "ding", "shimmer": "chime", "drip": "pop", "bubble": "pop", "boing": "pop",
+           "rattle": "chain", "ratchet": "ratchet", "coins": "chain", "ching": "ding", "ring": "ding",
+           "glass": "glass", "shimmer": "chime", "drip": "pop", "bubble": "pop", "boing": "boing",
            "splat": "thud", "boots": "thud", "step": "thud", "footstep": "thud", "door": "thud",
            "slam": "stamp", "press": "stamp", "pin": "snap", "flap": "paper", "flutter": "paper",
            "rustle": "paper", "scribble": "paper", "pencil": "paper", "tear": "paper", "hiss": "paper",
@@ -216,7 +224,7 @@ SINGLE_KIND_CEILING = 0.18
 TOP_FOUR_CEILING = 0.55
 
 
-OBJECT_KINDS = len([k for k in FAM if k != "riser" and KIND_CLASS.get(k, "object") == "object"])
+OBJECT_KINDS = len([k for k in FAM if k != "riser" and k not in NAMED_ONLY and KIND_CLASS.get(k, "object") == "object"])
 
 
 def want_distinct(n):
@@ -447,6 +455,17 @@ def self_test():
     lk, _ = kinds_by_beat(lone, 14)
     expect("a riser on the board's only klaxon is named",
            any("only 'klaxon'" in x for x in capacity_notes(lone, lk, 14)))
+    # Named-only kinds (2026-12-31): a board that names ratchet, glass, bloop or boing hears it, and the
+    # walk never sends an unknown name or a recast to one of them.
+    nk, _ = kinds_by_beat([{"id": 1, "sfx": "ratchet"}, {"id": 2, "sfx": "glass-tap"}, {"id": 3, "sfx": "bloop"},
+                           {"id": 4, "sfx": "boing"}], None)
+    expect("ratchet, glass, bloop and boing play their own bank kinds", list(nk.values()) == ["ratchet", "glass", "bloop", "boing"])
+    walk = kinds_by_beat([{"id": i + 1, "sfx": "zorp" if i % 2 else "thud"} for i in range(40)], None)[0]
+    expect("the walk never lands an unknown or recast beat on a named-only kind", not set(walk.values()) & NAMED_ONLY)
+    import os as _os
+    bank = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "assets", "sfx")
+    expect("every named-only kind has six takes in the bank",
+           all(_os.path.exists(_os.path.join(bank, f"{k}_v{v}.wav")) for k in NAMED_ONLY for v in range(1, 7)))
     print("sfx_names self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 

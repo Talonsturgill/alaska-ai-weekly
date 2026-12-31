@@ -68,10 +68,11 @@ FAMILY = {
     "whoosh": "air", "riser": "air",
     "paper": "texture", "creak": "texture",
     "caw": "bird",
+    "ratchet": "metal", "glass": "bell", "bloop": "blip", "boing": "spring",   # machine pass 2026-12-31
 }
 SUSTAINED = {"whoosh", "riser", "paper", "chain", "creak"}   # get VO-slot EQ
 PITCH_CENTS = {"sub": 75, "metal": 30, "bell": 25, "click": 40, "blip": 40,
-               "pluck": 60, "air": 50, "texture": 150, "bird": 60}
+               "pluck": 60, "air": 50, "texture": 150, "bird": 60, "spring": 60}
 # class -> target peak dBFS; bank takes peak at -6 dBFS, so gain = target+6 dB
 CLASS_DB = {"hero": -11.0, "standard": -15.0, "texture": -19.0}
 
