@@ -1,0 +1,40 @@
+{
+  "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+  "notes": "Style: warm, curious and even-handed, neither a scold nor a booster. Open bright on what the detector did, let thirty-five percent land plain with a half-smile, read the numbers like a careful reporter, give the authors a fair hearing, say the abstract line flat and dry, close the button warm with the turn on Not. Pace: brisk, verbatim runtime-anchored paragraph (about forty-three seconds), one short pause only, inside the button.",
+  "style_prompt": "### DIRECTOR'S NOTES\nStyle: warm, natural, conversational, Nora talking to a smart neighbor over coffee. The register is mixed and fair, neither a scold nor a booster. Open with real interest in what the detector did. Let thirty-five percent land as a plain fact with a quiet half-smile, never a gotcha. Read the study details like a careful reporter, settle on the plain human check, give the authors' claim an open, fair hearing, then say the abstract line flat and dry. Close warmly and simply, two halves of one thought, with the turn landing on the word Not.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A\nSHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it\nmoving with a short natural breath at each period and no long pauses. Save real rests for the marked\nshort pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.",
+  "pronunciations": {
+    "USGS": "U S G S",
+    "Beaufort": "BOH-fert",
+    "Pleiades": "PLAY-uh-deez"
+  },
+  "lines": [
+    {"idx": 0, "text": "On new images a polar bear detector boxed one hundred percent of bears.",
+     "intent": "hook", "emphasis": "hundred", "energy": 4, "tags": [], "pause_before": false,
+     "why": "The hard half leads, per the brand's credit-first lens, so it opens bright and forward with the figure landing clean."},
+    {"idx": 1, "text": "Only thirty-five percent of boxes held bears.",
+     "intent": "reveal", "emphasis": "thirty-five", "energy": 2, "tags": [], "pause_before": false,
+     "why": "The flip in the same beat as c-07; a drop in energy and a half-smile makes the contrast without souring it."},
+    {"idx": 2, "text": "USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.",
+     "intent": "setup", "emphasis": "Beaufort", "energy": 3, "tags": [], "pause_before": false,
+     "why": "Longest line, even and moving, Alaska place-name as the anchor so it does not read as a list."},
+    {"idx": 3, "text": "In validation on Pleiades Neo images, the detector scored ninety percent on a different measure, average precision.",
+     "intent": "stat", "emphasis": "different", "energy": 2, "tags": [], "pause_before": false,
+     "why": "Careful and lower so ninety percent is heard as another measure, never as a fall to thirty-five."},
+    {"idx": 4, "text": "On new images about two in three boxes held no bear.",
+     "intent": "reveal", "emphasis": "no", "energy": 4, "tags": [], "pause_before": false,
+     "why": "The cost restated in plain arithmetic; a lift here keeps the middle from going flat."},
+    {"idx": 5, "text": "So every box needs a human check.",
+     "intent": "stakes", "emphasis": "human", "energy": 2, "tags": [], "pause_before": false,
+     "why": "The film's own plain statement; grounded and settled, firm but not a warning."},
+    {"idx": 6, "text": "The authors say the detector could speed up people looking for bears, since it rarely misses.",
+     "intent": "setup", "emphasis": "could", "energy": 3, "tags": [], "pause_before": false,
+     "why": "A fair, open hearing for the authors' claim, with the modal could carrying the weight so it stays theirs."},
+    {"idx": 7, "text": "The abstract gives no measured speedup.",
+     "intent": "wry", "emphasis": "measured", "energy": 1, "tags": [], "pause_before": false,
+     "why": "The fair counter, said quiet, flat and dry, the lowest point of the read so the button can rise off it."},
+    {"idx": 8, "text": "Every bear in a box. [short pause] Not every box a bear.",
+     "intent": "button", "emphasis": "Not", "energy": 4, "tags": ["[short pause]"], "pause_before": false,
+     "why": "Two halves of one thought; the only pause in the read sits at the meaning turn, and Not lands warm and clean."}
+  ],
+  "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty\n### DIRECTOR'S NOTES\nStyle: warm, natural, conversational, Nora talking to a smart neighbor over coffee. The register is mixed and fair, neither a scold nor a booster. Open with real interest in what the detector did. Let thirty-five percent land as a plain fact with a quiet half-smile, never a gotcha. Read the study details like a careful reporter, settle on the plain human check, give the authors' claim an open, fair hearing, then say the abstract line flat and dry. Close warmly and simply, two halves of one thought, with the turn landing on the word Not.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A\nSHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it\nmoving with a short natural breath at each period and no long pauses. Save real rests for the marked\nshort pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line; let numbers land.\nTranscript:\nOn new images a polar bear detector boxed one hundred percent of bears.\nOnly thirty-five percent of boxes held bears.\nUSGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.\nIn validation on Pleiades Neo images, the detector scored ninety percent on a different measure, average precision.\nOn new images about two in three boxes held no bear.\nSo every box needs a human check.\nThe authors say the detector could speed up people looking for bears, since it rarely misses.\nThe abstract gives no measured speedup.\nEvery bear in a box. [short pause] Not every box a bear.\n"
+}

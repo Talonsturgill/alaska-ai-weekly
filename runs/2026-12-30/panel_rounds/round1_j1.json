@@ -1,0 +1,163 @@
+{
+ "judge": 1,
+ "round": 1,
+ "axis_scores": {
+  "Hook & retention": 7.0,
+  "Illustration craft & detail": 7.0,
+  "Motion & animation craft": 6.5,
+  "Composition & staging": 6.5,
+  "Color & grade": 7.5,
+  "Typography & captions": 7.0,
+  "Sound design & mix": 6.5,
+  "VO–illustration sync & entertainment": 7.5,
+  "Accuracy & sourcing": 7.5,
+  "Alaska authenticity & cultural respect": 7.0,
+  "Writing & post quality": 7.5
+ },
+ "weighted_total": 7.0,
+ "hard_blockers": [],
+ "concrete_defects": [
+  {
+   "axis": "Motion & animation craft",
+   "t": "17.83-17.86 s (frames 535-536)",
+   "defect": "The S2 to S3 transition is a plain hard cut, not the graphic match on the board. At frame 535 the SatelliteEye lens is still a small round cyan dot at about (257,340) in a 1080-wide frame. It has no square aperture, and nothing lines up with the steel frame's edges on frame 536.",
+   "fix": "Iris the lens to a square that grows to the validation print's frame rectangle (about x40-1040, y560-1350) over the last 8 frames of S2, then cut on the matching edges."
+  },
+  {
+   "axis": "Motion & animation craft",
+   "t": "40.71-42.34 s (S6 b20)",
+   "defect": "The two-up is nearly frozen for 1.6 s (action strip measured 9.1% change). The only things moving are the cursor ring and a faint chin settle, so this held figure has no idle life.",
+   "fix": "Give the bear a breath cycle and a chin settle with overshoot, give the grey box a slow sag-breath, and give Brack a blink and a brow lift inside the 1.6 s."
+  },
+  {
+   "axis": "Motion & animation craft",
+   "t": "42.51-43.98 s (S6 b21)",
+   "defect": "The bear's lean stops at its own box's right bracket and never enters the empty grey box. Across the 8 frames no shrug reads, so the payoff gag on 'Not every box a bear' doesn't land.",
+   "fix": "Carry the head about 120 px into the grey box, hold 6 frames, then do a clear two-shoulder shrug with the ears dropping before the yawn back."
+  },
+  {
+   "axis": "Motion & animation craft",
+   "t": "30.09-34.4 s (S5 b15-b16)",
+   "defect": "The analyst's hand keeps the same clenched pose through b15 and b16. There is no index finger visibly raised and held over the button on b15, and no legible press and lift on b16. The cursor clicks while the hand doesn't articulate.",
+   "fix": "Add a finger-raised pose held through b15 and a 4-frame press and lift synced to each cursor click ring on b16 and b17."
+  },
+  {
+   "axis": "Motion & animation craft",
+   "t": "5.6-8.0 s (S1 b4)",
+   "defect": "The bear's head-roll up to stare at camera barely reads in the action strip. The head turns a few degrees and never presents a full-face stare.",
+   "fix": "Rotate the head so the face fully meets camera with an eye-dot reveal, a 4-frame hold and a slow blink."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "4.4-9.4 s (f006.3, f008.9)",
+   "defect": "The lowest bearless box on the left sits behind the 100% RECALL plate at y~1150-1270, so its brackets are cut by the plate.",
+   "fix": "Move that box up and in to clear the plate by 40 px or more, or drop it."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "24.9-28.7 s (f027.2, f028.6)",
+   "defect": "The two-plate stack (100% RECALL / 35% PRECISION) lands on top of two boxes at the bottom of the field (left box at x260-400 and right grey box at x760-880, y~1120-1200).",
+   "fix": "Raise the box field about 120 px or keep the bottom row of boxes above y 1100."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "32-37 s (f035.5, action strip b16)",
+   "defect": "The PER THE AUTHORS chip pinned to the cursor slides off the monitor's screen onto the bezel and the desk (x235-525, y1105-1155 at 35.5 s). A screen UI element is drawn outside the screen.",
+   "fix": "Clamp the chip inside the screen rect (x143-937) and flip it above the cursor when the cursor is in the bottom row."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "43.99-46.2 s (f045.7)",
+   "defect": "During the push-in the grey box's right half leaves the frame and its face tab floats detached at the far right edge (x970-1045), separated from its brackets. The two-up breaks before the loop.",
+   "fix": "Bias the push toward the cyan box's centre while keeping the grey box's left brackets in frame, and parent the grey face tab to its brackets."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "40.64 s (frame 1219)",
+   "defect": "On the first frame of S6 the grey box's left brackets overlap the cyan box's right brackets (x790-860, y370-590 in the cut pair image), so the two boxes collide.",
+   "fix": "Space the two boxes at least 60 px apart from the first frame of the land."
+  },
+  {
+   "axis": "Illustration craft & detail",
+   "t": "37.4-40.6 s (f039.7, f1218)",
+   "defect": "The 'graphite stopwatch' renders as a cream-white disc blurred to a blob. It has no graphite material, crown or ring detail, and it sits outside the warm lamp pool, which is on the hand at the right. The 'low macro' is actually a mid-wide that keeps the full monitor, with an empty second desk plane at y1620-1920.",
+   "fix": "Draw the stopwatch in graphite with a crown and dotted ring, place it in the lamp pool next to the hand, lower the camera so desk-top props fill the lower half, and keep the defocus moderate enough that the silhouette reads."
+  },
+  {
+   "axis": "Illustration craft & detail",
+   "t": "29-40.6 s (S5)",
+   "defect": "The analyst's hand is a clump of sausage fingers stacked on the mouse. Its finish lags the monitor, keyboard and mug in the same frame: no knuckle structure and no form shading beyond a flat tan.",
+   "fix": "Redraw the hand with a clear thumb, index and grip, key and fill shading, and a contact shadow on the mouse."
+  },
+  {
+   "axis": "Accuracy & sourcing",
+   "t": "4.23-9.44 s (S1 b3-b4)",
+   "defect": "The popcorn boxes put 1 bear in 6 boxes (about 17%) under a plate that reads 35% PRECISION. The board asks for about 1 in 3, so the picture contradicts the number on screen.",
+   "fix": "Pop 3 boxes with 1 bear (or 6 with 2 bears) so the visible ratio matches 35%."
+  },
+  {
+   "axis": "Accuracy & sourcing",
+   "t": "28.7-29.5 s (S4 to S5)",
+   "defect": "S4 ends with the empties already wilted grey, then the pull-out reveals the same screen with every box cyan again. That implies the detector sorted its own false alarms before the person checked, which muddles the 'a person checks' logic.",
+   "fix": "Keep S4's end state on the monitor at the reveal, or make S4's wilt read as a preview (the field re-lights as the camera pulls out) before the cursor arrives."
+  },
+  {
+   "axis": "Sound design & mix",
+   "t": "17.9-40.6 s",
+   "defect": "The lab (S3) and the office (S5) play the same synthesized coastal wind and wire hum. layers_played lists only air and dusk wind, with no lab room tone, computer fan or office tone, even though the board calls for them.",
+   "fix": "Add a lab room-tone bed under S3 and an office tone with a computer fan under S5, crossfading from the wind at each cut."
+  },
+  {
+   "axis": "Sound design & mix",
+   "t": "21.17, 25.33, 26.23, 37.77, 40.64, 42.51 s",
+   "defect": "Six of the board's approved sounds are swapped for generic takes: ratchet became chain, boing became riser, hiss became paper, glass became ding, clack became tick and bloop became chime. A riser under the sibling-bonk gag and a bell under a glass tap blunt the comedy.",
+   "fix": "Source the approved ratchet, boing, hiss, glass-tap, clack and bloop takes, or the closest library matches."
+  },
+  {
+   "axis": "Typography & captions",
+   "t": "whole film",
+   "defect": "No Fraunces appears anywhere. Plates, chips, captions and credits are all JetBrains mono caps or sentence case, and the plates land statically with no kinetic type.",
+   "fix": "Set the hero plate figures (100% / 35% / 90%) in Fraunces and give each plate a short type-on or slide-settle."
+  }
+ ],
+ "render_checks": [
+  {
+   "check": 1,
+   "pass": true,
+   "file": "out/panel/round1/render_checks/s4_b11_plus6_f752_full.jpg; s4_b11_slam_f746-755.jpg",
+   "saw": "At frame 752 there is no 90 plate anywhere and no bottom rail. The tile fills x132-1080 with one boxed bear, two loose bears and the 'two in three' caption. A 132 px vertical sliver of grey wall and the inspection frame's side edge (x78-132, y600-1180) still shows at the left edge. Frames 746 and 749 still show the empty steel frame as the tile slides over it. The 90 and the 35 never share the screen (the 35 plate isn't up at 752 either). Finish the slam so the sliver clears by 752."
+  },
+  {
+   "check": 2,
+   "pass": true,
+   "file": "out/panel/round1/render_checks/s1s2_pullout_f277-313.jpg",
+   "saw": "After the cut at 283 the satellite enters at the top over a flat teal card of the tile (frames 283 and 289). By frame 295 the Earth limb and the full SatelliteEye dominate, and they hold through 313. This reads as a rise, not a zoom, though frames 283 and 289 look like a flat card sliding under the satellite."
+  },
+  {
+   "check": 3,
+   "pass": true,
+   "file": "out/panel/round1/render_checks/s4s5_pullout_f866-902.jpg",
+   "saw": "The monitor's top bezel shows from frame 872. Keyboard and desk are in by 884, the hand and mug are in by 890, and the full desk is settled by 896-902, within about 0.8 s of the cut."
+  },
+  {
+   "check": 4,
+   "pass": true,
+   "file": "out/panel/round1/render_checks/s5_last_f1218_full.jpg; s5s6_cut_f1218-1219.jpg",
+   "saw": "At 1218 the stopwatch is a heavily defocused disc and the screen is sharp: Brack is legible at centre with the grey boxes and the amber check frame crisp. On the S6 side (1219) the grey box's brackets overlap the cyan box's right edge on the first frame."
+  },
+  {
+   "check": 5,
+   "pass": false,
+   "file": "out/panel/round1/render_checks/s2s3_cut_f535-536.jpg",
+   "saw": "Frame 535 shows the satellite in orbit with a small round cyan lens and no square aperture at all. Frame 536 opens on the full steel inspection frame (x550-1065 in the pair image). There are no edges to match, so this is a hard cut and not a graphic match."
+  },
+  {
+   "check": 6,
+   "pass": false,
+   "file": "out/evidence/f031.3.jpg; f035.5.jpg; f039.7.jpg; f014.6.jpg; s4_b11_slam_f746-755.jpg; filmstrip_action_the_camera_14.jpg; filmstrip_every_box_on_the_screen_grey_and_cya_15.jpg; filmstrip_action_the_analyst_s_index_finger_16.jpg",
+   "saw": "PASS: S4 z order (the tile slides over the frame at 746-749). PASS: S5 screen spans x143-937 with plates on the wall band above (A PERSON CHECKS, FEW MISSES plate). PASS: the warm lamp pool is on the hand and mouse. PASS: the sleeve is oatmeal/cream with a grey cuff, with no rust, copper or terracotta. PASS: the S2 rings are cream, about 90 px, sitting on the shore and tundra band (the middle ring's top edge touches the waterline). FAIL: the hand keeps one clenched pose through b14 and b15, with no visible mouse slide and no raised index finger on b15. The b16 press doesn't read at strip scale; only the cursor ring does. FAIL: the b18/b19 'macro' is a mid-wide with the full monitor in frame. The stopwatch is cream rather than graphite and sits left of the lamp pool, not in it. The wall either side of the screen is mid-grey with light streaks, only moderately dim."
+  }
+ ],
+ "strongest_frame": "f035.5.jpg",
+ "one_sentence_fix": "Rebuild the S2 to S3 transition as a real square-iris graphic match and give S6 an actual performance: breathing and settle on b20, the bear's head fully inside the empty box with a readable shrug on b21, and no box collision or detached face tab through the push."
+}

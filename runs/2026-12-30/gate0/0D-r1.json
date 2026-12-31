@@ -1,0 +1,78 @@
+{
+ "gate": "0D",
+ "round": 1,
+ "ship": false,
+ "findings": [
+  {
+   "lever": "light.per_shot.S6 + light.light_story",
+   "problem": "The plan contradicts the board's button. It says S6 runs 'tile_day ... the checked box amber' and that 'the lamp's warmth stays on the one checked box'. But board b19/b20 and the treatment stage ONE CYAN box holding the bear, an empty grey box, and the cursor resting UNCLICKED between them, and the loop push goes into the CYAN box to match frame one. An amber box breaks the loop match and says a person already checked it, which is the opposite of the open question the button leaves.",
+   "fix": "S6 per_shot: 'tile_day, GradeLayer warmth 0.06, no checked box. The bear box stays cyan #39D7E6, the empty box off-grey, and amber lives only on the unclicked cursor and its breathing click ring.' Rewrite the light_story's last sentence to match: 'the lamp's warmth comes back only as the cursor, parked between a cyan box and a grey one.'"
+  },
+  {
+   "lever": "composition.plate_schedule",
+   "problem": "The beat keys are stale (treatment numbering) and point at the wrong beats on the 21-beat board. S2 cites b6/b7/b9 but S2 is b5 to b7. S3 cites b10, which is S4's slam. S4 cites b13, which is S5's first beat. S5 cites b16/b18/b19 and S6 cites b20/b22, but S5 is b13 to b16 and S6 is b17 to b21. As written, the build would put the 100/35 plate on the desk and A PERSON CHECKS on the stopwatch.",
+   "fix": "Renumber against storyboard.json. S2: TESTED b5, swapped for THREE SITES at b6, swapped for MARINE MAMMAL SCIENCE · OCTOBER 8TH at b7. S3: 90% ... from b8 to the cut. S4: 100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS from b10 to the cut. S5: A PERSON CHECKS b13, PER THE AUTHORS on the cursor b15, FEW MISSES · MANY FALSE ALARMS · A PERSON CHECKS replacing A PERSON CHECKS at b16. S6: THE ABSTRACT DOESN'T SAY b17, swapped for the 100/35/NEW IMAGERY plate at b19 through the end."
+  },
+  {
+   "lever": "casting.supporting (BrassPlate) + palette.accent",
+   "problem": "This is a back-to-back repeat plus a colour-law leak. Yesterday's 12-29 S3 was a BrassPlate whose rows engrave in, with a light sweep across one row. Today's S3 b8 is a BrassPlate whose 'row engraving in' as 'the brass catches a sweep', in the same shot slot. The film also casts THREE brass objects (the plate, the 90 tape the machine drags, the stopwatch). None of them is in the palette roles, and brass sits right beside HUMAN AMBER #FFB02E, which the plan reserves 'only on what the person does'.",
+   "fix": "Drop BrassPlate. Put 90% AVERAGE PRECISION · VALIDATION · PLEIADES NEO · PER USGS on a cream #FBF3DE ClaimChip-style plate with an ink border, laid flat on the light table's rim, and cut the engrave and sweep business. Keep TapeMeasure in its shipped nickel steel and recolour only its 90 mark to ink. Give the Stopwatch a graphite #2B2E31 case with a nickel bezel through a declared `tint` extension. Then add one line to palette.accent: 'no brass, gold or amber anywhere in the film except the person's cursor, click ring, checked bear boxes and sleeve zip.'"
+  },
+  {
+   "lever": "palette.hero (grey state) value",
+   "problem": "OFF-GREY #8E9399 (L about 61) sits on khaki tundra #A3A05E (L about 64), and both are low chroma. So the 2-in-3 grey field, which is the proof beat (S4 b12) and half the boxes in the signature S5, loses its value separation from the ground at feed size. The ink outline alone is carrying the read. Cyan #39D7E6 (L 78) on sand #D8C7A0 (L 81) has the same problem by value.",
+   "fix": "Darken the grey state to #5F6369 (L about 42; shade #44474C), giving 22 L off the tundra and 39 off the sand. Rule that empty boxes land on tundra and sand only, never on the slate-teal sea (L 37). Rule that cyan boxes never centre on sand: bears and their boxes sit on tundra. Add both rules to the value_ladder line."
+  },
+  {
+   "lever": "palette.hero / motion_language (checked flip)",
+   "problem": "Cyan and amber both sit at L 78, so the checked-bear flip in S5 b16 is a hue-only change. That vanishes in a greyscale thumbnail and on dim phone screens, and it is the frame where the person's job pays off.",
+   "fix": "Make the flip a shape change as well as a hue change. When a person finds a bear, Brack's four brackets close into one continuous rounded frame with a 6 px amber #FFC861 fill-stroke and a small ink check tick on the face tab. An empty box deflates with brackets drooping to 18 degrees and its face tab folding flat. Write that into Brack's `warm` param definition in casting.hero."
+  },
+  {
+   "lever": "light.executors (light_table)",
+   "problem": "A light table is lit from beneath, but light_table is a DayGrade with the sun overhead at sunY 300. So S3 reads as a third flat daylight surface like the S1/S4 tiles rather than a backlit validation image, and the plan's own 'light table hum' has no light to hum.",
+   "fix": "Make light_table a NightGrade: color #3C3F43, amount 0.55, floor 0.5, horizon 0.1, with one registered source the size of the table top {x:540, y:860, r:520, color:'#F1E7CF', intensity:0.7}, so the validation image glows from under and the bench falls off to graphite. Keep RimLight #FFF8E8 on the tape case edge. Update per_shot.S3 to 'light_table, backlit from beneath, the room dim'."
+  },
+  {
+   "lever": "light.executors (DayGrade completeness + box shadows + screen glow)",
+   "problem": "Three gaps. (1) DayGrade's signature is (sky, bounce, amount, floor, haze, sunX, sunY, sunIntensity), but tile_day omits amount and floor. (2) The floating box layer's 'soft offset shadow down-right', which is the plan's whole layer idea, has no executor. ContactShadow is listed only for the bear, stopwatch, mouse and tape case. (3) S5's 'the screen's own glow on the wall' is not a lighting.tsx export.",
+   "fix": "tile_day: add amount 0.7 and floor 0.5. Add 'ContactShadow #2C2A1A at 0.30, blur 6, offset (8,10) under every Brack and sibling box, on the box layer plane'. For S5, either name the executor as lib/screenlight.tsx ScreenLit with ScreenBounce on the wall (color #39D7E6 at 0.15) or cut the screen-glow clause. Don't leave it unexecuted."
+  },
+  {
+   "lever": "light.stage3d_z + per_shot (S2, S4, S5)",
+   "problem": "Three z and light errors. S2 ends on the TILE (board b7, Brack lunging at the PER USGS chip), but S2's z has no tile or box layer and its light is orbit_night only. S4 opens with the tile slamming in 'over the table', but its z has no table. S5's 'lamp pool -40' sits between the wall and the monitor, though it is meant to light the hand and mouse at -260. S5 also has no desk plane and no plate plane, though S5 carries two plates.",
+   "fix": "S2: append 'then tile 0, box layer -40, plates -120 after the drop at b7', with per_shot 'orbit_night, crossfading to tile_day across the b7 drop'. S4: 'table -10 (visible only for the b10 slam, then covered), tile 0, box layer -40, sibling boxes -45, plates -120', per_shot 'light_table handing to tile_day on the slam'. S5: 'wall 0, monitor -80, screen tile -90, box layer -95, cursor -100, desk -200, lamp pool -255, MouseHand -260, plates -300'."
+  },
+  {
+   "lever": "composition.signature_shot + scale_floor (S5)",
+   "problem": "The signature shot has no coordinates and no freeze time, and its scale floor won't hold the read it depends on. Boxes at 90 px with a proportional face tab give eyes of about 5 px, so 'every box turns its face' is illegible inside a monitor inside a room. A foreground hand and mouse 'lit by the lamp' will naturally fall into the caption band y1336 to 1472.",
+   "fix": "Freeze the frame at board b14 (33.725 s; re-read the time after synth). Monitor screen x60 to 1020, y520 to 1180, holding at most 9 boxes, each at least 120 px, with a face tab of at least 40 px and eyes of at least 9 px whatever the box size. Brack at the screen centre at x440 to 640, at least 200 px. Cursor at least 72 px, entering from the right edge to x820 y760. Hand and mouse pinned x700 to 1000, y1150 to 1325, above the caption band, held still on the mouse through b13 and b14 by decision, with the first index press on b15."
+  },
+  {
+   "lever": "casting.hero (Brack manipulation grammar)",
+   "problem": "Brack is a box with bracket corners and a face tab, and it has no hands. Yet the board has it drag the 90 tape (b9), lunge at a chip (b7) and press the stopwatch glass (b18). Nobody has defined how a bounding box grips, so the build will improvise or float the props.",
+   "fix": "Add to Brack's params `grip` {corner: 'tl'|'tr'|'bl'|'br', close 0..1}. Two adjacent bracket corners pinch together on a target, like tongs. Use it to pinch the tape's pull tab and drag it in b9, to aim with one corner and squeeze shut at the chip in b7, and to tap the stopwatch glass with one corner in b18 (squash 6 percent, no frame kick)."
+  },
+  {
+   "lever": "casting.supporting (TapeMeasure, second ruler, Stopwatch, MouseCursor)",
+   "problem": "Four casting declarations are conditional or unnamed. TapeMeasure is 'recoloured to brass through its marks', which marks can't do (and per finding 3 it should stay nickel). Its retract-into-case snap is not declared as a param. 'A second ruler painted on the tile's edge' names no asset. The Stopwatch needs a blank face. MouseCursor's colour is 'a new color prop if it lacks one'.",
+   "fix": "Resolve each by grepping ASSET_MANIFEST.md, then state it flatly. TapeMeasure `extend` 0..1 drives the snap back (declare it as an extension if it isn't shipped). The second ruler is a row of nib.tsx Tick at 1.6x the tape's tick spacing along the tile's left edge. Stopwatch gets `blank: true` (declared extension) plus `tint` per finding 3. MouseCursor gets `color` (declared extension, or delete the clause if it is shipped). List every confirmed extension in casting.net_new."
+  },
+  {
+   "lever": "shape_language",
+   "problem": "12-29's governing contrast was ROUND AND BALANCED against SQUARE AND STACKED. Today's is HARD RIGHT ANGLES AGAINST SOFT ORGANIC CURVES, the same axis with the roles swapped, two days running. The film's real visual argument is not square against round. It is a layer the machine drew floating over a picture it doesn't understand.",
+   "fix": "Restate it as OVERLAY AGAINST GROUND. The machine's marks are identical clones on their own floating plane, hard-edged, self-lit and offset-shadowed. The world is one continuous printed ground with no outlines on the texture and no two bears posed alike. The cursor is the only thing that crosses from one plane to the other, and the checked frame (finding 5) is the box finally touching what it holds. Keep the drooping grey as the overlay sagging toward the ground."
+  },
+  {
+   "lever": "casting.avoid (shelf echo)",
+   "problem": "12-05 'Dottie and the Rock' already ran an aerial wildlife survey whose false alarms got faces (Dauber, FalseRock, FalseAlarm, AerialCaribou, SurveyPhoto in lib/dotcount.tsx). 11-14 ran RingedSeal with SurveyPod. The avoid list names the 12-24 seals and drones but not the closest precedent for a faced false positive on an overhead survey.",
+   "fix": "Add Dauber, FalseRock, FalseAlarm, AerialCaribou, SurveyPhoto, SurveyPod and dotted survey marks to casting.avoid. Add one line: 'the face is on the machine's box, never on the empty coast'. Build TopPolarBear following AerialCaribou's overhead-rig conventions (seeded pose variation, contact shadow, breath) so it compounds on the shelf rather than duplicating it."
+  },
+  {
+   "lever": "palette.roles.sky (S2 orbit)",
+   "problem": "'Night-side indigo with the sunlit coast below' is physically self-contradicting, because the satellite is imaging a sunlit afternoon coast. The plan reuses NightGrade for space without saying why.",
+   "fix": "Call it 'space-dark indigo above a sunlit limb'. Keep NightGrade orbit_night as the executor, but change the light_story phrase, and point the coast source's colour at the tile_day key #FFF4DC so the drop back into the tile at b7 is one continuous light."
+  }
+ ],
+ "notes": "The plan is complete in shape: all seven levers carry a WHY tied to this story, the per-shot keys S1 to S6 match the board's six shots, and the palette clears 12-29 (saffron, copper, terracotta, magenta) and 12-28 (white void, near-black glass, fern, plum, vermilion). Brack built on SearchReticle and a top-view polar bear are the right net-new calls. The light plan is mostly executable by name. ONE signature shot is declared (S5), and it is the right one. It does not clear on round 1, for three reasons. First, the S6 light and the plate schedule contradict the board, an amber checked box against a cyan unclicked button and beat keys off by up to three, and the build would execute those errors faithfully. Second, S3 repeats yesterday's BrassPlate engraving and sweep, and brass on three machine-side props leaks the person-only amber. Third, the grey and cyan states don't separate by value from the tundra and sand they sit on. Every finding is a one-pass text edit to art_direction.json. Board-side note for Gate 0B, not this gate: storyboard b20 (yawn and loop push, 46.135 s) precedes b21 (peek and shrug, 48.275 s), which puts the shrug after the loop restart, and b19 to b20 is only 0.5 s apart. The treatment order is peek, shrug, yawn, then push. Reorder before synth or the loop can't match frame one. Cyan plus amber also echoes the 09-19 AURORA-AI pair, which is acceptable at that distance and with vision.tsx CYAN as the tool's real token, but don't run it again within the next two films. Files: /home/user/alaska-ai-weekly/out/dispatch/art_direction.json, /home/user/alaska-ai-weekly/out/dispatch/storyboard.md, /home/user/alaska-ai-weekly/runs/2026-12-29/art_direction.json, /home/user/alaska-ai-weekly/video-engine/src/lib/ASSET_INDEX.md."
+}

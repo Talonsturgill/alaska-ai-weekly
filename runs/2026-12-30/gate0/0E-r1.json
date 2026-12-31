@@ -1,0 +1,15 @@
+{
+ "gate": "0E",
+ "round": 1,
+ "ship": true,
+ "retelling": "USGS scientists tested a deep learning bear detector on satellite images of three sites on Alaska's Beaufort Sea coast (study out October eighth). On new images it boxed every bear, BUT only about thirty-five percent of its boxes actually held a bear, so roughly two in three were false flags. Its ninety percent average precision came from validation and is a different measure, so it does not contradict the thirty-five percent. BECAUSE so many boxes are empty, a person still has to check every box. BUT BECAUSE it rarely misses a bear, the authors say it could speed up people looking for bears. BUT the abstract gives no measured speedup, THEREFORE the speed benefit is a claim, not a result: every bear lands in a box, but not every box is a bear.",
+ "actors": {
+  "it / the detector": "a deep learning detector that looks for bears in satellite images (identity withheld until line 3; lines 1 and 2 use 'it' before it is named)",
+  "USGS scientists": "the scientists who tested the detector on satellite images of three Beaufort Sea coast sites; the acronym is never expanded, but no guess is needed to follow the role",
+  "the authors": "the writers of the October eighth study, read as the same USGS scientists",
+  "a person / people looking for bears": "the human reviewers or bear surveyors who would use the detector; their identity is not specified beyond that"
+ },
+ "question": "Does a satellite bear detector that never misses a bear but is mostly false alarms actually save people time?",
+ "lost_at": null,
+ "notes": "No line forced a guess, but two lines caused friction. Line 1: 'it' has no referent until line 3, so a cold listener carries an unresolved pronoun through two lines. That is fine as a hook but it is borderline. Line 4: 'ninety percent average precision, a different measure' sits right after the thirty-five percent figure and could confuse a listener who does not know that average precision is different from the share of flags that are bears. The phrase 'a different measure' is the only thing keeping the two numbers from looking contradictory. You could change it to 'a separate score, measured on validation images' or cut the line. Line 5 restates line 2 ('two in three boxes held no bear' is the inverse of thirty-five percent), which helps a listener but repeats the point. 'Bears' is never narrowed to polar bears. Text alone doesn't need it, but a listener may wonder. The closing line ties back cleanly to lines 1 and 2."
+}

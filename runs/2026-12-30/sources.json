@@ -1,0 +1,9 @@
+{
+ "run_date": "2026-12-30",
+ "title": "Every Bear in a Box",
+ "sources": [
+  {"id": "s1", "title": "Detecting polar bears on land using satellite imagery and deep learning (USGS publication page)", "outlet": "U.S. Geological Survey", "credit": "USGS", "url": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning", "claims": ["c-01", "c-02", "c-03", "c-04", "c-05", "c-06", "c-07", "c-08", "c-09", "c-10", "c-11"], "used_in_film": true},
+  {"id": "s2", "title": "Marine Mammal Science, doi 10.1111/mms.70289 (Crossref record, published October 8th)", "outlet": "Marine Mammal Science", "credit": "MARINE MAMMAL SCIENCE", "url": "https://api.crossref.org/works/10.1111/mms.70289", "claims": ["c-12", "c-13"], "used_in_film": true},
+  {"id": "s3", "title": "Alaska is a mixing zone for potentially dangerous strains of avian influenza (December 24th, separate story, post copy only)", "outlet": "Anchorage Daily News", "credit": "ANCHORAGE DAILY NEWS", "url": "https://www.adn.com/alaska-news/wildlife/2026/12/24/alaska-is-a-mixing-zone-for-potentially-dangerous-strains-of-avian-influenza/", "claims": ["c-14", "c-15"], "used_in_film": false}
+ ]
+}

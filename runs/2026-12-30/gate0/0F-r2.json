@@ -1,0 +1,10 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "c-06": "The required phrase '90 percent' is spoken as 'ninety percent' for TTS on line 3, which also carries 'validation'. The caption_fixups map turns it back into '90 percent' on screen.",
+  "c-07": "The required phrase '100 percent' is spoken as 'one hundred percent' on line 0, which also carries 'new images'. The caption_fixups map turns it back into '100 percent'.",
+  "c-08": "The required phrase '35 percent' is spoken as 'thirty-five percent' on line 1. The caption_fixups map turns it back into '35 percent'.",
+  "c-12": "The required phrase 'October 8th' is spoken as 'October eighth' on line 2. The caption_fixups map turns it back into 'October 8th'."
+ }
+}

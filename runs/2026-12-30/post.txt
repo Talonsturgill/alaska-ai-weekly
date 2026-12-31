@@ -1,0 +1,24 @@
+100 percent of polar bears found on new satellite images. Only 35 percent of the flags were bears.
+For Alaska's Beaufort coast, that means satellite AI could speed up the search for bears on land only if a person checks every flag.
+
+USGS scientists tested a deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast. The study came out October 8th in Marine Mammal Science.
+
+The authors work at the USGS Alaska Science Center and the Fish and Wildlife Service in Anchorage. The paper says summer land use by Beaufort Sea polar bears is rising.
+
+In validation on Pleiades Neo images the detector scored 90 percent average precision. That's a different measure from the 35 percent.
+
+On new images it found every bear. About two in three of its flags weren't bears.
+
+The authors say deep learning could speed up people looking for bears, since it rarely misses one even though false alarms are common.
+
+The abstract gives no measured speedup. Every false flag still costs a person a look.
+
+USGS says the results changed with the satellite, the viewing angle, the sharpening method and the image resolution.
+
+In a separate story with no AI in it, the Alaska Beacon reports three Alaska polar bears have died of avian flu, all from the Southern Beaufort Sea population.
+
+The detector's 100 percent is the headline. Its 35 percent is the job a person still does.
+
+With about two in three of its flags not bears, what would show you that checking every flag is worth a person's time, and who should do that checking?
+
+#ArtificialIntelligence #Alaska #PolarBears #RemoteSensing

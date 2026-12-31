@@ -1,0 +1,174 @@
+{
+ "run_date": "2026-12-30",
+ "window_days": 10,
+ "window": [
+  "2026-12-21",
+  "2026-12-31"
+ ],
+ "bills_json": {
+  "url": "https://alaskaaihq.com/bills.json",
+  "last_success": "2026-12-31T01:03:23Z",
+  "moved": 0,
+  "note": "empty moved list, a normal quiet day"
+ },
+ "search_budget_exhausted": true,
+ "uncapped_sweep_done": true,
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 6,
+   "note": "researchers r1 to r4 round one (20, 20, about 17, 17 WebSearch), round two r5 and r6 (10 of 10 each). Budget spent; never a slow news week."
+  },
+  {
+   "rung": "outlet_index_sweep",
+   "attempted": true,
+   "candidates_found": 0,
+   "note": "WebFetch sweeps by r1 to r6: UAF, GI, UAA, alaska.edu, USGS ASC, NOAA Fisheries Alaska, KUCB, ADN science, energy and military, KTOO, Alaska Native News, Alaska Beacon, Alaska's News Source, KSTK, KRBD, KFSK indexes. Only data center municipal items and non-AI items."
+  },
+  {
+   "rung": "widened_window",
+   "attempted": true,
+   "candidates_found": 6,
+   "note": "background AI papers r1.0 to r1.3, r4.3 STAT, r3.3 ANTHC paper, validated in v2."
+  },
+  {
+   "rung": "carried_leads",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "runs/2026-12-28 and 12-29 candidates carry the FNSB ordinance, waits for January 14th."
+  },
+  {
+   "rung": "primary_source_mining",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "r5: NSF Awards API (one non-AI award), Federal Register API (covered items only), FNSB CivicClerk API (Ordinance 2026-42), online public notices (covered Law RFI only)."
+  },
+  {
+   "rung": "follow_up",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "Petersburg final adoption, dedupe blocked."
+  },
+  {
+   "rung": "pegged_explainer",
+   "attempted": true,
+   "candidates_found": 1,
+   "note": "USGS polar bear deep learning paper (October 8th) pegged to the December 24th Alaska Beacon avian flu polar bear report."
+  }
+ ],
+ "candidates": [
+  {
+   "id": "A",
+   "ref": "r1.0",
+   "headline": "A USGS-led team tested a deep learning object detector on very high resolution satellite images to find polar bears on land at three sites on Alaska's Beaufort Sea coast. On new imagery it found every bear, but only 35 percent of its flags were bears.",
+   "rung": "pegged_explainer",
+   "date": "2026-10-08",
+   "verdict": "LOCKED",
+   "why": "Direct AI (Faster R-CNN on satellite imagery), primary USGS record, one sharp provable point (100 percent recall, 35 percent precision on new imagery, so a person checks every flag). Peg in window: Alaska Beacon avian flu polar bear deaths, ADN December 24th, separate story, juxtaposition only. story_guard clear, dedupe FRESH. Register mixed (a real capability with an honest limit), breaks nothing in the last week's curious/mixed run on subject."
+  },
+  {
+   "id": "B",
+   "ref": "r4.0",
+   "headline": "AP via ADN, December 30th: Eastport, Maine banned large data centers against DeepGreen's tidal-powered AI data center. The same developer's Cook Inlet proposal (about 2.5 square miles, 330 to 350 turbines, 66 subsea compute hives) is still seeking a FERC preliminary permit.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-30",
+   "verdict": "rejected",
+   "why": "In window (AP via ADN December 30th) but story_guard check returns REPEAT on Cook Inlet, FERC, Foreland against the 12-25 floating gas import posts (a different project, token collision, no major new Alaska development to justify an override), and the Alaska side hasn't moved since October. Data center topic is crowded this week (Sitka 12-30, DOE grid rule 12-29). Carry as a lead if FERC acts on P-15423."
+  },
+  {
+   "id": "C",
+   "ref": "r5.0",
+   "headline": "On December 17th the Fairbanks North Star Borough Assembly introduced a revised Ordinance 2026-42, a pause on land use permits for large-scale data centers (5 MW peak demand, more than 40,000 sq ft, or 5 MW onsite generation) through June 30th, 2028. It goes to Committee of the Whole January 7th and a public hearing January 14th, 2027.",
+   "rung": "primary_source_mining",
+   "date": "2026-12-21",
+   "verdict": "rejected",
+   "why": "Primary-sourced and in window, but introduction only (hearing January 14th). The 12-28 run already judged it a repeat of the 12-08 Petersburg film until the Assembly acts, and Sitka's data center moratorium posted 12-30. Carried lead for January 14th."
+  },
+  {
+   "id": "D",
+   "ref": "r2.0",
+   "headline": "Alaska Public Media's December 30th year-end data center explainer says Alaska has no massive data centers yet. The state DOT already runs a 20-foot mobile data center that processes drone imagery into terrain models, Cordova's small data center was partly built before most residents knew, and UAF ACEP's Vanessa Raymond says Alaskans are 'mad about data centers. And AI.'",
+   "rung": "in_window_sweep",
+   "date": "2026-12-30",
+   "verdict": "rejected",
+   "why": "Validator: supporting beat only, single originating reporter, DOT unit is not AI, heavy topic overlap."
+  },
+  {
+   "id": "E",
+   "ref": "r1.1",
+   "headline": "University of Washington researchers trained machine learning classifiers on chemical records in Chinook salmon ear stones to tell Yukon, Kuskokwim and Nushagak fish apart. Accuracy ran from 71.9 to 92.5 percent.",
+   "rung": "widened_window",
+   "date": "2026-05-14",
+   "verdict": "rejected",
+   "why": "Direct AI and solid (otolith ML, 71.9 to 92.5 percent), but May background with no peg, and AI plus salmon plus Nushagak ran 12-27/12-28 (CFC26 sonar). Strong runner-up for a later run."
+  },
+  {
+   "id": "F",
+   "ref": "r1.2",
+   "headline": "A Cornell and USGS pair fine-tuned the EQTransformer machine learning picker on land and seafloor seismometer data from the Alaska Peninsula and got a catalog with roughly three times as many earthquakes as the analyst-checked one.",
+   "rung": "widened_window",
+   "date": "2026-10-28",
+   "verdict": "rejected",
+   "why": "Quake ML one day after the 12-30 quake model post, validator holds it until January 6th."
+  },
+  {
+   "id": "G",
+   "ref": "r1.3",
+   "headline": "Alaska Volcano Observatory scientists used machine learning classification and conformal prediction on 70 Gulf of Alaska seafloor ash layers and point to the Mount Katmai magmatic system as their most probable source.",
+   "rung": "widened_window",
+   "date": "2026-07-27",
+   "verdict": "rejected",
+   "why": "Only 8 confirmed claims, below the density floor, July background, no peg."
+  },
+  {
+   "id": "H",
+   "ref": "r4.3",
+   "headline": "STAT reports that RapidAI stroke software spread across Alaska hospitals from Utqiagvik to Juneau, paid for partly by about $450,000 from an unnamed family foundation, and that the Alaska Stroke Coalition got $3.2 million of state funding toward a statewide AI imaging network.",
+   "rung": "widened_window",
+   "date": "2026-11-24",
+   "verdict": "rejected",
+   "why": "UNSAFE as sourced (STAT only), third RHTP clinical AI item inside 9 days."
+  },
+  {
+   "id": "I",
+   "ref": "r3.3",
+   "headline": "A peer-reviewed paper by researchers at the Alaska Native Tribal Health Consortium, Southcentral Foundation, Maniilaq Association and Stanford reports on a May 2025 Anchorage symposium on AI and machine learning in Alaska Native health care, with 31 participants. Its goals center on Tribal sovereignty, technical capacity and central guidance.",
+   "rung": "widened_window",
+   "date": "2026-12-01",
+   "verdict": "rejected",
+   "why": "Governance paper, no model built, May 2025 meeting, background only."
+  },
+  {
+   "id": "J",
+   "ref": "r2.1",
+   "headline": "SEAPA declines direct hydropower sale to Mazzella",
+   "rung": "in_window_sweep",
+   "verdict": "dropped by validator",
+   "why": "single source, vote outside window, no AI, Petersburg repeat"
+  },
+  {
+   "id": "K",
+   "ref": "r4.2",
+   "headline": "Alaska joins $337 million Snap settlement",
+   "rung": "in_window_sweep",
+   "verdict": "dropped by validator",
+   "why": "one source, primary 403, no AI angle on the page"
+  },
+  {
+   "id": "L",
+   "ref": "r5.1/r6.0",
+   "headline": "Petersburg data center moratorium final adoption",
+   "rung": "follow_up",
+   "verdict": "dropped",
+   "why": "12-08 film subject inside the 30 day dedupe window"
+  }
+ ],
+ "locked_story": {
+  "headline": "A USGS deep learning detector found every polar bear on new satellite images of Alaska's Beaufort Sea coast, but only 35 percent of its flags were bears, so a person still checks each one",
+  "found_at_rung": "pegged_explainer",
+  "ref": "r1.0",
+  "claims": "out/dispatch/claims.json",
+  "guards": "story_guard check clear, dedupe.py check FRESH (polar bears, satellite imagery, USGS Alaska Science Center, Beaufort Sea, Faster R-CNN)"
+ }
+}

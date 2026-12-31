@@ -5532,3 +5532,65 @@ dispatch_history:
     metaphor: an islanded grid as a balance scale on a plinth with the floor cut away,
       the AI as a forecast that hands it a suggestion, and the funded money toppling
       into the first step of a climb whose next step is only dashed
+- date: '2026-12-30'
+  topic: USGS-led study (Marine Mammal Science, October 8th) testing a deep learning
+    detector on very high resolution satellite images of three sites on Alaska's Beaufort
+    Sea coast, 100 percent recall and 35 percent precision on new imagery, 90 percent
+    average precision in validation, so a person checks every flag. Peg, Alaska Beacon
+    via ADN December 24th avian flu polar bear deaths (separate, no AI).
+  slug: every-bear-in-a-box
+  key_entities:
+  - polar bears
+  - satellite imagery
+  - USGS Alaska Science Center
+  - Fish and Wildlife Service
+  - Beaufort Sea
+  - Faster R-CNN
+  - Marine Mammal Science
+  - deep learning detector
+  - avian flu
+  archetype: ''
+  palette: 'Khaki-olive tundra #A3A05E, sand #D8C7A0, slate-teal sea #2E5E63, cyan
+    #39D7E6, dark ash #5F6369, cream bear #F3EAD3, orbit indigo #1E2440, slate panel
+    #46525C, gunmetal #2B2E31, amber #FFB02E, oatmeal #D3C8B0, ink #14181F'
+  voice: Gemini Sulafat
+  stance: mixed
+  angle: On new satellite images of Alaska's Beaufort Sea coast, the USGS and Fish
+    and Wildlife detector found every bear while only 35 percent of its flags were
+    bears, and the authors say that trade could speed up people looking for bears,
+    with a person checking the flags.
+  hero: Brack
+  cast:
+  - Brack
+  - TopPolarBear
+  - MouseHand
+  - MouseCursor
+  - SatelliteEye
+  - VisionGrid
+  - CoastTile
+  - GraphiteWatch
+  - NickelTape
+  composition:
+    pov: orbital-aerial
+    motion_vector: radial-emanate
+    hero_treatment: multiplicity-swarm
+    layout: grid-modular
+    register: a proud faced bounding box that boxes every bear on a satellite tile
+      and a lot of empty coast, and a person's cursor that has to open every box
+    palette: 'Khaki-olive tundra #A3A05E, sand #D8C7A0, slate-teal sea #2E5E63, cyan
+      #39D7E6, dark ash #5F6369, cream bear #F3EAD3, orbit indigo #1E2440, slate panel
+      #46525C, gunmetal #2B2E31, amber #FFB02E, oatmeal #D3C8B0, ink #14181F'
+    camera_strategy: a straight-down crane through a scanline onto a satellite tile,
+      a rise to orbit that ends in orbit with a truck along the coast, a graphic match
+      from the satellite's square lens to a print in a steel inspection frame with
+      a truck along a tape, a mask-wipe slam of a new tile held wide, a pull out to
+      a monitor on a desk that cranes down to a desk macro with a rack focus, and
+      a hard cut to a top-down two-up with a push into one box to loop
+    light_story: a low northwest summer sun throwing long shadows across the tile,
+      space-dark indigo above a sunlit limb, one raking key across a print in a steel
+      frame, one warm desk lamp where the person's amber enters, and on the button
+      tile the lamp's warmth comes back only as the cursor, parked between a cyan
+      box and a grey one
+    metaphor: an object detector as a proud faced box that snaps around everything,
+      its false alarms as boxes around nothing, and the human check as a cursor every
+      box has to face

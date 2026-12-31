@@ -1,0 +1,15 @@
+{
+ "gate": "0E",
+ "round": 2,
+ "ship": false,
+ "retelling": "USGS built and tested a deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast (study out October 8th). On new images it put a box around every bear, BUT only 35 percent of its boxes actually held a bear, so about two in three boxes were empty. THEREFORE a human has to check every box. The authors argue it could still speed up people searching for bears BECAUSE it rarely misses one, BUT the abstract reports no measured speedup. So: every bear gets a box, but not every box is a bear.",
+ "actors": {
+  "USGS": "the organization that tested the polar bear detector on satellite images of the Beaufort Sea coast (the text does not expand the acronym)",
+  "the polar bear detector": "a deep learning model that draws boxes around polar bears in satellite images",
+  "the authors": "the writers of the October 8th study, who say the detector could speed up human bear searches",
+  "Pleiades Neo": "not established by the text; I had to infer from the earlier 'satellite images' that it is a satellite or imagery product, and the text never says why it is singled out"
+ },
+ "question": "Does a detector that finds every polar bear in satellite images actually save people work, when most of its boxes are empty?",
+ "lost_at": "In validation, Pleiades Neo images reached ninety percent average precision, a different measure than thirty-five percent.",
+ "notes": "Lines 1 to 3 and 5 to 9 are clear and the chain holds. Line 4 is where I had to guess, for three reasons. (1) Pleiades Neo comes in with no identity, so I had to infer it is a satellite image source. (2) 'In validation' versus 'on new images' isn't explained, so a naive listener doesn't know why one test gave 90 and the other 35. (3) 'A different measure than thirty-five percent' says the numbers aren't comparable but never says what either one measures, so a viewer hears 90 next to 35 and gets confused instead of informed. Line 5 also repeats line 2 (35 percent held bears, two in three held none), which works as a deliberate restatement but takes time from a sub-minute piece. Fix: cut line 4 completely (the chain doesn't need it), or rewrite it so it names Pleiades Neo as a satellite and explains in plain words why the validation score was higher, for example that it scored better on the images it was tuned on. Without line 4 I would pass this piece."
+}

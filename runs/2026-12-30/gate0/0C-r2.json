@@ -1,0 +1,40 @@
+{
+ "mode": "pre",
+ "gate": "0C",
+ "round": 2,
+ "flows": true,
+ "orphan_sentences": [],
+ "resting_or_meaningless_beats": [
+  {
+   "t": "18.588 (b8)",
+   "why": "The date plate MARINE MAMMAL SCIENCE · OCTOBER 8TH slides in on 'October eighth.' and has 0.862 s of board time before the graphic match at 19.45. That is about 0.75 s at the real read, so it is the shortest plate hold in the film, and it has to carry both the slide-in and the lens iris-down. Meanwhile b7 (13.844 to 18.588) is still the longest gap on the board at 4.744 s. It isn't resting, because three rings bloom inside it, but it runs long. Re-anchor b8 to 'in a study out' (about 17.7 board). The plate then holds about 1.7 s and b7 drops to about 3.9 s. No new beat is needed."
+  },
+  {
+   "t": "5.150 (b4)",
+   "why": "Not resting, because the bear rolls its head and stares and the boxes blink. But on 'Only thirty-five percent' the spoken number is already sitting on the plate from frame one, and nothing in the frame points at it. Pulse the plate's 35% chip once on 'thirty-five' (the same pulse b13 uses), so the number spoken is the number that lights."
+  }
+ ],
+ "silent_or_generic_sfx_beats": [
+  {
+   "t": "10.825 (b6)",
+   "why": "The beat says the SatelliteEye 'clicks its shutter', but the sfx is 'blip'. A blip is a UI chirp, and the drawn event is a mechanical shutter. Use a dry shutter click layered with a tiny descending scan tick as the scanline drops. A shutter click is still in the mix family, and the swoosh 1.7 s earlier isn't the same sound."
+  },
+  {
+   "t": "13.844 (b7)",
+   "why": "Three rings bloom one after another, but one 'ding' is listed. Stagger three soft, pitched-down dings, one on each ring's bloom, so the sound counts the sites the VO names. This also fills the board's longest gap."
+  }
+ ],
+ "notes": [
+  "BUTTON. Fixed, and it now pays the hook. On 'Every' (45.6), b20 is the hard-cut two-up with the clacks, cyan then grey, and the bear settling its chin as the reaction. It holds about 2.7 s board, well over 0.B's 1.6 s floor. b21's peek, shrug and bloop land on 'Not' (48.275), and that is the paying image under 'Not every box a bear'. b22's yawn back, squeeze and push into the cyan box land on the last 'bear.' with the cold-open snap, and the scanline restart rhymes with b1. open_loop.pay_t at b21 is correct, and the loop now closes after the line, not before it. The light story is fixed too: the button box stays cyan and unclicked, and the only warmth in it is the amber cursor.",
+  "TAPE GAG. b10 now gets 3.277 s board, from 'ninety' to the slam. The drag, the held half-second mismatch and the snap-back read, and the brass is gone before 35 slams in. One polish point: the snap-back sits inside b10's choreography, not on its own cue. Give the render a sub-cue so the ratchet lands on 'measure.' (the last word before 24.6), not at a fixed offset. If it fires early, the half-second mismatch hold gets eaten.",
+  "S2. The split works. Under 'deep learning detector', the scanline and the box glints draw 'deep learning' in the film's own box language, and S2 ends in orbit, so the S2 to S3 graphic match now runs from the square lens to the print frame. That is the honest match 0B asked for. The only leftover is b8's short plate hold (see above).",
+  "HOOK. Brack's snap at 0.824 board (about 0.7 s real) clears the 1.3 s bar, and the scoped 100 · 35 · NEW IMAGERY plate is up from frame one, which meets 0B's either-or. The frame-one headline is still the unscoped 'IT BOXED EVERY BEAR AND EMPTY COAST'. The plate covers it legally, but 'ON NEW IMAGES IT BOXED EVERY BEAR, AND EMPTY COAST' would cost three words and shut the never_say question completely. That is optional.",
+  "WILT AND REVEAL. The build-on hold at 31.25 (0.6 s, the 35% chip pulsing) now sits at the end of the wilt, and the field stays still before the 32.15 pull-out. The plate isn't re-landed, and S4's camera is now a slight rise, not a push, so the whole proportion stays in frame. The dip at 27.309, silence at 28.741 and payoff on 'two' at 29.041 are in the right order. b12's boing (the bonk) is now the film's only spring sound, which is correct.",
+  "REHOOK. At b14 the ping lands as the cursor arrives and the hand drives the mouse, so the motion is attributable. At b15 the unison swish lands with the hand stopped dead and the finger raised. That is chosen stillness, and it is a real second hook inside 25 to 38 s at the real read. The family rule refusing hum after the hiss was the right call.",
+  "FAIR CASE. The desk macro inside S5 is the stronger answer. On 'The abstract gives no measured speedup', b18's clunk and blank stopwatch beside the resting hand, then b19's rack to Brack tapping the glass with a glass-tap sfx while the grey queue shuffles, say it and show it in two concrete events. The named ambients (the pending ring rotating, the breathing sag) keep the macro alive. b16 and b17 (4.469 s) are carried by the even click rhythm. They must render as visibly even intervals, not as one click followed by a hold.",
+  "CADENCE AND SOUND. 22 beats, none resting. The longest gap is 4.744 (b7), and no gap is over 5.0 s. Every one of the 22 sfx names a drawn event: whoosh, snap, pop, creak, swoosh, blip, ding, paper, thud, ratchet, slam, boing, hiss, ping, swish, click, chime, clunk, glass, clack, bloop, snap. Two of them are mislabels, not generics (b6, b7, above). Every VO line has its picture: 100 with the snap, 35 with the stare, TESTED, the scanline, the rings, the date plate, 90 with the tape, 'every bear got a box' with the spawn on 'box', 'two in three' with the wilt, 'a person checks' with the pull-out, 'the authors say' with the pinned chip, 'rarely misses' with FEW MISSES, the blank stopwatch, and the two-up.",
+  "ARC. One point, held. The stake is in second one. It escalates through the wilt, turns into a person's job at the pull-out, gives the authors' case fairly under their chip, makes the honest turn as its own drawn beat, and the button pays the hook's puzzle. The weakest stretch is still S2, which is setup, but it is no longer flat. 0B's 12-05 overlap is lowered: there is no light table, S3 is a steel frame on a slate wall, and the person's half plays at a desk. Some 'same template' risk remains for the muted viewer in S1 and S4. That is 0B's call, not a flow defect."
+ ],
+ "ship": true,
+ "one_fix": "Re-anchor b8 from 'October eighth.' to 'in a study out' (about 17.7 board), so the MARINE MAMMAL SCIENCE · OCTOBER 8TH plate holds about 1.7 s before the lens match, not 0.86 s. That also brings b7 down from 4.744 s, the longest gap on the board, to about 3.9 s."
+}

@@ -1,0 +1,86 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "On new images a polar bear detector boxed one hundred percent of bears.",
+      "claims": [
+        "c-07"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "Only thirty-five percent of boxes held bears.",
+      "claims": [
+        "c-08"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.",
+      "claims": [
+        "c-01",
+        "c-02",
+        "c-12"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "In validation on Pleiades Neo images, the detector scored ninety percent on a different measure, average precision.",
+      "claims": [
+        "c-06"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "On new images about two in three boxes held no bear.",
+      "claims": [
+        "c-07",
+        "c-08"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "So every box needs a human check.",
+      "claims": [
+        "c-09"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "The authors say the detector could speed up people looking for bears, since it rarely misses.",
+      "claims": [
+        "c-09"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "The abstract gives no measured speedup.",
+      "claims": [
+        "c-09"
+      ]
+    },
+    {
+      "idx": 8,
+      "text": "Every bear in a box. Not every box a bear.",
+      "claims": [
+        "c-07",
+        "c-08"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "one hundred percent": "100 percent",
+    "thirty-five percent": "35 percent",
+    "ninety percent": "90 percent",
+    "October eighth": "October 8th"
+  },
+  "caption_quotes": [],
+  "pronunciation": {
+    "USGS": "U S G S",
+    "Beaufort": "BOH-fert",
+    "Pleiades": "PLAY-uh-deez"
+  },
+  "caption_split_after": [
+    "satellite images"
+  ]
+}

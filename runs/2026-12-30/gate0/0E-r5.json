@@ -1,0 +1,15 @@
+{
+ "gate": "0E",
+ "round": 5,
+ "ship": true,
+ "retelling": "A deep learning detector was built to find polar bears in satellite images, and USGS tested it on images of three sites on Alaska's Beaufort Sea coast (October eighth study). On new images it boxed every bear, but only thirty-five percent of its boxes actually held a bear, because about two in three boxes held no bear. It had scored ninety percent average precision in validation on Pleiades Neo images, but that is a different measure and did not hold on new images. Therefore every box needs a human check. The authors argue it could still speed up people looking for bears because it rarely misses, but the abstract gives no measured speedup, therefore the speed benefit is a claim, not a result.",
+ "actors": {
+  "polar bear detector": "a deep learning model that draws boxes around polar bears on satellite images",
+  "USGS": "the body that tested the detector and ran the October eighth study (the acronym is never expanded, but its role as tester is clear)",
+  "Pleiades Neo": "the satellite images used for validation (established as satellite imagery by line 3, though the text never says it is a satellite)",
+  "the authors": "the authors of the USGS study"
+ },
+ "question": "How well does the USGS polar bear detector actually work on new satellite images, and what does that mean for using it?",
+ "lost_at": null,
+ "notes": "No line forced a guess. Minor friction only: line 4 ('ninety percent on a different measure') comes after the 35 percent figure and briefly reads as contradictory until 'different measure' and 'validation' vs 'new images' sort it out; a cold listener may not know what average precision means but does not need to. Lines 2 and 5 say the same thing (35 percent held bears, about two in three held none), which is a deliberate restatement and consistent. 'USGS' unexpanded and 'Pleiades Neo' unexplained are acceptable because the text gives each a clear role. The closing line 'Every bear in a box. Not every box a bear.' lands the tension cleanly."
+}

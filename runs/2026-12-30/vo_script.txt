@@ -1,0 +1,9 @@
+On new images a polar bear detector boxed one hundred percent of bears.
+Only thirty-five percent of boxes held bears.
+USGS tested this deep learning detector on satellite images of three sites on Alaska's Beaufort Sea coast, in an October eighth study.
+In validation on Pleiades Neo images, the detector scored ninety percent on a different measure, average precision.
+On new images about two in three boxes held no bear.
+So every box needs a human check.
+The authors say the detector could speed up people looking for bears, since it rarely misses.
+The abstract gives no measured speedup.
+Every bear in a box. Not every box a bear.

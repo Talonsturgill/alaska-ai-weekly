@@ -1,0 +1,36 @@
+{
+ "ship": false,
+ "findings": [
+  {
+   "line": 0,
+   "risk": "The line says 'it' before anything has been named, which Gate 0E also flagged. A cold listener hears a claim with no subject. The verb 'found' also describes a different act from the outro's 'Every bear in a box', so the hook and the outro don't match.",
+   "fix": "On new images, a polar bear detector boxed one hundred percent of the bears."
+  },
+  {
+   "line": 1,
+   "risk": "The count is worded three ways. The hook says 'flags', while lines 4 and 8 say 'boxes'. That means 35 percent is phrased one way at the open and another at the close, and the hook's noun doesn't match the outro's.",
+   "fix": "Only thirty-five percent of its boxes held bears."
+  },
+  {
+   "line": 3,
+   "risk": "This overstates c-06. The source says 'Pléiades Neo images exhibited 90% average precision', which is the result on one satellite's imagery. 'It reached ninety percent' hands that to the detector as a whole. Also, 'a different measure' doesn't say what it differs from. It is the only thing stopping 90 and 35 from sounding like a drop or a contradiction, so it should name the 35 directly.",
+   "fix": "In validation on Pleiades Neo images it reached ninety percent average precision, a different measure from that thirty-five percent precision. (Add the pronunciation entry \"Pleiades\": \"PLAY-uh-deez\".)"
+  },
+  {
+   "line": 5,
+   "risk": "The present tense 'checks' sounds like a running operation where a person reviews boxes today, but c-01 says this was tested, not deployed. The film's own inference should read as a requirement, not as a workflow that exists.",
+   "fix": "So a person still has to check every box."
+  },
+  {
+   "line": 6,
+   "risk": "The antecedent is unclear and the attribution blurs. 'That' comes straight after the human-check line, so it can sound as if the authors say a person checking every box could speed things up. In c-09 the authors' subject is deep learning, meaning the detector.",
+   "fix": "The authors say the detector could speed up people looking for bears, because it rarely misses one."
+  }
+ ],
+ "wording_waivers": {
+  "c-06": "The required phrase '90 percent' is spoken as 'ninety percent' for TTS. The caption_fixups map turns it back into '90 percent' on screen.",
+  "c-07": "The required phrase '100 percent' is spoken as 'one hundred percent' (lines 0 and 4 also carry 'new images'). The caption_fixups map turns it back into '100 percent'.",
+  "c-08": "The required phrase '35 percent' is spoken as 'thirty-five percent'. The caption_fixups map turns it back into '35 percent'.",
+  "c-12": "The required phrase 'October 8th' is spoken as 'October eighth'. The caption_fixups map turns it back into 'October 8th'."
+ }
+}

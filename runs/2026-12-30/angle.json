@@ -1,0 +1,98 @@
+{
+ "thesis": "On new satellite images of Alaska's Beaufort Sea coast, the USGS and Fish and Wildlife detector found every bear while only 35 percent of its flags were bears, and the authors say that trade could speed up people looking for bears, with a person checking the flags.",
+ "falsifiability": "False if the detector had missed bears on new images (c-07 reports 100 percent recall, so it didn't), or if the authors had judged the false alarms too costly to help (c-09 says the opposite, it could speed up people looking for bears). The open half is the speedup itself, which no reachable source measures. The USGS publication page, the Crossref abstract and the USGS data release page were searched (a1 to a3, x1 to x3). Every Wiley route and pubs.usgs.gov returned 403, so the results tables were never searched, and any absence is said as 'the abstract doesn't say', never as fact.",
+ "one_point": "It found every bear on new images and about two in three of its flags weren't bears, the trade its authors say could speed up people looking for bears, with a person checking the flags.",
+ "proof_fact": "c-07",
+ "supporting_facts": [
+  "c-08, ships with c-07 in the same beat. Only 35 percent of flags were bears on new images. 'About two in three flags weren't bears' is the one permitted arithmetic form, never 'a third were wrong'.",
+  "c-09, the authors' own reading, could speed up people looking for bears since it rarely misses one but often raises false alarms. The value claim stays theirs (PER THE AUTHORS), with A PERSON CHECKS on screen.",
+  "c-06, must ship, said as 'in validation, 90 percent average precision' beside c-07 and c-08, with the measure named. Never framed as a fall or drop to 35 percent, since average precision and precision aren't the same measure."
+ ],
+ "fair_counterpoint": "Nobody has shown yet that it saves a reviewer any time, because the abstract gives no measured speedup and about two in three flags cost a person a look.",
+ "valence": "mixed",
+ "valence_defense": "All six analysts landed mixed, and the cross-challenge judged the agreement earned, not reflex. c-07 and c-08 must ship together and the authors' own sentence (c-09) is this same trade. Celebration isn't earned (a test, no measured speedup) and a scold isn't earned (100 percent recall on new images is the hard half, and the authors call it useful). The reflex was wording, and the synthesis strips each proposal's verdict verb ('works', 'counts only because', 'useful kind of wrong') back to the authors' modal 'could'.",
+ "stake": "Alaskans will see more AI wildlife claims. This one teaches the two numbers to ask for, what it misses and how many of its flags are wrong, and who checks them.",
+ "who_it_serves": "Biologists and managers at the USGS Alaska Science Center and Fish and Wildlife in Anchorage (c-13), North Slope and coastal readers who know bears on land (c-03, no community named), and any Alaskan judging an AI wildlife claim by asking for the miss rate and the false-flag rate together.",
+ "hero_image": "A satellite tile of Alaska's Beaufort Sea coast with a scatter of detection boxes. Every bear sits inside a box, and about two in three boxes go grey as a person's cursor checks them, shown as a proportion only with no count and no named false-alarm object. Stamp 100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS.",
+ "hook_candidates": [
+  "100 percent of bears found, 35 percent of flags right.",
+  "35 percent of its flags were bears. It missed none.",
+  "100 percent recall on new Beaufort Sea satellite images, 35 percent precision.",
+  "3 Beaufort Sea sites, every bear found on new images."
+ ],
+ "never_say": [
+  "100 percent or 'found every bear' without 35 percent in the same beat (c-07 and c-08 ship together)",
+  "'found every bear' or 'never misses' as a general claim. It's the new images in this test only",
+  "'a third were wrong' or any rounding of 35 percent other than 'about two in three flags weren't bears'",
+  "'100 percent accurate'",
+  "that it counts bears or a population, replaces surveys or replaces people, even to deny it on a plate",
+  "deployed, in use, operational, watching bears now, or an early warning system (c-01 says tested)",
+  "'works', 'built to', 'designed to', 'chose' or 'tuned to miss nothing' (no source states intent or a threshold choice)",
+  "that it saves time, cuts review hours, or any count of bears, flags, images, hours or dollars (none is in the claims)",
+  "a fall, drop or 'didn't travel' from 90 percent to 35 percent (different measures)",
+  "what the false alarms were (rocks, ice, debris), since the abstract doesn't say",
+  "'visually detected' or 'visual interpretation' from the data release page (not in claims.json)",
+  "the 55 percent and 11 percent satellite comparison (cut)",
+  "any link between the avian flu deaths and the AI paper as cause, purpose, need or justification, including 'tracking sick bears'",
+  "'Alaska bears' about the 13 of 14 antibody result (c-15)",
+  "human and bear encounters or village safety as a purpose (not in the claims set)",
+  "a named village or North Slope community, or any invented local or Alaska Native view",
+  "Wilson's middle initial"
+ ],
+ "peg": "The avian flu story (c-14, c-15) stays out of the film. Under one minute it is a second movement and invites the banned link (a3, x1, x2, x3). It may appear in the post copy only, labeled 'separate' and credited to the Alaska Beacon via ADN. The film says October 8th aloud (c-12) and owns being background.",
+ "post_copy_only": [
+  "c-02",
+  "c-03",
+  "c-04",
+  "c-05",
+  "c-10",
+  "c-11",
+  "c-13",
+  "c-14",
+  "c-15"
+ ],
+ "runner_ups": [
+  {
+   "angle": "a1 capability: a first pass that works and could speed up the search, as long as a person checks",
+   "why_lost": "Same facts as the winner, but 'works as a first pass' and 'as long as' make the film vouch for a speedup only the authors offer as a 'could', 'a pile of flags' implies a count no claim gives, and it carried the flu peg as support. Its lead and proof fact survive."
+  },
+  {
+   "angle": "a2 limits: a sieve for human eyes, not a bear counter (c-08 as proof)",
+   "why_lost": "It leads with the cost against the authors' own emphasis, argues against a counting claim nobody made and puts the banned counting word on screen to deny it, and misapplies 'only'. Its insistence that 35 percent rides in the same breath survives."
+  },
+  {
+   "angle": "a3 trade: the useful kind of wrong",
+   "why_lost": "Closest in spirit and its trade framing is the spine of the winner, but 'useful', 'built to' and 'right way round' are the film's verdict in the authors' voice, and 'built to' asserts design intent no source states. Its peg recommendation (flu out of the film) is adopted."
+  },
+  {
+   "angle": "the lab score didn't travel: 90 percent in validation, 35 percent on new images",
+   "why_lost": "Average precision and precision are different measures, so 'a drop' would say something the paper doesn't, it needs c-11 as a second movement, and it shrugs at the 100 percent recall (x1, x2, x3)."
+  },
+  {
+   "angle": "the miss is the expensive error (x2)",
+   "why_lost": "It powers the winner's trade, but the asymmetry is our reasoning, not a stated finding, and no claim measures review cost, so it stays attributed to c-09."
+  },
+  {
+   "angle": "avian flu peg as the lead, then the detector",
+   "why_lost": "c-14 has no AI in it, must be labeled separate, and leading with it invites the banned link and a second movement."
+  },
+  {
+   "angle": "c-11 right satellite and resolution, or c-03 rising land use, as the point",
+   "why_lost": "c-11 is a list of four factors with no numbers (the 55 and 11 comparison is cut), and c-03 has no trend number, so neither has a proof fact or a hero image. Post copy."
+  }
+ ],
+ "synthesis": "Round one a1 (capability), a2 (limits), a3 (trade and peg). Round two x1 (credulity), x2 (sourness and peg tone), x3 (more interesting story). All three cross-challengers recommended the same merge, the trade framing with c-07 as proof, the value claim attributed to the authors' 'could speed up', c-06 named as average precision and never a drop, and the flu peg out of the film. Committed that merge, worded with c-07's 'found every bear' and c-08's 'only 35 percent'.",
+ "must_ship": [
+  "c-01",
+  "c-06",
+  "c-07",
+  "c-08",
+  "c-12"
+ ],
+ "sources": [
+  "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+  "https://api.crossref.org/works/10.1111/mms.70289",
+  "https://www.usgs.gov/data/putative-polar-bear-locations-detected-satellite-imagery-beaufort-sea-coast-alaska",
+  "https://www.adn.com/alaska-news/wildlife/2026/12/24/alaska-is-a-mixing-zone-for-potentially-dangerous-strains-of-avian-influenza/"
+ ]
+}

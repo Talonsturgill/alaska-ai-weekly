@@ -1,0 +1,344 @@
+{
+ "run_date": "2026-12-30",
+ "story": "A USGS-led team tested a deep learning object detector on very high resolution satellite images to find polar bears on land at three sites on Alaska's Beaufort Sea coast. On new imagery it found every bear, but only 35 percent of its flags were bears.",
+ "fact_check_verdict": "SAFE-WITH-LABELS. Every metric is on the USGS publication page and on the publisher's Crossref record (the same paper, so not independent). It is background, published October 8th, before the window. The December 24th ADN item is an Alaska Beacon avian flu story with no AI in it. It can sit beside this story but can't be linked to it. Author name discrepancy: the USGS page says Ryan H. Wilson, while Crossref says Ryan R. Wilson of USFWS Marine Mammals Management. Don't say the middle initial on air.",
+ "pub_date": "2026-10-08",
+ "alaska_place_named": "Beaufort Sea coast of Alaska (three unnamed sites)",
+ "ai_angle": "direct, a Faster R-CNN object detector flags possible polar bears in satellite images. It doesn't count a population or replace surveys, and on new imagery it over-flags, so a person has to check every flag. The authors say only that it could speed up visual detection.",
+ "claims": [
+  {
+   "id": "c-01",
+   "status": "confirmed",
+   "spoken": "USGS scientists tested whether satellite photos and deep learning can spot polar bears on land.",
+   "on_screen": "SATELLITE + DEEP LEARNING · POLAR BEARS ON LAND · USGS",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (publisher record of the same paper, not independent)",
+   "verbatim_source": "Title: Detecting polar bears on land using satellite imagery and deep learning",
+   "note": "Say 'tested'. It is a study, not a deployed system.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "tested"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [
+     "c-06",
+     "c-07"
+    ],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "c-02",
+   "status": "confirmed",
+   "spoken": "The images came from three sites on Alaska's Beaufort Sea coast.",
+   "on_screen": "3 SITES · ALASKA BEAUFORT SEA COAST · USGS",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "three sites on the Alaskan Beaufort Sea coast (abstract, paraphrased by the fetch tool)",
+   "note": "The sites aren't named on the page. Don't name a village.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "three sites",
+     "Beaufort Sea"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-03",
+   "status": "confirmed",
+   "spoken": "Summer use of land by Beaufort Sea polar bears is rising, the paper says.",
+   "on_screen": "SUMMER LAND USE RISING · PER THE PAPER",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "summer land use by bears is increasing (abstract, paraphrased)",
+   "note": "Attribute it to the paper. Give no trend number.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "the paper says"
+    ],
+    "attribution_on_screen": "PER PAGANO ET AL.",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-04",
+   "status": "confirmed",
+   "spoken": "They compared three satellite missions, Pleiades Neo, WorldView-2 and WorldView-3.",
+   "on_screen": "PLEIADES NEO · WORLDVIEW-2 · WORLDVIEW-3",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "Pleiades Neo, WorldView-2, and WorldView-3",
+   "note": "none",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "three satellite missions"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-05",
+   "status": "confirmed",
+   "spoken": "The detector is a faster region based convolutional neural network.",
+   "on_screen": "FASTER R-CNN · OBJECT DETECTOR",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "faster region-based convolutional neural network",
+   "note": "none",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "neural network"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-06",
+   "status": "confirmed",
+   "spoken": "In validation, Pleiades Neo images reached 90 percent average precision.",
+   "on_screen": "90% AVERAGE PRECISION · VALIDATION · PLEIADES NEO",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "Pléiades Neo images exhibited 90% average precision",
+   "note": "Keep 'in validation'. It can't run without the new-imagery result in c-07 and c-08.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "validation",
+     "90 percent"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [
+     "c-07",
+     "c-08"
+    ],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "c-07",
+   "status": "confirmed",
+   "spoken": "On new images it found every bear, 100 percent recall.",
+   "on_screen": "100% RECALL · NEW IMAGERY",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "precision was 35% and recall was 100%",
+   "note": "Must ship with c-08. Recall alone overstates the result.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "new images",
+     "100 percent"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [
+     "c-08"
+    ],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "c-08",
+   "status": "confirmed",
+   "spoken": "But only 35 percent of its flags were actually bears.",
+   "on_screen": "35% PRECISION · NEW IMAGERY",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "precision was 35% and recall was 100%",
+   "note": "'About two in three flags weren't bears' is arithmetic from 35 percent and may be spoken. Never round it to 'a third were wrong'.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "35 percent"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [
+     "c-07"
+    ],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "c-09",
+   "status": "confirmed",
+   "spoken": "The authors say deep learning could speed up people looking for bears, since it rarely misses one but often raises false alarms.",
+   "on_screen": "FEW MISSES · MANY FALSE ALARMS · A PERSON CHECKS",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "deep learning could speed up visual detection of bears, since few false negatives occur even though false positives are common (paraphrase of abstract)",
+   "note": "Keep 'speed up' and the human check. Never say it replaces surveys.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "speed up"
+    ],
+    "attribution_on_screen": "PER THE AUTHORS",
+    "must_ship_with": [
+     "c-08"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-10",
+   "status": "confirmed",
+   "spoken": "It works best where bears gather at high densities.",
+   "on_screen": "BEST AT HIGH BEAR DENSITY",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": null,
+   "verbatim_source": "The approach works best where bears occur at high densities (paraphrase)",
+   "note": "Only the USGS page carries this. Crossref omits it.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "high densities"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-11",
+   "status": "confirmed",
+   "spoken": "The satellite, the viewing angle, the sharpening method and the image resolution all changed the result.",
+   "on_screen": "SATELLITE · ANGLE · SHARPENING · RESOLUTION",
+   "source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "second_source": "https://api.crossref.org/works/10.1111/mms.70289 (same paper)",
+   "verbatim_source": "satellite mission, off-nadir angle, pansharpening methods, and image resolution all affect results",
+   "note": "none",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "resolution"
+    ],
+    "attribution_on_screen": "PER USGS",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-12",
+   "status": "confirmed",
+   "spoken": "The study came out October 8th in Marine Mammal Science.",
+   "on_screen": "MARINE MAMMAL SCIENCE · OCTOBER 8TH",
+   "source": "https://api.crossref.org/works/10.1111/mms.70289",
+   "second_source": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "verbatim_source": "Online: October 8, 2026 · Container: Marine Mammal Science",
+   "note": "Background. It is outside the window, so say the date.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "October 8th"
+    ],
+    "attribution_on_screen": "MARINE MAMMAL SCIENCE",
+    "must_ship_with": [],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "c-13",
+   "status": "confirmed",
+   "spoken": "The authors work at the USGS Alaska Science Center and the Fish and Wildlife Service in Anchorage.",
+   "on_screen": "USGS ALASKA SCIENCE CENTER · USFWS · ANCHORAGE",
+   "source": "https://api.crossref.org/works/10.1111/mms.70289",
+   "second_source": null,
+   "verbatim_source": "Pagano, Fischbach, Atwood: U.S. Geological Survey Alaska Science Center, Anchorage; Ryan R. Wilson: U.S. Fish and Wildlife Service Marine Mammals Management, Anchorage",
+   "note": "Affiliations come only from the publisher record. Don't say Wilson's middle initial.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "Anchorage"
+    ],
+    "attribution_on_screen": "PER THE PAPER",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-14",
+   "status": "labeled",
+   "spoken": "In a separate story, the Alaska Beacon reports three Alaska polar bears have died of avian flu, all from the Southern Beaufort Sea population.",
+   "on_screen": "3 ALASKA POLAR BEARS · AVIAN FLU DEATHS · PER ALASKA BEACON",
+   "source": "https://www.adn.com/alaska-news/wildlife/2026/12/24/alaska-is-a-mixing-zone-for-potentially-dangerous-strains-of-avian-influenza/",
+   "second_source": null,
+   "verbatim_source": "three polar bears in Alaska and two in Norway's Svalbard Archipelago have been confirmed to have died from avian influenza ... All three of the Alaska bears ... were from the Southern Beaufort Sea population",
+   "note": "This is the peg only. It can sit beside the AI story but never cause or justify it. The AI paper says nothing about disease. Attribute it to the Alaska Beacon.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "separate",
+     "Alaska Beacon"
+    ],
+    "attribution_on_screen": "PER ALASKA BEACON",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-15",
+   "status": "labeled",
+   "spoken": "Thirteen of 14 bears sampled in 2023 and 2024 carried avian flu antibodies, against none of 10 sampled in 2013.",
+   "on_screen": "13 OF 14 · ANTIBODIES · 2023 TO 2024 · PER ALASKA BEACON",
+   "source": "https://www.adn.com/alaska-news/wildlife/2026/12/24/alaska-is-a-mixing-zone-for-potentially-dangerous-strains-of-avian-influenza/",
+   "second_source": null,
+   "verbatim_source": "Samples taken from 14 polar bears in 2023 and 2024 found that 13 of them had antibodies ... That was a big change from 2013, when samples from 10 bears showed no antibodies",
+   "note": "This is the peg only, and the same obligation as c-14 applies. The page doesn't say these bears were Alaska bears, so don't say 'Alaska bears' here.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "13 of 14"
+    ],
+    "attribution_on_screen": "PER ALASKA BEACON",
+    "must_ship_with": [
+     "c-14"
+    ],
+    "must_ship": false
+   }
+  }
+ ],
+ "quotes": [
+  {
+   "text": "I don't think they're going away. I think this is the new normal,",
+   "speaker": "Andy Ramey, USGS (about avian flu, not the AI paper)",
+   "source_url": "https://www.adn.com/alaska-news/wildlife/2026/12/24/alaska-is-a-mixing-zone-for-potentially-dangerous-strains-of-avian-influenza/",
+   "status": "verified"
+  },
+  {
+   "text": "90% average precision in validation analyses",
+   "speaker": "Pagano et al. abstract",
+   "source_url": "https://www.usgs.gov/publications/detecting-polar-bears-land-using-satellite-imagery-and-deep-learning",
+   "status": "stripped (the fetched pages carry 'Pléiades Neo images exhibited 90% average precision', not this wording)"
+  }
+ ],
+ "cut": [
+  {
+   "claim": "Pleiades Neo beat WorldView-2 and WorldView-3 by 55 percent and 11 percent",
+   "reason": "The abstract's ordering is ambiguous on the fetched page, so we can't tell which satellite each figure belongs to."
+  },
+  {
+   "claim": "Ramey quote used with the AI story",
+   "reason": "It is about avian flu. Use it only inside the peg, if at all."
+  }
+ ],
+ "cultural": "None named. The North Slope Borough and community reaction weren't found. Don't invent a view or name a community.",
+ "skeptic_notes": "A North Slope reader would say that a system wrong two times in three isn't a bear detector. That holds, and it's why c-07 and c-08 must ship together. They might also say this isn't news. It holds too: it's from October, the only fresh item is a separate avian flu story, and the film has to say 'separate'. Freshness: nothing in the window about the AI paper. The USGS Alaska Science Center news page shows nothing after November 4th.",
+ "freshest_dated_fact": "c-14 and c-15 (avian flu peg, ADN December 24th, Beacon original December 21st). The freshest AI fact is c-12, October 8th.",
+ "fresh_in_window": "No fresh AI item. Peg only: Alaska Beacon avian flu story, ADN reprint dated December 24th (URL date December 21st), with no AI content.",
+ "repeat_check": "clear. No polar bear or satellite AI item is in story_guard_recent or dedupe_list. The nearest are 12-24 'ringed seals on Hilcorp's Beaufort Sea ice roads' (drones, a federal rule, a different animal and source) and 12-05 caribou counter (deep learning wildlife counting, a different species and paper). They don't overlap on figures, names or sources. The Beaufort Sea place name repeats from 12-24, so keep the ringed seal and drone framing out.",
+ "source_validator": "out/dispatch/validation/v2.json (story r1.0)",
+ "on_screen_edits": "none, the validator's claims are copied unchanged"
+}

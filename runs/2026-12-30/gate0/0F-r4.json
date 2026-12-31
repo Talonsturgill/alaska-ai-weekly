@@ -1,0 +1,11 @@
+{
+ "ship": false,
+ "findings": [
+  {
+   "line": 3,
+   "risk": "The pronoun has no clear antecedent. Line 2 has USGS as its subject, the detector only as its object, and 'an October eighth study' as the last noun before the full stop. A listener hearing 'it scored ninety percent' is most likely to take 'it' as the study (or USGS), which is the same subject confusion Gate 0E flagged in round 3. The scope is otherwise faithful to c-06: 'In validation on Pleiades Neo ... images' keeps the 90 tied to validation on that imagery and not to the detector overall, 'a different measure, average precision' keeps it apart from the 35 percent with no drop framing, and 'validation' and '90 percent' (spoken 'ninety percent', captioned through the fixup) are both carried.",
+   "fix": "Replace the line with: \"In validation on Pleiades Neo images, the detector scored ninety percent on a different measure, average precision.\" This names the detector (+1 word) and cuts 'satellite' (-1 word), so the script stays at 109. Line 2 already says 'satellite images', so Pleiades Neo still reads as satellite imagery. The caption_split_after entry 'satellite images' still matches line 2."
+  }
+ ],
+ "wording_waivers": {}
+}

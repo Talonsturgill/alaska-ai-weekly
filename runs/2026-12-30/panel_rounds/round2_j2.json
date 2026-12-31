@@ -1,0 +1,133 @@
+{
+ "judge": 2,
+ "round": 2,
+ "axis_scores": {
+  "Hook & retention": 7.8,
+  "Illustration craft & detail": 7.3,
+  "Motion & animation craft": 7.0,
+  "Composition & staging": 7.6,
+  "Color & grade": 8.0,
+  "Typography & captions": 7.6,
+  "Sound design & mix": 7.2,
+  "VO–illustration sync & entertainment": 7.6,
+  "Accuracy & sourcing": 8.2,
+  "Alaska authenticity & cultural respect": 7.8,
+  "Writing & post quality": 8.0
+ },
+ "weighted_total": 7.58,
+ "hard_blockers": [],
+ "concrete_defects": [
+  {
+   "axis": "Motion & animation craft",
+   "t": "42.5-43.9s (f1275-1317)",
+   "defect": "b21 is not a peek. The whole bear turns 90 degrees and slides sideways out of Brack's box, so the cyan box sits EMPTY for about 1.2 s while the caption reads 'Not every box a bear.' The bear translates as one rigid sprite, and at phone size the shrug and ears-down don't read.",
+   "fix": "Pin the bear's body and hindquarters inside the cyan box. Stretch only the head and neck across the gutter into the grey box (about 0.3 s ease-out), hold 8 frames, give a clear two-shoulder shrug with the ears flattening, then let the head snap back with a little overshoot."
+  },
+  {
+   "axis": "Illustration craft & detail",
+   "t": "17.2-17.8s (f527-535)",
+   "defect": "The S2 to S3 iris opens onto a stripped proxy of the lab: flat unshaded grey fills, no lamp, no light streaks, no Brack, no boxes on the print, an empty right-hand slot and no shelf. At f536 the full set pops in all at once.",
+   "fix": "Render the real S3 plate (lamp, streaks, Brack, boxes, second print, tape case) inside the opening aperture from f521, so the cut at f536 changes nothing but the edge of the mask."
+  },
+  {
+   "axis": "Motion & animation craft",
+   "t": "9.44-10.0s (filmstrip_the_camera_5)",
+   "defect": "The S1 to S2 rise reads as a zoom, not travel. The tile shrinks as a flat rectangle with hard visible edges over the orbit plate, like a picture-in-picture card, and the cloud wisp only fades over it.",
+   "fix": "Dissolve the tile's rectangular edges into the coastline of the orbit plate as it scales, so the tile becomes part of the coast. Pass a cloud layer in front of the camera at a different parallax rate during the rise."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "29.06-31.3s (f031.3, filmstrip 15)",
+   "defect": "Continuity regression. S4 ends with about 8 of 11 boxes wilted grey, but S5's monitor shows the field reset to 9 proud cyan boxes. The board's b15 'grey and cyan' isn't honoured, and greys only reappear after the clicks.",
+   "fix": "Carry S4's end state onto the monitor: the same wilted grey boxes and the same 3 lit ones, all turning to face the cursor."
+  },
+  {
+   "axis": "Illustration craft & detail",
+   "t": "29-40.6s (f031.3, f035.5, s5_watch_f1185)",
+   "defect": "The analyst's hand is the plainest asset in a well-finished set. The fingers are stacked sausage shapes with no knuckles or nail cues, and the hand has no form shading to match the mug, monitor and stopwatch, so its finish lags the props.",
+   "fix": "Redraw the hand with separate articulated fingers, a raised index for b15, knuckle creases, and a key/fill/rim pass and contact shadow on the mouse that match the mug."
+  },
+  {
+   "axis": "Motion & animation craft",
+   "t": "37.8-40.2s (filmstrip_action_brack_19)",
+   "defect": "The hand is pixel-frozen across the whole 2.3 s desk macro: no breath and no settle. Brack's tap against the glass barely registers at strip scale.",
+   "fix": "Add a 2-3 px breathing drift and one finger twitch to the hand. Make Brack's tap three clear knocks with a squash on the glass and a small ring at the contact point."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "25.1s (s4_f752)",
+   "defect": "A column of white tick marks (ruler residue from the S3 tile) floats on the right edge at x≈1025-1080 from y≈300 to 1560 after the slam.",
+   "fix": "Drop the S3 ruler layer from the S4 composition, or clip it to the tile that slammed out."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "27.7s (s4_plate_f830, f028.6)",
+   "defect": "The wilted grey brackets cross live boxes. A grey corner cuts through the top-right cyan box's face tab (≈810,660), and two grey brackets form an X at ≈865,1000, which muddies the 1-in-3 read.",
+   "fix": "Space the field so wilted boxes don't overlap their neighbours, or tuck the grey boxes behind the cyan ones in z-order."
+  },
+  {
+   "axis": "VO–illustration sync & entertainment",
+   "t": "0.9-4.2s (f002.1)",
+   "defect": "The caption 'boxed 100 percent of bears' sits on screen while two of the three visible bears are still unboxed, so for 3 s the picture contradicts the line.",
+   "fix": "Start the popcorn boxes on the two visible bears just after the hero snap (about 1.5 s), and keep the empty-coast boxes for 4.23 s."
+  },
+  {
+   "axis": "Composition & staging",
+   "t": "22.5-23.5s (f023.0)",
+   "defect": "During the truck right after the tape snap, Brack, the subject of b10, leaves frame. Only a cyan corner fragment shows at the left edge while the caption lands 'a different measure'.",
+   "fix": "Keep Brack in frame through the truck: let it ride the tape case, or end the truck about 150 px earlier."
+  },
+  {
+   "axis": "Typography & captions",
+   "t": "whole film",
+   "defect": "All type is JetBrains mono. Fraunces never appears, and the plates are static drop-ins with no kinetic treatment beyond the single 35% chip pulse.",
+   "fix": "Set the hero numbers (100%, 35%, 90%) in Fraunces on the plates and give each plate's number a short count-up or stamp."
+  }
+ ],
+ "render_checks": [
+  {
+   "check": 1,
+   "pass": true,
+   "file": "out/panel/round2/render_checks/s2s3_iris_f515-536.jpg, s2s3_f535.jpg, s2s3_f536.jpg",
+   "saw": "The geometry lands. The steel frame sits at about x22-1058, y563-1352 on f535 against x25-1055, y565-1350 on f536, and the print lands on the print. But f527-535 show a flat proxy of the set (no lamp, no Brack, no boxes, empty right slot, unshaded grey), and the full set pops in at f536. Listed as a defect."
+  },
+  {
+   "check": 2,
+   "pass": true,
+   "file": "out/panel/round2/render_checks/s4_f752.jpg",
+   "saw": "No inspection-frame rail, no slate wall and no 90 plate. There is no plate at all yet. A stray column of white ruler ticks remains on the right edge, x≈1025-1080."
+  },
+  {
+   "check": 3,
+   "pass": true,
+   "file": "out/panel/round2/render_checks/s4_plate_f830.jpg",
+   "saw": "One plate line, '100% RECALL · 35% PRECISION · NEW IMAGERY · PER USGS', with no box under it. 3 of 11 boxes are lit around bears. Grey brackets overlap the top-right cyan box and cross each other near x865,y1000."
+  },
+  {
+   "check": 4,
+   "pass": true,
+   "file": "out/panel/round2/render_checks/s1_ratio_f200.jpg",
+   "saw": "8 boxes, 3 holding bears (hero, top-middle, bottom-left), so 37.5%. No box under the plate."
+  },
+  {
+   "check": 5,
+   "pass": true,
+   "file": "out/panel/round2/render_checks/s5_watch_f1185.jpg",
+   "saw": "A graphite stopwatch with crown and dotted ring sits in the warm lamp pool beside the hand, moderately soft. Brack and the monitor are sharp. The hand is crude and static."
+  },
+  {
+   "check": 6,
+   "pass": false,
+   "file": "out/panel/round2/render_checks/s6_f1219.jpg, s6_b21_peek_f1275-1317.jpg, s6_push_f1370.jpg",
+   "saw": "f1219 passes: the boxes are apart with the cursor in the gutter. f1370 passes: the grey box's brackets and face tab stay together on the push. b21 fails: the bear's whole body rotates and slides out of the cyan box into the grey one, leaving Brack's box empty for about 1.2 s. It is not a head peek, and the ears-down shrug doesn't read at this scale. It does settle back by f1317."
+  },
+  {
+   "check": 7,
+   "pass": false,
+   "file": "out/evidence/filmstrip_the_camera_5.jpg, filmstrip_action_the_camera_14.jpg, filmstrip_action_brack_the_cyan_faced_bounding_box_wi_19.jpg",
+   "saw": "S4 to S5 reads as travel: the desk, keyboard and notebook arrive on separate planes with parallax. Before the S5 to S6 cut the stopwatch is soft and Brack sharp, as owed. S1 to S2 still reads as a zoom: the tile is a hard-edged rectangle shrinking over the orbit plate."
+  }
+ ],
+ "strongest_frame": "f018.8.jpg",
+ "one_sentence_fix": "Rebuild b21 so the bear's body stays inside Brack's box and only its head stretches across into the grey box, then shrugs with its ears down and snaps back, because the current slide leaves the hero box empty under the payoff line 'Not every box a bear'."
+}
