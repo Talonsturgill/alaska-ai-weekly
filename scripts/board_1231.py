@@ -47,7 +47,7 @@ LINE4 = "\"Leverage technology, such as artificial intelligence\" · AO 360, pag
 B = [
  (1, 0, 0.0, "roll", ODO,
   "rolls fast from a blur to 167 with eased acceleration and a last-wheel settle under the fluorescent tube beside a framed Alaska map (AlaskaOutline, no pins or labels) on the rose wall, the headline and the tally chip already up with a small AO 360 kicker above the headline, the camera pushing slowly in and low on the bezel",
-  "tense", "167 · " + TALLY + " · AO 360 · Gov. Mike Dunleavy", "the bezel's brass catches a flicker from the tube", ""),
+  "tense", "167 · " + TALLY + " · AO 360 · signed by then-Gov. Mike Dunleavy", "the bezel's brass catches a flicker from the tube", ""),
  (2, 0, W("thirty"), "tear", "a December 31st TearCalendar page pinned left of the counter",
   "tears off and flutters down past the counter, and below it Dotty peeks up over the front wall of a wooden IN tray with only her eyes showing, following the page down",
   "wary", "December 31st", "the torn stub on the calendar flaps twice", ""),
@@ -56,11 +56,11 @@ B = [
   "curious", "net gain of 167 · " + TALLY, "the tag swings twice and settles on the bezel", ""),
  (4, 1, 0.0, "thud", "the four page AO 360 stack",
   "thumps down on the desk beside the tray with a dust puff as a bond white name card stands up on its cover, two closed section tabs standing on its edge, and Dotty ducks at the thud",
-  "startled", "AO 360 · Gov. Mike Dunleavy · REGULATORY REDUCTION · PERMITTING REFORM", "the tabs quiver on the stack edge", ""),
- (5, 1, W("cutting"), "ding", "the REGULATORY REDUCTION tab",
+  "startled", "AO 360 · signed by then-Gov. Mike Dunleavy · REGULATORY REDUCTION · PERMITTING REFORM", "the tabs quiver on the stack edge", ""),
+ (5, 1, W("cutting"), "snap-twang", "the REGULATORY REDUCTION tab",
   "lifts and a thin ink thread draws from it up to the torn December 31st calendar stub, while the PERMITTING REFORM tab stays closed and unlit",
   "focused", "regulatory requirements · by December 31st", "the thread tightens with a tiny twang", ""),
- (6, 2, 0.0, "whirr", ODO,
+ (6, 2, 0.0, "ratchet-whirr", ODO,
   "whir up into a blur, the bezel puffs steam with a hiss and a PaperStorm of reviewed sheets sprays out across the room in front of the wall",
   "frantic", "94,444 reviewed · " + TALLY, "loose sheets drift past the lens", ""),
  (7, 2, W("one"), "page", "179 sheets",
@@ -115,7 +115,7 @@ S = [
  (1, 0, "push-detail", "close", "low", "records-room-counter-wall", "eye-level-immersive", "stacked-layers", "vertical-descent", "data-as-subject", "", "", "Deadline day",
   "A low slow push on the brass Odometer rolling to 167 on the taupe cabinet wall, the headline 167 more regulations, AI aimed at permitting and the tally chip up with an AO 360 kicker, a December 31st calendar page tearing off and fluttering down to Dotty peeking from her IN tray, then Dotty rising so her AI row reads large with its label faint violet and its box blank as a NET GAIN tag hooks on the bezel"),
  (2, 1, "wide-establish", "wide", "high", "records-room-desk", "cross-section-cutaway", "centered-hero-lowerthird", "vertical-descent", "structure-as-subject", "carried-element", "build", "The order",
-  "The torn calendar page carries down onto the desk as the four page AO 360 stack thumps beside the tray, a bond white name card reading Gov. Mike Dunleavy, two closed section tabs on its edge, and the REGULATORY REDUCTION tab lifting with a thread to December 31st"),
+  "The torn calendar page carries down onto the desk as the four page AO 360 stack thumps beside the tray, a bond white name card reading Signed by then-Gov. Mike Dunleavy, two closed section tabs on its edge, and the REGULATORY REDUCTION tab lifting with a thread to December 31st"),
  (3, 2, "data-panel", "medium", "eye", "records-room-count", "eye-level-immersive", "fullbleed-split", "horizontal-traverse", "multiplicity-swarm", "whip-pan", "build", "The count",
   "The counter's wheels whir up and steam as a PaperStorm of 94,444 reviewed sprays out, 179 sheets leave single file to the left and 346 stampede in from the right to bury Dotty's tray, and the 346 stack's overhang over the 179 lights up as the net gain of 167"),
  (4, 3, "macro-closeup", "insert", "overhead", "page-four", "macro-closeup", "single-object-void", "radial-emanate", "data-as-subject", "mask-wipe", "match", "Page four",
@@ -148,7 +148,15 @@ HERO = {
  6: ("Dotty + permitting drawer + labelled dividers + ClaimChip card + empty label holder", "primary Dotty among the folders 50%, secondary the card 30%, tertiary the empty slot 20%"),
  7: ("page four line + violet bracket + AO 360 cover + name card + amendment flag + Dotty + Odometer", "primary the bracketed line and Dotty 60%, secondary the cover, name card and flag 25%, tertiary the counter on 167 15%"),
 }
-HITS = {}
+# Panel round 1 (flow-critic, j1) sound contacts, keyed by authoring beat. HITS are extra onsets of the beat's own take,
+# seconds after its (offset) onset; OFFSETS move the onset to the frame the picture makes contact (Ep1231.tsx timing).
+#   b5  the twang lands as the ink thread pulls taut, t5+15..t5+22 in S2 (the twang wobble and stub swing start t5+22)
+#   b6  the Odometer's whirr: a ratchet run and two softer repeats while the wheels blur up at the S3 cut
+#   b10 the boing as Dotty bursts up out of the 346 pile on t10 (cut 2 picture), again as the arrow dives in and the tab jumps (t10+36)
+#   b11 the squeak on each of her three shoves into the digit window (S5 f 9, 24, 38), softer each time as the shoves weaken
+HITS = {6: [0.27, 0.54], 10: [1.2], 11: [0.5, 0.967]}
+OFFSETS = {5: (22, "the twang lands as the ink thread snaps taut to the calendar stub and starts to wobble, t5+22 in S2"),
+           11: (9, "the squeak lands on Dotty's first shove into the digit window, S5 f9, where the squeak lines draw")}
 PARTS = {1: 46, 2: 40, 3: 52, 4: 38, 5: 30, 6: 44, 7: 48}
 KICKS = (8,)
 CAMERA = {1: "craneDown+dollyThrough:a low crane down the cabinet wall onto the Odometer and a slow push that lands on Dotty's AI row",
@@ -198,7 +206,7 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "angle": json.loads((OUT / "angle.json").read_text()),
         "claim_map": {str(k): v for k, v in CLAIM_MAP.items()},
         "hook": {"pattern": "anomaly-question", "arm": "tease",
-                 "frame1": "A low push on a brass Odometer on a taupe cabinet wall in a fluorescent records room, its wheels already rolling toward 167 from frame one, a small AO 360 · Gov. Mike Dunleavy kicker and the headline 167 more regulations, AI aimed at permitting landing by 1.0 s and the chip Dept. of Law tally, via ADN stamped under it by 1.3 s, a December 31st calendar page about to tear",
+                 "frame1": "A low push on a brass Odometer on a taupe cabinet wall in a fluorescent records room, its wheels already rolling toward 167 from frame one, a small AO 360 · signed by then-Gov. Mike Dunleavy kicker and the headline 167 more regulations, AI aimed at permitting landing by 1.0 s and the chip Dept. of Law tally, via ADN stamped under it by 1.3 s, a December 31st calendar page about to tear",
                  "headline": "167 more regulations, AI aimed at permitting", "name": "AO 360",
                  "name_note": "tease arm, frame one says what happened and what's at stake, opens on the number and never on the name, asks no question and names no method, the AO 360 name rides the kicker above it, and the tally credit is up by 1.3 s",
                  "motion_by_s": 0.3,
@@ -219,6 +227,10 @@ def BOARD_HEAD(b_at, end, ad, tr):
         "tail_s": 2.0, "audio_arc": {"bed": [
             {"line": 0, "offset": 0.0, "level": 0.7}, {"line": 2, "offset": 0.0, "level": 1.0}, {"at_s": round(b_at(9) - 0.4, 3), "level": 0.55},
             {"at_s": round(b_at(10) - 0.3, 3), "level": 0.0}, {"at_s": round(b_at(10) + 0.3, 3), "level": 0.6},
+            # b14 hold (round 1 flow, j1): the background arc (room tone, sfx and bed) swells from the clunk through the no
+            # tool named hold into the pre-button silence dip after line 6, so the 35 to 38 s hold rises instead of sliding
+            # flat. 0.9 is where the old 0.6 to 1.0 ramp already stood at the clunk, so nothing before 34.37 s moves.
+            {"at_s": round(b_at(14), 3), "level": 0.9}, {"line": 6, "offset": 3.5, "level": 1.4},
             {"line": 7, "offset": 0.0, "level": 1.0}, {"from_end": 0.25, "level": 0.0}],
             "build_steps": 3, "dip_at": round(b_at(9) - 0.4, 3), "riser_at": round(b_at(9), 3), "silence_at": round(b_at(10) - 0.3, 3),
             "payoff_at": b_at(10), "vo_gaps": [],
@@ -251,6 +263,11 @@ def main():
         for bt in board["beats"]:
             if bt["id"] == ids.get(key):
                 bt["sfx_hits"] = offs
+    for key, (frames, why) in OFFSETS.items():
+        for bt in board["beats"]:
+            if bt["id"] == ids.get(key):
+                bt["sfx_offset_frames"] = frames
+                bt["sfx_offset_reason"] = why
     (ROOT / "video-engine" / "src" / "Ep1231Ids.ts").write_text(
         "// GENERATED by scripts/board_1231.py. Authoring beat key -> storyboard beat id (time order).\nexport const IDS: Record<number, number> = "
         + json.dumps({str(k): v for k, v in sorted(ids.items())}) + ";\n")

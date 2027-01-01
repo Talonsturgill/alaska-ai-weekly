@@ -473,7 +473,7 @@ const S1: React.FC<SceneProps> = ({p}) => {
       {draftSheet}
       {lens(t3 + 46, 0)}
       {lens(t3 + 66, 1)}
-      <Plate text="AO 360 · Gov. Mike Dunleavy" y={492} size={24} tone="ink" p={ease(f, 3, 8)} />
+      <Plate text="AO 360 · signed by then-Gov. Mike Dunleavy" y={492} size={24} tone="ink" p={ease(f, 3, 8)} />
       <Plate text="167 more regulations," sub="AI aimed at permitting" claim="c-10" y={594} size={46} serif p={ease(f, 5, 10)} />
       <Plate text="December 31st" sub={TALLY} x={290} y={1270} size={30} serif p={ease(f, t2 - 4, 10) * (1 - ease(f, t3 - 2, 6))} /> {/* plate-overlap-ok: retires before the next lands */}
       <Plate text="net gain of 167" sub={TALLY} x={290} y={1270} size={30} serif p={ease(f, t3 + 6, 10)} /> {/* plate-overlap-ok: sequenced */}
@@ -504,22 +504,35 @@ const S2: React.FC<SceneProps> = ({p}) => {
   const dX = 840 - 140 * walk;
   const dY = 1120 + 50 * duck + 70 * climb - (climb > 0 && climb < 1 ? 150 * Math.sin(Math.PI * climb) : 0);
   const inTray = climb <= 0.5;
-  const lift = ease(f, t5, 14);
-  const thread = clamp01((f - t5 - 4) / 18);
+  // b5 event (sfx at 9.19 s = S2 frame t5): the tab snaps up on a back-ease that starts 2 frames early so it is
+  // visibly moving on t5 and peaks at t5 + 4; the thread draws t5 + 3..t5 + 15 slack, tightens t5 + 15..t5 + 22
+  // (the twang), the stub swings from t5 + 22, then sage ink runs up the taut thread t5 + 26..t5 + 56 and the
+  // stub's torn December strip takes it from t5 + 56, so 10.3 s and 10.9 s are different frames.
+  const liftU = clamp01((f - t5 + 2) / 6);
+  const lift = liftU <= 0 ? 0 : Easing.out(Easing.back(2.4))(liftU);
+  const pop = f >= t5 - 1 && f < t5 + 9 ? (f - t5 + 1) / 10 : -1;
+  const thread = clamp01((f - t5 - 3) / 12);
+  const taut = easeIO(f, t5 + 15, 7);
+  const twangAge = f - t5 - 22;
+  const twang = twangAge >= 0 ? 22 * Math.exp(-twangAge / 6) * Math.sin(twangAge * 1.7) : 0;
   const tug = f >= t5 + 22 ? Math.exp(-(f - t5 - 22) / 22) * Math.sin((f - t5 - 22) / 4) : 0;
+  const charge = clamp01((f - t5 - 26) / 30);
+  const strip = ease(f, t5 + 56, 10);
   const lookUp = ease(f, t5 + 2, 10);
   const glance = easeIO(f, t5 + 34, 14);
   const lean2 = 9 * easeIO(f, t5 + 48, 16);
   // the thread: from the lifted tab's top up to the stub's torn edge
   // the tab's top in screen space (the desk group is drawn at 1.35 about 480, 1100)
-  const T0 = [264, 1100 - (254 + 26 * lift) * 1.35], T1 = [178, 446];
-  const mid = [212, 600];
-  const tLen = 420;
-  const bead = thread >= 1 ? ((f - t5 - 22) % 30) / 30 : -1;
-  const bq = (v: number) => {
-    const a = (1 - v) * (1 - v), bb = 2 * (1 - v) * v, c = v * v;
-    return [a * T0[0] + bb * mid[0] + c * T1[0], a * T0[1] + bb * mid[1] + c * T1[1]];
-  };
+  const LIFT = 62;   // tab rise in desk units (x1.35 = 84 px on screen)
+  // tab end: screen x 300 on the lifted tab's top edge, so the thread runs clear of the JAN page's right edge (x 230)
+  const T0 = [300, 1100 - (254 + LIFT * lift) * 1.35];
+  // stub end: the strip's right torn corner, (80, -2) from the pin (150, 450), riding the stub's swing
+  const sa = (13 * tug * Math.PI) / 180;
+  const T1 = [150 + 80 * Math.cos(sa) + 2 * Math.sin(sa), 450 + 80 * Math.sin(sa) - 2 * Math.cos(sa)];
+  // slack: the control point sags out to the right; taut: the midpoint of the chord, plus the twang across it
+  const chord = [(T0[0] + T1[0]) / 2, (T0[1] + T1[1]) / 2];
+  const mid = [chord[0] + (1 - taut) * 120 + twang, chord[1] + (1 - taut) * 70];
+  const threadD = `M${T0[0]} ${T0[1]} Q ${mid[0]} ${mid[1]} ${T1[0]} ${T1[1]}`;
   return (
     <SVG>
       <Push k={1 + 0.04 * f / p.dur} cy={1000}>
@@ -546,11 +559,12 @@ const S2: React.FC<SceneProps> = ({p}) => {
         ))}
         <AKFrame x={860} y={456} w={150} />
         {/* the calendar stub: JAN page, a torn strip of December under the pins; it swings when the thread pulls */}
-        <g transform={`rotate(${9 * tug} 150 450)`}>
+        <g transform={`rotate(${13 * tug} 150 450)`}>
           <HeldProp f={f} px={150} py={450} w={170} h={190} seed={4} kind="hang" sheen={0}>
             <g transform="translate(150 456)">
               <g data-hidden="ok"><CalPage month="JAN" /></g>
-              <path d="M-80,-24 L80,-24 L80,-8 L66,0 L50,-10 L34,2 L18,-11 L2,0 L-14,-12 L-30,1 L-46,-11 L-62,-1 L-80,-10 Z" fill={C.bond} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              <path d="M-80,-24 L80,-24 L80,-8 L66,0 L50,-10 L34,2 L18,-11 L2,0 L-14,-12 L-30,1 L-46,-11 L-62,-1 L-80,-10 Z" fill={strip > 0.5 ? C.band : C.bond} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              {strip > 0 && strip < 1 && <circle cx={80} cy={-8} r={20 + 50 * strip} fill="none" stroke={C.band} strokeWidth={6} opacity={1 - strip} />}
               <circle cx={-60} cy={-4} r={7} fill={C.steel} stroke={INK} strokeWidth={3} />
               <circle cx={60} cy={-4} r={7} fill={C.steel} stroke={INK} strokeWidth={3} />
             </g>
@@ -576,8 +590,13 @@ const S2: React.FC<SceneProps> = ({p}) => {
           <text x={390} y={948} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={54} fill={INK}>AO 360</text>
           {[0, 1, 2].map((i) => <rect key={i} x={190} y={1000 + i * 30} width={400 - (i % 2) * 90} height={10} rx={5} fill={INK} opacity={0.2} />)}
           {/* the tabs */}
-          <g transform={`translate(190 ${846 - 26 * lift}) rotate(${-6 * lift} 125 38)`}>
-            <rect x={0} y={0} width={250} height={40} rx={6} fill={C.band} stroke={INK} strokeWidth={4} />
+          <g transform={`translate(190 ${846 - LIFT * lift}) rotate(${-6 * lift} 125 38)`}>
+            {/* snap ticks off the tab's top edge, in the tab's own frame so they hug it */}
+            {pop >= 0 && [30, 80, 125, 170, 220].map((x, i) => (
+              <line key={i} x1={x + (x - 125) * 0.12 * pop} y1={-10 - 16 * pop} x2={x + (x - 125) * 0.2 * pop} y2={-26 - 16 * pop} stroke={INK} strokeWidth={5} strokeLinecap="round" opacity={1 - pop} />
+            ))}
+            {/* the lifted tab grows 38 of its 62 units so its box stays 12 px clear of the AO 360 title (label_footprint) */}
+            <rect x={0} y={0} width={250} height={40 + 38 * Math.min(1, lift)} rx={6} fill={C.band} stroke={INK} strokeWidth={4} />
             <text x={125} y={27} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill={INK}>REGULATORY REDUCTION</text>
           </g>
           <g transform="translate(446 846)">
@@ -586,9 +605,11 @@ const S2: React.FC<SceneProps> = ({p}) => {
           </g>
           {/* the name card standing up on the cover */}
           <g transform={`translate(390 1130) scale(1 ${card})`}>
-            <rect x={-150} y={-58} width={300} height={58} fill={C.umber} opacity={0.3} transform="translate(6 6)" />
-            <rect x={-150} y={-58} width={300} height={58} fill={C.bond} stroke={INK} strokeWidth={4} />
-            <text x={0} y={-20} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK}>Gov. Mike Dunleavy</text>
+            {/* 33 glyphs x 20 px x 0.602 em = 397 px of type, plus 2 x 21 px padding = 439, inside the 480 px cover.
+                "then-Gov." dates the title against the VO's "Former Governor" with no year (the signing year would have to be spoken too) */}
+            <rect x={-220} y={-58} width={440} height={58} fill={C.umber} opacity={0.3} transform="translate(6 6)" />
+            <rect x={-220} y={-58} width={440} height={58} fill={C.bond} stroke={INK} strokeWidth={4} />
+            <text x={0} y={-21} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={INK}>Signed by then-Gov. Mike Dunleavy</text>
           </g>
         </g>
         {/* the tray, and Dotty: ducks in it at the thud, climbs over its front wall and walks to the stack */}
@@ -606,10 +627,14 @@ const S2: React.FC<SceneProps> = ({p}) => {
         {f >= 8 && f < 18 && [0, 1, 2, 3, 4].map((i) => <line key={i} x1={150 + i * 120} y1={860 - 20 * (f - 8)} x2={150 + i * 120} y2={830 - 20 * (f - 8)} stroke={INK} strokeWidth={5} strokeLinecap="round" opacity={1 - (f - 8) / 10} />)}
         </g>
         {/* the ink thread to the stub */}
+        {/* a bond casing under the ink so it reads across the dark cabinets; pathLength 1 normalises the draw-on */}
         {thread > 0 && (
-          <path d={`M${T0[0]} ${T0[1]} Q ${mid[0]} ${mid[1]} ${T1[0]} ${T1[1]}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeDasharray={`${tLen}`} strokeDashoffset={tLen * (1 - thread)} />
+          <g>
+            <path d={threadD} fill="none" stroke={C.bond} strokeWidth={13} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - thread} />
+            <path d={threadD} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - thread} />
+            {charge > 0 && <path d={threadD} fill="none" stroke={C.band} strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - charge} />}
+          </g>
         )}
-        {bead >= 0 && [0, 0.5].map((o) => { const q = bq((bead + o) % 1); return <circle key={o} cx={q[0]} cy={q[1]} r={9} fill={C.band} stroke={INK} strokeWidth={3} />; })}
       </Push>
       <Plate text="regulatory requirements" sub="by December 31st" x={540} y={1270} size={30} p={ease(f, t5 + 6, 12)} />
     </SVG>
@@ -661,9 +686,19 @@ const S3: React.FC<SceneProps> = ({p}) => {
           </HeldProp>
           {[0, 1, 2, 3].map((k) => { const s = steam(k); return <circle key={k} cx={s.x} cy={s.y} r={s.r} fill="#FFFFFF" opacity={s.o} />; })}
           {/* the desk */}
-          <path d="M-80,800 L1160,800 L1160,1330 L-80,1330 Z" fill={C.desk} />
+          {/* the desk plane runs down to y 1650 (the drawer front below it is 270 px, 14% of frame: j1 r1) */}
+          <path data-band="ok" d="M-80,800 L1160,800 L1160,1720 L-80,1720 Z" fill={C.desk} />
           <rect x={-80} y={800} width={W + 160} height={10} fill={C.umber} opacity={0.3} />
-          {[0, 1, 2].map((i) => <line key={i} x1={-80} x2={1160} y1={900 + i * 140} y2={905 + i * 140} stroke={C.deskD} strokeWidth={3} opacity={0.35} />)}
+          {[0, 1, 2, 3, 4, 5].map((i) => <line data-band="ok" key={i} x1={-80} x2={1160} y1={900 + i * 140} y2={905 + i * 140} stroke={C.deskD} strokeWidth={3} opacity={0.35} />)}
+          {/* near desk: three reviewed sheets settle out of the storm and rest under the caption, the blotter edge behind */}
+          <g data-band="ok">
+            <rect data-band="ok" x={560} y={1430} width={560} height={200} rx={8} fill="#6F7767" stroke={INK} strokeWidth={5} />
+            <rect data-band="ok" x={572} y={1440} width={548} height={14} fill="#FFFFFF" opacity={0.1} />
+            {[[240, 1520, -14, 40], [700, 1560, 9, 58], [930, 1500, -6, 76]].map(([x, y, r, t0], i) => {
+              const s = ease(f, t0, 22);
+              return s > 0 ? <Paper key={i} x={x + (1 - s) * 60} y={y - (1 - s) * 260} r={r + (1 - s) * 50} s={1.15} o={s} /> : null;
+            })}
+          </g>
           <g transform="translate(0 -70)">
           {/* the reviewed tower: it reaches up to the counter */}
           <HeldProp f={f} px={560} py={1170} w={280} h={440} seed={5} kind="rest" sheen={0}>
@@ -673,14 +708,17 @@ const S3: React.FC<SceneProps> = ({p}) => {
           {leftH > 2 && <HeldProp f={f} px={880} py={1200} w={240} h={H179} seed={7} kind="rest" sheen={0}><Pile x={880} y={1200} w={220} h={leftH} /></HeldProp>}
           {/* Dotty in her IN tray, buried by the 346 */}
           <g transform={`translate(0 ${6 * thump})`}>
-            <DottyFig f={f} x={230} y={1190 - 150 * (1 - buried) + 40 * buried} scale={0.5} cues={[0, t7, t8]} seed={2} mood={f > t8 ? 'wobble' : 'curious'} look={f < t7 ? 0.8 : f < t8 ? 0.9 : 0.3} id="s3dt" shadow={false} />
+            {/* the b8 hold (held_plan r2 S3 18.65 s 5.8%): once the 346 settle she works her head up out of the heap
+                (t8+36 to t8+48) and looks left and right across the two stacks, a face acting the net gain */}
+            <DottyFig f={f} x={230} y={1190 - 150 * (1 - buried) + 40 * buried - 80 * easeIO(f, t8 + 36, 12)} scale={0.5} cues={[0, t7, t8, t8 + 36]} seed={2} mood={f > t8 ? 'wobble' : 'curious'} look={f < t7 ? 0.8 : f < t8 ? 0.9 : f < t8 + 36 ? 0.3 : 0.3 + 0.6 * Math.sin((f - t8 - 36) / 6)} id="s3dt" shadow={false} />
             <Pile x={230} y={1214} w={250} h={rightH} band={band} bandH={HNET} />
             {landed > 0.6 && <path d="M120,1100 L96,1060 L130,1082 Z" fill="#EFDDA6" stroke={INK} strokeWidth={4} strokeLinejoin="round" opacity={clamp01((landed - 0.6) * 5)} />}
             <rect x={90} y={1200} width={280} height={60} rx={8} fill="#8A6A48" stroke={INK} strokeWidth={5} />
             <rect x={96} y={1206} width={268} height={10} fill="#FFFFFF" opacity={0.18} />
           </g>
           {/* the net line: the 179 stack's top carried across to the 346 stack */}
-          {band > 0.05 && <line x1={360} x2={760} y1={1214 - H179} y2={1200 - H179} stroke={C.brassD} strokeWidth={4} strokeDasharray="14 10" opacity={band} />}
+          {/* it draws on left to right across 18.5 to 18.8 s, the b8 hold (held_beat r1 S3 18.65s 5.8%) */}
+          {band > 0.05 && (() => { const d = easeIO(f, t8 + 31, 16); return <line x1={360} x2={360 + 400 * d} y1={1214 - H179} y2={1214 - H179 - 14 * d} stroke={C.brassD} strokeWidth={4} strokeDasharray="14 10" opacity={band} />; })()}
           {/* 179 leave single file to the thin stack and off the right edge */}
           {Array.from({length: 10}, (_, k) => {
             const t = leaveK(k);
@@ -698,21 +736,23 @@ const S3: React.FC<SceneProps> = ({p}) => {
           </g>
         </Push>
       </g>
-      {/* the storm: reviewed sheets spray out of the tower across the room, two drifting past the lens */}
+      {/* the storm: reviewed sheets spray out of the tower to the RIGHT and down onto the near desk, never over Dotty
+       *  (she watches from the left, x 130 to 340: editor r1 and j1 14.4s), two drifting past the lens */}
       {f < t7 + 40 && Array.from({length: 22}, (_, i) => {
-        const a = -Math.PI * (0.1 + 0.8 * hash(i)), sp = 0.6 + 0.8 * hash(i + 9);
+        const a = -Math.PI * (0.03 + 0.42 * hash(i)), sp = 0.6 + 0.8 * hash(i + 9);
         const t = clamp01(storm * sp);
-        const x = 560 + Math.cos(a) * 640 * t + 40 * Math.sin(f / 9 + i);
-        const y = 760 + Math.sin(a) * 420 * t + 520 * t * t;
+        const x = 600 + Math.cos(a) * 560 * t + 30 * Math.sin(f / 9 + i);
+        const y = 760 + Math.sin(a) * 460 * t + 480 * t * t;
         return <Paper key={i} x={x} y={y} r={420 * hash(i + 3) * t + 20 * Math.sin(f / 7 + i)} s={0.75 + 0.5 * hash(i + 5)} o={1 - clamp01((f - t7) / 40)} />;
       })}
       {[0, 1].map((i) => {
         const t = clamp01((f - 18 - i * 34) / 50);
-        return t > 0 && t < 1 ? <Paper key={`n${i}`} x={-140 + 1360 * t} y={560 + 500 * i + 120 * Math.sin(Math.PI * t)} r={-30 + 80 * t} s={3.2} o={0.9} /> : null;
+        return t > 0 && t < 1 ? <Paper key={`n${i}`} x={-140 + 1360 * t} y={480 + 580 * i + 120 * Math.sin(Math.PI * t)} r={-30 + 80 * t} s={3.2} o={0.9} /> : null;
       })}
-      {[0, 1, 2, 3, 4].map((i) => { const t = ((f + i * 51) % 255) / 255; return <Paper key={`d${i}`} x={120 + i * 210 + 60 * Math.sin(f / 14 + i)} y={-80 + 1300 * t} r={30 * Math.sin(f / 11 + i)} s={1.1} o={0.95} />; })}
+      {/* ambient drift: the columns skip Dotty's x 100 to 400 so nothing falls across her face */}
+      {[0, 1, 2, 3, 4].map((i) => { const t = ((f + i * 51) % 255) / 255; return <Paper key={`d${i}`} x={[30, 470, 650, 830, 1010][i] + 40 * Math.sin(f / 14 + i)} y={-80 + 1300 * t} r={30 * Math.sin(f / 11 + i)} s={1.1} o={0.95} />; })}
       {band > 0.5 && <rect x={105 + ((f - t8) * 9) % 250} y={1214 - 70 - H346} width={40} height={HNET} fill="#FFFFFF" opacity={0.45} />}
-      <DeskFront y={1330} f={f} tone={C.deskD} holderX={780} />
+      <DeskFront y={1650} f={f} tone={C.deskD} holderX={780} />
       <Plate text="94,444 reviewed" sub={TALLY} y={1240} size={32} serif p={ease(f, 6, 10) * (1 - ease(f, t7 - 8, 8))} />
       <Plate text="179 eliminated" sub={TALLY} y={1245} size={32} serif p={ease(f, t7 + 4, 10) * (1 - ease(f, t8 - 8, 8))} /> {/* plate-overlap-ok */}
       <Plate text="346 added · net gain of 167" sub={TALLY} y={1250} size={30} serif p={ease(f, t8 + 4, 10)} /> {/* plate-overlap-ok */}
@@ -728,21 +768,43 @@ const S4: React.FC<SceneProps> = ({p}) => {
   const k = Math.cos(Math.PI * flip);
   const glow = ease(f, 24, 14);
   const shimmer = 0.85 + 0.15 * Math.sin(f / 5);
-  const pull = easeIO(f, t10 - 6, 22);
+  // b9 to b10 is a hard CUT on t10 (no dissolve: a dissolve between two framings shows two Dottys)
+  const pull = f >= t10 ? 1 : 0;
   const pushA = 1 + 0.05 * clamp01(f / Math.max(1, t10));
-  // the overhead page maps onto the top face of the stack in the three-quarter room
+  // the overhead page sits high (S4_UP) so Dotty and the 346 heap fit between it and the caption band;
+  // after the cut the same page is the top face of the stack in the three-quarter room
+  const S4_UP = 320;
   const sx = 1 - 0.54 * pull, sy = 1 - 0.68 * pull, skew = -12 * pull;
-  const cx = 540 + 150 * pull, cy = 885 + 110 * pull;
+  const cx = 540 + 150 * pull, cy = 885 - S4_UP * (1 - pull) + 110 * pull;
   const arrow = clamp01((f - t10 - 10) / 26);
   const hit = ease(f, t10 + 36, 8);
   const burst = ease(f, t10, 10);
   const tabJump = hit > 0 ? Math.exp(-(f - t10 - 36) / 6) * Math.sin((f - t10 - 36) * 1.3) : 0;
   const room = pull;
-  // arrow: off the glowing line, a straight dart past the counter's right side, one hard turn, a dive into the tab
-  const P = [[880, 1004], [1000, 470], [797, 822]];
-  const l1 = Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]), l2 = Math.hypot(P[2][0] - P[1][0], P[2][1] - P[1][1]);
-  const dash = (l1 + l2) * (1 - arrow);
+  // overhead: Dotty rises out of the 346 heap, points at the line, and sheets rush in from the right to bury her by b9's end
+  const rise = easeIO(f, 6, 18);
+  const sink = easeIO(f, t10 - 30, 20);
+  const heapY = 1240;
+  // arrow: tail on the AI line's end, one smooth arc out right and up, head on the PERMITTING REFORM tab's halo
+  // (right of the tab, 30+ px clear of its type); never over the wall, never across Dotty (x 110 to 410)
+  const A0 = [892, 1004], A1 = [1012, 958], A2 = [942, 872];
+  const AP = Array.from({length: 25}, (_, i) => {
+    const u = i / 24;
+    return [(1 - u) * (1 - u) * A0[0] + 2 * u * (1 - u) * A1[0] + u * u * A2[0], (1 - u) * (1 - u) * A0[1] + 2 * u * (1 - u) * A1[1] + u * u * A2[1]];
+  });
+  const segL = AP.slice(1).map((q, i) => Math.hypot(q[0] - AP[i][0], q[1] - AP[i][1]));
+  const arcL = segL.reduce((a, v) => a + v, 0);
+  const arcAt = (L: number) => {
+    let i = 0;
+    while (i < segL.length - 1 && L > segL[i]) { L -= segL[i]; i++; }
+    const u = Math.min(1, L / segL[i]);
+    return [AP[i][0] + (AP[i + 1][0] - AP[i][0]) * u, AP[i][1] + (AP[i + 1][1] - AP[i][1]) * u];
+  };
+  const arcD = 'M' + AP.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L');
+  const dash = arcL * (1 - arrow);
   const head = arrow >= 1 ? 1 : 0;
+  const hAng = Math.atan2(A2[1] - A1[1], A2[0] - A1[0]);
+  const hPt = (a: number) => [A2[0] - 30 * Math.cos(hAng + a), A2[1] - 30 * Math.sin(hAng + a)];
   return (
     <SVG>
       {/* the room the camera pulls back into */}
@@ -756,19 +818,21 @@ const S4: React.FC<SceneProps> = ({p}) => {
         <AKFrame x={40} y={190} w={160} />
         {Array.from({length: 10}, (_, i) => <rect key={i} x={i * 118 - 80} y={560} width={114} height={180} fill={i % 2 ? C.cab : C.cabD} stroke={INK} strokeWidth={4} />)}
         <Counter cx={540} y={452} w={380} value={167} f={f} id="s4ct" />
-        <rect data-band="ok" x={-80} y={740} width={W + 160} height={800} fill={C.desk} />
+        <rect data-band="ok" x={-80} y={740} width={W + 160} height={1000} fill={C.desk} />
         <rect x={-80} y={740} width={W + 160} height={10} fill={C.umber} opacity={0.3} />
+        {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-80} x2={1160} y1={1310 + i * 80} y2={1316 + i * 80} stroke={C.deskD} strokeWidth={3} opacity={0.35} />)}
         {/* the AO 360 stack's body under the page */}
         <path d="M455,1128 L869,1128 L869,1180 L455,1180 Z" fill={C.bond} stroke={INK} strokeWidth={4} />
         {[0, 1, 2, 3, 4, 5].map((i) => <line key={i} x1={457} x2={867} y1={1136 + i * 8} y2={1140 + i * 8} stroke={INK} strokeWidth={1.4} opacity={0.28} />)}
         <ContactShadow cx={700} cy={1190} rx={260} ry={20} opacity={0.36} blur={9} />
-        <DeskFront y={1500} f={f} tone={C.deskD} holderX={700} />
+        {/* the drawer front stays under 15 percent of frame height (1920 - 1650 = 270 px, 14.1 percent), on S3's desk line */}
+        <DeskFront y={1650} f={f} tone={C.deskD} holderX={700} />
       </g>
       {/* overhead desk (fades as the room arrives) */}
       <g opacity={1 - room}>
         <rect x={0} y={0} width={W} height={H} fill={C.desk} />
         {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M0 ${200 + i * 260} Q540 ${170 + i * 260 + 30 * Math.sin(i)} 1080 ${210 + i * 260}`} stroke={C.deskD} strokeWidth={3} fill="none" opacity={0.3} />)}
-        <g transform={`translate(540 250) scale(${pushA}) translate(-540 -250)`}>
+        <g transform={`translate(0 ${-S4_UP}) translate(540 250) scale(${pushA}) translate(-540 -250)`}>
           <rect x={120} y={70} width={840} height={360} fill="#EDE7D8" stroke={INK} strokeWidth={5} />
           <rect x={136} y={86} width={808} height={30} fill="#FFFFFF" opacity={0.3} />
           <rect x={470} y={410} width={140} height={18} rx={4} fill={C.steel} stroke={INK} strokeWidth={3} />
@@ -779,7 +843,19 @@ const S4: React.FC<SceneProps> = ({p}) => {
           <rect x={-300} y={-16} width={46} height={32} rx={6} fill="#D88A8A" stroke={INK} strokeWidth={4} />
         </g>
         <ContactShadow cx={330} cy={1672} rx={260} ry={14} opacity={0.3} blur={8} />
-        <DottyFig f={f} x={930 - 2.4 * Math.min(f, t10)} y={1990 - 60 * ease(f, 24, 14) - 1.2 * Math.min(f, t10)} scale={0.78} cues={[0, 24, t10 - 20]} seed={11} mood={glow > 0.5 ? 'beam' : 'curious'} look={-0.6} armL={40 * glow} id="s4top" shadow={false} />
+        {/* Dotty in the 346 heap under page four: she rises out of it, points up at the line, and is buried again */}
+        <defs><clipPath id="s4heap"><rect x={0} y={0} width={W} height={heapY} /></clipPath></defs>
+        <g clipPath="url(#s4heap)">
+          <DottyFig f={f} x={250} y={1304 + 300 * (1 - rise) + 300 * sink} scale={0.56} cues={[0, 24, t10 - 30]} seed={11} mood={sink > 0.2 ? 'wobble' : glow > 0.5 ? 'beam' : 'curious'} look={0.5} armR={40 * glow * (1 - sink)} id="s4top" shadow={false} />
+        </g>
+        {/* the heap sits in front of her below the AI row (sheet tops y >= 1225) and to her sides, so no row label is cut */}
+        {[[-96, 1262, -18], [-30, 1276, 9], [40, 1270, -6], [104, 1262, 22], [-136, 1226, 31], [138, 1224, -27], [0, 1282, 4]].map(([dx, yy, r], i) => <Paper key={`h${i}`} x={250 + dx} y={yy} r={r} s={0.95} />)}
+        {Array.from({length: 8}, (_, i) => {
+          const t = clamp01((f - (t10 - 32) - i * 2) / 16);
+          if (t <= 0) return null;
+          const fx = 250 + (i - 3.5) * 24, fy = 1238 + 8 * (i % 3);
+          return <Paper key={`r${i}`} x={1160 + (fx - 1160) * t} y={1060 + (fy - 1060) * t - 120 * Math.sin(Math.PI * t)} r={-40 * (1 - t) + (i - 3.5) * 9} s={0.95} flip={-1} />;
+        })}
       </g>
       {/* page four, then the same page as the top of the stack */}
       <g transform={`translate(${cx} ${cy}) skewX(${skew}) scale(${sx * pushA} ${sy * pushA}) translate(-540 -885)`}>
@@ -794,8 +870,8 @@ const S4: React.FC<SceneProps> = ({p}) => {
           const wave = 0.5 + 0.5 * Math.cos(Math.PI * 2 * ((f / 40) - i / 8));
           return <rect key={i} x={140} y={yy} width={780 - (i % 3) * 110 - (i === 3 ? 260 : 0)} height={14} rx={7} fill={INK} opacity={(0.12 + 0.3 * wave) * (1 - 0.5 * room)} />;
         })}
-        <rect x={126} y={890} width={830} height={62} rx={8} fill={C.violet} opacity={glow * (0.22 + 0.2 * (0.5 + 0.5 * Math.sin(f / 4)))} />
-        {glow > 0 && <rect x={126 + 700 * (((f - 24) % 36) / 36)} y={886} width={130} height={70} rx={10} fill={C.violetL} opacity={0.45 * glow} />}
+        {/* one highlight layer: a single left-to-right wipe that leaves one uniform fill */}
+        {glow > 0 && <rect x={126} y={890} width={830 * easeIO(f, 24, 34)} height={62} rx={8} fill={C.violet} opacity={0.32} />}
         <text x={140} y={932} fontFamily={MONO} fontWeight={800} fontSize={25.5} fill={glow > 0.5 ? C.violetD : INK}>{LINE4.replace(/"/g, '')}</text>
         {/* page three turning over page four on its long edge */}
         {flip < 1 && (
@@ -819,49 +895,64 @@ const S4: React.FC<SceneProps> = ({p}) => {
         </g>
       </g>
       {/* Dotty bursts up out of the pile as the arrow lands */}
-      <g opacity={room}><Pile x={250} y={1250} w={290} h={H346} /></g>
+      {/* the 346 pile, worn with S3's brass net band so it reads as the added stack (never the 179) */}
+      <g opacity={room}><Pile x={250} y={1250} w={290} h={H346} band={1} bandH={HNET} /></g>
       {f >= t10 - 2 && (
         <g>
           <defs><clipPath id="s4above"><rect x={0} y={0} width={W} height={1250 - H346 + 4} /></clipPath></defs>
           <g clipPath="url(#s4above)">
-            <DottyFig f={f} x={250 + 3 * Math.max(0, f - t10 - 18)} y={1250 - H346 + 250 * (1 - burst)} scale={0.5} cues={[t10, t10 + 36]} seed={4} mood="beam" look={0.9} armL={burst * (50 + 35 * Math.sin(f / 3.5))} armR={burst * (50 + 35 * Math.sin(f / 3.5 + 2))} lean={burst * 6 * Math.sin(f / 7)} id="s4dt" shadow={false} />
+            <DottyFig f={f} x={250 + 6 * Math.sin(Math.max(0, f - t10 - 18) / 11)} y={1250 - H346 + 250 * (1 - burst)} scale={0.5} cues={[t10, t10 + 36]} seed={4} mood="beam" look={0.9} armL={burst * (50 + 35 * Math.sin(f / 3.5))} armR={burst * (50 + 35 * Math.sin(f / 3.5 + 2))} lean={burst * 6 * Math.sin(f / 7)} id="s4dt" shadow={false} />
           </g>
           {burst < 1.01 && Array.from({length: 7}, (_, i) => {
-            const t = clamp01((f - t10 - i * 2) / 52);
+            // the heap she bursts from: sheets pop up and fall straight back onto the 346 pile (nothing flies off it)
+            const t = clamp01((f - t10 - i * 1.5) / 24);
             if (t <= 0 || t >= 1) return null;
-            return <Paper key={i} x={250 + (i - 3) * 110 * t + 20 * (i - 3)} y={1030 - 420 * t + 520 * t * t} r={(i - 3) * 90 * t} s={0.85} />;
+            return <Paper key={i} x={250 + (i - 3) * 36} y={1020 - 200 * Math.sin(Math.PI * t)} r={(i - 3) * 40 * Math.sin(Math.PI * t)} s={0.8} />;
           })}
         </g>
       )}
       {arrow > 0 && (
         <g>
-          <path d={`M${P[0][0]} ${P[0][1]} L${P[1][0]} ${P[1][1]} L${P[2][0]} ${P[2][1]}`} fill="none" stroke={C.violetL} strokeWidth={16} strokeLinejoin="miter" strokeLinecap="round" opacity={0.35} strokeDasharray={`${l1 + l2}`} strokeDashoffset={dash} />
-          <path d={`M${P[0][0]} ${P[0][1]} L${P[1][0]} ${P[1][1]} L${P[2][0]} ${P[2][1]}`} fill="none" stroke={C.violet} strokeWidth={8} strokeLinejoin="miter" strokeLinecap="round" strokeDasharray={`${l1 + l2}`} strokeDashoffset={dash} />
-          {head > 0 && [0, 1].map((j) => { const u = ((f - t10 - 36 + j * 14) % 28) / 28; const L = (l1 + l2) * u; const q = L < l1 ? [P[0][0] + (P[1][0] - P[0][0]) * L / l1, P[0][1] + (P[1][1] - P[0][1]) * L / l1] : [P[1][0] + (P[2][0] - P[1][0]) * (L - l1) / l2, P[1][1] + (P[2][1] - P[1][1]) * (L - l1) / l2]; return <circle key={j} cx={q[0]} cy={q[1]} r={15} fill={C.violetL} stroke={C.violet} strokeWidth={4} />; })}
-          {head > 0 && <path d={`M${P[2][0] - 18} ${P[2][1] - 30} L${P[2][0]} ${P[2][1] + 4} L${P[2][0] + 20} ${P[2][1] - 28}`} fill="none" stroke={C.violet} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
+          <path d={arcD} fill="none" stroke={C.violetL} strokeWidth={16} strokeLinejoin="round" strokeLinecap="round" opacity={0.35} strokeDasharray={`${arcL}`} strokeDashoffset={dash} />
+          <path d={arcD} fill="none" stroke={C.violet} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={`${arcL}`} strokeDashoffset={dash} />
+          {head > 0 && [0, 1].map((j) => { const u = ((f - t10 - 36 + j * 14) % 28) / 28; const q = arcAt(arcL * u); return <circle key={j} cx={q[0]} cy={q[1]} r={12} fill={C.violetL} stroke={C.violet} strokeWidth={4} />; })}
+          {head > 0 && <path d={`M${hPt(0.5)[0]} ${hPt(0.5)[1]} L${A2[0]} ${A2[1]} L${hPt(-0.5)[0]} ${hPt(-0.5)[1]}`} fill="none" stroke={C.violet} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
         </g>
       )}
-      <Plate text="AO 360, page 4" y={1250} size={30} p={ease(f, 30, 10) * (1 - ease(f, t10 - 10, 8))} />
-      <Plate text="AI line covers permitting info only" x={690} y={1235} size={26} p={ease(f, t10 + 14, 10)} violet /> {/* plate-overlap-ok */}
+      <Plate text="AO 360, page 4" y={930} size={30} p={ease(f, 30, 10) * (1 - ease(f, t10 - 10, 8))} />
+      {/* two rows to fit the pinned box x 500 to 1000, y 1180 to 1290: row 1 14 ch at 30 px = 253 + 20 + 56 = 329 px,
+          row 2 20 ch at 23 px = 277 + 29 + 56 = 362 px wide, so x 569 to 931; height 46 + 39 + 14 = 99, y 1186 to 1284 */}
+      <Plate text="AI line covers" sub="permitting info only" claim="c-06" x={750} y={1235} size={30} p={ease(f, t10 + 14, 10)} violet /> {/* plate-overlap-ok */}
     </SVG>
   );
 };
 
 // ================================================================== S5 too wide for the window (b11)
-// Locked camera on the digit window. Dotty (scale 2, 964 px long on her side) is three times the window's width.
+// Locked close-up on the digit window (static camera). Dotty slides in on her side, edge first, like a card into a slot,
+// and jams her head edge against the bezel at the window's right edge. Her width (280 x 2.4 = 672 px, vertical on her side)
+// is three times the window's height (ch = 224 px), so she overhangs the counter top and bottom and can't go in.
+// Three shoves at f 9, 24 and 38, each a squash against the bezel, then she gives up (f 46 on).
+const S5_CX = 370, S5_CY0 = 640, S5_CW = 640;          // counter: x 50..690, y 640..960, window y 688..912, right edge x 642
+const S5_CY = S5_CY0 + S5_CW * 0.25;                    // window centre line, y 800; her 672 px span is y 464..1136
+const S5_HX = 700;                                      // her head edge at rest, on the bezel right of the window (x 642)
+const S5_S = 2.4, S5_LEN = 482 * 2.4;                   // sheet top sits 482 units above her feet
 const S5: React.FC<SceneProps> = ({p}) => {
   const {f} = p;
-  const arrive = interpolate(f, [0, 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
-  const sq = f < 8 ? 0 : Math.max(0.35, 1 - (f - 8) / 20);
-  const slip = f < 8 ? 0 : 24 * clamp01((f - 8) / 28);
-  const wob = f >= 8 && f < 36 ? 2.2 * Math.sin((f - 8) * 0.55) * Math.exp(-(f - 8) / 14) : 0;
-  const peel = clamp01((f - 34) / 26);
-  const pe = peel * peel;
-  const shiver = f >= 8 ? Math.exp(-(f - 8) / 7) : 0;
-  const fx = 1022 + 1150 * (1 - arrive);
-  const ang = -90 + wob + 64 * Easing.in(Easing.quad)(peel);
-  const fy = 720 + slip + 1250 * pe;
-  const speed = f < 8 ? arrive : 0;
+  const arrive = interpolate(f, [0, 9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
+  const hits: [number, number][] = [[9, 1], [24, 0.75], [38, 0.6]];
+  const k = hits.reduce((m, [t, a]) => Math.max(m, f >= t ? a * Math.exp(-(f - t) / 6) : 0), 0);
+  // wind-up before shoves two and three: ease back 34 px, then slam
+  const back = hits.slice(1).reduce((m, [t]) => {
+    const u = (f - (t - 9)) / 9;
+    return u >= 0 && u < 1 ? Math.max(m, 34 * (u < 0.7 ? Math.sin((u / 0.7) * Math.PI / 2) : 1 - (u - 0.7) / 0.3)) : m;
+  }, 0);
+  const quit = easeIO(f, 46, 14);
+  const hx = S5_HX + 560 * (1 - arrive) + back + 70 * quit;
+  const droop = 7 * quit;
+  const drop = 34 * quit;
+  const shiver = k;
+  const speed = f < 9 ? arrive : 0;
+  const mood = f < 9 ? 'beam' : quit > 0.15 ? 'wobble' : 'cross';
   return (
     <SVG>
       {/* rose wall, the tube, the map frame's corner */}
@@ -882,16 +973,24 @@ const S5: React.FC<SceneProps> = ({p}) => {
         </g>
       ))}
       <rect x={0} y={420} width={W} height={20} fill={C.umber} opacity={0.4} />
-      <Counter cx={540} y={600} w={420} value={167} f={f} id="s5ct" shiver={shiver} hiddenOk />
+      <Counter cx={S5_CX} y={S5_CY0} w={S5_CW} value={167} f={f} id="s5ct" shiver={shiver} />
       {/* speed streaks behind her on the way in */}
-      {speed > 0.05 && [0, 1, 2, 3, 4].map((i) => <line key={i} x1={fx + 40} x2={fx + 40 + 380 * speed} y1={520 + i * 90} y2={520 + i * 90} stroke={INK} strokeWidth={6} strokeLinecap="round" opacity={0.35 * speed} />)}
-      {/* her pressed shadow on the bezel */}
-      {f >= 8 && peel < 0.6 && <ellipse cx={540} cy={760 + slip} rx={500} ry={300} fill={C.umber} opacity={0.22 * (1 - peel * 1.6)} />}
-      <g data-overlap="ok" data-hidden="ok" transform={`translate(${fx} ${fy}) rotate(${ang}) scale(${1 - 0.1 * peel})`}>
-        <DottyFig f={f} x={0} y={0} scale={2} cues={[0, 8, 34]} seed={6} mood={f < 8 ? 'beam' : peel > 0.2 ? 'wobble' : 'cross'} sq={sq} look={-0.7} id="s5dt" shadow={false} />
+      {speed > 0.05 && [0, 1, 2, 3, 4].map((i) => <line key={i} x1={hx + 420} x2={hx + 420 + 360 * speed} y1={S5_CY - 280 + i * 140} y2={S5_CY - 280 + i * 140} stroke={INK} strokeWidth={6} strokeLinecap="round" opacity={0.35 * speed} />)}
+      {/* her pressed shadow on the bezel, along the window's right edge */}
+      {k > 0.03 && <ellipse cx={hx - 14} cy={S5_CY} rx={30 + 20 * k} ry={170} fill={C.umber} opacity={0.34 * k} />}
+      {/* squashed against the bezel about her head edge: flattened in x, bulged in y */}
+      <g data-overlap="ok" transform={`translate(${hx} ${S5_CY + drop}) rotate(${droop}) scale(${1 - 0.2 * k} ${1 + 0.06 * k})`}>
+        <g transform={`translate(${S5_LEN * (1 - 0.05 * k)} 0) rotate(-90)`}>
+          {/* scene-local DottyFig: on her side the feet are the pivot and sit 1157 px off frame, so her stock sway and
+              the idle skew would swing the visible head end 60 to 120 px. lean cancels the sway, gain 0.3 keeps the act */}
+          <IdleFigure f={f} x={0} footY={0} h={500 * S5_S} seed={6} cues={[0, 9, 24, 38, 46]} gain={0.3} act>
+            <Dotty x={0} y={0} f={f} scale={S5_S} band={C.band} labels={ROWS} fill={0} id="s5dt" mood={mood} sq={k} look={-0.7} shadow={false}
+              lean={-(1.4 * Math.sin(f / 41) + 0.8 * Math.sin(f / 23)) - (mood === 'wobble' ? 1.4 * Math.sin(f * 0.55) : 0)} />
+          </IdleFigure>
+        </g>
       </g>
-      {/* the squeak */}
-      {f >= 8 && f < 22 && [0, 1, 2].map((i) => <path key={i} d={`M${120 - i * 14} ${640 + i * 60} q -40 ${-10 - i * 6} -60 ${20}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" opacity={1 - (f - 8) / 14} />)}
+      {/* the squeak: impact ticks where her overhang meets the bezel's top and bottom */}
+      {k > 0.12 && [-1, 1].map((s) => [0, 1, 2].map((i) => <path key={`${s}${i}`} d={`M${hx - 24 - i * 30} ${S5_CY + s * (330 + i * 8)} l ${-26 - i * 6} ${s * (30 + i * 10)}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" opacity={Math.min(1, k * 1.4)} />))}
       <Plate text="counts regulations" sub={TALLY} y={1270} size={32} p={ease(f, 6, 8)} />
     </SVG>
   );
@@ -913,19 +1012,31 @@ const S6: React.FC<SceneProps> = ({p}) => {
   const dD = 0.2 + 0.66 * walk;
   const dScale = 1.04 * scF(dD);
   const dx = 385 - 40 * walk;
-  const holder = ease(f, t14, 16);
+  // b14: the holder travels up out of the lip for 12 frames (ease-in, so it is still moving fast) and SEATS on the
+  // clunk frame t14 (sfx 34.37 s), then a short damped bounce and a rock on its left hinge; a second tip at t14+62
+  // keeps it swaying through the cut. It never lights or ticks: the slot stays empty.
+  const holder = Math.pow(clamp01((f - (t14 - 12)) / 12), 2);
+  const holderA = clamp01((f - (t14 - 12)) / 4);
+  const hs = f - t14;
+  const holderBounce = hs > 0 ? -12 * Math.exp(-hs / 5) * Math.abs(Math.sin(hs / 2.4)) : 0;
+  const holderTilt = hs < 0 ? -5 * (1 - holder)
+    : -4 * Math.exp(-hs / 9) * Math.sin(hs / 3) + (hs > 62 ? 3.5 * Math.exp(-(hs - 62) / 30) * Math.sin((hs - 62) / 4.5) + 1.5 * easeIO(f, t14 + 62, 20) : 0);
   const track = -20 * walk;
   // typing runs with the spoken quote (cue 29.66 to 33.74 s)
   const q0 = Math.round((29.66 - 27.4) * 30), q1 = Math.round((33.5 - 27.4) * 30);
   const typed = Math.round(Q13.length * clamp01((f - q0) / (q1 - q0)));
   const under = clamp01((f - q1 - 4) / 16);
   const lookT = f - t14;
-  const look = f < t13 ? 0.9 : f < t14 ? 0.15 : lookT < 20 ? 0.9 : lookT < 48 ? 0 : 0.9;
-  const mood = f < t13 ? 'read' : f < t14 ? 'curious' : lookT >= 20 && lookT < 48 ? 'read' : 'wary';
+  // b14 hold, four readable moves: peer into the slot (0-28), look down to her own blank AI box (28-58), back up to
+  // the slot (58-84), then a slow head tilt and shrug that runs through the last 0.8 s to the b15 cut.
+  const look = f < t13 ? 0.9 : f < t14 ? 0.15 : lookT < 28 ? 1 : lookT < 58 ? -0.3 : lookT < 84 ? 1 : 0.3;
+  const mood = f < t13 ? 'read' : f < t14 ? 'curious' : lookT >= 28 && lookT < 58 ? 'read' : lookT >= 84 ? 'flat' : 'wary';
+  const leanB14 = 14 * easeIO(f, t14 + 2, 16) - 20 * easeIO(f, t14 + 28, 26) + 14 * easeIO(f, t14 + 58, 16) - 14 * easeIO(f, t14 + 84, 30);
+  const shrug = easeIO(f, t14 + 88, 18);
   const dividers: {d: number; l: string}[] = [{d: 0.46, l: 'DIGITIZATION'}, {d: 0.63, l: 'AUTOMATION'}, {d: 0.8, l: 'PUBLIC ACCESS'}];
   const folders = (d0: number, d1: number, seed: number) => [0.25, 0.5, 0.75].map((u, i) => {
     const d = d0 + (d1 - d0) * u, s = scF(d);
-    const settle = f >= t14 ? 9 * Math.exp(-(f - t14 - i * 3) / 14) * Math.sin((f - t14 - i * 3) / 3) * (f - t14 - i * 3 > 0 ? 1 : 0) : 0;
+    const settle = f >= t14 ? 14 * Math.exp(-(f - t14 - i * 3) / 18) * Math.sin((f - t14 - i * 3) / 3) * (f - t14 - i * 3 > 0 ? 1 : 0) : 0;
     const lean = 5 * Math.sin(f / 19 + seed * 1.7 + i * 1.3) + settle;
     const x0 = 540 - hwF(d) * 0.05, w = hwF(d) * 0.98;
     return (
@@ -976,7 +1087,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         <ellipse cx={400 + 60 * Math.sin(f / 60)} cy={900} rx={160} ry={420} fill="#FFFFFF" opacity={0.05} />
         {/* the file: folders and the order's own dividers, far to near, Dotty in the aisle at her depth */}
         {folders(0.02, 0.44, 1)}
-        {dD < 0.46 && <DottyFig f={f} x={dx} y={yF(dD)} scale={dScale} cues={[0, t13, t14, t14 + 20, t14 + 48]} seed={8} mood={mood} look={look} walk={walk > 0.01 && walk < 0.99 ? f / 4 : 0} lean={f < t13 ? 9 * ease(f, 14, 20) : 0} id="s6dt0" />}
+        {dD < 0.46 && <DottyFig f={f} x={dx} y={yF(dD)} scale={dScale} cues={[0, t13, t14, t14 + 28, t14 + 58, t14 + 84]} seed={8} mood={mood} look={look} walk={walk > 0.01 && walk < 0.99 ? f / 4 : 0} lean={f < t13 ? 9 * ease(f, 14, 20) : 0} id="s6dt0" />}
                 {dividers.map((dv, i) => {
           const nextD = i < 2 ? dividers[i + 1].d : 0.96;
           const dottyHere = dD >= dv.d && dD < nextD;
@@ -984,7 +1095,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
             <g key={dv.l}>
               <Divider d={dv.d} l={dv.l} />
               {folders(dv.d + 0.01, nextD - 0.02, i + 2)}
-              {dottyHere && <g data-overlap="ok"><DottyFig f={f} x={dx} y={yF(dD)} scale={dScale} cues={[0, t13, t14, t14 + 20, t14 + 48]} seed={8} mood={mood} look={look} walk={walk > 0.01 && walk < 0.99 ? f / 4 : 0} lean={f < t14 ? 0 : 8 * ease(f, t14 + 4, 14) - 16 * easeIO(f, t14 + 20, 44) + 10 * easeIO(f, t14 + 66, 20)} armR={f < t14 ? 12 : 12 + 50 * easeIO(f, t14 + 20, 44)} id="s6dt" /></g>}
+              {dottyHere && <g data-overlap="ok"><DottyFig f={f} x={dx} y={yF(dD)} scale={dScale} cues={[0, t13, t14, t14 + 28, t14 + 58, t14 + 84]} seed={8} mood={mood} look={look} walk={walk > 0.01 && walk < 0.99 ? f / 4 : 0} lean={f < t14 ? 0 : leanB14} armR={f < t14 ? 12 : 12 + 50 * easeIO(f, t14 + 20, 44) - 30 * shrug} armL={12 + 44 * shrug} id="s6dt" /></g>}
             </g>
           );
         })}
@@ -993,7 +1104,6 @@ const S6: React.FC<SceneProps> = ({p}) => {
           <HeldProp f={f} px={10} py={120} w={560} h={240} seed={9} kind="rest" sheen={0}>
             <rect x={-264} y={-112} width={560} height={244} rx={8} fill={C.umber} opacity={0.3} />
             <rect x={-270} y={-120} width={560} height={244} rx={8} fill={C.bond} stroke={INK} strokeWidth={5} />
-            <text x={-262} y={-58} fontFamily={SERIF} fontWeight={900} fontSize={64} fill={INK} opacity={0.35}>&#8220;</text>
             {Q13_ROWS.map((row, i) => {
               const before = Q13_ROWS.slice(0, i).reduce((a, r) => a + r.length + 1, 0);
               const shown = row.slice(0, Math.max(0, Math.min(row.length, typed - before)));
@@ -1005,7 +1115,7 @@ const S6: React.FC<SceneProps> = ({p}) => {
         </g>
         {/* the front lip and the AI row's label holder, its slot empty */}
         <rect x={540 - hwF(1) - 30} y={yF(1) - 14} width={hwF(1) * 2 + 60} height={40} rx={8} fill="#B3A597" stroke={INK} strokeWidth={5} />
-        <g transform={`translate(700 ${yF(1) - 80 + 160 * (1 - holder)})`} opacity={holder}>
+        <g transform={`translate(700 ${yF(1) - 80 + 160 * (1 - holder) + holderBounce}) rotate(${holderTilt} -220 64)`} opacity={holderA}>
           <ContactShadow cx={0} cy={66} rx={230} ry={14} opacity={0.35} blur={8} />
           <rect x={-220} y={-64} width={440} height={128} rx={10} fill={C.enamel} stroke={INK} strokeWidth={5} />
           <rect x={-212} y={-58} width={424} height={12} fill="#B3A597" />
@@ -1025,15 +1135,15 @@ const S6: React.FC<SceneProps> = ({p}) => {
           </g>
         </g>
       </g>
-      <Plate text="Dept. of Law spokesperson Sam Curtis, via ADN" y={1260} size={26} p={ease(f, q0 - 10, 10) * (1 - ease(f, t14 - 10, 8))} />
+      <Plate text="Dept. of Law spokesperson Sam Curtis, via ADN" y={1260} size={26} p={ease(f, q0 - 10, 10) * (1 - ease(f, t14 - 22, 8))} />
     </SVG>
   );
 };
 void Q13;
 
 // ================================================================== S7 the line on its own (b15 to b18)
-// Page four fills the desk, the AO 360 cover folded back beyond its top edge. The second name card flips up and an
-// ink-black amendment flag clips onto the cover. On "order" the violet bracket draws itself off the arrow's ink and
+// Page four fills the desk, the AO 360 cover folded back beyond its top edge. An ink-black amendment flag clips onto
+// the cover with the one amendment slip under its clip. On "order" the violet bracket draws itself off the AI line and
 // the rest of the page recedes, the line alone lit. Dotty hops into the margin inside the bracket. On "alone" the
 // camera pushes past her up to the wall: S1's room drawn in S1's own coordinates, so the last frame is the open's
 // framing, the counter still on 167, its wheels starting to roll, the brass desk light crossing back to the tube.
@@ -1065,10 +1175,19 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const dY = hop > 0 ? 910 + (1170 - 910) * hop - 170 * Math.sin(Math.PI * hop) * (hop < 1 ? 1 : 0) : 910 - 30 * startle;
   const roll = f >= end - 14;
   const glow = 0.26 + 0.24 * alone + 0.06 * Math.sin(f / 5);
-  const sweep = ((f * 1.0) % 60) / 60;
-  // the bracket path: off the arrowhead at the heading, down the margin, round the line
-  const B = 'M212 972 L96 1040 L96 1182 L138 1182';
-  const bLen = 135 + 142 + 42;
+  // the highlight is ONE layer: a single wipe across the line that leaves one uniform fill (no sweep rect over it)
+  const wipe = ease(f, 0, 12);
+  // the bracket path: drawn off the AI line itself, from its lower left corner along the margin floor, up, and capped
+  const B = 'M244 1186 L62 1186 L62 1050 L96 1050';
+  const bLen = 182 + 136 + 34;
+  // page four's greeked words: deterministic word lengths, so the placeholder rows read as set type, not bars
+  const WORDS = [92, 54, 128, 70, 40, 110, 84, 62, 146, 48, 76, 100];
+  const rowWords = (wRow: number, i: number) => {
+    const out: [number, number][] = [];
+    let x = 0, k = i * 5;
+    while (x < wRow - 30) { const w = Math.min(WORDS[k % WORDS.length], wRow - x); out.push([x, w]); x += w + 16; k += 1; }
+    return out;
+  };
   return (
     <SVG>
       <defs>
@@ -1078,6 +1197,25 @@ const S7: React.FC<SceneProps> = ({p}) => {
           <rect data-band="ok" x={-400} y={-400} width={2000} height={3000} fill="#FFFFFF" />
           <rect x={80} y={1040} width={1000} height={152} rx={10} fill="#000000" />
         </mask>
+        {/* page four's light: key from the upper left falling to a warm fill, a fold crease, paper tooth, a contact shadow */}
+        <linearGradient id="s7pg" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity={0.26} />
+          <stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0} />
+          <stop offset="1" stopColor={C.umber} stopOpacity={0.2} />
+        </linearGradient>
+        <linearGradient id="s7fold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={C.umber} stopOpacity={0} />
+          <stop offset="0.48" stopColor={C.umber} stopOpacity={0.22} />
+          <stop offset="0.52" stopColor="#FFFFFF" stopOpacity={0.34} />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
+        </linearGradient>
+        <pattern id="s7tooth" x={0} y={0} width={23} height={19} patternUnits="userSpaceOnUse">
+          <circle cx={3} cy={4} r={1.2} fill={INK} opacity={0.07} />
+          <circle cx={14} cy={11} r={0.9} fill={INK} opacity={0.06} />
+          <circle cx={19} cy={2} r={1} fill="#FFFFFF" opacity={0.3} />
+          <circle cx={8} cy={16} r={1.1} fill={INK} opacity={0.05} />
+        </pattern>
+        <filter id="s7cs" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation={8} /></filter>
       </defs>
       {/* the wall, the counter and the empty tray, in S1's coordinates */}
       <g filter={soft > 0.05 ? 'url(#s7soft)' : undefined} transform={`translate(540 ${ay}) scale(${kf}) translate(-540 -700)`}>
@@ -1104,8 +1242,22 @@ const S7: React.FC<SceneProps> = ({p}) => {
         <path d="M606,752 L1046,746 L1060,930 L596,936 Z" fill={C.umber} opacity={0.3} transform="translate(8 10)" />
         <path d="M606,752 L1046,746 L1060,930 L596,936 Z" fill={C.bond} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
         <rect x={612} y={758} width={428} height={10} fill="#FFFFFF" opacity={0.5} />
-        <text x={694} y={812} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={40} fill={INK} opacity={lab}>AO 360</text>
-        {[0, 1].map((i) => <rect key={i} x={630} y={840 + i * 26} width={130 - i * 30} height={9} rx={4} fill={INK} opacity={0.2} />)}
+        <text x={684} y={812} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={38} fill={INK} opacity={lab}>AO 360</text>
+        {[0, 1].map((i) => <rect key={i} x={624} y={840 + i * 26} width={120 - i * 30} height={9} rx={4} fill={INK} opacity={0.2} />)}
+        {/* the amendment slip, tucked under the flag's clip and sliding down out of it: the ONE card for the second
+            official, naming the object of c-16 ("plans to amend AO 360"), on the cover beside the flag, not a stand-up
+            name card in the signer's slot, and well above page four and the highlighted line */}
+        {/* 2026-12-31 cut 2: four rows at 26 px (18 px read as grey fuzz on a phone), bottom edge at y 884 to 894, clear of
+            page four's top edge (900) and its contact shadow */}
+        <g transform={`translate(1042 758) rotate(-2) scale(1 ${card})`}>
+          <rect x={-278} y={0} width={278} height={126} fill={C.umber} opacity={0.3} transform="translate(6 6)" />
+          <rect x={-278} y={0} width={278} height={126} fill={C.cream} stroke={INK} strokeWidth={4} />
+          <rect x={-274} y={4} width={270} height={8} fill="#FFFFFF" opacity={0.4} />
+          <text x={-139} y={34} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK} opacity={lab}>Gov. Jonathan</text>
+          <text x={-139} y={61} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK} opacity={lab}>Kreiss-Tomkins</text>
+          <text x={-139} y={89} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK} opacity={lab} data-claim="c-16">plans to amend</text>
+          <text x={-139} y={116} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={INK} opacity={lab} data-claim="c-16">AO 360</text>
+        </g>
         {/* the amendment flag, swooping in and clipping onto the cover's top edge */}
         <g transform={`translate(${1000 + 220 * (1 - flagIn)} ${760 - 320 * (1 - flagIn)}) rotate(${-50 * (1 - flagIn) + flagWave})`}>
           <rect x={-22} y={-150} width={50} height={150} fill={C.umber} opacity={0.3} transform="translate(8 8)" />
@@ -1114,38 +1266,38 @@ const S7: React.FC<SceneProps> = ({p}) => {
           <rect x={-30} y={-18} width={66} height={32} rx={6} fill={C.steel} stroke={INK} strokeWidth={4} />
           <rect x={-24} y={-14} width={54} height={8} rx={4} fill="#FFFFFF" opacity={0.35} />
         </g>
-        {/* the second name card, flipping up on the cover */}
-        <g transform={`translate(912 900) scale(1 ${card})`}>
-          <rect x={-118} y={-110} width={236} height={110} fill={C.umber} opacity={0.3} transform="translate(6 6)" />
-          <rect x={-118} y={-110} width={236} height={110} fill={C.bond} stroke={INK} strokeWidth={4} />
-          <text x={0} y={-68} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK} opacity={lab}>Gov. Jonathan</text>
-          <text x={0} y={-26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={INK} opacity={lab}>Kreiss-Tomkins</text>
-        </g>
-        {/* page four */}
+        {/* page four: a contact shadow on the cover and desk, then the sheet lit key-to-fill, with tooth and a fold */}
+        <rect data-band="ok" x={-40} y={892} width={1130} height={22} fill={INK} opacity={0.3} filter="url(#s7cs)" />
         <rect data-band="ok" x={-24} y={918} width={1120} height={1400} fill={C.umber} opacity={0.3} />
         <rect data-band="ok" x={-40} y={900} width={1120} height={1400} fill={C.bond} stroke={INK} strokeWidth={6} />
+        <rect data-band="ok" x={-37} y={903} width={1114} height={1394} fill="url(#s7pg)" />
+        <rect data-band="ok" x={-37} y={903} width={1114} height={1394} fill="url(#s7tooth)" />
         <rect x={-36} y={904} width={1112} height={16} fill="#FFFFFF" opacity={0.45} />
         <g mask="url(#s7alone)">
           <g opacity={1 - 0.55 * alone}>
             <text x={60} y={960} fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK} opacity={0.7 * lab}>4</text>
             <text x={250} y={1000} fontFamily={MONO} fontWeight={800} fontSize={38} fill={INK} opacity={lab}>PERMITTING REFORM</text>
-            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((i) => (
-              <rect key={i} x={250} y={1220 + i * 46 + (i > 5 ? 40 : 0)} width={760 - (i % 3) * 120 - (i === 5 ? 300 : 0)} height={13} rx={6} fill={INK} opacity={0.22} />
-            ))}
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((i) => {
+              const wRow = 760 - (i % 3) * 120 - (i === 5 ? 300 : 0);
+              const y = 1220 + i * 46 + (i > 5 ? 40 : 0);
+              return rowWords(wRow, i).map(([x, w], j) => (
+                <rect key={`${i}-${j}`} x={250 + x} y={y} width={w} height={13} rx={5} fill={INK} opacity={0.2 + 0.05 * ((i + j) % 2)} />
+              ));
+            })}
+            {/* the fold crease across the lower page, a soft valley with a lit ridge */}
+            <rect data-band="ok" x={-37} y={1612} width={1114} height={64} fill="url(#s7fold)" />
           </g>
           <rect data-band="ok" x={-40} y={900} width={1120} height={1400} fill={C.umber} opacity={0.3 * alone} />
         </g>
         {/* the line */}
-        <rect x={244} y={1060} width={768} height={122} rx={10} fill={C.violet} opacity={glow} />
-        <rect x={244 + 650 * sweep} y={1056} width={118} height={130} rx={12} fill={C.violetL} opacity={0.35 + 0.2 * alone} />
+        <rect x={244} y={1060} width={Math.max(1, 768 * wipe)} height={122} rx={10} fill={C.violet} opacity={glow} />
         <text x={264} y={1108} fontFamily={MONO} fontWeight={800} fontSize={38} fill={C.violetD} opacity={lab}>{LINE4_A}</text>
         <text x={264} y={1158} fontFamily={MONO} fontWeight={800} fontSize={38} fill={C.violetD} opacity={lab}>{LINE4_B}</text>
-        {/* the page four arrow's ink, its head resting at the heading */}
-        <path d="M640 842 Q 420 880 232 958" fill="none" stroke={C.violet} strokeWidth={8} strokeLinecap="round" />
-        <path d="M250 940 L226 962 L258 970" fill="none" stroke={C.violet} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        {/* no arrow here: the only violet ink is the bracket, drawn off the AI line itself, so no ink joins the cover
+            (and the governor's slip on it) to the line, and no arrowhead sits on the heading */}
         {br > 0 && <path d={B} fill="none" stroke={C.violetL} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" opacity={0.35} strokeDasharray={`${bLen}`} strokeDashoffset={bLen * (1 - br)} />}
         {br > 0 && <path d={B} fill="none" stroke={C.violet} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${bLen}`} strokeDashoffset={bLen * (1 - br)} />}
-        {br > 0 && br < 1 && (() => { const L = bLen * br; const q = L < 135 ? [212 - 116 * L / 135, 972 + 68 * L / 135] : L < 277 ? [96, 1040 + (L - 135)] : [96 + (L - 277), 1182]; return <circle cx={q[0]} cy={q[1]} r={13} fill={C.violetL} stroke={C.violet} strokeWidth={4} />; })()}
+        {br > 0 && br < 1 && (() => { const L = bLen * br; const q = L < 182 ? [244 - L, 1186] : L < 318 ? [62, 1186 - (L - 182)] : [62 + (L - 318), 1050]; return <circle cx={q[0]} cy={q[1]} r={13} fill={C.violetL} stroke={C.violet} strokeWidth={4} />; })()}
         {/* Dotty: startled by the clip, walks to the page's edge, hops into the margin on "measure" */}
         <g opacity={lab}>
           <DottyFig f={f} x={dX} y={dY + 6 * land} scale={0.5} cues={[7, 34, t16, t17, t17 + 15]} seed={9} mood={f < 30 ? 'wary' : f < t16 ? 'curious' : f < t17 ? 'read' : 'proud'} look={f < 30 ? 0.9 : f < t16 ? -0.5 : f < t17 ? -0.9 : 0.6} walk={walk > 0.01 && walk < 0.99 ? f / 3.8 : 0} sq={0.7 * land - 0.5 * (hop > 0 && hop < 1 ? Math.sin(Math.PI * hop) : 0)} armL={12 + 60 * startle + 40 * (hop > 0 && hop < 1 ? 1 : 0)} armR={12 + 60 * startle + 40 * (hop > 0 && hop < 1 ? 1 : 0)} lean={-3 * ease(f, t16, 14) * (1 - hop)} id="s7dt" />
@@ -1154,7 +1306,6 @@ const S7: React.FC<SceneProps> = ({p}) => {
       </g>
       {/* the brass desk light, crossing back to the office tube on the push */}
       <rect x={0} y={0} width={W} height={H} fill={C.brassL} opacity={0.08 * (1 - push)} />
-      <Plate text="Gov. Jonathan Kreiss-Tomkins · plans to amend" y={1270} size={28} p={ease(f, 6, 12) * (1 - ease(f, t18 - 8, 8))} />
     </SVG>
   );
 };
