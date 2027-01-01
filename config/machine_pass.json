@@ -1,20 +1,34 @@
 {
  "last_pass": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "shipped": [
-   "one-face-type-system (repeat 2): display_face_check (make_cut block 1) fails a film that draws no string in Fraunces; Ep1229 and Ep1230 fail, Ep1228 passes (f40a190f)",
-   "character-finish-lags-props (repeat 2), freeze half: MouseHand rest life, a wrist breath and an index twitch between clicks, cursor untouched; engine advance registered as mouseRestLife (bf3b4fb0, 40095c6a)",
-   "post-render-source-edit-breaks-provenance: render_provenance.py drift names a source edited after the cut's render or mix receipt, run before each panel brief (b85e621c)",
-   "sfx-bank-missing-kinds: ratchet, glass, bloop and boing designed takes, played only when a board names them; 37 of 73 shipped boards named one (970b3076)"
+   "caption-fold-line1-limit (repeat 1): caption_check.line1_ceiling states the line 1 ceiling as the FOLD row computes it (99 under one newline, 98 under a blank line), named in the FOLD failure and in caption_rounds.py brief, and phase 6B names 99 as the hard ceiling (ac8f5668)",
+   "mix-events-stop-counts-credits: dispatch_mix measures the events tail against STORY_SECS (props total minus the credits card), so the 12-31 false 'EVENTS stop at 42.9 s on a 57.6 s film' warning is gone (7831302e)",
+   "upload-media-branch-parallel-race: upload_video.py holds an flock on the media-branch clone for fetch, commit and push (900 s wait), so parallel uploads queue instead of failing (19cff1c5)",
+   "card-over-label-type: label_footprint_probe keeps a remounted label's id and samples a 0.28 cap row; rerun on Ep1231 it fails the S6 DIGITIZATION tab under the card 30.4 to 38.0 s and nothing else (6837525f)"
   ],
   "not_done": [
-   "story-guard-youtube-false-repeat, story-guard-manifest-pinterest-boards, story-guard-procurement-boilerplate: escalated, the shared story_guard.py changes in alaskaaicarousels first and is copied here byte for byte",
-   "character-finish-lags-props, redraw half: the lib Hand knuckle shade step and key/fill/rim pass",
-   "outgoing-shot-layers-survive-cut (probed, not an outgoing layer), transition-opens-on-stand-in, pullout-shows-tile-rectangle, box-field-overlap, tundra-vertical-banding, runner-phase-mark-skipped and the older queue"
+   "typed-card-lags-cue: escalated, needs a shared lib TypedText driven by vo_lines.json word times with a blank-card dwell assert, checked on an Ep1231 S6 probe strip at 27.4 to 34 s",
+   "Motion, the lowest axis on 16 of 30 judge cards, got no fix this pass: held-figure-motion and the older repeat offenders (caption-scorer-hair-under-bar, character-finish-lags-props redraw half, empty-top-third) left queued",
+   "no engine system advance this pass"
   ]
  },
  "note": "Written by Phase 9 of prompts/dispatch_routine.md when a weekly machine pass ships. Read by scripts/machine_due.py.",
  "history": [
+  {
+   "date": "2026-12-31",
+   "shipped": [
+    "one-face-type-system (repeat 2): display_face_check (make_cut block 1) fails a film that draws no string in Fraunces; Ep1229 and Ep1230 fail, Ep1228 passes (f40a190f)",
+    "character-finish-lags-props (repeat 2), freeze half: MouseHand rest life, a wrist breath and an index twitch between clicks, cursor untouched; engine advance registered as mouseRestLife (bf3b4fb0, 40095c6a)",
+    "post-render-source-edit-breaks-provenance: render_provenance.py drift names a source edited after the cut's render or mix receipt, run before each panel brief (b85e621c)",
+    "sfx-bank-missing-kinds: ratchet, glass, bloop and boing designed takes, played only when a board names them; 37 of 73 shipped boards named one (970b3076)"
+   ],
+   "not_done": [
+    "story-guard-youtube-false-repeat, story-guard-manifest-pinterest-boards, story-guard-procurement-boilerplate: escalated, the shared story_guard.py changes in alaskaaicarousels first and is copied here byte for byte",
+    "character-finish-lags-props, redraw half: the lib Hand knuckle shade step and key/fill/rim pass",
+    "outgoing-shot-layers-survive-cut (probed, not an outgoing layer), transition-opens-on-stand-in, pullout-shows-tile-rectangle, box-field-overlap, tundra-vertical-banding, runner-phase-mark-skipped and the older queue"
+   ]
+  },
   {
    "date": "2026-12-30",
    "shipped": [
