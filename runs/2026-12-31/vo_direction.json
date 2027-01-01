@@ -1,0 +1,95 @@
+{
+  "narrator": "Nora, an Alaska public-radio host: warm, grounded, quietly witty",
+  "notes": "Style: curious and even-handed, a host reading a state document closely with a quiet half-smile, never sour and never hype. Arc: bright forward hook on the deadline-day count (4), settle for the order's context (2), numbers land with a dry lift on the added ones (3), lean in for the turn to permitting with one beat before the payoff (4), drop low and plain on the landing line, the tally can't grade it (2), warm fair credit to the spokesperson (3), matter-of-fact on no tool named (2), rise to a warm open close with a beat before the last clause (4). Pace: the brisk runtime-anchored paragraph, verbatim from vo_synth_gemini._pace_line() for 43 seconds. Pronunciations live in the pronunciations map, never in the transcript.",
+  "style_prompt": "Style: Nora at the mic, warm, natural and conversational, curious and even-handed, reading a state document closely with a quiet half-smile. Open bright and forward on the deadline-day count, settle for the context, let the numbers land with a dry little lift on the new ones added, lean in for the turn to permitting, drop low and plain on the tally can't grade it, warm and fair when crediting the spokesperson, matter-of-fact on no tool named, then rise to a warm, open, forward close. Never sour, never hype.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line (up, deadline, added, permitting, can't, artificial, named, measure) and let every number land.",
+  "pronunciations": {
+    "Dunleavy": "dun-LEAVE-ee",
+    "Kreiss-Tomkins": "KRICE TOM-kins",
+    "AI": "the letters A I",
+    "DNR": "the letters D N R",
+    "DEC": "the letters D E C"
+  },
+  "lines": [
+    {
+      "idx": 0,
+      "text": "On December thirty first, a Department of Law tally had Alaska up one hundred sixty seven regulations.",
+      "intent": "hook",
+      "emphasis": "up",
+      "energy": 4,
+      "tags": [],
+      "pause_before": false,
+      "why": "Deadline-day hook with a forward lean; the surprise is the direction, so 'up' carries it and the number lands clean behind it."
+    },
+    {
+      "idx": 1,
+      "text": "Former Governor Dunleavy's order set that deadline for cutting regulatory requirements.",
+      "intent": "setup",
+      "emphasis": "deadline",
+      "energy": 2,
+      "tags": [],
+      "pause_before": false,
+      "why": "Even, informative context that drops below the hook so the stat line has somewhere to climb; 'deadline' ties it back to December thirty first."
+    },
+    {
+      "idx": 2,
+      "text": "Of ninety four thousand four hundred forty four reviewed, one hundred seventy nine were eliminated. Three hundred forty six new ones were added.",
+      "intent": "stat",
+      "emphasis": "added",
+      "energy": 3,
+      "tags": [],
+      "pause_before": false,
+      "why": "Three numbers need clean landings, a touch slower on each figure, with a dry lift on 'added' that plays the stampede gag without any tag; the period gives the breath."
+    },
+    {
+      "idx": 3,
+      "text": "But the order's AI line sits under permitting reform, [short pause] aimed at permitting information.",
+      "intent": "reveal",
+      "emphasis": "permitting",
+      "energy": 4,
+      "tags": ["[short pause]"],
+      "pause_before": true,
+      "why": "The rehook flips the story from a count to a job; the energy shifts up on 'But' and the mid-line pause sets up the payoff clause the way the arrow skips the counter."
+    },
+    {
+      "idx": 4,
+      "text": "So the tally can't grade it.",
+      "intent": "wry",
+      "emphasis": "can't",
+      "energy": 2,
+      "tags": [],
+      "pause_before": false,
+      "why": "The one point of the film, delivered low, plain and slightly slower with a half-smile in the notes, so the drop from the reveal makes it land."
+    },
+    {
+      "idx": 5,
+      "text": "Still, the department's spokesperson listed efforts to streamline permitting and use artificial intelligence.",
+      "intent": "setup",
+      "emphasis": "artificial",
+      "energy": 3,
+      "tags": [],
+      "pause_before": false,
+      "why": "The fair counterpoint credited warmly and in good faith, lifted off the quiet landing so the credit reads as genuine rather than set up to be knocked down."
+    },
+    {
+      "idx": 6,
+      "text": "No AI tool is named on DNR or DEC home pages.",
+      "intent": "stakes",
+      "emphasis": "named",
+      "energy": 2,
+      "tags": [],
+      "pause_before": false,
+      "why": "Matter-of-fact and grounded, never accusing; 'named' keeps it to what the record says (no tool named, not no tool exists), with the initials spoken letter by letter."
+    },
+    {
+      "idx": 7,
+      "text": "Governor Jonathan Kreiss-Tomkins plans to amend the order, [short pause] a chance to measure that line alone.",
+      "intent": "button",
+      "emphasis": "measure",
+      "energy": 4,
+      "tags": ["[short pause]"],
+      "pause_before": false,
+      "why": "Warm, forward close that answers the hook's question; the beat before the last clause lets 'measure that line alone' land as an open invitation, not a verdict."
+    }
+  ],
+  "assembled_prompt": "Read ONLY the transcript below aloud as speech. The lines above \"Transcript:\" are direction; never speak them.\n# AUDIO PROFILE: Nora, an Alaska public-radio host: warm, grounded, quietly witty. Neutral American accent, light and natural, not announcer-y.\n### DIRECTOR'S NOTES\nStyle: Nora at the mic, warm, natural and conversational, curious and even-handed, reading a state document closely with a quiet half-smile. Open bright and forward on the deadline-day count, settle for the context, let the numbers land with a dry little lift on the new ones added, lean in for the turn to permitting, drop low and plain on the tally can't grade it, warm and fair when crediting the spokesperson, matter-of-fact on no tool named, then rise to a warm, open, forward close. Never sour, never hype.\nPace: BRISK and clear, about one hundred and seventy words a minute, never rushed or clipped. THIS IS A SHORT PIECE, UNDER ONE MINUTE, about forty-three seconds, and the words fill it at that pace, so keep it moving with a short natural breath at each period and no long pauses. Save real rests for the marked short pauses. Land every number cleanly. Vary the tone line to line so no two sentences sound the same.\nEmphasis: lean on the key word in each line (up, deadline, added, permitting, can't, artificial, named, measure) and let every number land.\nTranscript:\nOn December thirty first, a Department of Law tally had Alaska up one hundred sixty seven regulations.\nFormer Governor Dunleavy's order set that deadline for cutting regulatory requirements.\nOf ninety four thousand four hundred forty four reviewed, one hundred seventy nine were eliminated. Three hundred forty six new ones were added.\nBut the order's AI line sits under permitting reform, [short pause] aimed at permitting information.\nSo the tally can't grade it.\nStill, the department's spokesperson listed efforts to streamline permitting and use artificial intelligence.\nNo AI tool is named on DNR or DEC home pages.\nGovernor Jonathan Kreiss-Tomkins plans to amend the order, [short pause] a chance to measure that line alone."
+}

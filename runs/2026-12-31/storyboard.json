@@ -1,0 +1,1155 @@
+{
+  "run_date": "2026-12-31",
+  "slug": "the-line-on-page-four",
+  "title": "The Line on Page Four",
+  "concept": "Governor Mike Dunleavy's Administrative Order 360 set December 31st as the deadline for cutting regulatory requirements. A Department of Law tally reported by the ADN says 94,444 regulations were reviewed, 179 eliminated and 346 added, a net gain of 167. The order's one AI line, 'Leverage technology, such as artificial intelligence', sits under permitting reform and is aimed at permitting information, not the regulation cut, so the 167 can't grade it. A Department of Law spokesperson listed efforts to streamline permitting and use artificial intelligence, and no AI permitting tool is named. New Governor Jonathan Kreiss-Tomkins plans to amend the order. Drawn as a brass Odometer that only counts regulations, Dotty, a permit form whose AI row stays blank, a violet page four line and an arrow that skips the counter into the PERMITTING REFORM drawer, where the AI row's label slot is empty, and a bracket that draws itself around the line alone in the button. No percent of the target, no 25 percent, no 909.",
+  "derived_from": "scratch",
+  "engine": "infographic-2.5d",
+  "total_seconds": 45.28,
+  "fingerprint": {
+    "pov": "eye-level-immersive",
+    "motion_vector": "vertical-descent",
+    "hero_treatment": "data-as-subject",
+    "layout": "fullbleed-split",
+    "register": "a brass counter that rolls a regulation tally up on deadline day while a permit form with a blank AI row gets buried, then follows the order's one AI line into the permitting drawer it was written for",
+    "palette": "Warm dusty rose #CFA99E, taupe-grey cabinet #5C5048, putty desk #A3957E, manila #EFDDA6, dusty sage band #9AA58F, bond white #F5F1E6, warm brass #B8913A, bright signal violet #7C4DFF, warm enamel #8A7D72, mulberry shadow #3A2E3A, ink #1C1A24",
+    "camera_strategy": "a low crane down a cabinet wall onto a rolling counter, a crane down with a falling calendar page onto a desk, a whip-pan truck across two streams of sheets, a top-down hold on a turning page that pulls back to a high three-quarter to follow an arrow past the counter, a match-action close push on a form pressed against the counter's window, a hard cut down into a warm enamel permitting drawer settling at a high angle, and a graphic match to the page four margin that rises with a self-drawing bracket and pushes into the counter to loop",
+    "light_story": "a cool fluorescent tube key over a warm dusty rose records room with warm brass only on the count, a faint violet on the form's AI row at the plant, a violet line that comes on at page four and rims the form, a warm enamel drawer lit cold from the open top, and at the button the bracketed line is the brightest thing in the room while the counter behind stays warm brass on 167",
+    "metaphor": "a regulation tally as a brass counter that only counts one thing, and the order's AI line as a permit form too wide for the counter's window, filed in a different drawer with its label slot still empty"
+  },
+  "signature_shot": 4,
+  "palette": "Warm dusty rose #CFA99E, taupe-grey cabinet #5C5048, putty desk #A3957E, manila #EFDDA6, dusty sage band #9AA58F, bond white #F5F1E6, warm brass #B8913A, bright signal violet #7C4DFF, warm enamel #8A7D72, mulberry shadow #3A2E3A, ink #1C1A24",
+  "divergence_note": "Against 12-30 (a straight-down khaki-olive summer coast, slate-teal sea, an indigo orbit, a cyan faced box and an amber cursor, an orbital-aerial multiplicity swarm) and 12-29 (a saffron wall, ochre floor, a copper ScalePans shot as an exploded diagram with terracotta and oxblood and forecast magenta). This one is an interior state records room at dusk in dusty rose and slate with a grey-green desk, warm brass only on the counter and a signal violet that belongs to the AI line alone. Its film-level axes are eye-level-immersive, fullbleed-split, vertical-descent and data-as-subject, none of which the last four films used as their fingerprint. Against Dotty's last leads, 12-26 (a rain teal top-down map with salmonberry boxes) and 12-18 (tomato row ink and a silver cursor), there's no map, no outdoor light and no cursor, and she's buried and then filed rather than checked. No balance scale, no Brack, no ScalePans, no server box, no stamp, no BrassPlate (12-29), no TapeMeasure and no dotted pending ring (12-30 S3 and b18), no cursor. Declared echoes: the Odometer was 12-26's hero prop and here is the count, not the hero; the TearCalendar page was 12-29's button and here it opens the film and is the carried element of the S1 to S2 cut, the deadline falling onto the order's desk. The back half is new ground: an enamel permitting drawer with the order's own divider labels and an empty label slot, and a bracket drawing itself around one printed line with no hand, with no credit chip then pending mark then two-up loop arc.",
+  "treatment": {
+    "title": "The Line on Page Four",
+    "summary": "Board keys, estimated timing (re-read after synth). S1 b1 to b3 deadline day, the Odometer rolls to 167 under the AO 360 kicker and the headline '167 more regulations, AI aimed at permitting', the December 31st TearCalendar page tears, Dotty rises with her AI row faint violet and blank, a NET GAIN tag hooks on the bezel. S2 b4 to b5 the AO 360 stack thumps down with a bond white name card 'AO 360 \u00b7 Gov. Mike Dunleavy' and the tabs REGULATORY REDUCTION and PERMITTING REFORM, the REGULATORY REDUCTION tab threads to December 31st. S3 b6 to b8 the count, 94,444 reviewed storm out, 179 leave single file, 346 stampede in and bury Dotty, the overhang lights as the net gain of 167. S4 b9 to b10 page four, the AI line glows violet beside PERMITTING REFORM, the arrow passes the counter and dives into the tab, Dotty bursts out (the signature shot). S5 b11 Dotty three times too wide for the counter's digit window. S6 b12 to b14 a hard cut down into the PERMITTING REFORM drawer, the spokesperson's words on a card on a divider, Dotty walking past the order's own DIGITIZATION, AUTOMATION and PUBLIC ACCESS dividers to the front, the AI row's label holder with its slot empty, no tool named. S7 b15 to b18 a graphic match from the empty slot to the page four line, a second name card 'Gov. Jonathan Kreiss-Tomkins \u00b7 plans to amend', the name card stands on the AO 360 cover with an ink-black amendment flag, a violet bracket draws itself off the arrow's ink around the line alone, Dotty hops inside the bracket, the camera pushes into the Odometer still on 167 and its wheels roll to loop.",
+    "judge_reasoning": "All four seats picked p2, and the findings back that up. It's one of only two pitches that ship every must_ship claim, 94,444 included. p1 and p4 both drop c-07 ('94,444' and 'Department of Law' have to be spoken). It's also the only pitch whose rehook is a real state change inside the window and not a restatement: Dotty is buried by the 346 and bursts out when the page four arrow skips the counter. And its one point is drawn as a body gag: Dotty is too wide for the Odometer's window. p2's faults are all fixable at line level. First, the button 'so the next count could include permits' goes past c-16, which only supports 'plans to amend', and it blurs permits with permitting information. Second, 'with no tool named' is folded into the spokesperson's sentence, so c-14, which comes from the DNR and DEC home pages, reads as if the spokesperson said it. Third, Kreiss-Tomkins arrives with no 'new' cue. Fourth, the last beat holds 5.5 s. Fifth, the 'signed August 4th, 2025' chip puts c-01 on screen without its spoken '2025'. Sixth, its hero_why says Dotty hasn't led since 10-23, which is wrong: she led 12-18 and 12-26. dedupe returned FRESH, but five days since her last lead costs p2 on freshness. p1 has the room's best button and its funniest gags. But it fails c-07, its line 2 '15 percent' comes right after the 167 and reads as a missed-target scorecard, it leans on three 'But' lines, it never names the new governor and it has a 6.0 s beat. p3 makes the cleanest scope statement and ships every must_ship claim. But its faceless slug can't carry the arc, line 6 restates line 5, it has two 6 s beats, its button reports news without paying the hook, and its 8.6 s two-tray cutaway gives the turn away early. p4 fails c-07, voices an unsourced 'job permit applicants want done', trims c-13's verbatim, and its on-hold hero implies permit delays that no claim supports. No pitch uses a balance scale or casts Brack or ScalePans. This film makes the stance curious, which breaks the three-night mixed run. Feasibility is scored from each pitch's named shelf files. The four red teams flagged no missing asset, and no pitch asks for net-new art. I had no grep, so the storyboard must confirm each cast entry in ASSET_MANIFEST.md."
+  },
+  "angle": {
+    "thesis": "The Department of Law's net 167 counts regulations, and AO 360 aimed its AI line at permitting information, a job that count doesn't measure.",
+    "falsifiability": "False if the REGULATORY REDUCTION section of AO 360 puts AI or technology to work on the regulation review or ties it to the 15 percent target, or if the Department of Law or the ADN names an AI tool credited with any of the 179 eliminations. All three analysts read the full four page order PDF (a1, a2, a3). AI appears once, on page 4, as the last item under PERMITTING REFORM (which starts on page 3 and is addressed to DNR, DEC and DFG). REGULATORY REDUCTION (page 2 into page 3), BACKGROUND AND PURPOSE, GOALS, APPLICABILITY, GUIDANCE DOCUMENTS and the STATE UNIFIED REGULATORY PLAN name no technology, software, tool or vendor. The ADN story mentions AI once, in Sam Curtis's example list, and names no tool. So the film says 'no tool named' (c-14), never 'no tool exists' and never 'no score'.",
+    "one_point": "AO 360 wrote its AI line for permitting information, not the regulation cut, so the net 167 can't grade it.",
+    "proof_fact": "c-05",
+    "supporting_facts": [
+      "c-05 with c-06, must ship together. The order's own words on screen, 'Leverage technology, such as artificial intelligence', credited AO 360, page 4, with the VO saying permitting. c-06 is the scope guard, the AI line sits under permitting reform, not the regulation cuts.",
+      "c-08, c-09 and c-10 (with c-07 as the tally's anchor). 179 eliminated, 346 added, net gain of 167, always credited Dept. of Law tally, via ADN. It counts regulations, never framed as a shortfall against the 15 percent target.",
+      "c-13 with c-14, must ship together. The Department of Law spokesperson listed 'efforts to streamline permitting and use artificial intelligence', and no tool is named. This is the fair counterpoint's own fact."
+    ],
+    "fair_counterpoint": "A Department of Law spokesperson listed efforts to streamline permitting and use artificial intelligence among the order's examples (c-13), so a viewer can fairly read AI as part of the wider push and judge it by the result, though no tool is named (c-14).",
+    "valence": "curious",
+    "valence_defense": "All six proposals landed curious and the cross-challenge judged it earned. Negative would blame AI for a count it was never assigned. Positive would credit an AI effort with no named tool or result. The order gave AI the kind of job permit applicants want done (digitization, automation and public access to permitting information, per x2), and the film credits that aim before it asks what came of it. The amendment (c-16) is the moment the question can be answered, which is where the film closes.",
+    "stake": "Alaskans waiting on a DNR, DEC or Fish and Game permit, and the new governor who plans to amend the order (c-16), can ask for the AI permitting line to be measured on its own terms instead of through the regulation count.",
+    "who_it_serves": "Permit applicants dealing with DNR, DEC and Fish and Game (c-04, c-05), legislators and staff overseeing the order, and the Kreiss-Tomkins team drafting the amendment (c-16). Statewide policy story, no Alaska Native or subsistence claim is made and none is added.",
+    "hero_image": "The four page order as a vertical stack. On page 4 one line glows, 'Leverage technology, such as artificial intelligence', credited AO 360, page 4, with a thin arrow running to a PERMITTING REFORM tab and a permit folder marked permitting information. Beside the REGULATORY REDUCTION pages a separate balance ticks 179 eliminated against 346 added and tips to a glowing net gain of 167, stamped Dept. of Law tally, via ADN. No arrow connects the AI line to the counter.",
+    "hook_candidates": [
+      "167 more regulations, and the order's AI line was aimed at permits.",
+      "346 added, 179 eliminated, and AI was aimed at permits.",
+      "Page 4 of AO 360 gave AI a job, and it wasn't cutting rules."
+    ],
+    "never_say": [
+      "AI cut regulations, or AI helped find the 179 eliminations",
+      "AI failed, or any verdict on the AI work",
+      "no tool exists, no score, or nothing was built (the record is 'no tool named', c-14)",
+      "a percent of the 15 percent target computed from the 167, or Alaska missed the target by any amount (c-10 counts regulations, c-02 counts regulatory requirements)",
+      "a 15 percent cut in regulations",
+      "automatic approval is in effect (c-04 is an instruction to set it in regulation)",
+      "Kreiss-Tomkins will rescind the order, or amend rather than rescind (c-16 says plans to amend)",
+      "that the review was done by hand",
+      "that the order doesn't define regulatory requirements (footnote absence not in claims.json)",
+      "permitting software takes longer than 17 months, or named project types like mines, roads or village projects (unsourced)",
+      "Department of Law bottleneck figures (not in claims.json)",
+      "the companion order's AI budget software (c-18) as if it were AO 360",
+      "Board of Fish or Board of Game decisions as counting toward the target",
+      "the numbers 167, 179 or 346 without the Dept. of Law tally, via ADN attribution"
+    ],
+    "peg": "Deadline day. The ADN's December 31st story reports the Department of Law tally on AO 360's own December 31st deadline (c-02). The film says December 31st aloud.",
+    "post_copy_only": [
+      "c-03",
+      "c-11",
+      "c-12",
+      "c-15",
+      "c-17",
+      "c-18"
+    ],
+    "must_ship": [
+      "c-05",
+      "c-06",
+      "c-07",
+      "c-08",
+      "c-09",
+      "c-10",
+      "c-13",
+      "c-14"
+    ],
+    "runner_ups": [
+      {
+        "angle": "a1 two scoreboards, AI got a permitting job and on deadline day the state scored the regulation count while the AI job has no tool named and no score",
+        "why_lost": "Two movements in a 43 second film, and 'no score' and 'nothing reported yet does' go past c-14, which checks two home pages (x1 self, x2, x3). Its credit that AI got the right kind of job survives in the valence."
+      },
+      {
+        "angle": "a2 up 167 by the count, and the AI line was for permit information",
+        "why_lost": "It leads with the tally, so the headline is a deregulation scorecard with AI as the aside and a sour tilt toward the outgoing order (x1, x3). Its proof c-06 carries no on-screen verbatim, and its regulations versus regulatory requirements guard is kept in never_say."
+      },
+      {
+        "angle": "a3 as first written, the 167 grades the count and no AI permitting tool is named to grade",
+        "why_lost": "Won the ranking from all three challengers, but stacked two claims and thirteen facts (c-11, c-12, c-15) that pull the film back into the tally (x3 self, x1). The trimmed version is the winner."
+      },
+      {
+        "angle": "the unit argument, the 167 counts regulations while the target counts regulatory requirements",
+        "why_lost": "True and kept as a guard, but it's a second movement about the count with no AI in it (x2 self)."
+      },
+      {
+        "angle": "24,422 flagged or 909 pending as the lead",
+        "why_lost": "Points the film at the regulation count and away from the AI point (x2 on a3's hook). Post copy."
+      }
+    ],
+    "synthesis": "Round one a1 (two scoreboards, permit job credited), a2 (tally first, unit discipline), a3 (order text scopes AI to permitting, c-05 proof). Round two x1, x2 and x3 each ranked a3 first, each revised their own to one movement with c-05 as proof, and x2 asked that the film credit the permitting job Alaskans want done. Committed x3's merged thesis and one_point, a3's c-05 proof with c-06, c-13 with c-14 as the honored counterpoint, and x2's credit in the valence and stake.",
+    "sources": [
+      "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+      "https://gov.alaska.gov/admin-orders/administrative-order-no-360/",
+      "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+      "https://dnr.alaska.gov/"
+    ]
+  },
+  "claim_map": {
+    "1": [
+      "c-10",
+      "c-01"
+    ],
+    "2": [
+      "c-02"
+    ],
+    "3": [
+      "c-10",
+      "c-05"
+    ],
+    "4": [
+      "c-01",
+      "c-06"
+    ],
+    "5": [
+      "c-02",
+      "c-06"
+    ],
+    "6": [
+      "c-07"
+    ],
+    "7": [
+      "c-08"
+    ],
+    "8": [
+      "c-09",
+      "c-10"
+    ],
+    "9": [
+      "c-05",
+      "c-06"
+    ],
+    "10": [
+      "c-06"
+    ],
+    "11": [
+      "c-10",
+      "c-06"
+    ],
+    "12": [
+      "c-13"
+    ],
+    "13": [
+      "c-13",
+      "c-05"
+    ],
+    "14": [
+      "c-14"
+    ],
+    "15": [
+      "c-16"
+    ],
+    "16": [
+      "c-16",
+      "c-05"
+    ],
+    "17": [
+      "c-05",
+      "c-10"
+    ],
+    "18": [
+      "c-10"
+    ]
+  },
+  "hook": {
+    "pattern": "anomaly-question",
+    "arm": "tease",
+    "frame1": "A low push on a brass Odometer on a taupe cabinet wall in a fluorescent records room, its wheels already rolling toward 167 from frame one, a small AO 360 \u00b7 signed by then-Gov. Mike Dunleavy kicker and the headline 167 more regulations, AI aimed at permitting landing by 1.0 s and the chip Dept. of Law tally, via ADN stamped under it by 1.3 s, a December 31st calendar page about to tear",
+    "headline": "167 more regulations, AI aimed at permitting",
+    "name": "AO 360",
+    "name_note": "tease arm, frame one says what happened and what's at stake, opens on the number and never on the name, asks no question and names no method, the AO 360 name rides the kicker above it, and the tally credit is up by 1.3 s",
+    "motion_by_s": 0.3,
+    "loopback": "The last beat pushes into the Odometer close-up that matches the cold open, still on 167, and its wheels begin to roll, so the film loops into its own first frame."
+  },
+  "open_loop": {
+    "plant_t": 3.49,
+    "pay_t": 42.07,
+    "plant_glow_s": 0.5,
+    "plant_sfx": "pop",
+    "what": "Under the 167, Dotty's blank AI box asks where the order's AI went and whether that count measures it. Planted as she rises with her AI row large and faintly violet, the colour page four's line will wear, and looks at her own empty tick box. Paid partly at page four, when the arrow skips the counter, in the drawer, where the AI row's label slot is empty, and in full at the button, where she stands inside the bracket around the AI line while the counter behind her still reads 167."
+  },
+  "throughline": {
+    "object": "Dotty's blank AI tick box",
+    "lands_in_button": "blank still, inside the bracket around the page four line",
+    "states": [
+      {
+        "at_s": 3.49,
+        "state": "T0 blank under a faint violet AI label, Dotty eyeing it"
+      },
+      {
+        "at_s": 17.31,
+        "state": "T1 buried under the 346"
+      },
+      {
+        "at_s": 23.47,
+        "state": "T2 bursting out as the arrow lands on PERMITTING REFORM"
+      },
+      {
+        "at_s": 25.34,
+        "state": "T3 too wide for the counter's window"
+      },
+      {
+        "at_s": 34.37,
+        "state": "T4 the drawer's AI label slot is empty, no tool named"
+      },
+      {
+        "at_s": 42.07,
+        "state": "T5 still blank, inside the bracket beside the line"
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "t": 17.31,
+      "type": "build-on",
+      "what": "the escalation: the 346 stack rises past the thin 179 stack and its overhang lights up as the net gain of 167",
+      "hold_s": 0.7
+    },
+    {
+      "t": 23.47,
+      "type": "scale-pullback",
+      "what": "the turn: from the one glowing line on page four the camera pulls back to show the arrow skipping the counter into PERMITTING REFORM",
+      "hold_s": 0.6
+    }
+  ],
+  "tail_s": 2.0,
+  "audio_arc": {
+    "bed": [
+      {
+        "line": 0,
+        "offset": 0.0,
+        "level": 0.7
+      },
+      {
+        "line": 2,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "at_s": 19.5,
+        "level": 0.55
+      },
+      {
+        "at_s": 23.17,
+        "level": 0.0
+      },
+      {
+        "at_s": 23.77,
+        "level": 0.6
+      },
+      {
+        "at_s": 34.37,
+        "level": 0.9
+      },
+      {
+        "line": 6,
+        "offset": 3.5,
+        "level": 1.4
+      },
+      {
+        "line": 7,
+        "offset": 0.0,
+        "level": 1.0
+      },
+      {
+        "from_end": 0.25,
+        "level": 0.0
+      }
+    ],
+    "build_steps": 3,
+    "dip_at": 19.5,
+    "riser_at": 19.9,
+    "silence_at": 23.17,
+    "payoff_at": 23.47,
+    "vo_gaps": [],
+    "riser_source": "the counter's whir and the stampede's paper rush rising under the page turn, cut dead about 0.3 s before 'aimed' as the violet line holds",
+    "button_pattern": "callback",
+    "button_sfx": "the counter's wheels starting to roll as the camera pushes in, the cold open's own roll, so the loop rhymes",
+    "extra_dips": [],
+    "ambience": [
+      "room"
+    ]
+  },
+  "shots": [
+    {
+      "title": "Deadline day",
+      "vo_line": 0,
+      "framing": "push-detail",
+      "scale": "close",
+      "height": "low",
+      "stage": "records-room-counter-wall",
+      "pov": "eye-level-immersive",
+      "layout": "stacked-layers",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "data-as-subject",
+      "camera": "craneDown+dollyThrough:a low crane down the cabinet wall onto the Odometer and a slow push that lands on Dotty's AI row",
+      "transition_in": "",
+      "thread": "",
+      "stage3d": "planes",
+      "centered": "the AO 360 kicker y440 to 470 and the headline y480 to 600 (fading out by 2.6 s), the Odometer x220 to 860 y640 to 900 with digits y700 to 800 at least 80 px tall, the calendar x40 to 200 y640 to 820, the framed AlaskaOutline x880 to 1060 y640 to 800, the IN tray x300 to 780 y960 to 1220 with Dotty rising to y900 and her AI row at about y1130, the tally chip y1250 to 1320",
+      "means": "A low slow push on the brass Odometer rolling to 167 on the taupe cabinet wall, the headline 167 more regulations, AI aimed at permitting and the tally chip up with an AO 360 kicker, a December 31st calendar page tearing off and fluttering down to Dotty peeking from her IN tray, then Dotty rising so her AI row reads large with its label faint violet and its box blank as a NET GAIN tag hooks on the bezel",
+      "ambient": "the fluorescent tube's hum and a wall clock tick",
+      "hero": {
+        "name": "Odometer + TearCalendar + InTray + Dotty + AlaskaOutline map",
+        "parts": 46,
+        "zones": 3,
+        "detail_note": "primary the Odometer rolling 50%, secondary Dotty and her AI row 35%, tertiary the calendar and the room 15%"
+      },
+      "id": 1,
+      "start_s": 0.0,
+      "t": "0.000-6.560"
+    },
+    {
+      "title": "The order",
+      "vo_line": 1,
+      "framing": "wide-establish",
+      "scale": "wide",
+      "height": "high",
+      "stage": "records-room-desk",
+      "pov": "cross-section-cutaway",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "structure-as-subject",
+      "camera": "craneDown:cranes down with the falling calendar page onto the desk and the stack",
+      "transition_in": "carried-element",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the desk plane y860 to 1336, the AO 360 stack x140 to 560 y820 to 1200 with its two tabs on its right edge at y840 to 920, the name card on its cover at about y960, the tray x620 to 1000 y1000 to 1240 with Dotty, the plate y1250 to 1320",
+      "means": "The torn calendar page carries down onto the desk as the four page AO 360 stack thumps beside the tray, a bond white name card reading Signed by then-Gov. Mike Dunleavy, two closed section tabs on its edge, and the REGULATORY REDUCTION tab lifting with a thread to December 31st",
+      "ambient": "the tube's hum and a quiet room tone with paper settling",
+      "hero": {
+        "name": "AO 360 stack + name card + section tabs + InTray + Dotty",
+        "parts": 40,
+        "zones": 3,
+        "detail_note": "primary the stack and its tabs 60%, secondary the name card 25%, tertiary Dotty ducking 15%"
+      },
+      "id": 2,
+      "start_s": 6.56,
+      "t": "6.560-11.400"
+    },
+    {
+      "title": "The count",
+      "vo_line": 2,
+      "framing": "data-panel",
+      "scale": "medium",
+      "height": "eye",
+      "stage": "records-room-count",
+      "pov": "eye-level-immersive",
+      "layout": "fullbleed-split",
+      "motion_vector": "horizontal-traverse",
+      "hero_treatment": "multiplicity-swarm",
+      "camera": "truckAcross:trucks right from the sheets leaving to the stampede burying the tray",
+      "transition_in": "whip-pan",
+      "thread": "build",
+      "stage3d": "planes",
+      "centered": "the Odometer small up top x360 to 720 y460 to 640, the 179 stack and the sheets leaving x60 to 480 y780 to 1200, the 346 stack and the tray x560 to 1020 y740 to 1240, the net gain band across the overhang at about y760 to 840, chips y1250 to 1320",
+      "means": "The counter's wheels whir up and steam as a PaperStorm of 94,444 reviewed sprays out, 179 sheets leave single file to the left and 346 stampede in from the right to bury Dotty's tray, and the 346 stack's overhang over the 179 lights up as the net gain of 167",
+      "ambient": "the tube's hum, a counter whir and drifting paper",
+      "hero": {
+        "name": "Odometer + PaperStorm + 179 and 346 sheet stacks + InTray",
+        "parts": 52,
+        "zones": 3,
+        "detail_note": "primary the two streams of sheets 60%, secondary the net gain band 25%, tertiary the counter 15%"
+      },
+      "id": 3,
+      "start_s": 11.4,
+      "t": "11.400-19.900"
+    },
+    {
+      "title": "Page four",
+      "vo_line": 3,
+      "framing": "macro-closeup",
+      "scale": "insert",
+      "height": "overhead",
+      "stage": "page-four",
+      "pov": "macro-closeup",
+      "layout": "single-object-void",
+      "motion_vector": "radial-emanate",
+      "hero_treatment": "data-as-subject",
+      "camera": "dollyThrough+orbitReveal:holds straight down on page four as it turns and then pulls back and swings to a high three-quarter to follow the arrow past the counter into the tab",
+      "transition_in": "mask-wipe",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "page four full frame x100 to 980 y480 to 1320, the glowing line at about y900 with its credit under it and the PERMITTING REFORM heading above it at y820, then at the b10 freeze in a high three-quarter (the headline faded at 2.6 s, so y440 to 640 is the Odometer's) the Odometer upper left x80 to 420 y460 to 640, the page four line x480 to 900 y880 to 920, the arrow leg 1 from the line's left end up-left to (470, 700) clearing the bezel bottom by 60 px, one hard turn, leg 2 down-right to the tab x860 to 960 y1040 to 1100, Dotty bursting from the pile x110 to 410 y940 to 1260 at least 260 px tall, the plate x500 to 1000 y1180 to 1290",
+      "means": "A DocumentFlip turns the stack to page four, the line Leverage technology, such as artificial intelligence glowing violet beside the PERMITTING REFORM heading, then a pull out to a high three-quarter as a thin violet arrow passes the Odometer and dives into the PERMITTING REFORM tab, and Dotty bursting out of the pile",
+      "ambient": "a hushed room tone and the violet line's soft shimmer",
+      "hero": {
+        "name": "DocumentFlip page four + violet line + arrow + Odometer + Dotty",
+        "parts": 38,
+        "zones": 3,
+        "detail_note": "primary the glowing line and the arrow 60%, secondary Dotty's burst 30%, tertiary the counter 10%"
+      },
+      "id": 4,
+      "start_s": 19.9,
+      "t": "19.900-25.340"
+    },
+    {
+      "title": "Too wide for the window",
+      "vo_line": 4,
+      "framing": "subject-portrait",
+      "scale": "close",
+      "height": "eye",
+      "stage": "odometer-digit-window",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "push-in-only",
+      "hero_treatment": "single-organic-hero",
+      "camera": "static:locked on the digit window so the third Odometer close-up reads as Dotty's gag and not another push on the counter",
+      "transition_in": "match-action",
+      "thread": "carry",
+      "stage3d": "planes",
+      "centered": "the Odometer's digit window x240 to 840 y560 to 860 filling the frame, Dotty pressed sideways against it at least 300 px tall, the plate y1250 to 1320",
+      "means": "Dotty's burst carries into her pressing against the Odometer's round digit window in close-up, three times too wide for it, sticking sideways and peeling off while the wheels stay on 167",
+      "ambient": "the tube's hum and the counter's idle tick close up",
+      "hero": {
+        "name": "Dotty + the Odometer's digit window",
+        "parts": 30,
+        "zones": 3,
+        "detail_note": "primary Dotty squeezed sideways 60%, secondary the window and its 167 wheels 40%"
+      },
+      "id": 5,
+      "start_s": 25.34,
+      "t": "25.340-27.400"
+    },
+    {
+      "title": "Inside the drawer",
+      "vo_line": 5,
+      "framing": "alt-vantage",
+      "scale": "medium",
+      "height": "overhead",
+      "stage": "permitting-reform-drawer",
+      "pov": "top-down-map",
+      "layout": "grid-modular",
+      "motion_vector": "vertical-descent",
+      "hero_treatment": "single-organic-hero",
+      "camera": "craneDown+dollyThrough:cranes down into the drawer along the arrow's path from overhead to a high angle about 55 degrees and tracks along the dividers with Dotty to the empty label holder",
+      "transition_in": "hard-cut",
+      "thread": "travel",
+      "stage3d": "planes",
+      "centered": "the drawer interior seen at a high angle about 55 degrees down its length, warm enamel walls x60 and x1020, three labelled dividers receding, Dotty upright facing the lens x300 to 600 y700 to 1100 with her face at least 90 px, the card on its divider to her right x640 to 1000 y720 to 900, the empty label holder in the foreground x300 to 780 y1120 to 1300 by b14 with its plate inside it",
+      "means": "A hard cut along the violet arrow's path (the arrow itself not drawn) into the open PERMITTING REFORM drawer, the crane starting overhead and settling at a high angle about 55 degrees down the drawer's length, warm enamel walls and dividers at card-catalog scale, Dotty filed upright among bond white folders, the spokesperson's words landing as a card on a divider, Dotty walking past the DIGITIZATION, AUTOMATION and PUBLIC ACCESS dividers to the front, then the AI row's enamel label holder with its slot empty, no tool named",
+      "ambient": "a hollow enamel drawer tone and folders shifting softly",
+      "hero": {
+        "name": "Dotty + permitting drawer + labelled dividers + ClaimChip card + empty label holder",
+        "parts": 44,
+        "zones": 3,
+        "detail_note": "primary Dotty among the folders 50%, secondary the card 30%, tertiary the empty slot 20%"
+      },
+      "id": 6,
+      "start_s": 27.4,
+      "t": "27.400-38.040"
+    },
+    {
+      "title": "The line on its own",
+      "vo_line": 7,
+      "framing": "push-detail",
+      "scale": "close",
+      "height": "eye",
+      "stage": "page-four-margin",
+      "pov": "eye-level-immersive",
+      "layout": "centered-hero-lowerthird",
+      "motion_vector": "vertical-rise",
+      "hero_treatment": "data-as-subject",
+      "camera": "riseWith+dollyThrough:rises with the self-drawing bracket up the page four line and then pushes past Dotty into the Odometer wheels to loop",
+      "transition_in": "graphic-match",
+      "thread": "match",
+      "stage3d": "planes",
+      "centered": "page four's margin x80 to 1000 y600 to 1320, the bracketed line at about y820 to 900, the AO 360 cover folded back x620 to 1000 y500 to 820 with the name card on it x660 to 980 y560 to 700 and the ink-black flag on its top edge, Dotty x120 to 460 y880 to 1320 inside the bracket, the Odometer soft behind upper centre x360 to 720 y440 to 620 on 167, then full frame for the loop",
+      "means": "A graphic match from the empty label slot's rectangle to the page four line, easing back to take in the AO 360 cover folded back beside it, where a second bond white name card reads Gov. Jonathan Kreiss-Tomkins with plans to amend and an ink-black amendment flag tabs onto the cover's edge, a violet bracket draws itself off the arrow's ink around the line alone, Dotty steps inside the bracket, and the camera pushes past her into the Odometer still on 167 as its wheels start to roll to loop",
+      "ambient": "the tube's hum and the counter's idle tick",
+      "hero": {
+        "name": "page four line + violet bracket + AO 360 cover + name card + amendment flag + Dotty + Odometer",
+        "parts": 48,
+        "zones": 3,
+        "detail_note": "primary the bracketed line and Dotty 60%, secondary the cover, name card and flag 25%, tertiary the counter on 167 15%"
+      },
+      "id": 7,
+      "start_s": 38.04,
+      "t": "38.040-45.280"
+    }
+  ],
+  "beats": [
+    {
+      "id": 1,
+      "shot": 1,
+      "at_s": 0.0,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "On December thirty first, a Department of Law tally had Alaska up one hundred sixty seven regulations.",
+      "phrase": "On December thirty first,",
+      "shows": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels rolls fast from a blur to 167 with eased acceleration and a last-wheel settle under the fluorescent tube beside a framed Alaska map (AlaskaOutline, no pins or labels) on the rose wall, the headline and the tally chip already up with a small AO 360 kicker above the headline, the camera pushing slowly in and low on the bezel, a plate reads 167 \u00b7 Dept. of Law tally, via ADN \u00b7 AO 360 \u00b7 signed by then-Gov. Mike Dunleavy",
+      "sfx": "roll",
+      "means": "167 \u00b7 dept. of law tally, via adn \u00b7 ao 360 \u00b7 signed by then-gov. mike dunleavy",
+      "rehook": "",
+      "draw": {
+        "subject": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels",
+        "action": "rolls fast from a blur to 167 with eased acceleration and a last-wheel settle under the fluorescent tube beside a framed Alaska map (AlaskaOutline, no pins or labels) on the rose wall, the headline and the tally chip already up with a small AO 360 kicker above the headline, the camera pushing slowly in and low on the bezel",
+        "emotion": "tense",
+        "annotation": "167 \u00b7 Dept. of Law tally, via ADN \u00b7 AO 360 \u00b7 signed by then-Gov. Mike Dunleavy"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-10",
+        "c-01"
+      ],
+      "choreo": {
+        "primary": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels rolls fast from a blur to 167 with eased acceleration and a last-wheel settle under the fluorescent tube beside a framed Alaska map (AlaskaOutline, no pins or labels) on the rose wall, the headline and the tally chip already up with a small AO 360 kicker above the headline, the camera pushing slowly in and low on the bezel, a plate reads 167 \u00b7 Dept. of Law tally, via ADN \u00b7 AO 360 \u00b7 signed by then-Gov. Mike Dunleavy",
+        "reaction": "the bezel's brass catches a flicker from the tube",
+        "ambient": "the fluorescent tube's hum and a wall clock tick"
+      },
+      "t": "0.000-0.610",
+      "key": 1
+    },
+    {
+      "id": 2,
+      "shot": 1,
+      "at_s": 0.61,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 0.61
+      },
+      "offset": 0.61,
+      "vo": "On December thirty first, a Department of Law tally had Alaska up one hundred sixty seven regulations.",
+      "phrase": "thirty first, a Department",
+      "shows": "a December 31st TearCalendar page pinned left of the counter tears off and flutters down past the counter, and below it Dotty peeks up over the front wall of a wooden IN tray with only her eyes showing, following the page down, a plate reads December 31st",
+      "sfx": "tear",
+      "means": "december 31st",
+      "rehook": "",
+      "draw": {
+        "subject": "a December 31st TearCalendar page pinned left of the counter",
+        "action": "tears off and flutters down past the counter, and below it Dotty peeks up over the front wall of a wooden IN tray with only her eyes showing, following the page down",
+        "emotion": "wary",
+        "annotation": "December 31st"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-02"
+      ],
+      "choreo": {
+        "primary": "a December 31st TearCalendar page pinned left of the counter tears off and flutters down past the counter, and below it Dotty peeks up over the front wall of a wooden IN tray with only her eyes showing, following the page down, a plate reads December 31st",
+        "reaction": "the torn stub on the calendar flaps twice",
+        "ambient": "the fluorescent tube's hum and a wall clock tick"
+      },
+      "t": "0.610-3.490",
+      "key": 2
+    },
+    {
+      "id": 3,
+      "shot": 1,
+      "at_s": 3.49,
+      "vo_line": 0,
+      "anchor": {
+        "vo_line": 0,
+        "fraction": 0.0,
+        "offset": 3.49
+      },
+      "offset": 3.49,
+      "vo": "On December thirty first, a Department of Law tally had Alaska up one hundred sixty seven regulations.",
+      "phrase": "up one hundred sixty",
+      "shows": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral rises in the tray until her whole form shows, her AI row large and readable with its label lit a faint violet and its tick box blank, and she looks down at her own empty box as the camera's push lands on it, while a NET GAIN tag swings in and hooks onto the counter's bezel up and away from her, a plate reads net gain of 167 \u00b7 Dept. of Law tally, via ADN",
+      "sfx": "pop",
+      "means": "net gain of 167 \u00b7 dept. of law tally, via adn",
+      "rehook": "",
+      "draw": {
+        "subject": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral",
+        "action": "rises in the tray until her whole form shows, her AI row large and readable with its label lit a faint violet and its tick box blank, and she looks down at her own empty box as the camera's push lands on it, while a NET GAIN tag swings in and hooks onto the counter's bezel up and away from her",
+        "emotion": "curious",
+        "annotation": "net gain of 167 \u00b7 Dept. of Law tally, via ADN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-10",
+        "c-05"
+      ],
+      "choreo": {
+        "primary": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral rises in the tray until her whole form shows, her AI row large and readable with its label lit a faint violet and its tick box blank, and she looks down at her own empty box as the camera's push lands on it, while a NET GAIN tag swings in and hooks onto the counter's bezel up and away from her, a plate reads net gain of 167 \u00b7 Dept. of Law tally, via ADN",
+        "reaction": "the tag swings twice and settles on the bezel",
+        "ambient": "the fluorescent tube's hum and a wall clock tick"
+      },
+      "t": "3.490-6.560",
+      "key": 3
+    },
+    {
+      "id": 4,
+      "shot": 2,
+      "at_s": 6.56,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Former Governor Dunleavy's order set that deadline for cutting regulatory requirements.",
+      "phrase": "Former Governor Dunleavy's order",
+      "shows": "the four page AO 360 stack thumps down on the desk beside the tray with a dust puff as a bond white name card stands up on its cover, two closed section tabs standing on its edge, and Dotty ducks at the thud, a plate reads AO 360 \u00b7 signed by then-Gov. Mike Dunleavy \u00b7 REGULATORY REDUCTION \u00b7 PERMITTING REFORM",
+      "sfx": "thud",
+      "means": "ao 360 \u00b7 signed by then-gov. mike dunleavy \u00b7 regulatory reduction \u00b7 permitting reform",
+      "rehook": "",
+      "draw": {
+        "subject": "the four page AO 360 stack",
+        "action": "thumps down on the desk beside the tray with a dust puff as a bond white name card stands up on its cover, two closed section tabs standing on its edge, and Dotty ducks at the thud",
+        "emotion": "startled",
+        "annotation": "AO 360 \u00b7 signed by then-Gov. Mike Dunleavy \u00b7 REGULATORY REDUCTION \u00b7 PERMITTING REFORM"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-01",
+        "c-06"
+      ],
+      "choreo": {
+        "primary": "the four page AO 360 stack thumps down on the desk beside the tray with a dust puff as a bond white name card stands up on its cover, two closed section tabs standing on its edge, and Dotty ducks at the thud, a plate reads AO 360 \u00b7 signed by then-Gov. Mike Dunleavy \u00b7 REGULATORY REDUCTION \u00b7 PERMITTING REFORM",
+        "reaction": "the tabs quiver on the stack edge",
+        "ambient": "the tube's hum and a quiet room tone with paper settling"
+      },
+      "t": "6.560-9.190",
+      "key": 4
+    },
+    {
+      "id": 5,
+      "shot": 2,
+      "at_s": 9.19,
+      "vo_line": 1,
+      "anchor": {
+        "vo_line": 1,
+        "fraction": 0.0,
+        "offset": 2.63
+      },
+      "offset": 2.63,
+      "vo": "Former Governor Dunleavy's order set that deadline for cutting regulatory requirements.",
+      "phrase": "cutting regulatory requirements.",
+      "shows": "the REGULATORY REDUCTION tab lifts and a thin ink thread draws from it up to the torn December 31st calendar stub, while the PERMITTING REFORM tab stays closed and unlit, a plate reads regulatory requirements \u00b7 by December 31st",
+      "sfx": "snap-twang",
+      "means": "regulatory requirements \u00b7 by december 31st",
+      "rehook": "",
+      "draw": {
+        "subject": "the REGULATORY REDUCTION tab",
+        "action": "lifts and a thin ink thread draws from it up to the torn December 31st calendar stub, while the PERMITTING REFORM tab stays closed and unlit",
+        "emotion": "focused",
+        "annotation": "regulatory requirements \u00b7 by December 31st"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-02",
+        "c-06"
+      ],
+      "choreo": {
+        "primary": "the REGULATORY REDUCTION tab lifts and a thin ink thread draws from it up to the torn December 31st calendar stub, while the PERMITTING REFORM tab stays closed and unlit, a plate reads regulatory requirements \u00b7 by December 31st",
+        "reaction": "the thread tightens with a tiny twang",
+        "ambient": "the tube's hum and a quiet room tone with paper settling"
+      },
+      "t": "9.190-11.400",
+      "key": 5,
+      "sfx_offset_frames": 22,
+      "sfx_offset_reason": "the twang lands as the ink thread snaps taut to the calendar stub and starts to wobble, t5+22 in S2"
+    },
+    {
+      "id": 6,
+      "shot": 3,
+      "at_s": 11.4,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Of ninety four thousand four hundred forty four reviewed, one hundred seventy nine were eliminated. Three hundred forty six new ones were added.",
+      "phrase": "Of ninety four thousand",
+      "shows": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels whir up into a blur, the bezel puffs steam with a hiss and a PaperStorm of reviewed sheets sprays out across the room in front of the wall, a plate reads 94,444 reviewed \u00b7 Dept. of Law tally, via ADN",
+      "sfx": "ratchet-whirr",
+      "means": "94,444 reviewed \u00b7 dept. of law tally, via adn",
+      "rehook": "",
+      "draw": {
+        "subject": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels",
+        "action": "whir up into a blur, the bezel puffs steam with a hiss and a PaperStorm of reviewed sheets sprays out across the room in front of the wall",
+        "emotion": "frantic",
+        "annotation": "94,444 reviewed \u00b7 Dept. of Law tally, via ADN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-07"
+      ],
+      "choreo": {
+        "primary": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels whir up into a blur, the bezel puffs steam with a hiss and a PaperStorm of reviewed sheets sprays out across the room in front of the wall, a plate reads 94,444 reviewed \u00b7 Dept. of Law tally, via ADN",
+        "reaction": "loose sheets drift past the lens",
+        "ambient": "the tube's hum, a counter whir and drifting paper"
+      },
+      "t": "11.400-14.790",
+      "key": 6,
+      "sfx_hits": [
+        0.27,
+        0.54
+      ]
+    },
+    {
+      "id": 7,
+      "shot": 3,
+      "at_s": 14.79,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 3.39
+      },
+      "offset": 3.39,
+      "vo": "Of ninety four thousand four hundred forty four reviewed, one hundred seventy nine were eliminated. Three hundred forty six new ones were added.",
+      "phrase": "one hundred seventy nine",
+      "shows": "179 sheets leave the tall stack single file toward the left edge with a soft paper slip each, each one pausing politely at the frame line to let the next pass, a thin short stack left behind, a plate reads 179 eliminated \u00b7 Dept. of Law tally, via ADN",
+      "sfx": "page",
+      "means": "179 eliminated \u00b7 dept. of law tally, via adn",
+      "rehook": "",
+      "draw": {
+        "subject": "179 sheets",
+        "action": "leave the tall stack single file toward the left edge with a soft paper slip each, each one pausing politely at the frame line to let the next pass, a thin short stack left behind",
+        "emotion": "polite",
+        "annotation": "179 eliminated \u00b7 Dept. of Law tally, via ADN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-08"
+      ],
+      "choreo": {
+        "primary": "179 sheets leave the tall stack single file toward the left edge with a soft paper slip each, each one pausing politely at the frame line to let the next pass, a thin short stack left behind, a plate reads 179 eliminated \u00b7 Dept. of Law tally, via ADN",
+        "reaction": "the last one tips an imaginary hat",
+        "ambient": "the tube's hum, a counter whir and drifting paper"
+      },
+      "t": "14.790-17.310",
+      "key": 7
+    },
+    {
+      "id": 8,
+      "shot": 3,
+      "at_s": 17.31,
+      "vo_line": 2,
+      "anchor": {
+        "vo_line": 2,
+        "fraction": 0.0,
+        "offset": 5.91
+      },
+      "offset": 5.91,
+      "vo": "Of ninety four thousand four hundred forty four reviewed, one hundred seventy nine were eliminated. Three hundred forty six new ones were added.",
+      "phrase": "Three hundred forty six",
+      "shows": "346 sheets stampede in from the right in a rising paper rush and pile onto Dotty's tray with a flat thump, the last one flattening her paperclip with a boing, and beside the thin flat-topped 179 stack the taller flat-topped 346 stack's overhang lights up as a brass band, a plate reads 346 added \u00b7 net gain of 167 \u00b7 Dept. of Law tally, via ADN",
+      "sfx": "thump",
+      "means": "346 added \u00b7 net gain of 167 \u00b7 dept. of law tally, via adn",
+      "rehook": "",
+      "draw": {
+        "subject": "346 sheets",
+        "action": "stampede in from the right in a rising paper rush and pile onto Dotty's tray with a flat thump, the last one flattening her paperclip with a boing, and beside the thin flat-topped 179 stack the taller flat-topped 346 stack's overhang lights up as a brass band",
+        "emotion": "overwhelmed",
+        "annotation": "346 added \u00b7 net gain of 167 \u00b7 Dept. of Law tally, via ADN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-09",
+        "c-10"
+      ],
+      "choreo": {
+        "primary": "346 sheets stampede in from the right in a rising paper rush and pile onto Dotty's tray with a flat thump, the last one flattening her paperclip with a boing, and beside the thin flat-topped 179 stack the taller flat-topped 346 stack's overhang lights up as a brass band, a plate reads 346 added \u00b7 net gain of 167 \u00b7 Dept. of Law tally, via ADN",
+        "reaction": "the pile settles and one corner of Dotty's form sticks out",
+        "ambient": "the tube's hum, a counter whir and drifting paper"
+      },
+      "kick": true,
+      "t": "17.310-19.900",
+      "key": 8
+    },
+    {
+      "id": 9,
+      "shot": 4,
+      "at_s": 19.9,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "But the order's AI line sits under permitting reform, aimed at permitting information.",
+      "phrase": "But the order's AI",
+      "shows": "the AO 360 stack turns its pages with a long-edge DocumentFlip to page four, where one printed line comes on in violet light beside the PERMITTING REFORM heading, the glow rimming the page, a plate reads \"Leverage technology, such as artificial intelligence\" \u00b7 AO 360, page 4 \u00b7 PERMITTING REFORM",
+      "sfx": "page",
+      "means": "\"leverage technology, such as artificial intelligence\" \u00b7 ao 360, page 4 \u00b7 permitting reform",
+      "rehook": "",
+      "draw": {
+        "subject": "the AO 360 stack",
+        "action": "turns its pages with a long-edge DocumentFlip to page four, where one printed line comes on in violet light beside the PERMITTING REFORM heading, the glow rimming the page",
+        "emotion": "curious",
+        "annotation": "\"Leverage technology, such as artificial intelligence\" \u00b7 AO 360, page 4 \u00b7 PERMITTING REFORM"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-05",
+        "c-06"
+      ],
+      "choreo": {
+        "primary": "the AO 360 stack turns its pages with a long-edge DocumentFlip to page four, where one printed line comes on in violet light beside the PERMITTING REFORM heading, the glow rimming the page, a plate reads \"Leverage technology, such as artificial intelligence\" \u00b7 AO 360, page 4 \u00b7 PERMITTING REFORM",
+        "reaction": "the page's corner settles with a soft flap",
+        "ambient": "a hushed room tone and the violet line's soft shimmer"
+      },
+      "t": "19.900-23.470",
+      "key": 9
+    },
+    {
+      "id": 10,
+      "shot": 4,
+      "at_s": 23.47,
+      "vo_line": 3,
+      "anchor": {
+        "vo_line": 3,
+        "fraction": 0.0,
+        "offset": 3.57
+      },
+      "offset": 3.57,
+      "vo": "But the order's AI line sits under permitting reform, aimed at permitting information.",
+      "phrase": "aimed at permitting information.",
+      "shows": "a thin violet ink arrow draws off the glowing line as a straight dart, passes the brass Odometer without touching it, turns once hard and dives into the PERMITTING REFORM tab, and buried Dotty bursts up out of the 346 pile, the top sheets flying off her shoulders, a plate reads AI line covers permitting info only",
+      "sfx": "boing",
+      "means": "ai line covers permitting info only",
+      "rehook": "rehook: the story flips from the count to the AI line's real job, and the buried form bursts out",
+      "draw": {
+        "subject": "a thin violet ink arrow",
+        "action": "draws off the glowing line as a straight dart, passes the brass Odometer without touching it, turns once hard and dives into the PERMITTING REFORM tab, and buried Dotty bursts up out of the 346 pile, the top sheets flying off her shoulders",
+        "emotion": "defiant",
+        "annotation": "AI line covers permitting info only"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-06"
+      ],
+      "choreo": {
+        "primary": "a thin violet ink arrow draws off the glowing line as a straight dart, passes the brass Odometer without touching it, turns once hard and dives into the PERMITTING REFORM tab, and buried Dotty bursts up out of the 346 pile, the top sheets flying off her shoulders, a plate reads AI line covers permitting info only",
+        "reaction": "the pile's top sheets flip into the air and drift down",
+        "ambient": "a hushed room tone and the violet line's soft shimmer"
+      },
+      "t": "23.470-25.340",
+      "key": 10,
+      "sfx_hits": [
+        1.2
+      ]
+    },
+    {
+      "id": 11,
+      "shot": 5,
+      "at_s": 25.34,
+      "vo_line": 4,
+      "anchor": {
+        "vo_line": 4,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "So the tally can't grade it.",
+      "phrase": "So the tally can't",
+      "shows": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral presses herself against the Odometer's round digit window, three times too wide for it, sticks there sideways with a squeak, then peels off and drops back out of frame, a plate reads counts regulations \u00b7 Dept. of Law tally, via ADN",
+      "sfx": "squeak",
+      "means": "counts regulations \u00b7 dept. of law tally, via adn",
+      "rehook": "rehook: the AI line's job can't fit the counter's window",
+      "draw": {
+        "subject": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral",
+        "action": "presses herself against the Odometer's round digit window, three times too wide for it, sticks there sideways with a squeak, then peels off and drops back out of frame",
+        "emotion": "stubborn",
+        "annotation": "counts regulations \u00b7 Dept. of Law tally, via ADN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-10",
+        "c-06"
+      ],
+      "choreo": {
+        "primary": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral presses herself against the Odometer's round digit window, three times too wide for it, sticks there sideways with a squeak, then peels off and drops back out of frame, a plate reads counts regulations \u00b7 Dept. of Law tally, via ADN",
+        "reaction": "the digit wheels stay on 167 and don't budge",
+        "ambient": "the tube's hum and the counter's idle tick close up"
+      },
+      "t": "25.340-27.400",
+      "key": 11,
+      "sfx_hits": [
+        0.5,
+        0.967
+      ],
+      "sfx_offset_frames": 9,
+      "sfx_offset_reason": "the squeak lands on Dotty's first shove into the digit window, S5 f9, where the squeak lines draw"
+    },
+    {
+      "id": 12,
+      "shot": 6,
+      "at_s": 27.4,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Still, the department's spokesperson listed efforts to streamline permitting and use artificial intelligence.",
+      "phrase": "Still, the department's spokesperson",
+      "shows": "a ClaimChip card drops into the open PERMITTING REFORM drawer and snaps onto a warm enamel divider beside Dotty, who stands filed upright among the bond white folders facing the lens, its text typing on and its credit box sliding in under it, and she leans in to read it, a plate reads \"efforts to streamline permitting and use artificial intelligence\" \u00b7 Dept. of Law spokesperson Sam Curtis, via ADN",
+      "sfx": "snap",
+      "means": "\"efforts to streamline permitting and use artificial intelligence\" \u00b7 dept. of law spokesperson sam curtis, via adn",
+      "rehook": "",
+      "draw": {
+        "subject": "a ClaimChip card",
+        "action": "drops into the open PERMITTING REFORM drawer and snaps onto a warm enamel divider beside Dotty, who stands filed upright among the bond white folders facing the lens, its text typing on and its credit box sliding in under it, and she leans in to read it",
+        "emotion": "attentive",
+        "annotation": "\"efforts to streamline permitting and use artificial intelligence\" \u00b7 Dept. of Law spokesperson Sam Curtis, via ADN"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-13"
+      ],
+      "choreo": {
+        "primary": "a ClaimChip card drops into the open PERMITTING REFORM drawer and snaps onto a warm enamel divider beside Dotty, who stands filed upright among the bond white folders facing the lens, its text typing on and its credit box sliding in under it, and she leans in to read it, a plate reads \"efforts to streamline permitting and use artificial intelligence\" \u00b7 Dept. of Law spokesperson Sam Curtis, via ADN",
+        "reaction": "the card's fold creases flatten against the divider",
+        "ambient": "a hollow enamel drawer tone and folders shifting softly"
+      },
+      "t": "27.400-30.250",
+      "key": 12
+    },
+    {
+      "id": 13,
+      "shot": 6,
+      "at_s": 30.25,
+      "vo_line": 5,
+      "anchor": {
+        "vo_line": 5,
+        "fraction": 0.0,
+        "offset": 2.85
+      },
+      "offset": 2.85,
+      "vo": "Still, the department's spokesperson listed efforts to streamline permitting and use artificial intelligence.",
+      "phrase": "streamline permitting and use",
+      "shows": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral walks forward along the drawer past three enamel dividers labelled with the order's own words, DIGITIZATION, AUTOMATION and PUBLIC ACCESS, in neutral enamel with no glow and no ticks, while the card's last words, use artificial intelligence, underline in violet, and she reaches the drawer front as the label holder starts to slide in, her rows unchanged and her AI tick box blank, a plate reads DIGITIZATION \u00b7 AUTOMATION \u00b7 PUBLIC ACCESS",
+      "sfx": "chime",
+      "means": "digitization \u00b7 automation \u00b7 public access",
+      "rehook": "",
+      "draw": {
+        "subject": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral",
+        "action": "walks forward along the drawer past three enamel dividers labelled with the order's own words, DIGITIZATION, AUTOMATION and PUBLIC ACCESS, in neutral enamel with no glow and no ticks, while the card's last words, use artificial intelligence, underline in violet, and she reaches the drawer front as the label holder starts to slide in, her rows unchanged and her AI tick box blank",
+        "emotion": "hopeful",
+        "annotation": "DIGITIZATION \u00b7 AUTOMATION \u00b7 PUBLIC ACCESS"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-13",
+        "c-05"
+      ],
+      "choreo": {
+        "primary": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral walks forward along the drawer past three enamel dividers labelled with the order's own words, DIGITIZATION, AUTOMATION and PUBLIC ACCESS, in neutral enamel with no glow and no ticks, while the card's last words, use artificial intelligence, underline in violet, and she reaches the drawer front as the label holder starts to slide in, her rows unchanged and her AI tick box blank, a plate reads DIGITIZATION \u00b7 AUTOMATION \u00b7 PUBLIC ACCESS",
+        "reaction": "the underline settles under the card's last line",
+        "ambient": "a hollow enamel drawer tone and folders shifting softly"
+      },
+      "t": "30.250-34.370",
+      "key": 13
+    },
+    {
+      "id": 14,
+      "shot": 6,
+      "at_s": 34.37,
+      "vo_line": 6,
+      "anchor": {
+        "vo_line": 6,
+        "fraction": 0.0,
+        "offset": 0.59
+      },
+      "offset": 0.59,
+      "vo": "No AI tool is named on DNR or DEC home pages.",
+      "phrase": "tool is named on",
+      "shows": "the drawer's enamel label holder for the AI row slides into view at the front of the drawer, its card slot visibly empty with the no tool named plate inside the holder, and Dotty looks from the empty slot to her own blank AI box and back, a plate reads no tool named",
+      "sfx": "clunk",
+      "means": "no tool named",
+      "rehook": "",
+      "draw": {
+        "subject": "the drawer's enamel label holder for the AI row",
+        "action": "slides into view at the front of the drawer, its card slot visibly empty with the no tool named plate inside the holder, and Dotty looks from the empty slot to her own blank AI box and back",
+        "emotion": "uncertain",
+        "annotation": "no tool named"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-14"
+      ],
+      "choreo": {
+        "primary": "the drawer's enamel label holder for the AI row slides into view at the front of the drawer, its card slot visibly empty with the no tool named plate inside the holder, and Dotty looks from the empty slot to her own blank AI box and back, a plate reads no tool named",
+        "reaction": "the drawer's folders settle once behind her",
+        "ambient": "a hollow enamel drawer tone and folders shifting softly"
+      },
+      "t": "34.370-38.040",
+      "key": 14
+    },
+    {
+      "id": 15,
+      "shot": 7,
+      "at_s": 38.04,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 0.0
+      },
+      "offset": 0.0,
+      "vo": "Governor Jonathan Kreiss-Tomkins plans to amend the order, a chance to measure that line alone.",
+      "phrase": "Governor Jonathan Kreiss-Tomkins plans",
+      "shows": "a second bond white name card stands up on the AO 360 cover, folded back on the desk beside page four, and an ink-black paper amendment flag clips onto the cover's top edge, the whole order flagged, with no hand in frame, a plate reads Gov. Jonathan Kreiss-Tomkins \u00b7 plans to amend",
+      "sfx": "clip",
+      "means": "gov. jonathan kreiss-tomkins \u00b7 plans to amend",
+      "rehook": "",
+      "draw": {
+        "subject": "a second bond white name card",
+        "action": "stands up on the AO 360 cover, folded back on the desk beside page four, and an ink-black paper amendment flag clips onto the cover's top edge, the whole order flagged, with no hand in frame",
+        "emotion": "poised",
+        "annotation": "Gov. Jonathan Kreiss-Tomkins \u00b7 plans to amend"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-16"
+      ],
+      "choreo": {
+        "primary": "a second bond white name card stands up on the AO 360 cover, folded back on the desk beside page four, and an ink-black paper amendment flag clips onto the cover's top edge, the whole order flagged, with no hand in frame, a plate reads Gov. Jonathan Kreiss-Tomkins \u00b7 plans to amend",
+        "reaction": "the flag flutters once and settles on the cover edge",
+        "ambient": "the tube's hum and the counter's idle tick"
+      },
+      "t": "38.040-40.750",
+      "key": 15
+    },
+    {
+      "id": 16,
+      "shot": 7,
+      "at_s": 40.75,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 2.71
+      },
+      "offset": 2.71,
+      "vo": "Governor Jonathan Kreiss-Tomkins plans to amend the order, a chance to measure that line alone.",
+      "phrase": "order, a chance to",
+      "shows": "a thin violet ink bracket draws itself off the end of the page four arrow's ink, the film's own annotation in the AI line's colour, one straight margin bracket around the page four line alone, then rests",
+      "sfx": "swish",
+      "means": "draws itself off the end of the page four arrow's ink, the film's own annotation in the ai line's colour, one straight margin bracket around the page four line alone, then rests",
+      "rehook": "",
+      "draw": {
+        "subject": "a thin violet ink bracket",
+        "action": "draws itself off the end of the page four arrow's ink, the film's own annotation in the AI line's colour, one straight margin bracket around the page four line alone, then rests",
+        "emotion": "steady",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-16",
+        "c-05"
+      ],
+      "choreo": {
+        "primary": "a thin violet ink bracket draws itself off the end of the page four arrow's ink, the film's own annotation in the AI line's colour, one straight margin bracket around the page four line alone, then rests",
+        "reaction": "the bracket's ink settles with a faint sheen",
+        "ambient": "the tube's hum and the counter's idle tick"
+      },
+      "t": "40.750-42.070",
+      "key": 16
+    },
+    {
+      "id": 17,
+      "shot": 7,
+      "at_s": 42.07,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 4.03
+      },
+      "offset": 4.03,
+      "vo": "Governor Jonathan Kreiss-Tomkins plans to amend the order, a chance to measure that line alone.",
+      "phrase": "measure that line alone.",
+      "shows": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral hops down into the margin inside the bracket, lands with a small tap and stands beside the glowing line, her AI tick box still blank, while the Odometer stays soft behind her on 167 beside the framed Alaska map on the rose wall",
+      "sfx": "tap",
+      "means": "hops down into the margin inside the bracket, lands with a small tap and stands beside the glowing line, her ai tick box still blank, while the odometer stays soft behind her on 167 beside the framed alaska map on the rose wall",
+      "rehook": "",
+      "draw": {
+        "subject": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral",
+        "action": "hops down into the margin inside the bracket, lands with a small tap and stands beside the glowing line, her AI tick box still blank, while the Odometer stays soft behind her on 167 beside the framed Alaska map on the rose wall",
+        "emotion": "curious",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-05",
+        "c-10"
+      ],
+      "choreo": {
+        "primary": "Dotty, the manila permit form with a face, a paperclip, a dusty sage header band and four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and AI, the AI row's tick box blank and neutral hops down into the margin inside the bracket, lands with a small tap and stands beside the glowing line, her AI tick box still blank, while the Odometer stays soft behind her on 167 beside the framed Alaska map on the rose wall",
+        "reaction": "one more sheet flutters into the tray behind her",
+        "ambient": "the tube's hum and the counter's idle tick"
+      },
+      "t": "42.070-42.870",
+      "key": 17
+    },
+    {
+      "id": 18,
+      "shot": 7,
+      "at_s": 42.87,
+      "vo_line": 7,
+      "anchor": {
+        "vo_line": 7,
+        "fraction": 0.0,
+        "offset": 4.83
+      },
+      "offset": 4.83,
+      "vo": "Governor Jonathan Kreiss-Tomkins plans to amend the order, a chance to measure that line alone.",
+      "phrase": "alone.",
+      "shows": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels comes into focus as the camera pushes past Dotty into the Odometer close-up that matches the open, the grade crossing back to the office tube, still on 167, and its wheels begin to roll as the loop restarts",
+      "sfx": "roll",
+      "means": "comes into focus as the camera pushes past dotty into the odometer close-up that matches the open, the grade crossing back to the office tube, still on 167, and its wheels begin to roll as the loop restarts",
+      "rehook": "",
+      "draw": {
+        "subject": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels",
+        "action": "comes into focus as the camera pushes past Dotty into the Odometer close-up that matches the open, the grade crossing back to the office tube, still on 167, and its wheels begin to roll as the loop restarts",
+        "emotion": "tense",
+        "annotation": "none"
+      },
+      "plate_at": "on-object",
+      "claims": [
+        "c-10"
+      ],
+      "choreo": {
+        "primary": "the brass Odometer mounted on the taupe filing-cabinet wall, its rolling digit wheels comes into focus as the camera pushes past Dotty into the Odometer close-up that matches the open, the grade crossing back to the office tube, still on 167, and its wheels begin to roll as the loop restarts",
+        "reaction": "the bezel catches the tube's flicker again",
+        "ambient": "the tube's hum and the counter's idle tick"
+      },
+      "t": "42.870-45.280",
+      "key": 18
+    }
+  ]
+}

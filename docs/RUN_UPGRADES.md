@@ -4389,3 +4389,11 @@ Not done:
 - outgoing-shot-layers-survive-cut (probed, not an outgoing layer), transition-opens-on-stand-in, pullout-shows-tile-rectangle, box-field-overlap, tundra-vertical-banding, runner-phase-mark-skipped and the older queue
 
 Every verify command in the engineer's report was rerun by the runner and passed (11 of 11). No model, effort, permission or gate-weakening change, and story_guard, caption_gate, post_windows and x_series untouched.
+
+
+## 2026-12-31 Dispatch "The Line on Page Four" (AO 360, 167 More)
+
+Shipped Dispatch1231, hero Dotty, 57.57 s with credits, Gemini Sulafat voice, MacLeod "Aretes". Story: on AO 360's December 31st deadline a Department of Law tally via ADN had Alaska up a net 167 regulations (179 eliminated, 346 added of 94,444 reviewed), and the order's one AI line sits under permitting reform, aimed at permitting information, with no AI tool named.
+Gates: Gate 0 0B and 0D to the r2 cap with open notes carried, 0E shipped r2, 0F shipped on the third editor read (stamp eab0000e87b3). Source gates clean on the third source-only pass. Panel round 1 j1 7.412 withdrawn on the editor's findings; round 2 7.468 / 7.774 / 7.724, median 7.72 (bar 7.0), no blockers, ship_gate check PASS. Caption 8.15, 8.31, 8.41, shipped round 3 at the three round cap, below the 8.5 bar, disclosed.
+In-run fixes: S1 to S7 authored (1d3b267, a20c39e, 0267cb5, a9cf4e7, a3200a8), panel round 1 fixes and sound on the final picture (b5cfabb), DISPATCH_STANDARD 2026-12-31 block (4774f37, 916d8ba), c-15 moved to claims.json reserve, visible_copy reads the Plate {text, sub} contract.
+Queued for the machine pass: 14 (11 panel and gate entries at 916d8ba, plus caption-fold-line1-limit repeat 1, caption-scorer-hair-under-bar repeat 13, upload-media-branch-parallel-race). Repeat offender: caption-scorer-hair-under-bar.

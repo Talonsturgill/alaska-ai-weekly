@@ -1,0 +1,16 @@
+{
+  "0B": [
+    "Round 2 fixes applied with no third read: S7 has no hand or pen, the Kreiss-Tomkins card and an ink-black amendment flag sit on the AO 360 cover, and the violet bracket draws itself off the arrow's ink. Check on the cut that muted the governor's card never reads as aimed at the AI line.",
+    "b13 restaged as Dotty walking past neutral DIGITIZATION, AUTOMATION and PUBLIC ACCESS dividers with no glow or ticks. Check the drawer stretch (b12 to b14) doesn't sag and doesn't imply any of that work got done.",
+    "b14 has no glint: Dotty's look from slot to box and back plus the folders settling carry the absence. S5 is a locked camera. Check the Odometer close-up, seen three times (b1, b11, b18), reads as a gag and a loop and not a repeat.",
+    "Beats arrive at a near-metronomic 3.5 to 4 s on the estimate. After the conform to the real read, the back half should hold slightly longer instead of compressing evenly."
+  ],
+  "0D": [
+    "Round 2 fixes applied in art_direction.json round 3: element-keyed accent windows, Dotty's violet rim only at b9 to b10 and b16 to b18 (lower and right edges, top 18 percent masked), none at b11, arrow not drawn in S6.",
+    "Check the loop seam on the cut: S7's brass source on the soft Odometer from b15 and the cross-grade to office_tube over the b18 push should make the last frame's grade match b1.",
+    "Check the b10 signature frame against its repinned boxes: the arrow's second leg must not cross Dotty (x 110 to 410), and the plate sits x 500 to 1000, y 1180 to 1290.",
+    "Check S6 reads at the 55 degree camera: Dotty's face at least 90 px, the card text at least 34 px, the drawer warm enamel #8A7D72 and the folders bond white, so Dotty is the only manila.",
+    "Confirm Dotty exposes a header band colour param and ModelledFolder a tint param; if either is missing it is a declared shelf extension registered in ASSET_MANIFEST.md.",
+    "The board's estimated timing runs to 51.4 s against the 40 to 45 s voice band. Re-read every pinned time after the synth and conform."
+  ]
+}

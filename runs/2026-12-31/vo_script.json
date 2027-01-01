@@ -1,0 +1,84 @@
+{
+  "lines": [
+    {
+      "idx": 0,
+      "text": "On December thirty first, a Department of Law tally had Alaska up one hundred sixty seven regulations.",
+      "claims": [
+        "c-10",
+        "c-07"
+      ]
+    },
+    {
+      "idx": 1,
+      "text": "Former Governor Dunleavy's order set that deadline for cutting regulatory requirements.",
+      "claims": [
+        "c-02"
+      ]
+    },
+    {
+      "idx": 2,
+      "text": "Of ninety four thousand four hundred forty four reviewed, one hundred seventy nine were eliminated. Three hundred forty six new ones were added.",
+      "claims": [
+        "c-07",
+        "c-08",
+        "c-09"
+      ]
+    },
+    {
+      "idx": 3,
+      "text": "But the order's AI line sits under permitting reform, aimed at permitting information.",
+      "claims": [
+        "c-05",
+        "c-06"
+      ]
+    },
+    {
+      "idx": 4,
+      "text": "So the tally can't grade it.",
+      "claims": [
+        "c-10",
+        "c-06"
+      ]
+    },
+    {
+      "idx": 5,
+      "text": "Still, the department's spokesperson listed efforts to streamline permitting and use artificial intelligence.",
+      "claims": [
+        "c-13"
+      ]
+    },
+    {
+      "idx": 6,
+      "text": "No AI tool is named on DNR or DEC home pages.",
+      "claims": [
+        "c-14"
+      ]
+    },
+    {
+      "idx": 7,
+      "text": "Governor Jonathan Kreiss-Tomkins plans to amend the order, a chance to measure that line alone.",
+      "claims": [
+        "c-16"
+      ]
+    }
+  ],
+  "caption_fixups": {
+    "December thirty first": "December 31st",
+    "one hundred sixty seven": "167",
+    "ninety four thousand four hundred forty four": "94,444",
+    "one hundred seventy nine": "179",
+    "three hundred forty six": "346"
+  },
+  "caption_quotes": [],
+  "pronunciation": {
+    "Dunleavy": "dun-LEAVE-ee",
+    "Kreiss-Tomkins": "KRICE TOM-kins",
+    "AI": "A I",
+    "DNR": "D N R",
+    "DEC": "D E C"
+  },
+  "caption_split_after": [
+    "reviewed,",
+    "spokesperson listed"
+  ]
+}

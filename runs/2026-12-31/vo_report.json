@@ -1,0 +1,72 @@
+{
+  "backend": "gemini-tts",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Sulafat",
+  "take": 1,
+  "takes": 3,
+  "soundcheck": {
+    "pass": true,
+    "score": 0.986,
+    "heard": "On December 31st, a Department of Law tally had Alaska up 167 regulations. Former Governor Dunleavy's order set that deadline for cutting regulatory requirements. Of 94,444 reviewed, 179 were eliminated. 346 new ones were added. But the order's AI line sits under permitting reform, aimed at permitting information. So the tally can't grade it. Still, the Department's spokesperson listed efforts to streamline permitting and use artificial intelligence. No AI tool is named on DNR or DEC home pages. Governor Jonathan Christompkins plans to amend the order, a chance to measure that line alone.",
+    "checks": {
+      "word_accuracy": {
+        "wer": 0.027,
+        "pass": true
+      },
+      "no_leak": {
+        "leaked": [],
+        "pass": true
+      },
+      "expressive": {
+        "pitch_std_semitones": 5.75,
+        "voiced_frac": 0.65,
+        "pass": true
+      },
+      "duration": {
+        "seconds": 43.8,
+        "pass": true
+      },
+      "loudness": {
+        "lufs": null,
+        "pass": true
+      }
+    },
+    "diagnosis": "clean",
+    "seconds": 43.8,
+    "in_target_band": true,
+    "selection": "in the 40-45s band, best quality of 1 in-band take(s)"
+  },
+  "prompt_repairs": [
+    "pronunciation guide injected into the notes (5 entries)"
+  ],
+  "runtime_warning": null,
+  "gap_share": {
+    "min_gap_s": 0.35,
+    "gaps": 11,
+    "seconds": 7.0,
+    "runtime_s": 43.28,
+    "share": 0.1617,
+    "aim": 0.15,
+    "over_aim": true,
+    "longest_s": 0.82
+  },
+  "all_reports": [
+    {
+      "pass": true,
+      "score": 0.986,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.986,
+      "diagnosis": "clean"
+    },
+    {
+      "pass": true,
+      "score": 0.986,
+      "diagnosis": "clean"
+    }
+  ],
+  "watermark": "SynthID (Google) embedded in all Gemini TTS audio",
+  "license": "Google Gemini API preset voice (per-use billing)"
+}
