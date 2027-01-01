@@ -79,8 +79,17 @@ COMMA_PER_100W = 4.9
 # or all of it when it is shorter, must sit inside the first FOLD characters. 40 is about one
 # rendered mobile line, so the reader sees a full line of the take with "see more" cutting into
 # it. The move is the hook pattern in config/linkedin_caption_rubric.yaml, the number, then the
-# stall, then the stake on line 1 (about 95 characters at most), and the take opening line 2.
+# stall, then the stake on line 1 (99 characters at most, line1_ceiling), and the take opening line 2.
 TAKE_MIN_VISIBLE = 40
+
+
+def line1_ceiling(breaks=1):
+    """The longest line 1 the FOLD row passes when line 2 follows after `breaks` newlines and is
+    at least TAKE_MIN_VISIBLE long: FOLD - TAKE_MIN_VISIBLE - breaks, so 99 under a single line
+    break and 98 under a blank line (machine pass 2027-01-01, queue caption-fold-line1-limit: the
+    12-31 writer was briefed to 100 characters, one past what this row computes, and the round
+    paid an extra writer brief and an extra editor read)."""
+    return FOLD - TAKE_MIN_VISIBLE - breaks
 
 
 def fold_view(text):
@@ -208,9 +217,13 @@ def lint(text):
     need = min(TAKE_MIN_VISIBLE, len(line2)) if line2 is not None else 0
     if hook and len(hook) <= FOLD and line2 is not None and vis < need:
         cut = s2 - (FOLD - need)
+        l1_raw = t.split("\n", 1)[0]
+        ceiling = len(l1_raw) - cut
         fails.append(f"FOLD: line 2 starts at character {s2}, so only {vis} of its characters show above "
                      f"the {FOLD} character fold (need {need}, {TAKE_MIN_VISIBLE} or all of it when shorter). "
                      f"The take never counts toward the hook. Cut line 1 by at least {cut} characters, "
+                     f"to {ceiling} at most with this line break ({line1_ceiling(1)} under one newline, "
+                     f"{line1_ceiling(2)} under a blank line), "
                      f"the number, then the stall, then the stake, and open line 2 with the take.")
     # length
     if body_chars>HARD_MAX: fails.append(f"LENGTH: {body_chars} chars > {HARD_MAX} LinkedIn hard cap")
@@ -396,6 +409,17 @@ def self_test():
     ff = [f for f in lint(long2)[0] if f.startswith("FOLD:")]
     if not ff or "at least 23 characters" not in ff[0]:
         bad.append(f"FOLD did not fail a 17 character take opening with the right cut: {ff}")
+    # The line 1 ceiling (2027-01-01): 99 passes and 100 fails under one newline, 98 and 99 under a
+    # blank line, and the failure names the ceiling it computed.
+    take = "B" * 60 + "."
+    for sep, top in (("\n", line1_ceiling(1)), ("\n\n", line1_ceiling(2))):
+        at = [f for f in lint("A" * (top - 1) + "." + sep + take + "\n\nWhy?")[0] if f.startswith("FOLD:")]
+        over = [f for f in lint("A" * top + "." + sep + take + "\n\nWhy?")[0] if f.startswith("FOLD:")]
+        if at or not over or f"to {top} at most" not in over[0]:
+            bad.append(f"FOLD ceiling {top} under {sep!r}: a {top} character line 1 gave {at}, "
+                       f"{top + 1} gave {over}")
+    if (line1_ceiling(1), line1_ceiling(2)) != (99, 98):
+        bad.append(f"line1_ceiling gave {line1_ceiling(1)} and {line1_ceiling(2)}, expected 99 and 98")
     if any(f.startswith("FOLD:") for f in lint("One line only, nothing below it?")[0]):
         bad.append("FOLD fired on a one-line post")
     two = "One June day a sonar counted 855,936 sockeye in the river. " * 3 + "And more."

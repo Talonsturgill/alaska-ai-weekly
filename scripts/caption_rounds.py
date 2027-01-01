@@ -385,6 +385,16 @@ def brief(cards=None, rubric=RUBRIC, last=6, claims=CLAIMS):
     recent = cards[-last:]
     print(f"BEFORE THE FIRST SCORER, the levers (bar {thr}, cap {cap} rounds):")
     print(f"  HOOK PATTERN, from the first draft: {pattern}")
+    # THE LINE 1 CEILING (machine pass 2027-01-01; queue caption-fold-line1-limit). The 12-31 writer was
+    # briefed to 100 characters, one past what caption_check's FOLD row computes, and paid a round for it.
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from caption_check import line1_ceiling, TAKE_MIN_VISIBLE, FOLD
+        print(f"  LINE 1 CEILING: {line1_ceiling(1)} characters at most when line 2 follows one newline, "
+              f"{line1_ceiling(2)} after a blank line (the FOLD row needs {TAKE_MIN_VISIBLE} characters of "
+              f"line 2 inside the first {FOLD})")
+    except ImportError:                                    # pragma: no cover
+        pass
     # THE TAKE IS THE POST'S OWN (machine pass 2026-12-18; queue caption-first-draft-below-7). On 12-17 the first
     # draft scored 6.98 and the cap ended at 7.55 with hook and take lowest, because the editor's attribution
     # fixes moved the post's position onto a source. Facts carry attribution; the take does not.
@@ -423,8 +433,9 @@ def _self_test():
     with contextlib.redirect_stdout(buf):
         brief(fake)
     lines = buf.getvalue().splitlines()
-    assert "HOOK PATTERN" in lines[1] and "THE TAKE" in lines[2], lines
-    assert any(nm[-1] in ln for ln in lines[3:6]), lines
+    assert "HOOK PATTERN" in lines[1] and "LINE 1 CEILING: 99 " in lines[2] and "98 after" in lines[2], lines
+    assert "THE TAKE" in lines[3], lines
+    assert any(nm[-1] in ln for ln in lines[4:7]), lines
     tmp = tempfile.mkdtemp()
     try:
         bid = os.path.join(tmp, "bid.json")

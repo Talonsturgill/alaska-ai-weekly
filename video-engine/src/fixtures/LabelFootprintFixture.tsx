@@ -15,6 +15,10 @@
 // Weekly pass 2026-12-30 (caption-card-not-a-cover): shot 2, outside the camera as a film's caption is, a
 // tag the lib CaptionBar card sits on (must FAIL, Ep1229 r2's S7 GOAL tag under the card) beside a tag under
 // a band rect marked data-band="ok" that is not the card (decor caption_band_check owns, passes).
+// Weekly pass 2027-01-01 (card-over-label-type): shot 2, outside the camera, a divider tab drawn by a
+// component declared INSIDE the shot's render, so React remounts it and its <text> is a new node every
+// frame (Ep1231's Divider), with a quote card parked 14 px into the tab's plate for the whole shot (must
+// FAIL as a touch; before the probe kept a remounted label's id, no run ever reached 0.5 s).
 import React from 'react';
 import {CaptionBar} from '../lib/captions';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
@@ -81,6 +85,10 @@ const ShotOne: React.FC = () => {
 const ShotTwo: React.FC = () => {
   const f = useCurrentFrame();
   const z = 1 + Math.min(1, f / 6);
+  // Declared inside the render on purpose: a new component type every frame, so a remount every frame.
+  const Tab: React.FC<{l: string}> = ({l}) => (
+    <g transform="translate(760,1200)"><rect x={-140} y={-34} width={280} height={54} rx={6} fill="#B3A597" stroke="#111" strokeWidth={3} /><T x={0} y={8} size={30}>{l}</T></g>
+  );
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', inset: 0, transform: `translate(540px, 960px) scale(${z}) translate(-540px, -960px)`, transformOrigin: '0 0'}}>
@@ -98,6 +106,8 @@ const ShotTwo: React.FC = () => {
         </svg>
       </div>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
+        <Tab l="REMOUNT TAB" />
+        <g transform="translate(760,1100)"><rect x={-200} y={-80} width={400} height={160} rx={8} fill="#F5F1E6" stroke="#111" strokeWidth={5} /><T x={0} y={-10} size={30}>CARD ON THE TAB</T></g>
         <T x={220} y={1440} size={30}>GOAL TAG</T>
         <T x={540} y={1620} size={30}>BAND DECOR</T>
         <rect x={380} y={1590} width={320} height={44} fill="#2B2B2B" data-band="ok" />

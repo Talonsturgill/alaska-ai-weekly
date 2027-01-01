@@ -800,7 +800,9 @@ def self_test():
     touch, touch_notes = aggregate_touch(data)
     pairs = [set(r["texts"]) for r in touch]
     expect("fixture: the plate parked on the ATPCO label's backing fails as a touch",
-           pairs == [{"ATPCO", "DAILY REPORTS"}])
+           {"ATPCO", "DAILY REPORTS"} in pairs)
+    expect("fixture: the card parked on a tab that remounts every frame fails as a touch (Ep1231 S6 DIGITIZATION)",
+           {"REMOUNT TAB", "CARD ON THE TAB"} in pairs and len(pairs) == 2)
     expect("fixture: a tag printed on its own sign's plate is not a touch",
            not any("TAG" in set(r["texts"]) for r in touch + touch_notes))
     expect("fixture: the stack marked data-overlap=ok is a note, not a fail",

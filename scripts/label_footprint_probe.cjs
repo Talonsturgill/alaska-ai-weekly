@@ -16,6 +16,32 @@ function measureLabels() {
   const W = 1080, H = 1920, FA = W * H, CAPTION_TOP = 1330;
   if (!window.__lfIds) { window.__lfIds = new WeakMap(); window.__lfNext = 1; }
   const idOf = (e) => { if (!window.__lfIds.has(e)) window.__lfIds.set(e, window.__lfNext++); return window.__lfIds.get(e); };
+  // A REMOUNTED LABEL KEEPS ITS ID (machine pass 2027-01-01, queue card-over-label-type). Every run the check
+  // builds is keyed on the label's id, and the id was the DOM node's. A component declared inside a shot's
+  // render (Ep1231's `const Divider: React.FC = ...`) is a new component type every frame, so React remounts
+  // it and its <text> is a new node at every sample: DIGITIZATION took a fresh id each time and no run ever
+  // reached 15 frames, while the S6 quote card sat on its tab for 7.5 s with plates overlapping 247 by 9 to
+  // 25 px (all three seats named it, the gate read clean). A new node now inherits the id of the label with
+  // the same text nearest its centre on the previous sample, within REMOUNT_PX, when no live node holds it.
+  const REMOUNT_PX = 80;
+  const prevLabels = window.__lfPrev || [], nextLabels = [], claimed = new Set();
+  for (const e of document.querySelectorAll('svg text')) if (window.__lfIds.has(e)) claimed.add(window.__lfIds.get(e));
+  const labelId = (t, text, r) => {
+    const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+    if (!window.__lfIds.has(t)) {
+      let best = null, bd = REMOUNT_PX;
+      for (const p of prevLabels) {
+        if (p.text !== text || claimed.has(p.id)) continue;
+        const dd = Math.hypot(p.cx - cx, p.cy - cy);
+        if (dd <= bd) { best = p; bd = dd; }
+      }
+      if (best) window.__lfIds.set(t, best.id);
+    }
+    const id = idOf(t);
+    claimed.add(id);
+    nextLabels.push({id, text, cx, cy});
+    return id;
+  };
   const styles = new Map(), ops = new Map();
   const st = (e) => { if (!styles.has(e)) styles.set(e, getComputedStyle(e)); return styles.get(e); };
   const op = (e) => {
@@ -152,7 +178,12 @@ function measureLabels() {
     const cols = Math.max(4, Math.min(48, Math.round(r.width / 7)));
     let onText = 0, covered = 0, left = 0, right = 0;
     const by = new Map(), byBox = new Map();
-    for (const fy of [0.48, 0.72]) {
+    // THE TOP OF THE CAPS COUNTS (machine pass 2027-01-01, queue card-over-label-type). The rows were 0.48
+    // and 0.72 of the glyph box, so a card whose bottom edge sat across the upper third of a label was never
+    // sampled: Ep1231's S6 quote card cut the top half of the DIGITIZATION tab from 30.8 to 37.5 s (all three
+    // seats) and this probe read it 0 percent covered. 0.28 is inside the cap band of the mono and serif
+    // faces (a 43 px MONO box runs its caps from about 0.21 to 0.86), so the row lands on ink, not ascent air.
+    for (const fy of [0.28, 0.48, 0.72]) {
       for (let i = 0; i < cols; i++) {
         const x = r.left + (i + 0.5) * r.width / cols, y = r.top + fy * r.height;
         if (x < 0 || x >= W || y < 0 || y >= H) continue;
@@ -211,11 +242,13 @@ function measureLabels() {
       face.struck = struckOn ? struck / struckOn : 0;
       face.struckBy = [...struckBy.entries()].sort((a, b) => b[1] - a[1])[0][0];
     }
-    if (!cut && frac === 0) { out.push({id: idOf(t), text, frac: 0, cut: false, onText, ...face}); continue; }
+    const lid = labelId(t, text, r);
+    if (!cut && frac === 0) { out.push({id: lid, text, frac: 0, cut: false, onText, ...face}); continue; }
     const top = [...by.entries()].sort((a, b) => b[1] - a[1])[0];
-    out.push({id: idOf(t), text, frac, cut, onText, ...face, side: left >= right ? 'left' : 'right',
+    out.push({id: lid, text, frac, cut, onText, ...face, side: left >= right ? 'left' : 'right',
       by: top ? top[0] : null, byBox: top ? byBox.get(top[0]) : null});
   }
+  window.__lfPrev = nextLabels;
   return out;
 }
 

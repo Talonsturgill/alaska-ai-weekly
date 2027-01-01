@@ -4397,3 +4397,18 @@ Shipped Dispatch1231, hero Dotty, 57.57 s with credits, Gemini Sulafat voice, Ma
 Gates: Gate 0 0B and 0D to the r2 cap with open notes carried, 0E shipped r2, 0F shipped on the third editor read (stamp eab0000e87b3). Source gates clean on the third source-only pass. Panel round 1 j1 7.412 withdrawn on the editor's findings; round 2 7.468 / 7.774 / 7.724, median 7.72 (bar 7.0), no blockers, ship_gate check PASS. Caption 8.15, 8.31, 8.41, shipped round 3 at the three round cap, below the 8.5 bar, disclosed.
 In-run fixes: S1 to S7 authored (1d3b267, a20c39e, 0267cb5, a9cf4e7, a3200a8), panel round 1 fixes and sound on the final picture (b5cfabb), DISPATCH_STANDARD 2026-12-31 block (4774f37, 916d8ba), c-15 moved to claims.json reserve, visible_copy reads the Plate {text, sub} contract.
 Queued for the machine pass: 14 (11 panel and gate entries at 916d8ba, plus caption-fold-line1-limit repeat 1, caption-scorer-hair-under-bar repeat 13, upload-media-branch-parallel-race). Repeat offender: caption-scorer-hair-under-bar.
+
+## 2027-01-01 machine pass (Phase 9)
+
+- caption-fold-line1-limit (repeat 1): caption_check.line1_ceiling gives the line 1 ceiling the FOLD row computes (99 under one newline, 98 under a blank line), named in the FOLD failure and in `caption_rounds.py brief`; phase 6B names 99 as the hard ceiling (ac8f5668)
+- mix-events-stop-counts-credits: dispatch_mix measures the events tail against STORY_SECS (props total minus the credits card), so the 12-31 "EVENTS stop at 42.9 s on a 57.6 s film" warning is gone; --ambience-self-test carries the 12-31 numbers (7831302e)
+- upload-media-branch-parallel-race: upload_video.py holds an flock on the media-branch clone for fetch, commit and push (900 s wait), so parallel uploads queue instead of racing (19cff1c5)
+- card-over-label-type: label_footprint_probe keeps a remounted label's id and samples a 0.28 cap row; rerun on Ep1231 it fails the S6 DIGITIZATION tab under the card 30.4 to 38.0 s, as a touch and as a cover, and nothing else (6837525f)
+
+Not done:
+
+- typed-card-lags-cue: escalated, the typing window is episode-local, so the lint needs a shared lib TypedText driven by vo_lines.json word times with a blank-card dwell assert
+- Motion, the lowest axis (16 of 30 judge cards), got no fix in this pass: held-figure-motion and the older repeat offenders (caption-scorer-hair-under-bar at 13, character-finish-lags-props redraw half, empty-top-third) stay queued
+- no engine system advance this pass
+
+Every verify command in the engineer's report was rerun by the runner and passed (logs in out/dispatch/bg/p9/). No model, effort, permission or gate-weakening change, and story_guard, caption_gate, post_windows and x_series untouched.
