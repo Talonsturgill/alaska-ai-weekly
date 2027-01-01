@@ -31,6 +31,9 @@ const C = {
 const INK = C.ink;
 const TALLY = 'Dept. of Law tally, via ADN';
 const LINE4 = '"Leverage technology, such as artificial intelligence"';
+// S7 sets the line in two rows at phone-readable size, split at the word break
+const LINE4_A = '"Leverage technology, such as';
+const LINE4_B = 'artificial intelligence"';
 const ROWS = ['DIGITIZATION', 'AUTOMATION', 'PUBLIC ACCESS', 'AI'];
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -257,6 +260,62 @@ const Blotter: React.FC<{y: number; f: number}> = ({y, f}) => (
     {[[30, 1], [1050, -1]].map(([cx, d]) => (
       <path key={cx} d={`M${cx},${y} L${cx + d * 150},${y} L${cx},${y + 150} Z`} fill={C.umber} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
     ))}
+    <BlotterDress y={y} f={f} />
+  </g>
+);
+
+/** the working desk's right half (the left half is kept clear for the December 31st page): a clipped stack of
+ *  pending forms, a pencil, a brass stamp on its ink pad and a mug whose steam keeps the near plane alive. No text. */
+const BlotterDress: React.FC<{y: number; f: number}> = ({y, f}) => (
+  <g>
+    {/* the pending forms, fanned, under a brass binder clip */}
+    <g transform={`translate(700 ${y + 96}) rotate(-7)`}>
+      <ContactShadow cx={130} cy={244} rx={170} ry={14} opacity={0.32} blur={8} />
+      {[3, 2, 1, 0].map((i) => (
+        <g key={i} transform={`rotate(${(i - 1.5) * 3.2} 130 120)`}>
+          <rect x={0 + i * 4} y={0 + i * 5} width={260} height={236} rx={4} fill={i ? '#E9E3D3' : C.bond} stroke={INK} strokeWidth={4} />
+        </g>
+      ))}
+      {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={26} y={48 + i * 30} width={200 - (i % 3) * 44} height={9} rx={4} fill={INK} opacity={0.18} />)}
+      <rect x={26} y={20} width={110} height={12} rx={5} fill={C.band} opacity={0.9} />
+      <g transform="translate(130 -6)">
+        <path d="M-34,-28 L-44,-70 M34,-28 L44,-70" stroke={C.steel} strokeWidth={6} strokeLinecap="round" fill="none" />
+        <rect x={-46} y={-30} width={92} height={40} rx={5} fill={C.brass} stroke={INK} strokeWidth={4} />
+        <rect x={-40} y={-26} width={80} height={9} rx={4} fill="#FFFFFF" opacity={0.35} />
+      </g>
+    </g>
+    {/* the pencil, lying across the blotter's lower edge */}
+    <g transform={`translate(560 ${y + 396}) rotate(-14)`}>
+      <ContactShadow cx={130} cy={22} rx={150} ry={7} opacity={0.3} blur={5} />
+      <rect x={0} y={0} width={230} height={22} rx={3} fill="#E0B347" stroke={INK} strokeWidth={4} />
+      <rect x={-28} y={0} width={30} height={22} rx={3} fill={C.roseD} stroke={INK} strokeWidth={4} />
+      <path d="M230,0 L270,11 L230,22 Z" fill="#EBD9B4" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M258,7 L270,11 L258,15 Z" fill={INK} />
+    </g>
+    {/* the brass stamp on its ink pad, face down */}
+    <g transform={`translate(600 ${y + 300})`}>
+      <ContactShadow cx={0} cy={36} rx={86} ry={10} opacity={0.34} blur={6} />
+      <rect x={-78} y={4} width={156} height={34} rx={6} fill={C.umber} stroke={INK} strokeWidth={4} />
+      <rect x={-66} y={8} width={132} height={10} rx={3} fill={C.violetD} opacity={0.55} />
+      <rect x={-46} y={-14} width={92} height={22} rx={3} fill={C.brassD} stroke={INK} strokeWidth={4} />
+      <rect x={-12} y={-66} width={24} height={54} rx={4} fill={C.brass} stroke={INK} strokeWidth={4} />
+      <ellipse cx={0} cy={-76} rx={30} ry={20} fill={C.cab} stroke={INK} strokeWidth={4} />
+      <ellipse cx={-8} cy={-82} rx={12} ry={6} fill="#FFFFFF" opacity={0.25} />
+    </g>
+    {/* the mug and its steam */}
+    <g transform={`translate(972 ${y + 78})`}>
+      <ContactShadow cx={0} cy={118} rx={70} ry={10} opacity={0.34} blur={6} />
+      <path d="M48,34 C96,34 96,92 46,92" fill="none" stroke={INK} strokeWidth={16} />
+      <path d="M48,34 C90,34 90,92 46,92" fill="none" stroke={C.enamel} strokeWidth={8} />
+      <path d="M-56,10 L56,10 L50,116 L-50,116 Z" fill={C.enamel} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <ellipse cx={0} cy={10} rx={56} ry={14} fill="#4A3426" stroke={INK} strokeWidth={4} />
+      <rect x={-40} y={26} width={12} height={76} rx={6} fill="#FFFFFF" opacity={0.18} />
+      {[0, 1, 2].map((i) => {
+        const ph = ((f + i * 24) % 72) / 72;
+        const sx = -20 + i * 20 + 10 * Math.sin(f / 11 + i * 2);
+        return <path key={i} d={`M${sx},${-6 - 80 * ph} c 14,-18 -14,-30 0,-50`} fill="none" stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" opacity={0.5 * Math.sin(Math.PI * ph)} />;
+      })}
+    </g>
   </g>
 );
 
@@ -1008,8 +1067,8 @@ const S7: React.FC<SceneProps> = ({p}) => {
   const glow = 0.26 + 0.24 * alone + 0.06 * Math.sin(f / 5);
   const sweep = ((f * 1.0) % 60) / 60;
   // the bracket path: off the arrowhead at the heading, down the margin, round the line
-  const B = 'M212 972 L96 1040 L96 1152 L138 1152';
-  const bLen = 135 + 112 + 42;
+  const B = 'M212 972 L96 1040 L96 1182 L138 1182';
+  const bLen = 135 + 142 + 42;
   return (
     <SVG>
       <defs>
@@ -1017,7 +1076,7 @@ const S7: React.FC<SceneProps> = ({p}) => {
         <filter id="s7near" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={14 * push} /></filter>
         <mask id="s7alone">
           <rect data-band="ok" x={-400} y={-400} width={2000} height={3000} fill="#FFFFFF" />
-          <rect x={80} y={1032} width={1000} height={132} rx={10} fill="#000000" />
+          <rect x={80} y={1040} width={1000} height={152} rx={10} fill="#000000" />
         </mask>
       </defs>
       {/* the wall, the counter and the empty tray, in S1's coordinates */}
@@ -1071,21 +1130,22 @@ const S7: React.FC<SceneProps> = ({p}) => {
             <text x={60} y={960} fontFamily={MONO} fontWeight={800} fontSize={24} fill={INK} opacity={0.7 * lab}>4</text>
             <text x={250} y={1000} fontFamily={MONO} fontWeight={800} fontSize={38} fill={INK} opacity={lab}>PERMITTING REFORM</text>
             {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((i) => (
-              <rect key={i} x={250} y={1196 + i * 46 + (i > 5 ? 40 : 0)} width={760 - (i % 3) * 120 - (i === 5 ? 300 : 0)} height={13} rx={6} fill={INK} opacity={0.22} />
+              <rect key={i} x={250} y={1220 + i * 46 + (i > 5 ? 40 : 0)} width={760 - (i % 3) * 120 - (i === 5 ? 300 : 0)} height={13} rx={6} fill={INK} opacity={0.22} />
             ))}
           </g>
           <rect data-band="ok" x={-40} y={900} width={1120} height={1400} fill={C.umber} opacity={0.3 * alone} />
         </g>
         {/* the line */}
-        <rect x={236} y={1074} width={776} height={50} rx={8} fill={C.violet} opacity={glow} />
-        <rect x={236 + 700 * sweep} y={1070} width={120} height={58} rx={10} fill={C.violetL} opacity={0.35 + 0.2 * alone} />
-        <text x={250} y={1107} fontFamily={MONO} fontWeight={800} fontSize={24} fill={C.violetD} opacity={lab}>{LINE4}</text>
+        <rect x={244} y={1060} width={768} height={122} rx={10} fill={C.violet} opacity={glow} />
+        <rect x={244 + 650 * sweep} y={1056} width={118} height={130} rx={12} fill={C.violetL} opacity={0.35 + 0.2 * alone} />
+        <text x={264} y={1108} fontFamily={MONO} fontWeight={800} fontSize={38} fill={C.violetD} opacity={lab}>{LINE4_A}</text>
+        <text x={264} y={1158} fontFamily={MONO} fontWeight={800} fontSize={38} fill={C.violetD} opacity={lab}>{LINE4_B}</text>
         {/* the page four arrow's ink, its head resting at the heading */}
         <path d="M640 842 Q 420 880 232 958" fill="none" stroke={C.violet} strokeWidth={8} strokeLinecap="round" />
         <path d="M250 940 L226 962 L258 970" fill="none" stroke={C.violet} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
         {br > 0 && <path d={B} fill="none" stroke={C.violetL} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" opacity={0.35} strokeDasharray={`${bLen}`} strokeDashoffset={bLen * (1 - br)} />}
         {br > 0 && <path d={B} fill="none" stroke={C.violet} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${bLen}`} strokeDashoffset={bLen * (1 - br)} />}
-        {br > 0 && br < 1 && (() => { const L = bLen * br; const q = L < 135 ? [212 - 116 * L / 135, 972 + 68 * L / 135] : L < 247 ? [96, 1040 + (L - 135)] : [96 + (L - 247), 1152]; return <circle cx={q[0]} cy={q[1]} r={13} fill={C.violetL} stroke={C.violet} strokeWidth={4} />; })()}
+        {br > 0 && br < 1 && (() => { const L = bLen * br; const q = L < 135 ? [212 - 116 * L / 135, 972 + 68 * L / 135] : L < 277 ? [96, 1040 + (L - 135)] : [96 + (L - 277), 1182]; return <circle cx={q[0]} cy={q[1]} r={13} fill={C.violetL} stroke={C.violet} strokeWidth={4} />; })()}
         {/* Dotty: startled by the clip, walks to the page's edge, hops into the margin on "measure" */}
         <g opacity={lab}>
           <DottyFig f={f} x={dX} y={dY + 6 * land} scale={0.5} cues={[7, 34, t16, t17, t17 + 15]} seed={9} mood={f < 30 ? 'wary' : f < t16 ? 'curious' : f < t17 ? 'read' : 'proud'} look={f < 30 ? 0.9 : f < t16 ? -0.5 : f < t17 ? -0.9 : 0.6} walk={walk > 0.01 && walk < 0.99 ? f / 3.8 : 0} sq={0.7 * land - 0.5 * (hop > 0 && hop < 1 ? Math.sin(Math.PI * hop) : 0)} armL={12 + 60 * startle + 40 * (hop > 0 && hop < 1 ? 1 : 0)} armR={12 + 60 * startle + 40 * (hop > 0 && hop < 1 ? 1 : 0)} lean={-3 * ease(f, t16, 14) * (1 - hop)} id="s7dt" />
