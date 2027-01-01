@@ -1,0 +1,116 @@
+{
+  "run_date": "2026-12-31",
+  "title": "The Line on Page Four",
+  "treatment": "Board keys, estimated timing (re-read after synth). S1 b1 to b3 deadline day, the Odometer rolls to 167 under the AO 360 kicker and the headline '167 more regulations, AI aimed at permitting', the December 31st TearCalendar page tears, Dotty rises with her AI row faint violet and blank, a NET GAIN tag hooks on the bezel. S2 b4 to b5 the AO 360 stack thumps down with a bond white name card 'AO 360 \u00b7 Gov. Mike Dunleavy' and the tabs REGULATORY REDUCTION and PERMITTING REFORM, the REGULATORY REDUCTION tab threads to December 31st. S3 b6 to b8 the count, 94,444 reviewed storm out, 179 leave single file, 346 stampede in and bury Dotty, the overhang lights as the net gain of 167. S4 b9 to b10 page four, the AI line glows violet beside PERMITTING REFORM, the arrow passes the counter and dives into the tab, Dotty bursts out (the signature shot). S5 b11 Dotty three times too wide for the counter's digit window. S6 b12 to b14 a hard cut down into the PERMITTING REFORM drawer, the spokesperson's words on a card on a divider, Dotty walking past the order's own DIGITIZATION, AUTOMATION and PUBLIC ACCESS dividers to the front, the AI row's label holder with its slot empty, no tool named. S7 b15 to b18 a graphic match from the empty slot to the page four line, a second name card 'Gov. Jonathan Kreiss-Tomkins \u00b7 plans to amend', the name card stands on the AO 360 cover with an ink-black amendment flag, a violet bracket draws itself off the arrow's ink around the line alone, Dotty hops inside the bracket, the camera pushes into the Odometer still on 167 and its wheels roll to loop.",
+  "palette": {
+    "roles": {
+      "sky": "records-room back wall, a dusty rose government plaster #CFA99E (shade #A8837A, highlight #E6C9BF), the fluorescent tube strip above it #F4F1E6, and a thin dark window strip high on the S1 wall #2A2430 (a warm near-black, never blue) so after dark reads",
+      "ground": "a putty linoleum desk #A3957E (shade #7F735F) under warm taupe-grey filing cabinets #5C5048 (shade #433A34), 30 degrees of hue off 12-30's slate #46525C and clear of the mulberry shadow by more than 10 L",
+      "hero": "Dotty in manila #EFDDA6 (shade #CDB77C, highlight #FBF0CC) with her header band set to a muted dusty sage #9AA58F (Dotty band prop), never a saturated emerald, never in the same frame region as a violet glow; her four rows DIGITIZATION, AUTOMATION, PUBLIC ACCESS and a blank AI row",
+      "count": "the Odometer alone in brass #B8913A (shade #86662A, highlight #E9C979), the tally sheets bond white #F5F1E6. Brass means the count and nothing else: both governors are bond white name cards #F5F1E6 with ink type, no metal",
+      "accent": "signal violet #7C4DFF (highlight #B9A2FF, shade #4F2DB8), licensed through AccentRegistry only at Dotty's AI row label element at the plant (b3), page four's AI line, the arrow, the PERMITTING REFORM tab once hit and Dotty's rim (b9 to b10), the card's underline in the drawer (b13), and the bracket, the line and Dotty's rim in the button (b16 to b18). The arrow is not drawn in S6, the crane follows its path only",
+      "drawer": "warm enamel #8A7D72 (shade #5C5048, highlight #B3A597) for the PERMITTING REFORM drawer's walls, dividers and the empty label holder, the interior of the taupe cabinets it belongs to, under the cool drawer_top light, clear of 12-30's nickel steel #9AA0A6. The folders in it are bond white #F5F1E6 with ink edges through ModelledFolder's tint param, so Dotty is the only manila in the drawer",
+      "sleeve": "none: the faceless hand and the ReviewPen are cut (Gate 0B round 2), so no cuff colour is cast",
+      "shadow": "mulberry slate #3A2E3A for contact shadows and the cabinet recesses",
+      "ink": "#1C1A24 outlines on every shape"
+    },
+    "mood": "a government records room at 4 p.m. on December 31st, dark outside, the fluorescent hum of a deadline day. Warm brass means the count, violet means the AI line, and the two never share a glow: at the button the bracketed line is violet and the counter behind stays brass on 167.",
+    "value_ladder": "front sheets, name cards and Dotty L 88 to 92, wall L 72, desk L 61, drawer enamel L 53, cabinets L 35, shadows L 20. Each depth plane at least 10 percent L apart so the paper room never goes beige-flat (PaperOfficeBG's enforced ladder).",
+    "divergence": "Against 12-30 (khaki-olive tundra, slate-teal sea, slate panel #46525C, olive-grey wall #6F7465, cyan box, amber cursor, orbit indigo) and 12-29 (saffron wall, ochre floor, copper scale, brass plates, terracotta board, oxblood, forecast magenta). No cyan, amber, saffron, copper, terracotta or magenta, and no slate or olive neutral: the cabinets are warm taupe and the desk is putty. Brass appears on the counter alone (12-29's BrassPlate is not cast). The TearCalendar page was 12-29's button and is declared here as the S1 to S2 carried element, the deadline falling onto the order's desk. Against Dotty's last leads, 12-26 (rain teal and salmonberry orange boxes) and 12-18 (tomato row ink, silver cursor), this is an interior paper room with no map light and no cursor."
+  },
+  "light": {
+    "time_of_day": "late afternoon, December 31st, after dark outside (the thin dark window strip high on the S1 and S7 walls)",
+    "direction": "a cool fluorescent key from a ceiling tube high and slightly left, a warm low bounce off the brass Odometer onto the tray, a violet rim on Dotty only while the page four line glows, and in the drawer a flat cool top light from the open drawer mouth",
+    "key_fill_rim": "key the cool tube #F4F1E6 (slow shimmer, never a strobe), fill warm off brass at 0.3, RimLight #B9A2FF on Dotty from b9 to b10 and again b17 to b18 only, confined to her lower and right edges below the header band (the top 18 percent of her form masked, so the sage band never shares a region with a violet glow), no violet rim at b11 (S5 sits on the brass bezel and the window gag reads on shape alone), RimLight #F4F1E6 on the name cards' top edges",
+    "grades": {
+      "office_tube": "S1, S2, S3, S5: NightGrade color #3A2E3A, amount 0.45, floor 0.6, horizon 0.08, sources [{x:420, y:380, r:820, color:'#F4F1E6', intensity:0.55} the tube, {x:540, y:1100, r:360, color:'#E9C979', intensity:0.3} brass_bounce on the tray]",
+      "page_violet": "S4 and S7: NightGrade color #3A2E3A, amount 0.5, floor 0.6, horizon 0.05, sources [{x:540, y:880, r:520, color:'#B9A2FF', intensity:0.5} the AI line, {x:420, y:380, r:760, color:'#F4F1E6', intensity:0.4} the tube]. In S7 only, from b15 add {x:540, y:760, r:420, color:'#E9C979', intensity:0.25} on the soft Odometer, and over the b18 push cross-grade to office_tube: the violet source 0.5 to 0 as the line leaves frame, brass_bounce up to 0.3, GradeLayer warmth 0.04 to 0.06, so the last frame's grade equals b1's",
+      "drawer_top": "S6: NightGrade color #2F2A33, amount 0.55, floor 0.55, horizon 0.2 (the drawer mouth), one source {x:540, y:460, r:900, color:'#F4F1E6', intensity:0.5} from the open top, falling on the warm enamel #8A7D72 walls and the bond white folders, the far divider falling off",
+      "grade_layer": "GradeLayer warmth 0.06 in S1 to S3 and S5, 0.0 in S4 and S6, 0.04 in S7 rising to 0.06 over the b18 push, grain 0.04 throughout, vignette 0.18",
+      "contact_shadow": "ContactShadow #3A2E3A opacity 0.35 under the tray, the stack, the Odometer bracket, the name cards and Dotty; 0.28, blur 6 under Dotty and each folder in the drawer",
+      "accent_registry": "AccentRegistry hue #7C4DFF (and #B9A2FF) means 'the order's AI line'. accentAllowedAt windows, each keyed to the element, not to screen coordinates: b3 on Dotty's AI row label element only (0.5 s glow, it travels with the row through the b3 push), b9 to b10 on the page four line, the arrow path, the tab and Dotty's rim, b13 on the card's last line in the drawer (the arrow is not drawn in S6, the crane follows its path only), b16 to b18 on the bracket, the line and Dotty's rim. Nothing violet at b11. Anywhere else it throws."
+    },
+    "depth": "stage3d Plane z: positive z is farther from the camera (Plane translates by -z), negative is nearer, as in the 12-29 and 12-30 plans. Per shot planes in stage3d_z.",
+    "stage3d_z": {
+      "S1": "wall, window strip, map and calendar 0, Odometer -30, tray and Dotty -120, headline and chip plates -200",
+      "S2": "desk surface 0, stack -40, name card and tabs -70, tray and Dotty -90, the falling calendar page -180",
+      "S3": "wall 0, Odometer -30, the 179 and 346 stacks and tray -120, PaperStorm front sheets -220",
+      "S4": "desk 0, stack -40, page four and its line -60, arrow -90, Dotty and the pile -110 (after the pull out to the high three-quarter, the Odometer on the wall plane at +300)",
+      "S5": "cabinet wall 0, the Odometer bezel and window -30, Dotty pressed on it -50",
+      "S6": "drawer floor 0, far divider -30, the DIGITIZATION, AUTOMATION and PUBLIC ACCESS dividers -60 to -140 by row with the bond white folders, Dotty -150, the card on its divider -160, the front label holder -220. Camera at a high angle about 55 degrees down the drawer's length, every upright plane (Dotty, the card, the divider labels) facing the lens and tilted back no more than 15 degrees",
+      "S7": "wall, window strip #2A2430 and soft Odometer +400, desk 0, the AO 360 cover folded back beside page four and the bracket -40, the Kreiss-Tomkins name card and the ink-black amendment flag on the cover -70, Dotty -90"
+    },
+    "light_story": "the room starts lit by the tube and the counter's brass, with one faint violet on Dotty's AI row label as the plant. On page four the violet line comes on and rims Dotty's lower edge. The drawer is warm enamel lit cold from above, the card the brightest thing in it and the empty label slot its darkest. At the button the bracketed line is the brightest thing in frame and the counter behind is still warm brass on 167 (its own brass source), and the grade crosses back to the office tube as the camera pushes in, so the last frame is the first.",
+    "executors": "lib/lighting.tsx by name: NightGrade (office_tube, page_violet, drawer_top), GradeLayer, RimLight, ContactShadow, AccentRegistry and useAccent for every violet fill; PaperOfficeBG tube shimmer; stage3d Plane per stage3d_z",
+    "per_shot": "S1 office_tube on the Odometer and the tray, the AI row label's 0.5 s violet glow at b3. S2 office_tube, a raking key on the stack edge tabs. S3 office_tube, brass bounce strongest as the wheels whir and peaking on the net gain band. S4 page_violet, the line comes on at b9 and the rim starts on Dotty's lower right edge. S5 office_tube, no violet, the window gag on shape alone with a locked camera. S6 drawer_top on warm enamel, the card in neutral top light, violet only on its underline at b13. S7 page_violet with the brass source on the soft Odometer from b15, the bracket and the line violet, cross-graded to office_tube over the b18 push so the loop frame matches b1."
+  },
+  "shape_language": "One-glance rule. Count side is round and soft: brass wheels, a circular bezel, rolling digits, and the sheets drawn with soft curled edges and corners, never clean rectangles, but the 179 and 346 stacks have flat level tops so the overhang reads as a height. AI side is thin straight lines: the printed line on page four, the arrow drawn as a straight dart with one hard turn into the tab, the self-drawing straight bracket. Dotty stays flat and rectangular, so the round window gag reads, and the drawer is a grid of straight enamel dividers, the AI side's geometry made into a place.",
+  "casting": {
+    "hero": {
+      "asset": "Dotty (lib/permit.tsx)",
+      "why": "The order's AI line is aimed at permitting information, so the hero is a permit form with a face. Her blank AI row is the film's question. She led 12-18 and 12-26 and dedupe returned FRESH; she is not yesterday's hero (Brack).",
+      "params": "labels DIGITIZATION, AUTOMATION, PUBLIC ACCESS, AI (from the c-05 verbatim), band #9AA58F, mood curious, flat, beam, wary, sq for the squash against the window, art for the blank AI box and the b3 label glow, inside IdleFigure act"
+    },
+    "supporting": [
+      {
+        "asset": "Odometer (lib/sonar.tsx)",
+        "why": "the Department of Law tally as a brass counter that rolls to 167, the thing that counts regulations and nothing else"
+      },
+      {
+        "asset": "PaperOfficeBG (paper.tsx)",
+        "why": "a state records room, the right interior for a regulation count"
+      },
+      {
+        "asset": "InTray (lib/ballot.tsx)",
+        "why": "Dotty's home, where the 346 sheets bury her, tabText IN"
+      },
+      {
+        "asset": "DocumentFlip (lib/credentials.tsx)",
+        "why": "turns the AO 360 stack to page four"
+      },
+      {
+        "asset": "TearCalendar (canary.tsx)",
+        "why": "the December 31st page that tears off in the cold open"
+      },
+      {
+        "asset": "PaperStorm (lib/FX.tsx) and paper sheets",
+        "why": "the 94,444 reviewed, the 179 leaving single file, the 346 stampeding in"
+      },
+      {
+        "asset": "AlaskaOutline (lib/akgeo.tsx)",
+        "why": "the Alaska cue, a framed state map with no pins or labels on the rose wall beside the Odometer in shots 1 and 7, so the room is an Alaska state office in the picture and not only on a plate"
+      },
+      {
+        "asset": "name cards, StatementCard (lib/polecam.tsx) sized by arithmetic, bond white #F5F1E6 with ink type",
+        "why": "names the two governors as faceless objects, no brass, so brass stays the count's alone. The Kreiss-Tomkins card stands on the AO 360 cover with an ink-black paper amendment flag #1C1A24 tabbed onto the cover's top edge (the whole order, c-16)"
+      },
+      {
+        "asset": "ClaimChip (lib/vision.tsx)",
+        "why": "the spokesperson's words as a card snapped onto a drawer divider, credited"
+      },
+      {
+        "asset": "ModelledFolder (lib/folder.tsx)",
+        "why": "the folders between the drawer's DIGITIZATION, AUTOMATION and PUBLIC ACCESS dividers, bond white #F5F1E6 with ink edges through a `tint` param (declared below as a shelf extension if ModelledFolder has none)"
+      },
+      {
+        "asset": "PermitDrawer, scene-local set in the episode file (stage3d Planes: warm enamel drawer walls, three dividers labelled DIGITIZATION, AUTOMATION and PUBLIC ACCESS and a front label holder with an empty card slot)",
+        "why": "the world the arrow dove into. Built in the scene from Plane and rect geometry in warm enamel #8A7D72 (three labelled dividers and a front label holder with an empty card slot); if it is promoted to lib it is registered in ASSET_MANIFEST.md and the index regenerated in the same commit"
+      }
+    ],
+    "net_new": "none on the shelf. The PermitDrawer interior is scene-local staging in the episode file, named here so the build and Phase 6 can check it. Possible shelf extensions, declared here: a `tint` param on ModelledFolder (bond white folders) and a header band colour param on Dotty, each added to lib and ASSET_MANIFEST.md only if the component lacks it",
+    "avoid": "no Brack, no ScalePans, no balance scale metaphor, no BrassPlate, no TapeMeasure, no PendingMark, no cursor, no server box as the AI, no characters for Dunleavy, Kreiss-Tomkins or Sam Curtis (text only), no red or X on the AI box, no hand, no pen and no glint on an empty object (the last three films' idioms, Gate 0B round 2)"
+  },
+  "motion_language": "The count moves by machine: wheels roll with eased acceleration and a last-wheel settle, sheets stream in straight lines, the stack thumps and grows. Dotty moves by hand: rises, peeks, bursts, presses, peels and hops with anticipation, overshoot and settle. 180-degree motion blur only on the three hero moves, the Odometer's blur roll to 167 in the cold open, Dotty bursting out of the 346 pile at the rehook, and the camera's crane into the drawer. The rehook arrow draws on with an ease-in-out and never snaps. The bracket draws itself in one stroke off the end of the arrow's ink, then rests. One frame kick only, on the 346 stampede landing on the tray.",
+  "composition": {
+    "focal": "one focal subject per beat, the count or the form, never both lit equally. In S1 the Odometer sits below the headline, digits y 700 to 800, and the headline fades out by 2.6 s.",
+    "negative_space": "the dark cabinet wall behind the Odometer after the rehook, so the arrow passing it reads clean, and the empty enamel around the label holder's slot in the drawer",
+    "safe_area": "9:16 master. Hero action and every plate inside y 420 to 1336, clear of the CaptionBar band y 1336 to 1472, and inside the 1:1 square crop (crop=1080:1080:0:420). The AO 360 kicker y 440 to 470, the headline y 480 to 600. The framed AlaskaOutline in S1 and S7 is a 180 px wide box at x 880 to 1060, y 640 to 800 (S7 soft behind at z +400), no pins or labels.",
+    "signature_shot": "S4 frozen at b10 (estimated, re-read after synth). By then the camera has swung from straight down to a high three-quarter, and the headline faded out at 2.6 s, so y 440 to 640 belongs to the Odometer in S4. Pinned boxes: the Odometer upper left x 80 to 420, y 460 to 640; the page four line x 480 to 900, y 880 to 920; the arrow leg 1 from the line's left end up-left to (470, 700), clearing the bezel bottom (640) by 60 px, one hard turn, then leg 2 down-right to the PERMITTING REFORM tab at x 860 to 960, y 1040 to 1100; Dotty bursting from the pile x 110 to 410, y 940 to 1260, at least 260 px tall, sheets flying off her shoulders; the plate 'AI line covers permitting info only' x 500 to 1000, y 1180 to 1290. Everything inside the 1:1 crop and above y 1336.",
+    "scale_floor": "Dotty at least 260 px tall on every beat she's on screen, face at least 90 px, the Odometer digits at least 80 px tall, every chip and card text at least 34 px",
+    "plates": "Every 167, 179, 346 and 94,444 on screen carries 'Dept. of Law tally, via ADN'. The AO 360 line carries 'AO 360, page 4'. The card in the drawer carries 'Dept. of Law spokesperson Sam Curtis, via ADN'. No 15 percent, no percent of target anywhere. The net gain band is brass highlight #E9C979 at 0.45 over the 346 overhang, brass meaning the count, never violet.",
+    "plate_schedule": "AO 360 kicker, headline and tally chip in the cold open, REGULATORY REDUCTION and PERMITTING REFORM on the tabs, the net gain band at the 346, the page four verbatim in the same frame as the PERMITTING REFORM heading, the spokesperson's card in the drawer, 'no tool named' inside the empty label holder, 'Gov. Jonathan Kreiss-Tomkins \u00b7 plans to amend' on the second name card"
+  },
+  "craft_advance": "none owed. This film needs no engine advance.",
+  "round": 3,
+  "revision_note": "Round 3 applies Gate 0D round 2 with no third read (cap of two rounds): element-keyed accent windows with Dotty's rim at b9 to b10 and b16 to b18 only and none at b11, the arrow not drawn in S6, the S7 brass source and the cross-grade to office_tube so the loop frame matches b1, the b10 boxes repinned so the arrow clears Dotty, a 55 degree S6 camera with lens-facing planes and pinned boxes, a warm enamel drawer and bond white folders, flat-topped stacks and a brass net gain band, AlaskaOutline in S1 and S7. Gate 0B round 2 cut the hand and the ReviewPen, so the 0D hand and pen casting note is moot. Previous: Round 2 applies Gate 0D round 1 and the board changes Gate 0B and 0C round 1 asked for. Keys follow the board: seven shots S1 to S7 and beats b1 to b18 (storyboard.json, key = id). Brass is off the governors (bond white name cards), the TapeMeasure and PendingMark are cut, the fair case plays in a steel PERMITTING REFORM drawer, and the button is a pen's violet bracket around the page four line."
+}

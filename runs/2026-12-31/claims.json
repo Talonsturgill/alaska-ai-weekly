@@ -1,0 +1,486 @@
+{
+ "run_date": "2026-12-31",
+ "story": "Administrative Order 360 told DNR, DEC and Fish and Game to use AI for permitting information, and on its own December 31st deadline the ADN's Department of Law tally showed Alaska up 167 regulations",
+ "fact_check_verdict": "SAFE-WITH-LABELS. I read the order text in full (ADF&G PDF, all 4 pages) and cross-checked it against the governor's own AO 360 page. The tally figures have one source only, the ADN (Iris Samuels, December 31st) citing 'a tally provided by the Alaska Department of Law this week'. No second source was found. law.alaska.gov returned 403, and searches of Alaska Beacon, gov.alaska.gov and Must Read Alaska showed no December follow-up. Every figure must be attributed to the Department of Law, as reported by the ADN. Four story_fuel lines were cut as unverified.",
+ "pub_date": "2026-12-31",
+ "alaska_place_named": "Alaska statewide (Juneau, governor's office)",
+ "ai_angle": "One sentence of the order tells DNR, DEC and DFG to 'Leverage technology, such as artificial intelligence' to support digitization, automation and public access to permitting information. It sits in the permitting reform section, not the regulation reduction section, so it doesn't cover the regulation review. The Department of Law listed 'efforts to streamline permitting and use artificial intelligence' among its examples, and the ADN names no tool, vendor or result. The DNR and DEC home pages mention no AI tool. So this is not 'AI cut regulations' and not 'AI failed'. It is a stated AI effort with no named tool.",
+ "claims": [
+  {
+   "id": "c-01",
+   "status": "confirmed",
+   "spoken": "Governor Mike Dunleavy signed Administrative Order 360 on August 4th, 2025.",
+   "on_screen": "AO 360 signed August 4th, 2025",
+   "source": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+   "second_source": "https://gov.alaska.gov/admin-orders/administrative-order-no-360/",
+   "verbatim_source": "DATED this 4th day of August 2025.",
+   "note": "Keep the year 2025 because it differs from this year.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "2025"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-02",
+   "status": "confirmed",
+   "spoken": "It ordered every executive branch agency to cut regulatory requirements 15 percent by December 31st.",
+   "on_screen": "15 percent by December 31st",
+   "source": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+   "second_source": "https://gov.alaska.gov/admin-orders/administrative-order-no-360/",
+   "verbatim_source": "Reduce the number of regulatory requirements by 15 percent by December 31, 2026, and 25 percent (cumulative) by December 31, 2027. / This Order applies to all executive branch agencies",
+   "note": "The target is 'regulatory requirements', not a count of regulations. Don't call it a 15 percent cut in regulations.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "regulatory requirements"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-03",
+   "status": "confirmed",
+   "spoken": "The next target is 25 percent, cumulative, by the end of 2027.",
+   "on_screen": "25 percent by end of 2027",
+   "source": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+   "second_source": "https://alaskapublic.org/news/politics/alaska-legislature/2025-08-05/dunleavy-administration-eyes-grants-to-ngos-for-possible-cuts-in-alaska-budget",
+   "verbatim_source": "25 percent (cumulative) by December 31, 2027.",
+   "note": "Say cumulative.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "25 percent"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-04",
+   "status": "confirmed",
+   "spoken": "It told Natural Resources, Environmental Conservation and Fish and Game to set permit deadlines with automatic approval if a deadline is missed.",
+   "on_screen": "automatic approval if deadlines are not met",
+   "source": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+   "second_source": "https://gov.alaska.gov/admin-orders/administrative-order-no-360/",
+   "verbatim_source": "Adopt, in regulation, clear timelines and deadlines for permit application processing, review of milestones, and final decision making, including provisions for automatic approval if deadlines are not met.",
+   "note": "This is an instruction to adopt these rules in regulation. Don't say automatic approval is in effect.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "automatic approval"
+    ],
+    "attribution_on_screen": "AO 360",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-05",
+   "status": "confirmed",
+   "spoken": "The same section tells those three agencies to use technology such as artificial intelligence for permitting information.",
+   "on_screen": "Leverage technology, such as artificial intelligence",
+   "source": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+   "second_source": "https://gov.alaska.gov/admin-orders/administrative-order-no-360/",
+   "verbatim_source": "Leverage technology, such as artificial intelligence (\"AI\"), to support digitization, automation, and public access to permitting information.",
+   "note": "The AI line covers permitting information (digitization, automation, public access) only. It doesn't cover the regulation review or the 15 percent cut.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "permitting"
+    ],
+    "attribution_on_screen": "AO 360, page 4",
+    "must_ship_with": [
+     "c-06"
+    ],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "c-06",
+   "status": "confirmed",
+   "spoken": "The AI line sits under permitting reform, not the regulation cuts.",
+   "on_screen": "AI line covers permitting info only",
+   "source": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+   "second_source": "",
+   "verbatim_source": "PERMITTING REFORM ... Accordingly, DNR, DEC, and DFG shall: ... Leverage technology, such as artificial intelligence",
+   "note": "This is the scope guard that keeps the film from saying 'AI cut regulations'.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "permitting"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [
+     "c-05"
+    ],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "c-07",
+   "status": "labeled",
+   "spoken": "The state reviewed 94,444 discretionary regulations this year, per a Department of Law tally reported by the ADN.",
+   "on_screen": "94,444 reviewed",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "after 94,444 discretionary state regulations were reviewed this year / a tally provided by the Alaska Department of Law this week",
+   "note": "Single source. Attribute to the Department of Law via the ADN.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "94,444",
+     "Department of Law"
+    ],
+    "attribution_on_screen": "Dept. of Law tally, via ADN",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-08",
+   "status": "labeled",
+   "spoken": "179 were eliminated.",
+   "on_screen": "179 eliminated",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "179 were eliminated ... while 346 new regulations were added, for a net gain of 167.",
+   "note": "Same label as c-07.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "179"
+    ],
+    "attribution_on_screen": "Dept. of Law tally, via ADN",
+    "must_ship_with": [
+     "c-07"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-09",
+   "status": "labeled",
+   "spoken": "346 new ones were added.",
+   "on_screen": "346 added",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "while 346 new regulations were added, for a net gain of 167.",
+   "note": "Same label as c-07.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "346"
+    ],
+    "attribution_on_screen": "Dept. of Law tally, via ADN",
+    "must_ship_with": [
+     "c-07"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-10",
+   "status": "labeled",
+   "spoken": "That's a net gain of 167 regulations on deadline day.",
+   "on_screen": "net gain of 167",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "for a net gain of 167.",
+   "note": "This counts regulations, while the target counts 'regulatory requirements'. Don't compute a percent against the 15 percent target.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "167"
+    ],
+    "attribution_on_screen": "Dept. of Law tally, via ADN",
+    "must_ship_with": [
+     "c-08",
+     "c-09"
+    ],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-11",
+   "status": "labeled",
+   "spoken": "909 more reductions were out for public comment, less than 1 percent even if all are adopted.",
+   "on_screen": "909 more proposed, under 1 percent",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "As of December, state agencies were seeking public comments on 909 additional regulatory reductions. / If fully implemented, that would still amount to a cut of less than 1%.",
+   "note": "The 'less than 1%' is the ADN's figure. Attribute it.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "909"
+    ],
+    "attribution_on_screen": "via ADN",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-12",
+   "status": "labeled",
+   "spoken": "Agencies flagged 24,422 regulations that could be removed or changed, the department says.",
+   "on_screen": "24,422 flagged",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "agencies had identified 24,422 out of 94,444 regulations that could be removed or altered",
+   "note": "This is the claim of Sam Curtis, Department of Law spokesperson. Attribute it.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "24,422"
+    ],
+    "attribution_on_screen": "Dept. of Law, via ADN",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-13",
+   "status": "confirmed",
+   "spoken": "A Department of Law spokesperson listed efforts to streamline permitting and use artificial intelligence among its examples, and the ADN names no tool.",
+   "on_screen": "efforts to streamline permitting and use artificial intelligence",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "professional licensing requirements; and efforts to streamline permitting and use artificial intelligence.",
+   "note": "Paraphrase no further than this. Don't say AI produced any cut, and don't call it a failure.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "artificial intelligence"
+    ],
+    "attribution_on_screen": "Dept. of Law spokesperson Sam Curtis, via ADN",
+    "must_ship_with": [
+     "c-14"
+    ],
+    "must_ship": true
+   }
+  },
+  {
+   "id": "c-14",
+   "status": "confirmed",
+   "spoken": "No AI permitting tool is named on the DNR or DEC home pages.",
+   "on_screen": "no tool named",
+   "source": "https://dnr.alaska.gov/",
+   "second_source": "https://dec.alaska.gov/",
+   "verbatim_source": "(absence) Neither home page mentions artificial intelligence, AI, an AI permitting tool or AO 360.",
+   "note": "Say 'no tool named', never 'no tool exists'.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "named"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-16",
+   "status": "confirmed",
+   "spoken": "He plans to amend it.",
+   "on_screen": "plans to amend",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "plans to amend it, he said Thursday / We are actively working with the Department of Law and others in the administration to craft that policy.",
+   "note": "Don't say 'rather than rescind'. The article doesn't say it.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "amend"
+    ],
+    "attribution_on_screen": "",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-17",
+   "status": "confirmed",
+   "spoken": "He called the 25 percent Fish and Game target somewhat arbitrary.",
+   "on_screen": "somewhat arbitrary",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "\"somewhat arbitrary\" 25% regulation reduction target",
+   "note": "This applies to the Fish and Game target only.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "Fish and Game"
+    ],
+    "attribution_on_screen": "Gov. Kreiss-Tomkins, via ADN",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  },
+  {
+   "id": "c-18",
+   "status": "confirmed",
+   "spoken": "A companion order the same week asked departments to use AI software to find budget cuts.",
+   "on_screen": "companion order, AI software for budget cuts",
+   "source": "https://alaskapublic.org/news/politics/alaska-legislature/2025-08-05/dunleavy-administration-eyes-grants-to-ngos-for-possible-cuts-in-alaska-budget",
+   "second_source": "",
+   "verbatim_source": "asking departments to use artificial intelligence software as part of an effort to identify budget cuts",
+   "note": "Background only (Alaska Beacon, August 5th, 2025). The article text doesn't say 'AO 359', only the link does. No vendor is named.",
+   "requires": {
+    "on_screen_verbatim": false,
+    "spoken_contains": [
+     "budget"
+    ],
+    "attribution_on_screen": "Alaska Beacon, 2025",
+    "must_ship_with": [],
+    "must_ship": false
+   }
+  }
+ ],
+ "quotes": [
+  {
+   "text": "Leverage technology, such as artificial intelligence (\"AI\"), to support digitization, automation, and public access to permitting information.",
+   "speaker": "Administrative Order No. 360, Gov. Mike Dunleavy",
+   "source_url": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+   "status": "verified"
+  },
+  {
+   "text": "AO 360, however, takes a one-size-fits-all, 'cudgel' of an approach",
+   "speaker": "Gov. Jonathan Kreiss-Tomkins",
+   "source_url": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "status": "verified"
+  },
+  {
+   "text": "somewhat arbitrary",
+   "speaker": "Gov. Jonathan Kreiss-Tomkins",
+   "source_url": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "status": "verified"
+  },
+  {
+   "text": "take a less arbitrary, more thoughtful approach",
+   "speaker": "Gov. Jonathan Kreiss-Tomkins",
+   "source_url": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "status": "verified"
+  },
+  {
+   "text": "efforts to streamline permitting and use artificial intelligence",
+   "speaker": "ADN paraphrase of Sam Curtis, Department of Law",
+   "source_url": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "status": "verified"
+  }
+ ],
+ "cut": [
+  {
+   "claim": "Kreiss-Tomkins will amend rather than rescind",
+   "reason": "The article says only 'plans to amend'. 'Rescinded' refers to Virginia's Gov. Spanberger."
+  },
+  {
+   "claim": "He will amend the order with the Department of Law",
+   "reason": "The article says he is working with Law to 'craft that policy'. Use the exact wording or drop it."
+  },
+  {
+   "claim": "Board of Fish and Board of Game decisions count toward the 25 percent target",
+   "reason": "Not confirmed on any fetched page."
+  },
+  {
+   "claim": "Agency documents say the regulation review was done by hand",
+   "reason": "No fetched source."
+  },
+  {
+   "claim": "Kreiss-Tomkins ran on tighter data center and AI rules",
+   "reason": "Not on any fetched page for this story."
+  },
+  {
+   "claim": "Second source for 94,444, 179, 346, 167, 909, 24,422",
+   "reason": "None found. law.alaska.gov returned 403, and searches of Alaska Beacon, Must Read Alaska and gov.alaska.gov showed no tally. Figures are labeled instead."
+  }
+ ],
+ "cultural": "Statewide policy story. No Alaska Native or subsistence claim is made, so none should be added.",
+ "skeptic_notes": "A skeptic would say the 167 counts regulations while the 15 percent target counts 'regulatory requirements', so the two don't line up. That holds, so the film should present the numbers side by side and never compute a percent shortfall. A second objection is that 'no tool named' isn't proof nothing happened. That also holds, so the film says 'no tool named' only. Third, automatic approval could sound like it's already law. It isn't, because the order only tells agencies to adopt it in regulation, and the ADN tally doesn't say whether they did.",
+ "freshest_dated_fact": "ADN tally, December 31st (URL path 2026/12/31, 'he said Thursday')",
+ "fresh_in_window": "yes, December 31st",
+ "repeat_check": "No overlap with exclusions.md's 30-day list or the story_guard 7-day list. The 12-24 Department of Law generative AI RFI post is a different Law item and must not be restated.",
+ "source_validator": "out/dispatch/validation/v1.json (story r1.0)",
+ "on_screen_edits": "none",
+ "urls_checked": [
+  {
+   "url": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+   "status": "ok",
+   "fetched": true
+  },
+  {
+   "url": "https://gov.alaska.gov/admin-orders/administrative-order-no-360/",
+   "status": "ok",
+   "fetched": true
+  },
+  {
+   "url": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "status": "ok",
+   "fetched": true
+  },
+  {
+   "url": "https://alaskapublic.org/news/politics/alaska-legislature/2025-08-05/dunleavy-administration-eyes-grants-to-ngos-for-possible-cuts-in-alaska-budget",
+   "status": "ok",
+   "fetched": true
+  },
+  {
+   "url": "https://law.alaska.gov/",
+   "status": "403",
+   "fetched": false
+  },
+  {
+   "url": "https://alaskabeacon.com/?s=regulations",
+   "status": "ok",
+   "fetched": true
+  },
+  {
+   "url": "https://mustreadalaska.com/?s=regulations",
+   "status": "ok",
+   "fetched": true
+  },
+  {
+   "url": "https://gov.alaska.gov/?s=administrative+order+360",
+   "status": "ok",
+   "fetched": true
+  },
+  {
+   "url": "https://dnr.alaska.gov/",
+   "status": "ok",
+   "fetched": true
+  },
+  {
+   "url": "https://dec.alaska.gov/",
+   "status": "ok",
+   "fetched": true
+  }
+ ],
+ "reserve": [
+  {
+   "id": "c-15",
+   "status": "confirmed",
+   "spoken": "Governor Jonathan Kreiss-Tomkins calls the order a one-size-fits-all cudgel.",
+   "on_screen": "one-size-fits-all, 'cudgel' of an approach",
+   "source": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+   "second_source": "",
+   "verbatim_source": "AO 360, however, takes a one-size-fits-all, 'cudgel' of an approach",
+   "note": "Quote it exactly if it goes on screen.",
+   "requires": {
+    "on_screen_verbatim": true,
+    "spoken_contains": [
+     "cudgel"
+    ],
+    "attribution_on_screen": "Gov. Kreiss-Tomkins, via ADN",
+    "must_ship_with": [],
+    "must_ship": false
+   },
+   "reason": "post_copy_only in angle.json: the film neither speaks nor paints it (no 'cudgel' in the 0F-stamped VO). Held in reserve per DISPATCH_STANDARD (move claims the film will never voice or paint to reserve with a reason); the caption may still quote it verbatim with its attribution."
+  }
+ ]
+}

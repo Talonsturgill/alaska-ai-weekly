@@ -1,0 +1,12 @@
+{
+ "ship": true,
+ "findings": [],
+ "wording_waivers": {
+  "c-07": "'94,444' is spoken as 'ninety four thousand four hundred forty four', and caption_fixups turns it back into 94,444. 'Department of Law' is said word for word in line 1.",
+  "c-08": "'179' is spoken as 'one hundred seventy nine', and caption_fixups maps it to 179.",
+  "c-09": "'346' is spoken as 'three hundred forty six', and caption_fixups maps it to 346.",
+  "c-10": "'167' is spoken as 'one hundred sixty seven', and caption_fixups maps it to 167. 'Had Alaska up' says the net gain on deadline day another way, and no percent is worked out against the 15 percent target."
+ },
+ "script_sha256": "eab0000e87b302b9d952f8ff7337cb3889c5727912b96bb28f7870862addf4ed",
+ "claims_sha256": "de73f339b2f40f043ab6b596ea820d7703dc88707fc7c6a2bce92b3fa3fa3961"
+}

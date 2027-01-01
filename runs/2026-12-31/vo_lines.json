@@ -1,0 +1,55 @@
+{
+  "total": 43.28,
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "lines": [
+    {
+      "idx": 0,
+      "text": "On December thirty first, a Department of Law tally had Alaska up one hundred sixty seven regulations.",
+      "start": 0.0,
+      "end": 5.9
+    },
+    {
+      "idx": 1,
+      "text": "Former Governor Dunleavy's order set that deadline for cutting regulatory requirements.",
+      "start": 6.56,
+      "end": 10.8
+    },
+    {
+      "idx": 2,
+      "text": "Of ninety four thousand four hundred forty four reviewed, one hundred seventy nine were eliminated. Three hundred forty six new ones were added.",
+      "start": 11.4,
+      "end": 19.3
+    },
+    {
+      "idx": 3,
+      "text": "But the order's AI line sits under permitting reform, aimed at permitting information.",
+      "start": 19.9,
+      "end": 24.74
+    },
+    {
+      "idx": 4,
+      "text": "So the tally can't grade it.",
+      "start": 25.34,
+      "end": 26.9
+    },
+    {
+      "idx": 5,
+      "text": "Still, the department's spokesperson listed efforts to streamline permitting and use artificial intelligence.",
+      "start": 27.4,
+      "end": 32.98
+    },
+    {
+      "idx": 6,
+      "text": "No AI tool is named on DNR or DEC home pages.",
+      "start": 33.78,
+      "end": 37.24
+    },
+    {
+      "idx": 7,
+      "text": "Governor Jonathan Kreiss-Tomkins plans to amend the order, a chance to measure that line alone.",
+      "start": 38.04,
+      "end": 43.28
+    }
+  ]
+}

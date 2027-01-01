@@ -1,0 +1,10 @@
+{
+ "run_date": "2026-12-31",
+ "title": "The Line on Page Four",
+ "sources": [
+  {"id": "s1", "title": "Administrative Order No. 360, regulatory reform (PDF and the governor's page)", "outlet": "State of Alaska, Office of the Governor", "credit": "ADMINISTRATIVE ORDER 360", "url": "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf", "urls": ["https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf", "https://gov.alaska.gov/admin-orders/administrative-order-no-360/"], "claims": ["c-01", "c-02", "c-03", "c-04", "c-05", "c-06"], "used_in_film": true},
+  {"id": "s2", "title": "As Governor Dunleavy ordered agencies to cut regulations, Alaska still added more", "outlet": "Anchorage Daily News, Iris Samuels", "credit": "ANCHORAGE DAILY NEWS", "url": "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/", "claims": ["c-07", "c-08", "c-09", "c-10", "c-11", "c-12", "c-13", "c-15", "c-16", "c-17"], "used_in_film": true},
+  {"id": "s3", "title": "Alaska DNR and DEC home pages", "outlet": "Alaska Departments of Natural Resources and Environmental Conservation", "credit": "ALASKA DNR AND DEC", "url": "https://dnr.alaska.gov/", "urls": ["https://dnr.alaska.gov/", "https://dec.alaska.gov/"], "claims": ["c-14"], "used_in_film": true},
+  {"id": "s4", "title": "Dunleavy administration eyes grants to NGOs for possible cuts in Alaska budget", "outlet": "Alaska Public Media", "credit": "ALASKA PUBLIC MEDIA", "url": "https://alaskapublic.org/news/politics/alaska-legislature/2025-08-05/dunleavy-administration-eyes-grants-to-ngos-for-possible-cuts-in-alaska-budget", "claims": ["c-18"], "used_in_film": false}
+ ]
+}

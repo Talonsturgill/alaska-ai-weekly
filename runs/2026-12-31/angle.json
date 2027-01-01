@@ -1,0 +1,86 @@
+{
+ "thesis": "The Department of Law's net 167 counts regulations, and AO 360 aimed its AI line at permitting information, a job that count doesn't measure.",
+ "falsifiability": "False if the REGULATORY REDUCTION section of AO 360 puts AI or technology to work on the regulation review or ties it to the 15 percent target, or if the Department of Law or the ADN names an AI tool credited with any of the 179 eliminations. All three analysts read the full four page order PDF (a1, a2, a3). AI appears once, on page 4, as the last item under PERMITTING REFORM (which starts on page 3 and is addressed to DNR, DEC and DFG). REGULATORY REDUCTION (page 2 into page 3), BACKGROUND AND PURPOSE, GOALS, APPLICABILITY, GUIDANCE DOCUMENTS and the STATE UNIFIED REGULATORY PLAN name no technology, software, tool or vendor. The ADN story mentions AI once, in Sam Curtis's example list, and names no tool. So the film says 'no tool named' (c-14), never 'no tool exists' and never 'no score'.",
+ "one_point": "AO 360 wrote its AI line for permitting information, not the regulation cut, so the net 167 can't grade it.",
+ "proof_fact": "c-05",
+ "supporting_facts": [
+  "c-05 with c-06, must ship together. The order's own words on screen, 'Leverage technology, such as artificial intelligence', credited AO 360, page 4, with the VO saying permitting. c-06 is the scope guard, the AI line sits under permitting reform, not the regulation cuts.",
+  "c-08, c-09 and c-10 (with c-07 as the tally's anchor). 179 eliminated, 346 added, net gain of 167, always credited Dept. of Law tally, via ADN. It counts regulations, never framed as a shortfall against the 15 percent target.",
+  "c-13 with c-14, must ship together. The Department of Law spokesperson listed 'efforts to streamline permitting and use artificial intelligence', and no tool is named. This is the fair counterpoint's own fact."
+ ],
+ "fair_counterpoint": "A Department of Law spokesperson listed efforts to streamline permitting and use artificial intelligence among the order's examples (c-13), so a viewer can fairly read AI as part of the wider push and judge it by the result, though no tool is named (c-14).",
+ "valence": "curious",
+ "valence_defense": "All six proposals landed curious and the cross-challenge judged it earned. Negative would blame AI for a count it was never assigned. Positive would credit an AI effort with no named tool or result. The order gave AI the kind of job permit applicants want done (digitization, automation and public access to permitting information, per x2), and the film credits that aim before it asks what came of it. The amendment (c-16) is the moment the question can be answered, which is where the film closes.",
+ "stake": "Alaskans waiting on a DNR, DEC or Fish and Game permit, and the new governor who plans to amend the order (c-16), can ask for the AI permitting line to be measured on its own terms instead of through the regulation count.",
+ "who_it_serves": "Permit applicants dealing with DNR, DEC and Fish and Game (c-04, c-05), legislators and staff overseeing the order, and the Kreiss-Tomkins team drafting the amendment (c-16). Statewide policy story, no Alaska Native or subsistence claim is made and none is added.",
+ "hero_image": "The four page order as a vertical stack. On page 4 one line glows, 'Leverage technology, such as artificial intelligence', credited AO 360, page 4, with a thin arrow running to a PERMITTING REFORM tab and a permit folder marked permitting information. Beside the REGULATORY REDUCTION pages a separate balance ticks 179 eliminated against 346 added and tips to a glowing net gain of 167, stamped Dept. of Law tally, via ADN. No arrow connects the AI line to the counter.",
+ "hook_candidates": [
+  "167 more regulations, and the order's AI line was aimed at permits.",
+  "346 added, 179 eliminated, and AI was aimed at permits.",
+  "Page 4 of AO 360 gave AI a job, and it wasn't cutting rules."
+ ],
+ "never_say": [
+  "AI cut regulations, or AI helped find the 179 eliminations",
+  "AI failed, or any verdict on the AI work",
+  "no tool exists, no score, or nothing was built (the record is 'no tool named', c-14)",
+  "a percent of the 15 percent target computed from the 167, or Alaska missed the target by any amount (c-10 counts regulations, c-02 counts regulatory requirements)",
+  "a 15 percent cut in regulations",
+  "automatic approval is in effect (c-04 is an instruction to set it in regulation)",
+  "Kreiss-Tomkins will rescind the order, or amend rather than rescind (c-16 says plans to amend)",
+  "that the review was done by hand",
+  "that the order doesn't define regulatory requirements (footnote absence not in claims.json)",
+  "permitting software takes longer than 17 months, or named project types like mines, roads or village projects (unsourced)",
+  "Department of Law bottleneck figures (not in claims.json)",
+  "the companion order's AI budget software (c-18) as if it were AO 360",
+  "Board of Fish or Board of Game decisions as counting toward the target",
+  "the numbers 167, 179 or 346 without the Dept. of Law tally, via ADN attribution"
+ ],
+ "peg": "Deadline day. The ADN's December 31st story reports the Department of Law tally on AO 360's own December 31st deadline (c-02). The film says December 31st aloud.",
+ "post_copy_only": [
+  "c-03",
+  "c-11",
+  "c-12",
+  "c-15",
+  "c-17",
+  "c-18"
+ ],
+ "must_ship": [
+  "c-05",
+  "c-06",
+  "c-07",
+  "c-08",
+  "c-09",
+  "c-10",
+  "c-13",
+  "c-14"
+ ],
+ "runner_ups": [
+  {
+   "angle": "a1 two scoreboards, AI got a permitting job and on deadline day the state scored the regulation count while the AI job has no tool named and no score",
+   "why_lost": "Two movements in a 43 second film, and 'no score' and 'nothing reported yet does' go past c-14, which checks two home pages (x1 self, x2, x3). Its credit that AI got the right kind of job survives in the valence."
+  },
+  {
+   "angle": "a2 up 167 by the count, and the AI line was for permit information",
+   "why_lost": "It leads with the tally, so the headline is a deregulation scorecard with AI as the aside and a sour tilt toward the outgoing order (x1, x3). Its proof c-06 carries no on-screen verbatim, and its regulations versus regulatory requirements guard is kept in never_say."
+  },
+  {
+   "angle": "a3 as first written, the 167 grades the count and no AI permitting tool is named to grade",
+   "why_lost": "Won the ranking from all three challengers, but stacked two claims and thirteen facts (c-11, c-12, c-15) that pull the film back into the tally (x3 self, x1). The trimmed version is the winner."
+  },
+  {
+   "angle": "the unit argument, the 167 counts regulations while the target counts regulatory requirements",
+   "why_lost": "True and kept as a guard, but it's a second movement about the count with no AI in it (x2 self)."
+  },
+  {
+   "angle": "24,422 flagged or 909 pending as the lead",
+   "why_lost": "Points the film at the regulation count and away from the AI point (x2 on a3's hook). Post copy."
+  }
+ ],
+ "synthesis": "Round one a1 (two scoreboards, permit job credited), a2 (tally first, unit discipline), a3 (order text scopes AI to permitting, c-05 proof). Round two x1, x2 and x3 each ranked a3 first, each revised their own to one movement with c-05 as proof, and x2 asked that the film credit the permitting job Alaskans want done. Committed x3's merged thesis and one_point, a3's c-05 proof with c-06, c-13 with c-14 as the honored counterpoint, and x2's credit in the valence and stake.",
+ "sources": [
+  "https://www.awc.adfg.alaska.gov/Static/regulations/PDFs/ao_360_reg_reform.pdf",
+  "https://gov.alaska.gov/admin-orders/administrative-order-no-360/",
+  "https://www.adn.com/politics/2026/12/31/as-governor-dunleavy-ordered-agencies-to-cut-regulations-alaska-still-added-more/",
+  "https://dnr.alaska.gov/"
+ ]
+}

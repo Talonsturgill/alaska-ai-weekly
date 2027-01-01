@@ -5594,3 +5594,66 @@ dispatch_history:
     metaphor: an object detector as a proud faced box that snaps around everything,
       its false alarms as boxes around nothing, and the human check as a cursor every
       box has to face
+- date: '2026-12-31'
+  topic: Alaska Administrative Order 360 (then-Gov. Mike Dunleavy, signed August 4th,
+    2025) regulatory reduction deadline of December 31st, 2026. A Department of Law
+    tally via ADN (Iris Samuels, December 31st) counted 94,444 discretionary regulations
+    reviewed, 179 eliminated and 346 added, a net gain of 167. The order's AI line
+    on page 4 under permitting reform tells DNR, DEC and Fish and Game to use technology
+    such as AI for permitting information, and no AI tool is named. Gov. Jonathan
+    Kreiss-Tomkins plans to amend the order.
+  slug: the-line-on-page-four
+  key_entities:
+  - Administrative Order 360
+  - AO 360
+  - regulatory reduction
+  - Department of Law
+  - permitting reform
+  - permitting information
+  - Alaska DNR
+  - Alaska DEC
+  - Fish and Game
+  - Anchorage Daily News
+  archetype: ''
+  palette: 'Warm dusty rose #CFA99E, taupe-grey cabinet #5C5048, putty desk #A3957E,
+    manila #EFDDA6, dusty sage band #9AA58F, bond white #F5F1E6, warm brass #B8913A,
+    bright signal violet #7C4DFF, warm enamel #8A7D72, mulberry shadow #3A2E3A, ink
+    #1C1A24'
+  voice: Gemini Sulafat
+  stance: curious
+  angle: AO 360 wrote its AI line for permitting information, not the regulation cut,
+    so the net 167 can't grade it.
+  hero: Dotty
+  cast:
+  - Dotty
+  - Odometer
+  - ModelledFolder
+  - AlaskaOutline
+  - IdleFigure
+  composition:
+    pov: eye-level-immersive
+    motion_vector: vertical-descent
+    hero_treatment: data-as-subject
+    layout: fullbleed-split
+    register: a brass counter that rolls a regulation tally up on deadline day while
+      a permit form with a blank AI row gets buried, then follows the order's one
+      AI line into the permitting drawer it was written for
+    palette: 'Warm dusty rose #CFA99E, taupe-grey cabinet #5C5048, putty desk #A3957E,
+      manila #EFDDA6, dusty sage band #9AA58F, bond white #F5F1E6, warm brass #B8913A,
+      bright signal violet #7C4DFF, warm enamel #8A7D72, mulberry shadow #3A2E3A,
+      ink #1C1A24'
+    camera_strategy: a low crane down a cabinet wall onto a rolling counter, a crane
+      down with a falling calendar page onto a desk, a whip-pan truck across two streams
+      of sheets, a top-down hold on a turning page that pulls back to a high three-quarter
+      to follow an arrow past the counter, a match-action close push on a form pressed
+      against the counter's window, a hard cut down into a warm enamel permitting
+      drawer settling at a high angle, and a graphic match to the page four margin
+      that rises with a self-drawing bracket and pushes into the counter to loop
+    light_story: a cool fluorescent tube key over a warm dusty rose records room with
+      warm brass only on the count, a faint violet on the form's AI row at the plant,
+      a violet line that comes on at page four and rims the form, a warm enamel drawer
+      lit cold from the open top, and at the button the bracketed line is the brightest
+      thing in the room while the counter behind stays warm brass on 167
+    metaphor: a regulation tally as a brass counter that only counts one thing, and
+      the order's AI line as a permit form too wide for the counter's window, filed
+      in a different drawer with its label slot still empty

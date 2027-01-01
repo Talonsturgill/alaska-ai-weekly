@@ -1,0 +1,110 @@
+{
+ "run_date": "2026-12-31",
+ "window_days": 10,
+ "window": ["2026-12-21", "2026-12-31"],
+ "bills_json": {
+  "url": "https://alaskaaihq.com/bills.json",
+  "last_success": "2027-01-01T01:25:03Z",
+  "moved": 0,
+  "note": "empty moved list, a normal quiet day"
+ },
+ "search_budget_exhausted": false,
+ "rungs": [
+  {
+   "rung": "in_window_sweep",
+   "attempted": true,
+   "candidates_found": 9,
+   "note": "researchers r1 to r4 round one (19, 19, 18, 18 WebSearch), agency, science, energy and defense, rural and Native and wildcard. Round two skipped because the lead was strong and validated."
+  }
+ ],
+ "candidates": [
+  {
+   "id": "A",
+   "ref": "r1.0",
+   "headline": "Administrative Order 360 told DNR, DEC and Fish and Game to use technology such as AI for permitting information. On its own December 31st deadline the ADN, citing a Department of Law tally, reports 179 regulations eliminated and 346 added, a net gain of 167, and no AI tool is named.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-31",
+   "verdict": "LOCKED",
+   "why": "Fresh (ADN Iris Samuels, December 31st), primary AO 360 PDF read in full, v1 SAFE-WITH-LABELS with 18 atomic claims. Genuine AI angle (the AI line is in the order itself, and Law cites 'use artificial intelligence' as an example). story_guard check clear, dedupe FRESH. Register rotates away from four straight science and data center runs to state policy and accountability, even-handed (no tool named, never 'AI failed')."
+  },
+  {
+   "id": "B",
+   "ref": "r3.0",
+   "headline": "AIDEA withdraws its Houston land request and DNR closes ADL 234762, about 6,800 acres pitched for industrial use including data centers.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-22",
+   "verdict": "rejected",
+   "why": "v2 SAFE-WITH-LABELS but demand side only, no AI system or tenant ever named, vote December 15th before window, data center topic crowded this week (Sitka 12-30, DOE grid rule 12-29)."
+  },
+  {
+   "id": "C",
+   "ref": "r4.0",
+   "headline": "Cordova already has a small data center, a 170 kW Greensparc pilot inside the Humpback Creek hydro plant, per the December 30th Alaska Public Media explainer.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-30",
+   "verdict": "rejected",
+   "why": "v2 SAFE-WITH-LABELS but figures rest on an out-of-window NLR page, edge computing not AI, heavy data center overlap."
+  },
+  {
+   "id": "D",
+   "ref": "r1.1",
+   "headline": "Alaska Public Media December 30th data center explainer (DOT mobile data center, ACEP quote).",
+   "rung": "in_window_sweep",
+   "date": "2026-12-30",
+   "verdict": "rejected",
+   "why": "Supporting beat only, evaluated and rejected 12-30, DOT unit is not AI."
+  },
+  {
+   "id": "E",
+   "ref": "r1.2",
+   "headline": "Kreiss-Tomkins Computer Science Education Week proclamation names the Hour of AI and AI literacy.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-07",
+   "verdict": "rejected",
+   "why": "Symbolic, no money or program, outside the window."
+  },
+  {
+   "id": "F",
+   "ref": "r2.0",
+   "headline": "Fairbanks Daily News-Miner op-ed asks the University of Alaska for an AI safety and governance initiative.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-21",
+   "verdict": "rejected",
+   "why": "Advocacy column, nothing built or decided."
+  },
+  {
+   "id": "G",
+   "ref": "r3.2",
+   "headline": "Chugach Electric TA596-8, a 7.09 percent base rate increase, comments due January 5th.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-22",
+   "verdict": "rejected",
+   "why": "No AI angle in the filing."
+  },
+  {
+   "id": "H",
+   "ref": "r4.1",
+   "headline": "Governor's holiday card contest bars art made with AI.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-24",
+   "verdict": "rejected",
+   "why": "Small signal, too thin for the density floor, no enforcement detail."
+  },
+  {
+   "id": "I",
+   "ref": "r4.2",
+   "headline": "Alaska Watchman opinion column on AI election fraud risk.",
+   "rung": "in_window_sweep",
+   "date": "2026-12-30",
+   "verdict": "rejected",
+   "why": "Opinion with no evidence, the author says no fraud is claimed."
+  }
+ ],
+ "locked_story": {
+  "headline": "AO 360 wrote AI into Alaska permitting, and on its December 31st deadline the Department of Law tally shows a net gain of 167 regulations with no AI tool named",
+  "found_at_rung": "in_window_sweep",
+  "ref": "r1.0",
+  "validator": "out/dispatch/validation/v1.json",
+  "claims": "out/dispatch/claims.json"
+ }
+}
