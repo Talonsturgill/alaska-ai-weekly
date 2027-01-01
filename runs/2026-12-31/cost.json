@@ -1,13 +1,13 @@
 {
- "transcript_usd": 97.78,
+ "transcript_usd": 102.9,
  "cli_total_usd": null,
  "outside_transcripts_usd": null,
  "price_rows_to_check": [],
  "unpriced_models": [],
- "calls": 1457,
+ "calls": 1536,
  "main_context": {
   "peak": 303006,
-  "mean": 174241,
+  "mean": 179442,
   "compactions": [
    {
     "at": "2027-01-01T07:05:39.001Z",
@@ -140,51 +140,51 @@
    "web_search": 0
   },
   "deliver": {
-   "calls": 22,
-   "usd": 0.73,
-   "input": 44,
-   "write_5m": 23630,
-   "write_1h": 0,
-   "read": 2201950,
-   "output": 8802,
-   "thinking": 1767,
+   "calls": 77,
+   "usd": 3.82,
+   "input": 156,
+   "write_5m": 180493,
+   "write_1h": 3348,
+   "read": 9548673,
+   "output": 41229,
+   "thinking": 12322,
    "web_search": 0
   },
   "retro": {
-   "calls": 14,
-   "usd": 0.55,
-   "input": 28,
-   "write_5m": 16455,
-   "write_1h": 0,
-   "read": 1705619,
-   "output": 6397,
-   "thinking": 1132,
+   "calls": 38,
+   "usd": 2.58,
+   "input": 81,
+   "write_5m": 112528,
+   "write_1h": 8564,
+   "read": 5293984,
+   "output": 14534,
+   "thinking": 1966,
    "web_search": 0
   }
  },
  "by_agent": {
   "main": {
-   "calls": 123,
-   "usd": 16.46,
-   "input": 230,
+   "calls": 133,
+   "usd": 17.84,
+   "input": 255,
    "write_5m": 0,
-   "write_1h": 486099,
-   "read": 20945299,
-   "output": 45141,
-   "thinking": 3278,
+   "write_1h": 498011,
+   "read": 23367570,
+   "output": 47035,
+   "thinking": 3371,
    "web_search": 0
   },
   "film-runner": {
-   "calls": 728,
-   "usd": 44.3,
-   "input": 1476,
-   "write_5m": 3337956,
+   "calls": 797,
+   "usd": 48.04,
+   "input": 1616,
+   "write_5m": 3590892,
    "write_1h": 0,
-   "read": 81957372,
-   "output": 560567,
-   "thinking": 199462,
+   "read": 90470189,
+   "output": 599237,
+   "thinking": 210758,
    "web_search": 0,
-   "spawns": 27
+   "spawns": 29
   },
   "researcher": {
    "calls": 125,
@@ -297,25 +297,25 @@
  },
  "by_model": {
   "claude-opus-5-6": {
-   "calls": 123,
-   "usd": 16.46,
-   "input": 230,
+   "calls": 133,
+   "usd": 17.84,
+   "input": 255,
    "write_5m": 0,
-   "write_1h": 486099,
-   "read": 20945299,
-   "output": 45141,
-   "thinking": 3278,
+   "write_1h": 498011,
+   "read": 23367570,
+   "output": 47035,
+   "thinking": 3371,
    "web_search": 0
   },
   "claude-opus-5-5": {
-   "calls": 1334,
-   "usd": 81.32,
-   "input": 2768,
-   "write_5m": 7055821,
+   "calls": 1403,
+   "usd": 85.06,
+   "input": 2908,
+   "write_5m": 7308757,
    "write_1h": 0,
-   "read": 113756790,
-   "output": 1163697,
-   "thinking": 501576,
+   "read": 122269607,
+   "output": 1202367,
+   "thinking": 512872,
    "web_search": 0
   }
  },
@@ -444,11 +444,21 @@
    "phase": "retro",
    "t": 1798795379.023526,
    "at": "2027-01-01T09:22:59+00:00"
+  },
+  {
+   "phase": "deliver",
+   "t": 1798795628.376921,
+   "at": "2027-01-01T09:27:08+00:00"
+  },
+  {
+   "phase": "deliver",
+   "t": 1798796222.379831,
+   "at": "2027-01-01T09:37:02+00:00"
   }
  ],
  "run_id": "2026-12-31",
  "session": "889995c0-02bd-5479-a986-785e02264e34",
  "remote_session": "session_0169DKhjHvWpYCXcWG9ANAg6",
- "generated_at": "2027-01-01T09:24:16+00:00",
- "line": "The calls in this run's transcripts cost $97.78 up to this report, $16.46 in the main loop and $81.32 in subagents. Claude Code's own compaction and permission calls are not in them and are counted in the session total. Costliest phases were panel at $27.54, build at $15.40, caption at $12.89. The main context peaked at 303K tokens with 1 compaction."
+ "generated_at": "2027-01-01T09:37:07+00:00",
+ "line": "The calls in this run's transcripts cost $102.90 up to this report, $17.84 in the main loop and $85.06 in subagents. Claude Code's own compaction and permission calls are not in them and are counted in the session total. Costliest phases were panel at $27.54, build at $15.40, caption at $12.89. The main context peaked at 303K tokens with 1 compaction."
 }

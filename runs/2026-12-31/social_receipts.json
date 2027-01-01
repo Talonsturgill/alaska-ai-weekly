@@ -1,0 +1,286 @@
+{
+ "edition_id": "2026-12-31",
+ "profile": "alaska_ai",
+ "checked_utc": "2027-01-01T09:35Z",
+ "not_connected": {
+  "discord": "no Discord account on profile alaska_ai"
+ },
+ "blocked": {},
+ "deliveries": [
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 1,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "3d76ebacce8c48ca94567cab7ef96c94",
+   "request_id": "7bfa9791b4b04c818cd956e01d77d272",
+   "scheduled_utc": "2027-01-01T15:30:00Z",
+   "scheduled_alaska": "2027-01-01 06:30 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "youtube",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "993a791e8ea74f558897fad237b91754",
+   "request_id": "e8592e5207af4e02a2106c12dbd77fba",
+   "scheduled_utc": "2027-01-01T16:00:00Z",
+   "scheduled_alaska": "2027-01-01 07:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "facebook",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "9d4438b4b63f48378b0a96e07cad4762",
+   "request_id": "beb12693bba34a2d94996fd8dbbf4425",
+   "scheduled_utc": "2027-01-01T18:00:00Z",
+   "scheduled_alaska": "2027-01-01 09:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "c33cfb1b5db243a8b21a159d09b126e8",
+   "request_id": "8d2baaf6dccc4bb49dc1993ad4c48bf4",
+   "scheduled_utc": "2027-01-01T18:00:00Z",
+   "scheduled_alaska": "2027-01-01 09:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "facebook",
+   "placement": "story",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "584d9e7ff0bf4f738b51728966663e91",
+   "request_id": "83bf8f0bb7a74884844cb916e15f1ff5",
+   "scheduled_utc": "2027-01-01T18:01:00Z",
+   "scheduled_alaska": "2027-01-01 09:01 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "threads",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "161bcd095b294159b88b86aa529795af",
+   "request_id": "2b131b2400874d0b990b5b2430a8ccf0",
+   "scheduled_utc": "2027-01-01T19:00:00Z",
+   "scheduled_alaska": "2027-01-01 10:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "instagram",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "dc45d6c154fa4c05aca55641b4ab4fab",
+   "request_id": "66f088250dc44cc1bdf96c4bb724162b",
+   "scheduled_utc": "2027-01-01T21:00:00Z",
+   "scheduled_alaska": "2027-01-01 12:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "instagram",
+   "placement": "story",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "82deaa3003704118899216dfb5adda13",
+   "request_id": "bffe3e9d049d4410a599f5db29081f6f",
+   "scheduled_utc": "2027-01-01T21:01:00Z",
+   "scheduled_alaska": "2027-01-01 12:01 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "telegram",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "ff0413853bcd47e692f781d82581cf7e",
+   "request_id": "78c455a2cd16477ca45a2041aa6f55c7",
+   "scheduled_utc": "2027-01-01T22:00:00Z",
+   "scheduled_alaska": "2027-01-01 13:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "linkedin",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "5c8c156aa22d49df87d011ecabf810cd",
+   "request_id": "5e0d543ea9244e8b96d91f371e56c25a",
+   "scheduled_utc": "2027-01-01T23:00:00Z",
+   "scheduled_alaska": "2027-01-01 14:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "tiktok",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "f040c1048d144451b9c4b2dceb207761",
+   "request_id": "c05d87ad0fe24a49956412f4ba2b7df5",
+   "scheduled_utc": "2027-01-02T00:00:00Z",
+   "scheduled_alaska": "2027-01-01 15:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "x",
+   "placement": "feed",
+   "segment_index": 2,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "dcde23e370124970851d23e75e2c9821",
+   "request_id": "9fcf215285b04ae5ae716ac5addaa02f",
+   "scheduled_utc": "2027-01-02T01:15:00Z",
+   "scheduled_alaska": "2027-01-01 16:15 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "pinterest",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "4d78df2790314ecd9632d6517b6cd467",
+   "request_id": "3a41e02702f1450ca65543f9595a04b0",
+   "scheduled_utc": "2027-01-02T04:00:00Z",
+   "scheduled_alaska": "2027-01-01 19:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  },
+  {
+   "platform": "bluesky",
+   "placement": "feed",
+   "segment_index": 0,
+   "status": "SCHEDULED",
+   "http_status": 202,
+   "job_id": "66cf1badf4154a5fb5b2c307fdf9ca54",
+   "request_id": "642f5bc2aab8475cbcd498fd105ae7b7",
+   "scheduled_utc": "2027-01-02T06:00:00Z",
+   "scheduled_alaska": "2027-01-01 21:00 AKST",
+   "story_guard": "clear",
+   "job_status_read": "queued"
+  }
+ ],
+ "caption_gate_fixes": [
+  "linkedin title: joined the opening lines so the first 250 characters read as one paragraph"
+ ],
+ "linkedin_mentions": [
+  "Alaska Department of Fish and Game urn:li:organization:3202456",
+  "Alaska Department Of Natural Resources urn:li:organization:3928195"
+ ],
+ "pinterest": {
+  "board": "Alaska Data Centers (subject data-centers from feed_entry.json)",
+  "cover_frame_s": 6,
+  "media": "dispatch_master_pinterest.mp4 (music-free)"
+ },
+ "yesterday_reconciled": {
+  "x/feed/1": {
+   "status": "PUBLISHED",
+   "job_id": "5589f4de85b447999a47c1cac1ebd8a3",
+   "post_url": "https://x.com/alaskaaihq/status/2138658950149001479",
+   "post_id": "2138658950149001479"
+  },
+  "x/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "5809cd4f4f03478ab8b63d453931a3ca",
+   "post_url": "https://x.com/alaskaaihq/status/2138696879793672205",
+   "post_id": "2138696879793672205"
+  },
+  "telegram/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "a163735178af433f8579e6590fd33735",
+   "post_url": "https://t.me/alaskaaihq/175",
+   "post_id": "175"
+  },
+  "threads/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "5a87f494e8f444abb0e780d7f6b1ff08",
+   "post_url": "https://www.threads.com/@alaskaai_/post/Dhn7bJxvqhr",
+   "post_id": "18049512713838182"
+  },
+  "facebook/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "4c7d066cf6414d5fa56603e857dacdc6",
+   "post_url": "https://www.facebook.com/2003130316607965/videos/1839336503961677",
+   "post_id": "1839336503961677"
+  },
+  "x/feed/2": {
+   "status": "PUBLISHED",
+   "job_id": "a8abbfc404e54b00b4403674afe393aa",
+   "post_url": "https://x.com/alaskaaihq/status/2138806172169687206",
+   "post_id": "2138806172169687206"
+  },
+  "facebook/story/0": {
+   "status": "PUBLISHED",
+   "job_id": "cfab1b9140f441c988bedd5cf2b348e1",
+   "post_url": null,
+   "post_id": "2326925877875784"
+  },
+  "instagram/story/0": {
+   "status": "PUBLISHED",
+   "job_id": "bd59c99c3ff74306b96d4ea74342d628",
+   "post_url": "https://www.instagram.com/stories/alaskaai_/",
+   "post_id": "17941930953411085"
+  },
+  "pinterest/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "35daa482a0394070adf718f888619f30",
+   "post_url": "https://www.pinterest.com/pin/257760778672021629/",
+   "post_id": "257760778672021629"
+  },
+  "instagram/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "fc608e46e2bf40df9171b5cd281068ce",
+   "post_url": "https://www.instagram.com/reel/DhoJMiVSev8/",
+   "post_id": "18065849402552224"
+  },
+  "bluesky/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "b25ee29a6b604da587ef88bd819340b9",
+   "post_url": "https://bsky.app/profile/alaskaai.bsky.social/post/3n5zjhospmm2f",
+   "post_id": "at://did:plc:qmjleblqesqyyztvntdgvemh/app.bsky.feed.post/3n5zjhospmm2f"
+  },
+  "linkedin/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "22e038da8a6c4eb1b07a778d9e6df900",
+   "post_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544537912751833088/",
+   "post_id": "urn:li:ugcPost:7544537912751833088"
+  },
+  "tiktok/feed/0": {
+   "status": "PUBLISHED",
+   "job_id": "6bfa272919a74602b7bd6611bb38f091",
+   "post_url": "https://www.tiktok.com/@alaskaai_/video/7725622265806605581",
+   "post_id": "7725622265806605581"
+  }
+ },
+ "caption_audit": "0 fixed, 0 need the writer or cannot be edited"
+}
