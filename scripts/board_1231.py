@@ -85,7 +85,7 @@ B = [
   "attentive", "\"efforts to streamline permitting and use artificial intelligence\" · Dept. of Law spokesperson Sam Curtis, via ADN",
   "the card's fold creases flatten against the divider",
   "rehook: the fair case opens inside the drawer the arrow dove into"),
- (13, 5, W("efforts"), "chime", DOTTY,
+ (13, 5, W("streamline"), "chime", DOTTY,
   "walks forward along the drawer past three enamel dividers labelled with the order's own words, DIGITIZATION, AUTOMATION and PUBLIC ACCESS, in neutral enamel with no glow and no ticks, while the card's last words, use artificial intelligence, underline in violet, and she reaches the drawer front as the label holder starts to slide in, her rows unchanged and her AI tick box blank",
   "hopeful", "DIGITIZATION · AUTOMATION · PUBLIC ACCESS", "the underline settles under the card's last line", ""),
  (14, 6, W("tool"), "clunk", "the drawer's enamel label holder for the AI row",
