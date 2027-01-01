@@ -94,6 +94,13 @@ _TAIL = 1.0   # fallback hold after the last word when episode_props.json is abs
 _props = os.path.join(OUT, "episode_props.json")
 VIDEO_SECS = (json.load(open(_props))["total"] / 30.0) if os.path.exists(_props) \
     else max(x["end"] for x in _lines) + _TAIL
+# THE STORY ENDS WHERE THE CREDITS START (machine pass 2027-01-01, queue mix-events-stop-counts-credits).
+# VIDEO_SECS is the props total, credits card included, so on 12-31 the events tail check warned
+# "EVENTS stop at 42.9 s on a 57.6 s film" about a film whose story ran to 45.3 s and whose last
+# 12.3 s were the credits card, where no event belongs. The bed still plays to VIDEO_SECS.
+_credits_frames = ((json.load(open(_props)).get("credits") or {}).get("frames", 0)
+                   if os.path.exists(_props) else 0)
+STORY_SECS = max(0.0, VIDEO_SECS - _credits_frames / 30.0) if _credits_frames else VIDEO_SECS
 
 # The approved board is the single episode-local source of beat times and sound roles.
 # Times are conformed from actual VO line anchors before mixing. (_board is loaded above.)
@@ -570,6 +577,22 @@ def ambience_preview(path, secs=12.0):
     print(f"ambience preview: {path} ({', '.join(l.strip('[]') for l in labels)})")
 
 
+def events_tail_warnings(ev_end, video_secs, story_secs):
+    """The EVENTS tail against the story, credits card excluded (2027-01-01). An event past the
+    last frame is still measured against the whole film."""
+    warn = []
+    if ev_end < story_secs * 0.85:
+        cred = video_secs - story_secs
+        warn.append(f"EVENTS stop at {ev_end:.1f}s on a {story_secs:.1f}s story"
+                    + (f" (the {cred:.1f}s credits card not counted)" if cred > 0.05 else "")
+                    + f"; the last {story_secs - ev_end:.1f}s of story carry no motivated sound. "
+                    f"Re-anchor EVENTS to THIS film's beats.")
+    if ev_end > video_secs + 1.0:
+        warn.append(f"EVENTS run to {ev_end:.1f}s past a {video_secs:.1f}s film; those sounds fire "
+                    f"after the last frame.")
+    return warn
+
+
 def _assert_per_run_data_covers_the_film():
     """BED_ARC and EVENTS are PER-RUN DATA. Fail loudly when they belong to another film.
 
@@ -608,13 +631,7 @@ def _assert_per_run_data_covers_the_film():
         warn.append(f"BED_ARC runs to {arc_end:.1f}s past a {VIDEO_SECS:.1f}s film; its last moves "
                     f"never play. Check the board's audio_arc.bed nodes.")
     ev_end = max((t for t, *_ in EVENTS), default=0.0)
-    if ev_end < VIDEO_SECS * 0.85:
-        warn.append(f"EVENTS stop at {ev_end:.1f}s on a {VIDEO_SECS:.1f}s film; the last "
-                    f"{VIDEO_SECS - ev_end:.1f}s carry no motivated sound. Re-anchor EVENTS to "
-                    f"THIS film's beats.")
-    if ev_end > VIDEO_SECS + 1.0:
-        warn.append(f"EVENTS run to {ev_end:.1f}s past a {VIDEO_SECS:.1f}s film; those sounds fire "
-                    f"after the last frame.")
+    warn += events_tail_warnings(ev_end, VIDEO_SECS, STORY_SECS)
     for w in warn:
         print(f"  !! STALE PER-RUN DATA: {w}")
     return warn
@@ -848,6 +865,15 @@ def ambience_self_test():
         except SystemExit:
             pass
     bad += storm_self_test()
+    # The events tail is measured against the story, not the credits card (2027-01-01): the 12-31
+    # numbers, events to 42.9 s on a 57.6 s film with a 12.3 s card, are clean; the same events on
+    # a 57.6 s story still warn, and an event past the last frame still warns.
+    if events_tail_warnings(42.9, 57.57, 45.27):
+        bad.append(f"the 12-31 events tail warned against the credits card: {events_tail_warnings(42.9, 57.57, 45.27)}")
+    if not events_tail_warnings(42.9, 57.57, 57.57):
+        bad.append("events stopping 14.7 s before the end of a story with no credits did not warn")
+    if not events_tail_warnings(59.0, 57.57, 45.27):
+        bad.append("an event past the last frame did not warn")
     for b in bad:
         print("  FAIL " + b)
     print("dispatch_mix ambience self-test: " + ("FAIL" if bad else "PASS"))
