@@ -29,7 +29,7 @@ the same raw URL, and any older email or feed entry pointing there would show th
 The default is now the runbook's name, from the run stamp, and with no stamp and no --name it
 refuses rather than guess.
 """
-import argparse, base64, os, subprocess, sys, tempfile, re, json, shutil
+import argparse, base64, contextlib, fcntl, os, subprocess, sys, tempfile, time, re, json, shutil
 
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def have_rclone(): return sh(["which", "rclone"]).returncode == 0
@@ -84,8 +84,46 @@ def hosted_sibling(file):
     return twin if os.path.exists(twin) else None
 
 
+# ONE MEDIA-BRANCH UPLOAD AT A TIME (machine pass 2027-01-01, queue upload-media-branch-parallel-race).
+# On 12-31 five upload_video.py calls ran in parallel and four failed with "git fetch media branch
+# failed: fatal: shallow file has changed since we read it": each call runs a --depth=1 fetch in
+# the SAME clone, git rewrites .git/shallow under the others, and even the fetch that wins leaves
+# the rest to lose the push as a non-fast-forward. An exclusive flock on a file in the clone's git
+# dir serialises the fetch, commit and push, so parallel calls queue and each one lands.
+MEDIA_LOCK_WAIT = 900   # seconds; a hosted cut of about 90 MB pushes in well under a minute
+
+
+@contextlib.contextmanager
+def media_lock(root, timeout=MEDIA_LOCK_WAIT):
+    gdir = sh(["git", "-C", root, "rev-parse", "--git-common-dir"]).stdout.strip() or ".git"
+    if not os.path.isabs(gdir):
+        gdir = os.path.join(root, gdir)
+    path = os.path.join(gdir, "dispatch-media-upload.lock")
+    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o644)
+    try:
+        deadline = time.monotonic() + timeout
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise RuntimeError(f"another upload held {path} for {timeout:.0f}s")
+                time.sleep(0.25)
+        yield path
+    finally:
+        os.close(fd)   # closing the descriptor releases the lock
+
+
 def via_github(file, name):
     """git-push the file to the dispatch-media branch; return its permanent raw URL."""
+    root = sh(["git", "rev-parse", "--show-toplevel"]).stdout.strip()
+    if not root: raise RuntimeError("not inside a git repo")
+    with media_lock(root):
+        return _via_github(file, name)
+
+
+def _via_github(file, name):
     if os.path.getsize(file) > 99 * 1024 * 1024:
         twin = hosted_sibling(file)
         hint = (f" The encoder's host-sized cut is {twin}; upload that (named dispatch-<date>-dispatch_master_hosted.mp4, as shipped runs name it)."
@@ -268,7 +306,30 @@ def _self_test():
         open(os.path.join(tmp, "dispatch_master_hosted.mp4"), "w").close()
         assert hosted_sibling(master) == os.path.join(tmp, "dispatch_master_hosted.mp4")
         assert hosted_sibling(os.path.join(tmp, "dispatch_master_hosted.mp4")) is None
-    print("upload_video self-test: PASS (default name carries the run id; unstamped refuses; an oversize refusal names the hosted cut)")
+        # The media lock (2027-01-01): a second holder waits, times out with the lock named, and
+        # gets the lock once the first lets go, in another process as the parallel uploads were.
+        repo = os.path.join(tmp, "repo")
+        os.makedirs(repo)
+        sh(["git", "init", "-q", repo])
+        with media_lock(repo) as held:
+            assert held.endswith(os.path.join(".git", "dispatch-media-upload.lock")), held
+            t0 = time.monotonic()
+            try:
+                with media_lock(repo, timeout=0.5):
+                    raise AssertionError("a second media_lock was granted while the first was held")
+            except RuntimeError as exc:
+                assert "dispatch-media-upload.lock" in str(exc) and time.monotonic() - t0 >= 0.45, exc
+            child = subprocess.run([sys.executable, "-c",
+                                    "import sys; sys.path.insert(0, sys.argv[1]); import upload_video as u\n"
+                                    "try:\n    u.media_lock(sys.argv[2], timeout=0.5).__enter__(); print('GOT')\n"
+                                    "except RuntimeError: print('WAITED')",
+                                    os.path.dirname(os.path.abspath(__file__)), repo],
+                                   capture_output=True, text=True)
+            assert child.stdout.strip() == "WAITED", (child.stdout, child.stderr)
+        with media_lock(repo, timeout=0.5):
+            pass
+    print("upload_video self-test: PASS (default name carries the run id; unstamped refuses; an oversize refusal names the hosted cut; "
+          "parallel media-branch uploads queue on one lock)")
     return 0
 
 
