@@ -1213,3 +1213,11 @@ Whole-mix loudness is not a voice-to-background measurement.
 - **A payoff two-shot breathes.** S6 b20 changed 8.6 percent across its strip (j1, j3). Give the hero a visible breath and the secondary object a slow reaction, and keep 60 px of margin on the end push (the grey box reached x 1062, j3).
 - **The hand matches the props' finish and never freezes.** Stacked sausage fingers with no knuckles or shading, pixel-frozen for 2.3 s in the desk macro (j2).
 - **The display face appears again.** Every plate was mono for the second run in a row (j2, j3). Set the hero figures or the payoff line in Fraunces with a count-up or two-step reveal. Enforced since 2026-12-31 by `scripts/display_face_check.py` (make_cut block 1): a film with no Fraunces string drawn fails before the render.
+
+### 2026-12-31 gates, critics and panel findings, knowable in advance ("167 More")
+- **A reporter's paraphrase never wears quote marks.** The cue and the S6 card put quote marks (and an open-quote glyph) on ADN's paraphrase of the Law spokesperson, which presents it as his words (editor r1). When claims.json `quotes` marks a speaker as "paraphrase", leave it out of `caption_quotes` and set it plain with a "via" credit.
+- **A second official's card sits on the object their claim is about, never beside the highlighted line.** "Gov. Kreiss-Tomkins · plans to amend" under the violet AI line read muted as an amendment aimed at that line (j1, editor, flow). Name the object in the card ("plans to amend AO 360") and put it on the cover, away from the highlight.
+- **A signer's title on a document is dated.** "Gov. Mike Dunleavy" on the AO 360 cover, over a cue saying "Former Governor", read as two current governors on one order. Write "signed by Gov. Mike Dunleavy, 2025", and never put a second official's card in the signer's slot.
+- **A pointer lands on an object at both ends.** The b10 arrow ended on bare wall and the S7 arrowhead touched the heading's P (j1). Pin the tail to the source line, the head to a prop edge with 30 px clear of type.
+- **A dissolve between two framings of one character shows two of them.** Cut or match-move, four frames at most (j1, flow).
+- **A highlight is one layer.** A sweep rect over a fill rect reads as a doubled render artifact (j1). One wipe, one uniform fill.
